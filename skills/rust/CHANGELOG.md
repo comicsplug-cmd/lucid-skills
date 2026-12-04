@@ -5,7 +5,7 @@
 ### Added
 
 - `SKILL.md` (Rust Engineering) — 381 character description, budget 2000 tokens.
-- 2 reference file(s), ~1650 tokens total, lazy-loaded via `references/index.md`.
+- 9 reference file(s), ~4030 tokens total, lazy-loaded via `references/index.md`.
 
 ### Notes
 

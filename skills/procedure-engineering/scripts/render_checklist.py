@@ -61,6 +61,12 @@ BASE_CSS = """
   .meta { color: var(--muted); font-size: .85rem; margin: 0 0 1.5rem; }
   .meta code { background: #f3f4f6; padding: .1rem .3rem; border-radius: 3px; }
   .phase-block { margin: 0 0 1.75rem; }
+  .progress-block { margin: 0 0 1.5rem; }
+  .progress-head { display: flex; justify-content: space-between; gap: 1rem;
+                   font-size: .8rem; color: var(--muted); margin-bottom: .4rem; }
+  .progress { height: 6px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--green); border-radius: 999px;
+                   transition: width 200ms ease; }
   .phase-block h2 { font-size: .95rem; text-transform: uppercase; letter-spacing: .06em;
                     color: var(--muted); border-bottom: 1px solid var(--rule);
                     padding-bottom: .35rem; margin: 0 0 .75rem; display: flex;
@@ -196,6 +202,22 @@ def render_body(state: dict, phases: list[dict]) -> str:
     parts.append(f'<p class="meta">{" · ".join(meta)}</p>')
     if objective:
         parts.append(f'<p class="meta">Objective: {html.escape(str(objective))}</p>')
+
+    # Progress bar. It fills on verified only: a blue "pending" must never read as done.
+    total = len(all_tasks)
+    percent = (done / total * 100) if total else 0.0
+    parts.append('  <div class="progress-block">')
+    parts.append(
+        f'    <div class="progress-head"><span>Overall progress</span>'
+        f'<span>{done} / {total} tasks verified</span></div>'
+    )
+    parts.append(
+        f'    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="{total}"'
+        f' aria-valuenow="{done}" aria-label="{done} of {total} tasks verified">'
+        f'<div class="progress-fill" style="width: {percent:.1f}%"></div></div>'
+    )
+    parts.append("  </div>")
+
     parts.append('<div id="checklist">')
     if not phases:
         parts.append('  <p class="empty">No phases recorded yet.</p>')

@@ -285,6 +285,53 @@ def check_shell_safe_spans(dirs: list[Path]) -> Result:
     return result
 
 
+def check_subdomain_coverage(dirs: list[Path], strict: bool) -> Result:
+    """Declared subdomains vs delivered reference units.
+
+    A skill that lists nine subdomains and ships two reference files is promising depth it does
+    not have. This check measures that gap. It reports by default and fails under
+    `--strict-coverage`, so the suite stays green while the gap is being closed and becomes a gate
+    once it is.
+    """
+    result = Result("subdomain coverage")
+    total_declared = 0
+    total_units = 0
+    shortfalls: list[str] = []
+    for skill_dir in dirs:
+        text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+        _, body = split_frontmatter(text)
+        match = re.search(
+            r"^## Subdomains Covered\s*$(.*?)(?=^## |\Z)", body, re.MULTILINE | re.DOTALL
+        )
+        declared = len(re.findall(r"^- \*\*.+?\*\*", match.group(1), re.MULTILINE)) if match else 0
+        units = sum(
+            1 for p in (skill_dir / "references").iterdir()
+            if p.is_dir() and any(p.glob("*.md"))
+        )
+        total_declared += declared
+        total_units += units
+        result.note(f"{skill_dir.name}: {declared} declared / {units} units")
+        # A skill declaring four or more subdomains needs at least four loadable units.
+        floor = min(4, declared)
+        if units < floor:
+            shortfalls.append(f"{skill_dir.name}: {units} unit(s) for {declared} declared (floor {floor})")
+
+    ratio = (total_units / total_declared * 100) if total_declared else 0
+    result.note(f"total: {total_units} units / {total_declared} declared ({ratio:.0f}%)")
+
+    if shortfalls:
+        message = (
+            f"{len(shortfalls)} skill(s) below the coverage floor; "
+            f"{total_units} units for {total_declared} declared subdomains ({ratio:.0f}%)"
+        )
+        if strict:
+            for item in shortfalls:
+                result.fail(item)
+        else:
+            result.note(message)
+    return result
+
+
 def check_links(dirs: list[Path]) -> Result:
     result = Result("relative links resolve")
     md_links = 0
@@ -500,6 +547,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate the skills repository.")
     parser.add_argument("--verbose", action="store_true", help="show passing checks' notes")
     parser.add_argument("--json", action="store_true", help="machine-readable output")
+    parser.add_argument(
+        "--strict-coverage",
+        action="store_true",
+        help="fail when a skill delivers fewer reference units than its declared subdomains require",
+    )
     args = parser.parse_args(argv)
 
     if not SKILLS.is_dir():
@@ -519,6 +571,7 @@ def main(argv: list[str] | None = None) -> int:
         check_budget(dirs),
         check_sections(dirs),
         check_subdomains(dirs),
+        check_subdomain_coverage(dirs, args.strict_coverage),
         check_shell_safe_spans(dirs),
         check_links(dirs),
         check_references(dirs),

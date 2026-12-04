@@ -23,6 +23,12 @@
   .meta { color: var(--muted); font-size: .85rem; margin: 0 0 1.5rem; }
   .meta code { background: #f3f4f6; padding: .1rem .3rem; border-radius: 3px; }
   .phase-block { margin: 0 0 1.75rem; }
+  .progress-block { margin: 0 0 1.5rem; }
+  .progress-head { display: flex; justify-content: space-between; gap: 1rem;
+                   font-size: .8rem; color: var(--muted); margin-bottom: .4rem; }
+  .progress { height: 6px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--green); border-radius: 999px;
+                   transition: width 200ms ease; }
   .phase-block h2 { font-size: .95rem; text-transform: uppercase; letter-spacing: .06em;
                     color: var(--muted); border-bottom: 1px solid var(--rule);
                     padding-bottom: .35rem; margin: 0 0 .75rem; display: flex;
@@ -52,6 +58,10 @@
 <h1>Execution Checklist</h1>
 <p class="meta"><strong>Renderer demonstration — synthetic fixture, not a real task</strong> · task <code>renderer-demo</code> · 1/6 verified · 1 pending verification · 1 blocked</p>
 <p class="meta">Objective: Show all six status classes and their colors in one render</p>
+  <div class="progress-block">
+    <div class="progress-head"><span>Overall progress</span><span>1 / 6 tasks verified</span></div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1" aria-label="1 of 6 tasks verified"><div class="progress-fill" style="width: 16.7%"></div></div>
+  </div>
 <div id="checklist">
   <section class="phase-block">
     <h2>Fixture<span class="phase-count">1/6 verified</span></h2>

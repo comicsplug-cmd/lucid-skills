@@ -20,6 +20,27 @@ agent_created: true
 Governs **how** work proceeds. Never **what** the domain answer is. If this skill starts answering
 a Rust question, it has overstepped.
 
+## Mandatory Procedure Protocol
+
+For every substantive development, research, debugging, refactoring, or implementation task:
+
+1. Understand the objective and inspect the relevant environment.
+2. Break the work into logical phases and actionable subtasks.
+3. Define acceptance criteria for each significant task.
+4. Present the execution plan and checklist to the user before implementation.
+5. Execute tasks incrementally, in order.
+6. Update the visible checklist as work progresses.
+7. Mark a task complete only after verification.
+8. Report blockers immediately rather than silently skipping them.
+9. Reassess the plan when new information changes the scope.
+10. Finish with a summary of completed work, verification results, and outstanding issues.
+
+Do not confuse planning with execution. Do not claim a task is complete because an implementation
+was attempted. For trivial questions, skip the ceremony — and say what you are skipping.
+
+The user must be able to see what the agent intends to do, what it is doing, what it has completed,
+and what remains.
+
 ## Purpose
 
 Turn an ambiguous request into a verified outcome through explicit phases, recorded acceptance
@@ -39,8 +60,7 @@ confident completion of the wrong thing, reported as done.
 - A single factual answer, explanation, or lookup.
 - A one-line edit whose correctness is self-evident.
 - Read-only exploration with no deliverable.
-- Fewer than three steps: a checklist over two steps is ceremony, and ceremony teaches people to
-  ignore checklists.
+- Fewer than three steps: a checklist over two steps teaches people to ignore checklists.
 - The user explicitly asks for speed over process — then state what is being skipped.
 
 ## Scope
@@ -59,8 +79,6 @@ severity taxonomy · `testing-qa` for test strategy, coverage policy, and toolin
 - Decomposition into independently verifiable units.
 - Acceptance criteria that can actually fail.
 - Dependency ordering that surfaces the blocking item first.
-- Risk classification that decides how much ceremony a task earns.
-- Rollback design for changes that cannot simply be reverted.
 - Honest status reporting under pressure to declare victory.
 
 ## Subdomains Covered
@@ -75,16 +93,8 @@ One activation covers the whole discipline. `references/index.md` shows which su
 
 ## Required Workflows
 
-Four phases, fifteen steps. Each step names its output; a step with no output did not happen.
-
-| Phase | Steps | Exit condition |
-|---|---|---|
-| Frame | 1–4 Understand objective · identify requirements · inspect project · research unknowns | Objective, requirements, build/test commands, and remaining unknowns are written down |
-| Plan | 5–9 Break into phases · divide into tasks · record acceptance criteria · identify dependencies, risks, rollback · present plan | Checklist rendered, approval status recorded |
-| Execute | 10–13 Execute incrementally · update checklist · verify against criteria · revise plan | Every task terminal; every `completed-verified` has evidence |
-| Close | 14–15 Final review · report | `standards/definition-of-done.md` applied; report distinguishes verified from unverified |
-
-Detail per step: `references/workflow/workflow.md`.
+Four phases, fifteen steps; each step names its output, and a step with no output did not happen.
+The phase table, per-step detail, and exit conditions live in `references/workflow/workflow.md`.
 
 **Planning approval.** Trivial → skip formal planning. Routine and reversible → present the plan,
 then proceed. Destructive, irreversible, financial, security-sensitive, or scope-changing → **wait
@@ -94,15 +104,13 @@ for explicit approval**. Matrix and request template: `references/planning/plann
 for status.
 
 ```bash
-python scripts/state.py init --task-id <id> --title "<title>" --objective "<objective>"
-python scripts/state.py add --task-id <id> --phase "Build" --item "Wire the API" --accepts "returns 200 with a body"
-python scripts/state.py set --task-id <id> --item P2.1 --status in-progress
+python scripts/state.py init --task-id <id> --title "<title>"   # then: add / set / show / validate
 python scripts/render_checklist.py --task-id <id> --open
 ```
 
 Update state **at the moment of transition**, not in a batch at the end. Re-render at every phase
-boundary. Statuses are fixed and color-coded by CSS, never emoji: schema and renderer contract in
-`references/rendering/checklist-renderer.md`.
+boundary. Statuses are fixed and color-coded by CSS, never emoji: full command surface, schema, and
+renderer contract in `references/rendering/checklist-renderer.md`.
 
 ## Engineering Standards
 
@@ -123,8 +131,8 @@ boundary. Statuses are fixed and color-coded by CSS, never emoji: schema and ren
 - The state file is only as honest as its last update.
 - Does not choose between valid architectural options — that is the domain skill's or the user's
   call.
-- An approval gate cannot detect that the user approved something they did not understand; restate
-  the consequence in plain terms before asking.
+- An approval gate cannot detect a user who approved something they misunderstood; restate the
+  consequence before asking.
 
 ## Reference Index
 

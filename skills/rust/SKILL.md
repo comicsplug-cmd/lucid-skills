@@ -57,11 +57,8 @@ coverage policy · `cybersecurity` for trust boundaries and threat models ·
 
 - Ownership as modelling: if a value cannot be aliased, say so in the type.
 - Newtypes and typestate to make illegal states unrepresentable.
-- `?` and `From` for error plumbing that does not lose context.
-- `Send`/`Sync` bounds and what they actually forbid.
 - Cancellation safety: which futures are safe to drop at an `.await`.
-- Iterator chains versus indexed loops, and when the loop is clearer.
-- Measurement before optimization: `criterion`, `perf`, allocation counts.
+- Measurement before optimisation: `criterion`, `perf`, allocation counts.
 
 ## Subdomains Covered
 
@@ -87,7 +84,7 @@ One activation covers the whole discipline. `references/index.md` shows which su
 3. **Make invalid states unrepresentable.** Replace `Option` triples with an enum; replace a `bool`
    parameter with two functions or a two-variant enum.
 4. **For async, decide the runtime and the cancellation story** before writing the handler. Detail:
-   `references/async/async-and-services.md`.
+   `references/async/async-model-and-cancellation.md`.
 5. **Start concrete, abstract on the third use.** A trait with one implementation is a guess. Generic
    parameters are a compile-time and readability cost paid for a flexibility that may never be used.
 6. **For `unsafe`, write the safety contract first.** The `// SAFETY:` comment states the invariant
@@ -124,12 +121,18 @@ One activation covers the whole discipline. `references/index.md` shows which su
 
 ## Reference Index
 
-See `references/index.md` for the per-subdomain map.
+See `references/index.md` for the file-level map and token costs.
 
-| File | Use when | ~Tokens |
-|---|---|---|
-| `references/ownership/ownership-and-errors.md` | Ownership friction or error design | 800 |
-| `references/async/async-and-services.md` | Async service work | 850 |
+| Subdomain | Load |
+|---|---|
+| ownership, lifetimes, traits, generics, errors | `references/language/` |
+| async model, cancellation | `references/async/` |
+| runtime, tasks, channels, time | `references/tokio/` |
+| handlers, extractors, middleware | `references/axum/` |
+| queries, pool, transactions, migrations | `references/sqlx/` |
+| unsafe, FFI, dependency surface | `references/security/` |
+| test layout, builders, property tests | `references/testing/` |
+| benchmarks, allocation, profiling | `references/performance/` |
 
 ## Verification of Current Info
 

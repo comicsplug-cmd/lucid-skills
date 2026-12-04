@@ -269,6 +269,57 @@ class ChecklistTestCase(unittest.TestCase):
         self.render()
         self.assertIn("1/6 verified", self.read_html())
 
+    # -- progress bar ---------------------------------------------------
+
+    def test_progress_bar_reports_verified_fraction(self) -> None:
+        self.seed()  # one verified of six
+        self.render()
+        html = self.read_html()
+        self.assertIn('class="progress"', html)
+        self.assertIn("1 / 6 tasks verified", html)
+        self.assertIn("width: 16.7%", html)
+
+    def test_progress_bar_is_accessible(self) -> None:
+        self.seed()
+        self.render()
+        html = self.read_html()
+        self.assertIn('role="progressbar"', html)
+        self.assertIn('aria-valuenow="1"', html)
+        self.assertIn('aria-valuemax="6"', html)
+
+    def test_progress_bar_counts_only_verified(self) -> None:
+        # Five more tasks exist but none are verified: the bar must stay where it was.
+        self.seed()
+        self.render()
+        html = self.read_html()
+        self.assertIn("1 / 6 tasks verified", html)
+        self.assertNotIn("width: 100.0%", html)
+
+    def test_progress_bar_handles_zero_tasks(self) -> None:
+        self.state("init", "--task-id", "empty", "--title", "Empty")
+        code, _, err = call(
+            RENDER, ["--dir", str(self.dir), "--task-id", "empty"]
+        )
+        self.assertEqual(code, 0, err)
+        html = self.read_html("empty")
+        self.assertIn("0 / 0 tasks verified", html)
+        self.assertIn("width: 0.0%", html)
+
+    def test_progress_bar_reaches_full_when_all_verified(self) -> None:
+        self.state("init", "--task-id", "one", "--title", "One")
+        self.state(
+            "add", "--task-id", "one", "--phase", "P", "--item", "only",
+            "--accepts", "it works",
+        )
+        self.state(
+            "set", "--task-id", "one", "--item", "P1.1",
+            "--status", "completed-verified", "--evidence", "ran it",
+        )
+        call(RENDER, ["--dir", str(self.dir), "--task-id", "one"])
+        html = self.read_html("one")
+        self.assertIn("1 / 1 tasks verified", html)
+        self.assertIn("width: 100.0%", html)
+
     # -- validation ----------------------------------------------------
 
     def test_validate_passes_on_seeded_state(self) -> None:
