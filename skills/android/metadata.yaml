@@ -1,0 +1,34 @@
+id: android
+name: android
+display_name: Android Engineering
+version: 0.1.0
+family: engineering
+platforms:
+- all
+depends_on: []
+referenced_by:
+- ui-design
+token_budget: 2000
+last_verified: 2026-12-03
+update_status: active
+generated: true
+sources:
+- type: internal
+  description: Repository standards and templates
+  path: standards/, templates/
+  license: MIT
+  last_checked: '2026-12-04'
+references:
+- path: references/compose/compose-and-state.md
+  tokens: 800
+- path: references/persistence/lifecycle-and-persistence.md
+  tokens: 800
+scripts: []
+tests: []
+maintenance:
+  mechanism: Re-verify citations and re-run tests when a cited standard or the platform
+    contract changes.
+  triggers:
+  - a cited standard changes
+  - a reference file is added or removed
+  - the platform contract in docs/platform-findings.md changes

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  :root {
+    --green: #22c55e;
+    --blue: #3b82f6;
+    --red: #ef4444;
+    --yellow: #eab308;
+    --purple: #a855f7;
+    --gray: #6b7280;
+  }
+  body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+  .task { padding: 12px; margin: 8px 0; border-left: 4px solid var(--gray); background: #f9fafb; }
+  .completed-verified { border-color: var(--green); background: #f0fdf4; }
+  .completed-pending { border-color: var(--blue); background: #eff6ff; }
+  .blocked { border-color: var(--red); background: #fef2f2; }
+  .in-progress { border-color: var(--yellow); background: #fefce8; }
+  .needs-input { border-color: var(--purple); background: #faf5ff; }
+  .not-started { border-color: var(--gray); background: #f9fafb; }
+  .status { font-weight: bold; text-transform: uppercase; font-size: 0.75em; letter-spacing: 0.05em; }
+  .completed-verified .status { color: var(--green); }
+  .completed-pending .status { color: var(--blue); }
+  .blocked .status { color: var(--red); }
+  .in-progress .status { color: var(--yellow); }
+  .needs-input .status { color: var(--purple); }
+  .not-started .status { color: var(--gray); }
+</style>
+</head>
+<body>
+  <h1>Execution Checklist</h1>
+  <div id="checklist">
+    <div class="task not-started">
+      <span class="status">Not Started</span>
+      <p>Example task</p>
+    </div>
+  </div>
+</body>
+</html>

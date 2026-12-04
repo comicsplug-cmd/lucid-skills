@@ -1,0 +1,37 @@
+id: database
+name: database
+display_name: Database Engineering
+version: 0.1.0
+family: engineering
+platforms:
+- all
+depends_on: []
+referenced_by:
+- ai-ml
+- backend
+- cybersecurity
+- rust
+token_budget: 2000
+last_verified: 2026-12-03
+update_status: active
+generated: true
+sources:
+- type: internal
+  description: Repository standards and templates
+  path: standards/, templates/
+  license: MIT
+  last_checked: '2026-12-04'
+references:
+- path: references/migrations/migrations-and-transactions.md
+  tokens: 800
+- path: references/schema/schema-and-indexing.md
+  tokens: 850
+scripts: []
+tests: []
+maintenance:
+  mechanism: Re-verify citations and re-run tests when a cited standard or the platform
+    contract changes.
+  triggers:
+  - a cited standard changes
+  - a reference file is added or removed
+  - the platform contract in docs/platform-findings.md changes

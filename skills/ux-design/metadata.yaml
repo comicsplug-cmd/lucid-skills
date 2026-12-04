@@ -1,0 +1,37 @@
+id: ux-design
+name: ux-design
+display_name: UX Design
+version: 0.1.0
+family: design
+platforms:
+- all
+depends_on:
+- branding
+referenced_by:
+- branding
+- product-design
+- ui-design
+token_budget: 2000
+last_verified: 2026-12-03
+update_status: active
+generated: true
+sources:
+- type: internal
+  description: Repository standards and templates
+  path: standards/, templates/
+  license: MIT
+  last_checked: '2026-12-04'
+references:
+- path: references/errors/errors-and-forms.md
+  tokens: 700
+- path: references/flows/flows-and-ia.md
+  tokens: 750
+scripts: []
+tests: []
+maintenance:
+  mechanism: Re-verify citations and re-run tests when a cited standard or the platform
+    contract changes.
+  triggers:
+  - a cited standard changes
+  - a reference file is added or removed
+  - the platform contract in docs/platform-findings.md changes

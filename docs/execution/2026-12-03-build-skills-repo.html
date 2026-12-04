@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Execution Checklist — Build the modular AI engineering skills repository</title>
+<style>
+  :root {
+    --green: #22c55e;
+    --blue: #3b82f6;
+    --red: #ef4444;
+    --yellow: #eab308;
+    --purple: #a855f7;
+    --gray: #6b7280;
+    --ink: #111827;
+    --muted: #4b5563;
+    --rule: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 800px;
+         margin: 2rem auto; padding: 0 1rem; color: var(--ink); line-height: 1.5; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 1.5rem; }
+  .meta code { background: #f3f4f6; padding: .1rem .3rem; border-radius: 3px; }
+  .phase-block { margin: 0 0 1.75rem; }
+  .phase-block h2 { font-size: .95rem; text-transform: uppercase; letter-spacing: .06em;
+                    color: var(--muted); border-bottom: 1px solid var(--rule);
+                    padding-bottom: .35rem; margin: 0 0 .75rem; display: flex;
+                    justify-content: space-between; gap: 1rem; }
+  .phase-count { font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .task { padding: 12px; margin: 8px 0; border-left: 4px solid var(--gray); background: #f9fafb; }
+  .completed-verified { border-color: var(--green); background: #f0fdf4; }
+  .completed-pending { border-color: var(--blue); background: #eff6ff; }
+  .blocked { border-color: var(--red); background: #fef2f2; }
+  .in-progress { border-color: var(--yellow); background: #fefce8; }
+  .needs-input { border-color: var(--purple); background: #faf5ff; }
+  .not-started { border-color: var(--gray); background: #f9fafb; }
+  .status { font-weight: bold; text-transform: uppercase; font-size: 0.75em; letter-spacing: 0.05em; }
+  .completed-verified .status { color: var(--green); }
+  .completed-pending .status { color: var(--blue); }
+  .blocked .status { color: var(--red); }
+  .in-progress .status { color: var(--yellow); }
+  .needs-input .status { color: var(--purple); }
+  .not-started .status { color: var(--gray); }
+  .task p { margin: .3rem 0 0; }
+  .task .accepts, .task .evidence { font-size: .82rem; color: var(--muted); }
+  .task .evidence { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+  .empty { color: var(--muted); font-style: italic; }
+
+  .task .status { color: var(--ink); }
+</style>
+</head>
+<body>
+<h1>Execution Checklist</h1>
+<p class="meta"><strong>Build the modular AI engineering skills repository</strong> · task <code>2026-12-03-build-skills-repo</code> · 13/13 verified · updated 2026-12-03T13:21:59+00:00</p>
+<p class="meta">Objective: A 17-skill repository with enforced budget, seams, and verification</p>
+<div id="checklist">
+  <section class="phase-block">
+    <h2>Frame<span class="phase-count">2/2 verified</span></h2>
+    <div class="task completed-verified">
+      <span class="status">Completed · Verified</span>
+      <p>Record platform capabilities</p>
+      <p class="accepts">Acceptance: six capabilities with evidence, one UNKNOWN</p>
+      <p class="evidence">Evidence: docs/platform-findings.md written before any architecture decision</p>
+    </div>
+    <div class="task completed-verified">
+      <span class="status">Completed · Verified</span>
+      <p>Normalize to the canonical templates</p>
+      <p class="accepts">Acceptance: families and frontmatter follow templates/SKILL.template.md</p>
+      <p class="evidence">Evidence: all 17 SKILL.md use id/name/display_name/version/family/platforms frontmatter</p>
+    </div>
+  </section>
+  <section class="phase-block">
+    <h2>Plan<span class="phase-count">2/2 verified</span></h2>
+    <div class="task completed-verified">
+      <span class="status">Completed · Verified</span>
+      <p>Define the nine seams</p>
+      <p class="accepts">Acceptance: nine boundary rules each with a worked example</p>
+      <p class="evidence">Evidence: docs/skill-boundaries.md: rules 1-9, precedence 1-7</p>
+    </div>
+    <div class="task completed-verified">
+      <span class="status">Completed · Verified</span>
+      <p>Define the compositions</p>
+      <p class="accepts">Acceptance: five scenarios each with a stated verification</p>
+      <p class="evidence">Evidence: docs/usage-examples.md: 5 scenarios, 18 integration tests pass</p>
+    </div>
+  </section>
+  <section class="phase-block">
+    <h2>Build<span class="phase-count">5/5 verified</span></h2>
+    <div class="task completed-verified">
+      <span class="status">Completed · Verified</span>
+      <p>procedure-engineering</p>
+      <p class="accepts">Acceptance: renderer emits six statuses, tests pass</p>
+      <p class="evidence">Evidence: 24 tests pass: six status classes, colors, no emoji, escaping, idempotence</p>
+    </div>
+    <div class="task completed-verified">
+      <span class="status">Completed · Verified</span>
+      <p>branding</p>
+      <p class="accepts">Acceptance: scaffold passes contrast for two different primaries</p>
+      <p class="evidence">Evidence: 33 tests pass: 2.28:1 and 17.15:1 anchors, coverage check, mid-tone darkening</p>
+    </div>
+    <div class="task completed-verified">
+      <span class="status">Completed · Verified</span>
+      <p>design skills</p>
+      <p class="accepts">Acceptance: three skills with the canonical twelve sections</p>
+      <p class="evidence">Evidence: ui-design 11 tests pass; ux-design and product-design validated structurally</p>
+    </div>
+    <div class="task completed-verified">
+      <span class="status">Completed · Verified</span>
+      <p>engineering skills</p>
+      <p class="accepts">Acceptance: eight skills, each under the 2000-token budget</p>
+      <p class="evidence">Evidence: largest is cybersecurity at 1692 tokens; all eight present</p>
+    </div>
+    <div class="task completed-verified">
+      <span class="status">Completed · Verified</span>
+      <p>quality skills</p>
+      <p class="accepts">Acceptance: four skills including a review-scope classifier</p>
+      <p class="evidence">Evidence: code-review 17 tests pass; all four validated structurally</p>
+    </div>
+  </section>
+  <section class="phase-block">
+    <h2>Verify<span class="phase-count">2/2 verified</span></h2>
+    <div class="task completed-verified">
+      <span class="status">Completed · Verified</span>
+      <p>Structural validation</p>
+      <p class="accepts">Acceptance: 10/10 checks pass over 17 skills</p>
+      <p class="evidence">Evidence: python tests/validate_system.py -&gt; 10/10, 0 failures, 222 code paths checked</p>
+    </div>
+    <div class="task completed-verified">
+      <span class="status">Completed · Verified</span>
+      <p>Full suite</p>
+      <p class="accepts">Acceptance: every stage passes</p>
+      <p class="evidence">Evidence: python tests/run_all.py -&gt; all 8 stages passed</p>
+    </div>
+  </section>
+  <section class="phase-block">
+    <h2>Close<span class="phase-count">2/2 verified</span></h2>
+    <div class="task completed-verified">
+      <span class="status">Completed · Verified</span>
+      <p>Docs, registry, and root files</p>
+      <p class="accepts">Acceptance: registry has 17 entries and links resolve</p>
+      <p class="evidence">Evidence: registry.yaml 17 entries; README, AGENTS, CONTRIBUTING, CHANGELOG present</p>
+    </div>
+    <div class="task completed-verified">
+      <span class="status">Completed · Verified</span>
+      <p>Report</p>
+      <p class="accepts">Acceptance: platform findings, tree, scenarios, validation, brand summary delivered</p>
+      <p class="evidence">Evidence: report distinguishes verified from unverified</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>

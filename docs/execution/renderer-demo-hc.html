@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Execution Checklist — Renderer demonstration — synthetic fixture, not a real task</title>
+<style>
+  :root {
+    --green: #22c55e;
+    --blue: #3b82f6;
+    --red: #ef4444;
+    --yellow: #eab308;
+    --purple: #a855f7;
+    --gray: #6b7280;
+    --ink: #111827;
+    --muted: #4b5563;
+    --rule: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 800px;
+         margin: 2rem auto; padding: 0 1rem; color: var(--ink); line-height: 1.5; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 1.5rem; }
+  .meta code { background: #f3f4f6; padding: .1rem .3rem; border-radius: 3px; }
+  .phase-block { margin: 0 0 1.75rem; }
+  .phase-block h2 { font-size: .95rem; text-transform: uppercase; letter-spacing: .06em;
+                    color: var(--muted); border-bottom: 1px solid var(--rule);
+                    padding-bottom: .35rem; margin: 0 0 .75rem; display: flex;
+                    justify-content: space-between; gap: 1rem; }
+  .phase-count { font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .task { padding: 12px; margin: 8px 0; border-left: 4px solid var(--gray); background: #f9fafb; }
+  .completed-verified { border-color: var(--green); background: #f0fdf4; }
+  .completed-pending { border-color: var(--blue); background: #eff6ff; }
+  .blocked { border-color: var(--red); background: #fef2f2; }
+  .in-progress { border-color: var(--yellow); background: #fefce8; }
+  .needs-input { border-color: var(--purple); background: #faf5ff; }
+  .not-started { border-color: var(--gray); background: #f9fafb; }
+  .status { font-weight: bold; text-transform: uppercase; font-size: 0.75em; letter-spacing: 0.05em; }
+  .completed-verified .status { color: var(--green); }
+  .completed-pending .status { color: var(--blue); }
+  .blocked .status { color: var(--red); }
+  .in-progress .status { color: var(--yellow); }
+  .needs-input .status { color: var(--purple); }
+  .not-started .status { color: var(--gray); }
+  .task p { margin: .3rem 0 0; }
+  .task .accepts, .task .evidence { font-size: .82rem; color: var(--muted); }
+  .task .evidence { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+  .empty { color: var(--muted); font-style: italic; }
+
+  .task .status { color: var(--ink); }
+</style>
+</head>
+<body>
+<h1>Execution Checklist</h1>
+<p class="meta"><strong>Renderer demonstration — synthetic fixture, not a real task</strong> · task <code>renderer-demo</code> · 1/6 verified · 1 pending verification · 1 blocked</p>
+<p class="meta">Objective: Show all six status classes and their colors in one render</p>
+<div id="checklist">
+  <section class="phase-block">
+    <h2>Fixture<span class="phase-count">1/6 verified</span></h2>
+    <div class="task completed-verified">
+      <span class="status">Completed · Verified</span>
+      <p>Record acceptance criteria</p>
+      <p class="accepts">Acceptance: five criteria written before implementation</p>
+      <p class="evidence">Evidence: state file has all five --accepts values</p>
+    </div>
+    <div class="task completed-pending">
+      <span class="status">Completed · Pending</span>
+      <p>Wire the settings form</p>
+      <p class="accepts">Acceptance: form submits and persists</p>
+    </div>
+    <div class="task in-progress">
+      <span class="status">In Progress</span>
+      <p>Add keyboard navigation</p>
+      <p class="accepts">Acceptance: tab order matches visual order</p>
+    </div>
+    <div class="task blocked">
+      <span class="status">Blocked</span>
+      <p>Apply the contrast fix</p>
+      <p class="accepts">Acceptance: all pairs pass 4.5:1</p>
+      <p class="evidence">Evidence: blocked on brand approval for the darker green</p>
+    </div>
+    <div class="task needs-input">
+      <span class="status">Needs Input</span>
+      <p>Choose the empty-state copy</p>
+      <p class="accepts">Acceptance: copy approved by owner</p>
+      <p class="evidence">Evidence: waiting on product owner</p>
+    </div>
+    <div class="task not-started">
+      <span class="status">Not Started</span>
+      <p>Screen-reader pass</p>
+      <p class="accepts">Acceptance: VoiceOver walkthrough of the primary flow</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>
