@@ -101,6 +101,24 @@ for the rules.
 
 ## Using it
 
+One line, from any machine with `python3` and `git`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/comicsplug-cmd/lucid-skills/main/install.sh | bash
+```
+
+It fetches a checkout, finds every harness on the machine, installs `chief-of-staff` first, then
+`current-affairs`, then the agents, and prints the one thing it cannot do for you — recording how the
+harness may summon an agent. No sudo, nothing written outside `$HOME`, safe to re-run.
+
+```bash
+./install.sh --platform workbuddy      # one harness
+./install.sh --dir /tmp/test --dry-run # verify without touching a harness
+./install.sh --force                   # overwrite existing skills
+```
+
+### The manual path
+
 Four steps, in this order. Each one gates the next — installing into a harness that cannot read
 `SKILL.md` directories is wasted work, and installing agents before the orchestrator leaves the
 registry pointing at nothing.
