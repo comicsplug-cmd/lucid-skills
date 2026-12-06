@@ -38,6 +38,7 @@ declared honestly:
 
 | Phase | Work | Exit criterion | State |
 |---|---|---|---|
+| **−1 · Platform** | `aiskill detect` | At least one harness with a readable skills directory | **done** |
 | **0 · Probe** | `aiskill doctor --set-mode` | Mode recorded; `spawn` verified by one experiment | **gate built**, `spawn` untested |
 | **1 · Schemas** | manifest, assignment, report, COS.md, proposal | A broken file fails `validate` | **done** |
 | **2 · CoS** | SKILL, charter, 7 protocols, 3 templates | CoS routes a 3-sentence request and writes no code | **done**, untested end-to-end |
@@ -45,6 +46,26 @@ declared honestly:
 | **4 · CA** | charter, 3 procedures, proposal/verdict | A proposal is accepted only by a verdict | **structure done**, never run |
 | **5 · Seam** | two-agent task across one contract | Contract row + one owner + ADR | **not started** |
 | **6 · Rollout** | remaining domains in waves | `validate --strict` green | **not started** |
+
+## Phase −1 — platform verification
+
+Before anything is installed, find out what is actually here. A harness that does not read `SKILL.md`
+from a directory cannot load this at all, and the failure is silent — the skills are simply never
+seen, so the system looks installed and does nothing.
+
+```bash
+aiskill detect              # harnesses present, and which can take this skill set
+aiskill install --platform <id> --dry-run
+aiskill install --platform <id>          # orchestrator, then currency, then agents
+```
+
+`detect` is filesystem-based: a harness is *present* if its config root exists, and *installable* if
+it has a `skills/` directory. It reports subagent support as `declared` or `unknown` — never a guess,
+because a wrong "yes" selects spawn mode and every delegation fails silently.
+
+Install order is not cosmetic. CoS first, because it is the entry point and its registry is what
+agents are routed from. Agents second. Installing agents alone produces a skill list with no
+orchestrator, so every request lands on one agent and the architecture looks pointless.
 
 ## Phase 0 — resolved as a permission gate
 

@@ -53,6 +53,35 @@ EXECUTION_MODES = {
     "handoff": "assignment file only — a runner or the user executes it; CoS does not",
 }
 
+# Harnesses this skill set can target. Detection is filesystem-based: a harness is
+# "present" if its config root exists. That is evidence it was used on this machine,
+# not proof that it is running now — which is why `detect` reports both.
+#
+#   skills      where it reads SKILL.md directories from
+#   subagents   "declared" if the vendor documents subagent support, "unknown" if not
+#               verifiable from disk. Never guess: a wrong "yes" here silently selects
+#               spawn mode and every delegation fails.
+PLATFORMS = {
+    "workbuddy": dict(root="~/.workbuddy", skills="~/.workbuddy/skills",
+                      cli="workbuddy", subagents="unknown"),
+    "codebuddy": dict(root="~/.codebuddy", skills="~/.codebuddy/skills",
+                      cli="codebuddy", subagents="unknown"),
+    "codex": dict(root="~/.codex", skills="~/.codex/skills",
+                  cli="codex", subagents="declared"),
+    "claude": dict(root="~/.claude", skills="~/.claude/skills",
+                   cli="claude", subagents="declared"),
+    "copilot": dict(root="~/.copilot", skills="~/.copilot/skills",
+                    cli="copilot", subagents="unknown"),
+    "gemini": dict(root="~/.gemini", skills="~/.gemini/skills",
+                   cli="gemini", subagents="unknown"),
+    "opencode": dict(root="~/.opencode", skills="~/.opencode/skills",
+                     cli="opencode", subagents="unknown"),
+    "agents": dict(root="~/.agents", skills="~/.agents/skills",
+                   cli=None, subagents="unknown"),
+    "hermes": dict(root="~/.hermes", skills="~/.hermes/skills",
+                   cli="hermes", subagents="unknown"),
+}
+
 
 def load_config():
     if not os.path.exists(CONFIG_PATH):
@@ -163,6 +192,123 @@ def grade(n):
 
 
 # ---------------------------------------------------------------- commands
+
+def cmd_detect(args):
+    """Step zero: what harnesses exist here, and can they run this skill set?"""
+    import shutil as _shutil
+
+    rows = []
+    for pid, spec in PLATFORMS.items():
+        root = os.path.expanduser(spec["root"])
+        skills = os.path.expanduser(spec["skills"])
+        present = os.path.isdir(root)
+        skills_ok = os.path.isdir(skills)
+        installed = 0
+        if skills_ok:
+            installed = len([d for d in os.listdir(skills)
+                             if os.path.isdir(os.path.join(skills, d))])
+        cli = _shutil.which(spec["cli"]) if spec["cli"] else None
+        rows.append({
+            "platform": pid,
+            "present": present,
+            "root": root,
+            "skills_dir": skills,
+            "skills_dir_exists": skills_ok,
+            "installed": installed,
+            "cli_on_path": bool(cli),
+            "cli_path": cli,
+            "subagents": spec["subagents"],
+            "can_install": present and skills_ok,
+        })
+
+    candidates = [r for r in rows if r["can_install"]]
+
+    if args.json:
+        print(json.dumps({"platforms": rows, "installable": [r["platform"] for r in candidates]},
+                         indent=2))
+        return 0 if candidates else 1
+
+    print(f"aiskill detect — {date.today().isoformat()}\n")
+    print(f"  {'platform':<12}{'state':<10}{'skills dir':<12}{'installed':>10}  subagents")
+    for r in sorted(rows, key=lambda x: (not x["present"], x["platform"])):
+        state = "present" if r["present"] else "absent"
+        sd = "yes" if r["skills_dir_exists"] else ("creatable" if r["present"] else "—")
+        print(f"  {r['platform']:<12}{state:<10}{sd:<12}{r['installed']:>10}  {r['subagents']}")
+
+    print()
+    if not candidates:
+        print("No harness with a skills directory was found.")
+        print("This skill set needs a harness that reads SKILL.md from a directory.")
+        print("Install or point one at ~/.<harness>/skills, then re-run detect.")
+        return 1
+
+    print(f"installable: {', '.join(r['platform'] for r in candidates)}\n")
+    print("  Subagent support is not detectable from disk. 'declared' means the vendor")
+    print("  documents it; 'unknown' means it must be tested with one experiment before")
+    print("  choosing spawn mode. Never assume it — a wrong yes makes every delegation fail.\n")
+    print("  Next:  aiskill install --platform <id> --dry-run")
+    return 0
+
+
+def cmd_install(args):
+    """Install the orchestrator first, then the agents. Order is deliberate."""
+    import shutil as _shutil
+
+    spec = PLATFORMS.get(args.platform)
+    if not spec:
+        print(f"unknown platform '{args.platform}'. known: {', '.join(PLATFORMS)}",
+              file=sys.stderr)
+        return 2
+
+    dest = os.path.expanduser(spec["skills"])
+    if not os.path.isdir(os.path.expanduser(spec["root"])):
+        print(f"platform '{args.platform}' is not present ({spec['root']})", file=sys.stderr)
+        return 2
+
+    skills = skill_dirs()
+    if not skills:
+        print("no skills to install", file=sys.stderr)
+        return 2
+
+    # Orchestrator first. The registry must exist before agents appear, and it mirrors
+    # the dependency: CoS is the entry point, the agents are what it routes to.
+    order = [s for s in (ORCHESTRATOR, "current-affairs") if s in skills]
+    order += [s for s in skills if s not in order]
+
+    if not args.dry_run:
+        os.makedirs(dest, exist_ok=True)
+
+    installed, skipped = [], []
+    for s in order:
+        src = os.path.join(SKILLS, s)
+        dst = os.path.join(dest, s)
+        if os.path.exists(dst) and not args.force:
+            skipped.append(s)
+            continue
+        if not args.dry_run:
+            _shutil.copytree(src, dst, dirs_exist_ok=True)
+        installed.append(s)
+
+    if args.json:
+        print(json.dumps({"platform": args.platform, "dest": dest, "dry_run": args.dry_run,
+                          "installed": installed, "skipped": skipped}, indent=2))
+        return 0
+
+    verb = "would install" if args.dry_run else "installed"
+    print(f"aiskill install → {args.platform} ({dest})\n")
+    for s in installed:
+        tag = "orchestrator" if s == ORCHESTRATOR else ("currency" if s == "current-affairs" else "agent")
+        print(f"  {verb:<15} {s:<28} {tag}")
+    if skipped:
+        print(f"\n  skipped (already present, use --force to overwrite): {', '.join(skipped)}")
+
+    if args.dry_run:
+        print("\n  dry run — nothing was written")
+    else:
+        print(f"\n  {len(installed)} installed. Next:")
+        print(f"    aiskill doctor --set-mode spawn|handoff|inline")
+    return 0
+
 
 def cmd_doctor(args):
     if getattr(args, "set_mode", None):
@@ -655,31 +801,45 @@ ul{{padding:0;margin:0}}
 def main(argv=None):
     p = argparse.ArgumentParser(prog="aiskill", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--json", action="store_true", help="machine-readable output")
+    # --json must work both before and after the subcommand, so every subparser
+    # inherits it rather than the top-level parser owning it exclusively.
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--json", action="store_true", default=argparse.SUPPRESS,
+                        help="machine-readable output")
+    p.add_argument("--json", action="store_true", help=argparse.SUPPRESS)
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    d = sub.add_parser("doctor", help="probe the environment")
+    sub.add_parser("detect", parents=[common],
+                   help="find harnesses on this system and check compatibility")
+
+    ins = sub.add_parser("install", parents=[common],
+                         help="install skills into a detected platform")
+    ins.add_argument("--platform", required=True, help="platform id from `detect`")
+    ins.add_argument("--dry-run", action="store_true", help="show what would be copied")
+    ins.add_argument("--force", action="store_true", help="overwrite existing skill dirs")
+
+    d = sub.add_parser("doctor", parents=[common], help="probe the environment")
     d.add_argument("--set-mode", choices=list(EXECUTION_MODES),
                    help="record how this harness may summon an agent")
 
-    v = sub.add_parser("validate", help="structural and budget checks")
+    v = sub.add_parser("validate", parents=[common], help="structural and budget checks")
     v.add_argument("--strict", action="store_true", help="warnings become errors")
 
-    sub.add_parser("registry", help="regenerate the router table")
-    sub.add_parser("budget", help="token cost per skill")
+    sub.add_parser("registry", parents=[common], help="regenerate the router table")
+    sub.add_parser("budget", parents=[common], help="token cost per skill")
 
-    s = sub.add_parser("stale", help="skills past their re-verification window")
+    s = sub.add_parser("stale", parents=[common], help="skills past their re-verification window")
     s.add_argument("--due", action="store_true", help="only those actually due")
 
-    sub.add_parser("deps", help="defers_to graph, cycles, orphans")
+    sub.add_parser("deps", parents=[common], help="defers_to graph, cycles, orphans")
 
-    st = sub.add_parser("state", help="read or set COS.md task status")
+    st = sub.add_parser("state", parents=[common], help="read or set COS.md task status")
     st.add_argument("action", choices=["show", "set"])
     st.add_argument("--cos", help="path to COS.md")
     st.add_argument("--task")
     st.add_argument("--status")
 
-    r = sub.add_parser("render", help="COS.md -> HTML checklist")
+    r = sub.add_parser("render", parents=[common], help="COS.md -> HTML checklist")
     r.add_argument("--cos", help="path to COS.md")
     r.add_argument("--out", help="output path")
     r.add_argument("--fragment", action="store_true", help="print HTML to stdout")
@@ -687,6 +847,8 @@ def main(argv=None):
 
     args = p.parse_args(argv)
     handler = {
+        "detect": cmd_detect,
+        "install": cmd_install,
         "doctor": cmd_doctor,
         "validate": cmd_validate,
         "registry": cmd_registry,

@@ -73,6 +73,20 @@ Adding a *language* is not adding an agent. It is a directory under
 └── pending/          current-affairs proposals awaiting a verdict
 ```
 
+## Installing
+
+Never install without detecting first, and never install agents before the orchestrator.
+
+```bash
+python3 tools/aiskill/aiskill.py detect                        # what is here, what can take this
+python3 tools/aiskill/aiskill.py install --platform <id> --dry-run
+python3 tools/aiskill/aiskill.py install --platform <id>
+```
+
+`install` copies `chief-of-staff`, then `current-affairs`, then the domains. If you install agents
+without CoS, every request lands on a single agent and the architecture is invisible. If you install
+into a harness with no readable `skills/` directory, nothing loads and the failure is silent.
+
 ## Progress rendering
 
 Projects are tracked in one file per project: `COS.md`. Render it, never hand-write HTML.

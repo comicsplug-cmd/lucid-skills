@@ -23,8 +23,13 @@ contract between a skill and its caller.
   supplies the contract table CoS coordinates around.
 - **`language-engineering`** — replaces the single-language `rust` skill. One discipline, per-language
   substrates under `references/languages/<lang>/`. Adding a language is now a directory, not an agent.
-- **`tools/aiskill`** — the execution layer: `doctor`, `validate`, `registry`, `budget`, `stale`,
-  `deps`, `state`, `render`. Stdlib-only with a bundled YAML subset parser.
+- **`tools/aiskill`** — the execution layer: `detect`, `install`, `doctor`, `validate`, `registry`,
+  `budget`, `stale`, `deps`, `state`, `render`. Stdlib-only with a bundled YAML subset parser.
+- **Platform verification before install.** `aiskill detect` scans for nine known harnesses and
+  reports which have a readable `skills/` directory. `aiskill install --platform <id>` copies
+  `chief-of-staff` first, then `current-affairs`, then the agents — installing into a harness that
+  cannot read `SKILL.md` directories fails silently, and installing agents before the orchestrator
+  leaves the registry pointing at nothing.
 - **`COS.md`** — one file per project holding the brief, checklist, contract table, decision log, and
   resume point. Seven statuses including `cancelled`; renderer produces an HTML dashboard.
 - **Permission gate** for summoning. Three modes — `spawn`, `handoff`, `inline` — recorded by

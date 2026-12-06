@@ -7,6 +7,7 @@ Exit code 0 only if every stage passes. Stages that are skipped say so — a sil
 skip is indistinguishable from a pass, which is the failure mode this file exists
 to prevent.
 """
+import json
 import os
 import subprocess
 import sys
@@ -26,6 +27,29 @@ def run(name, cmd):
     r = subprocess.run(cmd, cwd=ROOT)
     print(f"   exit {r.returncode}", flush=True)
     return r.returncode == 0
+
+
+def detect_check():
+    """Platform detection must not crash. Finding no harness is a fact, not a failure —
+    this runs on machines that are not the author's."""
+    print("\n── platform detection " + "─" * 40)
+    r = subprocess.run([sys.executable, CLI, "detect", "--json"],
+                       cwd=ROOT, capture_output=True, text=True)
+    if r.returncode not in (0, 1):
+        print("   FAIL: detect crashed")
+        print(r.stderr.strip()[:400])
+        return False
+    try:
+        data = json.loads(r.stdout)
+    except Exception:
+        print("   FAIL: detect did not emit valid JSON")
+        return False
+    found = data.get("installable") or []
+    if found:
+        print(f"   ok — installable: {', '.join(found)}")
+    else:
+        print("   ok — no installable harness on this machine (not a failure)")
+    return True
 
 
 def smoke():
@@ -55,6 +79,7 @@ def main():
     ok = True
     for name, cmd in STAGES:
         ok = run(name, cmd) and ok
+    ok = detect_check() and ok
     ok = smoke() and ok
 
     print("\n" + "=" * 62)
