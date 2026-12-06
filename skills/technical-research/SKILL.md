@@ -1,0 +1,46 @@
+---
+name: technical-research
+description: |
+  Search tool for Technical Research practice. MANDATORY: run FIRST for any Technical Research task, before writing
+  code or answering from memory. Trigger immediately for: verify a claim, is this still true, current version,
+  edition, EOL, two sources disagree, is this retracted, source quality, how confident, unknown. Do not trigger for:
+  writing the document, implementing the finding, opinions with no external fact at stake.
+---
+
+# Technical Research
+
+Search and retrieve the standard before you write the code or the answer, rather than
+improvising one from training data.
+
+## Primary workflow
+
+### 1. Search
+
+```sh
+lucid search "is this version current" --domain technical-research
+```
+
+Two to five words, naming the technique rather than the situation. The hits carry the guide in
+the id, so the search routes as well as retrieves.
+
+### 2. Retrieve
+
+```sh
+lucid retrieve technical-research/version-check#how-to
+```
+
+A section, not a whole guide — a tenth of the cost and usually the answer. Drop the `#section`
+to read the whole guide.
+
+### 3. Verify and apply
+
+Check the result against the source it cites before shipping. If the guide's `recheck_by` date
+has passed, treat the version-specific claim as unconfirmed.
+
+## Version notes
+
+Every claim here is about method, which drifts slowly. The one fact worth dating: ICMJE recommendations are revised each January (2026 at the time of writing), and Crossref has hosted the Retraction Watch data openly since 2023-09-12.
+
+## Boundaries
+
+Out of scope here: structuring the resulting document is `technical-documentation`; bulk extraction from many pages is `web-scraper`; reference formatting is the citation-manager skill.

@@ -26,6 +26,7 @@ Each is its own skill. Pick by the capability the task needs, not by the technol
 | `qa-testing` | flaky, integration, strategy, test doubles, unit tests |
 | `security` | authentication, authorization, dependency risk, input validation, secrets, threat modelling |
 | `technical-documentation` | forms, maintenance, reference, structure, style |
+| `technical-research` | citation, source triage, triangulation, uncertainty, version check |
 | `web` | accessibility, hydration, performance, rendering strategy, state and data |
 
 ## Other skills
@@ -56,8 +57,7 @@ Each is its own skill. Pick by the capability the task needs, not by the technol
 2. Activate a secondary skill only if it changes the output. Maximum three.
 3. Two candidates: pick the one whose output the user would read.
 4. A named API or browser feature → `modern-web-guidance`, not `web`. The domain is the layer above.
-5. A question to answer → `deep-research` or `web-access`. An artifact to produce → a domain skill.
-   An external system to operate → the skill named for that system.
+5. Find something out → research group. Build something → build group. Operate a tool → tools group.
 6. Unclear which domain fits: ask one clarifying question rather than loading two.
 7. Inside a domain skill, load the smallest unit — a search hit and one section, not a guide.
 8. This page has no answers in it.

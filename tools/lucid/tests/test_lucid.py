@@ -79,6 +79,11 @@ QUERIES = [
     ("api reference every parameter default", "technical-documentation/reference"),
     ("docs navigation structure reader goal", "technical-documentation/structure"),
     ("documentation out of date examples", "technical-documentation/maintenance"),
+    ("is this source trustworthy before reading", "technical-research/source-triage"),
+    ("two sources disagree which is right", "technical-research/triangulation"),
+    ("is this version still current", "technical-research/version-check"),
+    ("how to cite a commit", "technical-research/citation"),
+    ("answer is unknown how confident", "technical-research/uncertainty"),
 ]
 
 failures: list[str] = []
