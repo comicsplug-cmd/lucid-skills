@@ -29,7 +29,7 @@ An unowned document is unmaintained by definition, however good it currently is.
 - Documentation lives in the repository, in the same review flow as code.
 - A change to behavior includes the documentation change, in the same commit.
 - A documentation-only change gets the same review, at a lighter weight.
-- Broken links fail the build (`tests/run_all.py` in this repository does exactly that).
+- Broken links fail the build (`aiskill validate` in the source repository does exactly that).
 
 Documentation in a separate wiki drifts within a quarter, because the code review that should have
 updated it never sees it.

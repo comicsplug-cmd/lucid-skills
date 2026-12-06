@@ -40,7 +40,7 @@ reading it. Background comes after the answer, not before.
 - Docs live beside the code they describe and change in the same commit.
 - A changelog entry is written for the reader, not the committer: what changed for *them*.
 - Broken relative links are a build failure, not a cosmetic issue. Enforced by
-  `tests/run_all.py`.
+  `aiskill validate`.
 
 ## 7. Comments versus documentation
 

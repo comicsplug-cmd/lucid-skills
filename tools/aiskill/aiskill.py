@@ -47,6 +47,9 @@ STALE_DAYS = 90
 # them and one writer owns them. `install` therefore has to ship them next to the
 # skills dir — otherwise every such citation is dead the moment a skill is copied
 # out of the repo, which is exactly how v1 rotted.
+#
+# `docs/` is handled separately: only the few files skills actually cite ship, not
+# the 224K tree with its archive/ and examples/.
 SHARED_DIRS = ["standards"]
 
 # Where the harness records how it may summon an agent. Per-user, because the answer
@@ -267,8 +270,10 @@ def cmd_install(args):
               file=sys.stderr)
         return 2
 
-    dest = os.path.expanduser(spec["skills"])
-    if not os.path.isdir(os.path.expanduser(spec["root"])):
+    dest = os.path.abspath(os.path.expanduser(args.dest)) if args.dest \
+        else os.path.expanduser(spec["skills"])
+    # --dest is how you verify an install without writing into a real harness.
+    if not args.dest and not os.path.isdir(os.path.expanduser(spec["root"])):
         print(f"platform '{args.platform}' is not present ({spec['root']})", file=sys.stderr)
         return 2
 
@@ -310,11 +315,44 @@ def cmd_install(args):
             _shutil.copytree(src, dst, dirs_exist_ok=True)
         shared.append(dst)
 
+    # Only the docs files that skills and standards actually cite, so an install
+    # does not drag the archive tree onto the platform.
+    sys.path.insert(0, HERE)
+    from package_plugin import SHIPPED_DOCS
+    docs_dst = os.path.join(bundle_root, "docs")
+    shipped_docs = []
+    for name in SHIPPED_DOCS:
+        src = os.path.join(ROOT, "docs", name)
+        if not os.path.isfile(src):
+            continue
+        if not args.dry_run:
+            os.makedirs(docs_dst, exist_ok=True)
+            _shutil.copy2(src, os.path.join(docs_dst, name))
+        shipped_docs.append(name)
+    if shipped_docs:
+        shared.append(docs_dst)
+
+    # An installed skill is consumed by tools that just open files, so the
+    # identifier form `standards/x.md` has to become a literal depth-relative path
+    # before it lands on the platform. Same rewrite the plugin build applies, so
+    # repo, plugin, and install all agree on what a citation means. Scoped to the
+    # trees this project owns — the platform root also holds the user's own files.
+    rewritten, dangling = 0, []
+    if not args.dry_run:
+        sys.path.insert(0, HERE)
+        from pathlib import Path as _Path
+        from package_plugin import rewrite_citations
+        n, dangling = rewrite_citations(
+            _Path(bundle_root), write=True,
+            subdirs=[_Path(dest)] + [_Path(p) for p in shared])
+        rewritten = n
+
     if args.json:
         print(json.dumps({"platform": args.platform, "dest": dest, "dry_run": args.dry_run,
                           "installed": installed, "skipped": skipped,
-                          "shared": shared}, indent=2))
-        return 0
+                          "shared": shared, "citations_rewritten": rewritten,
+                          "dangling": dangling}, indent=2))
+        return 1 if dangling else 0
 
     verb = "would install" if args.dry_run else "installed"
     print(f"aiskill install → {args.platform} ({dest})\n")
@@ -326,9 +364,23 @@ def cmd_install(args):
     if skipped:
         print(f"\n  skipped (already present, use --force to overwrite): {', '.join(skipped)}")
 
+    if dangling:
+        # A citation that resolves to nothing is a skill that silently skips a
+        # standard. Loud, and non-zero, or it is just a warning nobody reads.
+        print(f"\n  {len(dangling)} citation(s) resolve to nothing after install:", file=sys.stderr)
+        for item in dangling[:10]:
+            print(f"    {item}", file=sys.stderr)
+        if len(dangling) > 10:
+            print(f"    ... and {len(dangling) - 10} more", file=sys.stderr)
+        print("  the install is present but the affected standards will not be found",
+              file=sys.stderr)
+        return 1
+
     if args.dry_run:
         print("\n  dry run — nothing was written")
     else:
+        if rewritten:
+            print(f"\n  {rewritten} file(s) had citations rewritten to depth-relative form")
         print(f"\n  {len(installed)} installed. Next:")
         print(f"    aiskill doctor --set-mode spawn|handoff|inline")
     return 0
@@ -523,9 +575,20 @@ def cmd_validate(args):
                          (skill_root, "the skill root"),
                          (ROOT, "the bundle root")]
                 for m in re.finditer(
-                        r"`((?:standards|docs|templates|tests|tools|scripts|bin)"
+                        r"`((?:\.\./)*(?:standards|docs|templates|tests|tools|scripts|references)"
                         r"/[A-Za-z0-9_./-]+\.(?:md|py|sh|json))`", read(fp)):
                     cited = m.group(1)
+                    # An explicit ../ path is already a literal claim about its own
+                    # location, so it gets exactly one base: the file's directory.
+                    # Checking only the bare form is how a migrated index kept
+                    # pointing one level too deep and passed the build.
+                    if cited.startswith("../"):
+                        if not os.path.exists(os.path.join(dirpath, cited)):
+                            errors.append(
+                                f"{s}: dangling citation '{cited}' in "
+                                f"{os.path.relpath(fp, d)} — explicit relative path "
+                                f"does not resolve from the file's directory")
+                        continue
                     if any(os.path.exists(os.path.join(b, cited)) for b, _ in bases):
                         continue
                     errors.append(
@@ -847,6 +910,13 @@ def cmd_render(args):
             + "</li>"
         )
 
+    # Join only the parts that exist. A fixed template left a dangling " · " at the
+    # start of the meta line whenever the project had no objective recorded.
+    meta_parts = [p for p in (fm.get("objective", ""),
+                              f"phase {fm.get('phase')}" if fm.get("phase") else "",
+                              f"{done}/{total} verified") if p]
+    meta = " · ".join(meta_parts)
+
     html = f"""<!doctype html>
 <html><head><meta charset="utf-8"><title>{fm.get('project','COS')} — checklist</title>
 <style>
@@ -858,7 +928,7 @@ h1{{font-size:20px;font-weight:600;margin:0 0 4px}}
 ul{{padding:0;margin:0}}
 </style></head><body>
 <h1>{fm.get('project','project')}</h1>
-<div class="meta">{fm.get('objective','')} · phase {fm.get('phase','')} · {done}/{total} verified</div>
+<div class="meta">{meta}</div>
 <div class="bar"><div class="fill"></div></div>
 <ul>{''.join(rows)}</ul>
 </body></html>"""
@@ -895,6 +965,8 @@ def main(argv=None):
     ins.add_argument("--platform", required=True, help="platform id from `detect`")
     ins.add_argument("--dry-run", action="store_true", help="show what would be copied")
     ins.add_argument("--force", action="store_true", help="overwrite existing skill dirs")
+    ins.add_argument("--dest", help="override the skills dir (verify an install without "
+                   "touching a real harness)")
 
     d = sub.add_parser("doctor", parents=[common], help="probe the environment")
     d.add_argument("--set-mode", choices=list(EXECUTION_MODES),

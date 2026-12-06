@@ -84,7 +84,7 @@ One activation covers the whole discipline. `references/index.md` shows which su
 3. **Make invalid states unrepresentable.** Replace `Option` triples with an enum; replace a `bool`
    parameter with two functions or a two-variant enum.
 4. **For async, decide the runtime and the cancellation story** before writing the handler. Detail:
-   `references/async/async-model-and-cancellation.md`.
+   `async/async-model-and-cancellation.md`.
 5. **Start concrete, abstract on the third use.** A trait with one implementation is a guess. Generic
    parameters are a compile-time and readability cost paid for a flexibility that may never be used.
 6. **For `unsafe`, write the safety contract first.** The `// SAFETY:` comment states the invariant
@@ -125,14 +125,14 @@ See `references/index.md` for the file-level map and token costs.
 
 | Subdomain | Load |
 |---|---|
-| ownership, lifetimes, traits, generics, errors | `references/language/` |
-| async model, cancellation | `references/async/` |
-| runtime, tasks, channels, time | `references/tokio/` |
-| handlers, extractors, middleware | `references/axum/` |
-| queries, pool, transactions, migrations | `references/sqlx/` |
-| unsafe, FFI, dependency surface | `references/security/` |
-| test layout, builders, property tests | `references/testing/` |
-| benchmarks, allocation, profiling | `references/performance/` |
+| ownership, lifetimes, traits, generics, errors | `language/` |
+| async model, cancellation | `async/` |
+| runtime, tasks, channels, time | `tokio/` |
+| handlers, extractors, middleware | `axum/` |
+| queries, pool, transactions, migrations | `sqlx/` |
+| unsafe, FFI, dependency surface | `security/` |
+| test layout, builders, property tests | `testing/` |
+| benchmarks, allocation, profiling | `performance/` |
 
 ## Verification of Current Info
 

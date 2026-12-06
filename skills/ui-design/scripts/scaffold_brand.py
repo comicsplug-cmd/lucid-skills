@@ -31,7 +31,10 @@ from colorlib import (  # noqa: E402
     readable_on,
 )
 
-TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
+# Templates live under templates/brand/, next to this skill — not at templates/ root.
+# Dropping the `brand/` segment made every template lookup miss, so the scaffold
+# silently emitted tokens.json and no guidelines/voice files, and the suite failed.
+TEMPLATES = Path(__file__).resolve().parent.parent / "templates" / "brand"
 
 NEUTRAL_RAMP = {
     "50": "#f9fafb",

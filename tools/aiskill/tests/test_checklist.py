@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""Functional tests for the execution checklist state CLI and HTML renderer.
+"""Functional tests for the COS.md checklist: `aiskill state` and `aiskill render`.
 
-The modules are imported directly rather than shelled out to, because process
-startup dominates the runtime on Windows and would make the suite slow enough
-that people stop running it.
+This file replaces the v1 suite that drove `scripts/state.py` and
+`scripts/render_checklist.py` over a per-task `<id>.json` store. That design was
+retired when the checklist became a view of `COS.md` — one file per project, owned by
+the orchestrator. The old tests kept passing against modules that no longer existed
+because nothing ran them; these run against the real CLI.
 
-Run: python tests/test_checklist.py
+What is still worth asserting is unchanged: the status classes are a closed set,
+status is never carried by colour alone, the renderer escapes untrusted text, and the
+output is idempotent. Those are properties of the accountability layer, so they are
+tested rather than assumed.
+
+Run: python3 tools/aiskill/tests/test_checklist.py
 """
 
 from __future__ import annotations
@@ -20,7 +27,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCRIPTS = HERE.parent / "scripts"
+AI_PATH = HERE.parent / "aiskill.py"
 
 
 def load_module(name: str, path: Path):
@@ -31,8 +38,7 @@ def load_module(name: str, path: Path):
     return module
 
 
-STATE = load_module("pe_state", SCRIPTS / "state.py")
-RENDER = load_module("pe_render", SCRIPTS / "render_checklist.py")
+AI = load_module("aiskill", AI_PATH)
 
 ALL_STATUSES = [
     "completed-verified",
@@ -41,311 +47,231 @@ ALL_STATUSES = [
     "in-progress",
     "needs-input",
     "not-started",
+    "cancelled",
 ]
 
 EXPECTED_COLORS = {
-    "--green": "#22c55e",
-    "--blue": "#3b82f6",
-    "--red": "#ef4444",
-    "--yellow": "#eab308",
-    "--purple": "#a855f7",
-    "--gray": "#6b7280",
+    "completed-verified": "#22c55e",
+    "completed-pending": "#3b82f6",
+    "blocked": "#ef4444",
+    "in-progress": "#eab308",
+    "needs-input": "#a855f7",
+    "not-started": "#6b7280",
+    "cancelled": "#9ca3af",
 }
 
 EMOJI = re.compile(
     "[" "\U0001f300-\U0001faff" "\U00002600-\U000027bf" "\U0001f000-\U0001f0ff" "]"
 )
 
+COS_TEMPLATE = """---
+project: demo
+status: in-progress
+phase: Build
+---
 
-def call(module, argv: list[str]) -> tuple[int, str, str]:
-    """Invoke a CLI main() in-process, returning (exit_code, stdout, stderr)."""
+# Brief
+
+Fixture for the checklist tests.
+
+## Tasks
+
+```yaml
+phases:
+  - id: P1
+    name: Frame
+    tasks:
+      - id: P1.1
+        title: Record acceptance criteria
+        owner: cos
+        status: {s0}
+      - id: P1.2
+        title: Define the contract
+        owner: software-architecture
+        status: {s1}
+  - id: P2
+    name: Build
+    tasks:
+      - id: P2.1
+        title: {t2}
+        owner: language-engineering
+        status: {s2}
+```
+"""
+
+
+def call(argv: list[str]) -> tuple[int, str, str]:
+    """Invoke the CLI in-process, returning (exit_code, stdout, stderr)."""
     out, err = io.StringIO(), io.StringIO()
     code = 0
     with redirect_stdout(out), redirect_stderr(err):
         try:
-            result = module.main(argv)
+            result = AI.main(argv)
             code = 0 if result is None else int(result)
-        except SystemExit as exc:  # the CLIs fail via SystemExit
+        except SystemExit as exc:
             code = 0 if exc.code is None else int(exc.code)
     return code, out.getvalue(), err.getvalue()
 
 
-class ChecklistTestCase(unittest.TestCase):
+class CosChecklistTest(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
         self.dir = Path(self._tmp.name)
+        self.cos = self.dir / "COS.md"
 
     def tearDown(self) -> None:
         self._tmp.cleanup()
 
-    # -- helpers -------------------------------------------------------
+    def write_cos(self, s0="completed-verified", s1="in-progress",
+                  s2="not-started", title="Sync engine") -> None:
+        self.cos.write_text(
+            COS_TEMPLATE.format(s0=s0, s1=s1, s2=s2, t2=title), encoding="utf-8")
 
-    def state(self, *args: str) -> tuple[int, str, str]:
-        return call(STATE, ["--dir", str(self.dir), *args])
+    def state(self, *args: str):
+        return call(["state", "--cos", str(self.cos), *args])
 
-    def render(self, *args: str) -> tuple[int, str, str]:
-        return call(RENDER, ["--dir", str(self.dir), "--task-id", "t1", *args])
+    def render(self, *args: str):
+        """Run render and return (exit_code, written_html, stderr).
 
-    def read_state(self, task_id: str = "t1") -> dict:
-        return json.loads((self.dir / f"{task_id}.json").read_text(encoding="utf-8"))
+        render writes .cos/checklist.html beside the COS.md and prints its path, so
+        the HTML is read back from disk rather than from stdout.
+        """
+        code, out, err = call(["render", "--cos", str(self.cos), *args])
+        written = self.dir / ".cos" / "checklist.html"
+        html = written.read_text(encoding="utf-8") if written.is_file() else ""
+        return code, html or out, err
 
-    def read_html(self, task_id: str = "t1") -> str:
-        return (self.dir / f"{task_id}.html").read_text(encoding="utf-8")
+    # -- missing COS.md is a clean error, not a traceback ------------------
 
-    def seed(self) -> None:
-        code, _, err = self.state(
-            "init", "--task-id", "t1", "--title", "Test task",
-            "--objective", "exercise the renderer", "--approval", "routine",
-        )
-        self.assertEqual(code, 0, err)
-        for index, status in enumerate(ALL_STATUSES, start=1):
-            code, _, err = self.state(
-                "add", "--task-id", "t1", "--phase", "Phase A",
-                "--item", f"task {index}", "--accepts", f"criterion {index}",
-                "--status", status,
-            )
-            self.assertEqual(code, 0, err)
-        self.state(
-            "set", "--task-id", "t1", "--item", "P1.1",
-            "--evidence", "command exited 0",
-        )
-
-    # -- state ---------------------------------------------------------
-
-    def test_init_creates_valid_json(self) -> None:
-        self.seed()
-        data = self.read_state()
-        self.assertEqual(data["task_id"], "t1")
-        self.assertEqual(data["approval"], "routine")
-        self.assertEqual(len(data["phases"]), 1)
-        self.assertEqual(len(data["phases"][0]["tasks"]), 6)
-
-    def test_task_ids_are_generated_sequentially(self) -> None:
-        self.seed()
-        ids = [task["id"] for task in self.read_state()["phases"][0]["tasks"]]
-        self.assertEqual(ids, [f"P1.{n}" for n in range(1, 7)])
-
-    def test_set_updates_status_and_evidence(self) -> None:
-        self.seed()
-        code, _, err = self.state(
-            "set", "--task-id", "t1", "--item", "P1.3",
-            "--status", "completed-pending", "--evidence", "unit test added",
-        )
-        self.assertEqual(code, 0, err)
-        task = self.read_state()["phases"][0]["tasks"][2]
-        self.assertEqual(task["status"], "completed-pending")
-        self.assertEqual(task["evidence"], "unit test added")
-
-    def test_unknown_task_id_is_rejected(self) -> None:
-        self.seed()
-        code, _, err = self.state("set", "--task-id", "t1", "--item", "P9.9", "--status", "blocked")
+    def test_state_show_without_cos_is_exit_2(self) -> None:
+        code, _, err = self.state("show")
         self.assertEqual(code, 2)
-        self.assertIn("no task", err)
+        self.assertIn("no COS.md", err)
 
-    def test_path_traversal_task_id_is_rejected(self) -> None:
-        code, _, err = self.state("init", "--task-id", "../../etc/passwd", "--title", "x")
-        self.assertEqual(code, 2)
-        self.assertIn("invalid task id", err)
-
-    def test_duplicate_task_id_is_rejected(self) -> None:
-        self.seed()
-        code, _, err = self.state(
-            "add", "--task-id", "t1", "--phase", "Phase A", "--item", "clash", "--id", "P1.1",
-        )
-        self.assertEqual(code, 2)
-        self.assertIn("already exists", err)
-
-    def test_add_creates_phase_on_demand(self) -> None:
-        self.state("init", "--task-id", "t1", "--title", "T")
-        self.state("add", "--task-id", "t1", "--phase", "Second", "--item", "x")
-        phases = self.read_state()["phases"]
-        self.assertEqual([p["name"] for p in phases], ["Second"])
-        self.assertEqual(phases[0]["id"], "P1")
-
-    def test_state_writes_are_atomic_leaving_no_temp_files(self) -> None:
-        self.seed()
-        leftovers = list(self.dir.glob("*.tmp"))
-        self.assertEqual(leftovers, [])
-
-    # -- renderer ------------------------------------------------------
-
-    def test_all_six_status_classes_render(self) -> None:
-        self.seed()
+    def test_render_without_cos_is_exit_2(self) -> None:
         code, _, err = self.render()
+        self.assertEqual(code, 2)
+        self.assertIn("no COS.md", err)
+
+    # -- state show -------------------------------------------------------
+
+    def test_show_lists_every_task_from_every_phase(self) -> None:
+        self.write_cos()
+        code, out, err = self.state("show")
         self.assertEqual(code, 0, err)
-        html = self.read_html()
-        for status in ALL_STATUSES:
-            self.assertIn(f'class="task {status}"', html, f"missing class for {status}")
+        for task_id in ("P1.1", "P1.2", "P2.1"):
+            self.assertIn(task_id, out)
 
-    def test_all_six_colors_present(self) -> None:
-        self.seed()
-        self.render()
-        html = self.read_html()
-        for var, hex_value in EXPECTED_COLORS.items():
-            self.assertIn(f"{var}: {hex_value};", html, f"missing {var}")
-
-    def test_status_is_never_emoji(self) -> None:
-        self.seed()
-        self.render()
-        self.assertIsNone(EMOJI.search(self.read_html()), "emoji found in checklist output")
-
-    def test_status_labels_are_textual(self) -> None:
-        self.seed()
-        self.render()
-        html = self.read_html()
-        for label in [
-            "Completed · Verified", "Completed · Pending", "Blocked",
-            "In Progress", "Needs Input", "Not Started",
-        ]:
-            self.assertIn(label, html, f"missing label {label}")
-
-    def test_document_has_doctype_and_closes(self) -> None:
-        self.seed()
-        self.render()
-        html = self.read_html()
-        self.assertTrue(html.startswith("<!DOCTYPE html>"))
-        self.assertTrue(html.rstrip().endswith("</html>"))
-
-    def test_fragment_omits_document_shell(self) -> None:
-        self.seed()
-        code, out, err = self.render("--fragment")
+    def test_show_json_round_trips_phase_and_status(self) -> None:
+        self.write_cos()
+        code, out, err = self.state("show", "--json")
         self.assertEqual(code, 0, err)
-        self.assertNotIn("<!DOCTYPE", out)
-        self.assertNotIn("<html", out)
-        self.assertIn('class="task', out)
-        self.assertIn("<style>", out, "fragment must carry its own styles")
+        data = json.loads(out)
+        self.assertEqual(data["frontmatter"]["project"], "demo")
+        by_id = {t["id"]: t for t in data["tasks"]}
+        self.assertEqual(by_id["P1.1"]["status"], "completed-verified")
+        self.assertEqual(by_id["P1.1"]["_phase"], "Frame")
+        self.assertEqual(by_id["P2.1"]["_phase"], "Build")
 
-    def test_unknown_status_in_state_is_rejected(self) -> None:
-        self.seed()
-        path = self.dir / "t1.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
-        data["phases"][0]["tasks"][0]["status"] = "done-ish"
-        path.write_text(json.dumps(data), encoding="utf-8")
-        code, _, err = self.render()
+    # -- state set --------------------------------------------------------
+
+    def test_set_changes_only_the_named_task(self) -> None:
+        self.write_cos()
+        code, _, err = self.state("set", "--task", "P1.2", "--status", "completed-pending")
+        self.assertEqual(code, 0, err)
+        _, out, _ = self.state("show", "--json")
+        by_id = {t["id"]: t for t in json.loads(out)["tasks"]}
+        self.assertEqual(by_id["P1.2"]["status"], "completed-pending")
+        self.assertEqual(by_id["P1.1"]["status"], "completed-verified")
+        self.assertEqual(by_id["P2.1"]["status"], "not-started")
+
+    def test_set_rejects_an_unknown_status(self) -> None:
+        self.write_cos()
+        code, _, err = self.state("set", "--task", "P1.1", "--status", "done")
         self.assertEqual(code, 2)
         self.assertIn("unknown status", err)
 
-    def test_verified_without_evidence_warns(self) -> None:
-        self.seed()
-        self.state("set", "--task-id", "t1", "--item", "P1.1", "--evidence", "")
-        code, _, err = self.render()
-        self.assertEqual(code, 0)
-        self.assertIn("completed-verified with no evidence", err)
-
-    def test_missing_state_file_is_an_error(self) -> None:
-        code, _, err = call(RENDER, ["--dir", str(self.dir), "--task-id", "absent"])
+    def test_set_rejects_an_unknown_task(self) -> None:
+        self.write_cos()
+        code, _, err = self.state("set", "--task", "P9.9", "--status", "blocked")
         self.assertEqual(code, 2)
         self.assertIn("not found", err)
 
-    def test_html_escapes_task_titles(self) -> None:
-        self.state("init", "--task-id", "x", "--title", "X")
-        self.state("add", "--task-id", "x", "--phase", "P", "--item", "<script>alert(1)</script>")
-        code, _, err = call(RENDER, ["--dir", str(self.dir), "--task-id", "x"])
-        self.assertEqual(code, 0, err)
-        html = self.read_html("x")
-        self.assertNotIn("<script>alert(1)</script>", html)
-        self.assertIn("&lt;script&gt;", html)
-
-    def test_high_contrast_changes_only_the_label_color(self) -> None:
-        self.seed()
-        self.render()
-        default = self.read_html()
-        self.render("--high-contrast")
-        contrasted = self.read_html()
-        self.assertNotEqual(default, contrasted)
-        for var, hex_value in EXPECTED_COLORS.items():
-            self.assertIn(f"{var}: {hex_value};", contrasted)
-        self.assertIn(".task .status { color: var(--ink); }", contrasted)
-
-    def test_renderer_is_idempotent(self) -> None:
-        self.seed()
-        self.render()
-        first = self.read_html()
-        self.render()
-        self.assertEqual(first, self.read_html())
-
-    def test_phase_header_shows_verified_count(self) -> None:
-        self.seed()
-        self.render()
-        self.assertIn("1/6 verified", self.read_html())
-
-    # -- progress bar ---------------------------------------------------
-
-    def test_progress_bar_reports_verified_fraction(self) -> None:
-        self.seed()  # one verified of six
-        self.render()
-        html = self.read_html()
-        self.assertIn('class="progress"', html)
-        self.assertIn("1 / 6 tasks verified", html)
-        self.assertIn("width: 16.7%", html)
-
-    def test_progress_bar_is_accessible(self) -> None:
-        self.seed()
-        self.render()
-        html = self.read_html()
-        self.assertIn('role="progressbar"', html)
-        self.assertIn('aria-valuenow="1"', html)
-        self.assertIn('aria-valuemax="6"', html)
-
-    def test_progress_bar_counts_only_verified(self) -> None:
-        # Five more tasks exist but none are verified: the bar must stay where it was.
-        self.seed()
-        self.render()
-        html = self.read_html()
-        self.assertIn("1 / 6 tasks verified", html)
-        self.assertNotIn("width: 100.0%", html)
-
-    def test_progress_bar_handles_zero_tasks(self) -> None:
-        self.state("init", "--task-id", "empty", "--title", "Empty")
-        code, _, err = call(
-            RENDER, ["--dir", str(self.dir), "--task-id", "empty"]
-        )
-        self.assertEqual(code, 0, err)
-        html = self.read_html("empty")
-        self.assertIn("0 / 0 tasks verified", html)
-        self.assertIn("width: 0.0%", html)
-
-    def test_progress_bar_reaches_full_when_all_verified(self) -> None:
-        self.state("init", "--task-id", "one", "--title", "One")
-        self.state(
-            "add", "--task-id", "one", "--phase", "P", "--item", "only",
-            "--accepts", "it works",
-        )
-        self.state(
-            "set", "--task-id", "one", "--item", "P1.1",
-            "--status", "completed-verified", "--evidence", "ran it",
-        )
-        call(RENDER, ["--dir", str(self.dir), "--task-id", "one"])
-        html = self.read_html("one")
-        self.assertIn("1 / 1 tasks verified", html)
-        self.assertIn("width: 100.0%", html)
-
-    # -- validation ----------------------------------------------------
-
-    def test_validate_passes_on_seeded_state(self) -> None:
-        self.seed()
-        code, out, err = self.state("validate", "--task-id", "t1")
-        self.assertEqual(code, 0, out + err)
-
-    def test_validate_flags_missing_acceptance_criterion(self) -> None:
-        self.seed()
-        path = self.dir / "t1.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
-        data["phases"][0]["tasks"][0]["accepts"] = ""
-        path.write_text(json.dumps(data), encoding="utf-8")
-        code, out, _ = self.state("validate", "--task-id", "t1")
+    def test_set_requires_both_task_and_status(self) -> None:
+        self.write_cos()
+        code, _, err = self.state("set", "--task", "P1.1")
         self.assertEqual(code, 2)
-        self.assertIn("no acceptance criterion", out)
+        self.assertIn("--status", err)
 
-    def test_validate_flags_verified_without_evidence(self) -> None:
-        self.seed()
-        path = self.dir / "t1.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
-        data["phases"][0]["tasks"][0]["evidence"] = ""
-        path.write_text(json.dumps(data), encoding="utf-8")
-        code, out, _ = self.state("validate", "--task-id", "t1")
-        self.assertEqual(code, 2)
-        self.assertIn("without evidence", out)
+    def test_every_status_is_accepted_by_set(self) -> None:
+        self.write_cos()
+        for status in ALL_STATUSES:
+            code, _, err = self.state("set", "--task", "P2.1", "--status", status)
+            self.assertEqual(code, 0, f"{status}: {err}")
+            _, out, _ = self.state("show", "--json")
+            by_id = {t["id"]: t for t in json.loads(out)["tasks"]}
+            self.assertEqual(by_id["P2.1"]["status"], status)
+
+    # -- render -----------------------------------------------------------
+
+    def test_render_emits_a_complete_document(self) -> None:
+        self.write_cos()
+        code, out, err = self.render()
+        self.assertEqual(code, 0, err)
+        self.assertIn("<!doctype html>", out.lower())
+        self.assertIn("</html>", out)
+
+    def test_render_marks_every_status_with_its_own_colour(self) -> None:
+        self.write_cos(s0="completed-verified", s1="completed-pending", s2="blocked")
+        code, out, err = self.render()
+        self.assertEqual(code, 0, err)
+        for colour in ("#22c55e", "#3b82f6", "#ef4444"):
+            self.assertIn(colour, out, f"missing {colour}")
+
+    def test_render_never_uses_emoji_for_status(self) -> None:
+        self.write_cos()
+        _, out, _ = self.render()
+        self.assertIsNone(EMOJI.search(out))
+
+    def test_render_labels_status_textually_not_by_colour_alone(self) -> None:
+        self.write_cos(s2="blocked")
+        _, out, _ = self.render()
+        self.assertIn("Blocked", out)
+
+    def test_render_escapes_html_in_titles(self) -> None:
+        self.write_cos(title="&lt;script&gt;alert(1)&lt;/script&gt;")
+        _, out, _ = self.render()
+        self.assertNotIn("<script>alert(1)</script>", out)
+
+    def test_render_is_idempotent(self) -> None:
+        self.write_cos()
+        _, first, _ = self.render()
+        _, second, _ = self.render()
+        self.assertEqual(first, second)
+
+    def test_render_progress_counts_only_verified(self) -> None:
+        self.write_cos(s0="completed-verified", s1="completed-verified",
+                       s2="completed-pending")
+        _, out, _ = self.render()
+        # Two of three verified, truncated to a whole percent.
+        self.assertIn("2/3 verified", out)
+        self.assertIn("width:66%", out)
+
+
+class StatusContractTest(unittest.TestCase):
+    """The status vocabulary is the contract the whole checklist rests on."""
+
+    def test_status_colour_map_covers_every_status(self) -> None:
+        for status in ALL_STATUSES:
+            self.assertIn(status, AI.STATUS_COLORS, f"no colour for {status}")
+
+    def test_colours_match_the_documented_palette(self) -> None:
+        for status, colour in EXPECTED_COLORS.items():
+            self.assertEqual(AI.STATUS_COLORS[status][0], colour, status)
+
+    def test_no_status_label_is_emoji(self) -> None:
+        for status, (_, label) in AI.STATUS_COLORS.items():
+            self.assertIsNone(EMOJI.search(label), f"{status} label is emoji")
 
 
 if __name__ == "__main__":

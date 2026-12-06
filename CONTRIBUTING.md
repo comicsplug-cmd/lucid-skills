@@ -11,8 +11,11 @@
 
 ### Budget
 
-`SKILL.md` must stay **≤ 2,000 tokens**. If it does not fit, the content belongs in `references/`.
-The test computes an estimate and fails the build above budget; do not tune the estimator to pass.
+`SKILL.md` must stay **≤ 2400 tokens**, estimated as **characters ÷ 4**. The unit is stated
+because an unstated unit is not a budget: v1 documented "2,000 tokens" while counting *words*,
+so its real ceiling drifted ~25% above the number it advertised. One number, one unit, one place
+— `TOKEN_BUDGET` in `tools/aiskill/aiskill.py`, enforced by `aiskill validate`. If content does
+not fit, it belongs in `references/`; do not tune the estimator to pass.
 
 ### No duplication
 

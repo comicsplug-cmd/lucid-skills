@@ -6,7 +6,7 @@ restated inside them. This is what keeps seventeen `SKILL.md` files from duplica
 ## Rule
 
 A skill may state a standard only as a **citation plus the one-line reason it matters in that
-domain**. The normative text lives in this directory. `tests/run_all.py` fails the build
+domain**. The normative text lives in this directory. `aiskill validate` fails the build
 when a `SKILL.md` copies a standard's normative paragraph verbatim.
 
 ## Index

@@ -20,7 +20,7 @@ was made before this file was written.
 | Multi-skill activation | **SUPPORTED (additive, not merged)** | The skill loader activates **one skill per invocation** and appends its body to the running context; several skills may be activated in sequence in one session. There is no platform-level merge or conflict resolution, so precedence between simultaneously active skills **must be declared by the skills themselves**. This repository therefore ships an explicit precedence order (`docs/skill-boundaries.md` §2). |
 | Nested reference loading | **SUPPORTED (lazy)** | Only `name` + `description` are always resident for every installed skill. A skill's `SKILL.md` body enters context on activation. Files under `references/` are **not** auto-injected; the agent reads them on demand. Confirmed by the three-level progressive-disclosure model documented in the built-in `skill-creator` skill and by direct observation of the injected skill inventory (metadata only). |
 | Script execution | **SUPPORTED (sandboxed by default)** | `Bash` and `PowerShell` tools execute bundled scripts. Execution is sandboxed; escaping the sandbox requires an explicit, user-approved escalation. Verified in this environment: `python --version` → 3.13.14, `pyyaml` 6.0.3 available. |
-| Context limits | **UNKNOWN** | No published per-skill or per-activation token ceiling was found in the public docs (`/docs/workbuddy/Overview`, `/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills` — the latter documents install/enable/scope only, not authoring limits). **Treated as unsupported/undefined**; this repository self-imposes the specification's 2,000-token `SKILL.md` budget and enforces it in `tests/run_all.py`. |
+| Context limits | **UNKNOWN** | No published per-skill or per-activation token ceiling was found in the public docs (`/docs/workbuddy/Overview`, `/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills` — the latter documents install/enable/scope only, not authoring limits). **Treated as unsupported/undefined**; this repository self-imposes a 2400-token (chars/4) `SKILL.md` budget and enforces it in `aiskill validate`. |
 | UI rendering surface | **SUPPORTED** | Two surfaces exist: (1) inline widget rendering of HTML/SVG fragments, (2) file preview panel for local `.html` files. This satisfies the checklist-renderer requirement — no fallback-to-local-file path is needed, though the renderer still writes a real `.html` artifact so progress survives across sessions. |
 
 ### Unsupported / unavailable
@@ -29,7 +29,7 @@ was made before this file was written.
 |---|---|---|
 | Declarative skill-level token budgeting by the platform | **UNKNOWN → treated unsupported** | Budget is enforced by repository tests, not the platform. |
 | Automatic dependency/ordering resolution between skills | **NOT SUPPORTED** | Dependencies are documented in each `metadata.yaml` (`requires`, `defers_to`) and resolved by instruction, not by the runtime. |
-| Auto-refresh of reference sources | **NOT SUPPORTED** | Maintenance is a manual, script-assisted procedure (`docs/skill-boundaries.md` §5, `scripts/check_sources.py`). |
+| Auto-refresh of reference sources | **NOT SUPPORTED** | Maintenance is a manual, script-assisted procedure (`docs/skill-boundaries.md` §5, `aiskill stale`). |
 
 ## 0.2 Mode Selection
 
@@ -62,7 +62,7 @@ disk. After removing the backticks around `select!`, the same skill loaded intac
    backticks, or rephrase.
 2. `references/` is **not** affected — those files are read directly rather than assembled by the
    loader, so `$1` and `query!` there stay accurate and are left alone.
-3. `tests/run_all.py` enforces rule 1 as a build failure (`SKILL.md inline code is
+3. `aiskill validate` enforces rule 1 as a build failure (`SKILL.md inline code is
    shell-safe`). Without it this defect is invisible: the skill loads, so nothing looks broken.
 
 This is the strongest argument in this repository for verifying loaded output rather than trusting a
@@ -75,7 +75,7 @@ successful load.
 2. **Activation is explicit and additive**, so each `SKILL.md` must open with activation
    triggers *and* non-triggers. A skill that fires when it should not pollutes context
    permanently for the rest of the session.
-3. **References are lazy**, so `references/index.md` is mandatory: it is the only map the agent
+3. **References are lazy**, so each skill's references index is mandatory: it is the only map the agent
    has to decide what to load. It must carry token estimates.
 4. **No platform conflict resolution**, so precedence is documented per skill and centrally.
 5. **HTML surface exists**, so the Procedure Engineering checklist renders in-conversation and
@@ -103,7 +103,7 @@ the capability table above.
 |---|---|---|
 | One activation = whole discipline | **SUPPORTED** — a `SKILL.md` body is loaded in full, so a longer index costs nothing at runtime | `## Subdomains Covered` in every `SKILL.md`; the discipline is declared, not dispatched |
 | Lazy loading **per subdomain** | **SUPPORTED** — references are read on demand, so a subdomain directory is loaded only when entered | `references/<subdomain>/<file>.md`; a flat file at the `references/` root fails the build |
-| 90-day staleness rule | **NOT SUPPORTED** — the platform has no staleness mechanism and will happily load a stale skill | Enforced by `scripts/check_sources.py` (non-zero exit) and stated inline in every `SKILL.md` |
+| 90-day staleness rule | **NOT SUPPORTED** — the platform has no staleness mechanism and will happily load a stale skill | Enforced by `aiskill stale` (non-zero exit) and stated inline in every `SKILL.md` |
 | Six-level precedence, no model-knowledge rank | **NOT SUPPORTED** — the platform does not merge skills or resolve conflicts | Declared per skill and centrally in `docs/skill-boundaries.md` §Precedence |
 
 The two "NOT SUPPORTED" rows are the same finding as §0.1's multi-skill row: the platform activates

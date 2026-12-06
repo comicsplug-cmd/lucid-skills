@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """Package the skills repository into a WorkBuddy plugin tree.
 
-The plugin is a **build artifact**, not a copy. Two things differ from the repository:
+The plugin is a **build artifact**, not a copy. Three things differ from the repository:
 
-1. `standards/` and `docs/` are shipped inside the plugin, because skills cite them and a
-   citation that resolves in the repository would dangle in the plugin.
-2. Citations are rewritten to depth-relative form (`../../standards/...`) so they resolve from
-   any skill's location inside the package.
+1. `standards/` and the shipped `docs/` are copied in, because skills cite them.
+2. Citations are rewritten to depth-relative form (`../../standards/...`) with the
+   correct number of `../` for each citing file, so they resolve from wherever that
+   file sits inside the package. The repository keeps the bare identifier form
+   (`standards/x.md`) because that is depth-invariant and readable; the package needs
+   literal paths because it is consumed by tools that just open files.
+3. Tests are not shipped — they reference repository-relative fixtures.
 
-Test suites are not shipped: they reference repository-relative fixtures and are development
-artifacts.
+The rewrite is verified, not assumed: every citation in the finished tree is resolved
+from its own file's directory, and the build fails if any misses.
 
 Usage:
-    python scripts/package_plugin.py --target <plugin-dir>
-    python scripts/package_plugin.py --target <plugin-dir> --check-only
+    python3 tools/aiskill/package_plugin.py --target <plugin-dir>
+    python3 tools/aiskill/package_plugin.py --target <plugin-dir> --check-only
 
 Exit codes: 0 ok, 1 dangling citation after packaging, 2 bad input.
 """
@@ -26,63 +29,108 @@ import shutil
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 SKILLS = ROOT / "skills"
 STANDARDS = ROOT / "standards"
 DOCS = ROOT / "docs"
 
 SHIPPED_DOCS = ("skill-boundaries.md", "usage-examples.md", "platform-findings.md")
-SKIP_DIRS = {"__pycache__", "tests", ".pytest_cache"}
+TOOLS = ROOT / "tools"
+SKIP_DIRS = {"__pycache__", ".pytest_cache"}
 SKIP_SUFFIXES = {".pyc", ".pyo"}
 
-CITATION = re.compile(r"`((?:\.\./)*(?:standards|docs)/[A-Za-z0-9._/-]+\.md)`")
+# Two bases need rewriting, because the package is consumed by tools that just open
+# files and those tools resolve against the citing file's directory only.
+#
+#   BUNDLE_CITATION  standards/x.md, docs/x.md   -> prefix back to the package root
+#   SKILL_CITATION   tests/x.py, scripts/x.py,
+#                    templates/x.md, references/x.md -> prefix back to the skill root
+#
+# Both are already-relative-safe: a path starting with `../` never matches, so the
+# rewrite is idempotent and re-running it changes nothing.
+BUNDLE_CITATION = re.compile(r"`((?:standards|docs)/[A-Za-z0-9._/-]+\.(?:md|json))`")
+SKILL_CITATION = re.compile(
+    r"`((?:templates|tests|scripts|references)/[A-Za-z0-9._/-]+\.(?:md|py|sh|json))`")
 
 
-def copy_tree(src: Path, dst: Path) -> int:
+def skill_root_of(md: Path) -> Path | None:
+    """Nearest ancestor directory containing SKILL.md, or None if outside a skill."""
+    for parent in md.parents:
+        if (parent / "SKILL.md").is_file():
+            return parent
+    return None
+
+
+def copy_tree(src: Path, dst: Path, skip_tests: bool = False) -> int:
+    """Copy a tree. `skip_tests` drops tests/ — used for the toolchain, whose tests
+    are repository-only, while skill tests ship because references cite them as the
+    evidence behind load-bearing claims."""
     if dst.exists():
         shutil.rmtree(dst)
-    shutil.copytree(
-        src,
-        dst,
-        ignore=shutil.ignore_patterns(*SKIP_DIRS, *[f"*{s}" for s in SKIP_SUFFIXES]),
-    )
+    patterns = list(SKIP_DIRS) + [f"*{s}" for s in SKIP_SUFFIXES]
+    if skip_tests:
+        patterns.append("tests")
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns(*patterns))
     return sum(1 for _ in dst.rglob("*") if _.is_file())
 
 
 def depth_prefix(file_path: Path, root: Path) -> str:
-    """Relative path from the file's directory back to the plugin root."""
+    """Relative path from the file's directory back to the package root."""
     rel = file_path.parent.resolve().relative_to(root.resolve())
     return "../" * len(rel.parts)
 
 
-def rewrite_citations(root: Path) -> tuple[int, list[str]]:
+def rewrite_citations(root: Path, write: bool = True,
+                      subdirs: list[Path] | None = None) -> tuple[int, list[str]]:
+    """Rewrite bundle-root citations to depth-relative ones under `root`.
+
+    `root` is the base that depth is measured against. `subdirs` limits which trees
+    are touched — necessary when `root` is a platform directory that also holds
+    unrelated files (a harness home dir), where walking everything would rewrite
+    files this project does not own.
+
+    Returns (files changed, dangling citations). When `write` is False nothing is
+    modified — `--check-only` has to be a pure read or it is not a check.
+    """
     changed = 0
     dangling: list[str] = []
-    for md in root.rglob("*.md"):
-        text = md.read_text(encoding="utf-8")
-        prefix = depth_prefix(md, root)
+    trees = subdirs if subdirs is not None else [root]
+    for tree in trees:
+        if not tree.is_dir():
+            continue
+        for md in sorted(tree.rglob("*.md")):
+            if md.name == "CHANGELOG.md":
+                continue  # historical prose; its citations describe past layouts
+            text = md.read_text(encoding="utf-8")
+            bundle_prefix = depth_prefix(md, root)
+            sk_root = skill_root_of(md)
+            skill_prefix = depth_prefix(md, sk_root) if sk_root else None
 
-        def repl(match: re.Match) -> str:
-            cited = match.group(1)
-            if cited.startswith("../"):
-                return match.group(0)
-            return "`" + prefix + cited + "`"
+            def repl(match: re.Match, prefix: str = bundle_prefix) -> str:
+                return "`" + prefix + match.group(1) + "`"
 
-        new = CITATION.sub(repl, text)
-        if new != text:
-            md.write_text(new, encoding="utf-8")
-            changed += 1
+            new = BUNDLE_CITATION.sub(repl, text)
+            if skill_prefix is not None:
+                def repl_skill(match: re.Match, prefix: str = skill_prefix) -> str:
+                    return "`" + prefix + match.group(1) + "`"
+                new = SKILL_CITATION.sub(repl_skill, new)
 
-        for cited in CITATION.findall(new):
-            if not (md.parent / cited).resolve().exists():
-                dangling.append(f"{md.relative_to(root)}: {cited}")
+            if new != text:
+                changed += 1
+                if write:
+                    md.write_text(new, encoding="utf-8")
+
+            for cited in BUNDLE_CITATION.findall(new) + SKILL_CITATION.findall(new):
+                if not (md.parent / cited).resolve().exists():
+                    dangling.append(f"{md.relative_to(root)}: {cited}")
     return changed, dangling
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Package skills into a plugin tree.")
     parser.add_argument("--target", required=True, help="plugin directory")
-    parser.add_argument("--check-only", action="store_true", help="verify without copying")
+    parser.add_argument("--check-only", action="store_true",
+                        help="verify the existing tree without copying or writing")
     args = parser.parse_args(argv)
 
     target = Path(args.target).resolve()
@@ -93,7 +141,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {target} has no .codebuddy-plugin/plugin.json", file=sys.stderr)
         return 2
 
-    if not args.check_only:
+    if not SKILLS.is_dir():
+        print(f"error: no skills/ at {SKILLS} (bad ROOT resolution)", file=sys.stderr)
+        return 2
+
+    if args.check_only:
+        changed, dangling = rewrite_citations(target, write=False)
+        print(f"would rewrite citations in {changed} file(s) (check-only, nothing written)")
+    else:
         skills_dst = target / "skills"
         if skills_dst.exists():
             shutil.rmtree(skills_dst)
@@ -106,21 +161,29 @@ def main(argv: list[str] | None = None) -> int:
 
         print(f"copied standards/ ({copy_tree(STANDARDS, target / 'standards')} file(s))")
 
+        # The plugin declares a CLI, so the CLI itself has to ship. Leaving this out
+        # is how the packaged `aiskill` ended up older than the repo it came from.
+        print(f"copied tools/ ({copy_tree(TOOLS, target / 'tools', skip_tests=True)} file(s))")
+
         docs_dst = target / "docs"
         docs_dst.mkdir(parents=True, exist_ok=True)
+        shipped = 0
         for name in SHIPPED_DOCS:
             src = DOCS / name
             if src.is_file():
                 shutil.copy2(src, docs_dst / name)
-        print(f"copied {len(SHIPPED_DOCS)} doc(s)")
+                shipped += 1
+        print(f"copied {shipped} doc(s)")
 
-    changed, dangling = rewrite_citations(target)
-    print(f"rewrote citations in {changed} file(s)")
+        changed, dangling = rewrite_citations(target, write=True)
+        print(f"rewrote citations in {changed} file(s)")
 
     if dangling:
         print(f"\n{len(dangling)} dangling citation(s):", file=sys.stderr)
         for item in dangling[:20]:
             print(f"  {item}", file=sys.stderr)
+        if len(dangling) > 20:
+            print(f"  ... and {len(dangling) - 20} more", file=sys.stderr)
         return 1
 
     print("every citation resolves inside the package")

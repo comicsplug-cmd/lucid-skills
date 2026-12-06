@@ -23,7 +23,7 @@ from another platform.
   on activation; `references/` load only when read.
 - **Script execution:** VERIFIED. Sandboxed by default; escalation requires explicit approval.
   Python 3.13.14 and PyYAML 6.0.3 confirmed present.
-- **Context limits:** UNKNOWN. No published per-skill ceiling. Self-imposed 2,000-token budget,
+- **Context limits:** UNKNOWN. No published per-skill ceiling. Self-imposed 2400-token budget (chars/4),
   enforced by `tests/run_all.py`.
 - **Fallback:** none required (Native mode).
 
@@ -59,7 +59,7 @@ from another platform.
 - Mode: **Prompt**
 - Architecture: single compressed prompt with clear section separators
 - Rendering: local HTML file generation only
-- Consequence: `SKILL.md` bodies are concatenated, so the 2,000-token budget applies to the whole
+- Consequence: `SKILL.md` bodies are concatenated, so the 2400-token budget applies to the whole
   bundle. Load at most three skills at once in this mode.
 
 ## Adaptation notes for this repository

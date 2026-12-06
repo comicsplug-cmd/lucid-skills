@@ -90,7 +90,7 @@ scaffolding. Getting this wrong wastes the exercise.
 Collect: hex values, font families and weights, logo files, spacing rhythm, radius and shadow
 habits, and three examples of the voice. Map each into the taxonomy, preserving intent. Where the
 source is inconsistent, record the inconsistency in `guidelines.md` rather than silently picking a
-winner. Detail: `references/ingestion/ingestion.md`.
+winner. Detail: `ingestion/ingestion.md`.
 
 ### 3. Scaffold (new system)
 
@@ -145,9 +145,9 @@ See `references/index.md` for the per-subdomain map.
 
 | File | Use when | ~Tokens |
 |---|---|---|
-| `references/tokens/token-taxonomy.md` | Designing or extending a token set | 800 |
-| `references/contrast/contrast-math.md` | A contrast check failed or a value is disputed | 600 |
-| `references/ingestion/ingestion.md` | Mode is "existing assets" | 700 |
+| `tokens/token-taxonomy.md` | Designing or extending a token set | 800 |
+| `contrast/contrast-math.md` | A contrast check failed or a value is disputed | 600 |
+| `ingestion/ingestion.md` | Mode is "existing assets" | 700 |
 
 ## Verification of Current Info
 

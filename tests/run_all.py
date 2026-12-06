@@ -19,6 +19,11 @@ STAGES = [
     ("structure, budget, depth, registry", [sys.executable, CLI, "validate"]),
     ("boundary map (self-loops)", [sys.executable, CLI, "deps"]),
     ("registry is current", [sys.executable, CLI, "registry"]),
+    # The toolchain's own tests belong in the gate. The previous checklist suite was
+    # never wired in, so it went on testing modules that had been deleted and nobody
+    # noticed until it was run by hand.
+    ("toolchain unit tests",
+     [sys.executable, os.path.join(ROOT, "tools", "aiskill", "tests", "test_checklist.py")]),
 ]
 
 

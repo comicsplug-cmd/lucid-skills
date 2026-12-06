@@ -18,7 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SKILL = HERE.parent
 SCRIPTS = SKILL / "scripts"
-TEMPLATES = SKILL / "templates"
+TEMPLATES = SKILL / "templates" / "brand"
 
 sys.path.insert(0, str(SCRIPTS))
 

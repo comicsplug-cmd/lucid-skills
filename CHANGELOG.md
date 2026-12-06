@@ -4,6 +4,50 @@ Repository-level history. Per-skill history lives in each `skills/<name>/CHANGEL
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
+## [1.0.1] — 2026-12-06
+
+Correctness pass over citations, the budget, and the packaging path. Everything here was found by
+verifying the installed artifact rather than the repository — which is where the previous
+generation of this bug hid.
+
+### Fixed
+
+- **Citations resolve or the build fails.** The validator only understood one resolution base, so it
+  both rejected correct citations and ignored `../`-prefixed ones entirely. A citation may be written
+  against the file's directory, the skill root, or the bundle root; the check is now reachability
+  across all three, plus a single-base rule for explicit `../` paths. It also covers `.py`/`.sh`/`.json`,
+  which is how stale `tests/validate_system.py` and `scripts/check_source.py` pointers survived in
+  live docs. 59 dead citations fixed; 3 more found by the widened check.
+- **`install` ships what skills cite.** It copied only `skills/`, so all 37 `standards/*.md`
+  citations died the moment a skill left the repository. `standards/` and the cited `docs/` files now
+  land beside the skills dir, citations are rewritten to depth-relative form, and a citation that
+  still misses makes the install exit non-zero.
+- **`package_plugin.py`** — `ROOT` resolved to `tools/` after the script moved out of `scripts/`, so
+  it never copied anything; `--check-only` wrote to the target it was supposed to be inspecting; and
+  `tools/` was never refreshed, leaving the packaged CLI older than the repo it came from. All three
+  fixed, and the packager now refuses to run against a bad `ROOT`.
+- **`ui-design` scaffold** — templates live under `templates/brand/`, but both the script and its
+  test looked at `templates/`, so the scaffold silently emitted `tokens.json` with no
+  `guidelines.md`/`voice.md` and 14 of its 33 tests failed. The reference claim that the contrast
+  formula is "pinned by tests" was false until this was fixed.
+- **Migrated indexes pointed one level too deep** — `language-engineering`'s rust `index.md`/`README.md`
+  and `ui-design`'s `brand/` index kept their pre-migration `references/<area>/` prefixes. 37 paths
+  rebased.
+- **`aiskill render`** emitted a dangling ` · ` at the start of the meta line whenever a project had
+  no `objective` recorded.
+
+### Changed
+
+- **Budget is one number in one place:** 2400 tokens, estimated as characters ÷ 4. v1 documented
+  "2,000 tokens" while counting *words*, so its real ceiling sat ~25% above the advertised figure.
+  Every live doc now states the same number and unit. Five `SKILL.md` files sit between 2038 and
+  2122, so tightening the gate to 2000 would require trimming them — left as a decision, not done
+  silently.
+- **The checklist suite tests the current CLI.** The old 29 tests drove `scripts/state.py` and
+  `scripts/render_checklist.py` over a per-task JSON store that no longer exists; nothing ran them, so
+  they rotted unnoticed. Replaced with 19 tests against `aiskill state`/`render` over `COS.md`, and
+  wired into `tests/run_all.py` so they cannot rot again.
+
 ## [1.0.0] — 2026-12-06
 
 Restructured from a flat collection of 17 knowledge skills into three roles: an orchestrator, 16
