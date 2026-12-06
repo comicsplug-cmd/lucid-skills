@@ -235,6 +235,25 @@ def build_index(quiet: bool = False) -> int:
                  s.get("accessed", ""), s.get("note", "")),
             )
 
+        # The domain brief is the one page that orients a reader inside the
+        # domain: what it covers, and what has drifted recently. It is indexed
+        # so `lucid retrieve domain/backend` works and so a question about the
+        # domain's scope can reach it.
+        brief_path = domain_dir / "BRIEF.md"
+        if brief_path.is_file():
+            bmeta, bbody = parse_frontmatter(brief_path.read_text(encoding="utf-8-sig"))
+            bid = f"domain/{domain}"
+            if not bmeta.get("scope"):
+                problems.append(f"{brief_path.relative_to(ROOT)}: missing scope")
+            con.execute(
+                "INSERT OR REPLACE INTO chunks(id,domain,guide,section,summary,body,load_when,"
+                "verified,recheck_by,tokens,path,ord) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                (bid, domain, "BRIEF", "brief", bmeta.get("scope", ""), bbody, "",
+                 bmeta.get("verified", ""), "", count_tokens(bbody),
+                 str(brief_path.relative_to(ROOT)), 0),
+            )
+            seen_chunks.add(bid)
+
         for guide_path in sorted((domain_dir / "guides").glob("*.md")):
             meta, body = parse_frontmatter(guide_path.read_text(encoding="utf-8-sig"))
             gid = meta.get("id") or guide_path.stem
@@ -347,12 +366,15 @@ def search(query: str, limit: int, domain: str | None) -> int:
         con.close()
         return 1
     # Sections only: a guide-level row has no body and ranks as noise.
+    # Domain briefs are excluded on purpose — a brief names every topic in its
+    # domain, so it matches everything and answers nothing. It is a destination
+    # reached by routing (`lucid retrieve domain/<name>`), not a search result.
     # bm25 weights, one per FTS column: id, summary, section, body. The id
     # carries the guide's name, so searching the name of a concept ("n plus
     # one") reaches the guide about it even when the body words differ.
     sql = ("SELECT c.id, c.tokens, c.summary, bm25(chunks_fts, 2.5, 1.0, 4.0, 1.0) AS score "
            "FROM chunks_fts JOIN chunks c ON c.rowid = chunks_fts.rowid "
-           "WHERE chunks_fts MATCH ? AND c.body != ''")
+           "WHERE chunks_fts MATCH ? AND c.body != '' AND c.guide != 'BRIEF'")
     params: list = [match]
     if domain:
         sql += " AND c.domain = ?"
@@ -382,6 +404,14 @@ def retrieve(chunk_id: str) -> int:
             return 1
         print(f"# {row[1] or row[0]}\n\n{row[2]}")
     else:
+        # A brief (domain/<name>) is a whole chunk with no sections, so try the
+        # id itself before treating the argument as a guide to expand.
+        exact = con.execute("SELECT section, body FROM chunks WHERE id = ? AND body != ''",
+                            (chunk_id,)).fetchone()
+        if exact:
+            con.close()
+            print(exact[1])
+            return 0
         rows = con.execute(
             "SELECT section, body FROM chunks WHERE id LIKE ? AND body != '' ORDER BY ord",
             (chunk_id + "#%",)).fetchall()
@@ -528,6 +558,28 @@ def check() -> int:
 
 # --------------------------------------------------------------------------
 
+def domains() -> int:
+    """One line per domain: the routing table, generated from the corpus.
+
+    A hand-written router drifts from what the corpus actually contains. This
+    cannot, because it is the corpus. It is also the cheapest way to decide
+    where a question belongs — 30 domains in about 300 tokens.
+    """
+    con = open_db()
+    if con is None:
+        return 2
+    rows = con.execute(
+        "SELECT d.domain, d.summary, "
+        "       (SELECT count(*) FROM chunks c2 WHERE c2.domain = d.domain "
+        "        AND c2.guide != 'BRIEF' AND c2.section = '') "
+        "FROM chunks d WHERE d.guide = 'BRIEF' ORDER BY d.domain").fetchall()
+    con.close()
+    print("domain\tguides\tscope")
+    for dom, scope, n in rows:
+        print(f"{dom}\t{n}\t{esc(scope)}")
+    return 0 if rows else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(prog="lucid", description="Lucid Skills index and retrieval")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -550,6 +602,7 @@ def main() -> int:
 
     sub.add_parser("check", help="lint the corpus")
     sub.add_parser("stale", help="guides past their recheck date")
+    sub.add_parser("domains", help="routing table: one line per domain")
 
     args = ap.parse_args()
     if args.cmd == "index":
@@ -566,6 +619,8 @@ def main() -> int:
         return check()
     if args.cmd == "stale":
         return stale()
+    if args.cmd == "domains":
+        return domains()
     return 2
 
 

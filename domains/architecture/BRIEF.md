@@ -1,5 +1,6 @@
 ---
 name: architecture
+scope: Where modules end, what crosses the seam, how systems change.
 description: |
   How-to guidance for drawing boundaries and proving the seam, publishing contracts between
   components, assigning data ownership, recording decisions as ADRs, drawing diagrams at a

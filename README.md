@@ -35,27 +35,54 @@ twelve-domain marketing family) are rebuilt to this format one at a time, ordere
 sources drift.
 
 `chief-of-staff` is not rebuilt as a domain. In v1 it was orchestration — a router that read the request
-and forwarded to another skill. v2 has no router, because the harness already matches each `SKILL.md`
-description, and `edges.tsv` carries the cross-domain links that a router used to guess. A knowledge
-domain with no knowledge in it would be the v1 problem again.
+and forwarded to another skill — and it carried no knowledge. What it was trying to do is now done once,
+at the package level, by the single `SKILL.md` described below.
 
-`web` deliberately does **not** restate platform APIs — that is what the installed
-`modern-web-guidance` corpus (213 use cases, maintained by the Chrome, Edge, Firefox and MDN teams) is
-for. It covers the architectural layer above the API.
+## One skill, thirty domains
+
+The package installs as **one** skill. Its root `SKILL.md` is the entry point: it carries the trigger,
+the routing protocol, and the rule that the corpus is read rather than recalled. The thirty domains are
+folders of guides behind it, reached through `lucid`, not thirty separately installed skills.
+
+That is the same shape as `modern-web-guidance` — one skill, 252 guides across 15 categories — and the
+reason is measured, not stylistic. Every installed skill puts its description in context for every
+conversation, whether or not the conversation touches it:
+
+| Installed | Always-on cost | Notes |
+|---|---|---|
+| 30 domain skills | ~2,100t | full descriptions; the harness truncates, so ~900-1,000t in practice |
+| this one skill | ~126t | the whole trigger, covering all 30 |
+
+Routing is a command, not a paragraph of instructions the model has to interpret:
+
+```sh
+lucid domains                       # 30 lines: domain, guides, scope  (~18t per domain)
+lucid search "canary abort signal"  # already spans every domain
+lucid retrieve domain/devops        # the brief, when the question is domain-level
+```
+
+`lucid domains` is generated from the corpus, so the routing table cannot drift from what the corpus
+actually contains — a hand-written router can, and does. Each domain's `BRIEF.md` carries a one-line
+`scope`, which is exactly the routing row.
+
+Domain briefs are indexed so `lucid retrieve domain/<name>` resolves, but they are **excluded from
+search results**. A brief names every topic in its domain, so it matches every query and answers none;
+it is a destination reached by routing, not a ranking candidate. There is a test for that.
 
 ## Layout
 
 ```
+SKILL.md                the entry point — the only installed skill (~126t description)
 domains/
   backend/
-    SKILL.md            trigger + how to search (~220 tokens)
+    BRIEF.md            scope + what has drifted; retrieved by id, never ranked
     sources.tsv         source registry — id, url, title, status, accessed, note
     edges.tsv           how the guides relate — from, to, kind
     guides/
       idempotency.md    400-700 tokens, loaded one at a time
       ...
 standards/              cited by guides, read on demand
-tools/lucid/            index, search, retrieve, list, export, check, stale
+tools/lucid/            index, search, retrieve, domains, list, export, check, stale
 index/lucid.db          durable store, updated incrementally
 ```
 
@@ -144,9 +171,18 @@ difference between a contract and a proposal. A guide that blurs them is confide
 
 ## What this is not
 
-No orchestrator. No manifests. No delegation briefs. No `refuses` maps. No precedence ladder. No
-classifier — the harness already matches on each `SKILL.md` description for free, so a routing skill
-would duplicate that and charge a round trip for it.
+No orchestrator. No manifests. No delegation briefs. No `refuses` maps. No precedence ladder.
+
+The first draft of this file claimed there would be no classifier either, on the grounds that the
+harness already matches on each `SKILL.md` description and a router would duplicate that for the price of
+a round trip. That reasoning was about routing *accuracy*, and it missed the cost: the harness matches on
+descriptions by loading all of them. Thirty installed domains means thirty descriptions in every
+conversation, including the ones that touch none of them. One entry point plus a generated routing table
+is cheaper than thirty descriptions, and it is the same pattern the corpus is modelled on.
+
+What is still rejected is a router that carries no knowledge and no measurement — a page of prose telling
+the model to "activate the relevant skill". `lucid domains` is a query against the corpus, so it cannot
+describe a domain that does not exist or miss one that does.
 
 Boundaries between domains are expressed as a pointer:
 

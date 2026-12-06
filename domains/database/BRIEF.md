@@ -1,5 +1,6 @@
 ---
 name: database
+scope: Schema, indexes, transactions, migrations, and query cost.
 description: |
   How-to guidance for relational schema design, index selection, reading query
   plans, transaction isolation and the anomalies each level permits, zero-downtime

@@ -1,5 +1,6 @@
 ---
 name: code-review
+scope: Reviewing a change, and getting one reviewed.
 description: |
   How-to guidance for reviewing a change: what to look for and in what order, how to keep a
   change small enough to review, how to read a diff without reading every line, how to write

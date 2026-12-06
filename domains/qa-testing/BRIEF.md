@@ -1,5 +1,6 @@
 ---
 name: qa-testing
+scope: What to test, at which level, and why a suite lies.
 description: |
   How-to guidance for choosing what to test and at which level, writing unit tests that
   survive a refactor, using test doubles without letting a fake lie, testing integration

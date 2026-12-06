@@ -1,5 +1,6 @@
 ---
 name: ai-engineering
+scope: Context, prompts, tools, retrieval, evals, and agent limits.
 description: |
   How-to guidance for assembling a context window and costing it, getting schema-conforming
   output, designing tool surfaces for a model, retrieval that is measured before it is

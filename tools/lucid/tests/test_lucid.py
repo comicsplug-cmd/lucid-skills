@@ -173,6 +173,42 @@ def test_check_passes() -> None:
         failures.append(f"check: exit {res.returncode}\n{res.stdout}{res.stderr}")
 
 
+def test_domains_command() -> None:
+    """The routing table must describe every domain that exists on disk."""
+    res = run("domains")
+    rows = parse_tsv(res.stdout)
+    on_disk = {p.name for p in (ROOT / "domains").iterdir() if (p / "BRIEF.md").is_file()}
+    listed = {r["domain"] for r in rows}
+    if listed != on_disk:
+        failures.append(f"domains: listed {sorted(listed)} != on disk {sorted(on_disk)}")
+    for r in rows:
+        if not r["scope"].strip():
+            failures.append(f"domains: {r['domain']} has no scope")
+        if int(r["guides"]) < 1:
+            failures.append(f"domains: {r['domain']} reports {r['guides']} guides")
+
+
+def test_every_brief_is_retrievable() -> None:
+    """Routing ends at the brief, so every brief must be reachable by id."""
+    for p in sorted((ROOT / "domains").iterdir()):
+        if not (p / "BRIEF.md").is_file():
+            continue
+        res = run("retrieve", f"domain/{p.name}")
+        if res.returncode != 0 or len(res.stdout) < 200:
+            failures.append(f"retrieve domain/{p.name}: exit {res.returncode}, "
+                            f"{len(res.stdout)} chars")
+
+
+def test_briefs_never_rank_as_answers() -> None:
+    """A brief names every topic in its domain, so it matches everything and
+    answers nothing. It is a destination, not a result."""
+    for query, _ in QUERIES:
+        hits = [h["id"] for h in parse_tsv(run("search", query, "-n", "10").stdout)]
+        stray = [h for h in hits if h.startswith("domain/")]
+        if stray:
+            failures.append(f"search {query!r} returned a brief: {stray[:1]}")
+
+
 def test_budget() -> None:
     sys.path.insert(0, str(ROOT / "tools" / "lucid"))
     from lucid import count_tokens, parse_frontmatter  # noqa: E402
@@ -230,12 +266,15 @@ if __name__ == "__main__":
     test_index_is_incremental()
     test_sweep_removes_orphans()
     test_check_passes()
+    test_domains_command()
+    test_every_brief_is_retrievable()
+    test_briefs_never_rank_as_answers()
 
     if failures:
         print(f"FAILED — {len(failures)} problem(s)")
         for f in failures:
             print(f"  ✗ {f}")
         sys.exit(1)
-    print(f"ok — {len(QUERIES)} retrieval queries, TSV output, durable index, sweep, "
-          f"budget, sources, frontmatter, lint")
+    print(f"ok — {len(QUERIES)} retrieval queries, routing table, briefs, TSV output, "
+          f"durable index, sweep, budget, sources, frontmatter, lint")
     report_tokens()

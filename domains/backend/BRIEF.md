@@ -1,5 +1,6 @@
 ---
-name: backend-engineering
+name: backend
+scope: HTTP APIs, data contracts, and what the service does on failure.
 description: |
   How-to guidance for HTTP, GraphQL and gRPC service contracts: resource naming,
   status codes, RFC 9457 error bodies, pagination, idempotency, versioning and

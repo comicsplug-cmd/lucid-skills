@@ -1,5 +1,6 @@
 ---
 name: web
+scope: Rendering, hydration, client state, accessibility, front-end performance.
 description: |
   How-to guidance for browser-side architecture: rendering strategy (SSR, SSG, ISR, CSR,
   streaming), hydration mismatches, state and data ownership, accessibility against WCAG

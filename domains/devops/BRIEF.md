@@ -1,5 +1,6 @@
 ---
 name: devops
+scope: Build, ship, run, respond: pipelines, images, rollout, incidents.
 description: |
   How-to guidance for CI/CD pipeline structure, container image construction, deployment
   rollout strategies and rollback, runtime configuration and secrets injection, and incident

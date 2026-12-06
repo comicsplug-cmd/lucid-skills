@@ -1,5 +1,6 @@
 ---
 name: security
+scope: Identity, authorization, secrets, injection, and supply chain.
 description: |
   How-to guidance for threat modelling, authentication and session design, authorization
   models, secrets handling, input validation and injection classes, and dependency
