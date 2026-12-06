@@ -69,6 +69,11 @@ QUERIES = [
     ("what to look for in a code review", "code-review/scope"),
     ("reviewer reading a large diff", "code-review/reading"),
     ("pull request description explain why", "code-review/author"),
+    ("mock or fake repository", "qa-testing/test-doubles"),
+    ("test fails intermittently re-run", "qa-testing/flaky"),
+    ("what to test coverage target", "qa-testing/strategy"),
+    ("unit test naming one behaviour", "qa-testing/unit-tests"),
+    ("integration test real database container", "qa-testing/integration"),
 ]
 
 failures: list[str] = []

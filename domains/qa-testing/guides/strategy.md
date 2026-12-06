@@ -1,0 +1,58 @@
+---
+id: strategy
+domain: qa-testing
+summary: Test where the risk is, and let coverage be a symptom rather than a target.
+load_when: Deciding what to test, or a suite is large and still misses bugs.
+sources: [fowler-testpyramid, google-testing]
+verified: 2026-12-06
+recheck_by: 2027-06-06
+---
+
+## What good looks like
+
+Each test exists because a specific failure would matter, and the suite fails when the behaviour it
+protects breaks — no more and no less.
+
+## How to
+
+1. Start from the failure, not from the function. "If this breaks, what does the user see" ranks the work;
+   a list of functions to cover does not.
+2. Put each check at the cheapest level that can catch it. A unit test for arithmetic, an integration test
+   for the query, one end-to-end test for the path a customer takes.
+3. Weight the suite by cost of failure, not by code volume. Payment, permissions, and data deletion deserve
+   more tests than a formatting helper, whatever the line counts say.
+4. Read coverage as a symptom. Low coverage on a risky module is a finding; 100% coverage on a module with
+   no assertions proves nothing. A coverage target produces tests that execute lines.
+5. Keep one happy path end to end. It is the test that tells you the system is assembled, and the only one
+   that catches wiring — so it earns its slowness once, not twenty times.
+6. Delete tests that cannot fail. A test that passes when the implementation is stubbed out is documentation
+   with a maintenance cost.
+
+## Worked example
+
+| Area | Failure cost | Level | Count |
+|---|---|---|---|
+| pricing arithmetic | wrong charge | unit | many |
+| order query | wrong list | integration | several |
+| checkout | no revenue | end-to-end | one |
+| admin export | annoyance | manual | none |
+
+The bottom row is a decision, not an oversight. Writing it down is what stops someone adding an
+end-to-end test for it later.
+
+## Variations
+
+- **Test pyramid** as the default shape — many unit, fewer integration, few end-to-end. It is a heuristic
+  from Cohn, and the trade-off it encodes (speed and precision against realism) matters more than the
+  proportions.
+- **Honeycomb** for a system that is mostly integration: services with thin logic and heavy wiring invert
+  the shape, and pretending otherwise produces unit tests of glue.
+- **Risk-based selection** under time pressure: test the paths that lose money or data, and write down what
+  you skipped.
+
+## Signals you got it wrong
+
+- A suite that takes 40 minutes and nobody runs locally.
+- Tests that break on every refactor without a behaviour change.
+- A coverage number in a dashboard, and defects in the modules it says are covered.
+- Two hundred end-to-end tests, one of which is the only one that ever catches anything.

@@ -27,8 +27,9 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `ai-engineering` | 6 | context budget, structured output, tool design, retrieval, evaluation, agent safety |
 | `architecture` | 6 | boundaries, contracts, data ownership, ADR, diagrams, evolution |
 | `code-review` | 5 | what to look for, size, reading a diff, feedback, the author's side |
+| `qa-testing` | 5 | strategy, unit tests, doubles, integration, flaky tests |
 
-Eight of thirty. The remaining domains from v1 (`android`, `qa-testing`, `technical-research`,
+Nine of thirty. The remaining domains from v1 (`android`, `technical-research`,
 `technical-documentation`, `product-management`, `language`, `current-affairs`, `ui`, `ux`, and the
 twelve-domain marketing family) are rebuilt to this format one at a time, ordered by how fast their
 sources drift.
