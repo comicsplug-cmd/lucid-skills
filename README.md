@@ -139,6 +139,21 @@ python3 <plugin-creator>/scripts/validate_plugin.py <plugin-dir>
 python3 <plugin-creator>/scripts/register_plugin.py <plugin-dir>
 ```
 
+**Two channels reach a harness, and they must move together.** A harness reads the plain skills
+directory (`~/.workbuddy/skills/` for workbuddy) *and* every enabled plugin's `skills/` tree. Update
+only one and they silently diverge — the exact failure 1.2.0 produced. Either update both:
+
+```bash
+python3 tools/aiskill/aiskill.py install --platform workbuddy --force
+python3 tools/aiskill/package_plugin.py --target <marketplace>/lucid-skills
+```
+
+or pick one and disable the other, so there is nothing to keep in step. To check they agree:
+
+```bash
+diff -rq <plugin>/skills ~/.workbuddy/skills   # only unrelated skills should appear
+```
+
 ### The manual path
 
 Four steps, in this order. Each one gates the next — installing into a harness that cannot read
