@@ -51,6 +51,13 @@ QUERIES = [
     ("config in environment secret", "devops/config"),
     ("blameless postmortem timeline", "devops/incident-response"),
     ("who is incident commander", "devops/incident-response"),
+    ("tool description model calls wrong tool", "ai-engineering/tool-design"),
+    ("json schema strict refusal", "ai-engineering/structured-output"),
+    ("indirect prompt injection", "ai-engineering/agent-safety"),
+    ("rag recall rerank chunk", "ai-engineering/retrieval"),
+    ("eval judge regression prompt change", "ai-engineering/evaluation"),
+    ("context window token cost tools", "ai-engineering/context-budget"),
+    ("mcp server stateless session", "ai-engineering/tool-design"),
 ]
 
 failures: list[str] = []
