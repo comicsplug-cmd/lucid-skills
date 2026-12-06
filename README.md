@@ -38,32 +38,51 @@ for. It covers the architectural layer above the API.
 domains/
   backend/
     SKILL.md            trigger + how to search (~220 tokens)
-    sources.json        the source registry for this domain
-    edges.json          how the guides relate
+    sources.tsv         source registry — id, url, title, status, accessed, note
+    edges.tsv           how the guides relate — from, to, kind
     guides/
       idempotency.md    400-700 tokens, loaded one at a time
       ...
 standards/              cited by guides, read on demand
-tools/lucid/            index, search, retrieve, list, check, stale
-index/lucid.db          build artifact — delete it, rebuild in a second
+tools/lucid/            index, search, retrieve, list, export, check, stale
+index/lucid.db          durable store, updated incrementally
 ```
 
-Markdown is the source of truth. The database is derived, never edited.
+## Storage
+
+Two layers, and they are not interchangeable:
+
+| layer | what | why |
+|---|---|---|
+| durable | markdown, `sources.tsv`, `edges.tsv` | diffable, reviewable, mergeable, recoverable |
+| query | `index/lucid.db` | BM25 over section-level chunks, sub-millisecond |
+
+The database is **durable, not disposable**. `lucid index` updates it in place — rows are replaced and
+rows whose file disappeared are swept. It is never dropped and rebuilt, because provenance would be
+lost with it. The only deletion is the orphan sweep, which removes index rows, not content.
+
+**Structured data is TSV, not JSON.** Repeated keys are tokens a model pays for and does not need:
+one source row is ~18 tokens as TSV against ~44 as JSON. The same applies to every `lucid` output —
+a 5-hit search is 127 tokens as TSV against 208 as JSON, a 39% saving on a call that runs every task.
+
+`lucid export` flattens the whole corpus into one TSV. That is the machine-readable artifact: a single
+file a model can read directly, and that git still diffs line by line.
 
 ## Use it
 
 ```sh
-python3 tools/lucid/lucid.py index                 # build the index
+python3 tools/lucid/lucid.py index                 # update the index (incremental)
 python3 tools/lucid/lucid.py search "idempotent create"
 python3 tools/lucid/lucid.py retrieve backend/idempotency
 python3 tools/lucid/lucid.py retrieve backend/idempotency#conflicts
 python3 tools/lucid/lucid.py list backend
+python3 tools/lucid/lucid.py export backend > corpus.tsv
 python3 tools/lucid/lucid.py check                 # lint the corpus
 python3 tools/lucid/lucid.py stale                 # past recheck_by
 ```
 
-`search` returns one line per hit — id, summary, measured token count — so a model can choose before
-paying to retrieve. `retrieve` with a `#section` returns only that section.
+`search` returns TSV — id, measured token count, summary — so a model can choose before paying to
+retrieve. `retrieve` with a `#section` returns only that section.
 
 Standard library only. No network, no models, no API keys, no vector store. BM25 over a corpus this
 size is stronger than embeddings and cannot go stale.
@@ -91,7 +110,7 @@ recheck_by: 2027-06-06
 - **`## Variations` is mandatory.** It says where the guide's own advice stops applying, including a
   `Not applicable:` line. This is what keeps a guide from becoming a funnel.
 - **`## Signals you got it wrong`** is diagnosis — symptom, cause, fix — rather than a list of bans.
-- **`sources`** must resolve in the domain's `sources.json`. No source, no guide.
+- **`sources`** must resolve in the domain's `sources.tsv`. No source, no guide.
 - **`recheck_by`** is 90 days for fast-moving domains (ads platforms, Android, analytics, OpenTelemetry)
   and 12 months for stable ones (RFCs, WCAG). `lucid stale` lists what is overdue.
 
@@ -102,8 +121,9 @@ and sourced. Every source carries a `status`:
 
 | status | meaning |
 |---|---|
-| `rfc` | published standard |
-| `draft` | IETF working document — cite as work in progress, never as a standard |
+| `rfc` | published IETF standard |
+| `standard` | other normative body — W3C, NIST, OWASP, ISO |
+| `draft` | working document — cite as work in progress, never as a standard |
 | `vendor` | first-party documentation for a product or spec |
 | `practitioner` | named, dated, reputable practice writing |
 | `opinion` | judgment with no external authority — label it |

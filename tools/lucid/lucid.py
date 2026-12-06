@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """lucid — index, search and retrieve Lucid Skills guides.
 
-Markdown is the source of truth. The SQLite database is a build artifact:
-delete it, rebuild in under a second, nothing is lost.
+Machine-first storage. The SQLite database is durable and updated incrementally:
+it is never deleted, and a re-index only touches what changed. Structured data
+lives in TSV rather than JSON, because repeated keys are tokens the model pays
+for and does not need.
 
-    lucid index                 rebuild the index from domains/
-    lucid search "<query>"      ranked chunks, ~40 tokens each
+    lucid index                 update the index from domains/
+    lucid search "<query>"      ranked chunks as TSV
     lucid retrieve <id>         one guide or one section
-    lucid list [domain]         guide inventory
+    lucid list [domain]         guide inventory as TSV
+    lucid export [domain]       the whole corpus as one TSV
     lucid check                 lint the corpus
     lucid stale                 guides past their recheck date
 
@@ -17,8 +20,6 @@ Standard library only. No network, no models, no API keys.
 from __future__ import annotations
 
 import argparse
-import json
-import os
 import re
 import sqlite3
 import sys
@@ -41,6 +42,39 @@ try:  # pragma: no cover - depends on environment
 except Exception:  # pragma: no cover
     def count_tokens(text: str) -> int:
         return max(1, round(len(text) / 4.3))
+
+
+# --------------------------------------------------------------------------
+# tsv
+# --------------------------------------------------------------------------
+
+def esc(value) -> str:
+    """Flatten a value so it survives one TSV cell."""
+    return (str(value if value is not None else "")
+            .replace("\\", "\\\\").replace("\t", "\\t")
+            .replace("\n", "\\n").replace("\r", ""))
+
+
+def unesc(value: str) -> str:
+    return value.replace("\\n", "\n").replace("\\t", "\t").replace("\\\\", "\\")
+
+
+def read_tsv(path: Path) -> list[dict]:
+    """First non-comment line is the header. Columns are named rather than
+    positional, so the schema can grow without breaking older readers."""
+    if not path.is_file():
+        return []
+    lines = [ln for ln in path.read_text(encoding="utf-8").splitlines()
+             if ln.strip() and not ln.startswith("#")]
+    if not lines:
+        return []
+    header = lines[0].split("\t")
+    rows = []
+    for line in lines[1:]:
+        cells = line.split("\t")
+        cells += [""] * (len(header) - len(cells))
+        rows.append(dict(zip(header, cells)))
+    return rows
 
 
 # --------------------------------------------------------------------------
@@ -103,8 +137,7 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
 
 
 def slug(heading: str) -> str:
-    s = re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-")
-    return s or "section"
+    return re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-") or "section"
 
 
 def split_sections(body: str) -> list[tuple[str, str]]:
@@ -124,76 +157,81 @@ def split_sections(body: str) -> list[tuple[str, str]]:
 
 
 # --------------------------------------------------------------------------
-# index
+# index — durable and incremental
 # --------------------------------------------------------------------------
 
 SCHEMA = """
-CREATE TABLE chunks(
+CREATE TABLE IF NOT EXISTS chunks(
   rowid INTEGER PRIMARY KEY,
   id TEXT UNIQUE, domain TEXT, guide TEXT, section TEXT,
   summary TEXT, body TEXT, load_when TEXT,
   verified TEXT, recheck_by TEXT, tokens INTEGER, path TEXT, ord INTEGER
 );
-CREATE VIRTUAL TABLE chunks_fts USING fts5(
+CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(
   summary, section, body, content='chunks', content_rowid='rowid',
   tokenize='porter unicode61'
 );
-CREATE TABLE sources(
-  id TEXT PRIMARY KEY, url TEXT, title TEXT, status TEXT, accessed TEXT
+CREATE TABLE IF NOT EXISTS sources(
+  id TEXT PRIMARY KEY, domain TEXT, url TEXT, title TEXT,
+  status TEXT, accessed TEXT, note TEXT
 );
-CREATE TABLE citations(
-  chunk_id TEXT, source_id TEXT, locator TEXT
-);
-CREATE TABLE edges(from_id TEXT, to_id TEXT, kind TEXT);
+CREATE TABLE IF NOT EXISTS citations(chunk_id TEXT, source_id TEXT, locator TEXT);
+CREATE TABLE IF NOT EXISTS edges(from_id TEXT, to_id TEXT, kind TEXT);
 """
 
 
-def load_sources(domain_dir: Path) -> dict[str, dict]:
-    path = domain_dir / "sources.json"
-    if not path.is_file():
-        return {}
-    data = json.loads(path.read_text(encoding="utf-8"))
-    return {s["id"]: s for s in data.get("sources", [])}
-
-
 def build_index(quiet: bool = False) -> int:
+    """Update the index in place.
+
+    Nothing is dropped and rebuilt: rows are replaced, and rows whose file has
+    disappeared are swept. That sweep is the only deletion, and it deletes
+    index rows, not content. This is what makes the database durable rather
+    than a cache.
+    """
     DB.parent.mkdir(parents=True, exist_ok=True)
-    if DB.exists():
-        DB.unlink()
     con = sqlite3.connect(DB)
     con.executescript(SCHEMA)
 
-    n_guides = n_chunks = n_sources = 0
+    seen_chunks: set[str] = set()
+    seen_sources: set[str] = set()
     problems: list[str] = []
+    n_guides = n_sections = 0
+
+    con.execute("DELETE FROM citations")
+    con.execute("DELETE FROM edges")
 
     for domain_dir in sorted((ROOT / "domains").glob("*/")):
         if not domain_dir.is_dir():
             continue
         domain = domain_dir.name
-        sources = load_sources(domain_dir)
+        sources = {s["id"]: s for s in read_tsv(domain_dir / "sources.tsv") if s.get("id")}
+
         for sid, s in sources.items():
+            seen_sources.add(sid)
             con.execute(
-                "INSERT OR REPLACE INTO sources(id,url,title,status,accessed) VALUES(?,?,?,?,?)",
-                (sid, s.get("url", ""), s.get("title", ""), s.get("status", ""), s.get("accessed", "")),
+                "INSERT OR REPLACE INTO sources(id,domain,url,title,status,accessed,note) "
+                "VALUES(?,?,?,?,?,?,?)",
+                (sid, domain, s.get("url", ""), s.get("title", ""), s.get("status", ""),
+                 s.get("accessed", ""), s.get("note", "")),
             )
-            n_sources += 1
 
         for guide_path in sorted((domain_dir / "guides").glob("*.md")):
             meta, body = parse_frontmatter(guide_path.read_text(encoding="utf-8"))
             gid = meta.get("id") or guide_path.stem
-            gid = f"{domain}/{gid}" if "/" not in gid else gid
-            summary = meta.get("summary", "")
-            if not summary:
+            if "/" not in gid:
+                gid = f"{domain}/{gid}"
+            if not meta.get("summary"):
                 problems.append(f"{guide_path.relative_to(ROOT)}: missing summary")
             tokens = count_tokens(body)
 
             con.execute(
                 "INSERT OR REPLACE INTO chunks(id,domain,guide,section,summary,body,load_when,"
                 "verified,recheck_by,tokens,path,ord) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
-                (gid, domain, guide_path.stem, "", summary, "", meta.get("load_when", ""),
-                 meta.get("verified", ""), meta.get("recheck_by", ""), tokens,
-                 str(guide_path.relative_to(ROOT)), 0),
+                (gid, domain, guide_path.stem, "", meta.get("summary", ""), "",
+                 meta.get("load_when", ""), meta.get("verified", ""), meta.get("recheck_by", ""),
+                 tokens, str(guide_path.relative_to(ROOT)), 0),
             )
+            seen_chunks.add(gid)
             n_guides += 1
 
             for ord_, (heading, text) in enumerate(split_sections(body), start=1):
@@ -201,11 +239,12 @@ def build_index(quiet: bool = False) -> int:
                 con.execute(
                     "INSERT OR REPLACE INTO chunks(id,domain,guide,section,summary,body,load_when,"
                     "verified,recheck_by,tokens,path,ord) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (cid, domain, guide_path.stem, heading, summary, text, "",
+                    (cid, domain, guide_path.stem, heading, meta.get("summary", ""), text, "",
                      meta.get("verified", ""), meta.get("recheck_by", ""),
                      count_tokens(text), str(guide_path.relative_to(ROOT)), ord_),
                 )
-                n_chunks += 1
+                seen_chunks.add(cid)
+                n_sections += 1
 
             for sid in meta.get("sources", []) or []:
                 if sid not in sources:
@@ -214,26 +253,32 @@ def build_index(quiet: bool = False) -> int:
                 con.execute("INSERT INTO citations(chunk_id,source_id,locator) VALUES(?,?,?)",
                             (gid, sid, sources[sid].get("locator", "")))
 
-    for d in sorted((ROOT / "domains").glob("*/")):
-        edges = d / "edges.json"
-        if edges.is_file():
-            for e in json.loads(edges.read_text(encoding="utf-8")).get("edges", []):
-                con.execute("INSERT INTO edges(from_id,to_id,kind) VALUES(?,?,?)",
-                            (e.get("from", ""), e.get("to", ""), e.get("kind", "relates")))
+        for e in read_tsv(domain_dir / "edges.tsv"):
+            con.execute("INSERT INTO edges(from_id,to_id,kind) VALUES(?,?,?)",
+                        (e.get("from", ""), e.get("to", ""), e.get("kind", "relates")))
+
+    existing = {r[0] for r in con.execute("SELECT id FROM chunks")}
+    for gone in existing - seen_chunks:
+        con.execute("DELETE FROM chunks WHERE id = ?", (gone,))
+    existing_src = {r[0] for r in con.execute("SELECT id FROM sources")}
+    for gone in existing_src - seen_sources:
+        con.execute("DELETE FROM sources WHERE id = ?", (gone,))
 
     con.execute("INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')")
     con.commit()
+    removed = len(existing - seen_chunks)
     con.close()
 
     if not quiet:
-        print(f"indexed {n_guides} guides, {n_chunks} sections, {n_sources} sources -> {DB.relative_to(ROOT)}")
+        print(f"indexed {n_guides} guides, {n_sections} sections, {len(seen_sources)} sources"
+              f" (swept {removed})")
         for p in problems:
             print(f"  ! {p}", file=sys.stderr)
     return 0 if not problems else 1
 
 
 # --------------------------------------------------------------------------
-# query
+# query — TSV output, because the model pays per token
 # --------------------------------------------------------------------------
 
 STOP = {
@@ -248,8 +293,7 @@ def build_match(query: str) -> str | None:
     """Turn a natural-language query into an FTS5 expression.
 
     FTS5 defaults to AND across bare terms, so "idempotent create" finds nothing
-    unless a chunk contains both. Terms are OR-ed instead and bm25 does the
-    ranking: a rare term carries more weight than a common one.
+    unless a chunk contains both. Terms are OR-ed instead and bm25 ranks them.
     """
     terms = [w for w in re.findall(r"[a-z0-9_]+", query.lower()) if w not in STOP and len(w) > 1]
     if not terms:
@@ -257,18 +301,24 @@ def build_match(query: str) -> str | None:
     return " OR ".join(f'"{t}"' for t in terms)
 
 
-def search(query: str, limit: int, domain: str | None) -> int:
+def open_db() -> sqlite3.Connection | None:
     if not DB.exists():
         print("no index — run `lucid index`", file=sys.stderr)
-        return 2
+        return None
+    return sqlite3.connect(DB)
+
+
+def search(query: str, limit: int, domain: str | None) -> int:
     match = build_match(query)
+    con = open_db()
+    if con is None:
+        return 2
     if not match:
-        print("[]")
+        print("id\ttokens\tsummary")
+        con.close()
         return 1
-    con = sqlite3.connect(DB)
-    # Sections only: a guide-level row has no body and would rank as noise.
-    # Section name is weighted highest — "conflicts" should reach #conflicts.
-    sql = ("SELECT c.id, c.summary, c.tokens, bm25(chunks_fts, 1.0, 4.0, 1.0) AS score "
+    # Sections only: a guide-level row has no body and ranks as noise.
+    sql = ("SELECT c.id, c.tokens, c.summary, bm25(chunks_fts, 1.0, 4.0, 1.0) AS score "
            "FROM chunks_fts JOIN chunks c ON c.rowid = chunks_fts.rowid "
            "WHERE chunks_fts MATCH ? AND c.body != ''")
     params: list = [match]
@@ -282,16 +332,16 @@ def search(query: str, limit: int, domain: str | None) -> int:
     except sqlite3.OperationalError:
         rows = []
     con.close()
-    out = [{"id": r[0], "summary": r[1], "tokens": r[2]} for r in rows]
-    print(json.dumps(out, indent=1))
-    return 0 if out else 1
+    print("id\ttokens\tsummary")
+    for cid, tokens, summary, _ in rows:
+        print(f"{cid}\t{tokens}\t{esc(summary)}")
+    return 0 if rows else 1
 
 
 def retrieve(chunk_id: str) -> int:
-    if not DB.exists():
-        print("no index — run `lucid index`", file=sys.stderr)
+    con = open_db()
+    if con is None:
         return 2
-    con = sqlite3.connect(DB)
     if "#" in chunk_id:
         row = con.execute("SELECT id, section, body FROM chunks WHERE id = ?", (chunk_id,)).fetchone()
         if not row:
@@ -314,47 +364,63 @@ def retrieve(chunk_id: str) -> int:
 
 
 def list_guides(domain: str | None) -> int:
-    if not DB.exists():
-        print("no index — run `lucid index`", file=sys.stderr)
+    con = open_db()
+    if con is None:
         return 2
-    con = sqlite3.connect(DB)
-    sql = ("SELECT id, summary, tokens, verified FROM chunks WHERE section = ''")
+    sql = "SELECT id, tokens, verified, summary FROM chunks WHERE section = ''"
     params: list = []
     if domain:
         sql += " AND domain = ?"
         params.append(domain)
     sql += " ORDER BY domain, guide"
-    for cid, summary, tokens, verified in con.execute(sql, params):
-        print(f"{cid:42} {tokens:>4}t  {verified:<11} {summary}")
+    print("id\ttokens\tverified\tsummary")
+    for cid, tokens, verified, summary in con.execute(sql, params):
+        print(f"{cid}\t{tokens}\t{verified}\t{esc(summary)}")
+    con.close()
+    return 0
+
+
+def export(domain: str | None) -> int:
+    """The whole corpus as one flat TSV.
+
+    This is the machine-readable artifact: a single file a model can read
+    directly, and that git can still diff line by line.
+    """
+    con = open_db()
+    if con is None:
+        return 2
+    sql = "SELECT id, tokens, verified, recheck_by, summary, body FROM chunks"
+    params: list = []
+    if domain:
+        sql += " WHERE domain = ?"
+        params.append(domain)
+    sql += " ORDER BY domain, guide, ord"
+    print("id\ttokens\tverified\trecheck_by\tsummary\tbody")
+    for row in con.execute(sql, params):
+        print("\t".join(esc(c) for c in row))
     con.close()
     return 0
 
 
 def stale() -> int:
-    if not DB.exists():
-        print("no index — run `lucid index`", file=sys.stderr)
+    con = open_db()
+    if con is None:
         return 2
     today = date.today().isoformat()
-    con = sqlite3.connect(DB)
     rows = con.execute(
         "SELECT id, recheck_by FROM chunks WHERE section = '' AND recheck_by != '' "
         "AND recheck_by <= ? ORDER BY recheck_by", (today,)).fetchall()
     con.close()
-    if not rows:
-        print("nothing stale")
-        return 0
+    print("id\trecheck_by")
     for cid, when in rows:
-        print(f"{cid:42} recheck was {when}")
-    return 1
+        print(f"{cid}\t{when}")
+    return 1 if rows else 0
 
 
 # --------------------------------------------------------------------------
 # lint
 # --------------------------------------------------------------------------
 
-# Prohibitions aimed at the reader. Normative quotes (RFC MUST/SHOULD) are
-# exempt when they sit inside a blockquote or a code fence, because those are
-# the standard speaking, not the guide ordering the model around.
 # Imperative prohibitions only: sentence-initial, or a normative MUST NOT.
 # Descriptive uses ("the field is never set") are not prohibitions and would
 # make the lint noisy enough to be disabled, which defeats it.
@@ -363,6 +429,8 @@ PROHIBITION = re.compile(
     r"|\b(MUST NOT|Forbidden|Prohibited)\b",
     re.MULTILINE,
 )
+
+VALID_STATUS = {"rfc", "standard", "draft", "vendor", "practitioner", "opinion"}
 
 
 def strip_quoted(text: str) -> str:
@@ -385,8 +453,7 @@ def check() -> int:
 
     for guide_path in sorted((ROOT / "domains").glob("*/guides/*.md")):
         rel = guide_path.relative_to(ROOT)
-        text = guide_path.read_text(encoding="utf-8")
-        meta, body = parse_frontmatter(text)
+        meta, body = parse_frontmatter(guide_path.read_text(encoding="utf-8"))
         for key in required:
             if not meta.get(key):
                 errors.append(f"{rel}: missing frontmatter '{key}'")
@@ -399,8 +466,8 @@ def check() -> int:
             errors.append(f"{rel}: no '## How to' section")
         if "## Variations" not in body:
             errors.append(f"{rel}: no '## Variations' section (guidance must say where it stops applying)")
-        # A backticked standards/docs path must resolve. v1 ranked every skill below
-        # a document that had been deleted; this is the check that catches that.
+        # A backticked standards/docs path must resolve. v1 ranked every skill
+        # below a document that had been deleted; this is the check for that.
         for ref in re.findall(r"`((?:standards|docs|templates)/[^`]+\.md)`", body):
             if not (ROOT / ref).is_file():
                 errors.append(f"{rel}: cites missing file '{ref}'")
@@ -408,14 +475,15 @@ def check() -> int:
             for m in PROHIBITION.finditer(line):
                 warnings.append(f"{rel}:{i}: '{m.group(1)}' — state the technique, not the ban")
 
-    for src_path in sorted((ROOT / "domains").glob("*/sources.json")):
-        for s in json.loads(src_path.read_text(encoding="utf-8")).get("sources", []):
+    for src_path in sorted((ROOT / "domains").glob("*/sources.tsv")):
+        for s in read_tsv(src_path):
             for key in ("id", "url", "status", "accessed"):
                 if not s.get(key):
-                    errors.append(f"{src_path.relative_to(ROOT)}: source '{s.get('id','?')}' missing '{key}'")
-            if s.get("status") not in {"rfc", "standard", "draft", "vendor", "practitioner", "opinion"}:
-                errors.append(f"{src_path.relative_to(ROOT)}: source '{s.get('id','?')}' has unknown status "
-                              f"'{s.get('status')}' (rfc|standard|draft|vendor|practitioner|opinion)")
+                    errors.append(f"{src_path.relative_to(ROOT)}: source "
+                                  f"'{s.get('id','?')}' missing '{key}'")
+            if s.get("status") not in VALID_STATUS:
+                errors.append(f"{src_path.relative_to(ROOT)}: source '{s.get('id','?')}' has unknown "
+                              f"status '{s.get('status')}' ({'|'.join(sorted(VALID_STATUS))})")
 
     for w in warnings:
         print(f"warn  {w}")
@@ -432,9 +500,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(prog="lucid", description="Lucid Skills index and retrieval")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("index", help="rebuild the index from domains/")
+    sub.add_parser("index", help="update the index from domains/")
 
-    p = sub.add_parser("search", help="ranked chunks for a query")
+    p = sub.add_parser("search", help="ranked chunks as TSV")
     p.add_argument("query")
     p.add_argument("-n", "--limit", type=int, default=5)
     p.add_argument("-d", "--domain")
@@ -442,7 +510,10 @@ def main() -> int:
     p = sub.add_parser("retrieve", help="print a guide or section")
     p.add_argument("id")
 
-    p = sub.add_parser("list", help="guide inventory")
+    p = sub.add_parser("list", help="guide inventory as TSV")
+    p.add_argument("domain", nargs="?")
+
+    p = sub.add_parser("export", help="the whole corpus as one TSV")
     p.add_argument("domain", nargs="?")
 
     sub.add_parser("check", help="lint the corpus")
@@ -457,6 +528,8 @@ def main() -> int:
         return retrieve(args.id)
     if args.cmd == "list":
         return list_guides(args.domain)
+    if args.cmd == "export":
+        return export(args.domain)
     if args.cmd == "check":
         return check()
     if args.cmd == "stale":

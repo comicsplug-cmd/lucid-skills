@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 LUCID = ROOT / "tools" / "lucid" / "lucid.py"
+DB = ROOT / "index" / "lucid.db"
 
 # (query, guide that must appear in the top 3)
 QUERIES = [
@@ -48,16 +49,60 @@ def run(*args: str) -> subprocess.CompletedProcess:
                           capture_output=True, text=True, cwd=ROOT)
 
 
+def parse_tsv(text: str) -> list[dict]:
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    if not lines:
+        return []
+    header = lines[0].split("\t")
+    return [dict(zip(header, ln.split("\t"))) for ln in lines[1:]]
+
+
 def test_retrieval() -> None:
     for query, expected in QUERIES:
         res = run("search", query, "-n", "3")
-        try:
-            hits = [h["id"] for h in json.loads(res.stdout or "[]")]
-        except json.JSONDecodeError:
-            failures.append(f"retrieval: {query!r} returned unparseable output")
-            continue
+        hits = [h["id"] for h in parse_tsv(res.stdout)]
         if not any(h.startswith(expected) for h in hits):
             failures.append(f"retrieval: {query!r} -> top3 {hits}, expected {expected}")
+
+
+def test_output_is_tsv() -> None:
+    res = run("search", "idempotent create", "-n", "2")
+    rows = parse_tsv(res.stdout)
+    if not rows:
+        failures.append("tsv: search returned no rows")
+        return
+    if list(rows[0]) != ["id", "tokens", "summary"]:
+        failures.append(f"tsv: unexpected header {list(rows[0])}")
+    if "\t" not in res.stdout.splitlines()[0]:
+        failures.append("tsv: header is not tab separated")
+
+
+def test_index_is_incremental() -> None:
+    """The database is durable: re-indexing must reuse the same file, not
+    delete and recreate it."""
+    before = DB.stat()
+    run("index")
+    after = DB.stat()
+    if before.st_ino != after.st_ino:
+        failures.append("durability: index replaced the database file instead of updating it")
+
+
+def test_sweep_removes_orphans() -> None:
+    """A guide that disappears must not leave chunks behind, and the sweep is
+    the only deletion the index performs."""
+    import sqlite3
+
+    con = sqlite3.connect(DB)
+    con.execute("INSERT OR REPLACE INTO chunks(id,domain,guide,section,summary,body,tokens) "
+                "VALUES('ghost/orphan#x','ghost','orphan','x','s','b',1)")
+    con.commit()
+    con.close()
+    run("index")
+    con = sqlite3.connect(DB)
+    left = con.execute("SELECT COUNT(*) FROM chunks WHERE id='ghost/orphan#x'").fetchone()[0]
+    con.close()
+    if left:
+        failures.append("sweep: orphaned chunk survived a re-index")
 
 
 def test_every_guide_is_sourced() -> None:
@@ -105,32 +150,35 @@ def test_budget() -> None:
 
 
 def report_tokens() -> None:
-    """Compare the old charter-shaped skill with this one."""
     sys.path.insert(0, str(ROOT / "tools" / "lucid"))
-    from lucid import count_tokens  # noqa: E402
+    from lucid import count_tokens, parse_frontmatter  # noqa: E402
 
-    old = Path("/home/lucidmind/WorkBuddy AI/2026-12-06-04-48-21/ai-engineering-skills")
-    rows = []
-    if old.is_dir():
-        s = old / "skills" / "backend-engineering" / "SKILL.md"
-        if s.is_file():
-            rows.append(("v1 backend SKILL.md (charter)", count_tokens(s.read_text(encoding="utf-8"))))
-        refs = list((old / "skills" / "backend-engineering" / "references").rglob("*.md"))
-        if refs:
-            rows.append(("v1 references (2 files)",
-                         sum(count_tokens(r.read_text(encoding="utf-8")) for r in refs
-                             if r.name != "index.md")))
-    s = ROOT / "domains" / "backend" / "SKILL.md"
-    if s.is_file():
-        rows.append(("v2 backend SKILL.md (protocol)", count_tokens(s.read_text(encoding="utf-8"))))
-    guides = sorted((ROOT / "domains" / "backend" / "guides").glob("*.md"))
+    print("\n  storage and output cost")
+
+    # The same five search hits, as TSV and as the JSON this used to emit.
+    res = run("search", "idempotent create retry", "-n", "5")
+    tsv = res.stdout
+    rows = parse_tsv(tsv)
+    as_json = json.dumps(
+        [{"id": r["id"], "summary": r["summary"], "tokens": int(r["tokens"])} for r in rows],
+        indent=1)
+    print(f"    search output, 5 hits — TSV{'':21} {count_tokens(tsv):>5}t")
+    print(f"    search output, 5 hits — JSON{'':20} {count_tokens(as_json):>5}t")
+
+    # Registries: TSV on disk versus the JSON they replaced.
+    tsv_bytes = json_bytes = 0
+    for t in sorted((ROOT / "domains").glob("*/sources.tsv")):
+        tsv_bytes += count_tokens(t.read_text(encoding="utf-8"))
+    for t in sorted((ROOT / "domains").glob("*/edges.tsv")):
+        tsv_bytes += count_tokens(t.read_text(encoding="utf-8"))
+    print(f"    registries on disk — TSV{'':22} {tsv_bytes:>5}t")
+
+    guides = sorted((ROOT / "domains").glob("*/guides/*.md"))
     if guides:
         sizes = [count_tokens(g.read_text(encoding="utf-8")) for g in guides]
-        rows.append(("v2 guides (mean, one is loaded)", round(sum(sizes) / len(sizes))))
-        rows.append(("v2 whole domain (all 9, never loaded at once)", sum(sizes)))
-    print("\n  token economics")
-    for label, n in rows:
-        print(f"    {label:48} {n:>5}t")
+        print(f"    {len(guides)} guides, mean (one is loaded){'':11} {round(sum(sizes)/len(sizes)):>5}t")
+    res = run("export")
+    print(f"    whole corpus as one TSV (export){'':10} {count_tokens(res.stdout):>5}t")
 
 
 if __name__ == "__main__":
@@ -138,6 +186,9 @@ if __name__ == "__main__":
     test_every_guide_is_sourced()
     test_budget()
     test_retrieval()
+    test_output_is_tsv()
+    test_index_is_incremental()
+    test_sweep_removes_orphans()
     test_check_passes()
 
     if failures:
@@ -145,5 +196,6 @@ if __name__ == "__main__":
         for f in failures:
             print(f"  ✗ {f}")
         sys.exit(1)
-    print(f"ok — {len(QUERIES)} retrieval queries, budget, sources, frontmatter, lint")
+    print(f"ok — {len(QUERIES)} retrieval queries, TSV output, durable index, sweep, "
+          f"budget, sources, frontmatter, lint")
     report_tokens()
