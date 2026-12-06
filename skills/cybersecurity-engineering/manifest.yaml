@@ -1,0 +1,50 @@
+id: cybersecurity-engineering
+version: 0.1.0
+status: available
+last_verified: 2026-12-06
+
+# --- routing: string match only, never interpretation ---
+triggers:
+  - security
+  - threat model
+  - vulnerability
+  - cve
+  - exploit
+  - auth design
+  - secrets
+  - supply chain
+  - incident
+accepts:
+  - threat_model
+  - review
+  - audit
+  - triage
+
+# --- what CoS must supply before work can start ---
+requires_input:
+  required: [objective, acceptance_criteria, artifact_paths]
+  helpful: [existing_schema, project_context]
+
+# --- what comes back ---
+returns:
+  - findings
+  - evidence
+  - open_questions
+
+# --- boundaries: topic -> owning agent ---
+refuses:
+  "data-at-rest mechanics": database-engineering
+  "infrastructure configuration": devops-engineering
+  "whether a specific CVE or advisory applies": technical-research
+
+# --- depth per reference area (validator recomputes) ---
+depth:
+  threat-modeling: partial
+  triage: partial
+
+contracts_with:
+  - database-engineering
+  - devops-engineering
+  - technical-research
+
+entrypoint: SKILL.md

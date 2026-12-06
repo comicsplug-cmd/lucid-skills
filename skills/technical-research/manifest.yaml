@@ -1,0 +1,47 @@
+id: technical-research
+version: 0.1.0
+status: available
+last_verified: 2026-12-06
+
+# --- routing: string match only, never interpretation ---
+triggers:
+  - research
+  - verify
+  - fact check
+  - compare sources
+  - latest version
+  - investigate
+  - citation
+accepts:
+  - research
+  - verify
+  - compare
+
+# --- what CoS must supply before work can start ---
+requires_input:
+  required: [objective, acceptance_criteria, artifact_paths]
+  helpful: [existing_schema, project_context]
+
+# --- what comes back ---
+returns:
+  - findings
+  - evidence
+  - open_questions
+
+# --- boundaries: topic -> owning agent ---
+refuses:
+  "whether an advisory applies to a given deployment": cybersecurity-engineering
+  "what a finding means for scope": product-management
+  "document structure and prose": technical-documentation
+
+# --- depth per reference area (validator recomputes) ---
+depth:
+  protocol: partial
+  sources: partial
+
+contracts_with:
+  - cybersecurity-engineering
+  - product-management
+  - technical-documentation
+
+entrypoint: SKILL.md

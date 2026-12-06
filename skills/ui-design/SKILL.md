@@ -8,10 +8,7 @@ family: design
 platforms: [all]
 depends_on: [branding]
 referenced_by: [web, android, ux-design]
-token_budget: 2000
 last_verified: 2026-12-03
-update_status: active
-sources: []
 agent_created: true
 ---
 
@@ -35,10 +32,10 @@ without inventing any visual value.
 
 ## When NOT to Activate
 
-- Creating the palette, type scale, or token file — that is `branding`.
+- Creating the palette, type scale, or token file — that is `ui-design`.
 - Deciding what the screen should do, or the order of steps in a task — that is `ux-design`.
-- Deciding which features exist — that is `product-design`.
-- Writing implementation code — that is `web` or `android`, which consume this skill's spec.
+- Deciding which features exist — that is `product-management`.
+- Writing implementation code — that is `web-engineering` or `android-engineering`, which consume this skill's spec.
 - A pure accessibility audit with no design change — that is `standards/accessibility.md`.
 
 ## Scope
@@ -47,9 +44,9 @@ without inventing any visual value.
 component visual specification and states · responsive composition · motion application ·
 density.
 
-**Defers to:** `branding` for every token value · `ux-design` for flow, IA, and microcopy ·
-`web` and `android` for platform implementation · `standards/accessibility.md` for contrast,
-target-size, and focus thresholds · `product-design` for scope.
+**Defers to:** `ui-design` for every token value · `ux-design` for flow, IA, and microcopy ·
+`web-engineering` and `android-engineering` for platform implementation · `standards/accessibility.md` for contrast,
+target-size, and focus thresholds · `product-management` for scope.
 
 ## Areas of Expertise
 
@@ -75,7 +72,7 @@ One activation covers the whole discipline. `references/index.md` shows which su
 ## Required Workflows
 
 1. **Read the tokens first.** Open `brand/tokens.json`. If it does not exist, stop and run
-   `branding`. Designing without tokens produces values that must later be replaced.
+   `ui-design`. Designing without tokens produces values that must later be replaced.
 2. **Declare the hierarchy.** Name the one thing on the screen that must be seen first, second,
    third. If two things tie for first, the screen has no hierarchy.
 3. **Build the skeleton before the surface.** Regions and grid, using only `space` tokens. Verify
@@ -85,7 +82,7 @@ One activation covers the whole discipline. `references/index.md` shows which su
    loading, empty, error, and — for lists — the single-item and overflow cases.
 5. **Compose responsively.** Declare behavior at each `breakpoint`: what reflows, what collapses,
    what is dropped. Never simply scale down.
-6. **Verify.** Contrast via `branding`'s checker; hardcoded values via
+6. **Verify.** Contrast via `ui-design`'s checker; hardcoded values via
    `python scripts/check_hardcoded_colors.py <files> --tokens brand/tokens.json`; keyboard path by
    tabbing through the actual build.
 

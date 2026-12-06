@@ -1,0 +1,53 @@
+id: ai-engineering
+version: 0.1.0
+status: available
+last_verified: 2026-12-06
+
+# --- routing: string match only, never interpretation ---
+triggers:
+  - llm
+  - rag
+  - embeddings
+  - agent
+  - tool calling
+  - prompt
+  - evaluation
+  - inference
+  - vector search
+accepts:
+  - design
+  - implement
+  - evaluate
+  - review
+
+# --- what CoS must supply before work can start ---
+requires_input:
+  required: [objective, acceptance_criteria, interface_contracts]
+  helpful: [existing_schema, project_context]
+
+# --- what comes back ---
+returns:
+  - diff
+  - evidence
+  - deferred_items
+  - open_questions
+
+# --- boundaries: topic -> owning agent ---
+refuses:
+  "the endpoint, idempotency, and rate limiting": backend-engineering
+  "injection threat models and data-boundary policy": cybersecurity-engineering
+  "vector storage schema and index choice": database-engineering
+  "where evals sit in CI": qa-testing-engineering
+
+# --- depth per reference area (validator recomputes) ---
+depth:
+  evaluation: partial
+  retrieval: partial
+
+contracts_with:
+  - backend-engineering
+  - cybersecurity-engineering
+  - database-engineering
+  - qa-testing-engineering
+
+entrypoint: SKILL.md

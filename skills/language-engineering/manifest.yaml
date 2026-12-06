@@ -1,0 +1,78 @@
+id: language-engineering
+version: 0.1.0
+status: available
+last_verified: 2026-12-06
+
+# --- routing: string match only, never interpretation ---
+triggers:
+  - language selection
+  - idiom
+  - port
+  - migrate
+  - toolchain
+  - which language
+  - rewrite in
+  - borrow checker
+  - cargo
+  - clippy
+  - dependency policy
+accepts:
+  - select
+  - implement
+  - review
+  - port
+  - modernise
+
+# --- matchable sub-domains, so CoS can route to a substrate ---
+substrates:
+  - rust
+  - python
+  - go
+  - typescript
+  - kotlin
+  - swift
+  - c
+  - cpp
+
+# --- what CoS must supply before work can start ---
+requires_input:
+  required: [objective, acceptance_criteria, interface_contracts]
+  helpful: [existing_code_paths, target_platform, performance_envelope]
+
+# --- what comes back ---
+returns:
+  - diff
+  - evidence
+  - deferred_items
+  - open_questions
+
+# --- boundaries: topic -> owning agent ---
+refuses:
+  "system decomposition and boundaries": software-architecture
+  "schema and index design": database-engineering
+  "visual hierarchy and layout": ui-design
+  "flows, states, microcopy": ux-design
+  "build, container, rollout": devops-engineering
+  "test strategy and coverage": qa-testing-engineering
+  "threat models and trust boundaries": cybersecurity-engineering
+
+# --- depth per substrate (validator recomputes from references/) ---
+depth:
+  lang.rust: full
+  lang.python: unbuilt
+  lang.go: unbuilt
+  lang.typescript: unbuilt
+  lang.kotlin: unbuilt
+  lang.swift: unbuilt
+  lang.c: unbuilt
+  lang.cpp: unbuilt
+
+contracts_with:
+  - backend-engineering
+  - cybersecurity-engineering
+  - database-engineering
+  - devops-engineering
+  - qa-testing-engineering
+  - software-architecture
+
+entrypoint: SKILL.md

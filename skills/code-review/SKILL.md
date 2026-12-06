@@ -8,10 +8,7 @@ family: quality
 platforms: [all]
 depends_on: []
 referenced_by: [procedure-engineering, testing-qa]
-token_budget: 2000
 last_verified: 2026-12-03
-update_status: active
-sources: []
 agent_created: true
 ---
 
@@ -34,7 +31,7 @@ the change fixed rather than defended.
 
 - Writing the fix. Review identifies; it does not take over the branch.
 - Designing the architecture — that is the domain skill, before the code exists.
-- Producing the threat model — that is `cybersecurity`. This skill applies its checklist.
+- Producing the threat model — that is `cybersecurity-engineering`. This skill applies its checklist.
 - Judging formatting and naming style. Automate it; do not spend human attention on it.
 - Reviewing a 3,000-line diff in one pass. Split it first.
 
@@ -43,9 +40,9 @@ the change fixed rather than defended.
 **Owns:** reading order · severity taxonomy · comment phrasing and structure · review scope and size
 discipline · the evidence gate before approval · the review checklist's shape.
 
-**Defers to:** `cybersecurity` for the content of security checks · `testing-qa` for test strategy and
+**Defers to:** `cybersecurity-engineering` for the content of security checks · `qa-testing-engineering` for test strategy and
 gates · `standards/*` for the normative bar · domain skills for language-specific correctness ·
-`procedure-engineering` for the final-review process.
+`chief-of-staff` for the final-review process.
 
 ## Areas of Expertise
 
@@ -106,7 +103,7 @@ One activation covers the whole discipline. `references/index.md` shows which su
 - Reviewers fatigue; a long review's later comments are weaker than its earlier ones. This is a reason to
   split, not a reason to review harder.
 - Cannot see runtime context: production data shape, traffic patterns, or concurrent changes in flight.
-- Security review by a non-specialist is a checklist, not an assessment; escalate to `cybersecurity` for
+- Security review by a non-specialist is a checklist, not an assessment; escalate to `cybersecurity-engineering` for
   anything touching authentication, payments, or cryptography.
 
 ## Reference Index

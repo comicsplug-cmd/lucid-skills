@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Entry point for the aiskill CLI.
+#
+#   ./bin/aiskill validate
+#   ./bin/aiskill render --cos ../my-project/COS.md
+#
+# Or put it on PATH:
+#   ln -s "$PWD/bin/aiskill" ~/.local/bin/aiskill
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "$here/../tools/aiskill/aiskill.py" "$@"

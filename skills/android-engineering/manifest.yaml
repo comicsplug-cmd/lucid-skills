@@ -1,0 +1,57 @@
+id: android-engineering
+version: 0.1.0
+status: available
+last_verified: 2026-12-06
+
+# --- routing: string match only, never interpretation ---
+triggers:
+  - android
+  - kotlin
+  - jetpack compose
+  - room
+  - workmanager
+  - gradle
+  - activity lifecycle
+  - jni
+  - ndk
+accepts:
+  - implement
+  - review
+  - debug
+  - optimise
+
+# --- what CoS must supply before work can start ---
+requires_input:
+  required: [objective, acceptance_criteria, interface_contracts]
+  helpful: [existing_schema, project_context]
+
+# --- what comes back ---
+returns:
+  - diff
+  - evidence
+  - deferred_items
+  - open_questions
+
+# --- boundaries: topic -> owning agent ---
+refuses:
+  "the API contract": backend-engineering
+  "threat modelling and secrets policy": cybersecurity-engineering
+  "schema and index design": database-engineering
+  "test strategy": qa-testing-engineering
+  "layout, hierarchy, and component appearance": ui-design
+  "flows and states": ux-design
+
+# --- depth per reference area (validator recomputes) ---
+depth:
+  compose: partial
+  persistence: partial
+
+contracts_with:
+  - backend-engineering
+  - cybersecurity-engineering
+  - database-engineering
+  - qa-testing-engineering
+  - ui-design
+  - ux-design
+
+entrypoint: SKILL.md

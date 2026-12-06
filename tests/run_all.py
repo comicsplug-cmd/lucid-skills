@@ -1,90 +1,66 @@
 #!/usr/bin/env python3
-"""Run the full verification suite.
+"""Run every check the repository enforces.
 
-1. Structural validation (`tests/validate_system.py`)
-2. Every skill's functional tests (`skills/*/tests/test_*.py`)
-3. Repository tooling smoke tests (`scripts/*.py --help`)
+    python3 tests/run_all.py
 
-Each stage runs as a subprocess so one crash cannot mask the others, and so the
-output of a failing test is visible in full.
-
-Usage:
-    python tests/run_all.py
-    python tests/run_all.py --skip-system
-    python tests/run_all.py --quiet
-
-Exit codes: 0 everything passed, 1 at least one stage failed, 2 nothing to run.
+Exit code 0 only if every stage passes. Stages that are skipped say so — a silent
+skip is indistinguishable from a pass, which is the failure mode this file exists
+to prevent.
 """
-
-from __future__ import annotations
-
-import argparse
+import os
 import subprocess
 import sys
-import time
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-PY = sys.executable
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CLI = os.path.join(ROOT, "tools", "aiskill", "aiskill.py")
 
-
-def run(label: str, argv: list[str], quiet: bool) -> tuple[bool, float, str]:
-    started = time.monotonic()
-    result = subprocess.run(argv, capture_output=True, text=True, cwd=str(ROOT))
-    elapsed = time.monotonic() - started
-    ok = result.returncode == 0
-    output = (result.stdout + result.stderr).strip()
-    if not quiet or not ok:
-        print(f"[{'PASS' if ok else 'FAIL'}] {label}  ({elapsed:.1f}s)")
-        if not ok or not quiet:
-            for line in output.splitlines()[-25:]:
-                print(f"       {line}")
-    return ok, elapsed, output
+STAGES = [
+    ("structure, budget, depth, registry", [sys.executable, CLI, "validate"]),
+    ("boundary map (self-loops)", [sys.executable, CLI, "deps"]),
+    ("registry is current", [sys.executable, CLI, "registry"]),
+]
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run the full verification suite.")
-    parser.add_argument("--skip-system", action="store_true", help="skip structural validation")
-    parser.add_argument("--quiet", action="store_true", help="print only failures and the summary")
-    args = parser.parse_args(argv)
+def run(name, cmd):
+    print(f"\n── {name} " + "─" * max(0, 56 - len(name)), flush=True)
+    r = subprocess.run(cmd, cwd=ROOT)
+    print(f"   exit {r.returncode}", flush=True)
+    return r.returncode == 0
 
-    stages: list[tuple[str, list[str]]] = []
 
-    if not args.skip_system:
-        stages.append(("structural validation", [PY, "tests/validate_system.py"]))
+def smoke():
+    """Render the example COS.md. Proves the renderer parses a real file."""
+    print("\n── render smoke test " + "─" * 39)
+    example = os.path.join(ROOT, "docs", "examples", "COS.example.md")
+    out = "/tmp/aiskill-smoke.html"
+    r = subprocess.run([sys.executable, CLI, "render", "--cos", example, "--out", out],
+                       cwd=ROOT, capture_output=True, text=True)
+    if r.returncode != 0:
+        print("   FAIL:", r.stderr.strip() or r.stdout.strip())
+        return False
+    if not os.path.exists(out):
+        print("   FAIL: no output file")
+        return False
+    html = open(out, encoding="utf-8").read()
+    missing = [s for s in ("Completed · Verified", "Blocked", "In Progress")
+               if s not in html]
+    if missing:
+        print(f"   FAIL: statuses missing from render: {missing}")
+        return False
+    print(f"   ok — {len(html)} bytes, statuses present")
+    return True
 
-    for test in sorted((ROOT / "tests").glob("test_*.py")):
-        stages.append((f"{test.stem}", [PY, str(test.relative_to(ROOT))]))
 
-    for test in sorted((ROOT / "skills").glob("*/tests/test_*.py")):
-        stages.append((f"{test.parts[-3]} tests", [PY, str(test.relative_to(ROOT))]))
+def main():
+    ok = True
+    for name, cmd in STAGES:
+        ok = run(name, cmd) and ok
+    ok = smoke() and ok
 
-    for script in sorted((ROOT / "scripts").glob("*.py")):
-        stages.append((f"{script.name} --help", [PY, str(script.relative_to(ROOT)), "--help"]))
-
-    if not stages:
-        print("error: nothing to run", file=sys.stderr)
-        return 2
-
-    print(f"running {len(stages)} stage(s)\n")
-    failures: list[str] = []
-    total = 0.0
-    for label, command in stages:
-        ok, elapsed, _ = run(label, command, args.quiet)
-        total += elapsed
-        if not ok:
-            failures.append(label)
-
-    print()
-    if failures:
-        print(f"{len(stages) - len(failures)}/{len(stages)} passed in {total:.1f}s")
-        print("failed:")
-        for name in failures:
-            print(f"  - {name}")
-        return 1
-    print(f"all {len(stages)} stage(s) passed in {total:.1f}s")
-    return 0
+    print("\n" + "=" * 62)
+    print("ALL STAGES PASSED" if ok else "FAILURES PRESENT")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

@@ -4,6 +4,65 @@ Repository-level history. Per-skill history lives in each `skills/<name>/CHANGEL
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
+## [1.0.0] — 2026-12-06
+
+Restructured from a flat collection of 17 knowledge skills into three roles: an orchestrator, 16
+domain agents, and a currency maintainer. This is a breaking change to the layout and to the
+contract between a skill and its caller.
+
+### Added
+
+- **`chief-of-staff`** — orchestrator. `SKILL.md` (role, firewall, load discipline), `AGENTS.md`
+  (charter, approval gates, failure semantics, degraded mode), 7 protocols
+  (`00-intake` … `06-completion`), 3 templates (`cos.md`, `assignment.md`, `report.md`),
+  `registry/domains.yaml`, `wiki/lessons.md`.
+- **`current-affairs`** — knowledge currency. Proposes changes to `references/`; the owning agent's
+  verdict is the only thing that accepts one. 3 procedures (`sweep`, `propose`, `escalate`) and a
+  source registry.
+- **`software-architecture`** — new agent. Owns decomposition, boundaries, and interface contracts;
+  supplies the contract table CoS coordinates around.
+- **`language-engineering`** — replaces the single-language `rust` skill. One discipline, per-language
+  substrates under `references/languages/<lang>/`. Adding a language is now a directory, not an agent.
+- **`tools/aiskill`** — the execution layer: `doctor`, `validate`, `registry`, `budget`, `stale`,
+  `deps`, `state`, `render`. Stdlib-only with a bundled YAML subset parser.
+- **`COS.md`** — one file per project holding the brief, checklist, contract table, decision log, and
+  resume point. Seven statuses including `cancelled`; renderer produces an HTML dashboard.
+- **`manifest.yaml`** per agent — routing data (`triggers`, `substrates`, `accepts`, `depth`,
+  `refuses`), replacing the v1 `metadata.yaml` and central `registry.yaml`.
+
+### Changed
+
+- Token budget restated as **2400** in `chars/4` units, equivalent to the v1 counter's 2000. The unit
+  is now stated because an unstated unit is not a budget.
+- `branding` dissolved into `ui-design/references/brand/` — it was a reference area, not a discipline.
+- `product-design` → `product-management`; `ai-ml` → `ai-engineering`; `testing-qa` →
+  `qa-testing-engineering`; `research-verification` → `technical-research`; and 7 others gained
+  `-engineering` suffixes. All `id`, `name`, and cross-references rewritten.
+- `docs/skill-boundaries.md` rewritten: the manifests are authoritative, the document is the
+  human-readable view. 15 mutual seams documented.
+- `templates/SKILL.template.md` rewritten for the new sections (`Scope`, `Refuses`, `depth`).
+
+### Removed
+
+- **`procedure-engineering`** as a skill. Its workflow became CoS's protocols, its state file became
+  `COS.md`, its renderer became `aiskill render`.
+- `registry.yaml` (root) — replaced by generated `registry/domains.yaml`.
+- `metadata.yaml` per skill — replaced by `manifest.yaml`.
+- v1 `tests/validate_system.py`, `test_integration.py`, `run_all.py`, and `tools/state.py`,
+  `render.py`, `check_sources.py`, `gen_metadata.py` — archived under `docs/archive/`.
+
+### Fixed
+
+- The v1 install path (`~/.workbuddy-ai/skills/`) did not exist on a current WorkBuddy install, which
+  read `~/.workbuddy/skills/`. Following the old README was a silent no-op. Corrected in `README.md`.
+
+### Notes
+
+Architecture is settled; depth is not. Only `language-engineering` carries full references (rust, 9
+files). 14 domains are index-complete with 1–3 reference files per area, and `manifest.yaml` declares
+that honestly so CoS routes to a thin agent as thin. See `PLAN.md` for the open Phase 0 question —
+whether the harness can spawn subagents — which selects the concurrency model.
+
 ## [0.2.1] — 2026-12-04
 
 ### Fixed

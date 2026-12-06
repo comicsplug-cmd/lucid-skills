@@ -8,10 +8,7 @@ family: design
 platforms: [all]
 depends_on: [branding]
 referenced_by: [ui-design, product-design, web]
-token_budget: 2000
 last_verified: 2026-12-03
-update_status: active
-sources: []
 agent_created: true
 ---
 
@@ -37,9 +34,9 @@ without support.
 ## When NOT to Activate
 
 - Visual styling, spacing, or component appearance — that is `ui-design`.
-- Creating the palette or the voice document — that is `branding`.
-- Deciding which features to build or what to cut — that is `product-design`.
-- Implementing the flow in code — that is `web` or `android`.
+- Creating the palette or the voice document — that is `ui-design`.
+- Deciding which features to build or what to cut — that is `product-management`.
+- Implementing the flow in code — that is `web-engineering` or `android-engineering`.
 - A single string with no flow around it. Use `brand/voice.md` directly.
 
 ## Scope
@@ -48,8 +45,8 @@ without support.
 diagrams and branch coverage · interaction-level state design · cognitive load · form and
 validation design · error prevention and recovery · usability test design.
 
-**Defers to:** `ui-design` for visual hierarchy and components · `branding` for voice, tone, and
-tokens · `product-design` for scope and success metrics · `standards/accessibility.md` for
+**Defers to:** `ui-design` for visual hierarchy and components · `ui-design` for voice, tone, and
+tokens · `product-management` for scope and success metrics · `standards/accessibility.md` for
 keyboard, focus, and announcement requirements · `technical-documentation` for user-facing help
 content.
 

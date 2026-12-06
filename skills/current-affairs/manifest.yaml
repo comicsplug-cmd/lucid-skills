@@ -1,0 +1,47 @@
+id: current-affairs
+version: 0.1.0
+status: available
+last_verified: 2026-12-06
+
+# --- routing: string match only, never interpretation ---
+triggers:
+  - update knowledge
+  - refresh references
+  - currency
+  - stale
+  - re-verify
+  - outdated
+  - new version
+  - deprecation
+accepts:
+  - sweep
+  - propose
+  - verify_currency
+
+# --- what CoS must supply before work can start ---
+requires_input:
+  required: [objective, target_skills]
+  helpful: [volatility_filter, max_proposals]
+
+# --- what comes back ---
+returns:
+  - proposals
+  - evidence
+  - open_questions
+
+# --- boundaries: topic -> owning agent ---
+refuses:
+  "behaviour or procedure change": chief-of-staff
+  "domain knowledge creation": language-engineering
+  "project-scoped questions": technical-research
+  "accepting its own proposal": chief-of-staff
+
+# --- depth per reference area (validator recomputes) ---
+depth:
+  sources: partial
+
+contracts_with:
+  - chief-of-staff
+  - technical-research
+
+entrypoint: SKILL.md

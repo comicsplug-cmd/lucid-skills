@@ -8,10 +8,7 @@ family: quality
 platforms: [all]
 depends_on: []
 referenced_by: [procedure-engineering, research-verification]
-token_budget: 2000
 last_verified: 2026-12-03
-update_status: active
-sources: []
 agent_created: true
 ---
 
@@ -33,9 +30,9 @@ is not bad prose — it is the wrong document type, or a document nobody owns.
 ## When NOT to Activate
 
 - Prose mechanics — active voice, sentence length, code block conventions: `standards/documentation.md`.
-- Voice and tone for user-facing product copy — that is `branding`'s `voice.md`.
-- The content of an API contract — that is `backend`.
-- The exact commands in a runbook — that is `devops`; this skill structures them.
+- Voice and tone for user-facing product copy — that is `ui-design`'s `voice.md`.
+- The content of an API contract — that is `backend-engineering`.
+- The exact commands in a runbook — that is `devops-engineering`; this skill structures them.
 - Marketing copy, landing pages, or release announcements.
 
 ## Scope
@@ -44,8 +41,8 @@ is not bad prose — it is the wrong document type, or a document nobody owns.
 audience definition · maintenance policy and ownership · changelog and ADR conventions · link
 integrity · the decision to delete a document.
 
-**Defers to:** `standards/documentation.md` for prose rules · `branding` for product voice ·
-`backend` for API semantics · `devops` for runbook procedures · `research-verification` for whether a
+**Defers to:** `standards/documentation.md` for prose rules · `ui-design` for product voice ·
+`backend-engineering` for API semantics · `devops-engineering` for runbook procedures · `technical-research` for whether a
 claim is true · domain skills for technical accuracy.
 
 ## Areas of Expertise

@@ -1,0 +1,51 @@
+id: devops-engineering
+version: 0.1.0
+status: available
+last_verified: 2026-12-06
+
+# --- routing: string match only, never interpretation ---
+triggers:
+  - deploy
+  - docker
+  - kubernetes
+  - terraform
+  - ci/cd
+  - pipeline
+  - iac
+  - sbom
+  - rollout
+accepts:
+  - design
+  - implement
+  - automate
+  - review
+
+# --- what CoS must supply before work can start ---
+requires_input:
+  required: [objective, acceptance_criteria, interface_contracts]
+  helpful: [existing_schema, project_context]
+
+# --- what comes back ---
+returns:
+  - diff
+  - evidence
+  - deferred_items
+  - open_questions
+
+# --- boundaries: topic -> owning agent ---
+refuses:
+  "application configuration semantics and health-check meaning": backend-engineering
+  "threat models, secret-management policy, and vulnerability severity thresholds": cybersecurity-engineering
+  "migration content and timing": database-engineering
+
+# --- depth per reference area (validator recomputes) ---
+depth:
+  containers: partial
+  delivery: partial
+
+contracts_with:
+  - backend-engineering
+  - cybersecurity-engineering
+  - database-engineering
+
+entrypoint: SKILL.md
