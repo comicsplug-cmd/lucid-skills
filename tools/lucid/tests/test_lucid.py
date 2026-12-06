@@ -64,6 +64,11 @@ QUERIES = [
     ("two services writing one table", "architecture/data-ownership"),
     ("strangler fig migration end state", "architecture/evolution"),
     ("consumer driven contract test", "architecture/contracts"),
+    ("how big should a pull request be", "code-review/size"),
+    ("review comment nit or blocking", "code-review/feedback"),
+    ("what to look for in a code review", "code-review/scope"),
+    ("reviewer reading a large diff", "code-review/reading"),
+    ("pull request description explain why", "code-review/author"),
 ]
 
 failures: list[str] = []

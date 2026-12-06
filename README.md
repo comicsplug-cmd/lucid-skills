@@ -22,11 +22,21 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `backend` | 9 | resources, status codes, errors, pagination, idempotency, versioning, resilience, async delivery, observability |
 | `security` | 6 | threat modelling, authentication, authorization, secrets, input validation, dependency risk |
 | `web` | 5 | rendering strategy, hydration, state and data, accessibility, performance |
+| `database` | 6 | schema design, indexing, query plans, transactions, migrations, N+1 |
+| `devops` | 5 | pipelines, containers, rollout, config, incident response |
+| `ai-engineering` | 6 | context budget, structured output, tool design, retrieval, evaluation, agent safety |
+| `architecture` | 6 | boundaries, contracts, data ownership, ADR, diagrams, evolution |
+| `code-review` | 5 | what to look for, size, reading a diff, feedback, the author's side |
 
-Three of thirty. The remaining domains from v1 (`software-architecture`, `code-review`, `qa-testing`,
-`database`, `devops`, `android`, `ios`, `ai-engineering`, `product`, `technical-research`,
-`technical-documentation`, and the marketing family) are rebuilt to this format one at a time, ordered by
-how fast their sources drift.
+Eight of thirty. The remaining domains from v1 (`android`, `qa-testing`, `technical-research`,
+`technical-documentation`, `product-management`, `language`, `current-affairs`, `ui`, `ux`, and the
+twelve-domain marketing family) are rebuilt to this format one at a time, ordered by how fast their
+sources drift.
+
+`chief-of-staff` is not rebuilt as a domain. In v1 it was orchestration — a router that read the request
+and forwarded to another skill. v2 has no router, because the harness already matches each `SKILL.md`
+description, and `edges.tsv` carries the cross-domain links that a router used to guess. A knowledge
+domain with no knowledge in it would be the v1 problem again.
 
 `web` deliberately does **not** restate platform APIs — that is what the installed
 `modern-web-guidance` corpus (213 use cases, maintained by the Chrome, Edge, Firefox and MDN teams) is
