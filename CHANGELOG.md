@@ -4,6 +4,35 @@ Repository-level history. Per-skill history lives in each `skills/<name>/CHANGEL
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
+## [1.0.2] — 2026-12-06
+
+The budget is now measured, and the built plugin is actually registered and loadable.
+
+### Fixed
+
+- **Token budget was an assertion, not a measurement.** v1 counted words and called them tokens;
+  v2 counted `chars/4` and believed it. Measured against `cl100k_base`, `chars/4` over-estimates by
+  5.8–16.7% on every `SKILL.md` (real ratio 4.23–4.67 chars/token), which is what made five files
+  look over 2000 when none were. The budget is back to the specified **2000 measured tokens** —
+  largest file is 1862, with ~7% headroom. `tiktoken` is used when present; otherwise a `chars/4.3`
+  fallback is labelled `estimated` and an over-budget result is a **warning, not an error**, because
+  a hard gate on an unmeasured number is a claim nobody checked.
+- **The built plugin declared no skills.** Its manifest had display metadata but no `skills` field,
+  so a registered plugin would have loaded zero skills. `skills` and `category: skill` are now
+  generated from the files on disk by the packager, from a repo-side template — a rebuild cannot
+  silently drop them again.
+- **Registration was guessed at.** A platform scan found the real mechanism: a `directory`-type
+  entry in `known_marketplaces.json` (same shape as `workbuddy-builtin`), with `manifestName` equal
+  to the marketplace's own `marketplace.json` `name`, plus an `enabledPlugins` key of the form
+  `plugin@marketplace` in `settings.json`. `tools/aiskill/register.py` now does both idempotently,
+  with backups, and refuses to register a plugin whose manifests do not agree.
+
+### Added
+
+- `tools/aiskill/tests/test_budget.py` — measures every `SKILL.md` against the real tokenizer,
+  asserts headroom for tokenizer variance, and pins the fallback's error band so it cannot drift.
+  Skips loudly without a tokenizer rather than passing quietly. Wired into `tests/run_all.py`.
+
 ## [1.0.1] — 2026-12-06
 
 Correctness pass over citations, the budget, and the packaging path. Everything here was found by

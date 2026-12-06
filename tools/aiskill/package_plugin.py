@@ -36,6 +36,7 @@ DOCS = ROOT / "docs"
 
 SHIPPED_DOCS = ("skill-boundaries.md", "usage-examples.md", "platform-findings.md")
 TOOLS = ROOT / "tools"
+PLUGIN_TEMPLATE = TOOLS / "aiskill" / "assets" / "plugin.template.json"
 SKIP_DIRS = {"__pycache__", ".pytest_cache"}
 SKIP_SUFFIXES = {".pyc", ".pyo"}
 
@@ -174,6 +175,19 @@ def main(argv: list[str] | None = None) -> int:
                 shutil.copy2(src, docs_dst / name)
                 shipped += 1
         print(f"copied {shipped} doc(s)")
+
+        # Generate the plugin manifest rather than hand-maintaining a copy in the
+        # harness directory. `skills` is the field the harness actually reads to
+        # decide what to load — without it a registered plugin exposes zero skills,
+        # which is exactly what happened to the first build of this one.
+        import json
+        manifest = json.loads(PLUGIN_TEMPLATE.read_text(encoding="utf-8"))
+        manifest["skills"] = [f"./skills/{n}" for n in names]
+        manifest_path = target / ".codebuddy-plugin" / "plugin.json"
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_text(
+            json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"wrote plugin.json ({len(manifest['skills'])} skills declared)")
 
         changed, dangling = rewrite_citations(target, write=True)
         print(f"rewrote citations in {changed} file(s)")

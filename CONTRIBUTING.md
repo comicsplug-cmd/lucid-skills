@@ -11,11 +11,18 @@
 
 ### Budget
 
-`SKILL.md` must stay **≤ 2400 tokens**, estimated as **characters ÷ 4**. The unit is stated
-because an unstated unit is not a budget: v1 documented "2,000 tokens" while counting *words*,
-so its real ceiling drifted ~25% above the number it advertised. One number, one unit, one place
-— `TOKEN_BUDGET` in `tools/aiskill/aiskill.py`, enforced by `aiskill validate`. If content does
-not fit, it belongs in `references/`; do not tune the estimator to pass.
+`SKILL.md` must stay **≤ 2000 tokens**, and the number is **measured**, not estimated. `aiskill
+budget` counts with `cl100k_base` when `tiktoken` is installed; the largest current file is 1862,
+so the budget holds with ~7% headroom.
+
+When no tokenizer is available the tool falls back to `chars/4.3` and labels the output
+`estimated`, and an over-budget result is a **warning, not an error** — a hard gate on an
+unmeasured number is a claim nobody checked. This is not pedantry: v1 counted *words* and called
+them tokens, then v2 counted `chars/4` and believed it. Measured, `chars/4` over-counts by
+5.8–16.7% on every file, which is what made five files look over budget when none were.
+
+One number, one place: `TOKEN_BUDGET` in `tools/aiskill/aiskill.py`. If content does not fit, it
+belongs in `references/`; do not tune the estimator to pass.
 
 ### No duplication
 

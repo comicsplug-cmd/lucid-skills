@@ -24,6 +24,9 @@ STAGES = [
     # noticed until it was run by hand.
     ("toolchain unit tests",
      [sys.executable, os.path.join(ROOT, "tools", "aiskill", "tests", "test_checklist.py")]),
+    # The budget is measured here, not asserted. Skips loudly without a tokenizer.
+    ("budget is measured, not estimated",
+     [sys.executable, os.path.join(ROOT, "tools", "aiskill", "tests", "test_budget.py")]),
 ]
 
 
