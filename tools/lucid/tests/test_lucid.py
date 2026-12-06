@@ -58,6 +58,12 @@ QUERIES = [
     ("eval judge regression prompt change", "ai-engineering/evaluation"),
     ("context window token cost tools", "ai-engineering/context-budget"),
     ("mcp server stateless session", "ai-engineering/tool-design"),
+    ("where to split service boundary", "architecture/boundaries"),
+    ("architecture decision record rejected options", "architecture/adr"),
+    ("c4 container diagram arrow label", "architecture/diagrams"),
+    ("two services writing one table", "architecture/data-ownership"),
+    ("strangler fig migration end state", "architecture/evolution"),
+    ("consumer driven contract test", "architecture/contracts"),
 ]
 
 failures: list[str] = []

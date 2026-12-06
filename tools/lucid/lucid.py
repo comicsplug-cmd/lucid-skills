@@ -306,6 +306,15 @@ STOP = {
     "and", "or", "which", "what", "how", "do", "does", "i", "my", "we", "it", "this", "that",
     "with", "should", "would", "can", "could", "when", "where", "why", "if", "then", "than",
     "at", "as", "by", "from", "into", "not", "no", "but", "so", "you", "your", "me",
+    # Generic English that carries no topical weight here. A small corpus makes
+    # these look rare, so bm25 gives them real weight and they outvote the term
+    # that names the topic — "where should state live" lost to a guide that
+    # merely said "live table". Dropping them is cheaper than tuning weights.
+    "live", "make", "makes", "made", "get", "gets", "got", "put", "use", "used", "uses",
+    "using", "need", "needs", "want", "wants", "look", "looks", "see", "say", "says", "go",
+    "goes", "also", "just", "only", "very", "much", "other", "some", "any", "each", "both",
+    "same", "own", "new", "old", "next", "per", "via", "still", "even", "well", "back",
+    "over", "out", "off", "again", "once", "here", "there", "now", "too", "first", "last",
 }
 
 
@@ -338,9 +347,9 @@ def search(query: str, limit: int, domain: str | None) -> int:
         con.close()
         return 1
     # Sections only: a guide-level row has no body and ranks as noise.
-    # bm25 weights, one per FTS column: id, summary, section, body.
-    # The id carries the guide's name, so a search for the name of a concept
-    # ("n plus one", "cache stampede") lands on the guide that is about it.
+    # bm25 weights, one per FTS column: id, summary, section, body. The id
+    # carries the guide's name, so searching the name of a concept ("n plus
+    # one") reaches the guide about it even when the body words differ.
     sql = ("SELECT c.id, c.tokens, c.summary, bm25(chunks_fts, 2.5, 1.0, 4.0, 1.0) AS score "
            "FROM chunks_fts JOIN chunks c ON c.rowid = chunks_fts.rowid "
            "WHERE chunks_fts MATCH ? AND c.body != ''")
