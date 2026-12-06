@@ -29,61 +29,95 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `code-review` | 5 | what to look for, size, reading a diff, feedback, the author's side |
 | `qa-testing` | 5 | strategy, unit tests, doubles, integration, flaky tests |
 
-Nine of thirty. The remaining domains from v1 (`android`, `technical-research`,
+Nine domains built. The remaining ones from v1 (`android`, `technical-research`,
 `technical-documentation`, `product-management`, `language`, `current-affairs`, `ui`, `ux`, and the
 twelve-domain marketing family) are rebuilt to this format one at a time, ordered by how fast their
 sources drift.
 
 `chief-of-staff` is not rebuilt as a domain. In v1 it was orchestration — a router that read the request
 and forwarded to another skill — and it carried no knowledge. What it was trying to do is now done once,
-at the package level, by the single `SKILL.md` described below.
+at the package level, by `skills/classifier`.
 
-## One skill, thirty domains
+## Two skills: a router and the corpus
 
-The package installs as **one** skill. Its root `SKILL.md` is the entry point: it carries the trigger,
-the routing protocol, and the rule that the corpus is read rather than recalled. The thirty domains are
-folders of guides behind it, reached through `lucid`, not thirty separately installed skills.
+This package installs **two** skills, and they do different jobs:
 
-That is the same shape as `modern-web-guidance` — one skill, 252 guides across 15 categories — and the
-reason is measured, not stylistic. Every installed skill puts its description in context for every
-conversation, whether or not the conversation touches it:
-
-| Installed | Always-on cost | Notes |
+| Skill | Job | Cost |
 |---|---|---|
-| 30 domain skills | ~2,100t | full descriptions; the harness truncates, so ~900-1,000t in practice |
-| this one skill | ~126t | the whole trigger, covering all 30 |
+| `classifier` | reads the request and names the one skill that should handle it | 91t description, 520t body |
+| `lucid` | the corpus — how-to guides and standards across the domains | 126t description |
 
-Routing is a command, not a paragraph of instructions the model has to interpret:
+The router is separate on purpose. Its duty is routing; it holds no domain knowledge and it is not part of
+the corpus. The corpus does not know what else is installed, and should not have to.
+
+### Why a router at all
+
+The harness matches a request against skill descriptions — but it does that by loading **all** of them.
+With 30 installed domains that is 30 descriptions in every conversation, including the ones that touch none
+of them: ~2,100t of description, ~900-1,000t after the harness truncates. The engine is fine; it is paying
+to read a menu on every turn.
+
+So one page is always in context, and it says where work goes:
+
+```
+classifier   91t description + 520t body, always available
+   └── lucid   → lucid search / retrieve → one section, ~130t
+   └── modern-web-guidance, deep-research, browser-use, ... (17 others)
+```
+
+The first draft of this file argued against a classifier, on the grounds that the harness already matches
+descriptions so a router duplicates it for the price of a round trip. That reasoning was about routing
+*accuracy*. The problem is cost: matching happens by loading the menu. A router replaces the menu with one
+line.
+
+### What the router must not be
+
+A page of prose telling the model to "activate the relevant skill". That has no way to know what is
+installed, so it drifts — and a router that names a skill which no longer exists sends work nowhere
+without raising an error.
+
+So the table is checked against the install:
 
 ```sh
-lucid domains                       # 30 lines: domain, guides, scope  (~18t per domain)
+python3 tools/route.py            # exit 1 if the table and the install disagree
+python3 tools/route.py --table    # draft rows from what is actually installed
+```
+
+It fails on a skill named in the table but not installed (`stale`), and on one installed but missing from
+the table (`unrouted`). Both are silent failures otherwise.
+
+Inside the corpus, routing is a command rather than a paragraph:
+
+```sh
+lucid domains                       # domain, guides, scope — generated, so it cannot drift
 lucid search "canary abort signal"  # already spans every domain
 lucid retrieve domain/devops        # the brief, when the question is domain-level
 ```
 
-`lucid domains` is generated from the corpus, so the routing table cannot drift from what the corpus
-actually contains — a hand-written router can, and does. Each domain's `BRIEF.md` carries a one-line
-`scope`, which is exactly the routing row.
-
-Domain briefs are indexed so `lucid retrieve domain/<name>` resolves, but they are **excluded from
-search results**. A brief names every topic in its domain, so it matches every query and answers none;
-it is a destination reached by routing, not a ranking candidate. There is a test for that.
+Domain briefs are indexed so `lucid retrieve domain/<name>` resolves, but they are **excluded from search
+results**. A brief names every topic in its domain, so it matches every query and answers none; it is a
+destination reached by routing, not a ranking candidate. There is a test for that.
 
 ## Layout
 
 ```
-SKILL.md                the entry point — the only installed skill (~126t description)
-domains/
-  backend/
-    BRIEF.md            scope + what has drifted; retrieved by id, never ranked
-    sources.tsv         source registry — id, url, title, status, accessed, note
-    edges.tsv           how the guides relate — from, to, kind
-    guides/
-      idempotency.md    400-700 tokens, loaded one at a time
-      ...
-standards/              cited by guides, read on demand
-tools/lucid/            index, search, retrieve, domains, list, export, check, stale
-index/lucid.db          durable store, updated incrementally
+skills/
+  classifier/
+    SKILL.md            the router — always available, no domain knowledge
+  lucid/
+    SKILL.md            the corpus entry point — search, then read one section
+    domains/
+      backend/
+        BRIEF.md        scope + what has drifted; retrieved by id, never ranked
+        sources.tsv     source registry — id, url, title, status, accessed, note
+        edges.tsv       how the guides relate — from, to, kind
+        guides/
+          idempotency.md    400-700 tokens, loaded one at a time
+          ...
+    standards/          cited by guides, read on demand
+    tools/lucid/        index, search, retrieve, domains, list, export, check, stale
+    index/lucid.db      durable store, updated incrementally
+tools/route.py          checks the router table against the install
 ```
 
 ## Storage
@@ -93,7 +127,7 @@ Two layers, and they are not interchangeable:
 | layer | what | why |
 |---|---|---|
 | durable | markdown, `sources.tsv`, `edges.tsv` | diffable, reviewable, mergeable, recoverable |
-| query | `index/lucid.db` | BM25 over section-level chunks, sub-millisecond |
+| query | `skills/lucid/index/lucid.db` | BM25 over section-level chunks, sub-millisecond |
 
 The database is **durable, not disposable**. `lucid index` updates it in place — rows are replaced and
 rows whose file disappeared are swept. It is never dropped and rebuilt, because provenance would be
@@ -109,14 +143,14 @@ file a model can read directly, and that git still diffs line by line.
 ## Use it
 
 ```sh
-python3 tools/lucid/lucid.py index                 # update the index (incremental)
-python3 tools/lucid/lucid.py search "idempotent create"
-python3 tools/lucid/lucid.py retrieve backend/idempotency
-python3 tools/lucid/lucid.py retrieve backend/idempotency#conflicts
-python3 tools/lucid/lucid.py list backend
-python3 tools/lucid/lucid.py export backend > corpus.tsv
-python3 tools/lucid/lucid.py check                 # lint the corpus
-python3 tools/lucid/lucid.py stale                 # past recheck_by
+lucid index                 # update the index (incremental)
+lucid search "idempotent create"
+lucid retrieve backend/idempotency
+lucid retrieve backend/idempotency#conflicts
+lucid list backend
+lucid export backend > corpus.tsv
+lucid check                 # lint the corpus
+lucid stale                 # past recheck_by
 ```
 
 `search` returns TSV — id, measured token count, summary — so a model can choose before paying to
@@ -173,16 +207,10 @@ difference between a contract and a proposal. A guide that blurs them is confide
 
 No orchestrator. No manifests. No delegation briefs. No `refuses` maps. No precedence ladder.
 
-The first draft of this file claimed there would be no classifier either, on the grounds that the
-harness already matches on each `SKILL.md` description and a router would duplicate that for the price of
-a round trip. That reasoning was about routing *accuracy*, and it missed the cost: the harness matches on
-descriptions by loading all of them. Thirty installed domains means thirty descriptions in every
-conversation, including the ones that touch none of them. One entry point plus a generated routing table
-is cheaper than thirty descriptions, and it is the same pattern the corpus is modelled on.
-
 What is still rejected is a router that carries no knowledge and no measurement — a page of prose telling
-the model to "activate the relevant skill". `lucid domains` is a query against the corpus, so it cannot
-describe a domain that does not exist or miss one that does.
+the model to "activate the relevant skill". It cannot know what is installed, so it drifts, and a router
+naming a skill that no longer exists sends work nowhere without raising an error. `tools/route.py` is the
+answer to that: the table is checked against the install, not maintained by hand.
 
 Boundaries between domains are expressed as a pointer:
 

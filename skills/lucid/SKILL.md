@@ -3,8 +3,8 @@ name: lucid
 scope: The entry point for every domain in this package.
 description: |
   How-to guidance and current standards for engineering and go-to-market work, in one
-  corpus of 30 domains: backend APIs, security, web, database, devops, architecture,
-  code review, testing, AI engineering, mobile, UI and UX, product, technical writing and
+  corpus of domains: backend APIs, security, web, database, devops, architecture, code
+  review, testing, AI engineering, mobile, UI and UX, product, technical writing and
   research, and the marketing family (strategy, research, brand, SEO, content, ads, social,
   analytics). Use for any task where the correct approach, a current spec version, or a
   standard to cite matters — before writing code, a document, or a campaign, and whenever
@@ -13,13 +13,13 @@ description: |
 
 # Lucid Skills
 
-Thirty domains, one corpus. Do not guess from training data — the corpus is small, local,
-and carries dates and sources that memory does not.
+One corpus, many domains. Do not guess from training data — the corpus is small, local, and
+carries dates and sources that memory does not.
 
 ## Route
 
 ```sh
-lucid domains                      # 30 lines: domain, guide count, scope
+lucid domains                      # domain, guide count, scope — the real inventory
 lucid search "canary abort signal" # ranked sections across every domain
 lucid retrieve devops/rollout#how-to
 ```
@@ -32,6 +32,8 @@ lucid retrieve devops/rollout#how-to
    that domain's brief — what it covers, and what has drifted recently.
 3. **Read one section, not a guide.** Section ids are `domain/guide#section`; the section
    answers the question at a tenth of the cost of the guide.
+4. **Trust the inventory over this page.** `lucid domains` lists what exists. A domain named
+   here but absent there has not been built yet — say so rather than improvising.
 
 ## When the answer depends on a version
 
