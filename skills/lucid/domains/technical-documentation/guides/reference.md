@@ -1,0 +1,56 @@
+---
+id: reference
+domain: technical-documentation
+summary: Reference is a lookup table, so completeness beats prose and every entry looks the same.
+load_when: Documenting an API, a CLI, a config file, or an error catalogue.
+sources: [diataxis, google-style]
+verified: 2026-12-06
+recheck_by: 2027-06-06
+---
+
+## What good looks like
+
+A reader can answer "what are the valid values", "what does it return on failure", and "is this required"
+without reading a paragraph, and without finding a gap.
+
+## How to
+
+1. Structure by the thing being described, not by the task. One entry per parameter, flag, field, or error
+   code, in a stable order — alphabetical or declaration order, chosen once.
+2. Answer the same questions for every entry: type, whether required, default, valid range, what it does,
+   and what happens when it is wrong. Uniformity is what makes scanning possible.
+3. Be exhaustive. Reference that omits a parameter is worse than none, because the reader trusts it and then
+   reads the source anyway.
+4. State the type precisely and in the language's own terms: `integer`, `string (ISO 8601 date)`, not
+   "a number" or "a date string".
+5. Give one example per entry, inline, not in a separate examples page. An example the reader has to go
+   looking for is an example they will not use.
+6. List errors with their code, their meaning, and whether to retry. This is the part readers hit at the
+   worst moment, and the part most often missing.
+7. Generate what can be generated. A reference maintained by hand drifts from the code within one release;
+   one generated from the schema or the type signature cannot.
+
+## Worked example
+
+| Field | Type | Required | Default | Notes |
+|---|---|---|---|---|
+| `retries` | integer, 0–10 | no | `2` | Attempts after the first. `0` disables retry. |
+| `timeout_ms` | integer, > 0 | no | `10000` | Per attempt, not per request. |
+| `on_error` | `fail` \| `skip` | no | `fail` | `skip` continues with the next item. |
+
+Three rows, same shape, no prose. A reader finds the row and stops reading.
+
+## Variations
+
+- **Generated from source** for SDKs and OpenAPI: the build fails if a parameter is undocumented, which is
+  the only reliable way to keep it complete.
+- **CLI reference** generated from `--help` output, with a narrative how-to beside it for the common paths.
+- **Error catalogue** as its own page, sorted by code, with the retry decision explicit — the one reference
+  page people open during an incident.
+
+## Signals you got it wrong
+
+- A parameter described as "optional" with no default given.
+- Examples in a separate directory that nobody updates with the reference.
+- An error code in production that appears in no table.
+- Reference prose that explains the design instead of the field.

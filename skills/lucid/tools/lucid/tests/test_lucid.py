@@ -74,6 +74,11 @@ QUERIES = [
     ("what to test coverage target", "qa-testing/strategy"),
     ("unit test naming one behaviour", "qa-testing/unit-tests"),
     ("integration test real database container", "qa-testing/integration"),
+    ("which kind of documentation am i writing", "technical-documentation/forms"),
+    ("documentation voice second person tense", "technical-documentation/style"),
+    ("api reference every parameter default", "technical-documentation/reference"),
+    ("docs navigation structure reader goal", "technical-documentation/structure"),
+    ("documentation out of date examples", "technical-documentation/maintenance"),
 ]
 
 failures: list[str] = []

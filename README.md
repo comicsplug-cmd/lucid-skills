@@ -28,9 +28,10 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `architecture` | 6 | boundaries, contracts, data ownership, ADR, diagrams, evolution |
 | `code-review` | 5 | what to look for, size, reading a diff, feedback, the author's side |
 | `qa-testing` | 5 | strategy, unit tests, doubles, integration, flaky tests |
+| `technical-documentation` | 5 | forms, style, reference, structure, maintenance |
 
-Nine domains built. The remaining ones from v1 (`android`, `technical-research`,
-`technical-documentation`, `product-management`, `language`, `current-affairs`, `ui`, `ux`, and the
+Ten domains built. The remaining ones from v1 (`android`, `technical-research`,
+`product-management`, `language`, `current-affairs`, `ui`, `ux`, and the
 twelve-domain marketing family) are rebuilt to this format one at a time, ordered by how fast their
 sources drift.
 
