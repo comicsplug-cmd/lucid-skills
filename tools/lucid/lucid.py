@@ -413,9 +413,9 @@ def check() -> int:
             for key in ("id", "url", "status", "accessed"):
                 if not s.get(key):
                     errors.append(f"{src_path.relative_to(ROOT)}: source '{s.get('id','?')}' missing '{key}'")
-            if s.get("status") not in {"rfc", "draft", "vendor", "practitioner", "opinion"}:
+            if s.get("status") not in {"rfc", "standard", "draft", "vendor", "practitioner", "opinion"}:
                 errors.append(f"{src_path.relative_to(ROOT)}: source '{s.get('id','?')}' has unknown status "
-                              f"'{s.get('status')}' (rfc|draft|vendor|practitioner|opinion)")
+                              f"'{s.get('status')}' (rfc|standard|draft|vendor|practitioner|opinion)")
 
     for w in warnings:
         print(f"warn  {w}")

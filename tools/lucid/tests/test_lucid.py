@@ -27,6 +27,17 @@ QUERIES = [
     ("resource naming url path", "backend/resources"),
     ("outbox event lost on crash", "backend/async-delivery"),
     ("in flight duplicate 409", "backend/idempotency"),
+    ("object level authorization", "security/authorization"),
+    ("argon2 password hashing", "security/authentication"),
+    ("api key in url leak", "security/secrets"),
+    ("sql injection parameterized query", "security/input-validation"),
+    ("typosquatting dependency audit", "security/dependency-risk"),
+    ("stride trust boundary", "security/threat-modelling"),
+    ("hydration mismatch", "web/hydration"),
+    ("core web vitals lcp", "web/performance"),
+    ("wcag focus visible", "web/accessibility"),
+    ("server side rendering versus static", "web/rendering-strategy"),
+    ("where should state live", "web/state-and-data"),
 ]
 
 failures: list[str] = []

@@ -1,0 +1,71 @@
+---
+id: input-validation
+domain: security
+summary: Validate at the boundary, encode at the sink, and never build a query by concatenation.
+load_when: Accepting a request body, a header, a file, or a webhook payload.
+sources: [owasp-top10, owasp-cheatsheets, cwe]
+verified: 2026-12-06
+recheck_by: 2027-06-06
+---
+
+## What good looks like
+
+Untrusted data is checked once, where it enters, against an allow-list of shape and value — and every
+place it is used has the correct encoding for that context.
+
+## How to
+
+1. Validate at the boundary where data enters. Validation deeper in the stack runs after the value has
+   already been used.
+2. Prefer an allow-list of shape and value over a deny-list of known-bad input. Deny-lists fail on the
+   next encoding.
+3. Separate the two jobs that are often confused:
+   - **Input validation** answers "is this a plausible value?" — type, length, range, format.
+   - **Output encoding** answers "is this safe in *this* sink?" — SQL, HTML, shell, template, header.
+   Validation does not make output safe. Encoding does.
+4. Match the control to the sink:
+
+   | Sink | Control | Weakness |
+   |---|---|---|
+   | SQL | Parameterized queries | CWE-89 |
+   | Shell | Argument arrays, no shell interpolation | CWE-78 |
+   | HTML | Context-aware escaping, or a templating engine that does it | CWE-79 |
+   | File path | Canonicalize, then verify the prefix | CWE-22 |
+   | Outbound URL | Allow-list of hosts and schemes | CWE-918 |
+   | Deserialization | Schema-constrained parsers only | CWE-502 |
+
+5. Cap size and depth before parsing. A 2 GB JSON body or a 10,000-level nested object is a denial of
+   service that arrives before any validation runs.
+6. For uploads, check content type by inspecting the bytes rather than the header, store outside the web
+   root, and serve with `Content-Disposition: attachment` unless inline is required.
+
+## Worked example
+
+```
+# injectable: the value is concatenated into the statement
+q = f"SELECT * FROM invoices WHERE id = '{invoice_id}'"
+
+# parameterized: the driver sends the value separately from the statement
+cur.execute("SELECT * FROM invoices WHERE id = %s", (invoice_id,))
+```
+
+The second form is not "safer" — it is structurally incapable of injection, because the value never
+becomes part of the SQL text.
+
+## Variations
+
+- **Schema validation at the edge** (OpenAPI, JSON Schema, protobuf) when the contract is already
+  declared. Generates the allow-list instead of hand-writing it.
+- **Canonicalization for paths and hostnames**: decode, normalize, resolve, then compare. Comparing
+  before normalizing lets `..%2f` through.
+- **Trusted internal callers** still validate. An internal service that echoes user input is an
+  injection proxy with a trusted source address.
+- **Rich text** needs an allow-list HTML sanitizer, not escaping. Escaping rich text produces visible
+  markup; sanitizing with a maintained library produces neither markup nor script.
+
+## Signals you got it wrong
+
+- Validation that runs in the handler after the ORM call has already built the query.
+- An allow-list of "characters we strip" — a deny-list wearing a costume.
+- `escape()` applied to a value going into SQL — the escape function is for HTML.
+- A regex with catastrophic backtracking on user input — a denial of service in one line.

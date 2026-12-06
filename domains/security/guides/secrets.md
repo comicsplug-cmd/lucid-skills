@@ -1,0 +1,58 @@
+---
+id: secrets
+domain: security
+summary: Keep credentials out of logs, history, and client bundles, and rotate when they escape.
+load_when: A service needs a key, token, certificate, or connection string.
+sources: [owasp-asvs, owasp-cheatsheets]
+verified: 2026-12-06
+recheck_by: 2027-06-06
+---
+
+## What good looks like
+
+A secret exists in a secret manager or an environment variable, is readable only by the workloads that
+need it, and can be rotated without a code change or a deploy.
+
+## How to
+
+1. Store it in a secret manager or an injected environment variable. Three places make it public almost
+   immediately: a URL, a query string, and a committed file. Access logs and browser history capture the
+   first two; git history captures the third permanently.
+2. Scope per environment and per service. A staging key that also opens production is one leak away from
+   being a production incident.
+3. Grant the minimum the workload needs. A read-only reporting job does not get a write credential.
+4. Make rotation routine rather than exceptional: two valid credentials at once, cut over, retire the
+   old one. If rotation needs a deploy, it will not happen during an incident.
+5. Separate the *secret* from the *identifier*. A publishable key, a client id, and a public certificate
+   are not secrets; treating them as such produces awkward architecture for no gain.
+6. Enable secret scanning on the repository, and treat a hit as an incident rather than a lint failure.
+
+## Worked example
+
+```
+# leaked: the key is in the URL, so it is in every access log and proxy trace
+GET /api/items?api_key=sk_live_51H...
+
+# scoped: the key travels in a header, and the server logs the credential id, not the value
+GET /api/items
+Authorization: Bearer sk_live_51H...
+```
+
+## Variations
+
+- **Workload identity** (instance role, service account, OIDC federation) instead of a long-lived key
+  where the platform supports it. There is no secret to leak.
+- **Envelope encryption** for data at rest: a data key per record, wrapped by a master key in the KMS.
+  Rotation then touches the master key only.
+- **Short-lived tokens** from a vault, refreshed by the workload. A credential valid for 15 minutes is
+  worth far less on the dark web than one valid for a year.
+- **Local development** uses a distinct credential with no production access. Sharing the production key
+  with the team for convenience is how it ends up in a screenshot.
+
+## Signals you got it wrong
+
+- A key in a URL — it is now in logs, referrers, and browser history.
+- A `.env` in git history — removing it in a later commit does not remove it from the clone.
+- One credential shared across staging and production — a staging compromise is a production compromise.
+- A rotation runbook that begins "deploy the new value" — rotation will be deferred indefinitely.
+- Secret scanning disabled because it produced noise — the noise was the finding.

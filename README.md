@@ -15,6 +15,23 @@ a rulebook, and a model reading a rulebook spends its effort on compliance inste
 `lucid check` enforces this mechanically. It fails on missing frontmatter, missing sources, or a guide
 over budget, and it warns on imperative prohibitions outside quoted material.
 
+## Domains
+
+| domain | guides | covers |
+|---|---|---|
+| `backend` | 9 | resources, status codes, errors, pagination, idempotency, versioning, resilience, async delivery, observability |
+| `security` | 6 | threat modelling, authentication, authorization, secrets, input validation, dependency risk |
+| `web` | 5 | rendering strategy, hydration, state and data, accessibility, performance |
+
+Three of thirty. The remaining domains from v1 (`software-architecture`, `code-review`, `qa-testing`,
+`database`, `devops`, `android`, `ios`, `ai-engineering`, `product`, `technical-research`,
+`technical-documentation`, and the marketing family) are rebuilt to this format one at a time, ordered by
+how fast their sources drift.
+
+`web` deliberately does **not** restate platform APIs — that is what the installed
+`modern-web-guidance` corpus (213 use cases, maintained by the Chrome, Edge, Firefox and MDN teams) is
+for. It covers the architectural layer above the API.
+
 ## Layout
 
 ```
