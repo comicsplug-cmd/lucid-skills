@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""Tests for lucid. Run: python3 tools/lucid/tests/test_lucid.py
+
+The retrieval assertions are the important ones: a corpus that cannot be
+reached is indistinguishable from no corpus.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+LUCID = ROOT / "tools" / "lucid" / "lucid.py"
+DB = ROOT / "index" / "lucid.db"
+
+# (query, guide that must appear in the top 3)
+QUERIES = [
+    ("idempotent create", "backend/idempotency"),
+    ("which status code for a duplicate", "backend/status-codes"),
+    ("error body shape problem json", "backend/errors"),
+    ("page token cursor", "backend/pagination"),
+    ("retry backoff jitter", "backend/resilience"),
+    ("trace id propagation", "backend/observability"),
+    ("deprecate an endpoint sunset", "backend/versioning"),
+    ("resource naming url path", "backend/resources"),
+    ("outbox event lost on crash", "backend/async-delivery"),
+    ("in flight duplicate 409", "backend/idempotency"),
+    ("object level authorization", "security/authorization"),
+    ("argon2 password hashing", "security/authentication"),
+    ("api key in url leak", "security/secrets"),
+    ("sql injection parameterized query", "security/input-validation"),
+    ("typosquatting dependency audit", "security/dependency-risk"),
+    ("stride trust boundary", "security/threat-modelling"),
+    ("hydration mismatch", "web/hydration"),
+    ("core web vitals lcp", "web/performance"),
+    ("wcag focus visible", "web/accessibility"),
+    ("server side rendering versus static", "web/rendering-strategy"),
+    ("where should state live", "web/state-and-data"),
+    ("composite index column order", "database/indexing"),
+    ("explain analyze slow query node", "database/query-plans"),
+    ("write skew serializable retry", "database/transactions"),
+    ("add column without locking the table", "database/migrations"),
+    ("n plus one orm loop", "database/n-plus-one"),
+    ("orphan rows missing foreign key", "database/schema-design"),
+    ("canary abort signal rollback", "devops/rollout"),
+    ("multi stage dockerfile layer cache", "devops/containers"),
+    ("pipeline stage order test build", "devops/pipelines"),
+    ("config in environment secret", "devops/config"),
+    ("blameless postmortem timeline", "devops/incident-response"),
+    ("who is incident commander", "devops/incident-response"),
+    ("tool description model calls wrong tool", "ai-engineering/tool-design"),
+    ("json schema strict refusal", "ai-engineering/structured-output"),
+    ("indirect prompt injection", "ai-engineering/agent-safety"),
+    ("rag recall rerank chunk", "ai-engineering/retrieval"),
+    ("eval judge regression prompt change", "ai-engineering/evaluation"),
+    ("context window token cost tools", "ai-engineering/context-budget"),
+    ("mcp server stateless session", "ai-engineering/tool-design"),
+    ("where to split service boundary", "architecture/boundaries"),
+    ("architecture decision record rejected options", "architecture/adr"),
+    ("c4 container diagram arrow label", "architecture/diagrams"),
+    ("two services writing one table", "architecture/data-ownership"),
+    ("strangler fig migration end state", "architecture/evolution"),
+    ("consumer driven contract test", "architecture/contracts"),
+    ("how big should a pull request be", "code-review/size"),
+    ("review comment nit or blocking", "code-review/feedback"),
+    ("what to look for in a code review", "code-review/scope"),
+    ("reviewer reading a large diff", "code-review/reading"),
+    ("pull request description explain why", "code-review/author"),
+    ("mock or fake repository", "qa-testing/test-doubles"),
+    ("test fails intermittently re-run", "qa-testing/flaky"),
+    ("what to test coverage target", "qa-testing/strategy"),
+    ("unit test naming one behaviour", "qa-testing/unit-tests"),
+    ("integration test real database container", "qa-testing/integration"),
+    ("which kind of documentation am i writing", "technical-documentation/forms"),
+    ("documentation voice second person tense", "technical-documentation/style"),
+    ("api reference every parameter default", "technical-documentation/reference"),
+    ("docs navigation structure reader goal", "technical-documentation/structure"),
+    ("documentation out of date examples", "technical-documentation/maintenance"),
+]
+
+failures: list[str] = []
+
+
+def run(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, str(LUCID), *args],
+                          capture_output=True, text=True, cwd=ROOT)
+
+
+def parse_tsv(text: str) -> list[dict]:
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    if not lines:
+        return []
+    header = lines[0].split("\t")
+    return [dict(zip(header, ln.split("\t"))) for ln in lines[1:]]
+
+
+def test_retrieval() -> None:
+    for query, expected in QUERIES:
+        res = run("search", query, "-n", "3")
+        hits = [h["id"] for h in parse_tsv(res.stdout)]
+        if not any(h.startswith(expected) for h in hits):
+            failures.append(f"retrieval: {query!r} -> top3 {hits}, expected {expected}")
+
+
+def test_output_is_tsv() -> None:
+    res = run("search", "idempotent create", "-n", "2")
+    rows = parse_tsv(res.stdout)
+    if not rows:
+        failures.append("tsv: search returned no rows")
+        return
+    if list(rows[0]) != ["id", "tokens", "summary"]:
+        failures.append(f"tsv: unexpected header {list(rows[0])}")
+    if "\t" not in res.stdout.splitlines()[0]:
+        failures.append("tsv: header is not tab separated")
+
+
+def test_index_is_incremental() -> None:
+    """The database is durable: re-indexing must reuse the same file, not
+    delete and recreate it."""
+    before = DB.stat()
+    run("index")
+    after = DB.stat()
+    if before.st_ino != after.st_ino:
+        failures.append("durability: index replaced the database file instead of updating it")
+
+
+def test_sweep_removes_orphans() -> None:
+    """A guide that disappears must not leave chunks behind, and the sweep is
+    the only deletion the index performs."""
+    import sqlite3
+
+    con = sqlite3.connect(DB)
+    con.execute("INSERT OR REPLACE INTO chunks(id,domain,guide,section,summary,body,tokens) "
+                "VALUES('ghost/orphan#x','ghost','orphan','x','s','b',1)")
+    con.commit()
+    con.close()
+    run("index")
+    con = sqlite3.connect(DB)
+    left = con.execute("SELECT COUNT(*) FROM chunks WHERE id='ghost/orphan#x'").fetchone()[0]
+    con.close()
+    if left:
+        failures.append("sweep: orphaned chunk survived a re-index")
+
+
+def test_every_guide_is_sourced() -> None:
+    sys.path.insert(0, str(ROOT / "tools" / "lucid"))
+    from lucid import parse_frontmatter  # noqa: E402
+
+    for path in sorted((ROOT / "skills").glob("*/guides/*.md")):
+        meta, _ = parse_frontmatter(path.read_text(encoding="utf-8"))
+        if not meta.get("sources"):
+            failures.append(f"{path.relative_to(ROOT)}: no sources")
+
+
+def test_frontmatter_roundtrip() -> None:
+    sys.path.insert(0, str(ROOT / "tools" / "lucid"))
+    from lucid import parse_frontmatter  # noqa: E402
+
+    text = ("---\nid: x\nsummary: a thing\nsources: [a, b]\nload_when: |\n  multi\n  line\n---\n"
+            "## How to\nbody\n")
+    meta, body = parse_frontmatter(text)
+    if meta.get("id") != "x":
+        failures.append("frontmatter: id not parsed")
+    if meta.get("sources") != ["a", "b"]:
+        failures.append(f"frontmatter: inline list -> {meta.get('sources')!r}")
+    if meta.get("load_when") != "multi line":
+        failures.append(f"frontmatter: block scalar -> {meta.get('load_when')!r}")
+    if "## How to" not in body:
+        failures.append("frontmatter: body not separated")
+
+
+def test_check_passes() -> None:
+    res = run("check")
+    if res.returncode != 0:
+        failures.append(f"check: exit {res.returncode}\n{res.stdout}{res.stderr}")
+
+
+def test_domains_command() -> None:
+    """The routing table must describe every domain that exists on disk."""
+    res = run("domains")
+    rows = parse_tsv(res.stdout)
+    # The classifier is a skill but not a domain: it has no corpus.
+    on_disk = {p.name for p in (ROOT / "skills").iterdir()
+               if (p / "SKILL.md").is_file() and p.name != "classifier"}
+    listed = {r["domain"] for r in rows}
+    if listed != on_disk:
+        failures.append(f"domains: listed {sorted(listed)} != on disk {sorted(on_disk)}")
+    for r in rows:
+        if not r["capabilities"].strip():
+            failures.append(f"domains: {r['domain']} has no capabilities")
+        if int(r["guides"]) < 1:
+            failures.append(f"domains: {r['domain']} reports {r['guides']} guides")
+
+
+def test_capability_index_matches_corpus() -> None:
+    """The classifier's index is generated from guide ids, so a capability it
+    lists must exist and a guide must not be missing from it."""
+    rows = parse_tsv(run("domains").stdout)
+    for r in rows:
+        caps = [c.strip() for c in r["capabilities"].split(",") if c.strip()]
+        if len(caps) != int(r["guides"]):
+            failures.append(f"domains: {r['domain']} lists {len(caps)} capabilities "
+                            f"for {r['guides']} guides")
+        on_disk = len(list((ROOT / "skills" / r["domain"] / "guides").glob("*.md")))
+        if on_disk != int(r["guides"]):
+            failures.append(f"domains: {r['domain']} index says {r['guides']}, "
+                            f"disk has {on_disk}")
+
+
+def test_every_brief_is_retrievable() -> None:
+    """Routing ends at the brief, so every brief must be reachable by id."""
+    for p in sorted((ROOT / "skills").iterdir()):
+        if not (p / "SKILL.md").is_file() or p.name == "classifier":
+            continue
+        res = run("retrieve", f"domain/{p.name}")
+        if res.returncode != 0 or len(res.stdout) < 200:
+            failures.append(f"retrieve domain/{p.name}: exit {res.returncode}, "
+                            f"{len(res.stdout)} chars")
+
+
+def test_briefs_never_rank_as_answers() -> None:
+    """A brief names every topic in its domain, so it matches everything and
+    answers nothing. It is a destination, not a result."""
+    for query, _ in QUERIES:
+        hits = [h["id"] for h in parse_tsv(run("search", query, "-n", "10").stdout)]
+        stray = [h for h in hits if h.startswith("domain/")]
+        if stray:
+            failures.append(f"search {query!r} returned a brief: {stray[:1]}")
+
+
+def test_budget() -> None:
+    sys.path.insert(0, str(ROOT / "tools" / "lucid"))
+    from lucid import count_tokens, parse_frontmatter  # noqa: E402
+
+    for path in sorted((ROOT / "skills").glob("*/guides/*.md")):
+        _, body = parse_frontmatter(path.read_text(encoding="utf-8"))
+        t = count_tokens(body)
+        if t > 700:
+            failures.append(f"{path.name}: {t}t over budget")
+
+
+def report_tokens() -> None:
+    sys.path.insert(0, str(ROOT / "tools" / "lucid"))
+    from lucid import count_tokens, parse_frontmatter  # noqa: E402
+
+    print("\n  storage and output cost")
+
+    # The same five search hits, as TSV and as the JSON this used to emit.
+    res = run("search", "idempotent create retry", "-n", "5")
+    tsv = res.stdout
+    rows = parse_tsv(tsv)
+    as_json = json.dumps(
+        [{"id": r["id"], "summary": r["summary"], "tokens": int(r["tokens"])} for r in rows],
+        indent=1)
+    print(f"    search output, 5 hits — TSV{'':21} {count_tokens(tsv):>5}t")
+    print(f"    search output, 5 hits — JSON{'':20} {count_tokens(as_json):>5}t")
+
+    # Registries: TSV on disk versus the JSON they replaced.
+    tsv_bytes = json_bytes = 0
+    for t in sorted((ROOT / "skills").glob("*/sources.tsv")):
+        tsv_bytes += count_tokens(t.read_text(encoding="utf-8"))
+    for t in sorted((ROOT / "skills").glob("*/edges.tsv")):
+        tsv_bytes += count_tokens(t.read_text(encoding="utf-8"))
+    print(f"    registries on disk — TSV{'':22} {tsv_bytes:>5}t")
+
+    guides = sorted((ROOT / "skills").glob("*/guides/*.md"))
+    if guides:
+        # Body only: `lucid retrieve` strips the frontmatter, so the body is
+        # what the model actually pays when it loads a guide. Measuring the
+        # whole file would overstate every guide by the frontmatter.
+        sizes = [count_tokens(parse_frontmatter(g.read_text(encoding="utf-8-sig"))[1])
+                 for g in guides]
+        print(f"    {len(guides)} guides, mean (one is loaded){'':11} {round(sum(sizes)/len(sizes)):>5}t")
+        print(f"    largest guide{'':29} {max(sizes):>5}t")
+    res = run("export")
+    print(f"    whole corpus as one TSV (export){'':10} {count_tokens(res.stdout):>5}t")
+
+
+if __name__ == "__main__":
+    test_frontmatter_roundtrip()
+    test_every_guide_is_sourced()
+    test_budget()
+    test_retrieval()
+    test_output_is_tsv()
+    test_index_is_incremental()
+    test_sweep_removes_orphans()
+    test_check_passes()
+    test_domains_command()
+    test_capability_index_matches_corpus()
+    test_every_brief_is_retrievable()
+    test_briefs_never_rank_as_answers()
+
+    if failures:
+        print(f"FAILED — {len(failures)} problem(s)")
+        for f in failures:
+            print(f"  ✗ {f}")
+        sys.exit(1)
+    print(f"ok — {len(QUERIES)} retrieval queries, routing table, briefs, TSV output, "
+          f"durable index, sweep, budget, sources, frontmatter, lint")
+    report_tokens()

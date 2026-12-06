@@ -31,8 +31,12 @@ SELF = "classifier"
 
 def table_names() -> set[str]:
     text = CLASSIFIER.read_text(encoding="utf-8")
-    # Only the routing table: bold names inside table rows.
-    return set(re.findall(r"^\|\s*\w+\s*\|\s*\*\*([a-z0-9-]+)\*\*\s*\|", text, re.M))
+    # The skill is named in the first cell of a table row, as **name** or `name`.
+    names = set()
+    for row in re.findall(r"^\|([^|]+)\|", text, re.M):
+        for m in re.finditer(r"\*\*([a-z0-9-]+)\*\*|`([a-z0-9-]+)`", row):
+            names.add(m.group(1) or m.group(2))
+    return names
 
 
 def installed() -> set[str]:

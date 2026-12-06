@@ -39,86 +39,64 @@ sources drift.
 and forwarded to another skill — and it carried no knowledge. What it was trying to do is now done once,
 at the package level, by `skills/classifier`.
 
-## Two skills: a router and the corpus
+## One router, one skill per domain
 
-This package installs **two** skills, and they do different jobs:
+Every domain is its own skill, installed separately and loadable on its own. The router is a
+separate skill with a separate duty: it holds an index of what each skill and each domain can do,
+and names the one that fits the request.
 
-| Skill | Job | Cost |
+| Skill | Job | Holds |
 |---|---|---|
-| `classifier` | reads the request and names the one skill that should handle it | 91t description, 520t body |
-| `lucid` | the corpus — how-to guides and standards across the domains | 126t description |
+| `classifier` | read the request, name the skill, stop | an index of capabilities — no knowledge |
+| `backend`, `security`, `web`, ... | one per domain | that domain's guides, sources, edges |
 
-The router is separate on purpose. Its duty is routing; it holds no domain knowledge and it is not part of
-the corpus. The corpus does not know what else is installed, and should not have to.
+The router does not bundle the domains and is not part of any of them. Its only content is the
+capability index and the routing rules.
 
-### Why a router at all
+### The index is generated
 
-The harness matches a request against skill descriptions — but it does that by loading **all** of them.
-With 30 installed domains that is 30 descriptions in every conversation, including the ones that touch none
-of them: ~2,100t of description, ~900-1,000t after the harness truncates. The engine is fine; it is paying
-to read a menu on every turn.
-
-So one page is always in context, and it says where work goes:
-
-```
-classifier   91t description + 520t body, always available
-   └── lucid   → lucid search / retrieve → one section, ~130t
-   └── modern-web-guidance, deep-research, browser-use, ... (17 others)
-```
-
-The first draft of this file argued against a classifier, on the grounds that the harness already matches
-descriptions so a router duplicates it for the price of a round trip. That reasoning was about routing
-*accuracy*. The problem is cost: matching happens by loading the menu. A router replaces the menu with one
-line.
-
-### What the router must not be
-
-A page of prose telling the model to "activate the relevant skill". That has no way to know what is
-installed, so it drifts — and a router that names a skill which no longer exists sends work nowhere
-without raising an error.
-
-So the table is checked against the install:
+A hand-written router drifts: it names skills that were removed, and omits ones that were added.
+Both fail silently — work goes nowhere, and nothing raises an error. So the index comes from the
+corpus:
 
 ```sh
-python3 tools/route.py            # exit 1 if the table and the install disagree
-python3 tools/route.py --table    # draft rows from what is actually installed
+lucid capabilities    # markdown rows: | domain | capability, capability, ... |
+lucid domains         # same data as TSV, with guide counts
+python3 tools/route.py   # exit 1 if the index and the install disagree
 ```
 
-It fails on a skill named in the table but not installed (`stale`), and on one installed but missing from
-the table (`unrouted`). Both are silent failures otherwise.
+`tools/route.py` checks both directions — a skill named but not installed (`stale`), and one
+installed but missing from the index (`unrouted`). A test also asserts that a domain's capability
+count equals its guide count, so the index cannot quietly under-describe a domain.
 
-Inside the corpus, routing is a command rather than a paragraph:
+### Inside a domain
 
 ```sh
-lucid domains                       # domain, guides, scope — generated, so it cannot drift
-lucid search "canary abort signal"  # already spans every domain
-lucid retrieve domain/devops        # the brief, when the question is domain-level
+lucid search "canary abort signal" --domain devops
+lucid retrieve devops/rollout#how-to
 ```
 
-Domain briefs are indexed so `lucid retrieve domain/<name>` resolves, but they are **excluded from search
-results**. A brief names every topic in its domain, so it matches every query and answers none; it is a
-destination reached by routing, not a ranking candidate. There is a test for that.
+A section, not a guide. Domain `SKILL.md` files carry the trigger and the three-step workflow and
+no knowledge; the knowledge is in `guides/`.
 
 ## Layout
 
 ```
 skills/
   classifier/
-    SKILL.md            the router — always available, no domain knowledge
-  lucid/
-    SKILL.md            the corpus entry point — search, then read one section
-    domains/
-      backend/
-        BRIEF.md        scope + what has drifted; retrieved by id, never ranked
-        sources.tsv     source registry — id, url, title, status, accessed, note
-        edges.tsv       how the guides relate — from, to, kind
-        guides/
-          idempotency.md    400-700 tokens, loaded one at a time
-          ...
-    standards/          cited by guides, read on demand
-    tools/lucid/        index, search, retrieve, domains, list, export, check, stale
-    index/lucid.db      durable store, updated incrementally
-tools/route.py          checks the router table against the install
+    SKILL.md            the router — capability index + rules, no knowledge
+  backend/              one skill per domain
+    SKILL.md            trigger + search/retrieve/verify; no knowledge
+    sources.tsv         source registry — id, url, title, status, accessed, note
+    edges.tsv           how the guides relate — from, to, kind
+    guides/
+      idempotency.md    400-700 tokens, loaded one at a time
+      ...
+  security/  web/  database/  devops/  ...
+standards/              cited by guides, read on demand
+tools/lucid/            index, search, retrieve, domains, capabilities, list, check, stale
+tools/route.py          checks the router index against the install
+index/lucid.db          durable store, updated incrementally
 ```
 
 ## Storage

@@ -1,0 +1,45 @@
+---
+name: security
+description: |
+  Search tool for Security practice. MANDATORY: run FIRST for any Security task, before writing
+  code or answering from memory. Trigger immediately for: threat model, authentication, session, authorization, RBAC, ABAC, secret, API key, injection, XSS, SSRF, dependency audit, CVE. Do not trigger for:
+  business logic, UI, deployment.
+---
+
+# Security
+
+Search and retrieve the standard before you write the code or the answer, rather than
+improvising one from training data.
+
+## Primary workflow
+
+### 1. Search
+
+```sh
+lucid search "object level authorization" --domain security
+```
+
+Two to five words, naming the technique rather than the situation. The hits carry the guide in
+the id, so the search routes as well as retrieves.
+
+### 2. Retrieve
+
+```sh
+lucid retrieve security/authorization#how-to
+```
+
+A section, not a whole guide — a tenth of the cost and usually the answer. Drop the `#section`
+to read the whole guide.
+
+### 3. Verify and apply
+
+Check the result against the source it cites before shipping. If the guide's `recheck_by` date
+has passed, treat the version-specific claim as unconfirmed.
+
+## Version notes
+
+OWASP ASVS is at 5.0.0, with 5.0.1 as a patch. NIST SP 800-63B is at revision 4. Control numbering moves between revisions, so cite the version.
+
+## Boundaries
+
+Out of scope here: the API contract is `backend`; secret storage is `devops` config.

@@ -1,0 +1,45 @@
+---
+name: code-review
+description: |
+  Search tool for Code Review practice. MANDATORY: run FIRST for any Code Review task, before writing
+  code or answering from memory. Trigger immediately for: code review, pull request, PR, diff, review comment, nit, approve, self-review, changelist size. Do not trigger for:
+  writing the code, test strategy, deployment.
+---
+
+# Code Review
+
+Search and retrieve the standard before you write the code or the answer, rather than
+improvising one from training data.
+
+## Primary workflow
+
+### 1. Search
+
+```sh
+lucid search "how big should a pull request be" --domain code-review
+```
+
+Two to five words, naming the technique rather than the situation. The hits carry the guide in
+the id, so the search routes as well as retrieves.
+
+### 2. Retrieve
+
+```sh
+lucid retrieve code-review/size#how-to
+```
+
+A section, not a whole guide — a tenth of the cost and usually the answer. Drop the `#section`
+to read the whole guide.
+
+### 3. Verify and apply
+
+Check the result against the source it cites before shipping. If the guide's `recheck_by` date
+has passed, treat the version-specific claim as unconfirmed.
+
+## Version notes
+
+Google's guidance: 100 lines is usually reasonable, 1000 usually too large, and file spread counts as much as line count.
+
+## Boundaries
+
+Out of scope here: correctness is `qa-testing`; design is `architecture`.

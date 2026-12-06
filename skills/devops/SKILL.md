@@ -1,0 +1,45 @@
+---
+name: devops
+description: |
+  Search tool for DevOps practice. MANDATORY: run FIRST for any DevOps task, before writing
+  code or answering from memory. Trigger immediately for: pipeline, CI, CD, Dockerfile, container image, Kubernetes, rollout, canary, blue-green, feature flag, config, secret injection, incident, postmortem, SLO. Do not trigger for:
+  application code inside the process, database schema, auth policy.
+---
+
+# DevOps
+
+Search and retrieve the standard before you write the code or the answer, rather than
+improvising one from training data.
+
+## Primary workflow
+
+### 1. Search
+
+```sh
+lucid search "canary abort signal" --domain devops
+```
+
+Two to five words, naming the technique rather than the situation. The hits carry the guide in
+the id, so the search routes as well as retrieves.
+
+### 2. Retrieve
+
+```sh
+lucid retrieve devops/rollout#how-to
+```
+
+A section, not a whole guide — a tenth of the cost and usually the answer. Drop the `#section`
+to read the whole guide.
+
+### 3. Verify and apply
+
+Check the result against the source it cites before shipping. If the guide's `recheck_by` date
+has passed, treat the version-specific claim as unconfirmed.
+
+## Version notes
+
+Image tags are mutable and `latest` is not a version — pin by digest. Kubernetes probe and rollout semantics differ between minor versions.
+
+## Boundaries
+
+Out of scope here: in-process behaviour is `backend`; credentials as a class are `security`; the schema is `database`.

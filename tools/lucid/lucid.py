@@ -1,0 +1,678 @@
+#!/usr/bin/env python3
+"""lucid — index, search and retrieve Lucid Skills guides.
+
+Machine-first storage. The SQLite database is durable and updated incrementally:
+it is never deleted, and a re-index only touches what changed. Structured data
+lives in TSV rather than JSON, because repeated keys are tokens the model pays
+for and does not need.
+
+    lucid index                 update the index from domains/
+    lucid search "<query>"      ranked chunks as TSV
+    lucid retrieve <id>         one guide or one section
+    lucid list [domain]         guide inventory as TSV
+    lucid export [domain]       the whole corpus as one TSV
+    lucid check                 lint the corpus
+    lucid stale                 guides past their recheck date
+
+Standard library only. No network, no models, no API keys.
+"""
+
+from __future__ import annotations
+
+import os
+
+import argparse
+import re
+import sqlite3
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# Where the domain skills live. The corpus is a set of installed skills, not a
+# directory inside this tool, so the location is configurable: a checkout scans
+# its own skills/, an installed CLI scans the skills directory.
+SKILLS = Path(os.environ.get("LUCID_SKILLS_DIR", ROOT / "skills"))
+DB = Path(os.environ.get("LUCID_DB", ROOT / "index" / "lucid.db"))
+BUDGET = 700  # tokens per guide, enforced by `check`
+
+# chars/4.3 is the repository's long-standing estimate. tiktoken is used when
+# present so the budget is measured rather than assumed.
+try:  # pragma: no cover - depends on environment
+    import tiktoken
+
+    _ENC = tiktoken.get_encoding("cl100k_base")
+
+    def count_tokens(text: str) -> int:
+        return len(_ENC.encode(text))
+except Exception:  # pragma: no cover
+    def count_tokens(text: str) -> int:
+        return max(1, round(len(text) / 4.3))
+
+
+# --------------------------------------------------------------------------
+# tsv
+# --------------------------------------------------------------------------
+
+def esc(value) -> str:
+    """Flatten a value so it survives one TSV cell."""
+    return (str(value if value is not None else "")
+            .replace("\\", "\\\\").replace("\t", "\\t")
+            .replace("\n", "\\n").replace("\r", ""))
+
+
+def unesc(value: str) -> str:
+    return value.replace("\\n", "\n").replace("\\t", "\t").replace("\\\\", "\\")
+
+
+def read_tsv(path: Path) -> list[dict]:
+    """First non-comment line is the header. Columns are named rather than
+    positional, so the schema can grow without breaking older readers."""
+    if not path.is_file():
+        return []
+    # utf-8-sig: a leading BOM would otherwise become part of the first header
+    # name, so `id` silently reads as `\ufeffid` and every row looks invalid.
+    lines = [ln for ln in path.read_text(encoding="utf-8-sig").splitlines()
+             if ln.strip() and not ln.startswith("#")]
+    if not lines:
+        return []
+    header = lines[0].split("\t")
+    rows = []
+    for line in lines[1:]:
+        cells = line.split("\t")
+        cells += [""] * (len(header) - len(cells))
+        rows.append(dict(zip(header, cells)))
+    return rows
+
+
+# --------------------------------------------------------------------------
+# frontmatter
+# --------------------------------------------------------------------------
+
+def rel(p: Path) -> str:
+    """Path for display. The skills directory can sit outside the tool root."""
+    try:
+        return str(p.relative_to(ROOT))
+    except ValueError:
+        return str(p)
+
+
+def first_sentence(text: str) -> str:
+    """Frontmatter descriptions run long; the index only needs the gist."""
+    text = " ".join(text.split())
+    cut = text.find(". ")
+    return text[:cut + 1] if 0 < cut < 200 else text[:200]
+
+
+def parse_frontmatter(text: str) -> tuple[dict, str]:
+    """Parse the small YAML subset the corpus uses.
+
+    Supported: `key: value`, `key: [a, b]`, `key:` + `- item` lines,
+    and `key: |` block scalars. Anything else is left as a string.
+    """
+    if not text.startswith("---"):
+        return {}, text
+    close = text.find("\n---", 3)
+    if close == -1:
+        return {}, text
+    raw = text[3:close].strip("\n")
+    body = text[close + 4:]
+    if body.startswith("\n"):
+        body = body[1:]
+
+    meta: dict = {}
+    key = None
+    block: list[str] = []
+    in_block = False
+
+    for line in raw.splitlines():
+        if in_block:
+            if line.startswith(("  ", "\t")) or not line.strip():
+                block.append(line.strip())
+                continue
+            meta[key] = " ".join(block).strip()
+            in_block = False
+
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if stripped.startswith("- ") and key is not None:
+            meta.setdefault(key, [])
+            if isinstance(meta[key], list):
+                meta[key].append(stripped[2:].strip())
+            continue
+        m = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
+        if not m:
+            continue
+        key, value = m.group(1), m.group(2).strip()
+        if value == "|":
+            in_block = True
+            block = []
+        elif value.startswith("[") and value.endswith("]"):
+            meta[key] = [v.strip().strip("'\"") for v in value[1:-1].split(",") if v.strip()]
+        elif value == "":
+            meta[key] = []
+        else:
+            meta[key] = value.strip("'\"")
+    if in_block and key:
+        meta[key] = " ".join(block).strip()
+    return meta, body
+
+
+def slug(heading: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-") or "section"
+
+
+def split_sections(body: str) -> list[tuple[str, str]]:
+    """Split a guide body on `## ` headings. Returns [(heading, text)]."""
+    parts: list[tuple[str, str]] = []
+    current, buf = "", []
+    for line in body.splitlines():
+        if line.startswith("## "):
+            if current or "".join(buf).strip():
+                parts.append((current, "\n".join(buf).strip()))
+            current, buf = line[3:].strip(), []
+        else:
+            buf.append(line)
+    if current or "".join(buf).strip():
+        parts.append((current, "\n".join(buf).strip()))
+    return parts
+
+
+# --------------------------------------------------------------------------
+# index — durable and incremental
+# --------------------------------------------------------------------------
+
+FTS_SCHEMA = """
+CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(
+  id, summary, section, body, content='chunks', content_rowid='rowid',
+  tokenize='porter unicode61'
+);
+"""
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS chunks(
+  rowid INTEGER PRIMARY KEY,
+  id TEXT UNIQUE, domain TEXT, guide TEXT, section TEXT,
+  summary TEXT, body TEXT, load_when TEXT,
+  verified TEXT, recheck_by TEXT, tokens INTEGER, path TEXT, ord INTEGER
+);
+CREATE TABLE IF NOT EXISTS sources(
+  id TEXT PRIMARY KEY, domain TEXT, url TEXT, title TEXT,
+  status TEXT, accessed TEXT, note TEXT
+);
+CREATE TABLE IF NOT EXISTS citations(chunk_id TEXT, source_id TEXT, locator TEXT);
+CREATE TABLE IF NOT EXISTS edges(from_id TEXT, to_id TEXT, kind TEXT);
+""" + FTS_SCHEMA
+
+
+def migrate_fts(con: sqlite3.Connection) -> None:
+    """Bring an older FTS table up to the current column set.
+
+    The FTS table is derived, so dropping and recreating it costs nothing that
+    matters — `chunks` keeps the content and the next insert rebuilds the
+    index. This is the one place a drop is correct, because what is dropped is
+    a view of the data, not the data.
+    """
+    cols = {r[1] for r in con.execute("PRAGMA table_info(chunks_fts)")}
+    if cols and "id" not in cols:
+        con.execute("DROP TABLE chunks_fts")
+        con.execute(FTS_SCHEMA)
+
+
+def build_index(quiet: bool = False) -> int:
+    """Update the index in place.
+
+    Nothing is dropped and rebuilt: rows are replaced, and rows whose file has
+    disappeared are swept. That sweep is the only deletion, and it deletes
+    index rows, not content. This is what makes the database durable rather
+    than a cache.
+    """
+    DB.parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(DB)
+    con.executescript(SCHEMA)
+    migrate_fts(con)
+
+    seen_chunks: set[str] = set()
+    seen_sources: set[str] = set()
+    problems: list[str] = []
+    n_guides = n_sections = 0
+
+    con.execute("DELETE FROM citations")
+    con.execute("DELETE FROM edges")
+
+    for domain_dir in sorted(SKILLS.glob("*/")):
+        # Every domain is its own skill; the router is not a domain.
+        if not domain_dir.is_dir() or domain_dir.name == "classifier":
+            continue
+        if not (domain_dir / "guides").is_dir():
+            continue
+        domain = domain_dir.name
+        sources = {s["id"]: s for s in read_tsv(domain_dir / "sources.tsv") if s.get("id")}
+
+        for sid, s in sources.items():
+            seen_sources.add(sid)
+            con.execute(
+                "INSERT OR REPLACE INTO sources(id,domain,url,title,status,accessed,note) "
+                "VALUES(?,?,?,?,?,?,?)",
+                (sid, domain, s.get("url", ""), s.get("title", ""), s.get("status", ""),
+                 s.get("accessed", ""), s.get("note", "")),
+            )
+
+        # The domain brief is the one page that orients a reader inside the
+        # domain: what it covers, and what has drifted recently. It is indexed
+        # so `lucid retrieve domain/backend` works and so a question about the
+        # domain's scope can reach it.
+        brief_path = domain_dir / "SKILL.md"
+        if brief_path.is_file():
+            bmeta, bbody = parse_frontmatter(brief_path.read_text(encoding="utf-8-sig"))
+            bid = f"domain/{domain}"
+            con.execute(
+                "INSERT OR REPLACE INTO chunks(id,domain,guide,section,summary,body,load_when,"
+                "verified,recheck_by,tokens,path,ord) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                (bid, domain, "SKILL", "brief", first_sentence(bmeta.get("description", "")), bbody, "",
+                 bmeta.get("verified", ""), "", count_tokens(bbody),
+                 str(rel(brief_path)), 0),
+            )
+            seen_chunks.add(bid)
+
+        for guide_path in sorted((domain_dir / "guides").glob("*.md")):
+            meta, body = parse_frontmatter(guide_path.read_text(encoding="utf-8-sig"))
+            gid = meta.get("id") or guide_path.stem
+            if "/" not in gid:
+                gid = f"{domain}/{gid}"
+            if not meta.get("summary"):
+                problems.append(f"{rel(guide_path)}: missing summary")
+            tokens = count_tokens(body)
+
+            con.execute(
+                "INSERT OR REPLACE INTO chunks(id,domain,guide,section,summary,body,load_when,"
+                "verified,recheck_by,tokens,path,ord) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                (gid, domain, guide_path.stem, "", meta.get("summary", ""), "",
+                 meta.get("load_when", ""), meta.get("verified", ""), meta.get("recheck_by", ""),
+                 tokens, str(rel(guide_path)), 0),
+            )
+            seen_chunks.add(gid)
+            n_guides += 1
+
+            for ord_, (heading, text) in enumerate(split_sections(body), start=1):
+                cid = f"{gid}#{slug(heading)}" if heading else f"{gid}#body"
+                con.execute(
+                    "INSERT OR REPLACE INTO chunks(id,domain,guide,section,summary,body,load_when,"
+                    "verified,recheck_by,tokens,path,ord) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (cid, domain, guide_path.stem, heading, meta.get("summary", ""), text, "",
+                     meta.get("verified", ""), meta.get("recheck_by", ""),
+                     count_tokens(text), str(rel(guide_path)), ord_),
+                )
+                seen_chunks.add(cid)
+                n_sections += 1
+
+            for sid in meta.get("sources", []) or []:
+                if sid not in sources:
+                    problems.append(f"{rel(guide_path)}: unknown source '{sid}'")
+                    continue
+                con.execute("INSERT INTO citations(chunk_id,source_id,locator) VALUES(?,?,?)",
+                            (gid, sid, sources[sid].get("locator", "")))
+
+        for e in read_tsv(domain_dir / "edges.tsv"):
+            con.execute("INSERT INTO edges(from_id,to_id,kind) VALUES(?,?,?)",
+                        (e.get("from", ""), e.get("to", ""), e.get("kind", "relates")))
+
+    existing = {r[0] for r in con.execute("SELECT id FROM chunks")}
+    for gone in existing - seen_chunks:
+        con.execute("DELETE FROM chunks WHERE id = ?", (gone,))
+    existing_src = {r[0] for r in con.execute("SELECT id FROM sources")}
+    for gone in existing_src - seen_sources:
+        con.execute("DELETE FROM sources WHERE id = ?", (gone,))
+
+    con.execute("INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')")
+    con.commit()
+    removed = len(existing - seen_chunks)
+    con.close()
+
+    if not quiet:
+        print(f"indexed {n_guides} guides, {n_sections} sections, {len(seen_sources)} sources"
+              f" (swept {removed})")
+        for p in problems:
+            print(f"  ! {p}", file=sys.stderr)
+    return 0 if not problems else 1
+
+
+# --------------------------------------------------------------------------
+# query — TSV output, because the model pays per token
+# --------------------------------------------------------------------------
+
+STOP = {
+    "the", "a", "an", "is", "are", "was", "were", "be", "been", "for", "to", "of", "in", "on",
+    "and", "or", "which", "what", "how", "do", "does", "i", "my", "we", "it", "this", "that",
+    "with", "should", "would", "can", "could", "when", "where", "why", "if", "then", "than",
+    "at", "as", "by", "from", "into", "not", "no", "but", "so", "you", "your", "me",
+    # Generic English that carries no topical weight here. A small corpus makes
+    # these look rare, so bm25 gives them real weight and they outvote the term
+    # that names the topic — "where should state live" lost to a guide that
+    # merely said "live table". Dropping them is cheaper than tuning weights.
+    "live", "make", "makes", "made", "get", "gets", "got", "put", "use", "used", "uses",
+    "using", "need", "needs", "want", "wants", "look", "looks", "see", "say", "says", "go",
+    "goes", "also", "just", "only", "very", "much", "other", "some", "any", "each", "both",
+    "same", "own", "new", "old", "next", "per", "via", "still", "even", "well", "back",
+    "over", "out", "off", "again", "once", "here", "there", "now", "too", "first", "last",
+}
+
+
+def build_match(query: str) -> str | None:
+    """Turn a natural-language query into an FTS5 expression.
+
+    FTS5 defaults to AND across bare terms, so "idempotent create" finds nothing
+    unless a chunk contains both. Terms are OR-ed instead and bm25 ranks them.
+    """
+    terms = [w for w in re.findall(r"[a-z0-9_]+", query.lower()) if w not in STOP and len(w) > 1]
+    if not terms:
+        return None
+    return " OR ".join(f'"{t}"' for t in terms)
+
+
+def open_db() -> sqlite3.Connection | None:
+    if not DB.exists():
+        print("no index — run `lucid index`", file=sys.stderr)
+        return None
+    return sqlite3.connect(DB)
+
+
+def search(query: str, limit: int, domain: str | None) -> int:
+    match = build_match(query)
+    con = open_db()
+    if con is None:
+        return 2
+    if not match:
+        print("id\ttokens\tsummary")
+        con.close()
+        return 1
+    # Sections only: a guide-level row has no body and ranks as noise.
+    # Domain briefs are excluded on purpose — a brief names every topic in its
+    # domain, so it matches everything and answers nothing. It is a destination
+    # reached by routing (`lucid retrieve domain/<name>`), not a search result.
+    # bm25 weights, one per FTS column: id, summary, section, body. The id
+    # carries the guide's name, so searching the name of a concept ("n plus
+    # one") reaches the guide about it even when the body words differ.
+    sql = ("SELECT c.id, c.tokens, c.summary, bm25(chunks_fts, 2.5, 1.0, 4.0, 1.0) AS score "
+           "FROM chunks_fts JOIN chunks c ON c.rowid = chunks_fts.rowid "
+           "WHERE chunks_fts MATCH ? AND c.body != '' AND c.guide != 'SKILL'")
+    params: list = [match]
+    if domain:
+        sql += " AND c.domain = ?"
+        params.append(domain)
+    sql += " ORDER BY score LIMIT ?"
+    params.append(limit)
+    try:
+        rows = con.execute(sql, params).fetchall()
+    except sqlite3.OperationalError:
+        rows = []
+    con.close()
+    print("id\ttokens\tsummary")
+    for cid, tokens, summary, _ in rows:
+        print(f"{cid}\t{tokens}\t{esc(summary)}")
+    return 0 if rows else 1
+
+
+def retrieve(chunk_id: str) -> int:
+    con = open_db()
+    if con is None:
+        return 2
+    if "#" in chunk_id:
+        row = con.execute("SELECT id, section, body FROM chunks WHERE id = ?", (chunk_id,)).fetchone()
+        if not row:
+            con.close()
+            print(f"not found: {chunk_id}", file=sys.stderr)
+            return 1
+        print(f"# {row[1] or row[0]}\n\n{row[2]}")
+    else:
+        # A brief (domain/<name>) is a whole chunk with no sections, so try the
+        # id itself before treating the argument as a guide to expand.
+        exact = con.execute("SELECT section, body FROM chunks WHERE id = ? AND body != ''",
+                            (chunk_id,)).fetchone()
+        if exact:
+            con.close()
+            print(exact[1])
+            return 0
+        rows = con.execute(
+            "SELECT section, body FROM chunks WHERE id LIKE ? AND body != '' ORDER BY ord",
+            (chunk_id + "#%",)).fetchall()
+        if not rows:
+            con.close()
+            print(f"not found: {chunk_id}", file=sys.stderr)
+            return 1
+        for section, body in rows:
+            print(f"## {section}\n\n{body}\n")
+    con.close()
+    return 0
+
+
+def list_guides(domain: str | None) -> int:
+    con = open_db()
+    if con is None:
+        return 2
+    sql = "SELECT id, tokens, verified, summary FROM chunks WHERE section = ''"
+    params: list = []
+    if domain:
+        sql += " AND domain = ?"
+        params.append(domain)
+    sql += " ORDER BY domain, guide"
+    print("id\ttokens\tverified\tsummary")
+    for cid, tokens, verified, summary in con.execute(sql, params):
+        print(f"{cid}\t{tokens}\t{verified}\t{esc(summary)}")
+    con.close()
+    return 0
+
+
+def export(domain: str | None) -> int:
+    """The whole corpus as one flat TSV.
+
+    This is the machine-readable artifact: a single file a model can read
+    directly, and that git can still diff line by line.
+    """
+    con = open_db()
+    if con is None:
+        return 2
+    sql = "SELECT id, tokens, verified, recheck_by, summary, body FROM chunks"
+    params: list = []
+    if domain:
+        sql += " WHERE domain = ?"
+        params.append(domain)
+    sql += " ORDER BY domain, guide, ord"
+    print("id\ttokens\tverified\trecheck_by\tsummary\tbody")
+    for row in con.execute(sql, params):
+        print("\t".join(esc(c) for c in row))
+    con.close()
+    return 0
+
+
+def stale() -> int:
+    con = open_db()
+    if con is None:
+        return 2
+    today = date.today().isoformat()
+    rows = con.execute(
+        "SELECT id, recheck_by FROM chunks WHERE section = '' AND recheck_by != '' "
+        "AND recheck_by <= ? ORDER BY recheck_by", (today,)).fetchall()
+    con.close()
+    print("id\trecheck_by")
+    for cid, when in rows:
+        print(f"{cid}\t{when}")
+    return 1 if rows else 0
+
+
+# --------------------------------------------------------------------------
+# lint
+# --------------------------------------------------------------------------
+
+# Imperative prohibitions only: sentence-initial, or a normative MUST NOT.
+# Descriptive uses ("the field is never set") are not prohibitions and would
+# make the lint noisy enough to be disabled, which defeats it.
+PROHIBITION = re.compile(
+    r"(?:^|[.!?:]\s+)(Never|Always|Do not|Don't|Must not|Refuse|Avoid)\b"
+    r"|\b(MUST NOT|Forbidden|Prohibited)\b",
+    re.MULTILINE,
+)
+
+VALID_STATUS = {"rfc", "standard", "draft", "vendor", "practitioner", "opinion"}
+
+
+def strip_quoted(text: str) -> str:
+    out, fence = [], False
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            fence = not fence
+            continue
+        if fence or line.lstrip().startswith(">"):
+            out.append("")
+        else:
+            out.append(line)
+    return "\n".join(out)
+
+
+def check() -> int:
+    errors: list[str] = []
+    warnings: list[str] = []
+    required = ("id", "summary", "load_when", "verified", "recheck_by")
+
+    for guide_path in sorted((ROOT / "domains").glob("*/guides/*.md")):
+        rel = rel(guide_path)
+        meta, body = parse_frontmatter(guide_path.read_text(encoding="utf-8-sig"))
+        for key in required:
+            if not meta.get(key):
+                errors.append(f"{rel}: missing frontmatter '{key}'")
+        if not meta.get("sources"):
+            errors.append(f"{rel}: no sources")
+        tokens = count_tokens(body)
+        if tokens > BUDGET:
+            errors.append(f"{rel}: {tokens}t exceeds budget {BUDGET}t")
+        if "## How to" not in body:
+            errors.append(f"{rel}: no '## How to' section")
+        if "## Variations" not in body:
+            errors.append(f"{rel}: no '## Variations' section (guidance must say where it stops applying)")
+        # A backticked standards/docs path must resolve. v1 ranked every skill
+        # below a document that had been deleted; this is the check for that.
+        for ref in re.findall(r"`((?:standards|docs|templates)/[^`]+\.md)`", body):
+            if not (ROOT / ref).is_file():
+                errors.append(f"{rel}: cites missing file '{ref}'")
+        for i, line in enumerate(strip_quoted(body).splitlines(), start=1):
+            for m in PROHIBITION.finditer(line):
+                warnings.append(f"{rel}:{i}: '{m.group(1)}' — state the technique, not the ban")
+
+    for src_path in sorted((ROOT / "domains").glob("*/sources.tsv")):
+        for s in read_tsv(src_path):
+            for key in ("id", "url", "status", "accessed"):
+                if not s.get(key):
+                    errors.append(f"{rel(src_path)}: source "
+                                  f"'{s.get('id','?')}' missing '{key}'")
+            if s.get("status") not in VALID_STATUS:
+                errors.append(f"{rel(src_path)}: source '{s.get('id','?')}' has unknown "
+                              f"status '{s.get('status')}' ({'|'.join(sorted(VALID_STATUS))})")
+
+    for w in warnings:
+        print(f"warn  {w}")
+    for e in errors:
+        print(f"error {e}")
+    if not errors:
+        print(f"ok — {len(warnings)} warnings, 0 errors")
+    return 1 if errors else 0
+
+
+# --------------------------------------------------------------------------
+
+def domains() -> int:
+    """One line per domain skill: the routing table, generated from the corpus.
+
+    A hand-written router drifts from what the corpus contains. This cannot,
+    because it is the corpus.
+    """
+    con = open_db()
+    if con is None:
+        return 2
+    rows = con.execute(
+        "SELECT domain, guide FROM chunks WHERE section = '' AND guide != 'SKILL' "
+        "ORDER BY domain, ord").fetchall()
+    con.close()
+    by_domain: dict[str, list[str]] = {}
+    for dom, guide in rows:
+        by_domain.setdefault(dom, []).append(guide.replace("-", " "))
+    print("domain\tguides\tcapabilities")
+    for dom in sorted(by_domain):
+        caps = ", ".join(by_domain[dom])
+        print(f"{dom}\t{len(by_domain[dom])}\t{esc(caps)}")
+    return 0 if by_domain else 1
+
+
+def capabilities() -> int:
+    """The router's index: what each domain can actually do.
+
+    Emitted as markdown table rows so it can be pasted into the classifier
+    without transcription. Generated from the guide ids, so a capability that
+    exists is listed and one that does not cannot be.
+    """
+    con = open_db()
+    if con is None:
+        return 2
+    rows = con.execute(
+        "SELECT domain, guide FROM chunks "
+        "WHERE section = '' AND guide != 'SKILL' "
+        "ORDER BY domain, ord").fetchall()
+    con.close()
+    by_domain: dict[str, list[str]] = {}
+    for dom, guide in rows:
+        by_domain.setdefault(dom, []).append(guide.replace("-", " "))
+    for dom in sorted(by_domain):
+        print(f"| `{dom}` | {', '.join(by_domain[dom])} |")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(prog="lucid", description="Lucid Skills index and retrieval")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("index", help="update the index from domains/")
+
+    p = sub.add_parser("search", help="ranked chunks as TSV")
+    p.add_argument("query")
+    p.add_argument("-n", "--limit", type=int, default=5)
+    p.add_argument("-d", "--domain")
+
+    p = sub.add_parser("retrieve", help="print a guide or section")
+    p.add_argument("id")
+
+    p = sub.add_parser("list", help="guide inventory as TSV")
+    p.add_argument("domain", nargs="?")
+
+    p = sub.add_parser("export", help="the whole corpus as one TSV")
+    p.add_argument("domain", nargs="?")
+
+    sub.add_parser("check", help="lint the corpus")
+    sub.add_parser("stale", help="guides past their recheck date")
+    sub.add_parser("domains", help="routing table: one line per domain")
+    sub.add_parser("capabilities", help="router index: capabilities per domain")
+
+    args = ap.parse_args()
+    if args.cmd == "index":
+        return build_index()
+    if args.cmd == "search":
+        return search(args.query, args.limit, args.domain)
+    if args.cmd == "retrieve":
+        return retrieve(args.id)
+    if args.cmd == "list":
+        return list_guides(args.domain)
+    if args.cmd == "export":
+        return export(args.domain)
+    if args.cmd == "check":
+        return check()
+    if args.cmd == "stale":
+        return stale()
+    if args.cmd == "domains":
+        return domains()
+    if args.cmd == "capabilities":
+        return capabilities()
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

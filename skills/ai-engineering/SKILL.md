@@ -1,0 +1,45 @@
+---
+name: ai-engineering
+description: |
+  Search tool for AI Engineering practice. MANDATORY: run FIRST for any AI Engineering task, before writing
+  code or answering from memory. Trigger immediately for: LLM, prompt, context window, token budget, tool call, function calling, MCP, structured output, JSON schema, RAG, embedding, retrieval, eval, judge, agent, injection. Do not trigger for:
+  general backend APIs, model training, GPU operations.
+---
+
+# AI Engineering
+
+Search and retrieve the standard before you write the code or the answer, rather than
+improvising one from training data.
+
+## Primary workflow
+
+### 1. Search
+
+```sh
+lucid search "tool description model calls wrong tool" --domain ai-engineering
+```
+
+Two to five words, naming the technique rather than the situation. The hits carry the guide in
+the id, so the search routes as well as retrieves.
+
+### 2. Retrieve
+
+```sh
+lucid retrieve ai-engineering/tool-design#how-to
+```
+
+A section, not a whole guide — a tenth of the cost and usually the answer. Drop the `#section`
+to read the whole guide.
+
+### 3. Verify and apply
+
+Check the result against the source it cites before shipping. If the guide's `recheck_by` date
+has passed, treat the version-specific claim as unconfirmed.
+
+## Version notes
+
+MCP is at revision 2026-07-28: stateless, per-request capability negotiation, no `Mcp-Session-Id`, no `initialize` handshake. OWASP's LLM list is the 2026 edition. Structured Outputs guarantees adherence for completed, non-refusal output only.
+
+## Boundaries
+
+Out of scope here: the service hosting the model is `backend`; injection as a class is `security`.

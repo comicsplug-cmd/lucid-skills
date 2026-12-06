@@ -1,48 +1,63 @@
 ---
 name: classifier
 description: |
-  Always applies. Routes a request to the one skill that should handle it, before any other
-  skill is loaded. Use at the start of every task — code, documents, design, research,
-  marketing, data, tooling, or a question about how something should be done — to decide
-  which skill does the work, and to decide when none is needed. Load this first whenever more
-  than one skill could apply, or when it is unclear which one does.
+  Always loaded. Reads a request and names the one skill that can best accomplish it, from an
+  index of what every installed skill and every domain can do. Load this first on any task —
+  code, documents, design, research, marketing, data, tooling — and whenever more than one
+  skill could apply. It routes; it does not do the work.
 ---
 
 # Classifier
 
-Route, then stop. This page has no domain knowledge — it decides who does the work.
+Read the request. Name the skill. Load it. Stop routing.
 
-## Installed
+## Domain skills
 
-| Group | Skill | Takes |
-|---|---|---|
-| guidance | **lucid** | how to do it, which approach, what standard or version applies |
-| guidance | **modern-web-guidance** | a named HTML/CSS/JS API; is it Baseline |
-| research | **deep-research** | an open question → a sourced report |
-| research | **web-access** | live web: search, read a page, log in, social |
-| research | **web-scraper** | bulk extraction across many pages |
-| research | **citation-manager** | references and citation format |
-| build | **browser-use** | drive a browser: forms, screenshots, UI tests |
-| build | **chrome-extensions** | a Manifest V3 extension |
-| build | **mcp-builder** | an MCP server |
-| build | **impeccable** | a web UI where visual quality is the point |
-| build | **forma** | 3D polyhedral models |
-| tools | **github-cli** | GitHub through `gh` |
-| tools | **gog** | Gmail, Calendar, Drive, Sheets, Docs |
-| tools | **obsidian** | notes in a vault |
-| tools | **obsidian-cli** | Obsidian from the command line |
-| meta | **skill-creator** | writing or updating a skill |
-| meta | **skill-vetter** | vetting a skill before install |
-| meta | **task-alignment** | a rough idea needing scope |
+Each is its own skill. Pick by the capability the task needs, not by the technology named.
+
+| domain | capabilities |
+|---|---|
+| `ai-engineering` | agent safety, context budget, evaluation, retrieval, structured output, tool design |
+| `architecture` | adr, boundaries, contracts, data ownership, diagrams, evolution |
+| `backend` | async delivery, errors, idempotency, observability, pagination, resilience, resources, status codes, versioning |
+| `code-review` | author, feedback, reading, scope, size |
+| `database` | indexing, migrations, n plus one, query plans, schema design, transactions |
+| `devops` | config, containers, incident response, pipelines, rollout |
+| `qa-testing` | flaky, integration, strategy, test doubles, unit tests |
+| `security` | authentication, authorization, dependency risk, input validation, secrets, threat modelling |
+| `technical-documentation` | forms, maintenance, reference, structure, style |
+| `web` | accessibility, hydration, performance, rendering strategy, state and data |
+
+## Other skills
+
+| skill | takes |
+|---|---|
+| `modern-web-guidance` | a named HTML/CSS/JS API; is it Baseline |
+| `deep-research` | an open question → a sourced report |
+| `web-access` | live web: search, read a page, log in, social |
+| `web-scraper` | bulk extraction across many pages |
+| `citation-manager` | references and citation format |
+| `browser-use` | drive a browser: forms, screenshots, UI tests |
+| `chrome-extensions` | a Manifest V3 extension |
+| `mcp-builder` | an MCP server |
+| `impeccable` | a web UI where visual quality is the point |
+| `forma` | 3D polyhedral models |
+| `github-cli` | GitHub through `gh` |
+| `gog` | Gmail, Calendar, Drive, Sheets, Docs |
+| `obsidian` | notes in a vault |
+| `obsidian-cli` | Obsidian from the command line |
+| `skill-creator` | writing or updating a skill |
+| `skill-vetter` | vetting a skill before install |
+| `task-alignment` | a rough idea needing scope |
 
 ## Rules
 
-1. Name one skill, load it, stop routing. A second only when it changes the output.
-2. "How should I…", "which approach", "is this right", "what does the standard say", "what
-   version is current" → **lucid**.
-3. A named API or browser feature → **modern-web-guidance**. lucid is the layer above it.
-4. Find something out → research. Build something → build. Operate a tool → tools.
-5. Two candidates: pick the one whose output the user would read.
-6. Load the smallest unit. In lucid that is a search hit and one section, not a guide.
-7. No fit, or no work product: proceed without loading anything.
-8. Work from the skill you loaded. This page has no answers.
+1. Activate **one** primary skill per request. Load it, then work from it.
+2. Activate a secondary skill only if it changes the output. Maximum three.
+3. Two candidates: pick the one whose output the user would read.
+4. A named API or browser feature → `modern-web-guidance`, not `web`. The domain is the layer above.
+5. A question to answer → `deep-research` or `web-access`. An artifact to produce → a domain skill.
+   An external system to operate → the skill named for that system.
+6. Unclear which domain fits: ask one clarifying question rather than loading two.
+7. Inside a domain skill, load the smallest unit — a search hit and one section, not a guide.
+8. This page has no answers in it.

@@ -1,0 +1,45 @@
+---
+name: database
+description: |
+  Search tool for Database practice. MANDATORY: run FIRST for any Database task, before writing
+  code or answering from memory. Trigger immediately for: schema, primary key, foreign key, constraint, index, composite index, EXPLAIN, query plan, isolation level, transaction, migration, N+1, backfill. Do not trigger for:
+  ORM code style, deployment, API shapes.
+---
+
+# Database
+
+Search and retrieve the standard before you write the code or the answer, rather than
+improvising one from training data.
+
+## Primary workflow
+
+### 1. Search
+
+```sh
+lucid search "composite index column order" --domain database
+```
+
+Two to five words, naming the technique rather than the situation. The hits carry the guide in
+the id, so the search routes as well as retrieves.
+
+### 2. Retrieve
+
+```sh
+lucid retrieve database/indexing#how-to
+```
+
+A section, not a whole guide — a tenth of the cost and usually the answer. Drop the `#section`
+to read the whole guide.
+
+### 3. Verify and apply
+
+Check the result against the source it cites before shipping. If the guide's `recheck_by` date
+has passed, treat the version-specific claim as unconfirmed.
+
+## Version notes
+
+PostgreSQL 19 is the current major release (2026-11-19); 18 reaches EOL in 2030. Check the server version before citing version-specific behaviour.
+
+## Boundaries
+
+Out of scope here: the contract above is `backend`; backups and failover are `devops`.
