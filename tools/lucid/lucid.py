@@ -64,7 +64,9 @@ def read_tsv(path: Path) -> list[dict]:
     positional, so the schema can grow without breaking older readers."""
     if not path.is_file():
         return []
-    lines = [ln for ln in path.read_text(encoding="utf-8").splitlines()
+    # utf-8-sig: a leading BOM would otherwise become part of the first header
+    # name, so `id` silently reads as `\ufeffid` and every row looks invalid.
+    lines = [ln for ln in path.read_text(encoding="utf-8-sig").splitlines()
              if ln.strip() and not ln.startswith("#")]
     if not lines:
         return []
@@ -160,6 +162,13 @@ def split_sections(body: str) -> list[tuple[str, str]]:
 # index — durable and incremental
 # --------------------------------------------------------------------------
 
+FTS_SCHEMA = """
+CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(
+  id, summary, section, body, content='chunks', content_rowid='rowid',
+  tokenize='porter unicode61'
+);
+"""
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS chunks(
   rowid INTEGER PRIMARY KEY,
@@ -167,17 +176,27 @@ CREATE TABLE IF NOT EXISTS chunks(
   summary TEXT, body TEXT, load_when TEXT,
   verified TEXT, recheck_by TEXT, tokens INTEGER, path TEXT, ord INTEGER
 );
-CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(
-  summary, section, body, content='chunks', content_rowid='rowid',
-  tokenize='porter unicode61'
-);
 CREATE TABLE IF NOT EXISTS sources(
   id TEXT PRIMARY KEY, domain TEXT, url TEXT, title TEXT,
   status TEXT, accessed TEXT, note TEXT
 );
 CREATE TABLE IF NOT EXISTS citations(chunk_id TEXT, source_id TEXT, locator TEXT);
 CREATE TABLE IF NOT EXISTS edges(from_id TEXT, to_id TEXT, kind TEXT);
-"""
+""" + FTS_SCHEMA
+
+
+def migrate_fts(con: sqlite3.Connection) -> None:
+    """Bring an older FTS table up to the current column set.
+
+    The FTS table is derived, so dropping and recreating it costs nothing that
+    matters — `chunks` keeps the content and the next insert rebuilds the
+    index. This is the one place a drop is correct, because what is dropped is
+    a view of the data, not the data.
+    """
+    cols = {r[1] for r in con.execute("PRAGMA table_info(chunks_fts)")}
+    if cols and "id" not in cols:
+        con.execute("DROP TABLE chunks_fts")
+        con.execute(FTS_SCHEMA)
 
 
 def build_index(quiet: bool = False) -> int:
@@ -191,6 +210,7 @@ def build_index(quiet: bool = False) -> int:
     DB.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB)
     con.executescript(SCHEMA)
+    migrate_fts(con)
 
     seen_chunks: set[str] = set()
     seen_sources: set[str] = set()
@@ -216,7 +236,7 @@ def build_index(quiet: bool = False) -> int:
             )
 
         for guide_path in sorted((domain_dir / "guides").glob("*.md")):
-            meta, body = parse_frontmatter(guide_path.read_text(encoding="utf-8"))
+            meta, body = parse_frontmatter(guide_path.read_text(encoding="utf-8-sig"))
             gid = meta.get("id") or guide_path.stem
             if "/" not in gid:
                 gid = f"{domain}/{gid}"
@@ -318,7 +338,10 @@ def search(query: str, limit: int, domain: str | None) -> int:
         con.close()
         return 1
     # Sections only: a guide-level row has no body and ranks as noise.
-    sql = ("SELECT c.id, c.tokens, c.summary, bm25(chunks_fts, 1.0, 4.0, 1.0) AS score "
+    # bm25 weights, one per FTS column: id, summary, section, body.
+    # The id carries the guide's name, so a search for the name of a concept
+    # ("n plus one", "cache stampede") lands on the guide that is about it.
+    sql = ("SELECT c.id, c.tokens, c.summary, bm25(chunks_fts, 2.5, 1.0, 4.0, 1.0) AS score "
            "FROM chunks_fts JOIN chunks c ON c.rowid = chunks_fts.rowid "
            "WHERE chunks_fts MATCH ? AND c.body != ''")
     params: list = [match]
@@ -453,7 +476,7 @@ def check() -> int:
 
     for guide_path in sorted((ROOT / "domains").glob("*/guides/*.md")):
         rel = guide_path.relative_to(ROOT)
-        meta, body = parse_frontmatter(guide_path.read_text(encoding="utf-8"))
+        meta, body = parse_frontmatter(guide_path.read_text(encoding="utf-8-sig"))
         for key in required:
             if not meta.get(key):
                 errors.append(f"{rel}: missing frontmatter '{key}'")

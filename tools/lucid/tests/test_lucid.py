@@ -39,6 +39,18 @@ QUERIES = [
     ("wcag focus visible", "web/accessibility"),
     ("server side rendering versus static", "web/rendering-strategy"),
     ("where should state live", "web/state-and-data"),
+    ("composite index column order", "database/indexing"),
+    ("explain analyze slow query node", "database/query-plans"),
+    ("write skew serializable retry", "database/transactions"),
+    ("add column without locking the table", "database/migrations"),
+    ("n plus one orm loop", "database/n-plus-one"),
+    ("orphan rows missing foreign key", "database/schema-design"),
+    ("canary abort signal rollback", "devops/rollout"),
+    ("multi stage dockerfile layer cache", "devops/containers"),
+    ("pipeline stage order test build", "devops/pipelines"),
+    ("config in environment secret", "devops/config"),
+    ("blameless postmortem timeline", "devops/incident-response"),
+    ("who is incident commander", "devops/incident-response"),
 ]
 
 failures: list[str] = []
@@ -175,8 +187,13 @@ def report_tokens() -> None:
 
     guides = sorted((ROOT / "domains").glob("*/guides/*.md"))
     if guides:
-        sizes = [count_tokens(g.read_text(encoding="utf-8")) for g in guides]
+        # Body only: `lucid retrieve` strips the frontmatter, so the body is
+        # what the model actually pays when it loads a guide. Measuring the
+        # whole file would overstate every guide by the frontmatter.
+        sizes = [count_tokens(parse_frontmatter(g.read_text(encoding="utf-8-sig"))[1])
+                 for g in guides]
         print(f"    {len(guides)} guides, mean (one is loaded){'':11} {round(sum(sizes)/len(sizes)):>5}t")
+        print(f"    largest guide{'':29} {max(sizes):>5}t")
     res = run("export")
     print(f"    whole corpus as one TSV (export){'':10} {count_tokens(res.stdout):>5}t")
 

@@ -1,0 +1,67 @@
+---
+id: containers
+domain: devops
+summary: Build a small image that runs as a non-root user and carries no build tools.
+load_when: Writing a Dockerfile, or an image is large, slow to pull, or flagged by a scanner.
+sources: [oci-image-spec, k8s-docs]
+verified: 2026-12-06
+recheck_by: 2027-03-06
+---
+
+## What good looks like
+
+The image contains the application and its runtime, nothing else. It runs as a non-root user, has a
+pinned base, and its layers are ordered so a code change does not re-download the world.
+
+## How to
+
+1. Use a multi-stage build. The build stage carries compilers and package caches; the final stage copies
+   only the artifact. An image with a toolchain in it is an image with a toolchain's vulnerabilities.
+2. Order layers by change frequency: dependencies before source. `COPY package.json` + install, then
+   `COPY . .`. Reversing this reinstalls dependencies on every code change.
+3. Pin the base image by digest, not by tag. `node:22` moves; `node:22@sha256:...` does not.
+4. Run as a non-root user: create one in the Dockerfile and `USER` it. A container running as root is
+   root on the host if the isolation fails.
+5. Add a `.dockerignore` covering `.git`, `node_modules`, build output, and secrets. Without it, `COPY . .`
+   sends all of it to the daemon and into a layer.
+6. Set `HEALTHCHECK` or the platform's equivalent probe, and handle `SIGTERM` — stop accepting, drain,
+   exit. A process that ignores `SIGTERM` is killed after the grace period with requests in flight.
+7. Use a distroless or minimal runtime base where the language supports it. Fewer packages means fewer
+   CVEs to triage, and no shell for an attacker.
+
+## Worked example
+
+```dockerfile
+FROM node:22@sha256:... AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build && npm prune --omit=dev
+
+FROM gcr.io/distroless/nodejs22-debian12@sha256:...
+WORKDIR /app
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/dist ./dist
+USER nonroot
+EXPOSE 3000
+CMD ["dist/server.js"]
+```
+
+## Variations
+
+- **Buildpacks** instead of a Dockerfile when the platform is standard. Less control, fewer hand-rolled
+  mistakes.
+- **Alpine** for a small base with a shell — smaller than Debian, larger than distroless, and it uses
+  musl, which surprises native modules.
+- **Single-stage** for a throwaway local image where size does not matter. In production it ships the
+  build toolchain and every CVE in it.
+- **Sidecar for a shell** during debugging rather than adding one to the image permanently.
+
+## Signals you got it wrong
+
+- An image over 1 GB for a service with a 20 MB binary — build stage leaked into the final stage.
+- Every code change reinstalls dependencies — layer order is wrong.
+- The container runs as root — check with `id` inside it.
+- Pods killed at the grace period with 502s — the app ignores `SIGTERM`.
+- A scanner reporting hundreds of CVEs in packages the app never imports — the base is too fat.

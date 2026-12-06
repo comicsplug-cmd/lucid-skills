@@ -1,0 +1,64 @@
+---
+id: n-plus-one
+domain: database
+summary: Keep the query count constant per request, not proportional to the rows.
+load_when: A page gets slower as the data grows, or a profile shows hundreds of identical queries.
+sources: [pg-docs, use-index-luke]
+verified: 2026-12-06
+recheck_by: 2027-06-06
+---
+
+## What good looks like
+
+A request issues a fixed number of queries — typically one to four — regardless of how many rows it
+returns. Doubling the row count does not double the round trips.
+
+## How to
+
+1. Recognise the shape: one query for a list, then one query per row to fetch its relation. The cost is
+   not the query time, it is the round trip — 200 queries at 1ms each is 200ms of latency that no index
+   will improve.
+2. Eager-load the relation in the first query (`JOIN`, or the ORM's `include`/`preload`/`select_related`).
+   One query with a join beats 200 with an index.
+3. When eager loading would duplicate the parent rows, fetch the children in **one** query by the parent
+   ids (`WHERE parent_id = ANY($1)`) and assemble in memory. Two queries, no fan-out.
+4. Use a batch loader for GraphQL and similar per-field resolvers: collect the keys requested in one tick,
+   issue one query, distribute the results.
+5. Assert it in a test. Count queries for a request with 3 rows and with 30; the number should match.
+   This is the only reliable regression guard, because the N+1 returns correct data.
+6. Watch `pg_stat_statements` for one statement with a call count in the millions and a tiny mean time.
+   That is the fingerprint.
+
+## Worked example
+
+```python
+# N+1: one query for the list, then one per invoice
+invoices = db.query("SELECT * FROM invoice WHERE tenant_id = $1", tenant)
+for inv in invoices:
+    inv.lines = db.query("SELECT * FROM line WHERE invoice_id = $1", inv.id)   # x N
+
+# two queries, constant
+invoices = db.query("SELECT * FROM invoice WHERE tenant_id = $1", tenant)
+lines = db.query("SELECT * FROM line WHERE invoice_id = ANY($1)",
+                 [i.id for i in invoices])
+by_invoice = group_by(lines, "invoice_id")
+```
+
+## Variations
+
+- **Join instead of two queries** when the parent row is small and the child set is bounded. One round
+  trip, at the cost of duplicate parent columns on the wire.
+- **Data loader with a cache** when the same key is requested repeatedly in one request — the cache
+  removes the duplicate lookups rather than batching them.
+- **Deliberate lazy loading** for a detail view where the relation is genuinely optional. The problem is
+  a loop, not laziness.
+- **Accepting N+1 on a small bounded set** (a dropdown of 5 items). Optimising it adds a join for no
+  measurable gain.
+
+## Signals you got it wrong
+
+- Page latency grows linearly with the number of rows, while each query is under a millisecond.
+- A request log showing 200 identical statements differing only in a parameter.
+- Eager loading that made it worse — the join produced a cartesian fan-out and now returns 10,000 rows
+  for 50.
+- A test suite that passes with 3 fixtures and times out with 300 — nobody counted queries.
