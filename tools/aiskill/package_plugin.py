@@ -138,8 +138,13 @@ def main(argv: list[str] | None = None) -> int:
     if not target.is_dir():
         print(f"error: no plugin directory at {target}", file=sys.stderr)
         return 2
-    if not (target / ".codebuddy-plugin" / "plugin.json").is_file():
-        print(f"error: {target} has no .codebuddy-plugin/plugin.json", file=sys.stderr)
+    # A real build creates the manifest, so an empty target is legitimate — that is
+    # what "one command builds a plugin" has to mean. Only --check-only verifies a
+    # tree that already exists, and only there is a missing manifest an error.
+    if args.check_only and not (target / ".codebuddy-plugin" / "plugin.json").is_file():
+        print(f"error: {target} has no .codebuddy-plugin/plugin.json "
+              "(--check-only verifies an existing build; drop the flag to create one)",
+              file=sys.stderr)
         return 2
 
     if not SKILLS.is_dir():
@@ -177,17 +182,30 @@ def main(argv: list[str] | None = None) -> int:
         print(f"copied {shipped} doc(s)")
 
         # Generate the plugin manifest rather than hand-maintaining a copy in the
-        # harness directory. `skills` is the field the harness actually reads to
-        # decide what to load — without it a registered plugin exposes zero skills,
-        # which is exactly what happened to the first build of this one.
+        # harness directory.
+        #
+        # Two fields must NOT be written here, and getting this wrong is silent:
+        # `skills` and `category` are rejected by the client's own validator
+        # (`plugin_common.MANIFEST_KEYS`). The harness discovers skills by walking
+        # `skills/` itself, so declaring them is not just redundant, it makes the
+        # whole package uninstallable — which is why the app kept showing the
+        # pre-update skill set instead of this one.
         import json
         manifest = json.loads(PLUGIN_TEMPLATE.read_text(encoding="utf-8"))
-        manifest["skills"] = [f"./skills/{n}" for n in names]
+        manifest["name"] = target.name  # the client requires name == directory name
         manifest_path = target / ".codebuddy-plugin" / "plugin.json"
         manifest_path.parent.mkdir(parents=True, exist_ok=True)
         manifest_path.write_text(
             json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"wrote plugin.json ({len(manifest['skills'])} skills declared)")
+        print(f"wrote plugin.json ({len(names)} skill(s) discoverable under skills/)")
+
+        # The icon lives at a fixed path; the client shows it in the plugin market.
+        icon_src = TOOLS / "aiskill" / "assets" / "icon.svg"
+        if icon_src.is_file():
+            icon_dst = target / "ai.workbuddy" / "assets" / "icon.svg"
+            icon_dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(icon_src, icon_dst)
+            print("wrote ai.workbuddy/assets/icon.svg")
 
         changed, dangling = rewrite_citations(target, write=True)
         print(f"rewrote citations in {changed} file(s)")

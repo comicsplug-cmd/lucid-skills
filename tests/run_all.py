@@ -27,6 +27,10 @@ STAGES = [
     # The budget is measured here, not asserted. Skips loudly without a tokenizer.
     ("budget is measured, not estimated",
      [sys.executable, os.path.join(ROOT, "tools", "aiskill", "tests", "test_budget.py")]),
+    # 1.2.0 shipped correct content in a package the client refused to install, and
+    # nothing failed. This stage builds a real package and checks the artifact.
+    ("plugin package is installable",
+     [sys.executable, os.path.join(ROOT, "tools", "aiskill", "tests", "test_plugin_package.py")]),
 ]
 
 

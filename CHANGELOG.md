@@ -4,6 +4,41 @@ Repository-level history. Per-skill history lives in each `skills/<name>/CHANGEL
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
+## [1.3.0] — 2026-12-06
+
+The release that actually installs. 1.2.0 was correct content in a package the client refused.
+
+### Fixed
+
+- **The plugin manifest was rejected by the client's own validator.** `plugin.json` carried
+  top-level `category` and `skills`; the client allows only `$schema`, `name`, `version`,
+  `description`, `author`, `homepage`, `repository`, `license`, `keywords`, `extensions`
+  (`plugin_common.MANIFEST_KEYS`). An invalid package cannot be installed, so the app kept
+  serving whatever was already in its skills directory — which is why the 1.2.0 update
+  appeared to do nothing. Skills are discovered by walking `skills/`; declaring them was
+  never needed and actively broke the install.
+- **`name` is now derived from the build directory** so it can never disagree with it. The
+  client requires the two to match, and a rename would otherwise produce a silently
+  uninstallable package.
+- **The icon is shipped again.** `ai.workbuddy/assets/icon.svg` is generated from
+  `tools/aiskill/assets/icon.svg`; the template had stopped producing it, and the client
+  warns (and the market shows a blank tile) without it.
+- **Install registry reconciled.** `installed_plugins.json` still pointed at
+  `ai-engineering-skills` 1.0.2 while `settings.json` enabled `lucid-skills` — an enabled
+  plugin with no install record, next to a record for a plugin that no longer existed.
+
+### Changed
+
+- `package_plugin.py` writes the manifest and icon instead of assuming them, and reports
+  skills as discoverable rather than declared.
+
+### Verified
+
+- `validate_plugin.py` → `✅ Plugin "lucid-skills" is valid.` with no warnings.
+- `register_plugin.py` → registered in `workbuddy-plugins-local` at 1.3.0.
+- All five detected harnesses carry the 12 marketing agents (12/12 each): `workbuddy`,
+  `codex`, `claude`, `agents`, `hermes`.
+
 ## [1.2.0] — 2026-12-06
 
 References are no longer one file per area, and there is a one-command install.

@@ -37,6 +37,12 @@ Report the actual output. If a check is skipped, say it was skipped and why.
    `affects_behavior: true` and it routes to CoS.
 9. **Never edit a `SKILL.md` to make a test pass.** Fix the skill or fix the test's premise, and say
    which you did.
+10. **`plugin.json` may not declare `skills` or `category`.** The client allows only `$schema`,
+    `name`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `keywords`,
+    `extensions`. Skills are found by walking `skills/`. A package that declares them is rejected,
+    never installs, and the harness keeps serving its previous skill set — so the update looks like
+    it did nothing. This is what happened to 1.2.0; the `plugin package is installable` stage now
+    builds a real package and fails the build instead.
 
 ## Editing conventions
 

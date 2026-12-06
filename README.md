@@ -117,6 +117,28 @@ harness may summon an agent. No sudo, nothing written outside `$HOME`, safe to r
 ./install.sh --force                   # overwrite existing skills
 ```
 
+### As a plugin
+
+For harnesses with a plugin market, the repo also builds a plugin tree:
+
+```bash
+python3 tools/aiskill/package_plugin.py --target ~/.workbuddy/plugins/marketplaces/workbuddy-plugins-local/lucid-skills
+```
+
+One rule governs that package, and breaking it fails silently: **the manifest may not declare
+`skills` or `category`.** The client's validator allows only `$schema`, `name`, `version`,
+`description`, `author`, `homepage`, `repository`, `license`, `keywords`, `extensions`; skills are
+found by walking `skills/`. A package that declares them is rejected, cannot be installed, and the
+harness quietly keeps serving whatever it already had — so the update looks like it did nothing.
+
+The build also emits `ai.workbuddy/assets/icon.svg`, and takes `name` from the target directory
+because the client requires the two to match. Validate before registering:
+
+```bash
+python3 <plugin-creator>/scripts/validate_plugin.py <plugin-dir>
+python3 <plugin-creator>/scripts/register_plugin.py <plugin-dir>
+```
+
 ### The manual path
 
 Four steps, in this order. Each one gates the next — installing into a harness that cannot read
