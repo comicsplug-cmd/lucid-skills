@@ -7,7 +7,7 @@ Skills are named by **id** below (`ui-design`); the display name is what a user 
 Both resolve to the same skill — the id is the directory, the display name is the title.
 
 Each case states what loads, in what order, what must be produced, and how to tell it worked. These are
-the acceptance criteria for multi-skill activation — `tests/validate_system.py` checks that every skill
+the acceptance criteria for multi-skill activation — `tests/run_all.py` checks that every skill
 named here exists, and every file path referenced resolves.
 
 ---

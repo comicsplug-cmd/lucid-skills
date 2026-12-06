@@ -20,7 +20,7 @@ Turn a verified finding into a proposal file. One area, one proposal.
    something different?*
    - No → `false`. Normal proposal, agent verdict.
    - Yes → `true`. Routes to CoS, because that is an amendment, not a knowledge update.
-5. **Write the file** from `templates/proposal.md` to
+5. **Write the file** from `../templates/proposal.md` to
    `skills/<domain>/pending/<date>-<slug>.md`.
 6. **Write the proposed text in full.** Not a description of a change — the replacement, ready to
    paste. A verdict on a description is a verdict on nothing.

@@ -42,6 +42,13 @@ from yamlish import load_file  # noqa: E402
 TOKEN_BUDGET = 2400
 STALE_DAYS = 90
 
+# Bundle-level resources that agents cite by identifier (`standards/testing.md`).
+# They live once at the bundle root, not inside each skill, because 14 agents read
+# them and one writer owns them. `install` therefore has to ship them next to the
+# skills dir — otherwise every such citation is dead the moment a skill is copied
+# out of the repo, which is exactly how v1 rotted.
+SHARED_DIRS = ["standards"]
+
 # Where the harness records how it may summon an agent. Per-user, because the answer
 # is a property of the harness, not of this repository.
 CONFIG_DIR = os.path.expanduser("~/.config/aiskill")
@@ -289,9 +296,24 @@ def cmd_install(args):
             _shutil.copytree(src, dst, dirs_exist_ok=True)
         installed.append(s)
 
+    # Ship bundle-level resources alongside. Skills cite them as `standards/x.md`
+    # (bundle-root-relative), and from <platform root>/skills/<name>/SKILL.md that
+    # resolves to <platform root>/standards/x.md — so this is the correct sibling.
+    bundle_root = os.path.dirname(dest.rstrip(os.sep))
+    shared = []
+    for sd in SHARED_DIRS:
+        src = os.path.join(ROOT, sd)
+        if not os.path.isdir(src):
+            continue
+        dst = os.path.join(bundle_root, sd)
+        if not args.dry_run:
+            _shutil.copytree(src, dst, dirs_exist_ok=True)
+        shared.append(dst)
+
     if args.json:
         print(json.dumps({"platform": args.platform, "dest": dest, "dry_run": args.dry_run,
-                          "installed": installed, "skipped": skipped}, indent=2))
+                          "installed": installed, "skipped": skipped,
+                          "shared": shared}, indent=2))
         return 0
 
     verb = "would install" if args.dry_run else "installed"
@@ -299,6 +321,8 @@ def cmd_install(args):
     for s in installed:
         tag = "orchestrator" if s == ORCHESTRATOR else ("currency" if s == "current-affairs" else "agent")
         print(f"  {verb:<15} {s:<28} {tag}")
+    for p in shared:
+        print(f"  {verb:<15} {os.path.basename(p) + '/' :<28} shared")
     if skipped:
         print(f"\n  skipped (already present, use --force to overwrite): {', '.join(skipped)}")
 
@@ -343,6 +367,17 @@ def cmd_doctor(args):
     if os.path.isdir(wb):
         installed = sorted(d for d in os.listdir(wb) if os.path.isdir(os.path.join(wb, d)))
     add("installed skills", True, f"{len(installed)} present")
+
+    # Bundle-level resources must sit beside the skills dir, or every
+    # `standards/x.md` citation in an installed skill resolves to nothing.
+    if installed:
+        bundle_root = os.path.dirname(wb.rstrip(os.sep))
+        missing = [sd for sd in SHARED_DIRS
+                   if not os.path.isdir(os.path.join(bundle_root, sd))]
+        add("shared bundle", not missing,
+            f"{', '.join(SHARED_DIRS)} present in {bundle_root}" if not missing
+            else f"missing {', '.join(missing)} in {bundle_root} — rerun `aiskill install --force`",
+            blocking=bool(missing))
 
     add("orchestrator firewall", not os.path.isdir(os.path.join(SKILLS, ORCHESTRATOR, "references")),
         "references/ absent in chief-of-staff" if not os.path.isdir(
@@ -454,6 +489,49 @@ def cmd_validate(args):
         refdir = os.path.join(d, "references")
         if os.path.isdir(refdir) and not os.path.exists(os.path.join(refdir, "index.md")):
             errors.append(f"{s}: references/ exists without references/index.md")
+
+        # Citations come in two classes and resolve against two different bases.
+        # Getting this wrong is what produced 61 broken citations in v1, so both
+        # classes are hard errors.
+        #
+        #   templates/*.md  — INTRA-skill. "copy templates/cos.md" is a literal
+        #     filesystem instruction, so it must resolve from the citing file's own
+        #     directory. From protocols/ that is ../templates/cos.md.
+        #
+        #   standards/*.md  — BUNDLE-level. These are shared across many agents by
+        #     design (one writer, many readers), so the string is a stable
+        #     identifier that always resolves from the bundle root, never from the
+        #     citing file. Writing ../../standards/... instead would be
+        #     depth-fragile: correct only at one nesting level, silently wrong one
+        #     level deeper. Identifiers do not have that failure mode.
+        for dirpath, _dirs, files in os.walk(d):
+            for fname in files:
+                if not fname.endswith(".md") or fname == "CHANGELOG.md":
+                    continue  # changelogs are historical prose, not pointers
+                fp = os.path.join(dirpath, fname)
+                # A citation may legitimately be written against one of three bases,
+                # and which one is a style choice, not a correctness question. What
+                # matters is that it reaches a real file. Enforcing a single base
+                # produces false failures; enforcing none is how v1 shipped 61 dead
+                # citations. So: resolve against all three, fail only if none hits.
+                #
+                #   file-dir    references/index.md from SKILL.md
+                #   skill root  tests/test_brand.py from references/brand/
+                #   bundle root standards/testing.md from anywhere
+                skill_root = os.path.join(SKILLS, s)
+                bases = [(dirpath, "the file's directory"),
+                         (skill_root, "the skill root"),
+                         (ROOT, "the bundle root")]
+                for m in re.finditer(
+                        r"`((?:standards|docs|templates|tests|tools|scripts|bin)"
+                        r"/[A-Za-z0-9_./-]+\.(?:md|py|sh|json))`", read(fp)):
+                    cited = m.group(1)
+                    if any(os.path.exists(os.path.join(b, cited)) for b, _ in bases):
+                        continue
+                    errors.append(
+                        f"{s}: dangling citation '{cited}' in "
+                        f"{os.path.relpath(fp, d)} — resolves from none of: "
+                        + ", ".join(lbl for _, lbl in bases))
 
         # refuses / contracts_with must resolve
         for topic, owner in (man.get("refuses") or {}).items():

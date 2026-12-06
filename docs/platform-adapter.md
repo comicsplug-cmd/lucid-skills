@@ -24,7 +24,7 @@ from another platform.
 - **Script execution:** VERIFIED. Sandboxed by default; escalation requires explicit approval.
   Python 3.13.14 and PyYAML 6.0.3 confirmed present.
 - **Context limits:** UNKNOWN. No published per-skill ceiling. Self-imposed 2,000-token budget,
-  enforced by `tests/validate_system.py`.
+  enforced by `tests/run_all.py`.
 - **Fallback:** none required (Native mode).
 
 ## Codex (OpenAI)

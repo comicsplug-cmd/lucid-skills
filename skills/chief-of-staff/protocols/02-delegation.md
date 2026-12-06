@@ -28,7 +28,7 @@ convenience.
 1. **Check the manifest's `requires_input`.** If it lists `interface_contracts`, and no contract file
    exists, stop: `software-architecture` must define one first. Briefing without it produces an agent
    that invents an interface.
-2. **Write the assignment** from `templates/assignment.md` to
+2. **Write the assignment** from `../templates/assignment.md` to
    `<project>/.cos/assignments/<task-id>.md`.
 3. **Set `write_paths` and `forbidden`.** These are the file-ownership boundary. Check against every
    other open assignment — overlapping write paths must be serialised, not hoped away.

@@ -13,7 +13,7 @@ Turns a request into a scoped project. Run this before anything else.
 4. **Classify the project.** `trivial` / `routine` / `gated-approved`, per `AGENTS.md`. Record it.
 5. **Decide whether CoS is needed at all.** One area, one owner, obvious next step → summon that
    agent directly and skip the ceremony. Say what you skipped.
-6. **Create or open `COS.md`.** New project → copy `templates/cos.md`, fill the frontmatter and
+6. **Create or open `COS.md`.** New project → copy `../templates/cos.md`, fill the frontmatter and
    `## Brief`, leave `## Tasks` empty until selection is done.
 
 ## Writing "Done when"

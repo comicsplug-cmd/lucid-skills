@@ -29,7 +29,7 @@ is not bad prose — it is the wrong document type, or a document nobody owns.
 
 ## When NOT to Activate
 
-- Prose mechanics — active voice, sentence length, code block conventions: `standards/documentation.md`.
+- Prose mechanics — active voice, sentence length, code block conventions: `../../standards/documentation.md`.
 - Voice and tone for user-facing product copy — that is `ui-design`'s `voice.md`.
 - The content of an API contract — that is `backend-engineering`.
 - The exact commands in a runbook — that is `devops-engineering`; this skill structures them.
@@ -41,7 +41,7 @@ is not bad prose — it is the wrong document type, or a document nobody owns.
 audience definition · maintenance policy and ownership · changelog and ADR conventions · link
 integrity · the decision to delete a document.
 
-**Defers to:** `standards/documentation.md` for prose rules · `ui-design` for product voice ·
+**Defers to:** `../../standards/documentation.md` for prose rules · `ui-design` for product voice ·
 `backend-engineering` for API semantics · `devops-engineering` for runbook procedures · `technical-research` for whether a
 claim is true · domain skills for technical accuracy.
 
@@ -85,7 +85,7 @@ One activation covers the whole discipline. `references/index.md` shows which su
 4. **Every document has an owner and a review date.** Unowned documentation is unmaintained by
    definition.
 5. **Link instead of duplicating.** Two copies of a fact is one copy that is wrong.
-6. **Version-scoped claims name the version** (`standards/research.md` §3).
+6. **Version-scoped claims name the version** (`../../standards/research.md` §3).
 7. **Delete rather than archive.** A document describing a removed feature is worse than no document;
    it is a trap with a table of contents.
 8. **Changelogs address the reader**: what changed for them, not which files moved.

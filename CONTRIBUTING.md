@@ -76,6 +76,23 @@ what makes a super-skill a super-skill rather than a narrow skill with a broad n
 Relative links must resolve. Absolute `http(s)` links are allowed only in `references/` and
 `docs/`, where they carry an access date.
 
+Citations in backticks fall into two classes and resolve against **two different bases**. Mixing
+them up is the single most expensive bug this repo has had — v1 shipped 61 citations that
+resolved to nothing.
+
+| Class | Example | Resolves from |
+|---|---|---|
+| Intra-skill | `` `../templates/cos.md` ``, `` `references/index.md` `` | the citing file's own directory |
+| Bundle-level | `` `standards/testing.md` ``, `` `docs/skill-boundaries.md` `` | the bundle root |
+
+Bundle-level resources are shared by design — one writer, many readers — so the citation is a
+**stable identifier**, always written the same way regardless of how deeply the citing file is
+nested. Do not "fix" one to `../../standards/x.md`: that is correct at exactly one nesting depth
+and silently wrong one level deeper. `aiskill validate` enforces both classes.
+
+`aiskill install` copies `standards/` next to the installed skills dir so these identifiers still
+resolve after installation. `aiskill doctor` reports it as a blocking failure if it is missing.
+
 ## Changing a standard
 
 Edit the file in `standards/`, then update `CHANGELOG.md` at the repository root and note the
@@ -85,22 +102,27 @@ behavior is a defect.
 ## Before opening a change
 
 ```bash
-python tests/validate_system.py
-python tests/test_integration.py
-python tests/run_all.py
+./bin/aiskill validate     # structure, budget, citations, boundaries
+./bin/aiskill deps         # boundary map — cycles here are mutual seams, not bugs
+./bin/aiskill registry     # regenerate the CoS index
+python3 tests/run_all.py   # all of the above plus detection and render smoke test
 ```
 
-All three must pass. Report what you verified, not what you believe.
+`tests/run_all.py` is the gate. Report what you verified, not what you believe.
 
 ## Regenerating metadata
 
-`metadata.yaml` and `CHANGELOG.md` for most skills are generated from `registry.yaml`, the
-`SKILL.md` frontmatter, and the filesystem:
+`skills/chief-of-staff/registry/domains.yaml` is generated — never hand-edit it. It is built from
+every skill's `manifest.yaml` plus what is actually on disk, so a manifest that claims something
+the filesystem contradicts is an error, not a formatting issue:
 
 ```bash
-python scripts/gen_metadata.py --dry-run   # see what would change
-python scripts/gen_metadata.py             # fill in what is missing
+./bin/aiskill registry              # regenerate
+./bin/aiskill validate              # fails if the registry is stale or a manifest lies
+./bin/aiskill budget                # SKILL.md token budget, chars/4
+./bin/aiskill stale                 # references past their 90-day review window
 ```
 
-Files marked `generated: true` are overwritten; hand-written metadata (with real `sources`
-entries) is left alone. Do not hand-edit a generated file — change the source and regenerate.
+`depth:` in a manifest is recomputed from the number of files on disk. Declare an area
+`unbuilt` when it is planned but empty; declaring it anything else fails validation.
+
