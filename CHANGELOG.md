@@ -4,6 +4,59 @@ Repository-level history. Per-skill history lives in each `skills/<name>/CHANGEL
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
+## [1.1.0] — 2026-12-06
+
+The repository is renamed, and gains a marketing family built to the same architecture as the
+engineering set.
+
+### Changed
+
+- **Repository renamed `ai-engineering-skills` → `lucid-skills`.** GitHub redirects the old URL, but
+  every internal reference now points at the new one: `README.md`, the plugin template's `name`,
+  `homepage`, and `repository`, and `tools/aiskill/register.py`'s `PLUGIN` constant. The packaged plugin
+  is now `lucid-skills` v1.1.0.
+- **`restructure/v2` merged to `main`.** Seven commits of work — the orchestrator, the paged-knowledge
+  model, the packaging fix, and the measured budget — had been sitting on a branch while `main` still
+  described the v1 skill set. `main` is now the working tree that actually runs.
+- **`docs/usage-examples.md` rewritten.** It still described `procedure-engineering` and `branding`,
+  which no longer exist. Six current compositions replace it, including a marketing launch and a
+  tracking diagnosis.
+
+### Added
+
+- **Twelve marketing agents**, adapted from the 25-domain marketing catalogue at its recommended
+  initial roster: `marketing-strategy`, `market-research`, `brand-strategy`, `seo-engineering`,
+  `content-marketing`, `paid-advertising`, `advertising-copywriting`, `advertising-graphic-design`,
+  `motion-graphics`, `video-advertising`, `social-media-marketing`, `marketing-analytics`.
+- **`standards/claims-and-disclosure.md`** — substantiation, testimonial and disclosure rules, regulated
+  categories, IP and likeness, audience data, platform policy as a live dependency, measurement
+  honesty, and the claim register. This is the first standard that can stop work: an unsupported claim
+  is refused, not softened.
+- **Marketing seams in `docs/skill-boundaries.md`**, with three explicit rules where both sides are
+  domain experts: SEO vs content on what a page says; analytics vs paid on which number is published;
+  copy vs video on the script.
+- 84 new files: per agent a `SKILL.md` index under the 2,000-token budget, a `manifest.yaml` with
+  triggers, required inputs, refusals, and depth, three reference areas with an index, and a
+  `CHANGELOG.md`.
+
+### Verified
+
+- `aiskill validate` — 30 skills, all structural checks pass, 6 budget warnings (existing files near
+  2,000 tokens).
+- `aiskill deps` — every `refuses:` and `contracts_with:` entry resolves to a real agent; no self-loops.
+- `aiskill registry` — regenerated at 30 agents.
+- `tests/run_all.py` — every stage green, including the measured-budget test and the render smoke test.
+
+### Notes
+
+- Depth is declared honestly: each marketing agent has one reference file per subdomain (grade
+  `partial`), not five (`full`). CoS routes on the declared depth, so a thin agent is routed as thin.
+- Not built, and named as unbuilt in the relevant manifests: local SEO, ASO, affiliate marketing,
+  influencer contracting, marketing automation engineering, sales enablement, reputation management,
+  PR and crisis communications.
+- Browsing is not account access: `paid-advertising` produces build sheets without an authorised
+  integration, and changes an account only with written approval, a spend cap, and a read-back.
+
 ## [1.0.2] — 2026-12-06
 
 The budget is now measured, and the built plugin is actually registered and loadable.

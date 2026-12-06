@@ -1,0 +1,63 @@
+id: marketing-analytics
+version: 0.1.0
+status: available
+last_verified: 2026-12-06
+
+# --- routing: string match only, never interpretation ---
+triggers:
+  - measurement plan
+  - attribution
+  - tracking
+  - utm
+  - conversion event
+  - dashboard
+  - roas
+  - cac
+  - ltv
+  - incrementality
+  - holdout test
+  - analytics
+accepts:
+  - define
+  - measure
+  - reconcile
+  - diagnose
+  - report
+
+# --- what CoS must supply before work can start ---
+requires_input:
+  required: [business_question, channels_in_scope]
+  helpful: [analytics_access, crm_access, existing_events, campaign_plan, consent_context]
+
+# --- what comes back ---
+returns:
+  - measurement_plan
+  - event_spec
+  - readout
+  - data_quality_findings
+  - open_questions
+
+# --- boundaries: topic -> owning agent ---
+refuses:
+  "channel mix, budget, and campaign direction": marketing-strategy
+  "campaign operation and bid changes": paid-advertising
+  "tag, event, and data-layer implementation": web-engineering
+  "warehouse pipelines and data models": database-engineering
+  "credibility of external sources and benchmarks": technical-research
+  "landing page and funnel design": ux-design
+  "product experiment design": product-management
+
+# --- depth per reference area (validator recomputes) ---
+depth:
+  measurement: partial
+  attribution: partial
+  reporting: partial
+
+contracts_with:
+  - marketing-strategy
+  - paid-advertising
+  - seo-engineering
+  - web-engineering
+  - database-engineering
+
+entrypoint: SKILL.md

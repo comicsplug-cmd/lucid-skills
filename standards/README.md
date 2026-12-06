@@ -1,7 +1,7 @@
 # Standards
 
 Cross-skill written standards. Content lives here **once** and is cited by skills rather than
-restated inside them. This is what keeps seventeen `SKILL.md` files from duplicating each other.
+restated inside them. This is what keeps thirty `SKILL.md` files from duplicating each other.
 
 ## Rule
 
@@ -18,7 +18,8 @@ when a `SKILL.md` copies a standard's normative paragraph verbatim.
 | Accessibility baseline | `accessibility.md` | ui-design, ux-design, web, android |
 | Testing baseline | `testing.md` | All engineering skills, testing-qa |
 | Documentation baseline | `documentation.md` | technical-documentation, all skills that emit docs |
-| Research and citation | `research.md` | research-verification, all skills making factual claims |
+| Research and citation | `research.md` | technical-research, all skills making factual claims |
+| Claims and disclosure | `claims-and-disclosure.md` | All twelve marketing agents, `advertising-copywriting`, `content-marketing` |
 | Definition of done | `definition-of-done.md` | procedure-engineering (final review), code-review, testing-qa |
 
 ## Precedence

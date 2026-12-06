@@ -1,0 +1,60 @@
+id: seo-engineering
+version: 0.1.0
+status: available
+last_verified: 2026-12-06
+
+# --- routing: string match only, never interpretation ---
+triggers:
+  - seo
+  - organic search
+  - keyword research
+  - search intent
+  - technical seo
+  - crawlability
+  - indexing
+  - internal linking
+  - structured data
+  - schema markup
+  - site migration
+  - search console
+accepts:
+  - research
+  - audit
+  - specify
+  - diagnose
+
+# --- what CoS must supply before work can start ---
+requires_input:
+  required: [site_or_url, target_market_and_language]
+  helpful: [search_console_access, analytics_access, current_keyword_list, cms_constraints]
+
+# --- what comes back ---
+returns:
+  - findings
+  - query_map
+  - page_specs
+  - implementation_checklist
+  - open_questions
+
+# --- boundaries: topic -> owning agent ---
+refuses:
+  "editorial planning and article writing": content-marketing
+  "code, template, and server implementation": web-engineering
+  "paid search and shopping campaigns": paid-advertising
+  "analytics instrumentation and attribution": marketing-analytics
+  "local listings and map visibility": marketing-strategy
+  "app store optimisation": marketing-strategy
+
+# --- depth per reference area (validator recomputes) ---
+depth:
+  technical: partial
+  keywords: partial
+  onpage: partial
+
+contracts_with:
+  - content-marketing
+  - web-engineering
+  - marketing-analytics
+  - paid-advertising
+
+entrypoint: SKILL.md

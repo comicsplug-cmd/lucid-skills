@@ -1,0 +1,59 @@
+id: market-research
+version: 0.1.0
+status: available
+last_verified: 2026-12-06
+
+# --- routing: string match only, never interpretation ---
+triggers:
+  - market size
+  - competitor analysis
+  - competitive landscape
+  - customer research
+  - audience research
+  - ad library
+  - positioning map
+  - demand research
+  - review mining
+accepts:
+  - research
+  - size
+  - compare
+  - audit
+
+# --- what CoS must supply before work can start ---
+requires_input:
+  required: [research_question, market_or_geography]
+  helpful: [known_competitors, product_description, target_segment, existing_data]
+
+# --- what comes back ---
+returns:
+  - findings
+  - evidence_table
+  - confidence_levels
+  - unknowns
+  - open_questions
+
+# --- boundaries: topic -> owning agent ---
+refuses:
+  "what the findings mean for the plan": marketing-strategy
+  "positioning and messaging decisions": brand-strategy
+  "campaign operation and spend": paid-advertising
+  "ad copy and landing copy": advertising-copywriting
+  "creative production": advertising-graphic-design
+  "credibility of a technical source": technical-research
+  "product scope and pricing decisions": product-management
+  "private account or analytics data": marketing-analytics
+
+# --- depth per reference area (validator recomputes) ---
+depth:
+  competitors: partial
+  customers: partial
+  evidence: partial
+
+contracts_with:
+  - marketing-strategy
+  - brand-strategy
+  - paid-advertising
+  - technical-research
+
+entrypoint: SKILL.md

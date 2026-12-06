@@ -34,7 +34,7 @@ import shutil
 import sys
 
 MARKETPLACE = "workbuddy-plugins-local"
-PLUGIN = "ai-engineering-skills"
+PLUGIN = "lucid-skills"
 
 PLATFORM_ROOTS = {
     "workbuddy": "~/.workbuddy",

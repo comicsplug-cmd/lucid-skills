@@ -1,0 +1,58 @@
+id: advertising-graphic-design
+version: 0.1.0
+status: available
+last_verified: 2026-12-06
+
+# --- routing: string match only, never interpretation ---
+triggers:
+  - ad creative
+  - banner design
+  - social ad design
+  - display ad
+  - campaign layout
+  - creative adaptation
+  - poster design
+  - static creative
+  - asset specs
+accepts:
+  - design
+  - adapt
+  - specify
+  - audit
+
+# --- what CoS must supply before work can start ---
+requires_input:
+  required: [message_or_copy, placements, brand_tokens]
+  helpful: [imagery_or_licences, reference_creatives, performance_data, accessibility_requirements]
+
+# --- what comes back ---
+returns:
+  - layout_specs
+  - asset_specs
+  - qa_findings
+  - open_questions
+
+# --- boundaries: topic -> owning agent ---
+refuses:
+  "product interface and app screen design": ui-design
+  "animation and motion design": motion-graphics
+  "video production and editing": video-advertising
+  "headline and body copy": advertising-copywriting
+  "positioning, palette intent, and identity direction": brand-strategy
+  "placement selection and media buying": paid-advertising
+  "social publishing and platform cadence": social-media-marketing
+
+# --- depth per reference area (validator recomputes) ---
+depth:
+  composition: partial
+  placement-specs: partial
+  production: partial
+
+contracts_with:
+  - brand-strategy
+  - ui-design
+  - advertising-copywriting
+  - motion-graphics
+  - paid-advertising
+
+entrypoint: SKILL.md

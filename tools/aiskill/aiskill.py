@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""aiskill — the execution layer for the AI Engineering Skills system.
+"""aiskill — the execution layer for the Lucid Skills system.
 
 The skills are the knowledge layer. This CLI is the execution layer: it scaffolds,
 validates, generates, and reports. It never makes a judgement call — everything here

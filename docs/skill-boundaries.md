@@ -66,6 +66,41 @@ implementation* (how it looks when focused). Neither may waive the other's const
 Each of these is one line in the relevant `refuses:` map. If a seam is argued about twice, it is
 missing from the map — add it there, not here.
 
+## The marketing seams
+
+Twelve marketing agents produce sixteen new seams. The five that get argued about:
+
+| Seam | A owns | B owns |
+|---|---|---|
+| `marketing-strategy` ↔ `paid-advertising` | channel mix, budget, CAC ceiling | in-account structure, pacing, bids |
+| `marketing-strategy` ↔ `market-research` | what a finding means for the plan | whether the finding is true |
+| `brand-strategy` ↔ `advertising-copywriting` | promise, proof hierarchy, voice | the line that goes in the ad |
+| `seo-engineering` ↔ `content-marketing` | query, intent, required sections | what is worth publishing and how it reads |
+| `marketing-analytics` ↔ `paid-advertising` | measurement governance, reconciliation | campaign operation and platform reporting |
+
+Two need an explicit rule, because both sides are domain experts:
+
+**1. `seo-engineering` vs `content-marketing` on what a page says.**
+SEO owns the *requirement* (the query, the intent, the sections that must exist). Content owns the
+*prose* and whether the piece is worth writing at all. SEO may reject a page that fails the query; it
+may not rewrite the article.
+
+**2. `marketing-analytics` vs `paid-advertising` on the number.**
+Paid reports what the platform says. Analytics reconciles it against site and CRM data and owns the
+number that gets published. When they disagree, both figures are reported with the gap, and the
+reconciled figure is the one a decision is made on.
+
+**3. `advertising-copywriting` vs `video-advertising` on the script.**
+Copy owns the words and the argument. Video owns the treatment, the shot, and the edit. A line that
+cannot be filmed is a copy problem raised at treatment review, not silently rewritten on set.
+
+### The marketing standard
+
+`standards/claims-and-disclosure.md` ranks with the other standards but has one property the others do
+not: it can *stop* work. A claim without evidence is not softened, it is refused, and the refusal is
+recorded with the missing input named. Every marketing agent cites it, and `aiskill validate` fails if
+a marketing `refuses:` entry points at an agent that does not exist.
+
 ## Precedence
 
 When two active agents genuinely conflict and no seam resolves it, precedence decides. Highest first:

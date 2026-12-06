@@ -1,178 +1,192 @@
 # Usage Examples
 
-Five compositions, each doubling as an integration test case. Activation is **explicit**: the user
-names the skills, or the request matches a `description` closely enough that the skill fires.
+Six compositions, each doubling as an integration test case. Activation is **explicit**: the user names
+the skills, or the request matches a `description` closely enough that the skill fires.
 
-Skills are named by **id** below (`ui-design`); the display name is what a user says ("UI Design").
-Both resolve to the same skill — the id is the directory, the display name is the title.
+Skills are named by **id** below (`ui-design`); the display name is what a user says ("UI Design"). Both
+resolve to the same skill — the id is the directory, the display name is the title.
 
 Each case states what loads, in what order, what must be produced, and how to tell it worked. These are
-the acceptance criteria for multi-skill activation — `aiskill validate` checks that every skill
-named here exists, and every file path referenced resolves.
+the acceptance criteria for multi-skill activation — `aiskill validate` checks that every skill named
+here exists, and every file path referenced resolves.
 
 ---
 
 ## 1. Add a settings page to an existing app
 
-> "Use `procedure-engineering`, `branding`, and `ui-design` to add an accessible settings page."
-
-**Load order**
+> "Use `product-management`, `ux-design`, and `ui-design` to add an accessible settings page."
 
 | Order | Skill | Why this order |
 |---|---|---|
-| 1 | `procedure-engineering` | The task has phases; nothing else starts until the plan exists |
-| 2 | `branding` | Only if `brand/tokens.json` is absent. Checks first, scaffolds second |
-| 3 | `ui-design` | Consumes tokens; produces layout and component states |
+| 1 | `product-management` | Which settings exist, and which are deliberately not built |
+| 2 | `ux-design` | Grouping, navigation, states, error handling |
+| 3 | `ui-design` | Layout, hierarchy, component states, contrast |
 
 **Artifacts**
 
-- `docs/execution/<task-id>.json` plus a rendered checklist.
-- `brand/tokens.json`, `brand/guidelines.md`, `brand/voice.md` (if scaffolded).
-- A page spec: regions, hierarchy, component states, breakpoints.
+- A scope note: settings in, settings out, and why.
+- A flow: entry points, save behaviour, destructive-action confirmation.
+- A page spec: regions, hierarchy, component states, breakpoints, focus order.
 
 **Proof it worked**
 
-- `python skills/branding/scripts/contrast_check.py brand/tokens.json` → all pairs pass.
-- `python skills/ui-design/scripts/check_hardcoded_colors.py src --tokens brand/tokens.json` → clean.
-- The checklist has no item in `not-started` and every `completed-verified` item cites evidence.
+- Every destructive action has an undo or a confirmation, and the spec says which.
+- Contrast passes on every text/background pair, including disabled states.
+- The spec names behaviour at 320px and at 200% zoom.
 
-**Boundary under test:** §6 (visual system — branding supplies tokens, UI decides layout) and §8 (theme
-implementation — the app maps tokens to custom properties, it does not invent values).
+**Boundary under test:** `product-management` owns scope and success; `ux-design` owns the flow;
+`ui-design` owns the visual system. None of them writes the other's artifact.
 
 ---
 
 ## 2. Fix a slow endpoint
 
-> "Use `database` and `backend`. This endpoint takes 4 seconds."
-
-**Load order**
+> "Use `database-engineering` and `backend-engineering`. This endpoint takes 4 seconds."
 
 | Order | Skill | Why |
 |---|---|---|
-| 1 | `backend` | Owns the contract: what latency is acceptable, and whether the shape is wrong |
-| 2 | `database` | Owns the plan, the indexes, and the N+1 |
+| 1 | `database-engineering` | Read the query plan before changing application code |
+| 2 | `backend-engineering` | Serialisation, N+1, caching policy, contract impact |
 
 **Artifacts**
 
-- `EXPLAIN (ANALYZE, BUFFERS)` before and after, quoted in the report.
-- Index changes justified by an access pattern, not by a column name.
-- A stated latency budget and the measured result against it.
+- The query plan, before and after, with the command that produced it.
+- The index or query change, and its write-path cost.
+- The endpoint's measured latency, at the same load as the baseline.
 
 **Proof it worked**
 
-- The plan changes from `Seq Scan` to an index scan, or the N+1 drops to a constant query count.
-- The measurement is in the report with the command that produced it.
+- A command result in this session shows p95 under the target.
+- The change does not add an index that penalises the dominant write path.
 
-**Boundary under test:** §9 (contract vs client) does not apply here; the relevant seam is `backend`
-owning the budget and `database` owning the mechanism. A `database` skill that starts redesigning the API
-response shape has overstepped.
+**Boundary under test:** schema and indexes belong to `database-engineering`; the API contract and
+caching semantics belong to `backend-engineering`.
 
 ---
 
-## 3. Review a pull request that touches authentication
+## 3. Ship a service to production
 
-> "Use `code-review` and `cybersecurity` on this diff."
-
-**Load order**
+> "Use `devops-engineering`, `cybersecurity-engineering`, and `qa-testing-engineering` to get this
+> deployable."
 
 | Order | Skill | Why |
 |---|---|---|
-| 1 | `code-review` | Reading order, severity taxonomy, evidence gate |
-| 2 | `cybersecurity` | Escalated because the diff touches authentication |
+| 1 | `cybersecurity-engineering` | Threat model and secret handling constrain the deployment |
+| 2 | `devops-engineering` | Pipeline, image, rollout, rollback |
+| 3 | `qa-testing-engineering` | What gates the rollout, and what evidence counts |
 
 **Artifacts**
 
-- Comments each carrying one severity: `blocker`, `major`, `minor`, `nit`, `question`.
-- A decision: approve, or request changes with the blocker named.
-- The security checklist applied to the trust boundary the diff crosses.
+- A threat model with the deployment's trust boundaries.
+- A pipeline definition, with a rollback path that has been executed at least once.
+- A gate list: which tests block a deploy, and which only report.
 
 **Proof it worked**
 
-- `python skills/code-review/scripts/review_scope.py --files <paths>` classifies the auth files as `high`
-  and recommends `deep`.
-- Every blocker names a consequence, not a preference.
-- The approval states which commands were run and which parts were not reviewed.
+- The pipeline runs green from a clean checkout.
+- Rollback is demonstrated, not described.
+- No secret appears in the image, the repo, or the logs.
 
-**Boundary under test:** §2 (security principles — cybersecurity supplies the requirement, code-review
-applies it) and §4 (final review — procedure owns the gate, code-review owns the technique).
+**Boundary under test:** security owns the requirement, devops owns the configuration, QA owns the gate.
 
 ---
 
-## 4. Ship an LLM feature with an evaluation
+## 4. Launch a product across paid, content, and social
 
-> "Use `ai-ml`, `backend`, and `testing-qa` to add a summarisation endpoint."
-
-**Load order**
+> "Plan this: launch the new reconciliation feature to UK finance teams in Q1. Then delegate it."
 
 | Order | Skill | Why |
 |---|---|---|
-| 1 | `procedure-engineering` | Four phases: eval set, prompt, endpoint, hardening. The plan comes first |
-| 2 | `testing-qa` | Places the evaluation harness in the suite and decides what blocks a merge |
-| 3 | `ai-ml` | Builds the eval set before tuning the prompt; designs the output contract |
-| 4 | `backend` | Wraps it: endpoint, timeouts, idempotency, rate limit, observability |
+| 1 | `chief-of-staff` | Scopes the work, writes `COS.md`, assigns owners |
+| 2 | `market-research` | Competitor offers, buyer language, ad landscape |
+| 3 | `marketing-strategy` | Audience, channel mix, budget, funnel, kill criteria |
+| 4 | `brand-strategy` | Promise, proof hierarchy, voice for the launch |
+| 5 | `advertising-copywriting` | Hooks, ad copy, landing page, script lines |
+| 6 | `advertising-graphic-design` | Static set across placements |
+| 7 | `paid-advertising` | Campaign structure, pacing, test design |
+| 8 | `marketing-analytics` | Measurement plan, reconciliation, readout |
 
 **Artifacts**
 
-- An eval set of 20–50 real cases in source control, with a frozen baseline.
-- A prompt version recorded alongside the model name and parameters.
-- A stated fallback for timeout, provider outage, and schema-invalid output.
-- Token and cost budget per request.
+- `COS.md` with the task table, owners, and acceptance criteria.
+- A plan with named audiences, channel jobs, budget split, and kill criteria.
+- Creative variants with claim sources attached.
+- A measurement plan whose events are verified as firing before launch.
 
 **Proof it worked**
 
-- The eval run is quoted: N cases, score, and the delta against the baseline.
-- The endpoint returns a validated structured output, not parsed prose.
-- A forced timeout produces the defined degraded behavior, not a 500.
+- Every claim in the creative has a source in the working document.
+- The budget sums to the total, including production.
+- The plan states what will be stopped if wave 1 misses its threshold.
 
-**Boundary under test:** §1 (testing syntax vs strategy — `ai-ml` writes the eval, `testing-qa` decides
-where it runs and what it gates) and §3 (research timing — the model's capability is verified, not
-recalled).
+**Boundary under test:** strategy sets direction, `paid-advertising` operates inside it, and
+`marketing-analytics` owns the number that decides. `market-research` supplies evidence; it does not
+recommend a plan.
 
 ---
 
-## 5. Write the runbook for a new alert
+## 5. Build an organic search programme
 
-> "Use `devops` and `technical-documentation` to document the queue-backlog alert."
-
-**Load order**
+> "Use `seo-engineering` and `content-marketing`. We have 40 pages and no traffic."
 
 | Order | Skill | Why |
 |---|---|---|
-| 1 | `devops` | Owns the procedure: what to check, what to scale, how to roll back |
-| 2 | `technical-documentation` | Owns the structure: written for a tired person at 3am |
+| 1 | `seo-engineering` | Diagnose first: crawl, index, render, then relevance |
+| 2 | `content-marketing` | Only then decide what to publish, update, or delete |
+| 3 | `web-engineering` | Implements template, routing, and structured-data changes |
 
 **Artifacts**
 
-- A runbook with: what it means, check first, decide, mitigate, **what not to do**.
-- The exact commands, verified to run.
-- An owner and a next-review date.
+- A diagnosis classified as demand, relevance, technical, or authority — with evidence.
+- A query map clustered by intent, with one page per intent.
+- A content audit: keep, refresh, merge, or delete, with reasons.
 
 **Proof it worked**
 
-- Someone who did not write it can follow it under time pressure.
-- The "what not to do" section names the tempting wrong action and why it is wrong.
+- The technical findings cite crawl output, not recollection.
+- No two pages target the same intent.
+- The audit includes deletions, not only additions.
 
-**Boundary under test:** §5 (document structure — technical-documentation supplies the shape, `devops`
-supplies the content, and `devops` wins on the commands).
+**Boundary under test:** SEO owns the query and the page requirement; content owns whether the piece is
+worth writing and how it reads; engineering owns the implementation.
 
 ---
 
-## What these cases prove
+## 6. An ad that spends and does not convert
 
-| Requirement | Demonstrated by |
+> "Use `marketing-analytics` and `paid-advertising`. CPA doubled last week."
+
+| Order | Skill | Why |
+|---|---|---|
+| 1 | `marketing-analytics` | Verify the event before optimising against it |
+| 2 | `paid-advertising` | Then read delivery: audience, creative, bid, destination |
+
+**Artifacts**
+
+- A tracking check: event fires once, correct value, correct source, consent respected.
+- A reconciliation: platform, analytics, CRM, with the gap explained.
+- A diagnosis with one primary cause, and the change that follows.
+
+**Proof it worked**
+
+- The reported CPA is reconciled, not taken from the platform alone.
+- The diagnosis distinguishes tracking from creative fatigue from saturation.
+- Any causal claim is backed by a holdout or a spend step, or is labelled as a correlation.
+
+**Boundary under test:** analytics owns the number and the model; paid owns the campaign. When they
+disagree, both figures are reported with the gap, and the reconciled figure drives the decision.
+
+---
+
+## What these cases enforce
+
+| Rule | Where it comes from |
 |---|---|
-| Explicit activation | Every case names its skills in the request |
-| Additive, ordered activation | Every case states a load order and why |
-| Branding in every UI-facing composition | Case 1 |
-| Boundaries hold | Each case names the seam under test |
-| Verification is evidence-based | Each "proof" is a command or an observation, not a claim |
-| No skill answers outside its scope | The "boundary under test" line names the overstep to watch for |
+| Explicit activation, smallest sufficient set | `chief-of-staff` selection protocol |
+| One owner per seam | `refuses:` in each manifest |
+| Evidence before a completion claim | `standards/definition-of-done.md` |
+| No claim without substantiation | `standards/claims-and-disclosure.md` |
+| Sources and dates for external facts | `standards/research.md` |
 
-## Anti-patterns these cases rule out
-
-- **Loading everything.** Naming five skills for a one-file change is not thoroughness; it is context
-  pollution that outlives the task.
-- **Skipping procedure on a multi-phase task.** Cases 1 and 4 are multi-phase; both start with the plan.
-- **Branding by eye.** Case 1 requires the contrast checker, not a judgement.
-- **Approving without running.** Case 3 forbids it explicitly.
-- **Documenting what was not verified.** Case 5 requires the commands to run.
+The full seam map is in `docs/skill-boundaries.md`; the machine-readable version is
+`aiskill deps --json`.

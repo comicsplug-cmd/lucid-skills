@@ -1,0 +1,62 @@
+id: social-media-marketing
+version: 0.1.0
+status: available
+last_verified: 2026-12-06
+
+# --- routing: string match only, never interpretation ---
+triggers:
+  - social media
+  - social strategy
+  - instagram
+  - linkedin
+  - tiktok
+  - x twitter
+  - youtube
+  - community management
+  - social listening
+  - publishing calendar
+  - moderation
+accepts:
+  - plan
+  - publish
+  - respond
+  - listen
+
+# --- what CoS must supply before work can start ---
+requires_input:
+  required: [brand_and_audience, platforms_in_scope, production_capacity]
+  helpful: [existing_analytics, brand_voice_rules, content_inventory, escalation_contacts]
+
+# --- what comes back ---
+returns:
+  - platform_playbook
+  - cadence_plan
+  - response_guidance
+  - listening_report
+  - open_questions
+
+# --- boundaries: topic -> owning agent ---
+refuses:
+  "paid social campaigns and budgets": paid-advertising
+  "content strategy and editorial planning": content-marketing
+  "ad copy and campaign messaging": advertising-copywriting
+  "static asset production": advertising-graphic-design
+  "motion and video production": motion-graphics
+  "brand positioning and voice rules": brand-strategy
+  "crisis communications and press statements": brand-strategy
+  "influencer contracts and creator programmes": marketing-strategy
+
+# --- depth per reference area (validator recomputes) ---
+depth:
+  platforms: partial
+  publishing: partial
+  community: partial
+
+contracts_with:
+  - content-marketing
+  - paid-advertising
+  - brand-strategy
+  - advertising-graphic-design
+  - marketing-analytics
+
+entrypoint: SKILL.md

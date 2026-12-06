@@ -1,5 +1,10 @@
 # HANDOVER — `restructure/v2`
 
+> **Historical.** This document describes the v2 restructure (18 skills, 16 domain agents) and is kept
+> as a record of how it was done. It is no longer the current state: `restructure/v2` was merged to
+> `main`, the repository was renamed to `lucid-skills`, and twelve marketing agents were added in
+> v1.1.0. For the current state, read `README.md` and `CHANGELOG.md` §1.1.0.
+
 A complete log of changes made on this branch relative to `main` (`29d18ce`), written so the next
 session or collaborator can pick up without re-deriving any of it.
 

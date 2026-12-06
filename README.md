@@ -1,7 +1,7 @@
-# AI Engineering Skills
+# Lucid Skills
 
-A coordinated set of specialist agents for software work, plus an orchestrator that decides who does
-what, and a maintenance agent that keeps the facts true.
+A coordinated set of specialist agents for software and marketing work, an orchestrator that decides who
+does what, and a maintenance agent that keeps the facts true.
 
 Three roles, and they do not overlap:
 
@@ -11,6 +11,9 @@ Three roles, and they do not overlap:
 | **Domain agents** | Execution and judgement inside one discipline | Redefine project scope |
 | **Current Affairs** | Currency of external facts | Change behaviour, or grade its own work |
 
+Twenty-eight domain agents: sixteen for software and design, twelve for marketing, growth, and
+advertising.
+
 ## Why this shape
 
 A single agent asked to do everything gets shallower as the project gets bigger. Splitting into agents
@@ -19,14 +22,43 @@ fixes that and creates two new problems: who decides, and who remembers. So:
 - **The orchestrator has no domain knowledge.** `chief-of-staff` has no `references/` directory —
   structurally, not by instruction. It cannot substitute for a specialist because it has nothing to
   load. `aiskill validate` fails the build if that directory appears.
-- **Knowledge is paged, not accumulated.** Each agent's `SKILL.md` is an index under a token budget.
-  Depth lives in `references/<area>/` and loads only when the task enters that area.
+- **Knowledge is paged, not accumulated.** Each agent's `SKILL.md` is an index under a 2,000-token
+  budget. Depth lives in `references/<area>/` and loads only when the task enters that area.
 - **Facts and method are separate files.** `references/` is external truth, maintained by
   `current-affairs` via proposals. `procedures/` is chosen method, owned by the agent. `wiki/` is
   earned knowledge, owned by the agent. Nothing writes across that line.
 - **Nothing is verified by the party that produced it.** A subagent's claim enters as
   `completed-pending`. Only an observed command result promotes it. `current-affairs` cannot accept
   its own proposal.
+
+## The marketing family
+
+Twelve agents, added as a family rather than twelve unrelated skills, because the seams between them are
+where most marketing work actually fails.
+
+| Agent | Answers | Hands off to |
+|---|---|---|
+| `marketing-strategy` | Where we spend attention, and what we expect back | media buying, content, creative |
+| `market-research` | What is true about the market, competitors, and buyers | strategy, brand, copy |
+| `brand-strategy` | What the brand stands for, and how it sounds | copy, design, motion, video |
+| `seo-engineering` | Which queries we can win, and what blocks them | content, web engineering |
+| `content-marketing` | What is worth publishing, and how it gets seen | social, creative |
+| `paid-advertising` | How campaigns are structured, paced, and tested | creative, analytics |
+| `advertising-copywriting` | The words that make someone act | design, motion, video |
+| `advertising-graphic-design` | Static creative that reads at real size | paid, social |
+| `motion-graphics` | Animated sequences that carry the message | paid, social |
+| `video-advertising` | Filmed work: concept, shoot, edit | paid, social |
+| `social-media-marketing` | Presence, cadence, and community | content, paid |
+| `marketing-analytics` | What the numbers can and cannot support | strategy, paid |
+
+Every one of them is bound by `standards/claims-and-disclosure.md`: substantiation before assertion, no
+fabricated proof, disclosure of material connection, and refusal as a legitimate deliverable. That file
+is the reason a marketing agent can be trusted with a budget and a publish button.
+
+**Not built, and not improvised:** local SEO, app store optimisation, affiliate marketing, influencer
+contracting, marketing automation engineering, sales enablement, reputation management, PR and crisis
+communications. They are named in the catalogue and absent here; the agents that touch their edges say
+so and escalate.
 
 ## Layout
 
@@ -42,8 +74,10 @@ skills/
 ├── current-affairs/         knowledge currency
 │   ├── procedures/          sweep · propose · escalate
 │   └── references/sources/  which authority is authoritative for which area
-└── <domain>/  ×16           SKILL.md · manifest.yaml · references/ · procedures/ · wiki/
-                             (+ pending/ for CA proposals)
+├── <engineering|design|quality>/  ×16
+│                            SKILL.md · manifest.yaml · references/ · wiki/
+└── <marketing>/             ×12, same anatomy
+                             SKILL.md · manifest.yaml · references/
 
 tools/aiskill/               the execution layer
 tests/run_all.py             every check, one command
@@ -123,7 +157,16 @@ python3 tools/aiskill/aiskill.py registry     # regenerate the router table
 python3 tests/run_all.py                      # all of the above
 ```
 
-Adding a language is a directory, not an agent:
+Adding an agent is a directory, not a plugin:
+
+```bash
+mkdir -p skills/<new-agent>/references/<area>
+# SKILL.md (index, ≤2000 tokens), manifest.yaml (triggers, refuses, depth),
+# references/index.md, references/<area>/*.md, CHANGELOG.md
+aiskill registry && aiskill validate
+```
+
+Adding a language to `language-engineering` is a subdirectory, not an agent:
 
 ```bash
 mkdir -p skills/language-engineering/references/languages/go
@@ -133,8 +176,9 @@ aiskill validate
 
 ## Status
 
-16 domain agents, 2 orchestration roles. Only `language-engineering` has full reference depth
-(`rust` at 9 files); most others are index-complete with partial references. `manifest.yaml` declares
+28 domain agents, 2 orchestration roles. Depth is uneven and declared: only `language-engineering` has
+full reference depth (`rust` at 9 files); most others are index-complete with partial references, and
+the marketing family is index-complete with one deep file per subdomain. `manifest.yaml` declares
 `depth:` honestly per area, and CoS routes on it — a thin agent is routed as thin, not hidden.
 
 `docs/skill-boundaries.md` records the seams. The manifests are authoritative; that file is the

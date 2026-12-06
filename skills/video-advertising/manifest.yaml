@@ -1,0 +1,60 @@
+id: video-advertising
+version: 0.1.0
+status: available
+last_verified: 2026-12-06
+
+# --- routing: string match only, never interpretation ---
+triggers:
+  - video ad
+  - commercial
+  - treatment
+  - shot list
+  - shoot
+  - testimonial video
+  - product demo video
+  - brand film
+  - video edit
+  - video production
+accepts:
+  - concept
+  - plan
+  - direct
+  - edit
+
+# --- what CoS must supply before work can start ---
+requires_input:
+  required: [message, duration_and_placements, budget_or_constraint]
+  helpful: [script, product_access, talent_or_customers, brand_guidelines, existing_footage]
+
+# --- what comes back ---
+returns:
+  - treatment
+  - shot_list
+  - production_plan
+  - edit_spec
+  - delivery_specs
+  - open_questions
+
+# --- boundaries: topic -> owning agent ---
+refuses:
+  "animation and motion graphics": motion-graphics
+  "campaign copy and headlines": advertising-copywriting
+  "static creative and end cards": advertising-graphic-design
+  "placement selection and media buying": paid-advertising
+  "positioning and brand voice": brand-strategy
+  "social publishing and community management": social-media-marketing
+  "scripted performance by real customers": advertising-copywriting
+
+# --- depth per reference area (validator recomputes) ---
+depth:
+  concept: partial
+  production: partial
+  post: partial
+
+contracts_with:
+  - advertising-copywriting
+  - motion-graphics
+  - advertising-graphic-design
+  - paid-advertising
+
+entrypoint: SKILL.md
