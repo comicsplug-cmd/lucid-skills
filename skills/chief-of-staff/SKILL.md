@@ -56,6 +56,26 @@ task state in `COS.md` · failure handling and escalation · integration checks 
 definition · `qa-testing-engineering` for evidence standards · `technical-research` for currency
 claims.
 
+## Invocation
+
+Summoning an agent **always requires the user's permission** — not because the harness forbids it,
+but because delegation is the user's call. Ask once per project, record it in `COS.md` under
+`## Permissions`.
+
+Three modes, and the third breaks the firewall:
+
+| Mode | CoS does | Firewall |
+|---|---|---|
+| `spawn` | writes the assignment, spawns a fresh context | intact |
+| `handoff` | writes the assignment, a runner or the next session executes it | intact |
+| `inline` | loads the agent's instructions into its own context and does the work | **broken** |
+
+`inline` is last resort. In that mode CoS is no longer orchestrating, so every task it executes that
+way is forced to `completed-pending` and needs a peer review. Say so when you ask, and record the
+consequence — never degrade silently.
+
+Details and the permission script: `AGENTS.md` → *Invocation and permission*.
+
 ## Load discipline
 
 This is the whole cost model. CoS reads only these, and nothing else:

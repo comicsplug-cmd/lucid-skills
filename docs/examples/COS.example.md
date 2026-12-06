@@ -4,6 +4,7 @@ objective: "Ship offline sync for saved chapters"
 phase: build
 status: active
 approval: routine
+execution_mode: spawn
 created: 2026-12-06
 updated: 2026-12-06
 session: sess-a1f2
@@ -20,6 +21,12 @@ loss and no duplicate writes.
 - [ ] A chapter saved in airplane mode appears on the server within 30s of reconnect
 - [ ] 50-cycle save/disconnect/reconnect test produces 0 lost and 0 duplicate chapters
 - [ ] Conflict on the same chapter surfaces a user-visible resolution choice
+
+## Permissions
+
+| Granted | Mode | Scope | Consequence accepted |
+|---|---|---|---|
+| 2026-12-06 | `spawn` | all domain agents | — |
 
 ## Tasks
 

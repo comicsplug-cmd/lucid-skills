@@ -38,7 +38,7 @@ declared honestly:
 
 | Phase | Work | Exit criterion | State |
 |---|---|---|---|
-| **0 · Probe** | `aiskill doctor` | The subagent question answered | **open** — see below |
+| **0 · Probe** | `aiskill doctor --set-mode` | Mode recorded; `spawn` verified by one experiment | **gate built**, `spawn` untested |
 | **1 · Schemas** | manifest, assignment, report, COS.md, proposal | A broken file fails `validate` | **done** |
 | **2 · CoS** | SKILL, charter, 7 protocols, 3 templates | CoS routes a 3-sentence request and writes no code | **done**, untested end-to-end |
 | **3 · First agent** | `language-engineering` with `rust` substrate | Passes validate; honesty test passes | **structure done**, honesty test not written |
@@ -46,28 +46,42 @@ declared honestly:
 | **5 · Seam** | two-agent task across one contract | Contract row + one owner + ADR | **not started** |
 | **6 · Rollout** | remaining domains in waves | `validate --strict` green | **not started** |
 
-## The open question that blocks Phase 0
+## Phase 0 — resolved as a permission gate
 
-> **Can this harness spawn a fresh-context worker and receive a result back?**
+The harness question is no longer a blocker. Summoning an agent **always requires the user's
+permission**, and the answer selects one of three modes rather than yes/no:
 
-- **Yes** → live orchestration. Assignments are files; spawn prompts point at them; reports return
-  in-band.
-- **No** → file handoff. Assignments land in `.cos/assignments/`, a runner executes them
-  sequentially, reports land in `.cos/reports/`.
+| Mode | Mechanism | Firewall |
+|---|---|---|
+| `spawn` | assignment file + fresh-context worker | intact |
+| `handoff` | assignment file only; a runner or the next session executes it | intact |
+| `inline` | CoS loads the agent's instructions and does the work itself | **broken** |
 
-These produce **different file layouts**. Building the wrong one costs a rewrite of every protocol.
-`aiskill doctor` reports it as `UNKNOWN` because no script can answer it — it has to be observed.
+`inline` is last resort and is not a silent fallback. Permission authorises the delegation; it cannot
+restore the separation that made the delegation verifiable. So `inline` forces every task it executes
+to `completed-pending` and adds a peer-review task. The approval and its consequence are recorded in
+`COS.md` under `## Permissions`.
+
+```bash
+aiskill doctor --set-mode spawn     # records the harness default
+```
+
+The remaining open item is narrower: **whether `spawn` actually works here**. That is one experiment —
+ask the harness to spawn a worker that writes a file, then check the file exists. If it does not,
+the project runs in `handoff`, which needs `aiskill run` (not yet built).
 
 ## Next five tasks, in order
 
-1. **Answer Phase 0.** One experiment: ask the harness to spawn a worker that writes a file, then
-   check the file exists.
+1. **Test `spawn`.** One experiment: a worker writes a file; check it exists. If it fails, the mode is
+   `handoff` and `aiskill run` becomes the next thing to build.
 2. **Honesty test.** Give `language-engineering` a task it cannot verify; confirm it returns
    `completed-pending` and names what is unverified. This is the only test that catches laundering.
 3. **Depth pass on two domains.** `database-engineering` and `qa-testing-engineering` to 5+ reference
    files each — they are the seam and the evidence gate.
 4. **First real run.** One project end-to-end through CoS, writing a real `COS.md`. Fix what breaks.
-5. **`aiskill pack`.** Bundle the 18 skills as one plugin via `tools/aiskill/package_plugin.py`, with
+5. **`aiskill run`.** Pick up `ready` assignments from `.cos/assignments/`, execute, write reports —
+   the executor for `handoff` mode.
+6. **`aiskill pack`.** Bundle the 18 skills as one plugin via `tools/aiskill/package_plugin.py`, with
    `ai.workbuddy/cli.json` declaring install and health check.
 
 ## Known debt

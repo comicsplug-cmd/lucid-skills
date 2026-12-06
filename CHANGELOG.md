@@ -27,6 +27,10 @@ contract between a skill and its caller.
   `deps`, `state`, `render`. Stdlib-only with a bundled YAML subset parser.
 - **`COS.md`** — one file per project holding the brief, checklist, contract table, decision log, and
   resume point. Seven statuses including `cancelled`; renderer produces an HTML dashboard.
+- **Permission gate** for summoning. Three modes — `spawn`, `handoff`, `inline` — recorded by
+  `aiskill doctor --set-mode` and per project in `COS.md` `## Permissions`. `inline` breaks the
+  firewall by design, so tasks executed that way are forced to `completed-pending` and require peer
+  review. CoS never degrades silently.
 - **`manifest.yaml`** per agent — routing data (`triggers`, `substrates`, `accepts`, `depth`,
   `refuses`), replacing the v1 `metadata.yaml` and central `registry.yaml`.
 

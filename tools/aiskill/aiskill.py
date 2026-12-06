@@ -42,6 +42,34 @@ from yamlish import load_file  # noqa: E402
 TOKEN_BUDGET = 2400
 STALE_DAYS = 90
 
+# Where the harness records how it may summon an agent. Per-user, because the answer
+# is a property of the harness, not of this repository.
+CONFIG_DIR = os.path.expanduser("~/.config/aiskill")
+CONFIG_PATH = os.path.join(CONFIG_DIR, "config.json")
+
+EXECUTION_MODES = {
+    "spawn": "separate context — CoS asks permission, then spawns a fresh-context worker",
+    "inline": "orchestrator adopts the agent's instructions — degraded, disclosed, forces completed-pending",
+    "handoff": "assignment file only — a runner or the user executes it; CoS does not",
+}
+
+
+def load_config():
+    if not os.path.exists(CONFIG_PATH):
+        return {}
+    try:
+        with open(CONFIG_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def save_config(cfg):
+    os.makedirs(CONFIG_DIR, exist_ok=True)
+    with open(CONFIG_PATH, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, indent=2)
+        f.write("\n")
+
 STATUS_COLORS = {
     "completed-verified": ("#22c55e", "Completed · Verified"),
     "completed-pending": ("#3b82f6", "Completed · Pending"),
@@ -137,6 +165,17 @@ def grade(n):
 # ---------------------------------------------------------------- commands
 
 def cmd_doctor(args):
+    if getattr(args, "set_mode", None):
+        if args.set_mode not in EXECUTION_MODES:
+            print(f"unknown mode '{args.set_mode}'. valid: {', '.join(EXECUTION_MODES)}",
+                  file=sys.stderr)
+            return 2
+        cfg = load_config()
+        cfg["execution_mode"] = args.set_mode
+        cfg["set_at"] = date.today().isoformat()
+        save_config(cfg)
+        print(f"execution mode set to '{args.set_mode}' in {CONFIG_PATH}")
+
     checks = []
 
     def add(name, ok, detail, blocking=False):
@@ -163,21 +202,39 @@ def cmd_doctor(args):
         "references/ absent in chief-of-staff" if not os.path.isdir(
             os.path.join(SKILLS, ORCHESTRATOR, "references")) else "VIOLATION: references/ exists")
 
-    add("subagent support", None,
-        "UNKNOWN — the harness must be probed by hand; see below", blocking=True)
+    cfg = load_config()
+    mode = cfg.get("execution_mode")
+    add("execution mode", mode in EXECUTION_MODES,
+        f"{mode} — {EXECUTION_MODES[mode]}" if mode in EXECUTION_MODES else "not set",
+        blocking=mode not in EXECUTION_MODES)
 
     if args.json:
-        print(json.dumps(checks, indent=2))
+        print(json.dumps({"checks": checks, "execution_mode": mode,
+                          "config": CONFIG_PATH}, indent=2))
     else:
         print(f"aiskill doctor — {ROOT}\n")
         for c in checks:
             mark = {True: "ok  ", False: "fail", None: "????"}[c["ok"]]
             print(f"  [{mark}] {c['check']}: {c['detail']}")
-        print("\nThe one question this cannot answer mechanically:\n")
-        print("  Can this harness spawn a fresh-context worker and receive a result?")
-        print("    yes -> live orchestration: assignments are prompts pointing at files")
-        print("    no  -> file handoff: assignments land in .cos/assignments/, run sequentially")
-        print("\n  Answer it before building. It selects the whole concurrency model.\n")
+
+        if mode not in EXECUTION_MODES:
+            print("\nExecution mode is not set. Choose how this harness may summon an agent:\n")
+            for k, v in EXECUTION_MODES.items():
+                print(f"  {k:<8} {v}")
+            print("\n  aiskill doctor --set-mode spawn|inline|handoff")
+            print("\n  spawn   preferred — the firewall holds, CoS stays an orchestrator")
+            print("  inline  last resort — CoS adopts the agent's instructions in its own")
+            print("          context. The firewall is broken, so every task it executes this")
+            print("          way is forced to completed-pending and must be peer-reviewed.")
+            print("  handoff the agent's instructions never enter CoS. Slower, resumable,")
+            print("          and the only mode that keeps the accountability chain intact")
+            print("          when spawning is impossible.\n")
+        else:
+            print(f"\n  execution mode: {mode}")
+            if mode == "inline":
+                print("  NOTE: inline mode breaks the firewall by design. Tasks run this way")
+                print("        are forced to completed-pending and need a peer review.")
+            print()
 
     return 0 if all(c["ok"] is not False for c in checks) else 1
 
@@ -601,7 +658,9 @@ def main(argv=None):
     p.add_argument("--json", action="store_true", help="machine-readable output")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("doctor", help="probe the environment")
+    d = sub.add_parser("doctor", help="probe the environment")
+    d.add_argument("--set-mode", choices=list(EXECUTION_MODES),
+                   help="record how this harness may summon an agent")
 
     v = sub.add_parser("validate", help="structural and budget checks")
     v.add_argument("--strict", action="store_true", help="warnings become errors")

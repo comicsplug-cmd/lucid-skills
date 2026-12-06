@@ -2,6 +2,27 @@
 
 Writing one brief per task, and handing it over.
 
+## Step 0 — Permission
+
+No agent is summoned until the user has approved delegation for this project. Check `COS.md`
+`## Permissions`; if there is no record, ask before writing a single brief.
+
+One question, batched with the plan:
+
+> This needs `<agent-a>`, `<agent-b>`, and `<agent-c>`. This harness supports `<mode>`. Proceed?
+
+Modes, and what each costs:
+
+| Mode | Consequence |
+|---|---|
+| `spawn` | Firewall intact. Preferred |
+| `handoff` | Firewall intact. Slower, resumable, needs a runner |
+| `inline` | **Firewall broken.** CoS does the work itself; every such task is forced to `completed-pending` and needs peer review |
+
+If the user picks `inline`, restate the consequence and get an explicit yes. Record the mode and the
+date under `## Permissions`. A mode the user did not approve is a protocol violation, not a
+convenience.
+
 ## Steps
 
 1. **Check the manifest's `requires_input`.** If it lists `interface_contracts`, and no contract file

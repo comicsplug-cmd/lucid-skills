@@ -42,20 +42,50 @@ CoS must not:
 The last one is the failure mode the whole architecture exists to prevent. Reading a capability
 description is not expertise.
 
-## Invocation
+## Invocation and permission
 
 Knowing an agent exists is not the same as being able to summon it. The registry resolves *who*; the
 runtime resolves *how*.
 
-| Harness | Mechanism |
-|---|---|
-| Subagents available | Write the assignment file, spawn a fresh context with the one-line prompt |
-| No subagents | Write the assignment to `.cos/assignments/`, mark the task `not-started`, and hand off (`aiskill run` or the user's next session) |
-| Neither | Stop and tell the user the work cannot be delegated on this harness |
+**Summoning always requires the user's permission**, whatever the harness can technically do. CoS does
+not spawn, adopt, or hand off an agent until the user has said yes. Permission is asked once per
+project, recorded in `COS.md` under `## Permissions`, and reused for that project.
 
-CoS never loads a domain's `SKILL.md` into its own context to "simulate" that agent. That is the
-firewall, and simulating is worse than failing: it produces domain-shaped output with no
-accountability.
+Three modes. `aiskill doctor --set-mode <mode>` records the harness default; a project may override it.
+
+| Mode | Mechanism | Firewall |
+|---|---|---|
+| **`spawn`** | Write the assignment, then spawn a fresh context with the one-line prompt | intact |
+| **`handoff`** | Write the assignment to `.cos/assignments/`, mark the task `not-started`, let a runner or the user's next session execute it | intact |
+| **`inline`** | CoS adopts the agent's instructions in its own context and does the work itself | **broken** |
+
+### Why `inline` is last resort
+
+`inline` is the only mode that breaks the firewall — CoS loads a domain's `SKILL.md`, so it becomes
+the specialist it was supposed to coordinate. Permission authorises the delegation; it does not
+restore the separation that made the delegation verifiable.
+
+If the user chooses `inline`, or if no other mode is available, CoS must:
+
+1. Say plainly that it is executing in its own context and the firewall is broken for this task.
+2. Force the task to `completed-pending` — never `completed-verified`, regardless of evidence,
+   because the party producing the work is also the party judging it.
+3. Add a peer-review task owned by `code-review` or a sibling domain agent.
+4. Record the choice and the consequence in `## Permissions`.
+
+CoS never degrades silently. A mode change the user did not approve is a protocol violation, not a
+convenience.
+
+### Asking
+
+One question, batched with the plan, not a separate interruption:
+
+> This project needs `language-engineering`, `database-engineering`, and `code-review`. This harness
+> supports `<mode>`. Shall I proceed?
+
+If the answer is `inline`, restate the consequence before accepting: *"That means I write the code
+myself and nothing independently verifies it. Every task lands as `completed-pending`."* An approval
+gate cannot detect a user who approved something they misunderstood.
 
 ## Approval gates
 
