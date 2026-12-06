@@ -1,5 +1,21 @@
 # Changelog — market-research
 
+## [0.2.0] — 2026-12-06
+
+### Added
+
+Two more reference files, so no area is a single document any more:
+
+  - `references/competitors/ad-library-audit.md`
+  - `references/evidence/market-sizing-methods.md`
+
+### Changed
+
+- `references/index.md` regenerated from the files on disk; counts and token estimates are
+  measured, not asserted.
+- `manifest.yaml` depth unchanged — two files per area still grades `partial`, and the
+  declaration stays honest rather than flattering.
+
 ## [0.1.0] — 2026-12-06
 
 ### Added

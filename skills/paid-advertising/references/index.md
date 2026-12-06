@@ -1,29 +1,36 @@
 # Reference Index — Paid Advertising and Media Buying
 
-`SKILL.md` is the index; this file is the map; a subdomain directory loads only when the task enters
-it.
+`SKILL.md` is the index; this file is the map; a subdomain directory loads only when the
+task enters it.
 
 ## Subdomains
 
 | Subdomain | Directory | Files | ~Tokens |
 |---|---|---|---|
-| Structure | `references/structure/` | 1 | 900 |
-| Budget and bidding | `references/budget/` | 1 | 850 |
-| Testing | `references/testing/` | 1 | 850 |
-| Policy | `references/policy/` | 1 | 800 |
+| Budget | `references/budget/` | 1 | 842 |
+| Policy | `references/policy/` | 1 | 844 |
+| Structure | `references/structure/` | 2 | 1736 |
+| Testing | `references/testing/` | 2 | 1529 |
 
-Total: **~3400 tokens** across 4 files in 4 subdomains.
+Total: **~4951 tokens** across 6 file(s) in 4 subdomain(s).
 
 ## Files
 
-| File | Contents | Load when | ~Tokens |
-|---|---|---|---|
-| `references/structure/account-structure.md` | Hierarchy, consolidation, campaign types, exclusions, learning phase | Building or rebuilding an account | 900 |
-| `references/budget/budget-and-bidding.md` | Pacing, bid strategies by data volume, marginal scaling, budget guards | Setting or changing spend | 850 |
-| `references/testing/creative-testing.md` | Hypothesis design, creative matrix, sample size, readout rules | Testing copy or creative | 850 |
-| `references/policy/platform-policy.md` | Pre-check list, restricted categories, rejection handling, disclosure | Before build or when rejected | 800 |
+| File | Contents | ~Tokens |
+|---|---|---|
+| `references/budget/budget-and-bidding.md` | Pacing · Budget guards · Bid strategies · Marginal scaling … | 842 |
+| `references/policy/platform-policy.md` | Policy is a live dependency · Pre-check list · Restricted categories · Rejection handling … | 844 |
+| `references/structure/account-structure.md` | Structure serves the learning system · Hierarchy · Consolidation test · Audience design … | 973 |
+| `references/structure/audiences-and-exclusions.md` | Audience layers · Targeting inputs, ranked · Exclusions that pay for themselves · Overlap and cannibalisation … | 763 |
+| `references/testing/creative-testing.md` | A test is a decision, not an experiment for its own sake · One variable · Creative matrix · Sample requirements … | 850 |
+| `references/testing/test-readout.md` | Read the decision, not the dashboard · Sample and confidence · Common misreads · Interaction effects … | 679 |
 
 ## Loading rule
 
-Load `structure/` and `policy/` for any new build. Load `budget/` when spend changes. Load `testing/`
-only when a test is being designed or read — not to justify a decision already made.
+- **budget** — Setting or changing spend.
+- **policy** — Before a build, or after a rejection.
+- **structure** — Building or rebuilding an account.
+- **testing** — Designing a test, or reading one.
+
+Load one subdomain directory at a time. Loading every reference to "be safe" defeats the
+index/book split and consumes the context the skill exists to protect.

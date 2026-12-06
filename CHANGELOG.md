@@ -4,6 +4,49 @@ Repository-level history. Per-skill history lives in each `skills/<name>/CHANGEL
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
+## [1.2.0] — 2026-12-06
+
+References are no longer one file per area, and there is a one-command install.
+
+### Added
+
+- **`install.sh`** — fetch, detect, install. Works piped from `raw.githubusercontent` (clones to
+  `$LUCID_HOME`) or from inside a checkout (uses that tree). Installs the orchestrator first, then
+  `current-affairs`, then the agents. `--platform`, `--dir`, `--force`, `--dry-run`, `--ref`, `--home`.
+  Refuses to update a dirty checkout rather than resetting someone's work. Verified: 30 skills plus
+  `standards/` and `docs/` land, citations rewritten, no dangling targets.
+- **Six reference areas for `software-architecture`** — decomposition, boundaries, contracts, quality
+  attributes, decision records, migration. It was the only agent in the set with zero reference files;
+  `aiskill validate` passed it because `depth: {}` matched an empty directory. Honesty, not sufficiency.
+- **Twenty-four new marketing reference files**, two per agent: ICP and segment selection, channel
+  economics, ad-library audit, market sizing, category design, consistency audit, migration checklist,
+  clustering and mapping, content audit, repurposing matrix, audiences and exclusions, test readout,
+  landing page copy, variant matrix, small-format legibility, safe areas and localisation, loops and
+  short form, cutdowns and ratios, testimonial and demo, sound and colour, adaptation matrix, response
+  playbook, event taxonomy, holdout design.
+- Marketing references now run 5–6 files and ~2,900–3,900 words per agent, up from 3 files and
+  ~1,900–2,500.
+
+### Changed
+
+- `references/index.md` for every marketing agent regenerated from the files on disk, with section-level
+  summaries and measured token estimates. Counts can no longer claim a file that does not exist.
+- `README.md` status now reports reference depth per group rather than a single claim.
+
+### Verified
+
+- `aiskill validate` — 30 skills, 0 errors. `tests/run_all.py` — all stages passed.
+- `install.sh --dir /tmp/...` — 30 skills, `standards/`, `docs/`, citations rewritten to depth-relative
+  form.
+
+### Notes
+
+- Depth declarations are unchanged at `partial`. Two files per area is still `partial` under the
+  validator's grading; inflating the label to `full` would be the exact dishonesty the field exists to
+  prevent.
+- Eleven engineering and design agents remain at one file per area. That is the next pass, and the
+  README says so rather than implying completeness.
+
 ## [1.1.0] — 2026-12-06
 
 The repository is renamed, and gains a marketing family built to the same architecture as the

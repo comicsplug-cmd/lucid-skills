@@ -4,26 +4,30 @@ The index is `SKILL.md`. This file is the map. Nothing here is loaded automatica
 
 ## Areas
 
-| Area | Directory | Files | Status | Covers |
+| Area | Directory | Files | Covers | ~Tokens |
 |---|---|---|---|---|
-| decomposition | `references/decomposition/` | 0 | unbuilt | splitting a system, module vs service, cohesion and coupling |
-| boundaries | `references/boundaries/` | 0 | unbuilt | where a seam belongs, boundary cost, team and change-frequency tests |
-| contracts | `references/contracts/` | 0 | unbuilt | contract anatomy, versioning, compatibility, deprecation |
-| quality-attributes | `references/quality-attributes/` | 0 | unbuilt | trade-off method, scenarios, measuring an attribute |
-| decisions | `references/decisions/` | 0 | unbuilt | ADR format, when an ADR is warranted, superseding one |
-| migration | `references/migration/` | 0 | unbuilt | expand-contract, strangler, parallel run, rollback |
+| decomposition | `references/decomposition/` | 1 | split drivers, monolith-first staging, bounded contexts, distributed-monolith smells | 900 |
+| boundaries | `references/boundaries/` | 1 | change-frequency test, cohesion and coupling, ownership, shared surfaces, moving a boundary | 850 |
+| contracts | `references/contracts/` | 1 | contract anatomy, HTTP/event/module examples, versioning, contract tests | 950 |
+| quality-attributes | `references/quality-attributes/` | 1 | attribute table, scenario format, tactic costs, trade-off table | 800 |
+| decision-records | `references/decision-records/` | 1 | ADR format, status values, index, review, agent interaction | 800 |
+| migration | `references/migration/` | 1 | expand-migrate-contract, worked examples, cutover checklist | 850 |
 
-Every area is **unbuilt**. Until one exists, the SKILL.md body carries the method and the agent must
-say which claims are unverified rather than inventing detail.
+Total: **~5150 tokens** across 6 files in 6 subdomains.
 
-## Why this agent can ship with no references
+## Files
 
-Its load-bearing content is definitional, not encyclopaedic: what a contract is, who owns it, when an
-ADR is warranted, and how to sequence a migration. That fits in the index. The areas above are depth
-for specific situations, not prerequisites for the common case.
+| File | Load when |
+|---|---|
+| `references/decomposition/service-splitting.md` | Proposing or reviewing a split |
+| `references/boundaries/where-boundaries-fall.md` | Deciding where a seam goes |
+| `references/contracts/contract-anatomy.md` | Defining or arbitrating an interface |
+| `references/quality-attributes/tradeoff-analysis.md` | Choosing what a design optimises |
+| `references/decision-records/adr-practice.md` | Recording or reading a decision |
+| `references/migration/expand-migrate-contract.md` | Changing a schema, contract, or boundary |
 
-## Adding an area
+## Loading rule
 
-1. Create `references/<area>/` with at least one file.
-2. Add the area to `depth:` in `manifest.yaml`.
-3. Re-run `aiskill validate`.
+Contracts first for any cross-agent work — it is the artifact everything else hangs from. Decomposition
+and boundaries load together when a split is proposed. Migration loads only when something live is
+changing shape.

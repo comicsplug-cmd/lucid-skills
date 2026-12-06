@@ -194,10 +194,19 @@ aiskill validate
 
 ## Status
 
-28 domain agents, 2 orchestration roles. Depth is uneven and declared: only `language-engineering` has
-full reference depth (`rust` at 9 files); most others are index-complete with partial references, and
-the marketing family is index-complete with one deep file per subdomain. `manifest.yaml` declares
-`depth:` honestly per area, and CoS routes on it — a thin agent is routed as thin, not hidden.
+28 domain agents, 2 orchestration roles. Depth is uneven and declared:
+
+| Group | Reference files | Approx. words |
+|---|---|---|
+| Marketing family (12) | 5–6 each | 2,900–3,900 |
+| `software-architecture` | 6 | 3,900 |
+| `language-engineering` | 10 (rust only) | 6,100 |
+| `ui-design` | 6 | 4,200 |
+| Remaining engineering and design agents (11) | 2 each | 1,100–1,500 |
+
+`manifest.yaml` declares `depth:` honestly per area, and CoS routes on it — a thin agent is routed as
+thin, not hidden. The eleven agents still at one file per area are the next pass; `current-affairs` is
+deliberately thin because its procedures, not its references, carry the method.
 
 `docs/skill-boundaries.md` records the seams. The manifests are authoritative; that file is the
 human-readable view.

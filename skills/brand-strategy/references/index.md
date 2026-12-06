@@ -1,27 +1,33 @@
 # Reference Index — Brand Strategy and Identity
 
-`SKILL.md` is the index; this file is the map; a subdomain directory loads only when the task enters
-it.
+`SKILL.md` is the index; this file is the map; a subdomain directory loads only when the
+task enters it.
 
 ## Subdomains
 
 | Subdomain | Directory | Files | ~Tokens |
 |---|---|---|---|
-| Positioning | `references/positioning/` | 1 | 850 |
-| Messaging | `references/messaging/` | 1 | 800 |
-| Identity | `references/identity/` | 1 | 750 |
+| Identity | `references/identity/` | 2 | 1474 |
+| Messaging | `references/messaging/` | 1 | 976 |
+| Positioning | `references/positioning/` | 2 | 1521 |
 
-Total: **~2400 tokens** across 3 files in 3 subdomains.
+Total: **~3971 tokens** across 5 file(s) in 3 subdomain(s).
 
 ## Files
 
-| File | Contents | Load when | ~Tokens |
-|---|---|---|---|
-| `references/positioning/positioning-and-differentiation.md` | Category frame, alternative set, differentiation tests, positioning statement construction | Deciding what the brand stands for | 850 |
-| `references/messaging/messaging-framework.md` | Promise/proof hierarchy, value propositions, objection answers, voice rules with examples | Writing the messaging and voice | 800 |
-| `references/identity/identity-direction.md` | Visual brief, guidelines structure, consistency review method | Directing or auditing identity | 750 |
+| File | Contents | ~Tokens |
+|---|---|---|
+| `references/identity/consistency-audit.md` | Audit the shipped assets, not the deck · Method · Classification · What to check … | 659 |
+| `references/identity/identity-direction.md` | Direct, do not design · Brief structure · What belongs to strategy and what belongs to craft · Guidelines that get used … | 815 |
+| `references/messaging/messaging-framework.md` | Hierarchy, not a list · Promise construction · Value propositions by audience · Proof inventory … | 976 |
+| `references/positioning/category-design.md` | Naming the frame is a budget decision · The category test · Building a frame · When to reframe … | 718 |
+| `references/positioning/positioning-and-differentiation.md` | Positioning is a choice against alternatives · The category frame · Differentiation tests · Positioning statement … | 803 |
 
 ## Loading rule
 
-Positioning first, always. Messaging without a position produces copy that sounds good and says
-nothing. Load `identity/` only when visual direction or an audit is in scope.
+- **identity** — Directing identity, or auditing consistency.
+- **messaging** — Writing the message hierarchy and voice.
+- **positioning** — Deciding what the brand stands for, or reframing the category.
+
+Load one subdomain directory at a time. Loading every reference to "be safe" defeats the
+index/book split and consumes the context the skill exists to protect.
