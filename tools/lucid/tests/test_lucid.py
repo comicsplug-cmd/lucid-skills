@@ -138,6 +138,11 @@ QUERIES = [
     ("define a voice guide", "language/voice"),
     ("test prose with readers", "language/evaluation"),
     ("recurring writing problems patterns", "language/patterns"),
+    ("scheduled recheck sweep", "current-affairs/sweep"),
+    ("how often to recheck a claim", "current-affairs/drift"),
+    ("verify a claim against its source", "current-affairs/verify"),
+    ("propose a documentation change", "current-affairs/proposal"),
+    ("who accepts a correction", "current-affairs/acceptance"),
 ]
 
 failures: list[str] = []

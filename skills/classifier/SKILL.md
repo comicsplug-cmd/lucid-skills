@@ -24,6 +24,7 @@ Each is its own skill. Pick by the capability the task needs, not by the technol
 | `backend` | async delivery, errors, idempotency, observability, pagination, resilience, resources, status codes, versioning |
 | `code-review` | author, feedback, reading, scope, size |
 | `copywriting` | calls to action, email, headlines, hooks, landing pages |
+| `current-affairs` | acceptance, drift, proposals, recheck sweeps, source verification |
 | `database` | indexing, migrations, n plus one, query plans, schema design, transactions |
 | `devops` | config, containers, incident response, pipelines, rollout |
 | `language` | evaluation, patterns, precision, register, voice |
