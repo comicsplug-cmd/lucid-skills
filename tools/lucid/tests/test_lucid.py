@@ -109,10 +109,15 @@ QUERIES = [
     ("form error message wording", "ux/interaction-design"),
     ("map the whole customer journey", "ux/journeys"),
     ("how to position a product", "marketing/positioning"),
-    ("homepage headline value proposition", "marketing/messaging"),
+    ("homepage value proposition wording", "marketing/messaging"),
     ("who should we target segment", "marketing/segmentation"),
     ("launch campaign budget split", "marketing/campaign"),
     ("brand awareness versus leads", "marketing/brand"),
+    ("write a better headline", "copywriting/headlines"),
+    ("opening line for cold email", "copywriting/hooks"),
+    ("call to action button text", "copywriting/cta"),
+    ("landing page structure and proof", "copywriting/landing-pages"),
+    ("email subject line and preview", "copywriting/email"),
 ]
 
 failures: list[str] = []

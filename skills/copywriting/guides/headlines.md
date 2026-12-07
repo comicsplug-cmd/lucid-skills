@@ -1,0 +1,62 @@
+---
+id: headlines
+domain: copywriting
+summary: Most readers stop at the headline, so it carries the claim and the specificity.
+load_when: Writing a headline, subject line, or ad title.
+sources: [ogilvy, plainlanguage]
+verified: 2026-12-07
+recheck_by: 2028-12-07
+---
+
+## What good looks like
+
+The headline alone tells a reader what they get and why it is for them. A specific number, a named
+outcome, or a named audience — not a slogan that could sit on any competitor's page.
+
+## How to
+
+1. **Spend the effort where the readers are.** Ogilvy's maxim is that roughly five times as many people
+   read the headline as the body, so the headline is most of the work. Treat it as a rule of thumb about
+   attention, not a measured constant.
+2. **Put the claim in the headline, not the setup.** "Cut month-end close from 10 days to 3" beats
+   "Introducing a better way to close the books". The second makes the reader do the work.
+3. **Be specific.** A number, a timeframe, a named tool, a named role. Specificity is what makes a claim
+   checkable, and checkable claims are believed.
+4. **Write to one reader.** "For finance teams on NetSuite" filters and attracts in the same sentence.
+   A headline for everyone is a headline for nobody in particular.
+5. **Cut the throat-clearing.** "How to", "Introducing", "We're excited to announce" — each delays the
+   claim by a clause. Lead with the thing.
+6. **Test two, not ten.** Two genuinely different claims, same placement. Ten variants of the same
+   sentence measures noise.
+
+## Worked example
+
+```
+Weak     "Introducing smarter workflows for modern teams"
+Why      no claim, no number, no audience; could be any product
+
+Strong   "Close the books in 3 days, not 10 — for NetSuite teams"
+What it has
+  outcome    3 days
+  contrast   not 10
+  qualifier for NetSuite teams
+```
+
+The weak version is not wrong, it is unfalsifiable. That is why it feels safe and performs badly.
+
+## Variations
+
+- **Search results** — the headline is competing with nine others on the same query. Match the query's
+  words, then add the differentiator.
+- **Email subject lines** — the preview text is part of the headline. Write them as one sentence, or the
+  client will join them into nonsense.
+- **B2B enterprise** — specificity about the problem outperforms wit. The reader is at work.
+- **Brand campaigns** — a headline with no claim can work when the brand is already known and the goal
+  is memory. That is a different job, and it needs the reach budget to match.
+
+## Signals you got it wrong
+
+- The headline would fit a competitor unchanged.
+- It contains "solutions", "empower", "seamless", or "next-generation".
+- The specific detail is in the second paragraph.
+- Nobody can say which claim the headline is making.

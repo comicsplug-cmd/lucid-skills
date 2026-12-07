@@ -24,6 +24,7 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `ui` | 6 | visual hierarchy, typography, colour, layout, components, design systems |
 | `ux` | 5 | research, usability, information architecture, interaction design, journeys |
 | `web` | 5 | rendering strategy, hydration, state and data, accessibility, performance |
+| `copywriting` | 5 | headlines, hooks, calls to action, landing pages, email |
 | `database` | 6 | schema design, indexing, query plans, transactions, migrations, N+1 |
 | `devops` | 5 | pipelines, containers, rollout, config, incident response |
 | `ai-engineering` | 6 | context budget, structured output, tool design, retrieval, evaluation, agent safety |
@@ -36,8 +37,7 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `technical-documentation` | 5 | forms, style, reference, structure, maintenance |
 | `technical-research` | 5 | source triage, triangulation, version check, citation, uncertainty |
 
-Sixteen domains built. Remaining: `copywriting`, `seo`, `paid-ads`, `analytics`, `language`, and
-`current-affairs`.
+Seventeen domains built. Remaining: `seo`, `paid-ads`, `analytics`, `language`, and `current-affairs`.
 
 `chief-of-staff` is not rebuilt as a domain. In v1 it was orchestration — a router that read the request
 and forwarded to another skill — and it carried no knowledge. What it was trying to do is now done once,

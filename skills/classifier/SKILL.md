@@ -22,6 +22,7 @@ Each is its own skill. Pick by the capability the task needs, not by the technol
 | `architecture` | adr, boundaries, contracts, data ownership, diagrams, evolution |
 | `backend` | async delivery, errors, idempotency, observability, pagination, resilience, resources, status codes, versioning |
 | `code-review` | author, feedback, reading, scope, size |
+| `copywriting` | calls to action, email, headlines, hooks, landing pages |
 | `database` | indexing, migrations, n plus one, query plans, schema design, transactions |
 | `devops` | config, containers, incident response, pipelines, rollout |
 | `marketing` | brand, campaign, messaging, positioning, segmentation |
