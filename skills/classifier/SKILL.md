@@ -28,6 +28,7 @@ Each is its own skill. Pick by the capability the task needs, not by the technol
 | `marketing` | brand, campaign, messaging, positioning, segmentation |
 | `product-management` | appetite, discovery, outcomes, prioritisation, problem framing, specs |
 | `qa-testing` | flaky, integration, strategy, test doubles, unit tests |
+| `seo` | content, indexing, intent, keyword clusters, on-page, technical |
 | `security` | authentication, authorization, dependency risk, input validation, secrets, threat modelling |
 | `technical-documentation` | forms, maintenance, reference, structure, style |
 | `technical-research` | citation, source triage, triangulation, uncertainty, version check |

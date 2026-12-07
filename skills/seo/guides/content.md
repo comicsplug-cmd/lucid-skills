@@ -1,0 +1,65 @@
+---
+id: content
+domain: seo
+summary: Be the best page for the query, and be identifiable as the source of it.
+load_when: Planning content, or a site has traffic but no rankings or no conversions.
+sources: [helpful, essentials]
+verified: 2026-12-07
+recheck_by: 2027-07-07
+---
+
+## What good looks like
+
+Pages that answer the query better than what currently ranks, written by someone with evident
+experience of the subject, attributed and dated. Coverage is deep in a topic rather than broad across
+many.
+
+## How to
+
+1. **Answer the question, then go deeper.** The first screen resolves the query; the rest earns the
+   click and the return visit. A page that withholds the answer to increase time-on-page loses both.
+2. **Show the experience.** Google's framing is people-first content assessed on who made it, how, and
+   why. First-hand detail — screenshots of the actual process, real numbers, what went wrong — is the
+   thing a summariser cannot produce.
+3. **Attribute and date it.** An author with a role, a published date, and an updated date where it
+   changed. Anonymous undated content is indistinguishable from generated content, and increasingly
+   treated as such.
+4. **Build depth in one topic.** Ten pages that cover a subject completely outrank one page per subject
+   across ten subjects, because each supports the others with internal links and consistent vocabulary.
+5. **Maintain what ranks.** Content decays: prices change, versions move, competitors publish better
+   pages. A quarterly pass over the top pages by traffic finds the ones that are now wrong.
+6. **Do not optimise for a scoring factor.** There is no E-E-A-T score, and no published weighting.
+   Treat the guidance as a description of quality, not a checklist that adds up.
+
+## Worked example
+
+```
+Query: "netSuite close checklist"
+
+What ranks: a vendor doc listing 40 tasks, undated.
+What we can publish: the same list, with the 6 tasks that
+  actually consume the 10 days marked, a screenshot of each,
+  and the date it was last checked against NetSuite 2026.2.
+
+Why it wins: same intent, same format, plus experience and
+recency that the vendor page does not have.
+```
+
+The differentiation is not length. It is that someone did the work and can show it.
+
+## Variations
+
+- **YMYL topics** — health, finance, and safety content is held to a higher standard of sourcing. Cite
+  primary sources and name the reviewer.
+- **Product-led content** — the demo is the proof. A page that lets the reader try the thing beats one
+  that describes it.
+- **Local** — experience means the actual location: staff, hours, photographs, and reviews.
+- **Content refresh** — updating a page that already ranks usually beats publishing a new one. Keep the
+  URL and the backlinks.
+
+## Signals you got it wrong
+
+- The page could have been written without ever using the product.
+- No author, no date, no sources.
+- Traffic arrives and bounces in under ten seconds, which means the page did not answer the query.
+- Rankings decayed and nobody noticed for two quarters.

@@ -1,0 +1,46 @@
+---
+name: seo
+description: |
+  Search tool for SEO practice. MANDATORY: run FIRST for any SEO task, before writing code or answering
+  from memory. Trigger immediately for: ranking, organic traffic, search intent, keyword research, title tag, meta
+  description, indexing, crawl, sitemap, canonical, Core Web Vitals, content plan, not indexed, site migration. Do not
+  trigger for: paid media, social, ad copy, general web performance.
+---
+
+# SEO
+
+Search and retrieve the standard before you write the code or the answer, rather than
+improvising one from training data.
+
+## Primary workflow
+
+### 1. Search
+
+```sh
+lucid search "match page type to search intent" --domain seo
+```
+
+Two to five words, naming the technique rather than the situation. The hits carry the guide in
+the id, so the search routes as well as retrieves.
+
+### 2. Retrieve
+
+```sh
+lucid retrieve seo/intent#how-to
+```
+
+A section, not a whole guide — a tenth of the cost and usually the answer. Drop the `#section`
+to read the whole guide.
+
+### 3. Verify and apply
+
+Check the result against the source it cites before shipping. If the guide's `recheck_by` date
+has passed, treat the version-specific claim as unconfirmed.
+
+## Version notes
+
+Two names changed and most tutorials still use the old ones: Google's Webmaster Guidelines are now Search Essentials (technical requirements, spam policies, best practices), and INP replaced FID as the responsiveness metric on 2024-03-12. Google states plainly that meeting every requirement does not guarantee crawling, indexing or serving.
+
+## Boundaries
+
+Out of scope here: paid search is `paid-ads`; what to say and to whom is `marketing`; the copy itself is `copywriting`; rendering strategy and general performance are `web`.

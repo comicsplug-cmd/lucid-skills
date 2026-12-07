@@ -34,10 +34,11 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `marketing` | 5 | positioning, messaging, segmentation, campaign, brand |
 | `product-management` | 6 | problem framing, prioritisation, appetite, discovery, specs, outcomes |
 | `qa-testing` | 5 | strategy, unit tests, doubles, integration, flaky tests |
+| `seo` | 5 | intent, on-page, technical, keyword clusters, content |
 | `technical-documentation` | 5 | forms, style, reference, structure, maintenance |
 | `technical-research` | 5 | source triage, triangulation, version check, citation, uncertainty |
 
-Seventeen domains built. Remaining: `seo`, `paid-ads`, `analytics`, `language`, and `current-affairs`.
+Eighteen domains built. Remaining: `paid-ads`, `analytics`, `language`, and `current-affairs`.
 
 `chief-of-staff` is not rebuilt as a domain. In v1 it was orchestration — a router that read the request
 and forwarded to another skill — and it carried no knowledge. What it was trying to do is now done once,

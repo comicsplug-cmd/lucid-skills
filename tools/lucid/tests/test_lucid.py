@@ -118,6 +118,11 @@ QUERIES = [
     ("call to action button text", "copywriting/cta"),
     ("landing page structure and proof", "copywriting/landing-pages"),
     ("email subject line and preview", "copywriting/email"),
+    ("what search intent does this query have", "seo/intent"),
+    ("title tag and heading structure", "seo/on-page"),
+    ("pages discovered but not indexed", "seo/technical"),
+    ("keyword cluster research", "seo/keywords"),
+    ("content is not ranking", "seo/content"),
 ]
 
 failures: list[str] = []
