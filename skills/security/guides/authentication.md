@@ -1,5 +1,6 @@
 ---
 id: authentication
+component: authentication
 domain: security
 summary: Establish who a caller is, with credentials that survive being stolen.
 load_when: Adding login, sessions, tokens, MFA, or password reset — "how do I add login".

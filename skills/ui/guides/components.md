@@ -1,5 +1,6 @@
 ---
 id: components
+component: components
 domain: ui
 summary: Design the states, not the default; the default is the one screenshot nobody needs.
 load_when: Building or reviewing a button, input, card, or any reusable element — "the button looks wrong".

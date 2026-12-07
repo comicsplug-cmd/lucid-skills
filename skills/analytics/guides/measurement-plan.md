@@ -1,5 +1,6 @@
 ---
 id: measurement-plan
+component: measurement-plan
 domain: analytics
 summary: Write the questions first, then the metrics, then the events — in that order.
 load_when: Starting measurement for a product or campaign, or a dashboard exists with no decisions — "I don't know what to measure".

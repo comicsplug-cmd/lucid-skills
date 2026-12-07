@@ -1,5 +1,6 @@
 ---
 id: threat-modelling
+component: threat-modelling
 domain: security
 summary: Find the attacks worth designing against before the code exists.
 load_when: A feature touches authentication, money, personal data, or a trust boundary — "what could go wrong here".

@@ -1,5 +1,6 @@
 ---
 id: normative-words
+component: normative-words
 domain: language
 summary: MUST, SHOULD, and MAY are three different promises; a requirement with no test is a preference.
 load_when: Writing a requirement, an acceptance criterion, an API contract, or a rule a model must obey — "how do I word this requirement".

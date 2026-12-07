@@ -1,5 +1,6 @@
 ---
 id: headlines
+component: headlines
 domain: copywriting
 summary: Most readers stop at the headline, so it carries the claim and the specificity.
 load_when: Writing a headline, subject line, or ad title — "my headline is boring".

@@ -1,5 +1,6 @@
 ---
 id: author
+component: author
 domain: code-review
 summary: Write the description the reviewer needs, and self-review before anyone else does.
 load_when: Submitting a change, or a review keeps coming back with the same questions — "my PR keeps getting the same comments".

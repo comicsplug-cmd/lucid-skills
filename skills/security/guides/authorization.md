@@ -1,5 +1,6 @@
 ---
 id: authorization
+component: authorization
 domain: security
 summary: Decide what an authenticated caller may do, on the object, every time.
 load_when: Adding a role, a permission, a shared resource, or a multi-tenant boundary — "a user can see someone else's data".

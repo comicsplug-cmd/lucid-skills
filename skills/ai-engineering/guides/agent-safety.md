@@ -1,5 +1,6 @@
 ---
 id: agent-safety
+component: agent-safety
 domain: ai-engineering
 summary: Bound the blast radius with permissions, not with instructions asking the model to be careful.
 load_when: A model can call tools, read untrusted text, or take an action that is hard to undo — "the bot did something I didn't ask for".

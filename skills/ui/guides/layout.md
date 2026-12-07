@@ -1,5 +1,6 @@
 ---
 id: layout
+component: layout
 domain: ui
 summary: A spacing scale and a grid, so alignment is arithmetic rather than judgement.
 load_when: Laying out a screen, or spacing looks arbitrary and nothing lines up — "nothing lines up".

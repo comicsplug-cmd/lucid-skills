@@ -87,6 +87,17 @@ def read_tsv(path: Path) -> list[dict]:
     return rows
 
 
+def read_components(domain_dir: Path) -> list[dict]:
+    """The domain's declared territory, one row per component.
+
+    A domain is a grouping. The components are what the grouping covers, and
+    writing them down is what turns "is this domain complete?" from an opinion
+    into a query. Nothing loads a component: it is a filing cabinet inside the
+    skill, not a skill.
+    """
+    return [c for c in read_tsv(domain_dir / "components.tsv") if c.get("id")]
+
+
 # --------------------------------------------------------------------------
 # frontmatter
 # --------------------------------------------------------------------------
@@ -199,7 +210,7 @@ CREATE VIRTUAL TABLE IF NOT EXISTS triggers_fts USING fts5(
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS chunks(
   rowid INTEGER PRIMARY KEY,
-  id TEXT UNIQUE, domain TEXT, guide TEXT, section TEXT,
+  id TEXT UNIQUE, domain TEXT, guide TEXT, component TEXT, section TEXT,
   summary TEXT, body TEXT, load_when TEXT,
   verified TEXT, recheck_by TEXT, tokens INTEGER, path TEXT, ord INTEGER
 );
@@ -210,6 +221,14 @@ CREATE TABLE IF NOT EXISTS sources(
 CREATE TABLE IF NOT EXISTS citations(chunk_id TEXT, source_id TEXT, locator TEXT);
 CREATE TABLE IF NOT EXISTS edges(from_id TEXT, to_id TEXT, kind TEXT);
 """ + FTS_SCHEMA
+
+
+def migrate_chunks(con: sqlite3.Connection) -> None:
+    """Add columns a later version reads. The table is durable and holds the
+    corpus's provenance, so a new column arrives as an ALTER, not a rebuild."""
+    have = {r[1] for r in con.execute("PRAGMA table_info(chunks)")}
+    if "component" not in have:
+        con.execute("ALTER TABLE chunks ADD COLUMN component TEXT DEFAULT ''")
 
 
 def migrate_fts(con: sqlite3.Connection) -> None:
@@ -248,6 +267,7 @@ def build_index(quiet: bool = False) -> int:
     DB.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB)
     con.executescript(SCHEMA)
+    migrate_chunks(con)
     migrate_fts(con)
 
     seen_chunks: set[str] = set()
@@ -290,10 +310,10 @@ def build_index(quiet: bool = False) -> int:
             bmeta, bbody = parse_frontmatter(brief_path.read_text(encoding="utf-8-sig"))
             bid = f"domain/{domain}"
             con.execute(
-                "INSERT OR REPLACE INTO chunks(id,domain,guide,section,summary,body,load_when,"
-                "verified,recheck_by,tokens,path,ord) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
-                (bid, domain, "SKILL", "brief", first_sentence(bmeta.get("description", "")), bbody, "",
-                 bmeta.get("verified", ""), "", count_tokens(bbody),
+                "INSERT OR REPLACE INTO chunks(id,domain,guide,component,section,summary,body,"
+                "load_when,verified,recheck_by,tokens,path,ord) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (bid, domain, "SKILL", "", "brief", first_sentence(bmeta.get("description", "")),
+                 bbody, "", bmeta.get("verified", ""), "", count_tokens(bbody),
                  str(rel(brief_path)), 0),
             )
             seen_chunks.add(bid)
@@ -306,11 +326,12 @@ def build_index(quiet: bool = False) -> int:
             if not meta.get("summary"):
                 problems.append(f"{rel(guide_path)}: missing summary")
             tokens = count_tokens(body)
+            comp = str(meta.get("component", "")).strip()
 
             con.execute(
-                "INSERT OR REPLACE INTO chunks(id,domain,guide,section,summary,body,load_when,"
-                "verified,recheck_by,tokens,path,ord) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
-                (gid, domain, guide_path.stem, "", meta.get("summary", ""), "",
+                "INSERT OR REPLACE INTO chunks(id,domain,guide,component,section,summary,body,"
+                "load_when,verified,recheck_by,tokens,path,ord) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (gid, domain, guide_path.stem, comp, "", meta.get("summary", ""), "",
                  meta.get("load_when", ""), meta.get("verified", ""), meta.get("recheck_by", ""),
                  tokens, str(rel(guide_path)), 0),
             )
@@ -326,9 +347,10 @@ def build_index(quiet: bool = False) -> int:
                 # it, a section could only be reached by a query that already
                 # used the corpus's own vocabulary.
                 con.execute(
-                    "INSERT OR REPLACE INTO chunks(id,domain,guide,section,summary,body,load_when,"
-                    "verified,recheck_by,tokens,path,ord) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (cid, domain, guide_path.stem, heading, meta.get("summary", ""), text,
+                    "INSERT OR REPLACE INTO chunks(id,domain,guide,component,section,summary,body,"
+                    "load_when,verified,recheck_by,tokens,path,ord) "
+                    "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (cid, domain, guide_path.stem, comp, heading, meta.get("summary", ""), text,
                      meta.get("load_when", ""),
                      meta.get("verified", ""), meta.get("recheck_by", ""),
                      count_tokens(text), str(rel(guide_path)), ord_),
@@ -425,7 +447,8 @@ def open_db() -> sqlite3.Connection | None:
     return sqlite3.connect(DB)
 
 
-def search(query: str, limit: int, domain: str | None) -> int:
+def search(query: str, limit: int, domain: str | None,
+           component: str | None = None) -> int:
     match = build_match(query)
     con = open_db()
     if con is None:
@@ -451,6 +474,12 @@ def search(query: str, limit: int, domain: str | None) -> int:
     if domain:
         sql += " AND c.domain = ?"
         params.append(domain)
+    # A component narrows the haystack inside a skill that is already loaded. It
+    # is a filter, not a route: the skill is still the domain, and a component
+    # is a filing cabinet in it, so nothing here can send the model elsewhere.
+    if component:
+        sql += " AND c.component = ?"
+        params.append(component)
     sql += " ORDER BY score LIMIT ?"
     params.append(limit)
     try:
@@ -625,16 +654,32 @@ def strip_quoted(text: str) -> str:
 def check() -> int:
     errors: list[str] = []
     warnings: list[str] = []
-    required = ("id", "summary", "load_when", "verified", "recheck_by")
+    required = ("id", "summary", "load_when", "component", "verified", "recheck_by")
     checked = 0
+
+    # The declared territory, read before the guides so a filing can be checked
+    # against it in one pass.
+    declared = {d.name: [c["id"] for c in read_components(d)]
+                for d in SKILLS.glob("*/") if (d / "guides").is_dir()}
+    filled: dict[str, set[str]] = {}
 
     for guide_path in sorted(SKILLS.glob("*/guides/*.md")):
         checked += 1
         where = rel(guide_path)
         meta, body = parse_frontmatter(guide_path.read_text(encoding="utf-8-sig"))
+        domain = guide_path.parent.parent.name
         for key in required:
             if not meta.get(key):
                 errors.append(f"{where}: missing frontmatter '{key}'")
+        # A component is a filing, not a route. Naming one the domain never
+        # declared means the guide covers ground the domain does not claim to
+        # cover — either the filing is wrong or components.tsv is missing a row.
+        comp = str(meta.get("component", "")).strip()
+        if comp and declared.get(domain) and comp not in declared[domain]:
+            errors.append(f"{where}: component '{comp}' is not declared in "
+                          f"skills/{domain}/components.tsv")
+        if comp:
+            filled.setdefault(domain, set()).add(comp)
         # load_when carries two registers: the condition in the corpus's own
         # vocabulary, then the words the person actually used, in quotes. The
         # first is what a reader who knows the mechanism recognises; the second
@@ -687,6 +732,22 @@ def check() -> int:
                 ref = row.get(side, "")
                 if ref and ref not in known:
                     errors.append(f"{rel(edge_path)}: edge {side} '{ref}' names no guide")
+
+    # A component with no guide is a part of the domain with no standard for the
+    # outcome — the model reaching it improvises, and nothing else notices. It
+    # is a warning, not an error: declaring the territory first is the point,
+    # and the debt is meant to be visible while it is being paid off. Counted
+    # rather than listed, because 86 lines of warning is a warning nobody reads;
+    # `lucid components` prints which ones.
+    undeclared = [d for d in sorted(declared) if not declared[d]]
+    for domain in undeclared:
+        warnings.append(f"skills/{domain}: no components.tsv — the domain's "
+                        f"territory is undeclared, so a gap cannot be seen")
+    total = sum(len(v) for v in declared.values())
+    empty = sum(1 for d in declared for c in declared[d] if c not in filled.get(d, set()))
+    if total:
+        warnings.append(f"{empty} of {total} declared components have no guide "
+                        f"— run `lucid components` to list them")
 
     for w in warnings:
         print(f"warn  {w}")
@@ -749,6 +810,75 @@ def capabilities() -> int:
     return 0
 
 
+def components(domain: str | None) -> int:
+    """Declared territory against what is actually written, per domain.
+
+    The number of guides a domain should have is not a target anybody picks. It
+    is the number of components the domain covers, each of which needs at least
+    one guide to define what a good outcome looks like. This prints the
+    difference, so a domain that is thin says which part of it is thin.
+
+    With a domain named, one row per component. Without, one row per domain.
+    """
+    con = open_db()
+    if con is None:
+        return 2
+
+    rows = con.execute(
+        "SELECT domain, component, COUNT(*) FROM chunks "
+        "WHERE section = '' AND guide != 'SKILL' GROUP BY domain, component").fetchall()
+    filled: dict[str, dict[str, int]] = {}
+    for dom, comp, n in rows:
+        filled.setdefault(dom, {})[comp] = n
+
+    # A component's sources are the sources its guides cite. Derived rather than
+    # declared: a source serves a component because a guide in that component
+    # relies on it, which cannot drift from the citations themselves.
+    cited: dict[tuple[str, str], int] = {}
+    for dom, comp, n in con.execute(
+            "SELECT c.domain, c.component, COUNT(DISTINCT cit.source_id) FROM chunks c "
+            "JOIN citations cit ON cit.chunk_id = c.id "
+            "WHERE c.section = '' AND c.guide != 'SKILL' GROUP BY c.domain, c.component"):
+        cited[(dom, comp)] = n
+    con.close()
+
+    declared: dict[str, list[dict]] = {}
+    for domain_dir in sorted(p for p in SKILLS.glob("*/") if (p / "guides").is_dir()):
+        declared[domain_dir.name] = read_components(domain_dir)
+
+    if domain:
+        if domain not in declared:
+            print(f"unknown domain: {domain}", file=sys.stderr)
+            return 1
+        comps = declared[domain]
+        if not comps:
+            print(f"{domain} has no components.tsv", file=sys.stderr)
+            return 1
+        print("component\tguides\tsources\tcovers")
+        for c in comps:
+            cid = c["id"]
+            print(f"{cid}\t{filled.get(domain, {}).get(cid, 0)}\t"
+                  f"{cited.get((domain, cid), 0)}\t{esc(c.get('covers', ''))}")
+        return 0
+
+    print("domain\tcomponents\tcovered\tempty\tempty_components")
+    total = empty_total = 0
+    for dom in sorted(declared):
+        comps = [c["id"] for c in declared[dom]]
+        total += len(comps)
+        got = filled.get(dom, {})
+        # A guide filed under a component the domain never declared still counts
+        # as coverage of something, but it is not coverage of the declared
+        # territory — `check` reports the mismatch, this counts what is declared.
+        missing = [c for c in comps if not got.get(c)]
+        empty_total += len(missing)
+        print(f"{dom}\t{len(comps)}\t{len(comps) - len(missing)}\t{len(missing)}\t"
+              f"{esc(', '.join(missing))}")
+    print(f"\t{total}\t{total - empty_total}\t{empty_total}\t", end="")
+    print(f"of {total} declared components, {empty_total} have no guide")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(prog="lucid", description="Lucid Skills index and retrieval")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -759,6 +889,7 @@ def main() -> int:
     p.add_argument("query")
     p.add_argument("-n", "--limit", type=int, default=5)
     p.add_argument("-d", "--domain")
+    p.add_argument("-c", "--component", help="narrow to one component of the domain")
 
     p = sub.add_parser("symptoms", help="match a situation against trigger conditions")
     p.add_argument("query")
@@ -779,11 +910,14 @@ def main() -> int:
     sub.add_parser("domains", help="routing table: one line per domain")
     sub.add_parser("capabilities", help="router index: capabilities per domain")
 
+    p = sub.add_parser("components", help="declared territory vs guides written")
+    p.add_argument("domain", nargs="?")
+
     args = ap.parse_args()
     if args.cmd == "index":
         return build_index()
     if args.cmd == "search":
-        return search(args.query, args.limit, args.domain)
+        return search(args.query, args.limit, args.domain, args.component)
     if args.cmd == "symptoms":
         return symptoms(args.query, args.limit, args.domain)
     if args.cmd == "retrieve":
@@ -800,6 +934,8 @@ def main() -> int:
         return domains()
     if args.cmd == "capabilities":
         return capabilities()
+    if args.cmd == "components":
+        return components(args.domain)
     return 2
 
 

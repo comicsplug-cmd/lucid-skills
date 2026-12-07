@@ -1,5 +1,6 @@
 ---
 id: versioning
+component: versioning
 domain: backend
 summary: Change a contract without breaking clients you cannot see.
 load_when: Removing a field, changing a type, or retiring an endpoint — "I need to remove a field nobody uses".

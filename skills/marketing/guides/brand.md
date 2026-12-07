@@ -1,5 +1,6 @@
 ---
 id: brand
+component: brand
 domain: marketing
 summary: Be remembered and be easy to buy — mental and physical availability, built by reach.
 load_when: Brand strategy, brand refresh, or a debate about loyalty versus acquisition — "nobody remembers us".

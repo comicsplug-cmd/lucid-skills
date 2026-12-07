@@ -1,5 +1,6 @@
 ---
 id: flaky
+component: flaky
 domain: qa-testing
 summary: A flaky test is a defect report about your system, and it is quarantined until fixed.
 load_when: A test passes and fails without a code change — "the test passes when I run it alone".

@@ -1,5 +1,6 @@
 ---
 id: version-check
+component: version-check
 domain: technical-research
 summary: Every version claim needs a date and an identifier, because the answer changes under you.
 load_when: A version, edition, revision, EOL date, or "current" status is about to be stated — "is this still the current version".

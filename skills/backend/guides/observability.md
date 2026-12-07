@@ -1,5 +1,6 @@
 ---
 id: observability
+component: observability
 domain: backend
 summary: Make a failing request traceable from the client to the query.
 load_when: Shipping an endpoint, or debugging one you cannot see inside — "something failed and I can't see why".

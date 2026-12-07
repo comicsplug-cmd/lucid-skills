@@ -1,5 +1,6 @@
 ---
 id: intent
+component: intent
 domain: seo
 summary: Match the page type to what the query is trying to do, or the ranking never comes.
 load_when: A page does not rank, or a keyword list needs turning into pages — "I'm targeting the wrong keywords".

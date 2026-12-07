@@ -1,5 +1,6 @@
 ---
 id: indexing
+component: indexing
 domain: database
 summary: Design the index around the query, with the columns in the order the query uses them.
 load_when: A query is slow, or a table is about to grow past a few thousand rows — "the search got slow once we had more data".

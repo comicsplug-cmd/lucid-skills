@@ -1,5 +1,6 @@
 ---
 id: content
+component: content
 domain: seo
 summary: Be the best page for the query, and be identifiable as the source of it.
 load_when: Planning content, or a site has traffic but no rankings or no conversions — "I write posts but nobody finds them".

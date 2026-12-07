@@ -1,5 +1,6 @@
 ---
 id: status-codes
+component: status-codes
 domain: backend
 summary: Choose the status code that answers the client's next question.
 load_when: Deciding which code an endpoint returns, or reviewing a handler that picks one — "should this be a 400 or a 404".

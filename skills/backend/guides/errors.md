@@ -1,5 +1,6 @@
 ---
 id: errors
+component: errors
 domain: backend
 summary: One error shape across the API, machine-readable and traceable.
 load_when: Defining an error response, or reviewing inconsistent error bodies — "the error message is useless".

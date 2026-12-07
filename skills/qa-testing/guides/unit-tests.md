@@ -1,5 +1,6 @@
 ---
 id: unit-tests
+component: unit-tests
 domain: qa-testing
 summary: One behaviour per test, named for the rule it protects, and deterministic by construction.
 load_when: Writing a unit test, or a test suite is hard to read or randomly red — "how do I write a good test".

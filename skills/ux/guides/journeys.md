@@ -1,5 +1,6 @@
 ---
 id: journeys
+component: journeys
 domain: ux
 summary: Map the whole task across touchpoints, including the parts you do not own.
 load_when: A step works in isolation but the whole task fails, or work spans teams — "people drop off halfway through".

@@ -1,5 +1,6 @@
 ---
 id: colour
+component: colour
 domain: ui
 summary: Semantic names, a constrained palette, and contrast checked as a constraint rather than a preference.
 load_when: Choosing colours, adding a theme, or a palette looks muddy — "the colours look cheap".

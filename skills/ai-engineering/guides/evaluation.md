@@ -1,5 +1,6 @@
 ---
 id: evaluation
+component: evaluation
 domain: ai-engineering
 summary: Assert on outcomes, keep the cases that broke, and compare against the previous version.
 load_when: Changing a prompt, a model, a retriever, or shipping anything model-dependent — "how do I know if it got worse".

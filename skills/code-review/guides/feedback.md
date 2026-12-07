@@ -1,5 +1,6 @@
 ---
 id: feedback
+component: feedback
 domain: code-review
 summary: Label the weight of a comment, explain the reason, and say what you would accept.
 load_when: Writing review comments, or a comment thread has stalled — "how do I say this without being rude".

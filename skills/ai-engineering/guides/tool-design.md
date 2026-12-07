@@ -1,5 +1,6 @@
 ---
 id: tool-design
+component: tool-design
 domain: ai-engineering
 summary: A tool is an API for a reader that cannot see your code, only its name and description.
 load_when: Defining tools, an MCP server, or a function-calling surface — "the AI keeps calling the wrong thing".

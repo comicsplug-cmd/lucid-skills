@@ -1,5 +1,6 @@
 ---
 id: prompt-structure
+component: prompt-structure
 domain: language
 summary: A prompt is a contract — role, task, constraints, output shape, and one example beat any number of adjectives.
 load_when: Writing or repairing a system prompt, a task instruction, or a reusable prompt template — "how do I write a good prompt".

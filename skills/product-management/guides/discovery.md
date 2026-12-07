@@ -1,5 +1,6 @@
 ---
 id: discovery
+component: discovery
 domain: product-management
 summary: Talk to people about the last time it happened, and keep several solutions alive.
 load_when: Deciding what to build, or validating that a problem is real — "should I build this".

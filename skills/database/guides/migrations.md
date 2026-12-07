@@ -1,5 +1,6 @@
 ---
 id: migrations
+component: migrations
 domain: database
 summary: Change a live schema in steps that never lock the table for long.
 load_when: Adding a column, changing a type, backfilling, or renaming anything in production — "I need to change a column without downtime".

@@ -1,5 +1,6 @@
 ---
 id: structure
+component: structure
 domain: paid-ads
 summary: Objective first, then campaign, then ad set, then ad — each level changing one thing.
 load_when: Setting up an account, or an account has accumulated campaigns nobody can explain — "my ad account is a mess".

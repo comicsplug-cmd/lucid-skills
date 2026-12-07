@@ -1,5 +1,6 @@
 ---
 id: budget
+component: budget
 domain: paid-ads
 summary: Allocate to marginal return, pace deliberately, and measure increment not attributed conversions.
 load_when: Setting budgets, pacing spend, or a campaign spends in full but misses its target — "I'm spending money and getting nothing".

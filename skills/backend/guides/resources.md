@@ -1,5 +1,6 @@
 ---
 id: resources
+component: resources
 domain: backend
 summary: Name resources and operations so a client can guess the URL correctly.
 load_when: Designing or reviewing URL paths, method choice, or operation names — "what should I call this URL".

@@ -1,5 +1,6 @@
 ---
 id: context-budget
+component: context-budget
 domain: ai-engineering
 summary: Assemble the context and state its cost, instead of accumulating it and hoping.
 load_when: Quality drops as a thread grows, or cost per request is climbing — "it forgets what we talked about earlier".

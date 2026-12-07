@@ -1,5 +1,6 @@
 ---
 id: technical
+component: technical
 domain: seo
 summary: Crawlable, indexable, and fast enough — in that order, because the later ones do not matter.
 load_when: Pages are not indexed, traffic dropped, or a site migration is being planned — "Google won't index my site".

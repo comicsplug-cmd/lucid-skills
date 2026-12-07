@@ -1,0 +1,10 @@
+id	covers	boundary
+strategy	what to test, at which level, coverage intent, risk	pipeline execution is devops/pipelines
+unit-tests	one behaviour per test, naming, isolation, readability	collaborator substitution is qa-testing/test-doubles
+integration	real dependencies, containers, boundaries, data setup	end-to-end scope is qa-testing/e2e
+test-doubles	mocks, fakes, stubs: which to use and where	integration scope is qa-testing/integration
+flaky	intermittency, ordering, time and concurrency, quarantine	environment instability is devops/pipelines
+e2e	journey coverage, browser matrix, selector strategy, cost	unit and integration split is qa-testing/strategy
+performance-testing	load models, thresholds, soak and spike, interpretation	production monitoring is devops/monitoring
+test-data	fixtures, factories, anonymisation, seeded state	schema is database
+exploratory	chartered sessions, heuristics, bug hunting beyond scripts	scripted coverage is qa-testing/strategy

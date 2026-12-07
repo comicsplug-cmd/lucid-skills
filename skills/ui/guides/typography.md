@@ -1,5 +1,6 @@
 ---
 id: typography
+component: typography
 domain: ui
 summary: A short fixed scale, generous line height, and a line length you can measure.
 load_when: Text looks cramped, uneven, or the interface reads as amateur — "the text looks cramped".

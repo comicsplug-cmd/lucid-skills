@@ -1,5 +1,6 @@
 ---
 id: query-plans
+component: query-plans
 domain: database
 summary: Read the plan before changing the query, and name the slow node.
 load_when: A query is slow, or a query got slower after a deploy — "this query takes ten seconds".

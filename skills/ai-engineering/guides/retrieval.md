@@ -1,5 +1,6 @@
 ---
 id: retrieval
+component: retrieval
 domain: ai-engineering
 summary: Evaluate retrieval before generation, because a missing document is not a prompting problem.
 load_when: Building or debugging RAG, or answers are wrong in ways that look like missing context — "it makes up answers about my documents".

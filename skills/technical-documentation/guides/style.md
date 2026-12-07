@@ -1,5 +1,6 @@
 ---
 id: style
+component: style
 domain: technical-documentation
 summary: Second person, present tense, sentence case, and no adjectives that sell.
 load_when: Writing or editing prose that a developer will read — "this reads badly".

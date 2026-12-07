@@ -1,5 +1,6 @@
 ---
 id: incident-response
+component: incident-response
 domain: devops
 summary: Stabilise first, diagnose second, and write the postmortem without blame.
 load_when: Something is down, degraded, or losing money right now — "the site is down".

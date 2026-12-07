@@ -1,5 +1,6 @@
 ---
 id: n-plus-one
+component: n-plus-one
 domain: database
 summary: Keep the query count constant per request, not proportional to the rows.
 load_when: A page gets slower as the data grows, or a profile shows hundreds of identical queries — "the page gets slower the more rows there are".

@@ -1,5 +1,6 @@
 ---
 id: research
+component: research
 domain: ux
 summary: Ask about the last time it happened, and pick the sample size the method needs.
 load_when: Planning interviews, or deciding how many people to talk to — "how many people do I need to ask".

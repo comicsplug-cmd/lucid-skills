@@ -1,5 +1,6 @@
 ---
 id: targeting
+component: targeting
 domain: paid-ads
 summary: Give the platform a clear signal and enough room to find the people who act.
 load_when: Choosing audiences, or a campaign is not spending and not delivering — "my ads go to the wrong people".

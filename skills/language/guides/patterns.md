@@ -1,5 +1,6 @@
 ---
 id: patterns
+component: patterns
 domain: language
 summary: A pattern is a named solution to a recurring problem, with its cost stated.
 load_when: Rewriting the same sentence for the tenth time, or documenting a repeated writing problem — "I keep fixing the same mistake".

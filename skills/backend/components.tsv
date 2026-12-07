@@ -1,0 +1,14 @@
+id	covers	boundary
+resources	URL paths, method choice, operation naming, resource granularity	schema internals are database
+status-codes	which code an operation returns, handler selection, redirect semantics	error body shape is backend/errors
+errors	error body shape, problem details, validation errors, correlation	logging and traces are backend/observability
+pagination	bounded collections, cursor and offset, stable ordering	index choice is database
+filtering	filtering, sorting, sparse fieldsets, search parameters	full-text relevance is database
+versioning	deprecation, type changes, field removal, endpoint retirement	client migration is out of scope
+idempotency	safe retry, idempotency keys, duplicate suppression	transaction isolation is database
+concurrency	conditional requests, ETag and If-Match, optimistic locking, lost updates	cache freshness is backend/caching
+async-delivery	events, queues, webhooks, outbox, delivery guarantees	consumer business logic is out of scope
+resilience	timeouts, retries, backoff, circuit breaking, bulkheads	client-side retry is web/resilience
+rate-limiting	quotas, 429 semantics, backpressure, fair use across tenants	infrastructure throttling is devops
+caching	HTTP caching, cache keys, freshness, CDN behaviour, invalidation	client cache is web/state
+observability	traces, structured logs, metrics, correlation ids per request	alerting policy is devops/monitoring

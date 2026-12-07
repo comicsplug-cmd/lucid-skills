@@ -335,6 +335,79 @@ def test_check_actually_inspects_the_corpus() -> None:
         failures.append(f"check: inspected {m.group(2)} sources, disk has {sources_on_disk}")
 
 
+def test_every_domain_declares_its_components() -> None:
+    """A domain is a grouping. If it does not say what it groups, no gap in it
+    can be seen — five guides and twenty-five look identical from outside."""
+    for d in sorted(p for p in (ROOT / "skills").iterdir()
+                    if (p / "guides").is_dir() and p.name != "classifier"):
+        f = d / "components.tsv"
+        if not f.is_file():
+            failures.append(f"components: {d.name} has no components.tsv")
+            continue
+        rows = [ln for ln in f.read_text(encoding="utf-8-sig").splitlines()
+                if ln.strip() and not ln.startswith("#")]
+        if len(rows) < 2:
+            failures.append(f"components: {d.name}/components.tsv declares nothing")
+        if rows and rows[0].split("\t")[:3] != ["id", "covers", "boundary"]:
+            failures.append(f"components: {d.name} header is {rows[0]!r}")
+
+
+def test_every_guide_is_filed_under_a_declared_component() -> None:
+    """The filing is what makes coverage provable: a guide outside the declared
+    territory is either misfiled or the territory is incomplete."""
+    sys.path.insert(0, str(ROOT / "tools" / "lucid"))
+    from lucid import parse_frontmatter  # noqa: E402
+
+    for g in sorted((ROOT / "skills").glob("*/guides/*.md")):
+        domain = g.parent.parent.name
+        declared = {ln.split("\t")[0] for ln in
+                    (g.parent.parent / "components.tsv").read_text(encoding="utf-8-sig")
+                    .splitlines()[1:] if ln.strip()} if (g.parent.parent / "components.tsv").is_file() else set()
+        meta, _ = parse_frontmatter(g.read_text(encoding="utf-8-sig"))
+        comp = str(meta.get("component", "")).strip()
+        if not comp:
+            failures.append(f"components: {domain}/{g.stem} names no component")
+        elif declared and comp not in declared:
+            failures.append(f"components: {domain}/{g.stem} files under '{comp}', "
+                            f"which {domain} does not declare")
+
+
+def test_component_filter_narrows_without_leaving_the_domain() -> None:
+    """`--component` is a filter inside a skill that is already loaded, not a
+    route: it must return only that component, and only from that domain."""
+    res = run("search", "state", "-d", "web", "-c", "state", "-n", "5")
+    rows = parse_tsv(res.stdout)
+    if not rows:
+        failures.append("components: filter returned nothing for web/state")
+        return
+    for r in rows:
+        dom = r["id"].split("/")[0]
+        if dom != "web":
+            failures.append(f"components: filter leaked out of web -> {r['id']}")
+    ids = {r["id"].split("#")[0] for r in rows}
+    if "web/state-and-data" not in ids:
+        failures.append(f"components: web/state filter -> {sorted(ids)}")
+
+
+def test_components_command_reports_the_declared_territory() -> None:
+    """The gap list is the point of the whole layer, so the command has to
+    agree with the files: one row per domain, components counted from disk."""
+    rows = parse_tsv(run("components").stdout)
+    if not rows:
+        failures.append("components: command returned nothing")
+        return
+    for r in rows:
+        if not r.get("domain"):
+            continue  # the trailing summary line
+        on_disk = len([ln for ln in (ROOT / "skills" / r["domain"] / "components.tsv")
+                       .read_text(encoding="utf-8-sig").splitlines()[1:] if ln.strip()])
+        if int(r["components"]) != on_disk:
+            failures.append(f"components: {r['domain']} reports {r['components']}, "
+                            f"disk declares {on_disk}")
+        if int(r["covered"]) + int(r["empty"]) != int(r["components"]):
+            failures.append(f"components: {r['domain']} covered + empty != components")
+
+
 def test_domains_command() -> None:
     """The routing table must describe every domain that exists on disk."""
     res = run("domains")
@@ -448,6 +521,10 @@ if __name__ == "__main__":
     test_sweep_removes_orphans()
     test_check_passes()
     test_check_actually_inspects_the_corpus()
+    test_every_domain_declares_its_components()
+    test_every_guide_is_filed_under_a_declared_component()
+    test_component_filter_narrows_without_leaving_the_domain()
+    test_components_command_reports_the_declared_territory()
     test_domains_command()
     test_capability_index_matches_corpus()
     test_every_brief_is_retrievable()
@@ -459,6 +536,6 @@ if __name__ == "__main__":
             print(f"  ✗ {f}")
         sys.exit(1)
     print(f"ok — {len(QUERIES)} retrieval queries, every trigger retrieves its guide, "
-          f"symptom table, routing table, briefs, TSV output, "
+          f"symptom table, component layer, routing table, briefs, TSV output, "
           f"durable index, sweep, budget, sources, frontmatter, lint")
     report_tokens()

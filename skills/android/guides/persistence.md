@@ -1,5 +1,6 @@
 ---
 id: persistence
+component: persistence
 domain: android
 summary: Export the schema, write a migration, and never ship destructive fallback.
 load_when: Adding or changing a table, or a release needs to change stored data — "the data vanishes when I reopen the app".

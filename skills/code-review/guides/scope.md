@@ -1,5 +1,6 @@
 ---
 id: scope
+component: scope
 domain: code-review
 summary: Review the design before the lines, and hold the diff to eight dimensions.
 load_when: Reviewing a change, or unsure what a review is supposed to catch — "what am I supposed to look for".

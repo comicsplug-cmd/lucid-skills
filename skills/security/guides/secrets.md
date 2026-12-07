@@ -1,5 +1,6 @@
 ---
 id: secrets
+component: secrets
 domain: security
 summary: Keep credentials out of logs, history, and client bundles, and rotate when they escape.
 load_when: A service needs a key, token, certificate, or connection string — "where do I put the API key".

@@ -1,5 +1,6 @@
 ---
 id: usability
+component: usability
 domain: ux
 summary: A task, five people, and a severity rating — not a demo and a vote.
 load_when: Evaluating a design, or a test produced findings nobody acted on — "people can't use it".

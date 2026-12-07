@@ -1,5 +1,6 @@
 ---
 id: specs
+component: specs
 domain: product-management
 summary: Specify the boundaries and the open questions, and leave the solution room to breathe.
 load_when: Handing work to a team, or writing a pitch, brief, or ticket — "how do I brief the team".

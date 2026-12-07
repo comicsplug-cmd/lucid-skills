@@ -1,5 +1,6 @@
 ---
 id: positioning
+component: positioning
 domain: marketing
 summary: Start from what customers would do without you, then work forwards.
 load_when: Writing positioning, a homepage headline, or a sales narrative — "why should anyone pick us".

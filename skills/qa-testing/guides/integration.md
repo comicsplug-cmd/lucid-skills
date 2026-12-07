@@ -1,5 +1,6 @@
 ---
 id: integration
+component: integration
 domain: qa-testing
 summary: Test the seam with the real thing on one side, because that is where the assumptions break.
 load_when: Code talks to a database, a queue, an HTTP dependency, or another service — "it works until it hits the database".

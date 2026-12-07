@@ -1,5 +1,6 @@
 ---
 id: reference
+component: reference
 domain: technical-documentation
 summary: Reference is a lookup table, so completeness beats prose and every entry looks the same.
 load_when: Documenting an API, a CLI, a config file, or an error catalogue — "how do I document this API".

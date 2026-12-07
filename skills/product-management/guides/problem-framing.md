@@ -1,5 +1,6 @@
 ---
 id: problem-framing
+component: problem-framing
 domain: product-management
 summary: Write the problem in the customer's words before anyone names a solution.
 load_when: A request arrives as a feature, or a discussion starts from a solution — "the user asked for a button".

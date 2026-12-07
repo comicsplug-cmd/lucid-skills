@@ -1,5 +1,6 @@
 ---
 id: size
+component: size
 domain: code-review
 summary: One self-contained pull request, around 100 lines, split before you start.
 load_when: A pull request is growing, or a review is taking days — "this PR has been open for a week".

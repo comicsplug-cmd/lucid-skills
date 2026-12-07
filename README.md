@@ -17,31 +17,34 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 
 ## Domains
 
-| domain | guides | covers |
-|---|---|---|
-| `backend` | 9 | resources, status codes, errors, pagination, idempotency, versioning, resilience, async delivery, observability |
-| `security` | 6 | threat modelling, authentication, authorization, secrets, input validation, dependency risk |
-| `ui` | 6 | visual hierarchy, typography, colour, layout, components, design systems |
-| `ux` | 5 | research, usability, information architecture, interaction design, journeys |
-| `web` | 5 | rendering strategy, hydration, state and data, accessibility, performance |
-| `copywriting` | 5 | headlines, hooks, calls to action, landing pages, email |
-| `current-affairs` | 5 | sweep, drift, verification, proposals, acceptance |
-| `database` | 6 | schema design, indexing, query plans, transactions, migrations, N+1 |
-| `devops` | 5 | pipelines, containers, rollout, config, incident response |
-| `ai-engineering` | 6 | context budget, structured output, tool design, retrieval, evaluation, agent safety |
-| `analytics` | 5 | measurement plan, event tracking, attribution, reporting, data quality |
-| `android` | 6 | state, recomposition, lifecycle, persistence, background work, platform target |
-| `architecture` | 6 | boundaries, contracts, data ownership, ADR, diagrams, evolution |
-| `code-review` | 5 | what to look for, size, reading a diff, feedback, the author's side |
-| `language` | 5 | register, precision, voice, evaluation, patterns |
-| `marketing` | 5 | positioning, messaging, segmentation, campaign, brand |
-| `product-management` | 6 | problem framing, prioritisation, appetite, discovery, specs, outcomes |
-| `paid-ads` | 5 | structure, targeting, bidding, creative testing, budget pacing |
-| `qa-testing` | 5 | strategy, unit tests, doubles, integration, flaky tests |
-| `seo` | 5 | intent, on-page, technical, keyword clusters, content |
-| `technical-documentation` | 5 | forms, style, reference, structure, maintenance |
-| `technical-research` | 5 | source triage, triangulation, version check, citation, uncertainty |
+| domain | components | with a guide | no guide |
+|---|---|---|---|
+| `ai-engineering` | 12 | 6 | 6 |
+| `analytics` | 8 | 5 | 3 |
+| `android` | 12 | 6 | 6 |
+| `architecture` | 10 | 6 | 4 |
+| `backend` | 13 | 9 | 4 |
+| `code-review` | 7 | 5 | 2 |
+| `copywriting` | 9 | 5 | 4 |
+| `current-affairs` | 5 | 5 | 0 |
+| `database` | 11 | 6 | 5 |
+| `devops` | 9 | 5 | 4 |
+| `language` | 11 | 9 | 2 |
+| `marketing` | 8 | 5 | 3 |
+| `paid-ads` | 8 | 5 | 3 |
+| `product-management` | 9 | 6 | 3 |
+| `qa-testing` | 9 | 5 | 4 |
+| `security` | 11 | 6 | 5 |
+| `seo` | 9 | 5 | 4 |
+| `technical-documentation` | 8 | 5 | 3 |
+| `technical-research` | 7 | 5 | 2 |
+| `ui` | 10 | 6 | 4 |
+| `ux` | 8 | 5 | 3 |
+| `web` | 17 | 5 | 12 |
 
+Every domain declares its territory in `components.tsv`. A component with no guide is a part of
+the domain where the model has no standard, so the guide count follows from the decomposition rather
+than from a target — `lucid components` prints which components are still empty.
 All twenty-two domains are built. `chief-of-staff` became the classifier, and the twelve v1 marketing
 skills became five. Nothing remains on the rebuild list.
 
@@ -132,6 +135,7 @@ skills/
     SYMPTOMS.md         what arrives → the word to search, read on demand
   backend/              one skill per domain
     SKILL.md            trigger + search/retrieve/verify; no knowledge
+    components.tsv      the domain's territory — id, covers, boundary
     sources.tsv         source registry — id, url, title, status, accessed, note
     edges.tsv           how the guides relate — from, to, kind
     guides/
@@ -139,10 +143,44 @@ skills/
       ...
   security/  web/  database/  devops/  ...
 standards/              cited by guides, read on demand
-tools/lucid/            index, search, retrieve, domains, capabilities, list, check, stale
+tools/lucid/            index, search, symptoms, retrieve, domains, capabilities,
+                        components, list, check, stale
 tools/route.py          checks the router index against the install
 index/lucid.db          durable store, updated incrementally
 ```
+
+## A domain is a grouping, and its components are the grouping written down
+
+A domain is the skill. It is a **broad skill of skills** in the sense that it groups a territory, but
+the grouping holds no content itself — the content is the guides.
+
+A **component** is a part of that territory. It is a filing cabinet *inside* the skill: it cannot be
+loaded, triggered, or installed, and the classifier never routes to one. Its only job is to say what
+the domain covers, so that "is this domain complete?" is a query instead of an opinion.
+
+`components.tsv` is one row per component:
+
+```
+id            covers                                                boundary
+idempotency   safe retry, idempotency keys, duplicate suppression    transaction isolation is database
+```
+
+`boundary` is the column that keeps 22 decompositions from colliding — it names where the component
+stops and which domain owns the rest, and the neighbouring domain declares the same edge back.
+
+Every guide names one component, and every component needs at least one guide, because the guide is
+what defines a good outcome for that part of the domain. A component with no guide is a part of the
+domain where the model has no standard and will improvise — so the count of guides a domain should
+have is not a number anybody picks. It is the number of components it covers.
+
+```sh
+lucid components              # every domain: declared, covered, empty, and which are empty
+lucid components web          # one domain: per component, guides and sources
+lucid search "focus trap" -d web -c accessibility
+```
+
+`--component` is a filter, not a route. It narrows the haystack inside a skill that is already
+loaded, so nothing in it can send the model outside the domain it chose.
 
 ## Storage
 
@@ -150,7 +188,7 @@ Two layers, and they are not interchangeable:
 
 | layer | what | why |
 |---|---|---|
-| durable | markdown, `sources.tsv`, `edges.tsv` | diffable, reviewable, mergeable, recoverable |
+| durable | markdown, `components.tsv`, `sources.tsv`, `edges.tsv` | diffable, reviewable, mergeable, recoverable |
 | query | `skills/lucid/index/lucid.db` | BM25 over section-level chunks, sub-millisecond |
 
 The database is **durable, not disposable**. `lucid index` updates it in place — rows are replaced and
@@ -169,11 +207,13 @@ file a model can read directly, and that git still diffs line by line.
 ```sh
 lucid index                 # update the index (incremental)
 lucid search "idempotent create"
+lucid search "focus trap" -d web -c accessibility
 lucid symptoms "it charged my customer twice"
 lucid retrieve backend/idempotency
 lucid retrieve backend/idempotency#conflicts
 lucid list backend
 lucid export backend > corpus.tsv
+lucid components            # declared territory vs guides written
 lucid check                 # lint the corpus
 lucid stale                 # past recheck_by
 ```
@@ -189,6 +229,7 @@ size is stronger than embeddings and cannot go stale.
 ```markdown
 ---
 id: idempotency
+component: idempotency
 domain: backend
 summary: Make a creating request safe to retry without duplicate side effects.
 load_when: A POST or PATCH can be retried by a client, proxy, or queue — "it charged my customer twice".
@@ -206,6 +247,9 @@ recheck_by: 2027-06-06
 
 - **`## Variations` is mandatory.** It says where the guide's own advice stops applying, including a
   `Not applicable:` line. This is what keeps a guide from becoming a funnel.
+- **`component`** must be one of the ids in the domain's `components.tsv`. A guide that fits none of
+  them means the territory is incomplete — add the component rather than filing the guide somewhere
+  it does not belong.
 - **`load_when` carries two registers.** The condition in this corpus's vocabulary, then the words a
   person would actually use, in quotes. The first is what a reader who knows the mechanism
   recognises; the second is the only thing a reader who does not can match on. `lucid check` requires

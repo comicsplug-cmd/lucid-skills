@@ -1,5 +1,6 @@
 ---
 id: event-tracking
+component: event-tracking
 domain: analytics
 summary: Name events as noun_verb, version the schema, and test before shipping.
 load_when: Implementing tracking, or a metric suddenly changes without a product release — "nothing shows up in my dashboard".

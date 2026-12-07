@@ -1,5 +1,6 @@
 ---
 id: schema-design
+component: schema-design
 domain: database
 summary: Put the invariants in the schema, so the application cannot violate them.
 load_when: Designing a table, adding a column, or reviewing a schema that has drifted — "how should I store this".

@@ -1,5 +1,6 @@
 ---
 id: ia
+component: ia
 domain: ux
 summary: Structure follows how people group things, and labels are theirs, not yours.
 load_when: Designing navigation, naming sections, or a menu has grown by accretion — "people can't find the settings".

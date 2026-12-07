@@ -1,5 +1,6 @@
 ---
 id: rendering-strategy
+component: rendering
 domain: web
 summary: Choose where the HTML is produced, from the data's freshness and the reader's patience.
 load_when: Starting a route, or when a page is slow to paint or stale on arrival — "should this be a static page or not".

@@ -1,5 +1,6 @@
 ---
 id: contracts
+component: contracts
 domain: architecture
 summary: Publish what the consumer depends on, and let their tests prove the provider still meets it.
 load_when: Two components talk, and one of them is about to change — "changing one thing breaks the other".

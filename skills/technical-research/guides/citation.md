@@ -1,5 +1,6 @@
 ---
 id: citation
+component: citation
 domain: technical-research
 summary: Cite so the next reader can recheck the claim, not so the page looks sourced.
 load_when: A claim from an external source is being written down — "where did this number come from".

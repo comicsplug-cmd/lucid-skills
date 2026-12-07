@@ -1,5 +1,6 @@
 ---
 id: hooks
+component: hooks
 domain: copywriting
 summary: The first line earns the second; open on the reader's problem, not on your announcement.
 load_when: Writing an opening line, an email first sentence, or a social post — "nobody reads past the first line".

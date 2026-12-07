@@ -1,5 +1,6 @@
 ---
 id: segmentation
+component: segmentation
 domain: marketing
 summary: Segment by what people are trying to do, then check the segment is big enough to matter.
 load_when: Choosing who to target, or a segment definition is not producing decisions — "who is this even for".

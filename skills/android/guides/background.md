@@ -1,5 +1,6 @@
 ---
 id: background
+component: background
 domain: android
 summary: WorkManager for deferrable guaranteed work; nothing else for anything else.
 load_when: Work must run later, survive a reboot, or wait for a network — "it stops working when I close the app".

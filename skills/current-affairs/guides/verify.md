@@ -1,5 +1,6 @@
 ---
 id: verify
+component: verify
 domain: current-affairs
 summary: Verify against the primary artefact, with a date and a confidence you can defend.
 load_when: A specific claim needs rechecking against its source — "is this claim still true".

@@ -1,5 +1,6 @@
 ---
 id: campaign
+component: campaign
 domain: marketing
 summary: A brief with one audience, one message, one measure, and a channel chosen for the job.
 load_when: Planning a launch, a campaign, or a quarter of marketing activity — "we're launching next month".

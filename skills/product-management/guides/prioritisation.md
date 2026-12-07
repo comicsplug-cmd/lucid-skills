@@ -1,5 +1,6 @@
 ---
 id: prioritisation
+component: prioritisation
 domain: product-management
 summary: A score orders the list; it does not make the decision, and pretending otherwise is the failure.
 load_when: Several worthwhile things compete for the same team, or a ranking is being defended — "everything is urgent".

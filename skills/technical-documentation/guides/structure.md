@@ -1,5 +1,6 @@
 ---
 id: structure
+component: structure
 domain: technical-documentation
 summary: Organise by what the reader is trying to do, and make the first five minutes work.
 load_when: Laying out a doc set, or readers cannot find what exists — "nobody can find anything in our docs".

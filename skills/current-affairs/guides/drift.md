@@ -1,5 +1,6 @@
 ---
 id: drift
+component: drift
 domain: current-affairs
 summary: Set the recheck interval from how the source moves, not from a calendar habit.
 load_when: Setting or changing a recheck date, or deciding what to check first — "how often should I check this".

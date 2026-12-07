@@ -1,5 +1,6 @@
 ---
 id: reading
+component: reading
 domain: code-review
 summary: Read for intent, then tests, then the hunks that can break something.
 load_when: Opening a diff, especially a large one — "this diff is 2000 lines".

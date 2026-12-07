@@ -1,5 +1,6 @@
 ---
 id: dependency-risk
+component: dependency-risk
 domain: security
 summary: Know what you ship, and triage by reachability rather than by severity label.
 load_when: Adding a dependency, upgrading one, or triaging an audit report — "npm says there's a vulnerability".

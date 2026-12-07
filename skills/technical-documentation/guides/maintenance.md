@@ -1,5 +1,6 @@
 ---
 id: maintenance
+component: maintenance
 domain: technical-documentation
 summary: Docs go out of date in the same commit as the code, so make the change the trigger.
 load_when: Docs are out of date, wrong, or nobody updates them after a change — "the docs are wrong".

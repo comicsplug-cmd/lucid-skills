@@ -1,0 +1,12 @@
+id	covers	boundary
+threat-modelling	trust boundaries, assets, STRIDE, attack surface	runtime detection is security/security-logging
+authentication	login, MFA, password storage, token issuance, reset flows	session lifetime is security/sessions
+authorization	roles, permissions, object-level checks, multi-tenancy	client-side gating is web/client-security
+sessions	session management, fixation, expiry, revocation, cookie scope	token format is security/authentication
+input-validation	request bodies, headers, files, webhook payloads, allow-lists	output escaping is security/output-encoding
+output-encoding	XSS, contextual escaping, templating, dangerous sinks	input shape is security/input-validation
+headers	CSP, HSTS, frame options, CORS, referrer policy	content sanitisation is security/output-encoding
+secrets	storage, rotation, scoping, leakage paths	key algorithms are security/cryptography
+dependency-risk	supply chain, audit triage, typosquatting, lockfiles	container base images are devops/containers
+cryptography	algorithm choice, key management, hashing vs encryption, randomness	transport configuration is security/headers
+security-logging	audit trails, what to record, detection signals, retention	operational alerts are devops/monitoring

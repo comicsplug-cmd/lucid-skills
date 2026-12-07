@@ -1,5 +1,6 @@
 ---
 id: config
+component: config
 domain: devops
 summary: Keep configuration in the environment, so the same artifact runs anywhere.
 load_when: Adding a setting, an endpoint, a credential, or a per-environment difference — "it works on my machine but not on the server".

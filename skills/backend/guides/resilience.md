@@ -1,5 +1,6 @@
 ---
 id: resilience
+component: resilience
 domain: backend
 summary: Timeouts, retries, and backoff that stop a blip becoming an outage.
 load_when: Calling a dependency, or setting limits on an endpoint others call — "one slow service takes everything down".

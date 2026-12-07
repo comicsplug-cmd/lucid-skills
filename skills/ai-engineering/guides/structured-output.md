@@ -1,5 +1,6 @@
 ---
 id: structured-output
+component: structured-output
 domain: ai-engineering
 summary: Parse against a schema, and know exactly what the schema does not guarantee.
 load_when: You need JSON, a typed object, or a classification out of a model — "I need it to fill in a form".

@@ -1,5 +1,6 @@
 ---
 id: pagination
+component: pagination
 domain: backend
 summary: Bound every collection, with a token the client cannot parse.
 load_when: An endpoint returns a list that can grow — "the list loads forever".

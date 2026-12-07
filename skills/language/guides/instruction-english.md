@@ -1,5 +1,6 @@
 ---
 id: instruction-english
+component: instruction-english
 domain: language
 summary: Write instructions so that one reading is the only reading available.
 load_when: Writing a prompt, a procedure step, or any instruction a model or a technician must execute without asking — "the AI does something different every time".

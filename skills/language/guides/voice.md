@@ -1,5 +1,6 @@
 ---
 id: voice
+component: voice
 domain: language
 summary: Voice is a set of measurable choices, not an adjective on a brand deck.
 load_when: Defining a voice, or a document sounds like it was written by someone else — "it doesn't sound like us".

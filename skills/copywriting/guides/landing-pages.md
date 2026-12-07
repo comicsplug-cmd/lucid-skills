@@ -1,5 +1,6 @@
 ---
 id: landing-pages
+component: landing-pages
 domain: copywriting
 summary: Match the promise that brought the reader, then prove it, then ask once.
 load_when: Building a landing page, or a paid campaign is sending traffic that does not convert — "people visit but nobody signs up".

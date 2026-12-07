@@ -1,5 +1,6 @@
 ---
 id: uncertainty
+component: uncertainty
 domain: technical-research
 summary: UNKNOWN is a finding, and a calibrated one is worth more than a confident guess.
 load_when: The evidence does not settle the question, or the answer is a probability — "I'm not sure this is right".

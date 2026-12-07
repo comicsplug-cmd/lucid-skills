@@ -1,5 +1,6 @@
 ---
 id: containers
+component: containers
 domain: devops
 summary: Build a small image that runs as a non-root user and carries no build tools.
 load_when: Writing a Dockerfile, or an image is large, slow to pull, or flagged by a scanner — "my image is 2GB".

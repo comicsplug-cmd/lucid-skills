@@ -1,5 +1,6 @@
 ---
 id: ambiguity
+component: ambiguity
 domain: language
 summary: Most ambiguity is referential — find what "it", "this", and "the system" point at.
 load_when: A requirement is read two ways, a spec is argued over, or one instruction produces different behaviour on different runs — "they did the opposite of what I meant".

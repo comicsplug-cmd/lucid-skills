@@ -1,5 +1,6 @@
 ---
 id: data-ownership
+component: data-ownership
 domain: architecture
 summary: One writer per fact, and every other reader owns a copy it knows is stale.
 load_when: Two components need the same data, or a service wants to read another's tables — "two parts both want to own the same data".

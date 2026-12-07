@@ -20,6 +20,11 @@ improvising one from training data.
 lucid search "how to position a product" --domain marketing
 ```
 
+`components.tsv` lists what this domain covers, one row per component. Name the component the
+task is in, and pass it with `--component`: a component is a filing cabinet inside this skill, not a
+skill of its own, so the search still runs in the domain you already loaded. `lucid components
+<domain>` prints which components have a guide and which are still empty.
+
 Two to five words, naming the technique rather than the situation. The hits carry the guide in
 the id, so the search routes as well as retrieves.
 

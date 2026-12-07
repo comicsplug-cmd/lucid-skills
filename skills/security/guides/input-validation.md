@@ -1,5 +1,6 @@
 ---
 id: input-validation
+component: input-validation
 domain: security
 summary: Validate at the boundary, encode at the sink, and never build a query by concatenation.
 load_when: Accepting a request body, a header, a file, or a webhook payload — "someone can send us anything".

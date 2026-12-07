@@ -1,5 +1,6 @@
 ---
 id: rollout
+component: rollout
 domain: devops
 summary: Release to a slice, watch one signal, and be able to undo it in seconds.
 load_when: Deploying a change that could fail, or a rollback that took too long — "the deploy broke everything".

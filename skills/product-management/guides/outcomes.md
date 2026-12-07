@@ -1,5 +1,6 @@
 ---
 id: outcomes
+component: outcomes
 domain: product-management
 summary: Decide what counts as success before shipping, so "did the feature work" has an answer.
 load_when: Shipping a feature, or asked whether it worked — "did this feature do anything".

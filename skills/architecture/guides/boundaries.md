@@ -1,5 +1,6 @@
 ---
 id: boundaries
+component: boundaries
 domain: architecture
 summary: Split where the rate of change differs, and prove the seam by replacing one side.
 load_when: Deciding where a module or service ends, or a boundary keeps leaking — "everything is tangled together".

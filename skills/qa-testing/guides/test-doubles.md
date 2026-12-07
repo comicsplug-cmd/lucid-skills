@@ -1,5 +1,6 @@
 ---
 id: test-doubles
+component: test-doubles
 domain: qa-testing
 summary: Prefer a fake that behaves, and treat a mock as a claim about interaction.
 load_when: A test needs a database, a clock, a network call, or a collaborator — "the test needs a real server".

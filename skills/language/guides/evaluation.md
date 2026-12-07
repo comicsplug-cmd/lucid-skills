@@ -1,5 +1,6 @@
 ---
 id: evaluation
+component: evaluation
 domain: language
 summary: Test prose with readers and tasks, not with a style score.
 load_when: Asked whether a document is well written, or a rewrite needs judging — "is this well written".

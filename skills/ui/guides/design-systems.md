@@ -1,5 +1,6 @@
 ---
 id: design-systems
+component: design-systems
 domain: ui
 summary: Tokens are the contract; without them a design system is a folder of screenshots.
 load_when: Starting a design system, or one has drifted from the product — "every page looks different".

@@ -1,0 +1,13 @@
+id	covers	boundary
+agent-safety	tool permissions, untrusted input, irreversible actions, injection	model choice is ai-engineering/model-selection
+context-budget	what to include, ordering, compression, cost per turn	retrieval quality is ai-engineering/retrieval
+evaluation	eval sets, judges, regression, what to measure after a change	output shape is ai-engineering/structured-output
+retrieval	chunking, recall, reranking, grounding, citation	prompt assembly is ai-engineering/context-budget
+structured-output	schemas, strict modes, validation, repair, refusal handling	tool surfaces are ai-engineering/tool-design
+tool-design	tool descriptions, argument shape, error surfaces, MCP	permissions policy is ai-engineering/agent-safety
+model-selection	capability vs cost, context limits, latency, version pinning	prompt design is ai-engineering/context-budget
+guardrails	output filtering, moderation, PII, refusal behaviour	input handling is ai-engineering/agent-safety
+memory	what to persist across turns, retrieval of history, forgetting	context window use is ai-engineering/context-budget
+cost-latency	token accounting, caching, streaming, batching, model tiering	capability limits are ai-engineering/model-selection
+orchestration	multi-agent decomposition, handoffs, loops, termination	single-agent tools are ai-engineering/tool-design
+client-ai	on-device and in-browser models, capability detection, fallback	server inference is ai-engineering/model-selection

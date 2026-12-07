@@ -1,5 +1,6 @@
 ---
 id: source-triage
+component: source-triage
 domain: technical-research
 summary: Judge the source before you read it, laterally, in under a minute.
 load_when: A page, post, or paper is about to be treated as evidence — "is this blog post trustworthy".

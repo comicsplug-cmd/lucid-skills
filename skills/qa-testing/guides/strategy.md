@@ -1,5 +1,6 @@
 ---
 id: strategy
+component: strategy
 domain: qa-testing
 summary: Test where the risk is, and let coverage be a symptom rather than a target.
 load_when: Deciding what to test, or a suite is large and still misses bugs — "what should I even test".

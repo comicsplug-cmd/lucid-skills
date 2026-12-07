@@ -1,5 +1,6 @@
 ---
 id: data-quality
+component: data-quality
 domain: analytics
 summary: Assume the numbers are broken until the collection path has been checked.
 load_when: A metric looks implausible, a series breaks, or before trusting a report — "the numbers look wrong".

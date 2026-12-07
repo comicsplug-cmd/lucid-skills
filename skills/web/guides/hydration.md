@@ -1,5 +1,6 @@
 ---
 id: hydration
+component: hydration
 domain: web
 summary: Make the server's HTML and the client's first render produce the same tree.
 load_when: A console warns about a hydration mismatch, or content flickers on load — "the page flickers when it loads".

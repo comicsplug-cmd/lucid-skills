@@ -1,5 +1,6 @@
 ---
 id: attribution
+component: attribution
 domain: analytics
 summary: Attribution assigns credit; it does not measure cause. Keep the two questions separate.
 load_when: Deciding which channel gets credit, or a dashboard and an experiment disagree — "which ad actually brought the sale".
