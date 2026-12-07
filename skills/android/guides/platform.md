@@ -1,0 +1,69 @@
+---
+id: platform
+domain: android
+summary: The target SDK deadline is annual and silent; read the behaviour changes, not just the number.
+load_when: Raising targetSdk, preparing a release, or a Play submission is blocked.
+sources: [target-sdk]
+verified: 2026-12-07
+recheck_by: 2027-03-07
+---
+
+## What good looks like
+
+`targetSdk` is raised on a schedule rather than when Play blocks the upload, and the release notes list
+the behaviour changes between the old and new level. Permissions and background restrictions are
+checked against current rules, not the tutorial you followed.
+
+## How to
+
+1. **Know the current requirement.** As of 2026-08-31, new apps and updates must target Android 16
+   (API 36) or higher; an extension to 2026-11-01 can be requested in Play Console. Wear OS and
+   Automotive require 35, Android TV and XR require 34.
+2. **Know the second rule.** Existing apps must target API 35 or higher to stay available to new users
+   on devices running a newer OS. Below that, the app is only visible on older devices — a drop in
+   installs with no crash to point at.
+3. **Read the behaviour changes between your old level and the new one.** Each level changes defaults
+   for background execution, storage, permissions and implicit intents. `targetSdk` is a compatibility
+   switch: the same code behaves differently at a different number.
+4. **Raise it early in a cycle, not at the deadline.** A `targetSdk` bump is a behaviour change release;
+   it deserves a test pass, and the deadline is not the time to discover a background restriction.
+5. **Test on the newest platform, keep supporting the oldest.** `minSdk` and `targetSdk` answer
+   different questions; a high target does not mean dropping old devices.
+6. **Check permissions against the current model.** Runtime permissions, approximate location, and
+   notification permission are all conditional on the level you target, so a permission that works
+   today can silently stop being granted.
+
+## Worked example
+
+```
+Situation  release blocked: "must target API 36".
+Naive      bump targetSdk to 36, upload, ship.
+
+What changed between 35 and 36 that applies:
+- foreground service types now required and checked at start
+- implicit-intent restrictions affect a share flow
+- notification permission behaviour differs on a fresh install
+
+Result     one crash on a background sync start, one broken share,
+           both reproducible only on a device at the new level.
+```
+
+The bump was one line; the release notes were the work.
+
+## Variations
+
+- **Library dependencies** — a dependency can raise its own minimum target, forcing yours. Check the
+  merged manifest, not the app module.
+- **Enterprise and sideloaded apps** — Play's deadline does not apply, but the behaviour changes do:
+  the compatibility switches are in the platform, not the store.
+- **Android 17 (API 37)** — the next level, with its own behaviour changes. Track the preview
+  notes; do not adopt early.
+- **Foldables, TV, XR, Auto** — each has its own target requirement and behaviour changes. The phone
+  answer is not the answer.
+
+## Signals you got it wrong
+
+- `targetSdk` was raised in the same release as the deadline, with no test pass.
+- A crash that only reproduces on the newest OS version.
+- Install numbers dropped with no crash and no review change.
+- A permission check written against a level you no longer target.

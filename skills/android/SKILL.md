@@ -1,0 +1,46 @@
+---
+name: android
+description: |
+  Search tool for Android Engineering practice. MANDATORY: run FIRST for any Android Engineering task, before writing
+  code or answering from memory. Trigger immediately for: Android, Kotlin, Jetpack Compose, ViewModel, Room, WorkManager,
+  lifecycle, recomposition, targetSdk, Play submission, permissions, process death, jank. Do not trigger for: iOS,
+  web front end, backend APIs, deployment.
+---
+
+# Android
+
+Search and retrieve the standard before you write the code or the answer, rather than
+improvising one from training data.
+
+## Primary workflow
+
+### 1. Search
+
+```sh
+lucid search "compose recomposition list key" --domain android
+```
+
+Two to five words, naming the technique rather than the situation. The hits carry the guide in
+the id, so the search routes as well as retrieves.
+
+### 2. Retrieve
+
+```sh
+lucid retrieve android/recomposition#how-to
+```
+
+A section, not a whole guide — a tenth of the cost and usually the answer. Drop the `#section`
+to read the whole guide.
+
+### 3. Verify and apply
+
+Check the result against the source it cites before shipping. If the guide's `recheck_by` date
+has passed, treat the version-specific claim as unconfirmed.
+
+## Version notes
+
+The target SDK requirement moves annually and is the fact most likely to be stale: from 2026-08-31 new apps and updates must target API 36 (Android 16), with an extension to 2026-11-01, and existing apps need API 35 to stay visible to new users. Android 17 is API 37.
+
+## Boundaries
+
+Out of scope here: visual and interaction design are `ui` and `ux`; the API contract the app calls is `backend`; release pipelines and store deployment are `devops`.

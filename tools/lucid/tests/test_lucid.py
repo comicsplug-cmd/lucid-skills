@@ -91,6 +91,12 @@ QUERIES = [
     ("how many user interviews before deciding", "product-management/discovery"),
     ("what goes in a spec", "product-management/specs"),
     ("how do we know the feature worked", "product-management/outcomes"),
+    ("where should compose state live", "android/state"),
+    ("compose list recomposes while scrolling", "android/recomposition"),
+    ("state lost after process death", "android/lifecycle"),
+    ("room migration test old schema", "android/persistence"),
+    ("workmanager retry with network constraint", "android/background"),
+    ("play store target sdk requirement", "android/platform"),
 ]
 
 failures: list[str] = []

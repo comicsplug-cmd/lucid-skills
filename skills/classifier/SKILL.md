@@ -18,6 +18,7 @@ Each is its own skill. Pick by the capability the task needs, not by the technol
 | domain | capabilities |
 |---|---|
 | `ai-engineering` | agent safety, context budget, evaluation, retrieval, structured output, tool design |
+| `android` | background work, lifecycle, persistence, platform target, recomposition, state |
 | `architecture` | adr, boundaries, contracts, data ownership, diagrams, evolution |
 | `backend` | async delivery, errors, idempotency, observability, pagination, resilience, resources, status codes, versioning |
 | `code-review` | author, feedback, reading, scope, size |
