@@ -535,33 +535,37 @@ def check() -> int:
     errors: list[str] = []
     warnings: list[str] = []
     required = ("id", "summary", "load_when", "verified", "recheck_by")
+    checked = 0
 
-    for guide_path in sorted((ROOT / "domains").glob("*/guides/*.md")):
-        rel = rel(guide_path)
+    for guide_path in sorted(SKILLS.glob("*/guides/*.md")):
+        checked += 1
+        where = rel(guide_path)
         meta, body = parse_frontmatter(guide_path.read_text(encoding="utf-8-sig"))
         for key in required:
             if not meta.get(key):
-                errors.append(f"{rel}: missing frontmatter '{key}'")
+                errors.append(f"{where}: missing frontmatter '{key}'")
         if not meta.get("sources"):
-            errors.append(f"{rel}: no sources")
+            errors.append(f"{where}: no sources")
         tokens = count_tokens(body)
         if tokens > BUDGET:
-            errors.append(f"{rel}: {tokens}t exceeds budget {BUDGET}t")
+            errors.append(f"{where}: {tokens}t exceeds budget {BUDGET}t")
         if "## How to" not in body:
-            errors.append(f"{rel}: no '## How to' section")
+            errors.append(f"{where}: no '## How to' section")
         if "## Variations" not in body:
-            errors.append(f"{rel}: no '## Variations' section (guidance must say where it stops applying)")
+            errors.append(f"{where}: no '## Variations' section (guidance must say where it stops applying)")
         # A backticked standards/docs path must resolve. v1 ranked every skill
         # below a document that had been deleted; this is the check for that.
         for ref in re.findall(r"`((?:standards|docs|templates)/[^`]+\.md)`", body):
             if not (ROOT / ref).is_file():
-                errors.append(f"{rel}: cites missing file '{ref}'")
+                errors.append(f"{where}: cites missing file '{ref}'")
         for i, line in enumerate(strip_quoted(body).splitlines(), start=1):
             for m in PROHIBITION.finditer(line):
-                warnings.append(f"{rel}:{i}: '{m.group(1)}' — state the technique, not the ban")
+                warnings.append(f"{where}:{i}: '{m.group(1)}' — state the technique, not the ban")
 
-    for src_path in sorted((ROOT / "domains").glob("*/sources.tsv")):
+    sources = 0
+    for src_path in sorted(SKILLS.glob("*/sources.tsv")):
         for s in read_tsv(src_path):
+            sources += 1
             for key in ("id", "url", "status", "accessed"):
                 if not s.get(key):
                     errors.append(f"{rel(src_path)}: source "
@@ -575,7 +579,11 @@ def check() -> int:
     for e in errors:
         print(f"error {e}")
     if not errors:
-        print(f"ok — {len(warnings)} warnings, 0 errors")
+        # The counts are printed so a caller can prove the checks ran. An
+        # earlier layout change left check scanning a directory that no
+        # longer existed, and it reported clean for two domains.
+        print(f"ok — {len(warnings)} warnings, 0 errors "
+              f"({checked} guides, {sources} sources checked)")
     return 1 if errors else 0
 
 

@@ -23,6 +23,7 @@ Each is its own skill. Pick by the capability the task needs, not by the technol
 | `code-review` | author, feedback, reading, scope, size |
 | `database` | indexing, migrations, n plus one, query plans, schema design, transactions |
 | `devops` | config, containers, incident response, pipelines, rollout |
+| `product-management` | appetite, discovery, outcomes, prioritisation, problem framing, specs |
 | `qa-testing` | flaky, integration, strategy, test doubles, unit tests |
 | `security` | authentication, authorization, dependency risk, input validation, secrets, threat modelling |
 | `technical-documentation` | forms, maintenance, reference, structure, style |
@@ -42,6 +43,7 @@ Each is its own skill. Pick by the capability the task needs, not by the technol
 | `chrome-extensions` | a Manifest V3 extension |
 | `mcp-builder` | an MCP server |
 | `impeccable` | a web UI where visual quality is the point |
+| `unslop` | an existing UI that looks AI-generated, to redesign it |
 | `forma` | 3D polyhedral models |
 | `github-cli` | GitHub through `gh` |
 | `gog` | Gmail, Calendar, Drive, Sheets, Docs |

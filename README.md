@@ -27,13 +27,14 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `ai-engineering` | 6 | context budget, structured output, tool design, retrieval, evaluation, agent safety |
 | `architecture` | 6 | boundaries, contracts, data ownership, ADR, diagrams, evolution |
 | `code-review` | 5 | what to look for, size, reading a diff, feedback, the author's side |
+| `product-management` | 6 | problem framing, prioritisation, appetite, discovery, specs, outcomes |
 | `qa-testing` | 5 | strategy, unit tests, doubles, integration, flaky tests |
 | `technical-documentation` | 5 | forms, style, reference, structure, maintenance |
 | `technical-research` | 5 | source triage, triangulation, version check, citation, uncertainty |
 
-Eleven domains built. The remaining ones from v1 (`android`, `product-management`, `language`,
-`current-affairs`, `ui`, `ux`, and the twelve-domain marketing family) are rebuilt to this format one
-at a time, ordered by how fast their sources drift.
+Twelve domains built. The remaining ones from v1 (`android`, `language`, `current-affairs`, `ui`,
+`ux`, and the twelve-domain marketing family) are rebuilt to this format one at a time, ordered by how
+fast their sources drift.
 
 `chief-of-staff` is not rebuilt as a domain. In v1 it was orchestration — a router that read the request
 and forwarded to another skill — and it carried no knowledge. What it was trying to do is now done once,

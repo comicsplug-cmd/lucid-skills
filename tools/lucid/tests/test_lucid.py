@@ -8,6 +8,7 @@ reached is indistinguishable from no corpus.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -84,6 +85,12 @@ QUERIES = [
     ("is this version still current", "technical-research/version-check"),
     ("how to cite a commit", "technical-research/citation"),
     ("answer is unknown how confident", "technical-research/uncertainty"),
+    ("feature request is really a solution", "product-management/problem-framing"),
+    ("how to prioritise competing work", "product-management/prioritisation"),
+    ("fixed time variable scope", "product-management/appetite"),
+    ("how many user interviews before deciding", "product-management/discovery"),
+    ("what goes in a spec", "product-management/specs"),
+    ("how do we know the feature worked", "product-management/outcomes"),
 ]
 
 failures: list[str] = []
@@ -181,6 +188,29 @@ def test_check_passes() -> None:
     res = run("check")
     if res.returncode != 0:
         failures.append(f"check: exit {res.returncode}\n{res.stdout}{res.stderr}")
+
+
+def test_check_actually_inspects_the_corpus() -> None:
+    """A lint that scans nothing reports clean.
+
+    An earlier layout change left `check` globbing a directory that no longer
+    existed, so budget, frontmatter and sources went unvalidated while the
+    command still printed ok. The counts are now in its output for this test.
+    """
+    res = run("check")
+    m = re.search(r"\((\d+) guides, (\d+) sources checked\)", res.stdout)
+    if not m:
+        failures.append("check: output does not report what it inspected")
+        return
+    guides_on_disk = len(list((ROOT / "skills").glob("*/guides/*.md")))
+    # Each sources.tsv is one header row plus one row per source.
+    sources_on_disk = sum(
+        max(len(f.read_text(encoding="utf-8-sig").strip().splitlines()) - 1, 0)
+        for f in (ROOT / "skills").glob("*/sources.tsv"))
+    if int(m.group(1)) != guides_on_disk:
+        failures.append(f"check: inspected {m.group(1)} guides, disk has {guides_on_disk}")
+    if int(m.group(2)) != sources_on_disk:
+        failures.append(f"check: inspected {m.group(2)} sources, disk has {sources_on_disk}")
 
 
 def test_domains_command() -> None:
@@ -293,6 +323,7 @@ if __name__ == "__main__":
     test_index_is_incremental()
     test_sweep_removes_orphans()
     test_check_passes()
+    test_check_actually_inspects_the_corpus()
     test_domains_command()
     test_capability_index_matches_corpus()
     test_every_brief_is_retrievable()
