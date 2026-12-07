@@ -556,7 +556,10 @@ def check() -> int:
         # A backticked standards/docs path must resolve. v1 ranked every skill
         # below a document that had been deleted; this is the check for that.
         for ref in re.findall(r"`((?:standards|docs|templates)/[^`]+\.md)`", body):
-            if not (ROOT / ref).is_file():
+            # A checkout keeps standards/ beside skills/; an installed CLI keeps
+            # it beside the tool. Accept either, so the same corpus validates in
+            # both layouts rather than only where it was written.
+            if not any((base / ref).is_file() for base in (ROOT, SKILLS.parent)):
                 errors.append(f"{where}: cites missing file '{ref}'")
         for i, line in enumerate(strip_quoted(body).splitlines(), start=1):
             for m in PROHIBITION.finditer(line):
