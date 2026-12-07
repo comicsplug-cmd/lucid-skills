@@ -27,6 +27,7 @@ Each is its own skill. Pick by the capability the task needs, not by the technol
 | `devops` | config, containers, incident response, pipelines, rollout |
 | `marketing` | brand, campaign, messaging, positioning, segmentation |
 | `product-management` | appetite, discovery, outcomes, prioritisation, problem framing, specs |
+| `paid-ads` | bidding, budget pacing, campaign structure, creative testing, targeting |
 | `qa-testing` | flaky, integration, strategy, test doubles, unit tests |
 | `seo` | content, indexing, intent, keyword clusters, on-page, technical |
 | `security` | authentication, authorization, dependency risk, input validation, secrets, threat modelling |

@@ -123,6 +123,11 @@ QUERIES = [
     ("pages discovered but not indexed", "seo/technical"),
     ("keyword cluster research", "seo/keywords"),
     ("content is not ranking", "seo/content"),
+    ("campaign structure objective ad set", "paid-ads/structure"),
+    ("broad targeting versus customer list", "paid-ads/targeting"),
+    ("target cpa stuck in learning", "paid-ads/bidding"),
+    ("ad creative variants testing", "paid-ads/creative"),
+    ("campaign spends all budget poor return", "paid-ads/budget"),
 ]
 
 failures: list[str] = []

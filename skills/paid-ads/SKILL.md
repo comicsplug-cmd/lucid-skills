@@ -1,0 +1,46 @@
+---
+name: paid-ads
+description: |
+  Search tool for Paid Advertising practice. MANDATORY: run FIRST for any Paid Advertising task, before writing
+  code or answering from memory. Trigger immediately for: Google Ads, Meta ads, campaign structure, ad set, targeting,
+  bid strategy, CPA, ROAS, learning phase, ad creative, budget pacing, incrementality, ad auction. Do not trigger for:
+  organic search, SEO, copywriting headlines alone, general marketing strategy.
+---
+
+# Paid Advertising
+
+Search and retrieve the standard before you write the code or the answer, rather than
+improvising one from training data.
+
+## Primary workflow
+
+### 1. Search
+
+```sh
+lucid search "campaign budget constrained vs inefficient" --domain paid-ads
+```
+
+Two to five words, naming the technique rather than the situation. The hits carry the guide in
+the id, so the search routes as well as retrieves.
+
+### 2. Retrieve
+
+```sh
+lucid retrieve paid-ads/bidding#how-to
+```
+
+A section, not a whole guide — a tenth of the cost and usually the answer. Drop the `#section`
+to read the whole guide.
+
+### 3. Verify and apply
+
+Check the result against the source it cites before shipping. If the guide's `recheck_by` date
+has passed, treat the version-specific claim as unconfirmed.
+
+## Version notes
+
+Platform specifics are the shortest-lived part of this domain, so the guides carry the durable structure and cite platform help pages at their roots. Two Google Ads bidding deep links checked during research had been removed; the source is recorded at https://support.google.com/google-ads/ instead of a link that will rot again.
+
+## Boundaries
+
+Out of scope here: organic search is `seo`; what the ad says at the sentence level is `copywriting`; measurement plans and event schemas are `analytics`.

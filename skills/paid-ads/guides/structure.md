@@ -1,0 +1,64 @@
+---
+id: structure
+domain: paid-ads
+summary: Objective first, then campaign, then ad set, then ad — each level changing one thing.
+load_when: Setting up an account, or an account has accumulated campaigns nobody can explain.
+sources: [google-ads, meta-ads]
+verified: 2026-12-07
+recheck_by: 2027-06-07
+---
+
+## What good looks like
+
+Every campaign has one objective and one budget decision it answers, every ad set changes exactly one
+targeting or bidding variable, and an outsider can say what each level is testing in a sentence.
+
+## How to
+
+1. **Choose the objective before the channel.** Both platforms structure the account around the outcome:
+   Meta lists sales, leads, engagement, traffic, awareness and app promotion. Optimising for traffic and
+   wanting sales is a structural error that no amount of creative can fix.
+2. **One job per campaign.** Split by objective, geography with different economics, or budget strategy —
+   not by product category unless the economics differ.
+3. **One variable per ad set.** If the audience and the bid strategy and the creative all change, a win
+   teaches you nothing.
+4. **Turn off the old before turning on the new.** Parallel campaigns for the same audience bid against
+   each other and split the conversion signal.
+5. **Name for the hypothesis.** `2026-Q1 | Sales | US | broad-create-v2` is a name that explains the
+   test. `Campaign 7` is a name that explains nothing in six weeks.
+6. **Audit the account on a schedule.** Accounts accrete experiments. An annual pass that archives
+   everything with no spend or no learning is worth more than a new feature.
+
+## Worked example
+
+```
+Objective    sales
+Campaign     US | sales | tROAS 2.5
+  Ad set A   broad audience, Advantage+ placements
+  Ad set B   customer list, same placements
+  Ads        three creatives, identical in both sets
+
+What is tested: audience only. Creative is held constant so the
+audience result is clean. Three creatives run in both sets, so the
+creative result is also clean across a fair comparison.
+```
+
+The structure encodes the experiment. A report can answer both questions without decomposition.
+
+## Variations
+
+- **Small budgets** — one campaign, one ad set, several creatives. Splitting a small budget into four
+  cells starves all of them of signal.
+- **Multi-market** — split only where price, currency, or delivery cost differ. A country split with
+  identical economics wastes the learning.
+- **Brand vs non-brand search** — separate them. Brand absorbs demand the campaign did not create and
+  flatters the numbers.
+- **Full-funnel accounts** — keep prospecting and retargeting in separate campaigns with separate
+  measurement; the retargeting conversion was often already won.
+
+## Signals you got it wrong
+
+- Two campaigns compete for the same audience and the same creative.
+- Nobody can say what an ad set is testing.
+- The objective is traffic and the report celebrates revenue.
+- Spend is spread evenly across campaigns regardless of return.

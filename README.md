@@ -33,12 +33,13 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `code-review` | 5 | what to look for, size, reading a diff, feedback, the author's side |
 | `marketing` | 5 | positioning, messaging, segmentation, campaign, brand |
 | `product-management` | 6 | problem framing, prioritisation, appetite, discovery, specs, outcomes |
+| `paid-ads` | 5 | structure, targeting, bidding, creative testing, budget pacing |
 | `qa-testing` | 5 | strategy, unit tests, doubles, integration, flaky tests |
 | `seo` | 5 | intent, on-page, technical, keyword clusters, content |
 | `technical-documentation` | 5 | forms, style, reference, structure, maintenance |
 | `technical-research` | 5 | source triage, triangulation, version check, citation, uncertainty |
 
-Eighteen domains built. Remaining: `paid-ads`, `analytics`, `language`, and `current-affairs`.
+Nineteen domains built. Remaining: `analytics`, `language`, and `current-affairs`.
 
 `chief-of-staff` is not rebuilt as a domain. In v1 it was orchestration — a router that read the request
 and forwarded to another skill — and it carried no knowledge. What it was trying to do is now done once,
