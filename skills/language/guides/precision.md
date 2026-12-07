@@ -2,7 +2,7 @@
 id: precision
 domain: language
 summary: One word, one meaning; vague qualifiers are the main source of expensive misunderstanding.
-load_when: A sentence can be read two ways, or a requirement keeps being reinterpreted.
+load_when: A sentence can be read two ways, or a requirement keeps being reinterpreted — "people keep misreading this".
 sources: [strunk, plainlanguage]
 verified: 2026-12-07
 recheck_by: 2028-12-07

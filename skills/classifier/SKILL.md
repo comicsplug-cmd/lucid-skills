@@ -27,12 +27,12 @@ Each is its own skill. Rank by the capability the task needs, not by the technol
 | `current-affairs` | acceptance, drift, proposals, recheck sweeps, source verification |
 | `database` | indexing, migrations, n plus one, query plans, schema design, transactions |
 | `devops` | config, containers, incident response, pipelines, rollout |
-| `language` | evaluation, patterns, precision, register, voice |
+| `language` | ambiguity, controlled language, evaluation, patterns, precision, prompt structure, register, requirement wording, voice |
 | `marketing` | brand, campaign, messaging, positioning, segmentation |
 | `paid-ads` | bidding, budget pacing, campaign structure, creative testing, targeting |
 | `product-management` | appetite, discovery, outcomes, prioritisation, problem framing, specs |
 | `qa-testing` | flaky, integration, strategy, test doubles, unit tests |
-| `seo` | content, indexing, intent, keyword clusters, on-page, technical |
+| `seo` | content, intent, keyword clusters, on-page, technical |
 | `security` | authentication, authorization, dependency risk, input validation, secrets, threat modelling |
 | `technical-documentation` | forms, maintenance, reference, structure, style |
 | `technical-research` | citation, source triage, triangulation, uncertainty, version check |

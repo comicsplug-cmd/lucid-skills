@@ -2,7 +2,7 @@
 id: evaluation
 domain: language
 summary: Test prose with readers and tasks, not with a style score.
-load_when: Asked whether a document is well written, or a rewrite needs judging.
+load_when: Asked whether a document is well written, or a rewrite needs judging — "is this well written".
 sources: [plainlanguage, purdue-owl]
 verified: 2026-12-07
 recheck_by: 2028-12-07

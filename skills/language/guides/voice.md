@@ -2,7 +2,7 @@
 id: voice
 domain: language
 summary: Voice is a set of measurable choices, not an adjective on a brand deck.
-load_when: Defining a voice, or a document sounds like it was written by someone else.
+load_when: Defining a voice, or a document sounds like it was written by someone else — "it doesn't sound like us".
 sources: [google-style, strunk]
 verified: 2026-12-07
 recheck_by: 2028-12-07

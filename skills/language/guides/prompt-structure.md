@@ -1,0 +1,81 @@
+---
+id: prompt-structure
+domain: language
+summary: A prompt is a contract — role, task, constraints, output shape, and one example beat any number of adjectives.
+load_when: Writing or repairing a system prompt, a task instruction, or a reusable prompt template — "how do I write a good prompt".
+sources: [anthropic-prompting, plainlanguage, asd-ste100]
+verified: 2026-12-07
+recheck_by: 2027-06-07
+---
+
+## What good looks like
+
+The prompt states who is acting, what to produce, what constrains it, and what the output looks like.
+Two runs on the same input produce the same shape of answer, and swapping the model changes quality
+rather than the contract.
+
+## How to
+
+Order the blocks; each answers one question.
+
+```
+role         who is answering, and for whom
+task         the one thing to produce
+context      the material to work from, delimited
+constraints  the rules that decide success
+output       the exact shape: field list or schema
+examples     one per rule that is easy to get wrong
+```
+
+1. **Put the task in one sentence.** If it needs two, you have two prompts and the model will average
+   them.
+2. **Delimit the context.** A fenced block or an XML tag separates instructions from material;
+   without a boundary the model treats quoted content as instructions.
+3. **Write constraints as checkable statements.** "Answer in at most 120 words" can be verified; "be
+   concise" cannot.
+4. **Specify the output shape before the examples.** A schema plus one filled instance removes most
+   format drift.
+5. **Give one example per rule that is easy to get wrong.** Examples teach the boundary; a pile of
+   examples teaches the average.
+6. **Place the decisive constraint last.** Long prompts lose their middle, so the first and last
+   blocks carry the most weight.
+7. **Test with a hostile input.** An empty field, a contradictory instruction, an injection string.
+   The failure tells you which constraint was doing the work.
+
+## Worked example
+
+```
+Weak
+  "Summarise these support tickets and be helpful and
+   accurate. Keep it short."
+
+Usable
+  Role: support operations analyst.
+  Task: summarise each ticket for a weekly review.
+  Context: <tickets> … </tickets>
+  Constraints: one sentence per ticket; name the product
+    area; state whether it is resolved.
+  Output: JSON array of {id, area, resolved, summary}.
+  Example: {"id":"T-118","area":"billing","resolved":false,
+            "summary":"Refund requested after a duplicate charge."}
+```
+
+The weak version is three adjectives and no contract. The usable version can be diffed between runs.
+
+## Variations
+
+- **Extraction** — lead with the schema. The material is the variable; the shape is the contract.
+- **Classification** — give the label set, a tie-break rule, and one example per genuinely ambiguous
+  pair.
+- **Agent and tool prompts** — add when to call a tool, when to stop, and what to do when a tool
+  fails. Those three decide behaviour more than tone does.
+- **Not applicable**: brainstorming and divergent ideation, where a tight contract suppresses the
+  variance that was the point.
+
+## Signals you got it wrong
+
+- The output format changes between runs.
+- The model asks a clarifying question you thought you had answered.
+- The prompt is mostly sentences that begin with a ban.
+- Adding an example fixes it and deleting a paragraph does not — the prose was not carrying the
+  contract.

@@ -2,7 +2,7 @@
 id: register
 domain: language
 summary: Choose the level of formality deliberately, then hold it across the whole document.
-load_when: Editing a piece that sounds wrong but you cannot say why.
+load_when: Editing a piece that sounds wrong but you cannot say why — "this sounds off and I can't say why".
 sources: [plainlanguage, google-style]
 verified: 2026-12-07
 recheck_by: 2028-12-07
