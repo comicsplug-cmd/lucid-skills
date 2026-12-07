@@ -133,6 +133,11 @@ QUERIES = [
     ("attribution versus incrementality", "analytics/attribution"),
     ("how to design a dashboard", "analytics/reporting"),
     ("metric changed with no release", "analytics/data-quality"),
+    ("register formality of this document", "language/register"),
+    ("remove vague qualifiers", "language/precision"),
+    ("define a voice guide", "language/voice"),
+    ("test prose with readers", "language/evaluation"),
+    ("recurring writing problems patterns", "language/patterns"),
 ]
 
 failures: list[str] = []

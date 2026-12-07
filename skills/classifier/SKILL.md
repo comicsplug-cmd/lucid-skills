@@ -26,6 +26,7 @@ Each is its own skill. Pick by the capability the task needs, not by the technol
 | `copywriting` | calls to action, email, headlines, hooks, landing pages |
 | `database` | indexing, migrations, n plus one, query plans, schema design, transactions |
 | `devops` | config, containers, incident response, pipelines, rollout |
+| `language` | evaluation, patterns, precision, register, voice |
 | `marketing` | brand, campaign, messaging, positioning, segmentation |
 | `product-management` | appetite, discovery, outcomes, prioritisation, problem framing, specs |
 | `paid-ads` | bidding, budget pacing, campaign structure, creative testing, targeting |

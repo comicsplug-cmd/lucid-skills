@@ -1,0 +1,64 @@
+---
+id: evaluation
+domain: language
+summary: Test prose with readers and tasks, not with a style score.
+load_when: Asked whether a document is well written, or a rewrite needs judging.
+sources: [plainlanguage]
+verified: 2026-12-07
+recheck_by: 2028-12-07
+---
+
+## What good looks like
+
+Quality is assessed by whether a reader can do the task or answer the question after reading, with a
+small number of named failure modes. A checklist is used to find problems, not to produce a score.
+
+## How to
+
+1. **Define the task first.** "After reading this, can you renew a certificate without help?" A test
+   without a task measures preference, which varies with the reviewer's mood.
+2. **Use three readers and a real task.** The same method as usability testing works for prose: a few
+   readers surface most of the comprehension failures, and more readers mostly repeat them.
+3. **Ask them to show, not say.** "Show me where you'd click" beats "was that clear". Self-reported
+   clarity is unreliable; a wrong action is observable.
+4. **Separate four failure modes.** Wrong word (they do not know the term), missing fact (they need
+   information that is not there), wrong order (they need step three before step one), and too much
+   (they cannot find the relevant sentence). Each has a different fix.
+5. **Use readability scores as a smoke alarm, not a verdict.** A high score can flag dense prose; it
+   cannot tell you whether the explanation is correct or whether the term is familiar to this audience.
+6. **Re-test after a rewrite on the same task.** Otherwise you are measuring a different thing and
+   calling it improvement.
+
+## Worked example
+
+```
+Document  certificate renewal runbook
+Task      renew a certificate in staging
+
+Before   4 of 5 readers found the command; 2 ran it in production.
+Failures  missing: no warning about the environment flag
+          order: the flag is explained after the command
+          wrong word: "profile" used for "environment"
+
+After    5 of 5 renewed in staging, 0 in production.
+Evidence same task, same five-reader method, one week later.
+```
+
+A style checker would have passed both versions. The task test found the error that mattered.
+
+## Variations
+
+- **Short text** — a headline or error message can be tested by asking people to paraphrase it. If two
+   paraphrases disagree, the text is ambiguous.
+- **Translated text** — test in the target language. A sentence that survives translation intact usually
+   has fewer idioms and qualifiers.
+- **Regulated copy** — legal review is a separate gate, not a substitute for comprehension testing. A
+   compliant sentence nobody understands fails both.
+- **Code comments** — the test is whether a reader can change the code safely without asking the author.
+
+## Signals you got it wrong
+
+- The review produced adjectives rather than observed failures.
+- The score improved and the task still failed.
+- Different reviewers disagree with no shared definition of quality.
+- The rewrite was tested on a different question.

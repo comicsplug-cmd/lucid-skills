@@ -32,6 +32,7 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `android` | 6 | state, recomposition, lifecycle, persistence, background work, platform target |
 | `architecture` | 6 | boundaries, contracts, data ownership, ADR, diagrams, evolution |
 | `code-review` | 5 | what to look for, size, reading a diff, feedback, the author's side |
+| `language` | 5 | register, precision, voice, evaluation, patterns |
 | `marketing` | 5 | positioning, messaging, segmentation, campaign, brand |
 | `product-management` | 6 | problem framing, prioritisation, appetite, discovery, specs, outcomes |
 | `paid-ads` | 5 | structure, targeting, bidding, creative testing, budget pacing |
@@ -40,11 +41,16 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `technical-documentation` | 5 | forms, style, reference, structure, maintenance |
 | `technical-research` | 5 | source triage, triangulation, version check, citation, uncertainty |
 
-Twenty domains built. Remaining: `language` and `current-affairs`.
+Twenty-one domains built. Remaining: `current-affairs`.
 
 `chief-of-staff` is not rebuilt as a domain. In v1 it was orchestration — a router that read the request
 and forwarded to another skill — and it carried no knowledge. What it was trying to do is now done once,
 at the package level, by `skills/classifier`.
+
+v1's `language-engineering` covered choosing a programming language and toolchains. This `language`
+domain follows the writing-quality brief instead — register, precision, voice, evaluation, patterns —
+which is what the target structure specified. The engineering half is already distributed across the
+engineering domains, so carrying it here would duplicate it.
 
 The marketing family is rebuilt as **five** domains — `marketing`, `copywriting`, `seo`, `paid-ads`,
 `analytics` — not the twelve v1 shipped. v1's split followed team boundaries rather than knowledge:
