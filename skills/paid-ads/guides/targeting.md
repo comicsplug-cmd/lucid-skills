@@ -2,7 +2,7 @@
 id: targeting
 domain: paid-ads
 summary: Give the platform a clear signal and enough room to find the people who act.
-load_when: Choosing audiences, or a campaign is not spending and not delivering.
+load_when: Choosing audiences, or a campaign is not spending and not delivering — "my ads go to the wrong people".
 sources: [meta-ads, meta-auction]
 verified: 2026-12-07
 recheck_by: 2027-06-07

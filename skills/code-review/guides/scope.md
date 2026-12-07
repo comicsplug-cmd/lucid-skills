@@ -2,7 +2,7 @@
 id: scope
 domain: code-review
 summary: Review the design before the lines, and hold the diff to eight dimensions.
-load_when: Reviewing a change, or unsure what a review is supposed to catch.
+load_when: Reviewing a change, or unsure what a review is supposed to catch — "what am I supposed to look for".
 sources: [google-review, google-reviewer]
 verified: 2026-12-06
 recheck_by: 2027-06-06

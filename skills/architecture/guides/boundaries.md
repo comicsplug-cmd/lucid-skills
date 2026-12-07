@@ -2,7 +2,7 @@
 id: boundaries
 domain: architecture
 summary: Split where the rate of change differs, and prove the seam by replacing one side.
-load_when: Deciding where a module or service ends, or a boundary keeps leaking.
+load_when: Deciding where a module or service ends, or a boundary keeps leaking — "everything is tangled together".
 sources: [iso42010, aws-wa]
 verified: 2026-12-06
 recheck_by: 2027-06-06

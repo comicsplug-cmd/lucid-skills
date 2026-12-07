@@ -2,7 +2,7 @@
 id: content
 domain: seo
 summary: Be the best page for the query, and be identifiable as the source of it.
-load_when: Planning content, or a site has traffic but no rankings or no conversions.
+load_when: Planning content, or a site has traffic but no rankings or no conversions — "I write posts but nobody finds them".
 sources: [helpful, essentials]
 verified: 2026-12-07
 recheck_by: 2027-07-07

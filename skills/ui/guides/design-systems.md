@@ -2,7 +2,7 @@
 id: design-systems
 domain: ui
 summary: Tokens are the contract; without them a design system is a folder of screenshots.
-load_when: Starting a design system, or one has drifted from the product.
+load_when: Starting a design system, or one has drifted from the product — "every page looks different".
 sources: [dtcg, material, atomic-design]
 verified: 2026-12-07
 recheck_by: 2028-12-07

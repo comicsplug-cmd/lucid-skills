@@ -2,7 +2,7 @@
 id: retrieval
 domain: ai-engineering
 summary: Evaluate retrieval before generation, because a missing document is not a prompting problem.
-load_when: Building or debugging RAG, or answers are wrong in ways that look like missing context.
+load_when: Building or debugging RAG, or answers are wrong in ways that look like missing context — "it makes up answers about my documents".
 sources: [rag-lewis, mcp-spec]
 verified: 2026-12-06
 recheck_by: 2027-03-06

@@ -2,7 +2,7 @@
 id: citation
 domain: technical-research
 summary: Cite so the next reader can recheck the claim, not so the page looks sourced.
-load_when: A claim from an external source is being written down.
+load_when: A claim from an external source is being written down — "where did this number come from".
 sources: [sift, icmje]
 verified: 2026-12-06
 recheck_by: 2028-12-06

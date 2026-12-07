@@ -2,7 +2,7 @@
 id: specs
 domain: product-management
 summary: Specify the boundaries and the open questions, and leave the solution room to breathe.
-load_when: Handing work to a team, or writing a pitch, brief, or ticket.
+load_when: Handing work to a team, or writing a pitch, brief, or ticket — "how do I brief the team".
 sources: [shape-up, ost]
 verified: 2026-12-06
 recheck_by: 2028-12-06

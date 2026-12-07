@@ -2,7 +2,7 @@
 id: n-plus-one
 domain: database
 summary: Keep the query count constant per request, not proportional to the rows.
-load_when: A page gets slower as the data grows, or a profile shows hundreds of identical queries.
+load_when: A page gets slower as the data grows, or a profile shows hundreds of identical queries — "the page gets slower the more rows there are".
 sources: [pg-docs, use-index-luke]
 verified: 2026-12-06
 recheck_by: 2027-06-06

@@ -2,7 +2,7 @@
 id: diagrams
 domain: architecture
 summary: One diagram, one question, one audience, with the level stated.
-load_when: Drawing architecture, or reading a diagram that does not answer the question.
+load_when: Drawing architecture, or reading a diagram that does not answer the question — "I need a diagram people understand".
 sources: [c4model, iso42010]
 verified: 2026-12-06
 recheck_by: 2027-06-06

@@ -2,7 +2,7 @@
 id: schema-design
 domain: database
 summary: Put the invariants in the schema, so the application cannot violate them.
-load_when: Designing a table, adding a column, or reviewing a schema that has drifted.
+load_when: Designing a table, adding a column, or reviewing a schema that has drifted — "how should I store this".
 sources: [pg-docs]
 verified: 2026-12-06
 recheck_by: 2027-06-06

@@ -2,7 +2,7 @@
 id: appetite
 domain: product-management
 summary: Fix the time and let scope move; an estimate that can grow is not a plan.
-load_when: A project is running long, or scope is being negotiated before work starts.
+load_when: A project is running long, or scope is being negotiated before work starts — "this project has been going for months".
 sources: [shape-up]
 verified: 2026-12-06
 recheck_by: 2028-12-06

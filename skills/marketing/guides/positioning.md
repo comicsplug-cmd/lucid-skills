@@ -2,7 +2,7 @@
 id: positioning
 domain: marketing
 summary: Start from what customers would do without you, then work forwards.
-load_when: Writing positioning, a homepage headline, or a sales narrative.
+load_when: Writing positioning, a homepage headline, or a sales narrative — "why should anyone pick us".
 sources: [dunford]
 verified: 2026-12-07
 recheck_by: 2028-12-07

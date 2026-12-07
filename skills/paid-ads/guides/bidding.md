@@ -2,7 +2,7 @@
 id: bidding
 domain: paid-ads
 summary: Pick the bid strategy that matches the signal you actually have, then leave it alone.
-load_when: Choosing a bid strategy, or a campaign is stuck in learning or missing target.
+load_when: Choosing a bid strategy, or a campaign is stuck in learning or missing target — "my ads stopped spending".
 sources: [google-ads, meta-ads]
 verified: 2026-12-07
 recheck_by: 2027-06-07

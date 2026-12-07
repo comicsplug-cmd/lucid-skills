@@ -102,12 +102,34 @@ lucid retrieve devops/rollout#how-to
 A section, not a guide. Domain `SKILL.md` files carry the trigger and the three-step workflow and
 no knowledge; the knowledge is in `guides/`.
 
+### Before the mechanism has a name
+
+Most requests arrive from someone who wants a result and does not build software. "It charged my
+customer twice" is a complete description of what they want fixed, and it contains none of this
+corpus's vocabulary — so a search for its words finds nothing.
+
+```sh
+lucid symptoms "it charged my customer twice"
+```
+
+`symptoms` matches **only** `load_when`, the one curated sentence per guide that says when the guide
+applies. That makes it precise: a term that hits a trigger has already been judged relevant by
+whoever wrote the guide, whereas a term that hits a body has not. Guide-level rows only, so one
+guide is one line.
+
+It is a fast path, not a translator. On phrasing the corpus has not seen it reaches the right guide
+about 40% of the time and gets it into the top three about 60% — useful, and not enough on its own.
+The rest of the work is `skills/classifier/SYMPTOMS.md`: a table of what arrives against the word to
+search, so the model restates the symptom as a mechanism and searches that. A mechanism search is
+what the 130-query retrieval suite measures, and it is near-total.
+
 ## Layout
 
 ```
 skills/
   classifier/
     SKILL.md            the router — capability index + rules, no knowledge
+    SYMPTOMS.md         what arrives → the word to search, read on demand
   backend/              one skill per domain
     SKILL.md            trigger + search/retrieve/verify; no knowledge
     sources.tsv         source registry — id, url, title, status, accessed, note
@@ -147,6 +169,7 @@ file a model can read directly, and that git still diffs line by line.
 ```sh
 lucid index                 # update the index (incremental)
 lucid search "idempotent create"
+lucid symptoms "it charged my customer twice"
 lucid retrieve backend/idempotency
 lucid retrieve backend/idempotency#conflicts
 lucid list backend
@@ -156,7 +179,7 @@ lucid stale                 # past recheck_by
 ```
 
 `search` returns TSV — id, measured token count, summary — so a model can choose before paying to
-retrieve. `retrieve` with a `#section` returns only that section.
+retrieve. `retrieve` with a `#section` returns only that section. `symptoms` returns id and trigger.
 
 Standard library only. No network, no models, no API keys, no vector store. BM25 over a corpus this
 size is stronger than embeddings and cannot go stale.
@@ -168,7 +191,7 @@ size is stronger than embeddings and cannot go stale.
 id: idempotency
 domain: backend
 summary: Make a creating request safe to retry without duplicate side effects.
-load_when: A POST or PATCH can be retried by a client, proxy, or queue.
+load_when: A POST or PATCH can be retried by a client, proxy, or queue — "it charged my customer twice".
 sources: [idem-draft, rfc9457]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -183,6 +206,11 @@ recheck_by: 2027-06-06
 
 - **`## Variations` is mandatory.** It says where the guide's own advice stops applying, including a
   `Not applicable:` line. This is what keeps a guide from becoming a funnel.
+- **`load_when` carries two registers.** The condition in this corpus's vocabulary, then the words a
+  person would actually use, in quotes. The first is what a reader who knows the mechanism
+  recognises; the second is the only thing a reader who does not can match on. `lucid check` requires
+  the quoted half, because a trigger without it is reachable only by someone who already knew the
+  answer. A test asserts every trigger retrieves its own guide.
 - **`## Signals you got it wrong`** is diagnosis — symptom, cause, fix — rather than a list of bans.
 - **`sources`** must resolve in the domain's `sources.tsv`. No source, no guide.
 - **`recheck_by`** is 90 days for fast-moving domains (ads platforms, Android, analytics, OpenTelemetry)

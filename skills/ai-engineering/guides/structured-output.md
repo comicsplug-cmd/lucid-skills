@@ -2,7 +2,7 @@
 id: structured-output
 domain: ai-engineering
 summary: Parse against a schema, and know exactly what the schema does not guarantee.
-load_when: You need JSON, a typed object, or a classification out of a model.
+load_when: You need JSON, a typed object, or a classification out of a model — "I need it to fill in a form".
 sources: [openai-structured, json-schema, anthropic-tools]
 verified: 2026-12-06
 recheck_by: 2027-03-06

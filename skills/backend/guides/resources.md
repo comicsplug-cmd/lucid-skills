@@ -2,7 +2,7 @@
 id: resources
 domain: backend
 summary: Name resources and operations so a client can guess the URL correctly.
-load_when: Designing or reviewing URL paths, method choice, or operation names.
+load_when: Designing or reviewing URL paths, method choice, or operation names — "what should I call this URL".
 sources: [rfc9110, aip-122]
 verified: 2026-12-06
 recheck_by: 2027-06-06

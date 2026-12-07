@@ -2,7 +2,7 @@
 id: triangulation
 domain: technical-research
 summary: When two sources disagree, the disagreement is the finding — do not average it away.
-load_when: Two credible sources conflict, or a claim's status is disputed.
+load_when: Two credible sources conflict, or a claim's status is disputed — "two sources say different things".
 sources: [sift, icmje]
 verified: 2026-12-06
 recheck_by: 2028-12-06

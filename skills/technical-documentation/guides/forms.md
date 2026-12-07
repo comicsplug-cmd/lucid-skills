@@ -2,7 +2,7 @@
 id: forms
 domain: technical-documentation
 summary: Name the form before writing, because each of the four answers a different need.
-load_when: Starting a document, or a page that serves nobody because it serves everybody.
+load_when: Starting a document, or a page that serves nobody because it serves everybody — "what kind of doc is this".
 sources: [diataxis, google-style]
 verified: 2026-12-06
 recheck_by: 2027-06-06

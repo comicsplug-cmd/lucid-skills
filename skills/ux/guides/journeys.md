@@ -2,7 +2,7 @@
 id: journeys
 domain: ux
 summary: Map the whole task across touchpoints, including the parts you do not own.
-load_when: A step works in isolation but the whole task fails, or work spans teams.
+load_when: A step works in isolation but the whole task fails, or work spans teams — "people drop off halfway through".
 sources: [nng-heuristics]
 verified: 2026-12-07
 recheck_by: 2028-12-07

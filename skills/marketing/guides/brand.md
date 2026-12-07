@@ -2,7 +2,7 @@
 id: brand
 domain: marketing
 summary: Be remembered and be easy to buy — mental and physical availability, built by reach.
-load_when: Brand strategy, brand refresh, or a debate about loyalty versus acquisition.
+load_when: Brand strategy, brand refresh, or a debate about loyalty versus acquisition — "nobody remembers us".
 sources: [ebi, 95-5]
 verified: 2026-12-07
 recheck_by: 2028-12-07

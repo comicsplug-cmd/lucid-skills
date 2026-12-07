@@ -2,7 +2,7 @@
 id: acceptance
 domain: current-affairs
 summary: The owner decides; the checker never grades its own finding.
-load_when: A proposal is awaiting a decision, or a stale claim keeps returning.
+load_when: A proposal is awaiting a decision, or a stale claim keeps returning — "who approves this change".
 sources: [icmje]
 verified: 2026-12-07
 recheck_by: 2028-12-07

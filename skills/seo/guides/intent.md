@@ -2,7 +2,7 @@
 id: intent
 domain: seo
 summary: Match the page type to what the query is trying to do, or the ranking never comes.
-load_when: A page does not rank, or a keyword list needs turning into pages.
+load_when: A page does not rank, or a keyword list needs turning into pages — "I'm targeting the wrong keywords".
 sources: [essentials, helpful]
 verified: 2026-12-07
 recheck_by: 2027-12-07

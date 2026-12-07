@@ -2,7 +2,7 @@
 id: secrets
 domain: security
 summary: Keep credentials out of logs, history, and client bundles, and rotate when they escape.
-load_when: A service needs a key, token, certificate, or connection string.
+load_when: A service needs a key, token, certificate, or connection string — "where do I put the API key".
 sources: [owasp-asvs, owasp-cheatsheets]
 verified: 2026-12-06
 recheck_by: 2027-06-06

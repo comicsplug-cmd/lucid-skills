@@ -2,7 +2,7 @@
 id: resilience
 domain: backend
 summary: Timeouts, retries, and backoff that stop a blip becoming an outage.
-load_when: Calling a dependency, or setting limits on an endpoint others call.
+load_when: Calling a dependency, or setting limits on an endpoint others call — "one slow service takes everything down".
 sources: [rfc9110, aws-retries]
 verified: 2026-12-06
 recheck_by: 2027-06-06

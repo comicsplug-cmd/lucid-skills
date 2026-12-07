@@ -175,6 +175,70 @@ def test_retrieval() -> None:
             failures.append(f"retrieval: {query!r} -> top3 {hits}, expected {expected}")
 
 
+def test_every_trigger_retrieves_its_own_guide() -> None:
+    """Each guide's load_when quotes the words a person would use.
+
+    The invariant is self-describing: if a guide says it applies when someone
+    says "the site is down", then searching that sentence must reach it. A
+    trigger that does not retrieve its own guide is a trigger written in words
+    nobody uses — which is the whole failure mode this index exists to avoid.
+
+    Runs in-process against the same SQL the `symptoms` command uses: 125
+    assertions, and 125 subprocesses would cost minutes to prove the same thing.
+    """
+    import sqlite3
+
+    sys.path.insert(0, str(LUCID.parent))
+    import lucid  # noqa: E402
+
+    con = sqlite3.connect(DB)
+    rows = con.execute("SELECT id, load_when FROM chunks "
+                       "WHERE section = '' AND guide != 'SKILL'").fetchall()
+    if not rows:
+        con.close()
+        failures.append("symptoms: index has no guide rows — run `lucid index`")
+        return
+    checked = 0
+    for gid, load_when in rows:
+        quoted = re.search(r'"([^"]+)"', load_when or "")
+        if not quoted:
+            continue  # the lint already reports this
+        checked += 1
+        match = lucid.build_match(quoted.group(1), stop=lucid.STOP_TRIGGER)
+        hits = [r[0] for r in con.execute(
+            "SELECT c.id FROM triggers_fts JOIN chunks c ON c.rowid = triggers_fts.rowid "
+            "WHERE triggers_fts MATCH ? AND c.section = '' AND c.guide != 'SKILL' "
+            "ORDER BY bm25(triggers_fts) LIMIT 3", (match,))]
+        if gid not in hits:
+            failures.append(f"symptoms: {quoted.group(1)!r} -> {hits}, expected {gid}")
+    con.close()
+    if checked < len(rows):
+        failures.append(f"symptoms: only {checked} of {len(rows)} triggers are quoted")
+
+
+def test_symptom_table_words_reach_their_guide() -> None:
+    """The translation table in SYMPTOMS.md is what the router is told to run.
+
+    A row whose word reaches no guide sends the model into the corpus with
+    nothing, so every backticked corpus word has to land somewhere. Where the
+    word also names a guide id, it has to land on that guide.
+    """
+    table = ROOT / "skills" / "classifier" / "SYMPTOMS.md"
+    if not table.is_file():
+        failures.append("symptoms: classifier/SYMPTOMS.md is missing")
+        return
+    ids = {p.stem for p in (ROOT / "skills").glob("*/guides/*.md")}
+    for word in sorted(set(re.findall(r"`([a-z][a-z ]+)`", table.read_text(encoding="utf-8")))):
+        res = run("search", word, "-n", "3")
+        hits = [h["id"] for h in parse_tsv(res.stdout)]
+        if not hits:
+            failures.append(f"symptoms table: {word!r} reaches nothing")
+            continue
+        slug = word.replace(" ", "-")
+        if slug in ids and not any(h.split("/")[-1].split("#")[0] == slug for h in hits):
+            failures.append(f"symptoms table: {word!r} -> {hits}, expected the {slug} guide")
+
+
 def test_output_is_tsv() -> None:
     res = run("search", "idempotent create", "-n", "2")
     rows = parse_tsv(res.stdout)
@@ -377,6 +441,8 @@ if __name__ == "__main__":
     test_every_guide_is_sourced()
     test_budget()
     test_retrieval()
+    test_every_trigger_retrieves_its_own_guide()
+    test_symptom_table_words_reach_their_guide()
     test_output_is_tsv()
     test_index_is_incremental()
     test_sweep_removes_orphans()
@@ -392,6 +458,7 @@ if __name__ == "__main__":
         for f in failures:
             print(f"  ✗ {f}")
         sys.exit(1)
-    print(f"ok — {len(QUERIES)} retrieval queries, routing table, briefs, TSV output, "
+    print(f"ok — {len(QUERIES)} retrieval queries, every trigger retrieves its guide, "
+          f"symptom table, routing table, briefs, TSV output, "
           f"durable index, sweep, budget, sources, frontmatter, lint")
     report_tokens()

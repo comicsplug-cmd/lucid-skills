@@ -2,7 +2,7 @@
 id: on-page
 domain: seo
 summary: Say what the page is about in the title and the first heading, in the words people search.
-load_when: Writing titles, headings, or internal links, or a page is not ranking.
+load_when: Writing titles, headings, or internal links, or a page is not ranking — "my page doesn't show up on Google".
 sources: [essentials]
 verified: 2026-12-07
 recheck_by: 2027-12-07

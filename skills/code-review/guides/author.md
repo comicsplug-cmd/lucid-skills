@@ -2,7 +2,7 @@
 id: author
 domain: code-review
 summary: Write the description the reviewer needs, and self-review before anyone else does.
-load_when: Submitting a change, or a review keeps coming back with the same questions.
+load_when: Submitting a change, or a review keeps coming back with the same questions — "my PR keeps getting the same comments".
 sources: [google-small-cls, google-review]
 verified: 2026-12-06
 recheck_by: 2027-06-06

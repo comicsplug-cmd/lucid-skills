@@ -2,7 +2,7 @@
 id: budget
 domain: paid-ads
 summary: Allocate to marginal return, pace deliberately, and measure increment not attributed conversions.
-load_when: Setting budgets, pacing spend, or a campaign spends in full but misses its target.
+load_when: Setting budgets, pacing spend, or a campaign spends in full but misses its target — "I'm spending money and getting nothing".
 sources: [meta-ads, google-ads]
 verified: 2026-12-07
 recheck_by: 2027-06-07

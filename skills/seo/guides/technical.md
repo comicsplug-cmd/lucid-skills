@@ -2,7 +2,7 @@
 id: technical
 domain: seo
 summary: Crawlable, indexable, and fast enough — in that order, because the later ones do not matter.
-load_when: Pages are not indexed, traffic dropped, or a site migration is being planned.
+load_when: Pages are not indexed, traffic dropped, or a site migration is being planned — "Google won't index my site".
 sources: [essentials, vitals]
 verified: 2026-12-07
 recheck_by: 2027-03-07

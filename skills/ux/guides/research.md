@@ -2,7 +2,7 @@
 id: research
 domain: ux
 summary: Ask about the last time it happened, and pick the sample size the method needs.
-load_when: Planning interviews, or deciding how many people to talk to.
+load_when: Planning interviews, or deciding how many people to talk to — "how many people do I need to ask".
 sources: [nng-5users, nng-cardsort]
 verified: 2026-12-07
 recheck_by: 2028-12-07

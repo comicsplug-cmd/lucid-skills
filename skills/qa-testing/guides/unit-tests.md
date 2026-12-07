@@ -2,7 +2,7 @@
 id: unit-tests
 domain: qa-testing
 summary: One behaviour per test, named for the rule it protects, and deterministic by construction.
-load_when: Writing a unit test, or a test suite is hard to read or randomly red.
+load_when: Writing a unit test, or a test suite is hard to read or randomly red — "how do I write a good test".
 sources: [google-testing, fowler-testpyramid]
 verified: 2026-12-06
 recheck_by: 2027-06-06

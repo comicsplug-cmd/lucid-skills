@@ -8,6 +8,7 @@ for and does not need.
 
     lucid index                 update the index from domains/
     lucid search "<query>"      ranked chunks as TSV
+    lucid symptoms "<query>"    guides whose trigger condition matches a situation
     lucid retrieve <id>         one guide or one section
     lucid list [domain]         guide inventory as TSV
     lucid export [domain]       the whole corpus as one TSV
@@ -189,6 +190,10 @@ CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(
   id, summary, section, body, content='chunks', content_rowid='rowid',
   tokenize='porter unicode61'
 );
+CREATE VIRTUAL TABLE IF NOT EXISTS triggers_fts USING fts5(
+  load_when, content='chunks', content_rowid='rowid',
+  tokenize='porter unicode61'
+);
 """
 
 SCHEMA = """
@@ -210,15 +215,26 @@ CREATE TABLE IF NOT EXISTS edges(from_id TEXT, to_id TEXT, kind TEXT);
 def migrate_fts(con: sqlite3.Connection) -> None:
     """Bring an older FTS table up to the current column set.
 
-    The FTS table is derived, so dropping and recreating it costs nothing that
-    matters — `chunks` keeps the content and the next insert rebuilds the
+    The FTS tables are derived, so dropping and recreating one costs nothing
+    that matters — `chunks` keeps the content and the next insert rebuilds the
     index. This is the one place a drop is correct, because what is dropped is
     a view of the data, not the data.
+
+    Two tables, not one, because there are two questions. `chunks_fts` holds
+    what a guide says; `triggers_fts` holds when it applies. Merging them into
+    one table with a per-column weight was tried and measured: it moved novice
+    phrasing up and pushed seven unambiguous engineering queries out of the top
+    three, because a trigger sentence is short, curated, and repeats across a
+    guide's sections. Separate indexes let each be ranked on its own terms.
     """
     cols = {r[1] for r in con.execute("PRAGMA table_info(chunks_fts)")}
-    if cols and "id" not in cols:
+    if cols and (cols != {"id", "summary", "section", "body"}):
         con.execute("DROP TABLE chunks_fts")
-        con.execute(FTS_SCHEMA)
+        con.executescript(FTS_SCHEMA)
+    trig = {r[1] for r in con.execute("PRAGMA table_info(triggers_fts)")}
+    if trig != {"load_when"}:
+        con.execute("DROP TABLE IF EXISTS triggers_fts")
+        con.executescript(FTS_SCHEMA)
 
 
 def build_index(quiet: bool = False) -> int:
@@ -303,10 +319,17 @@ def build_index(quiet: bool = False) -> int:
 
             for ord_, (heading, text) in enumerate(split_sections(body), start=1):
                 cid = f"{gid}#{slug(heading)}" if heading else f"{gid}#body"
+                # A section inherits its guide's load_when. Sections are what
+                # search returns, and load_when is the only field written in
+                # the words a person uses when they do not know the mechanism
+                # yet — "something is down", not "incident response". Without
+                # it, a section could only be reached by a query that already
+                # used the corpus's own vocabulary.
                 con.execute(
                     "INSERT OR REPLACE INTO chunks(id,domain,guide,section,summary,body,load_when,"
                     "verified,recheck_by,tokens,path,ord) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (cid, domain, guide_path.stem, heading, meta.get("summary", ""), text, "",
+                    (cid, domain, guide_path.stem, heading, meta.get("summary", ""), text,
+                     meta.get("load_when", ""),
                      meta.get("verified", ""), meta.get("recheck_by", ""),
                      count_tokens(text), str(rel(guide_path)), ord_),
                 )
@@ -332,6 +355,7 @@ def build_index(quiet: bool = False) -> int:
         con.execute("DELETE FROM sources WHERE id = ?", (gone,))
 
     con.execute("INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')")
+    con.execute("INSERT INTO triggers_fts(triggers_fts) VALUES('rebuild')")
     con.commit()
     removed = len(existing - seen_chunks)
     con.close()
@@ -365,13 +389,30 @@ STOP = {
 }
 
 
-def build_match(query: str) -> str | None:
+# Trigger search reads a different haystack, so it needs a different stop list.
+# STOP above exists because a 627-section body corpus makes ordinary English look
+# rare and lets it outvote the term that names the topic. The trigger haystack is
+# 125 curated sentences; a word that appears in many of them is already discounted
+# by bm25's idf, and the words STOP removes — "use", "want", "get" — are exactly
+# the words a symptom is made of. "people can't use it" is a query whose only
+# surviving term under STOP is "people", which is the same as not searching.
+STOP_TRIGGER = {
+    "the", "a", "an", "is", "are", "was", "were", "be", "been", "being",
+    "of", "to", "in", "on", "at", "by", "for", "with", "from", "into",
+    "and", "or", "but", "if", "then", "than", "so", "as",
+    "it", "its", "this", "that", "these", "those", "there", "here",
+    "i", "my", "me", "we", "our", "you", "your", "he", "she", "they", "them",
+    "do", "does", "did", "have", "has", "had", "will", "would", "can", "could",
+}
+
+
+def build_match(query: str, stop: set[str] = STOP) -> str | None:
     """Turn a natural-language query into an FTS5 expression.
 
     FTS5 defaults to AND across bare terms, so "idempotent create" finds nothing
     unless a chunk contains both. Terms are OR-ed instead and bm25 ranks them.
     """
-    terms = [w for w in re.findall(r"[a-z0-9_]+", query.lower()) if w not in STOP and len(w) > 1]
+    terms = [w for w in re.findall(r"[a-z0-9_]+", query.lower()) if w not in stop and len(w) > 1]
     if not terms:
         return None
     return " OR ".join(f'"{t}"' for t in terms)
@@ -400,6 +441,9 @@ def search(query: str, limit: int, domain: str | None) -> int:
     # bm25 weights, one per FTS column: id, summary, section, body. The id
     # carries the guide's name, so searching the name of a concept ("n plus
     # one") reaches the guide about it even when the body words differ.
+    # load_when is deliberately not here — it has its own index, reached by
+    # `lucid symptoms`. Ranking a trigger sentence against body prose was
+    # measured and cost more than it bought.
     sql = ("SELECT c.id, c.tokens, c.summary, bm25(chunks_fts, 2.5, 1.0, 4.0, 1.0) AS score "
            "FROM chunks_fts JOIN chunks c ON c.rowid = chunks_fts.rowid "
            "WHERE chunks_fts MATCH ? AND c.body != '' AND c.guide != 'SKILL'")
@@ -417,6 +461,48 @@ def search(query: str, limit: int, domain: str | None) -> int:
     print("id\ttokens\tsummary")
     for cid, tokens, summary, _ in rows:
         print(f"{cid}\t{tokens}\t{esc(summary)}")
+    return 0 if rows else 1
+
+
+def symptoms(query: str, limit: int, domain: str | None) -> int:
+    """Match a situation against trigger conditions only, ignoring content.
+
+    `search` answers "which guide talks about X" — a question asked by someone
+    who already knows what X is called. This answers "which guide is for the
+    situation I am in" — asked by someone who knows the symptom and not the
+    mechanism. Two different questions, so two different haystacks.
+
+    Restricting the match to load_when is what makes it precise. The field is
+    one curated sentence per guide, so a term that hits it has already been
+    judged relevant by whoever wrote the guide; a term that hits a body has
+    not. Guide-level rows only: a guide's sections all carry its load_when, so
+    returning them would repeat one answer five times.
+    """
+    match = build_match(query, stop=STOP_TRIGGER)
+    con = open_db()
+    if con is None:
+        return 2
+    if not match:
+        print("id\tload_when")
+        con.close()
+        return 1
+    sql = ("SELECT c.id, c.load_when, bm25(triggers_fts) AS score "
+           "FROM triggers_fts JOIN chunks c ON c.rowid = triggers_fts.rowid "
+           "WHERE triggers_fts MATCH ? AND c.section = '' AND c.guide != 'SKILL'")
+    params: list = [match]
+    if domain:
+        sql += " AND c.domain = ?"
+        params.append(domain)
+    sql += " ORDER BY score LIMIT ?"
+    params.append(limit)
+    try:
+        rows = con.execute(sql, params).fetchall()
+    except sqlite3.OperationalError:
+        rows = []
+    con.close()
+    print("id\tload_when")
+    for cid, load_when, _ in rows:
+        print(f"{cid}\t{esc(load_when)}")
     return 0 if rows else 1
 
 
@@ -549,6 +635,13 @@ def check() -> int:
         for key in required:
             if not meta.get(key):
                 errors.append(f"{where}: missing frontmatter '{key}'")
+        # load_when carries two registers: the condition in the corpus's own
+        # vocabulary, then the words the person actually used, in quotes. The
+        # first is what a reader who knows the mechanism recognises; the second
+        # is the only thing a reader who does not can match on. A guide without
+        # the second is reachable only by someone who already knew the answer.
+        if meta.get("load_when") and '"' not in str(meta.get("load_when")):
+            errors.append(f"{where}: load_when has no quoted user utterance")
         if not meta.get("sources"):
             errors.append(f"{where}: no sources")
         tokens = count_tokens(body)
@@ -667,6 +760,11 @@ def main() -> int:
     p.add_argument("-n", "--limit", type=int, default=5)
     p.add_argument("-d", "--domain")
 
+    p = sub.add_parser("symptoms", help="match a situation against trigger conditions")
+    p.add_argument("query")
+    p.add_argument("-n", "--limit", type=int, default=5)
+    p.add_argument("-d", "--domain")
+
     p = sub.add_parser("retrieve", help="print a guide or section")
     p.add_argument("id")
 
@@ -686,6 +784,8 @@ def main() -> int:
         return build_index()
     if args.cmd == "search":
         return search(args.query, args.limit, args.domain)
+    if args.cmd == "symptoms":
+        return symptoms(args.query, args.limit, args.domain)
     if args.cmd == "retrieve":
         return retrieve(args.id)
     if args.cmd == "list":

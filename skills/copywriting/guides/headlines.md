@@ -2,7 +2,7 @@
 id: headlines
 domain: copywriting
 summary: Most readers stop at the headline, so it carries the claim and the specificity.
-load_when: Writing a headline, subject line, or ad title.
+load_when: Writing a headline, subject line, or ad title — "my headline is boring".
 sources: [ogilvy, plainlanguage]
 verified: 2026-12-07
 recheck_by: 2028-12-07

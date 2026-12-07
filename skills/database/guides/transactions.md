@@ -2,7 +2,7 @@
 id: transactions
 domain: database
 summary: Name the isolation level, and know which anomaly it still permits.
-load_when: Two writers touch the same rows, or a read must be consistent across queries.
+load_when: Two writers touch the same rows, or a read must be consistent across queries — "two people edited the same thing and one was lost".
 sources: [pg-mvcc, pg-docs]
 verified: 2026-12-06
 recheck_by: 2027-06-06

@@ -2,7 +2,7 @@
 id: observability
 domain: backend
 summary: Make a failing request traceable from the client to the query.
-load_when: Shipping an endpoint, or debugging one you cannot see inside.
+load_when: Shipping an endpoint, or debugging one you cannot see inside — "something failed and I can't see why".
 sources: [otel-http]
 verified: 2026-12-06
 recheck_by: 2027-03-06

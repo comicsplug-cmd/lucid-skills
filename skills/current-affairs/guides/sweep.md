@@ -2,7 +2,7 @@
 id: sweep
 domain: current-affairs
 summary: Run a scheduled pass over dated claims; do not wait for someone to notice a wrong answer.
-load_when: A recheck sweep is due, or a version-sensitive claim has not been checked.
+load_when: A recheck sweep is due, or a version-sensitive claim has not been checked — "what's out of date".
 sources: [icmje, crossref]
 verified: 2026-12-07
 recheck_by: 2027-06-07

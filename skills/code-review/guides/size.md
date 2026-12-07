@@ -2,7 +2,7 @@
 id: size
 domain: code-review
 summary: One self-contained pull request, around 100 lines, split before you start.
-load_when: A pull request is growing, or a review is taking days.
+load_when: A pull request is growing, or a review is taking days — "this PR has been open for a week".
 sources: [google-small-cls, google-review]
 verified: 2026-12-06
 recheck_by: 2027-06-06

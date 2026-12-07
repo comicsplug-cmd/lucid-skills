@@ -2,7 +2,7 @@
 id: query-plans
 domain: database
 summary: Read the plan before changing the query, and name the slow node.
-load_when: A query is slow, or a query got slower after a deploy.
+load_when: A query is slow, or a query got slower after a deploy — "this query takes ten seconds".
 sources: [pg-explain, pg-docs]
 verified: 2026-12-06
 recheck_by: 2027-06-06

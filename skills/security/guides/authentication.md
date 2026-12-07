@@ -2,7 +2,7 @@
 id: authentication
 domain: security
 summary: Establish who a caller is, with credentials that survive being stolen.
-load_when: Adding login, sessions, tokens, MFA, or password reset.
+load_when: Adding login, sessions, tokens, MFA, or password reset — "how do I add login".
 sources: [nist-800-63b, owasp-asvs, owasp-cheatsheets]
 verified: 2026-12-06
 recheck_by: 2027-03-06

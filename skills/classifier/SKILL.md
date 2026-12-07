@@ -48,6 +48,21 @@ The host installed `obsidian` when the user attached the Obsidian skill on 2026-
 |---|---|
 | `obsidian` | Obsidian vaults through the official `obsidian` CLI |
 
+## The request names an outcome, not a mechanism
+
+Most requests arrive from someone who wants a result and does not build
+software. "It charged my customer twice" is a complete description of what they
+want fixed and contains none of the corpus's vocabulary. Searching their words
+finds nothing, because no guide is written in them.
+
+Restate the request as a capability before ranking. `SYMPTOMS.md` holds the
+translation — what arrives, and the word to search for. Read it when the request
+describes a symptom, and skip it when the request already names the mechanism.
+
+Then search the mechanism, and say which mechanism you inferred, in one line,
+in the user's terms. That line is how a wrong guess costs one sentence instead
+of one answer.
+
 ## Rules
 
 1. Name **up to three** skills, ranked: primary, secondary, tertiary. Load the primary and work from it.

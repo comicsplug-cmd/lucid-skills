@@ -2,7 +2,7 @@
 id: accessibility
 domain: web
 summary: Build on native semantics first, then add ARIA only where the platform has no element.
-load_when: Building a form, a custom control, a modal, or reviewing a page for compliance.
+load_when: Building a form, a custom control, a modal, or reviewing a page for compliance — "someone using a screen reader can't use it".
 sources: [wcag22, mdn, wcag30, webaim-checklist]
 verified: 2026-12-06
 recheck_by: 2027-03-06

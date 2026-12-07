@@ -2,7 +2,7 @@
 id: creative
 domain: paid-ads
 summary: In an auction the creative is the targeting — give the system several genuinely different ones.
-load_when: Writing ads, or a campaign's click-through rate is declining.
+load_when: Writing ads, or a campaign's click-through rate is declining — "nobody clicks my ad".
 sources: [meta-ads, google-ads]
 verified: 2026-12-07
 recheck_by: 2027-06-07

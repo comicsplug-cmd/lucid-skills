@@ -2,7 +2,7 @@
 id: lifecycle
 domain: android
 summary: Configuration change is not process death, and only saved state survives the second one.
-load_when: State disappears on rotation, in the background, or after returning to the app.
+load_when: State disappears on rotation, in the background, or after returning to the app — "it forgets where I was when I come back".
 sources: [lifecycle, commonsware-android]
 verified: 2026-12-07
 recheck_by: 2027-12-07

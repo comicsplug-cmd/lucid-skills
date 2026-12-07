@@ -2,7 +2,7 @@
 id: email
 domain: copywriting
 summary: One message, one ask, and a subject line that survives truncation.
-load_when: Writing a campaign email, a sequence, or a transactional message.
+load_when: Writing a campaign email, a sequence, or a transactional message — "write me a follow-up email".
 sources: [plainlanguage, ogilvy]
 verified: 2026-12-07
 recheck_by: 2028-12-07

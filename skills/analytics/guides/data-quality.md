@@ -2,7 +2,7 @@
 id: data-quality
 domain: analytics
 summary: Assume the numbers are broken until the collection path has been checked.
-load_when: A metric looks implausible, a series breaks, or before trusting a report.
+load_when: A metric looks implausible, a series breaks, or before trusting a report — "the numbers look wrong".
 sources: [ga4, gtm]
 verified: 2026-12-07
 recheck_by: 2027-06-07

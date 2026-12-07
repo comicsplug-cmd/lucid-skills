@@ -2,7 +2,7 @@
 id: usability
 domain: ux
 summary: A task, five people, and a severity rating — not a demo and a vote.
-load_when: Evaluating a design, or a test produced findings nobody acted on.
+load_when: Evaluating a design, or a test produced findings nobody acted on — "people can't use it".
 sources: [nng-5users, nng-severity]
 verified: 2026-12-07
 recheck_by: 2028-12-07

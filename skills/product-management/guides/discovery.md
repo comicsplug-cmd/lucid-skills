@@ -2,7 +2,7 @@
 id: discovery
 domain: product-management
 summary: Talk to people about the last time it happened, and keep several solutions alive.
-load_when: Deciding what to build, or validating that a problem is real.
+load_when: Deciding what to build, or validating that a problem is real — "should I build this".
 sources: [ost, jtbd]
 verified: 2026-12-06
 recheck_by: 2028-12-06

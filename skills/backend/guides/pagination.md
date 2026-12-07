@@ -2,7 +2,7 @@
 id: pagination
 domain: backend
 summary: Bound every collection, with a token the client cannot parse.
-load_when: An endpoint returns a list that can grow.
+load_when: An endpoint returns a list that can grow — "the list loads forever".
 sources: [aip-158, rfc9110]
 verified: 2026-12-06
 recheck_by: 2027-06-06

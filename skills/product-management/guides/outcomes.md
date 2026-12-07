@@ -2,7 +2,7 @@
 id: outcomes
 domain: product-management
 summary: Decide what counts as success before shipping, so "did the feature work" has an answer.
-load_when: Shipping a feature, or asked whether it worked.
+load_when: Shipping a feature, or asked whether it worked — "did this feature do anything".
 sources: [ost, rice]
 verified: 2026-12-06
 recheck_by: 2028-12-06

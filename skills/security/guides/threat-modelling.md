@@ -2,7 +2,7 @@
 id: threat-modelling
 domain: security
 summary: Find the attacks worth designing against before the code exists.
-load_when: A feature touches authentication, money, personal data, or a trust boundary.
+load_when: A feature touches authentication, money, personal data, or a trust boundary — "what could go wrong here".
 sources: [owasp-asvs, owasp-top10, cwe]
 verified: 2026-12-06
 recheck_by: 2027-06-06

@@ -2,7 +2,7 @@
 id: versioning
 domain: backend
 summary: Change a contract without breaking clients you cannot see.
-load_when: Removing a field, changing a type, or retiring an endpoint.
+load_when: Removing a field, changing a type, or retiring an endpoint — "I need to remove a field nobody uses".
 sources: [rfc9745, rfc8594, rfc9110]
 verified: 2026-12-06
 recheck_by: 2027-06-06

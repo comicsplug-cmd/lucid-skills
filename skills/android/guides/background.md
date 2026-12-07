@@ -2,7 +2,7 @@
 id: background
 domain: android
 summary: WorkManager for deferrable guaranteed work; nothing else for anything else.
-load_when: Work must run later, survive a reboot, or wait for a network.
+load_when: Work must run later, survive a reboot, or wait for a network — "it stops working when I close the app".
 sources: [workmanager, lifecycle]
 verified: 2026-12-07
 recheck_by: 2027-12-07

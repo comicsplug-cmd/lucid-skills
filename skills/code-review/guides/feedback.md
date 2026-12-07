@@ -2,7 +2,7 @@
 id: feedback
 domain: code-review
 summary: Label the weight of a comment, explain the reason, and say what you would accept.
-load_when: Writing review comments, or a comment thread has stalled.
+load_when: Writing review comments, or a comment thread has stalled — "how do I say this without being rude".
 sources: [google-reviewer, google-review]
 verified: 2026-12-06
 recheck_by: 2027-06-06

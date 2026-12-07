@@ -2,7 +2,7 @@
 id: verify
 domain: current-affairs
 summary: Verify against the primary artefact, with a date and a confidence you can defend.
-load_when: A specific claim needs rechecking against its source.
+load_when: A specific claim needs rechecking against its source — "is this claim still true".
 sources: [crossref, icmje, retraction-watch]
 verified: 2026-12-07
 recheck_by: 2028-12-07

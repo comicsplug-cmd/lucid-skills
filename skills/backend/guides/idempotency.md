@@ -2,7 +2,7 @@
 id: idempotency
 domain: backend
 summary: Make a creating request safe to retry without duplicate side effects.
-load_when: A POST or PATCH can be retried by a client, proxy, or queue.
+load_when: A POST or PATCH can be retried by a client, proxy, or queue — "it charged my customer twice".
 sources: [idem-draft, rfc9457, stripe-idem]
 verified: 2026-12-06
 recheck_by: 2027-06-06

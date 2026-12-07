@@ -2,7 +2,7 @@
 id: pipelines
 domain: devops
 summary: Make the pipeline the only path to production, and make it fast enough to trust.
-load_when: Setting up CI, or a pipeline that is slow, flaky, or bypassed.
+load_when: Setting up CI, or a pipeline that is slow, flaky, or bypassed — "the build fails randomly".
 sources: [slsa, sre-book]
 verified: 2026-12-06
 recheck_by: 2027-03-06

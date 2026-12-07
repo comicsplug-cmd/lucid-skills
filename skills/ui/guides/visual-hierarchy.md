@@ -2,7 +2,7 @@
 id: visual-hierarchy
 domain: ui
 summary: One thing is primary on every screen, and size is the last tool to reach for.
-load_when: A screen looks flat, busy, or the user's eye lands somewhere unintended.
+load_when: A screen looks flat, busy, or the user's eye lands somewhere unintended — "the page looks flat".
 sources: [refactoring-ui, material]
 verified: 2026-12-07
 recheck_by: 2028-12-07

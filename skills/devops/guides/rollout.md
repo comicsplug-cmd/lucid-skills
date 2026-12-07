@@ -2,7 +2,7 @@
 id: rollout
 domain: devops
 summary: Release to a slice, watch one signal, and be able to undo it in seconds.
-load_when: Deploying a change that could fail, or a rollback that took too long.
+load_when: Deploying a change that could fail, or a rollback that took too long — "the deploy broke everything".
 sources: [k8s-docs, sre-book]
 verified: 2026-12-06
 recheck_by: 2027-03-06

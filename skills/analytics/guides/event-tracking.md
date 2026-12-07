@@ -2,7 +2,7 @@
 id: event-tracking
 domain: analytics
 summary: Name events as noun_verb, version the schema, and test before shipping.
-load_when: Implementing tracking, or a metric suddenly changes without a product release.
+load_when: Implementing tracking, or a metric suddenly changes without a product release — "nothing shows up in my dashboard".
 sources: [ga4, gtm, simoahava-gtm-versions]
 verified: 2026-12-07
 recheck_by: 2027-06-07

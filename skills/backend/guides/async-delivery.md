@@ -2,7 +2,7 @@
 id: async-delivery
 domain: backend
 summary: Move work off the request path without losing or duplicating it.
-load_when: Publishing an event, writing to a queue, or handling a webhook.
+load_when: Publishing an event, writing to a queue, or handling a webhook — "the job disappears if the server restarts".
 sources: [outbox, rfc9110]
 verified: 2026-12-06
 recheck_by: 2027-06-06

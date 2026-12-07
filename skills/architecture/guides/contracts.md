@@ -2,7 +2,7 @@
 id: contracts
 domain: architecture
 summary: Publish what the consumer depends on, and let their tests prove the provider still meets it.
-load_when: Two components talk, and one of them is about to change.
+load_when: Two components talk, and one of them is about to change — "changing one thing breaks the other".
 sources: [iso42010, aws-wa]
 verified: 2026-12-06
 recheck_by: 2027-06-06

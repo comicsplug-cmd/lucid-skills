@@ -2,7 +2,7 @@
 id: hooks
 domain: copywriting
 summary: The first line earns the second; open on the reader's problem, not on your announcement.
-load_when: Writing an opening line, an email first sentence, or a social post.
+load_when: Writing an opening line, an email first sentence, or a social post — "nobody reads past the first line".
 sources: [plainlanguage, ogilvy, pas-neilpatel]
 verified: 2026-12-07
 recheck_by: 2028-12-07

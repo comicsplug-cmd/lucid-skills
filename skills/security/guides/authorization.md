@@ -2,7 +2,7 @@
 id: authorization
 domain: security
 summary: Decide what an authenticated caller may do, on the object, every time.
-load_when: Adding a role, a permission, a shared resource, or a multi-tenant boundary.
+load_when: Adding a role, a permission, a shared resource, or a multi-tenant boundary — "a user can see someone else's data".
 sources: [owasp-asvs, owasp-top10]
 verified: 2026-12-06
 recheck_by: 2027-06-06

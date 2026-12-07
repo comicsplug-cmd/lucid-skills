@@ -2,7 +2,7 @@
 id: interaction-design
 domain: ux
 summary: Every action gets feedback, every wait gets a state, and every error is recoverable.
-load_when: Designing a flow, a form, or any multi-step interaction.
+load_when: Designing a flow, a form, or any multi-step interaction — "the form is confusing".
 sources: [nng-heuristics, baymard-checkout]
 verified: 2026-12-07
 recheck_by: 2028-12-07

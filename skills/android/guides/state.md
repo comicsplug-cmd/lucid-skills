@@ -2,7 +2,7 @@
 id: state
 domain: android
 summary: One owner for state, hoisted to the lowest common ancestor, and the UI renders it.
-load_when: Deciding where state lives, or a screen's state is spread across layers.
+load_when: Deciding where state lives, or a screen's state is spread across layers — "the screen resets when I rotate my phone".
 sources: [compose-state]
 verified: 2026-12-07
 recheck_by: 2027-12-07

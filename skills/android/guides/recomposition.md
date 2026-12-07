@@ -2,7 +2,7 @@
 id: recomposition
 domain: android
 summary: Recomposition is cheap until it is not; make composables skippable before optimising anything.
-load_when: The UI janks, a list scrolls badly, or a recomposition count looks wrong.
+load_when: The UI janks, a list scrolls badly, or a recomposition count looks wrong — "scrolling is laggy".
 sources: [compose-performance, compose-state]
 verified: 2026-12-07
 recheck_by: 2027-12-07

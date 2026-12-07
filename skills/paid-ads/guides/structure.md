@@ -2,7 +2,7 @@
 id: structure
 domain: paid-ads
 summary: Objective first, then campaign, then ad set, then ad — each level changing one thing.
-load_when: Setting up an account, or an account has accumulated campaigns nobody can explain.
+load_when: Setting up an account, or an account has accumulated campaigns nobody can explain — "my ad account is a mess".
 sources: [google-ads, meta-ads, godtier-ads]
 verified: 2026-12-07
 recheck_by: 2027-06-07

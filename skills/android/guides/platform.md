@@ -2,7 +2,7 @@
 id: platform
 domain: android
 summary: The target SDK deadline is annual and silent; read the behaviour changes, not just the number.
-load_when: Raising targetSdk, preparing a release, or a Play submission is blocked.
+load_when: Raising targetSdk, preparing a release, or a Play submission is blocked — "Google is rejecting my app update".
 sources: [target-sdk]
 verified: 2026-12-07
 recheck_by: 2027-03-07

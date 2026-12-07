@@ -2,7 +2,7 @@
 id: performance
 domain: web
 summary: Move the three metrics that users feel, measured in the field rather than the lab.
-load_when: A page feels slow, a bundle grows, or a metric regresses after a release.
+load_when: A page feels slow, a bundle grows, or a metric regresses after a release — "the site is slow".
 sources: [webdev, mdn, baseline]
 verified: 2026-12-06
 recheck_by: 2027-03-06

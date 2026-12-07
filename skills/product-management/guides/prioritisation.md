@@ -2,7 +2,7 @@
 id: prioritisation
 domain: product-management
 summary: A score orders the list; it does not make the decision, and pretending otherwise is the failure.
-load_when: Several worthwhile things compete for the same team, or a ranking is being defended.
+load_when: Several worthwhile things compete for the same team, or a ranking is being defended — "everything is urgent".
 sources: [rice, shape-up]
 verified: 2026-12-06
 recheck_by: 2028-12-06

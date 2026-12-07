@@ -2,7 +2,7 @@
 id: reporting
 domain: analytics
 summary: Lead with the decision, show the baseline, and make a dashboard answerable.
-load_when: Building a dashboard or a review, or a report nobody acts on.
+load_when: Building a dashboard or a review, or a report nobody acts on — "I need a dashboard".
 sources: [consumption, ga4]
 verified: 2026-12-07
 recheck_by: 2027-06-07

@@ -2,7 +2,7 @@
 id: reference
 domain: technical-documentation
 summary: Reference is a lookup table, so completeness beats prose and every entry looks the same.
-load_when: Documenting an API, a CLI, a config file, or an error catalogue.
+load_when: Documenting an API, a CLI, a config file, or an error catalogue — "how do I document this API".
 sources: [diataxis, google-style]
 verified: 2026-12-06
 recheck_by: 2027-06-06

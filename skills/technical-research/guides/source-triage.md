@@ -2,7 +2,7 @@
 id: source-triage
 domain: technical-research
 summary: Judge the source before you read it, laterally, in under a minute.
-load_when: A page, post, or paper is about to be treated as evidence.
+load_when: A page, post, or paper is about to be treated as evidence — "is this blog post trustworthy".
 sources: [sift]
 verified: 2026-12-06
 recheck_by: 2028-12-06

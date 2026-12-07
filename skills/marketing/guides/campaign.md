@@ -2,7 +2,7 @@
 id: campaign
 domain: marketing
 summary: A brief with one audience, one message, one measure, and a channel chosen for the job.
-load_when: Planning a launch, a campaign, or a quarter of marketing activity.
+load_when: Planning a launch, a campaign, or a quarter of marketing activity — "we're launching next month".
 sources: [95-5, ebi]
 verified: 2026-12-07
 recheck_by: 2028-12-07

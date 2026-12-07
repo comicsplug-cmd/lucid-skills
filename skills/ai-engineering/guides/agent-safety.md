@@ -2,7 +2,7 @@
 id: agent-safety
 domain: ai-engineering
 summary: Bound the blast radius with permissions, not with instructions asking the model to be careful.
-load_when: A model can call tools, read untrusted text, or take an action that is hard to undo.
+load_when: A model can call tools, read untrusted text, or take an action that is hard to undo — "the bot did something I didn't ask for".
 sources: [owasp-llm, mcp-spec]
 verified: 2026-12-06
 recheck_by: 2027-03-06

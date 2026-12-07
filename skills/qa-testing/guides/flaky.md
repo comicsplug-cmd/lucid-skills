@@ -2,7 +2,7 @@
 id: flaky
 domain: qa-testing
 summary: A flaky test is a defect report about your system, and it is quarantined until fixed.
-load_when: A test passes and fails without a code change.
+load_when: A test passes and fails without a code change — "the test passes when I run it alone".
 sources: [google-testing, fowler-testpyramid]
 verified: 2026-12-06
 recheck_by: 2027-06-06

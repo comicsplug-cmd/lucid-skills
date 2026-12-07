@@ -2,7 +2,7 @@
 id: messaging
 domain: marketing
 summary: One message per audience, in their words, with the proof attached.
-load_when: Writing a homepage, a deck, a pitch, or a campaign headline.
+load_when: Writing a homepage, a deck, a pitch, or a campaign headline — "what should the homepage say".
 sources: [dunford, ebi]
 verified: 2026-12-07
 recheck_by: 2028-12-07

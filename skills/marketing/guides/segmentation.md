@@ -2,7 +2,7 @@
 id: segmentation
 domain: marketing
 summary: Segment by what people are trying to do, then check the segment is big enough to matter.
-load_when: Choosing who to target, or a segment definition is not producing decisions.
+load_when: Choosing who to target, or a segment definition is not producing decisions — "who is this even for".
 sources: [ebi, dunford]
 verified: 2026-12-07
 recheck_by: 2028-12-07

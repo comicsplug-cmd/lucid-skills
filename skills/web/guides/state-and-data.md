@@ -2,7 +2,7 @@
 id: state-and-data
 domain: web
 summary: Give each piece of state one owner, and fetch in parallel rather than in a chain.
-load_when: Deciding where a value lives, or a page loads slowly in a staircase.
+load_when: Deciding where a value lives, or a page loads slowly in a staircase — "the page loads one thing at a time".
 sources: [mdn, mwg]
 verified: 2026-12-06
 recheck_by: 2027-06-06

@@ -2,7 +2,7 @@
 id: attribution
 domain: analytics
 summary: Attribution assigns credit; it does not measure cause. Keep the two questions separate.
-load_when: Deciding which channel gets credit, or a dashboard and an experiment disagree.
+load_when: Deciding which channel gets credit, or a dashboard and an experiment disagree — "which ad actually brought the sale".
 sources: [ga4]
 verified: 2026-12-07
 recheck_by: 2027-06-07

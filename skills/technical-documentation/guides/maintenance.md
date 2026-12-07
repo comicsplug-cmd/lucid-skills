@@ -2,7 +2,7 @@
 id: maintenance
 domain: technical-documentation
 summary: Docs go out of date in the same commit as the code, so make the change the trigger.
-load_when: Docs are out of date, wrong, or nobody updates them after a change.
+load_when: Docs are out of date, wrong, or nobody updates them after a change — "the docs are wrong".
 sources: [diataxis, google-style]
 verified: 2026-12-06
 recheck_by: 2027-06-06

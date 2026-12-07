@@ -2,7 +2,7 @@
 id: adr
 domain: architecture
 summary: One decision per record, dated and immutable, with the options that lost.
-load_when: A choice is hard to reverse, surprising, or about to be re-argued.
+load_when: A choice is hard to reverse, surprising, or about to be re-argued — "we keep arguing about the same choice".
 sources: [adr-github, iso42010]
 verified: 2026-12-06
 recheck_by: 2027-06-06

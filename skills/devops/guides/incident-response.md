@@ -2,7 +2,7 @@
 id: incident-response
 domain: devops
 summary: Stabilise first, diagnose second, and write the postmortem without blame.
-load_when: Something is down, degraded, or losing money right now.
+load_when: Something is down, degraded, or losing money right now — "the site is down".
 sources: [sre-book]
 verified: 2026-12-06
 recheck_by: 2027-06-06

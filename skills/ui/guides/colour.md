@@ -2,7 +2,7 @@
 id: colour
 domain: ui
 summary: Semantic names, a constrained palette, and contrast checked as a constraint rather than a preference.
-load_when: Choosing colours, adding a theme, or a palette looks muddy.
+load_when: Choosing colours, adding a theme, or a palette looks muddy — "the colours look cheap".
 sources: [material, dtcg]
 verified: 2026-12-07
 recheck_by: 2028-12-07

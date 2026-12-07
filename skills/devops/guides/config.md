@@ -2,7 +2,7 @@
 id: config
 domain: devops
 summary: Keep configuration in the environment, so the same artifact runs anywhere.
-load_when: Adding a setting, an endpoint, a credential, or a per-environment difference.
+load_when: Adding a setting, an endpoint, a credential, or a per-environment difference — "it works on my machine but not on the server".
 sources: [12factor, k8s-docs]
 verified: 2026-12-06
 recheck_by: 2027-03-06

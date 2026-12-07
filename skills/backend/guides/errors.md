@@ -2,7 +2,7 @@
 id: errors
 domain: backend
 summary: One error shape across the API, machine-readable and traceable.
-load_when: Defining an error response, or reviewing inconsistent error bodies.
+load_when: Defining an error response, or reviewing inconsistent error bodies — "the error message is useless".
 sources: [rfc9457, rfc9110]
 verified: 2026-12-06
 recheck_by: 2027-06-06

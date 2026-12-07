@@ -2,7 +2,7 @@
 id: style
 domain: technical-documentation
 summary: Second person, present tense, sentence case, and no adjectives that sell.
-load_when: Writing or editing prose that a developer will read.
+load_when: Writing or editing prose that a developer will read — "this reads badly".
 sources: [google-style, ms-style]
 verified: 2026-12-06
 recheck_by: 2027-06-06

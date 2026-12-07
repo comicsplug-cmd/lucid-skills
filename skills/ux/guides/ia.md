@@ -2,7 +2,7 @@
 id: ia
 domain: ux
 summary: Structure follows how people group things, and labels are theirs, not yours.
-load_when: Designing navigation, naming sections, or a menu has grown by accretion.
+load_when: Designing navigation, naming sections, or a menu has grown by accretion — "people can't find the settings".
 sources: [nng-cardsort, nng-heuristics]
 verified: 2026-12-07
 recheck_by: 2028-12-07

@@ -2,7 +2,7 @@
 id: indexing
 domain: database
 summary: Design the index around the query, with the columns in the order the query uses them.
-load_when: A query is slow, or a table is about to grow past a few thousand rows.
+load_when: A query is slow, or a table is about to grow past a few thousand rows — "the search got slow once we had more data".
 sources: [use-index-luke, pg-docs]
 verified: 2026-12-06
 recheck_by: 2027-06-06

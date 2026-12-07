@@ -2,7 +2,7 @@
 id: typography
 domain: ui
 summary: A short fixed scale, generous line height, and a line length you can measure.
-load_when: Text looks cramped, uneven, or the interface reads as amateur.
+load_when: Text looks cramped, uneven, or the interface reads as amateur — "the text looks cramped".
 sources: [material, refactoring-ui]
 verified: 2026-12-07
 recheck_by: 2028-12-07

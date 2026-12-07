@@ -2,7 +2,7 @@
 id: rendering-strategy
 domain: web
 summary: Choose where the HTML is produced, from the data's freshness and the reader's patience.
-load_when: Starting a route, or when a page is slow to paint or stale on arrival.
+load_when: Starting a route, or when a page is slow to paint or stale on arrival — "should this be a static page or not".
 sources: [mdn, webdev, mwg]
 verified: 2026-12-06
 recheck_by: 2027-06-06

@@ -2,7 +2,7 @@
 id: layout
 domain: ui
 summary: A spacing scale and a grid, so alignment is arithmetic rather than judgement.
-load_when: Laying out a screen, or spacing looks arbitrary and nothing lines up.
+load_when: Laying out a screen, or spacing looks arbitrary and nothing lines up — "nothing lines up".
 sources: [material, refactoring-ui, josh-flexbox]
 verified: 2026-12-07
 recheck_by: 2028-12-07

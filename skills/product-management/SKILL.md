@@ -23,6 +23,10 @@ lucid search "how to prioritise competing work" --domain product-management
 Two to five words, naming the technique rather than the situation. The hits carry the guide in
 the id, so the search routes as well as retrieves.
 
+When the request arrived as a symptom rather than a technique — "it charged my customer twice" —
+run `lucid symptoms "<the symptom>"` first. It matches only the guides' trigger conditions, so it
+is precise, and it is the only search that works before the mechanism has a name.
+
 ### 2. Retrieve
 
 ```sh

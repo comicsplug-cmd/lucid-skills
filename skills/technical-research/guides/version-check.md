@@ -2,7 +2,7 @@
 id: version-check
 domain: technical-research
 summary: Every version claim needs a date and an identifier, because the answer changes under you.
-load_when: A version, edition, revision, EOL date, or "current" status is about to be stated.
+load_when: A version, edition, revision, EOL date, or "current" status is about to be stated — "is this still the current version".
 sources: [icmje, crossref-retraction]
 verified: 2026-12-06
 recheck_by: 2027-06-06

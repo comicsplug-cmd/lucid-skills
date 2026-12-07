@@ -2,7 +2,7 @@
 id: reading
 domain: code-review
 summary: Read for intent, then tests, then the hunks that can break something.
-load_when: Opening a diff, especially a large one.
+load_when: Opening a diff, especially a large one — "this diff is 2000 lines".
 sources: [google-reviewer, google-review]
 verified: 2026-12-06
 recheck_by: 2027-06-06

@@ -2,7 +2,7 @@
 id: dependency-risk
 domain: security
 summary: Know what you ship, and triage by reachability rather than by severity label.
-load_when: Adding a dependency, upgrading one, or triaging an audit report.
+load_when: Adding a dependency, upgrading one, or triaging an audit report — "npm says there's a vulnerability".
 sources: [owasp-top10, owasp-asvs]
 verified: 2026-12-06
 recheck_by: 2027-03-06

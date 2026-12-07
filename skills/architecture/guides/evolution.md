@@ -2,7 +2,7 @@
 id: evolution
 domain: architecture
 summary: Strangle the old path instead of rewriting it, and test the property you care about.
-load_when: A system must absorb a requirement it was not shaped for, without a rewrite.
+load_when: A system must absorb a requirement it was not shaped for, without a rewrite — "we need to add this without a rewrite".
 sources: [fowler-strangler, aws-wa]
 verified: 2026-12-06
 recheck_by: 2027-06-06

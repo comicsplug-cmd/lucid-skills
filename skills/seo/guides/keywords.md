@@ -2,7 +2,7 @@
 id: keywords
 domain: seo
 summary: Cluster by intent, then decide per cluster whether you can win it.
-load_when: Building a keyword list, or deciding what content to write next.
+load_when: Building a keyword list, or deciding what content to write next — "what should I write about".
 sources: [essentials, helpful, ahrefs-keywords]
 verified: 2026-12-07
 recheck_by: 2027-12-07

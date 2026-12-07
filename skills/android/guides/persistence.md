@@ -2,7 +2,7 @@
 id: persistence
 domain: android
 summary: Export the schema, write a migration, and never ship destructive fallback.
-load_when: Adding or changing a table, or a release needs to change stored data.
+load_when: Adding or changing a table, or a release needs to change stored data — "the data vanishes when I reopen the app".
 sources: [room]
 verified: 2026-12-07
 recheck_by: 2027-12-07

@@ -2,7 +2,7 @@
 id: cta
 domain: copywriting
 summary: Name the action, say what happens next, and make it the only one on the screen.
-load_when: Writing a button, a form, or the end of a page.
+load_when: Writing a button, a form, or the end of a page — "what should the button say".
 sources: [plainlanguage]
 verified: 2026-12-07
 recheck_by: 2028-12-07

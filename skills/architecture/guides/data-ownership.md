@@ -2,7 +2,7 @@
 id: data-ownership
 domain: architecture
 summary: One writer per fact, and every other reader owns a copy it knows is stale.
-load_when: Two components need the same data, or a service wants to read another's tables.
+load_when: Two components need the same data, or a service wants to read another's tables — "two parts both want to own the same data".
 sources: [aws-wa, fowler-strangler]
 verified: 2026-12-06
 recheck_by: 2027-06-06

@@ -2,7 +2,7 @@
 id: drift
 domain: current-affairs
 summary: Set the recheck interval from how the source moves, not from a calendar habit.
-load_when: Setting or changing a recheck date, or deciding what to check first.
+load_when: Setting or changing a recheck date, or deciding what to check first — "how often should I check this".
 sources: [icmje, semver]
 verified: 2026-12-07
 recheck_by: 2028-12-07
