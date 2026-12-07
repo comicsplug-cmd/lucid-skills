@@ -3,7 +3,7 @@ id: hooks
 domain: copywriting
 summary: The first line earns the second; open on the reader's problem, not on your announcement.
 load_when: Writing an opening line, an email first sentence, or a social post.
-sources: [plainlanguage, ogilvy]
+sources: [plainlanguage, ogilvy, pas-neilpatel]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -27,6 +27,9 @@ fact, or a question they want answered. It does not describe the document that f
    message; two asks halve the response to both.
 6. **Read it aloud.** If you run out of breath, the sentence is too long. This is the plain-language test
    that catches most of the rest.
+7. **Structure as problem, agitate, solve.** PAS names the reader's problem, shows why it matters and
+   what they lose by ignoring it, then presents the outcome as the solution. Agitation is not invented
+   drama; it is the consequence stated plainly.
 
 ## Worked example
 

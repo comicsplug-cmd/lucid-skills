@@ -3,7 +3,7 @@ id: proposal
 domain: current-affairs
 summary: Propose the change with its evidence; never edit the guide you were asked to check.
 load_when: A check found a change, and the update needs to reach the owning domain.
-sources: [verify]
+sources: [crossref]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---

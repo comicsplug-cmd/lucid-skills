@@ -3,7 +3,7 @@ id: measurement-plan
 domain: analytics
 summary: Write the questions first, then the metrics, then the events — in that order.
 load_when: Starting measurement for a product or campaign, or a dashboard exists with no decisions.
-sources: [ga4]
+sources: [ga4, kaushik-measurement]
 verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
@@ -27,6 +27,9 @@ and each event to an owner. A new event must name the question it would answer o
    fix. The review date is what makes that visible.
 6. **Decide what will not be measured.** Consent and data minimisation are reasons to collect less, not
    more. Write the exclusions down.
+7. **Write the five-step contract.** Kaushik's model makes measurement a business contract:
+   objectives, goals, KPIs, targets, segments — covering acquisition, behaviour and outcomes. Targets
+   must be agreed before launch or success is undecidable.
 
 ## Worked example
 

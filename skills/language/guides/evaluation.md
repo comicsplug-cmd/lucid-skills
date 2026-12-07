@@ -3,7 +3,7 @@ id: evaluation
 domain: language
 summary: Test prose with readers and tasks, not with a style score.
 load_when: Asked whether a document is well written, or a rewrite needs judging.
-sources: [plainlanguage]
+sources: [plainlanguage, purdue-owl]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -28,6 +28,9 @@ small number of named failure modes. A checklist is used to find problems, not t
    cannot tell you whether the explanation is correct or whether the term is familiar to this audience.
 6. **Re-test after a rewrite on the same task.** Otherwise you are measuring a different thing and
    calling it improvement.
+7. **Separate revision from proofreading.** Purdue OWL describes a workflow of pre-writing, organising
+   and revising, with proofreading as a final search for errors. Its reverse-outline exercise exposes
+   organisation and clarity problems that a spellcheck cannot.
 
 ## Worked example
 

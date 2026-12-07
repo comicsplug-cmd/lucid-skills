@@ -143,6 +143,11 @@ QUERIES = [
     ("verify a claim against its source", "current-affairs/verify"),
     ("propose a documentation change", "current-affairs/proposal"),
     ("who accepts a correction", "current-affairs/acceptance"),
+    ("keyword difficulty is not links to rank first", "seo/keywords"),
+    ("wcag checklist is not the standard", "web/accessibility"),
+    ("gtm version naming review", "analytics/event-tracking"),
+    ("reverse outline clarity organisation", "language/evaluation"),
+    ("checkout account prompt before confirmation", "ux/interaction-design"),
 ]
 
 failures: list[str] = []

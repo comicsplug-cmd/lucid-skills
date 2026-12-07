@@ -3,7 +3,7 @@ id: keywords
 domain: seo
 summary: Cluster by intent, then decide per cluster whether you can win it.
 load_when: Building a keyword list, or deciding what content to write next.
-sources: [essentials, helpful]
+sources: [essentials, helpful, ahrefs-keywords]
 verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
@@ -27,6 +27,9 @@ demand, and a decision per cluster: write, improve an existing page, or leave al
    page two is usually cheaper than a new one.
 6. **Record the decision.** Write, improve, or skip, with the reason. A keyword spreadsheet without
    decisions becomes an annual artefact nobody uses.
+7. **Treat difficulty as a planning signal, not a filter.** Ahrefs defines keyword difficulty from the
+   number of unique sites linking to the top-10 results — not the links needed for #1 — and warns that
+   filtering only for KD 0-10 misses high-value topics. Inspect the results and judge manually.
 
 ## Worked example
 

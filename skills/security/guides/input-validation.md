@@ -3,26 +3,25 @@ id: input-validation
 domain: security
 summary: Validate at the boundary, encode at the sink, and never build a query by concatenation.
 load_when: Accepting a request body, a header, a file, or a webhook payload.
-sources: [owasp-top10, owasp-cheatsheets, cwe]
+sources: [owasp-top10, owasp-cheatsheets, cwe, portswigger-ssrf]
 verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
 ## What good looks like
 
-Untrusted data is checked once, where it enters, against an allow-list of shape and value — and every
-place it is used has the correct encoding for that context.
+Untrusted data is checked once at the boundary against an allow-list, and encoded correctly at every
+sink.
 
 ## How to
 
-1. Validate at the boundary where data enters. Validation deeper in the stack runs after the value has
-   already been used.
+1. Validate at the boundary. Deeper validation runs after the value has been used.
 2. Prefer an allow-list of shape and value over a deny-list of known-bad input. Deny-lists fail on the
    next encoding.
 3. Separate the two jobs that are often confused:
-   - **Input validation** answers "is this a plausible value?" — type, length, range, format.
-   - **Output encoding** answers "is this safe in *this* sink?" — SQL, HTML, shell, template, header.
-   Validation does not make output safe. Encoding does.
+   - **Validation:** "is this plausible?" — type, length, range, format.
+   - **Encoding:** "is this safe in this sink?" — SQL, HTML, shell, template, header.
+   Validation does not make output safe.
 4. Match the control to the sink:
 
    | Sink | Control | Weakness |
@@ -34,10 +33,13 @@ place it is used has the correct encoding for that context.
    | Outbound URL | Allow-list of hosts and schemes | CWE-918 |
    | Deserialization | Schema-constrained parsers only | CWE-502 |
 
-5. Cap size and depth before parsing. A 2 GB JSON body or a 10,000-level nested object is a denial of
-   service that arrives before any validation runs.
-6. For uploads, check content type by inspecting the bytes rather than the header, store outside the web
-   root, and serve with `Content-Disposition: attachment` unless inline is required.
+5. Cap size and depth before parsing: a huge body or deeply nested object is a denial of service before
+   validation runs.
+6. For uploads, inspect bytes for content type, store outside the web root, and serve as attachment
+   unless inline is required.
+7. **Validate URL inputs as a trust boundary.** PortSwigger describes SSRF as the server requesting an
+   unintended location, often loopback or an internal backend. Blacklists fail via alternate IP forms,
+   DNS, encoding and redirects; allow-list destinations at the network layer.
 
 ## Worked example
 
@@ -49,8 +51,7 @@ q = f"SELECT * FROM invoices WHERE id = '{invoice_id}'"
 cur.execute("SELECT * FROM invoices WHERE id = %s", (invoice_id,))
 ```
 
-The second form is not "safer" — it is structurally incapable of injection, because the value never
-becomes part of the SQL text.
+The second form is structurally incapable of injection: the value never becomes SQL text.
 
 ## Variations
 

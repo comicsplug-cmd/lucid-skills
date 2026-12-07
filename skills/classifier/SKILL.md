@@ -40,6 +40,14 @@ Each is its own skill. Rank by the capability the task needs, not by the technol
 | `ux` | information architecture, interaction design, journeys, research, usability |
 | `web` | accessibility, hydration, performance, rendering strategy, state and data |
 
+## Re-added tool skill
+
+The host installed `obsidian` when the user attached the Obsidian skill on 2026-12-07.
+
+| skill | takes |
+|---|---|
+| `obsidian` | Obsidian vaults through the official `obsidian` CLI |
+
 ## Rules
 
 1. Name **up to three** skills, ranked: primary, secondary, tertiary. Load the primary and work from it.

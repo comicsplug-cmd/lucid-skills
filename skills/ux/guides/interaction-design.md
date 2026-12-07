@@ -3,7 +3,7 @@ id: interaction-design
 domain: ux
 summary: Every action gets feedback, every wait gets a state, and every error is recoverable.
 load_when: Designing a flow, a form, or any multi-step interaction.
-sources: [nng-heuristics]
+sources: [nng-heuristics, baymard-checkout]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -27,6 +27,9 @@ through for the failure at every step rather than only the happy path.
    undo needs a confirmation that names the consequence.
 6. **Match the real world.** Order of steps, labels, and units should match how the task is done
    offline. This is where most "confusing" findings actually originate.
+7. **Design checkout as decisions, not fields.** Baymard's 2026 benchmark found 56% of sites prompt
+   for account creation before confirmation, 48% show delivery speed instead of a date, and 50% mark
+   only optional fields; 32% of tested participants missed a required field as a result.
 
 ## Worked example
 

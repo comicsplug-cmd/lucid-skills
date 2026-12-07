@@ -252,11 +252,16 @@ def build_index(quiet: bool = False) -> int:
         sources = {s["id"]: s for s in read_tsv(domain_dir / "sources.tsv") if s.get("id")}
 
         for sid, s in sources.items():
-            seen_sources.add(sid)
+            # Source ids are local to a domain, so the durable index must
+            # namespace them. Three pairs are deliberately reused across
+            # domains (plainlanguage, google-style, icmje); without the
+            # prefix their citations collapse into one another.
+            key = f"{domain}/{sid}"
+            seen_sources.add(key)
             con.execute(
                 "INSERT OR REPLACE INTO sources(id,domain,url,title,status,accessed,note) "
                 "VALUES(?,?,?,?,?,?,?)",
-                (sid, domain, s.get("url", ""), s.get("title", ""), s.get("status", ""),
+                (key, domain, s.get("url", ""), s.get("title", ""), s.get("status", ""),
                  s.get("accessed", ""), s.get("note", "")),
             )
 
@@ -313,7 +318,7 @@ def build_index(quiet: bool = False) -> int:
                     problems.append(f"{rel(guide_path)}: unknown source '{sid}'")
                     continue
                 con.execute("INSERT INTO citations(chunk_id,source_id,locator) VALUES(?,?,?)",
-                            (gid, sid, sources[sid].get("locator", "")))
+                            (gid, f"{domain}/{sid}", sources[sid].get("locator", "")))
 
         for e in read_tsv(domain_dir / "edges.tsv"):
             con.execute("INSERT INTO edges(from_id,to_id,kind) VALUES(?,?,?)",

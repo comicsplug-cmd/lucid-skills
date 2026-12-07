@@ -3,32 +3,31 @@ id: lifecycle
 domain: android
 summary: Configuration change is not process death, and only saved state survives the second one.
 load_when: State disappears on rotation, in the background, or after returning to the app.
-sources: [lifecycle]
+sources: [lifecycle, commonsware-android]
 verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
 
 ## What good looks like
 
-A ViewModel survives rotation and does not survive process death; anything the user would notice
-losing is in `SavedStateHandle` or persisted. Both cases are tested deliberately rather than
-discovered in a bug report.
+A ViewModel survives rotation, not process death; anything the user would miss is in
+`SavedStateHandle` or on disk. Test both deliberately.
 
 ## How to
 
 1. **Know the two events.** Configuration change destroys the activity but keeps the process, so a
    ViewModel survives and a field in the composable does not. Process death kills everything, so only
    what you wrote to `SavedStateHandle` or disk comes back.
-2. **Put user-visible transient state in `SavedStateHandle`.** A half-filled form, a scroll position
-   the user would notice, a selected tab. Not the whole list — re-fetch that.
-3. **Test process death on purpose.** "Don't keep activities" in developer options, or
-   `adb shell am kill`, reproduces it in seconds. Most teams never run it and ship the crash.
+2. **Put user-visible transient state in `SavedStateHandle`:** a half-filled form, a noticeable scroll
+   position, a selected tab. Not the whole list — re-fetch that.
+3. **Test process death on purpose:** "Don't keep activities" or `adb shell am kill` reproduces it in
+   seconds. Most teams ship the crash.
 4. **Collect flows with the right scope.** `collectAsStateWithLifecycle` stops collection when the UI
    is not visible; collecting in a plain scope keeps work running behind a stopped screen.
 5. **Do not hold a `Context` in a ViewModel.** An activity context there outlives the activity it
    belongs to. Application context if unavoidable, and usually it is avoidable.
-6. **Cancel work with the owner, not the screen.** A request started in a ViewModel survives rotation
-   by design; one started in a composable's scope does not, and that difference is usually the bug.
+6. **Cancel work with the owner, not the screen:** a ViewModel request survives rotation; a
+   composable-scoped one does not.
 
 ## Worked example
 
@@ -45,8 +44,7 @@ Fix      the form model lives in the ViewModel and is written to
          The card number is not written there — it is re-entered.
 ```
 
-The second half matters: `SavedStateHandle` is written to disk by the system, so it is not the place
-for a card number.
+`SavedStateHandle` is written to disk by the system, so it is not the place for a card number.
 
 ## Variations
 
@@ -58,6 +56,9 @@ for a card number.
   as input and load from it, rather than expecting prior state.
 - **Media and calls** — a foreground service is the answer to "keep working while backgrounded", not a
   longer-lived ViewModel.
+- **Dated reference** — *The Busy Coder's Guide to Android Development* is a final, Java/pre-Jetpack
+  edition for Android 9. Its chapters on the process model, lifecycle, services and jank are useful for
+  edge cases; its APIs are not current guidance.
 
 ## Signals you got it wrong
 

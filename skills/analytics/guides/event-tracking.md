@@ -3,7 +3,7 @@ id: event-tracking
 domain: analytics
 summary: Name events as noun_verb, version the schema, and test before shipping.
 load_when: Implementing tracking, or a metric suddenly changes without a product release.
-sources: [ga4, gtm]
+sources: [ga4, gtm, simoahava-gtm-versions]
 verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
@@ -28,6 +28,9 @@ change is a reviewed change with a migration — the same discipline as an API c
    discovering a broken name after a campaign has spent.
 6. **Do not collect what the plan does not use.** Personal data in an event property is a liability, and
    it is almost always there because someone thought it might be useful later.
+7. **Name container versions.** Simo Ahava notes that GTM can generate version names and descriptions
+   automatically, but they are a starting point: his example omitted 29 paused tags. Review and amend
+   the summary so the container history stays a usable log.
 
 ## Worked example
 

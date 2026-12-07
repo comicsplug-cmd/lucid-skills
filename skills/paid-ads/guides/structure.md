@@ -3,7 +3,7 @@ id: structure
 domain: paid-ads
 summary: Objective first, then campaign, then ad set, then ad — each level changing one thing.
 load_when: Setting up an account, or an account has accumulated campaigns nobody can explain.
-sources: [google-ads, meta-ads]
+sources: [google-ads, meta-ads, godtier-ads]
 verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
@@ -28,6 +28,9 @@ targeting or bidding variable, and an outsider can say what each level is testin
    test. `Campaign 7` is a name that explains nothing in six weeks.
 6. **Audit the account on a schedule.** Accounts accrete experiments. An annual pass that archives
    everything with no spend or no learning is worth more than a new feature.
+7. **Keep an SOP, not a bag of hacks.** God Tier Ads argues that frameworks survive UI and hack churn,
+   and reports 200+ documented updates to its playbook since 2020. Use practitioner SOPs for
+   repeatability, then verify concrete settings against current platform help.
 
 ## Worked example
 
