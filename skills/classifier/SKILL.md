@@ -24,6 +24,7 @@ Each is its own skill. Pick by the capability the task needs, not by the technol
 | `code-review` | author, feedback, reading, scope, size |
 | `database` | indexing, migrations, n plus one, query plans, schema design, transactions |
 | `devops` | config, containers, incident response, pipelines, rollout |
+| `marketing` | brand, campaign, messaging, positioning, segmentation |
 | `product-management` | appetite, discovery, outcomes, prioritisation, problem framing, specs |
 | `qa-testing` | flaky, integration, strategy, test doubles, unit tests |
 | `security` | authentication, authorization, dependency risk, input validation, secrets, threat modelling |

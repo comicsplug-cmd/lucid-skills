@@ -108,6 +108,11 @@ QUERIES = [
     ("navigation structure card sort", "ux/ia"),
     ("form error message wording", "ux/interaction-design"),
     ("map the whole customer journey", "ux/journeys"),
+    ("how to position a product", "marketing/positioning"),
+    ("homepage headline value proposition", "marketing/messaging"),
+    ("who should we target segment", "marketing/segmentation"),
+    ("launch campaign budget split", "marketing/campaign"),
+    ("brand awareness versus leads", "marketing/brand"),
 ]
 
 failures: list[str] = []

@@ -30,13 +30,14 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `android` | 6 | state, recomposition, lifecycle, persistence, background work, platform target |
 | `architecture` | 6 | boundaries, contracts, data ownership, ADR, diagrams, evolution |
 | `code-review` | 5 | what to look for, size, reading a diff, feedback, the author's side |
+| `marketing` | 5 | positioning, messaging, segmentation, campaign, brand |
 | `product-management` | 6 | problem framing, prioritisation, appetite, discovery, specs, outcomes |
 | `qa-testing` | 5 | strategy, unit tests, doubles, integration, flaky tests |
 | `technical-documentation` | 5 | forms, style, reference, structure, maintenance |
 | `technical-research` | 5 | source triage, triangulation, version check, citation, uncertainty |
 
-Fifteen domains built. The remaining ones from v1 (`language`, `current-affairs`, and the marketing
-family) are rebuilt to this format one at a time, ordered by how fast their sources drift.
+Sixteen domains built. Remaining: `copywriting`, `seo`, `paid-ads`, `analytics`, `language`, and
+`current-affairs`.
 
 `chief-of-staff` is not rebuilt as a domain. In v1 it was orchestration — a router that read the request
 and forwarded to another skill — and it carried no knowledge. What it was trying to do is now done once,
