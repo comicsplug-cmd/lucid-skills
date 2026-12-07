@@ -3,7 +3,7 @@ id: verify
 domain: current-affairs
 summary: Verify against the primary artefact, with a date and a confidence you can defend.
 load_when: A specific claim needs rechecking against its source.
-sources: [crossref, icmje]
+sources: [crossref, icmje, retraction-watch]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -27,6 +27,9 @@ changed, unverifiable, or retracted — with the access date attached.
    open data. A retracted source is not weak evidence; it is no longer evidence.
 6. **Allow the fourth verdict.** "Unverifiable" is a legitimate outcome when the source is gone or the
    claim was never stated by it. Reporting "confirmed" because you found a similar claim is the failure.
+7. **Watch for integrity signals, not just retractions.** Retraction Watch treats retractions as a window
+   into the scientific process and also tracks corrections, hijacked journals and duplicated images. A
+   paper can be questionable before it is retracted, so the check is broader than one status flag.
 
 ## Worked example
 

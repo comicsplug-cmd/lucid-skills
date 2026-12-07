@@ -148,6 +148,7 @@ QUERIES = [
     ("gtm version naming review", "analytics/event-tracking"),
     ("reverse outline clarity organisation", "language/evaluation"),
     ("checkout account prompt before confirmation", "ux/interaction-design"),
+    ("research integrity signals retractions corrections", "current-affairs/verify"),
 ]
 
 failures: list[str] = []
