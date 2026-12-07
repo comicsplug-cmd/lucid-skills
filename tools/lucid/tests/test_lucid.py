@@ -97,6 +97,17 @@ QUERIES = [
     ("room migration test old schema", "android/persistence"),
     ("workmanager retry with network constraint", "android/background"),
     ("play store target sdk requirement", "android/platform"),
+    ("screen looks flat no hierarchy", "ui/visual-hierarchy"),
+    ("type scale and line height", "ui/typography"),
+    ("colour tokens for dark mode", "ui/colour"),
+    ("button states focus disabled", "ui/components"),
+    ("spacing scale and grid breakpoints", "ui/layout"),
+    ("design tokens versioning", "ui/design-systems"),
+    ("how many users for a usability test", "ux/usability"),
+    ("how many user interviews do we need", "ux/research"),
+    ("navigation structure card sort", "ux/ia"),
+    ("form error message wording", "ux/interaction-design"),
+    ("map the whole customer journey", "ux/journeys"),
 ]
 
 failures: list[str] = []

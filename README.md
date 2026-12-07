@@ -21,6 +21,8 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 |---|---|---|
 | `backend` | 9 | resources, status codes, errors, pagination, idempotency, versioning, resilience, async delivery, observability |
 | `security` | 6 | threat modelling, authentication, authorization, secrets, input validation, dependency risk |
+| `ui` | 6 | visual hierarchy, typography, colour, layout, components, design systems |
+| `ux` | 5 | research, usability, information architecture, interaction design, journeys |
 | `web` | 5 | rendering strategy, hydration, state and data, accessibility, performance |
 | `database` | 6 | schema design, indexing, query plans, transactions, migrations, N+1 |
 | `devops` | 5 | pipelines, containers, rollout, config, incident response |
@@ -33,13 +35,20 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `technical-documentation` | 5 | forms, style, reference, structure, maintenance |
 | `technical-research` | 5 | source triage, triangulation, version check, citation, uncertainty |
 
-Thirteen domains built. The remaining ones from v1 (`language`, `current-affairs`, `ui`, `ux`, and the
-twelve-domain marketing family) are rebuilt to this format one at a time, ordered by how fast their
-sources drift.
+Fifteen domains built. The remaining ones from v1 (`language`, `current-affairs`, and the marketing
+family) are rebuilt to this format one at a time, ordered by how fast their sources drift.
 
 `chief-of-staff` is not rebuilt as a domain. In v1 it was orchestration — a router that read the request
 and forwarded to another skill — and it carried no knowledge. What it was trying to do is now done once,
 at the package level, by `skills/classifier`.
+
+The marketing family is rebuilt as **five** domains — `marketing`, `copywriting`, `seo`, `paid-ads`,
+`analytics` — not the twelve v1 shipped. v1's split followed team boundaries rather than knowledge:
+`marketing-strategy`, `brand-strategy`, `content-marketing` and `market-research` all answer "what should
+we say and to whom", and a reader who lands in the wrong one of the four gets a partial answer. The same
+applies to `advertising-graphic-design`, `motion-graphics` and `video-advertising`, which are one craft
+with three output formats. Five skills that each cover their subject beat twelve that each cover a
+quarter of it, and the router only has to be right once.
 
 ## One router, one skill per domain
 

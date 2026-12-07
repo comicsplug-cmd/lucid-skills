@@ -577,6 +577,19 @@ def check() -> int:
                 errors.append(f"{rel(src_path)}: source '{s.get('id','?')}' has unknown "
                               f"status '{s.get('status')}' ({'|'.join(sorted(VALID_STATUS))})")
 
+    # Edges are the cross-references a reader is meant to follow. A row naming a
+    # guide that does not exist is a dead end, and nothing else notices it —
+    # the guides still search, the links just go nowhere.
+    known = {f"{g.parent.parent.name}/{meta.get('id', g.stem)}"
+             for g in SKILLS.glob("*/guides/*.md")
+             for meta in [parse_frontmatter(g.read_text(encoding="utf-8-sig"))[0]]}
+    for edge_path in sorted(SKILLS.glob("*/edges.tsv")):
+        for row in read_tsv(edge_path):
+            for side in ("from", "to"):
+                ref = row.get(side, "")
+                if ref and ref not in known:
+                    errors.append(f"{rel(edge_path)}: edge {side} '{ref}' names no guide")
+
     for w in warnings:
         print(f"warn  {w}")
     for e in errors:

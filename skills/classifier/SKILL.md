@@ -29,6 +29,8 @@ Each is its own skill. Pick by the capability the task needs, not by the technol
 | `security` | authentication, authorization, dependency risk, input validation, secrets, threat modelling |
 | `technical-documentation` | forms, maintenance, reference, structure, style |
 | `technical-research` | citation, source triage, triangulation, uncertainty, version check |
+| `ui` | colour, components, design systems, layout, typography, visual hierarchy |
+| `ux` | information architecture, interaction design, journeys, research, usability |
 | `web` | accessibility, hydration, performance, rendering strategy, state and data |
 
 ## Other skills
