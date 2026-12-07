@@ -128,6 +128,11 @@ QUERIES = [
     ("target cpa stuck in learning", "paid-ads/bidding"),
     ("ad creative variants testing", "paid-ads/creative"),
     ("campaign spends all budget poor return", "paid-ads/budget"),
+    ("measurement plan for a launch", "analytics/measurement-plan"),
+    ("event naming convention", "analytics/event-tracking"),
+    ("attribution versus incrementality", "analytics/attribution"),
+    ("how to design a dashboard", "analytics/reporting"),
+    ("metric changed with no release", "analytics/data-quality"),
 ]
 
 failures: list[str] = []

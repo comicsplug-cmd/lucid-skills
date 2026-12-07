@@ -28,6 +28,7 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `database` | 6 | schema design, indexing, query plans, transactions, migrations, N+1 |
 | `devops` | 5 | pipelines, containers, rollout, config, incident response |
 | `ai-engineering` | 6 | context budget, structured output, tool design, retrieval, evaluation, agent safety |
+| `analytics` | 5 | measurement plan, event tracking, attribution, reporting, data quality |
 | `android` | 6 | state, recomposition, lifecycle, persistence, background work, platform target |
 | `architecture` | 6 | boundaries, contracts, data ownership, ADR, diagrams, evolution |
 | `code-review` | 5 | what to look for, size, reading a diff, feedback, the author's side |
@@ -39,7 +40,7 @@ over budget, and it warns on imperative prohibitions outside quoted material.
 | `technical-documentation` | 5 | forms, style, reference, structure, maintenance |
 | `technical-research` | 5 | source triage, triangulation, version check, citation, uncertainty |
 
-Nineteen domains built. Remaining: `analytics`, `language`, and `current-affairs`.
+Twenty domains built. Remaining: `language` and `current-affairs`.
 
 `chief-of-staff` is not rebuilt as a domain. In v1 it was orchestration — a router that read the request
 and forwarded to another skill — and it carried no knowledge. What it was trying to do is now done once,

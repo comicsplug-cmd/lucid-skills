@@ -1,0 +1,61 @@
+---
+id: event-tracking
+domain: analytics
+summary: Name events as noun_verb, version the schema, and test before shipping.
+load_when: Implementing tracking, or a metric suddenly changes without a product release.
+sources: [ga4, gtm]
+verified: 2026-12-07
+recheck_by: 2027-06-07
+---
+
+## What good looks like
+
+Event names follow one convention, property names and types are stable across the product, and a schema
+change is a reviewed change with a migration — the same discipline as an API contract.
+
+## How to
+
+1. **Use noun_verb names.** `order_submitted`, `checkout_started`. Verb-first or mixed conventions make
+   queries depend on memory. One pattern, documented.
+2. **Keep properties flat and typed.** `account_id` is a string every time; `duration_ms` is a number in
+   milliseconds every time. An event that sends `duration` as "12s" once and 12000 later breaks every
+   aggregate.
+3. **Version the schema.** Add `schema_version` and handle both versions in the pipeline. A silent
+   property rename is indistinguishable from a behaviour change in the chart.
+4. **Send identity consistently.** One anonymous id before sign-in, one user id after, with a clear rule
+   for merging. Two ids for the same person double-count; one id shared across people corrupts segments.
+5. **Test in a staging property.** A debug view that shows the exact event and properties is cheaper than
+   discovering a broken name after a campaign has spent.
+6. **Do not collect what the plan does not use.** Personal data in an event property is a liability, and
+   it is almost always there because someone thought it might be useful later.
+
+## Worked example
+
+```
+Version 1  order_submitted {account_id, source, duration_ms}
+Version 2  order_submitted {account_id, source, duration_ms,
+                            schema_version: 2, repeat: true}
+
+Pipeline rule: if schema_version == 1, repeat = false.
+Report continues across the change; no break in the series.
+```
+
+Without the version, the day of the release shows a rise in repeat orders that never happened.
+
+## Variations
+
+- **Mobile** — offline events queue. Include an event timestamp distinct from the send time, or a
+  three-day offline gap shifts data into the wrong day.
+- **Server-side** — more reliable for revenue events, but it needs the same schema and identity rules.
+  A server event and a browser event with different names double-count.
+- **Consent mode** — tag behaviour changes with consent state. Test the declined path, not just the
+  accepted one; the accepted path usually works by default.
+- **Bots and internal traffic** — filter them at collection, and record the filter. A filter added later
+  makes historical comparisons invalid.
+
+## Signals you got it wrong
+
+- Two names for the same action across web and app.
+- A property that is a string in one event and a number in another.
+- A metric that changed on a Tuesday with no release.
+- No staging property, so the first production event is the test.
