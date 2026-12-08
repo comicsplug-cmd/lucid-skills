@@ -4,6 +4,7 @@ component: reading
 domain: code-review
 summary: Read for intent, then tests, then the hunks that can break something.
 load_when: Opening a diff, especially a large one — "this diff is 2000 lines".
+bends_when: the diff is generated — reading line by line reviews the output, not the input
 sources: [google-reviewer, google-review]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -50,6 +51,10 @@ across the diff spends it on the least risky lines.
   rather than the whole change again.
 - **Two reviewers, split by concern** on a change that spans areas: one reads the data path, one the
   interface.
+
+## Where this bends
+
+Assumes the diff was written by a person. A generated diff is reviewed as output, and the input — the generator — is what needs reading. `google-reviewer`
 
 ## Signals you got it wrong
 

@@ -4,6 +4,7 @@ component: data-ownership
 domain: architecture
 summary: One writer per fact, and every other reader owns a copy it knows is stale.
 load_when: Two components need the same data, or a service wants to read another's tables — "two parts both want to own the same data".
+bends_when: the fact is a derived total — two writers recompute it and the last one wins with a different answer
 sources: [aws-wa, fowler-strangler]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -49,6 +50,10 @@ not for charging.
   cheap, and not a distributed system.
 - **Owner-published view** (a materialised projection the owner maintains) when several readers need the
   same join and rebuilding it per reader is waste.
+
+## Where this bends
+
+Assumes the fact has one writer. A derived total with two is recomputed twice, and the last one wins with a different answer. `aws-wa`
 
 ## Signals you got it wrong
 

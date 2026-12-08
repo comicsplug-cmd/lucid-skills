@@ -4,7 +4,8 @@ component: email
 domain: copywriting
 summary: One message, one ask, and a subject line that survives truncation.
 load_when: Writing a campaign email, a sequence, or a transactional message — "write me a follow-up email".
-sources: [plainlanguage, ogilvy]
+bends_when: the message is transactional — a promotional subject line gets it filtered and the ask competes with the receipt
+sources: [plainlanguage, ogilvy, whywebuy, copyhackers]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -58,6 +59,10 @@ Subject plus preview is one sentence that names the problem and the ask. The bod
   demo".
 - **Regulated industries** — unsubscribe and identification are legal requirements, not copy decisions.
   Put them where they do not compete with the ask.
+
+## Where this bends
+
+Assumes the message is marketing. A transactional mail with a promotional subject line gets filtered, and the ask competes with the receipt. `ogilvy`
 
 ## Signals you got it wrong
 

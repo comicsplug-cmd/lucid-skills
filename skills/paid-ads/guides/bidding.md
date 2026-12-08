@@ -4,7 +4,8 @@ component: bidding
 domain: paid-ads
 summary: Pick the bid strategy that matches the signal you actually have, then leave it alone.
 load_when: Choosing a bid strategy, or a campaign is stuck in learning or missing target — "my ads stopped spending".
-sources: [google-ads, meta-ads]
+bends_when: conversion volume is too low for the algorithm to learn — automated bidding spends the budget on noise, and manual or maximise-clicks is the honest choice
+sources: [google-ads, meta-ads, solutions8, foxwell]
 verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
@@ -54,6 +55,11 @@ Each intervention changes one thing and is allowed a learning window.
   not during it.
 - **Manual bidding** — still right for a small, tightly defined campaign where the platform has no
   useful signal. Document why, since the default assumption should be otherwise.
+
+## Where this bends
+
+Assumes enough conversions to learn from. Below a few dozen a month the automated strategy has no signal and
+spends on noise; manual bidding or maximise-clicks is honest until volume exists. `foxwell`
 
 ## Signals you got it wrong
 

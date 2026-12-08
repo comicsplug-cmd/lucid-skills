@@ -4,6 +4,7 @@ component: size
 domain: code-review
 summary: One self-contained pull request, around 100 lines, split before you start.
 load_when: A pull request is growing, or a review is taking days — "this PR has been open for a week".
+bends_when: the split produces two changes that cannot ship separately — the small pull request is then a broken one
 sources: [google-small-cls, google-review]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -49,6 +50,10 @@ none.
 - **Large generated changes** — a codemod, a dependency bump — reviewed by verifying the tool and sampling
   the output rather than reading every hunk.
 - **Emergency fixes** reviewed after merge, with the size rule suspended and the postmortem covering it.
+
+## Where this bends
+
+Assumes the split can ship. Where two halves cannot land separately, a small pull request is a broken one. `google-small-cls`
 
 ## Signals you got it wrong
 

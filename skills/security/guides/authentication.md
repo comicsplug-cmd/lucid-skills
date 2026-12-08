@@ -4,6 +4,7 @@ component: authentication
 domain: security
 summary: Establish who a caller is, with credentials that survive being stolen.
 load_when: Adding login, sessions, tokens, MFA, or password reset — "how do I add login".
+bends_when: the factor is a shared secret — a password or an OTP is replayable by whoever reads it, so surviving theft is unachievable for that factor
 sources: [nist-800-63b, owasp-asvs, owasp-cheatsheets]
 verified: 2026-12-06
 recheck_by: 2027-03-06
@@ -47,6 +48,10 @@ which is the state you were trying to avoid.
 - **SSO / OIDC** when the organisation already has an identity provider. Building password storage for an
   enterprise customer who will ask for SAML next quarter is wasted work.
 - **Machine credentials** belong to `secrets` — they rotate on a different schedule and have no user.
+
+## Where this bends
+
+Assumes the credential is what gets stolen. A password is replayable by whoever reads it; only a device-bound credential survives that. `nist-800-63b`
 
 ## Signals you got it wrong
 

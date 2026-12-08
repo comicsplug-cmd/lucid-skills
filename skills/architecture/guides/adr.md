@@ -4,6 +4,7 @@ component: adr
 domain: architecture
 summary: One decision per record, dated and immutable, with the options that lost.
 load_when: A choice is hard to reverse, surprising, or about to be re-argued — "we keep arguing about the same choice".
+bends_when: the decision is reversed — the record stays, and the reversal needs its own entry or the file becomes a history of intentions
 sources: [adr-github, iso42010]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -54,6 +55,10 @@ The `Revisit if` clause is what turns a record into a decision rather than a pre
 - **Superseding chain** where a decision is reversed: the new record links back, and the old one keeps its
   original text with a status change only.
 - **Architecture log** for a project with many small decisions and no appetite for one file each.
+
+## Where this bends
+
+Assumes the decision holds. A reversal leaves the record standing, and without its own entry the file becomes a history of intentions. `adr-github`
 
 ## Signals you got it wrong
 

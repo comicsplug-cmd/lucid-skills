@@ -4,6 +4,7 @@ component: problem-framing
 domain: product-management
 summary: Write the problem in the customer's words before anyone names a solution.
 load_when: A request arrives as a feature, or a discussion starts from a solution — "the user asked for a button".
+bends_when: the problem is latent — the customer describes the workaround, so a frame in their words preserves the shape of the old solution
 sources: [jtbd, ost]
 verified: 2026-12-06
 recheck_by: 2028-12-06
@@ -12,8 +13,8 @@ recheck_by: 2028-12-06
 ## What good looks like
 
 The problem is stated as a circumstance a specific person is in, with evidence that they are in it,
-and it survives having the proposed solution removed. If deleting the feature request leaves you with
-nothing to say, there was no problem statement — only a preference.
+and it survives having the proposed solution removed. If deleting the feature request leaves nothing to
+say, there was no problem statement — only a preference.
 
 ## How to
 
@@ -23,13 +24,12 @@ nothing to say, there was no problem statement — only a preference.
 2. **Use the customer's words.** "I have to re-enter the same order every Monday" is a problem. "We
    need bulk import" is a solution wearing a problem's clothes.
 3. **Name the workaround.** Whatever people do today — a spreadsheet, a copy-paste, a colleague — is
-   the real competitor, and its cost is the size of the opportunity.
-4. **State the circumstance, not the demographic.** Jobs to be Done is explicit: the segment is the
-   situation, not the customer attribute. Two people in the same circumstance want the same progress;
-   two people with the same job title often do not.
-5. **Write the evidence.** How many, how often, at what cost. A problem with no count is a hypothesis,
-   which is fine — label it.
-6. **Check it is not a solution in disguise.** Rewrite without any noun that could be shipped. If the
+   the real competitor; its cost is the size of the opportunity.
+4. **State the circumstance, not the demographic.** The segment is the situation, not the attribute:
+   two people in the same circumstance want the same progress, and two with the same title often do not.
+5. **Write the evidence.** How many, how often, at what cost. A problem with no count is a hypothesis —
+   label it.
+6. **Check it is not a solution in disguise.** Rewrite without any noun that could be shipped; if the
    sentence still stands, it is a problem.
 
 ## Worked example
@@ -49,22 +49,26 @@ Workaround: a spreadsheet plus a copy-paste into the form, ~40 min.
 ```
 
 The framed problem admits several answers — bulk upload, a saved template, a recurring schedule, an
-API. The request admitted one. That is the difference.
+API. The request admitted one.
 
 ## Variations
 
 - **Internal tools** — the "customer" is a colleague; the circumstance is a step in their workflow, and
-  the workaround is usually a private script nobody has documented.
+  the workaround is usually an undocumented private script.
 - **B2B requests** — a named account asking for a feature may be describing their org chart, not the
-  market. Ask how many other accounts have the same circumstance before generalising.
+  market. Ask how many other accounts share the circumstance before generalising.
 - **Compliance-driven work** — the problem is a rule, not a person. State the rule and its deadline;
-  the framing step is about scope, not empathy.
-- **Performance complaints** — "it's slow" is layer one. Which task, at what size, and what do they do
+  the framing is about scope, not empathy.
+- **Performance complaints** — "it's slow" is layer one. Which task, at what size, and what they do
   while waiting is layer three.
+
+## Where this bends
+
+Assumes the customer can name the problem. Where it is latent they describe the workaround, and a frame in their words preserves the old solution. `jtbd`
 
 ## Signals you got it wrong
 
 - The problem statement contains a UI element.
 - Nobody can say how many people have the problem.
 - The workaround is "they ask us", which means you are the workaround.
-- The team can build it but cannot say what would change if it worked.
+- The team can build it but cannot say what would change.

@@ -4,7 +4,8 @@ component: register
 domain: language
 summary: Choose the level of formality deliberately, then hold it across the whole document.
 load_when: Editing a piece that sounds wrong but you cannot say why — "this sounds off and I can't say why".
-sources: [plainlanguage, google-style]
+bends_when: the document is assembled from several teams or translated — the register arrives per section, and holding it means rewriting text you did not write
+sources: [plainlanguage, google-style, economist-style, purdue-owl]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -53,6 +54,11 @@ The right version is calm, specific, and promises a next update. That is what th
 - **Customer email** — second person, contractions, short sentences. Formal third person reads as a
   circular.
 - **Public statements** — neutral and dated. Adjectives invite argument; facts do not.
+
+## Where this bends
+
+Assumes one author controls the register. A document assembled from several teams, or translated, inherits a
+register per section; consistency then costs a rewrite of text whose author is not in the room. `google-style`
 
 ## Signals you got it wrong
 

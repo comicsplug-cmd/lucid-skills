@@ -4,6 +4,7 @@ component: resilience
 domain: backend
 summary: Timeouts, retries, and backoff that stop a blip becoming an outage.
 load_when: Calling a dependency, or setting limits on an endpoint others call — "one slow service takes everything down".
+bends_when: the dependency is down for an hour — backoff still amplifies, and only the breaker helps
 sources: [rfc9110, aws-retries]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -46,6 +47,10 @@ attempt 3: fail → give up, 503 with Retry-After: 2
 - **`Retry-After`** in seconds or as an HTTP-date — both valid. Be consistent, and honour it as a client.
 - **Retrying inside a transaction** that already wrote: the retry re-runs the write. Use an idempotency
   key, or move the retry outside the transaction.
+
+## Where this bends
+
+Assumes the failure is short. Down for an hour, backoff still amplifies and only the breaker helps. `aws-retries`
 
 ## Signals you got it wrong
 

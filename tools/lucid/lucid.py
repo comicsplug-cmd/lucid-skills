@@ -656,6 +656,7 @@ def check() -> int:
     warnings: list[str] = []
     required = ("id", "summary", "load_when", "component", "verified", "recheck_by")
     checked = 0
+    no_bend = 0
 
     # The declared territory, read before the guides so a filing can be checked
     # against it in one pass.
@@ -696,6 +697,28 @@ def check() -> int:
             errors.append(f"{where}: no '## How to' section")
         if "## Variations" not in body:
             errors.append(f"{where}: no '## Variations' section (guidance must say where it stops applying)")
+        # A bend is the claim that the guide, or the standard behind it, is wrong for this case. That
+        # is a different claim from a variation, and it needs evidence: the section must name a source
+        # the guide already cites, or it is an opinion wearing a heading. The one-line `bends_when` is
+        # counted rather than warned per guide, for the same reason the empty components are: a
+        # hundred lines of warning is a warning nobody reads.
+        bend = str(meta.get("bends_when", "")).strip()
+        if not bend:
+            no_bend += 1
+        bend_body = re.search(r"## Where this bends\n(.*?)(?=\n## |\Z)", body, re.S)
+        # The section is required for the same reason `## Variations` is: a guide that
+        # never says where it stops being true is read as unconditional. It is checked
+        # here rather than only in the vault so a new guide cannot land without one.
+        if not bend_body:
+            errors.append(f"{where}: no '## Where this bends' section (guidance must say where "
+                          f"the standard stops being true)")
+        if bend_body:
+            if not bend:
+                errors.append(f"{where}: '## Where this bends' with no bends_when frontmatter")
+            cited = set(re.findall(r"`([a-z0-9][a-z0-9-]*)`", bend_body.group(1)))
+            if not cited & {str(s) for s in (meta.get("sources") or [])}:
+                errors.append(f"{where}: '## Where this bends' cites no source from its own "
+                              f"sources list")
         # A backticked standards/docs path must resolve. v1 ranked every skill
         # below a document that had been deleted; this is the check for that.
         for ref in re.findall(r"`((?:standards|docs|templates)/[^`]+\.md)`", body):
@@ -748,6 +771,9 @@ def check() -> int:
     if total:
         warnings.append(f"{empty} of {total} declared components have no guide "
                         f"— run `lucid components` to list them")
+    if no_bend:
+        warnings.append(f"{no_bend} of {checked} guides have no bends_when — the guide does not say "
+                        f"where it stops being true; **Guide with no bend** in Checks/Integrity.base")
 
     for w in warnings:
         print(f"warn  {w}")

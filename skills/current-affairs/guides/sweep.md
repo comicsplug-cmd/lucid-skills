@@ -4,7 +4,8 @@ component: sweep
 domain: current-affairs
 summary: Run a scheduled pass over dated claims; do not wait for someone to notice a wrong answer.
 load_when: A recheck sweep is due, or a version-sensitive claim has not been checked — "what's out of date".
-sources: [icmje, crossref]
+bends_when: the corpus is large and the sweep is manual — the pass becomes a sample, chosen by whoever is free
+sources: [icmje, crossref, changelog, retraction-watch]
 verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
@@ -52,6 +53,10 @@ The unchanged three matter: a sweep that only reports changes gives no evidence 
 - **Small corpora** — a full sweep is cheap. Do all due guides rather than sampling; sampling misses the
   one that moved.
 - **No due guides** — record that the sweep ran and found none. Absence of work is not absence of the sweep.
+
+## Where this bends
+
+Assumes the sweep can be exhaustive. On a large corpus a manual pass becomes a sample chosen by whoever is free. `changelog`
 
 ## Signals you got it wrong
 

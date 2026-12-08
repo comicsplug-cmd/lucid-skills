@@ -4,6 +4,7 @@ component: feedback
 domain: code-review
 summary: Label the weight of a comment, explain the reason, and say what you would accept.
 load_when: Writing review comments, or a comment thread has stalled — "how do I say this without being rude".
+bends_when: the disagreement is about taste — no reasoning settles it, and a tiebreaker has to be named
 sources: [google-reviewer, google-review]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -50,6 +51,10 @@ Three comments, three weights, each one actionable without a reply.
   about the approach, and mixing them makes the author fix lines that the approach will delete.
 - **Offline for the emotional ones.** A design disagreement with three rounds of replies is faster in a call,
   and leaves the diff for the outcome.
+
+## Where this bends
+
+Assumes reasoning settles it. Where the disagreement is taste, no argument resolves it and a tiebreaker has to be named. `google-reviewer`
 
 ## Signals you got it wrong
 

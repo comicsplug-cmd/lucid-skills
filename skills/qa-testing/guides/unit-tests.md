@@ -4,6 +4,7 @@ component: unit-tests
 domain: qa-testing
 summary: One behaviour per test, named for the rule it protects, and deterministic by construction.
 load_when: Writing a unit test, or a test suite is hard to read or randomly red — "how do I write a good test".
+bends_when: the behaviour is a sequence of interactions — splitting it into one assertion per test removes the ordering that is the requirement
 sources: [google-testing, fowler-testpyramid]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -52,6 +53,11 @@ needs no investigation to locate.
   snapshot is regenerated without reading it.
 - **Characterisation tests** before refactoring untested code: pin the current behaviour, including the
   parts you suspect are wrong, so the refactor is provably behaviour-preserving.
+
+## Where this bends
+
+Assumes behaviour decomposes into single assertions. A stateful component's requirement is an order — create,
+then close, then read — and splitting it across tests removes the only thing that could fail. `google-testing`
 
 ## Signals you got it wrong
 

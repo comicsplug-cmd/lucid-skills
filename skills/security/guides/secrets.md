@@ -4,6 +4,7 @@ component: secrets
 domain: security
 summary: Keep credentials out of logs, history, and client bundles, and rotate when they escape.
 load_when: A service needs a key, token, certificate, or connection string — "where do I put the API key".
+bends_when: the secret is embedded in something you cannot update — firmware or a partner's config — and rotation is a recall, not a deploy
 sources: [owasp-asvs, owasp-cheatsheets]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -49,6 +50,11 @@ Authorization: Bearer sk_live_51H...
   worth far less on the dark web than one valid for a year.
 - **Local development** uses a distinct credential with no production access. Sharing the production key
   with the team for convenience is how it ends up in a screenshot.
+
+## Where this bends
+
+Assumes rotation is a deploy. A key in shipped firmware or a partner's configuration can only be rotated by
+getting them to update, so the response time is months and the design assumes exposure. `owasp-asvs`
 
 ## Signals you got it wrong
 

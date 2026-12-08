@@ -4,6 +4,7 @@ component: hooks
 domain: copywriting
 summary: The first line earns the second; open on the reader's problem, not on your announcement.
 load_when: Writing an opening line, an email first sentence, or a social post — "nobody reads past the first line".
+bends_when: the reader already knows the problem — opening on it reads as a stall, and the specific number is the hook
 sources: [plainlanguage, ogilvy, pas-neilpatel]
 verified: 2026-12-07
 recheck_by: 2028-12-07
@@ -61,6 +62,10 @@ The rewrite is shorter and says more. The original's first 26 words contained no
 - **Social posts** — the first line is the only line most readers see. It has to work truncated.
 - **Support and transactional email** — the hook is the status: what happened, what to do. Warmth
   delays the answer.
+
+## Where this bends
+
+Assumes the reader is new. Where they already know the problem, opening on it reads as a stall. `pas-neilpatel`
 
 ## Signals you got it wrong
 

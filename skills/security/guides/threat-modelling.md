@@ -4,7 +4,8 @@ component: threat-modelling
 domain: security
 summary: Find the attacks worth designing against before the code exists.
 load_when: A feature touches authentication, money, personal data, or a trust boundary — "what could go wrong here".
-sources: [owasp-asvs, owasp-top10, cwe]
+bends_when: the system is assembled from managed services — the threats live in configuration and IAM, not in the design the model reviews
+sources: [owasp-asvs, owasp-top10, cwe, owasp-cheatsheets]
 verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
@@ -54,6 +55,10 @@ A password reset flow, boundary by boundary:
   record the level per requirement.
 - **No model needed** when a change adds no data, no boundary, and no privilege. A copy edit does not
   need one, and requiring it trains people to ignore the exercise.
+
+## Where this bends
+
+Assumes the attack surface is the design. On managed services it is configuration and IAM, which the diagram does not show. `owasp-asvs`
 
 ## Signals you got it wrong
 

@@ -4,7 +4,8 @@ component: structure
 domain: paid-ads
 summary: Objective first, then campaign, then ad set, then ad — each level changing one thing.
 load_when: Setting up an account, or an account has accumulated campaigns nobody can explain — "my ad account is a mess".
-sources: [google-ads, meta-ads, godtier-ads]
+bends_when: the campaign type is automated and collapses the levels — structure then means the asset groups and signals, not the tree
+sources: [google-ads, meta-ads, godtier-ads, solutions8]
 verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
@@ -59,6 +60,10 @@ The structure encodes the experiment. A report can answer both questions without
   flatters the numbers.
 - **Full-funnel accounts** — keep prospecting and retargeting in separate campaigns with separate
   measurement; the retargeting conversion was often already won.
+
+## Where this bends
+
+Assumes the account tree is the lever. In Performance Max the levels collapse, and structure becomes asset groups and signals. `google-ads`
 
 ## Signals you got it wrong
 

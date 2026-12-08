@@ -4,6 +4,7 @@ component: segmentation
 domain: marketing
 summary: Segment by what people are trying to do, then check the segment is big enough to matter.
 load_when: Choosing who to target, or a segment definition is not producing decisions — "who is this even for".
+bends_when: the job is identical across buyers and only the budget differs — a job-based segment merges the accounts that need different products
 sources: [ebi, dunford]
 verified: 2026-12-07
 recheck_by: 2028-12-07
@@ -58,6 +59,11 @@ The exclusion is what makes it usable in a pipeline review.
   different definition from the acquisition segment.
 - **Regulated markets** — a segment can be defined by a compliance obligation. That is a real
   circumstance and it usually comes with a deadline, which is useful.
+
+## Where this bends
+
+Assumes the job separates buyers. Where the job is identical and only budget or compliance burden differs, job
+segmentation merges the accounts that need different products. `ebi`
 
 ## Signals you got it wrong
 

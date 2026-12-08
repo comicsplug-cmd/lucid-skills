@@ -4,7 +4,8 @@ component: patterns
 domain: language
 summary: A pattern is a named solution to a recurring problem, with its cost stated.
 load_when: Rewriting the same sentence for the tenth time, or documenting a repeated writing problem — "I keep fixing the same mistake".
-sources: [plainlanguage, google-style]
+bends_when: the context differs from where the pattern was named — the name transfers and the forces that justified it do not
+sources: [plainlanguage, google-style, total-annarchy, purdue-owl]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -55,6 +56,11 @@ The limit is the important part: a pattern without one becomes a rule applied in
   disclose internals.
 - **Code review comments** — describe the consequence and the change, not the preference. The pattern
   stops applying when the code is intentionally exceptional, and then the exception needs a comment.
+
+## Where this bends
+
+Assumes you share the forces the pattern was named for. A pattern lifted into a different context keeps its name
+and loses its justification, which is how "repository" becomes a wrapper around an ORM. `total-annarchy`
 
 ## Signals you got it wrong
 

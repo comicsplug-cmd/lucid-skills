@@ -4,6 +4,7 @@ component: positioning
 domain: marketing
 summary: Start from what customers would do without you, then work forwards.
 load_when: Writing positioning, a homepage headline, or a sales narrative — "why should anyone pick us".
+bends_when: there is no status quo product to beat — the alternative is a spreadsheet and a shrug, and a competitor set has to be invented
 sources: [dunford]
 verified: 2026-12-07
 recheck_by: 2028-12-07
@@ -57,6 +58,11 @@ which is a crowded frame where the attribute is invisible.
   per SKU.
 - **Internal tools** — the "customer" is a team with a budget. Alternatives are the manual process and
   the vendor the team already pays.
+
+## Where this bends
+
+Assumes a substitute exists. Where the alternative is a spreadsheet and a shrug, positioning against a
+competitor invents a market that is not there; the comparison is the cost of the current mess. `dunford`
 
 ## Signals you got it wrong
 

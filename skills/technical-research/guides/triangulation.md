@@ -4,6 +4,7 @@ component: triangulation
 domain: technical-research
 summary: When two sources disagree, the disagreement is the finding — do not average it away.
 load_when: Two credible sources conflict, or a claim's status is disputed — "two sources say different things".
+bends_when: the disagreement is in the measurement, not the conclusion — the instruments differ and averaging them hides which one is wrong
 sources: [sift, icmje]
 verified: 2026-12-06
 recheck_by: 2028-12-06
@@ -58,6 +59,11 @@ Outcome: the API exists, the backend does not implement it. Report that, not "so
   identifier.
 - **Medical and health claims** — ICMJE recommendations govern reporting, so a claim without the
   reported method is unassessable rather than merely uncertain.
+
+## Where this bends
+
+Assumes the disagreement is about the conclusion. Where the instruments differ, the disagreement is in the
+measurement, and averaging the two hides which one is wrong. `sift`
 
 ## Signals you got it wrong
 

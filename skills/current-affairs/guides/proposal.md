@@ -4,7 +4,8 @@ component: proposal
 domain: current-affairs
 summary: Propose the change with its evidence; never edit the guide you were asked to check.
 load_when: A check found a change, and the update needs to reach the owning domain — "I found something wrong in the docs".
-sources: [crossref]
+bends_when: the correction contradicts a cited standard — the proposal argues with the source, not with the guide
+sources: [crossref, changelog, retraction-watch]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -56,6 +57,10 @@ has not seen the evidence.
   Speed does not transfer ownership.
 - **Rejected proposals** — keep them with the reason. A rejected claim revisited in six months needs the
   earlier argument.
+
+## Where this bends
+
+Assumes the correction is about the guide. Where it contradicts a cited standard, the proposal argues with the source. `crossref`
 
 ## Signals you got it wrong
 

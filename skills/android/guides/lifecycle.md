@@ -4,7 +4,8 @@ component: lifecycle
 domain: android
 summary: Configuration change is not process death, and only saved state survives the second one.
 load_when: State disappears on rotation, in the background, or after returning to the app — "it forgets where I was when I come back".
-sources: [lifecycle, commonsware-android]
+bends_when: the state is large — saved state is a Bundle with a transaction limit, and a 2MB list crashes on restore
+sources: [lifecycle, commonsware-android, manuel-vivo, android-weekly]
 verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
@@ -25,10 +26,10 @@ A ViewModel survives rotation, not process death; anything the user would miss i
    seconds. Most teams ship the crash.
 4. **Collect flows with the right scope.** `collectAsStateWithLifecycle` stops collection when the UI
    is not visible; collecting in a plain scope keeps work running behind a stopped screen.
-5. **Do not hold a `Context` in a ViewModel.** An activity context there outlives the activity it
-   belongs to. Application context if unavoidable, and usually it is avoidable.
+5. **Do not hold a `Context` in a ViewModel.** An activity context there outlives the activity.
+   Application context if unavoidable — usually it is avoidable.
 6. **Cancel work with the owner, not the screen:** a ViewModel request survives rotation; a
-   composable-scoped one does not.
+   composable-scoped one dies with it.
 
 ## Worked example
 
@@ -42,7 +43,6 @@ Cause    form fields live in remember { mutableStateOf("") } in the
 
 Fix      the form model lives in the ViewModel and is written to
          SavedStateHandle on each commit (debounced), restored in init.
-         The card number is not written there — it is re-entered.
 ```
 
 `SavedStateHandle` is written to disk by the system, so it is not the place for a card number.
@@ -51,15 +51,19 @@ Fix      the form model lives in the ViewModel and is written to
 
 - **Compose Multiplatform** — there is no configuration change on desktop, but process exit is real.
   Persist the same fields or the behaviour diverges per platform.
-- **Multi-window and foldables** — a resize can be a configuration change or not, depending on the
-  manifest. Test on a resizable emulator rather than assuming.
+- **Multi-window and foldables** — a resize may or may not be a configuration change, depending on the
+  manifest. Test on a resizable emulator.
 - **Deep links** — a link can arrive at a screen whose ViewModel has never existed. Treat the argument
   as input and load from it, rather than expecting prior state.
 - **Media and calls** — a foreground service is the answer to "keep working while backgrounded", not a
   longer-lived ViewModel.
-- **Dated reference** — *The Busy Coder's Guide to Android Development* is a final, Java/pre-Jetpack
-  edition for Android 9. Its chapters on the process model, lifecycle, services and jank are useful for
-  edge cases; its APIs are not current guidance.
+- **Dated reference** — *The Busy Coder's Guide* is a final Java-era edition for Android 9: useful on
+  the process model, not on APIs.
+
+## Where this bends
+
+Assumes saved state is small. It is a `Bundle` with a ~1MB limit; a list or bitmap there crashes on
+restore — in the one moment the feature exists for. `lifecycle`
 
 ## Signals you got it wrong
 

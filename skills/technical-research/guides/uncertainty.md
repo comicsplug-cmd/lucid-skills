@@ -4,6 +4,7 @@ component: uncertainty
 domain: technical-research
 summary: UNKNOWN is a finding, and a calibrated one is worth more than a confident guess.
 load_when: The evidence does not settle the question, or the answer is a probability — "I'm not sure this is right".
+bends_when: the decision cannot wait for the gap to close — the honest output is a range with its cost of being wrong, not UNKNOWN
 sources: [sift, cope-retraction]
 verified: 2026-12-06
 recheck_by: 2028-12-06
@@ -55,6 +56,11 @@ That is more useful than "yes, it supports streaming", and it took the same effo
 - **Security** — an unpatched unknown is a risk statement, not an uncertainty to be softened.
 - **Absence of evidence** — a missing changelog entry does not mean nothing changed; it means the
   changelog is not a source for that question.
+
+## Where this bends
+
+Assumes the decision can wait for the gap to close. Where it cannot, the useful output is a range with the cost
+of being wrong at each end, not UNKNOWN. `sift`
 
 ## Signals you got it wrong
 

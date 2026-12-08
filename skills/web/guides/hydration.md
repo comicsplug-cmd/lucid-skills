@@ -4,7 +4,8 @@ component: hydration
 domain: web
 summary: Make the server's HTML and the client's first render produce the same tree.
 load_when: A console warns about a hydration mismatch, or content flickers on load — "the page flickers when it loads".
-sources: [mdn, mwg]
+bends_when: the first render depends on the client — a timestamp, a random id, or `window` produces a tree the server could not have sent
+sources: [mdn, mwg, overreacted]
 verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
@@ -57,6 +58,11 @@ return <span>{time ?? "--:--"}</span>;
   is then noise, and suppressing it narrowly is better than suppressing it globally.
 - **No hydration** at all when the route is server-rendered and static — a mismatch cannot occur if
   nothing hydrates.
+
+## Where this bends
+
+Assumes the first render is a function of the data. A timestamp, a random id, or a read of `window` produces a
+tree the server could not have sent, and the mismatch is the bug. `overreacted`
 
 ## Signals you got it wrong
 

@@ -4,7 +4,8 @@ component: performance
 domain: web
 summary: Move the three metrics that users feel, measured in the field rather than the lab.
 load_when: A page feels slow, a bundle grows, or a metric regresses after a release — "the site is slow".
-sources: [webdev, mdn, baseline]
+bends_when: the metric is already good and the page still feels slow — the field data is an average across devices, and the slow device is the complaint
+sources: [webdev, mdn, baseline, addy-osmani, philip-walton]
 verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
@@ -16,8 +17,8 @@ not a local Lighthouse score.
 
 ## How to
 
-1. Measure the field first. Lab scores are a debugging aid; the metric that matters is the 75th
-   percentile of real sessions, because that is what a slow device on a slow network experiences.
+1. Measure the field first. Lab scores are a debugging aid; the metric is the 75th percentile of real
+   sessions.
 2. Fix in order of user impact:
 
    | Metric | Threshold | The usual cause | The usual fix |
@@ -26,12 +27,11 @@ not a local Lighthouse score.
    | INP | ≤ 200ms | A long task on the main thread | Break work up, defer non-critical JS, yield to input |
    | CLS | ≤ 0.1 | Late-loading media without dimensions, injected banners | Set width/height, reserve space |
 
-3. LCP is usually one element. Find it, then make it arrive sooner — preload, compress, serve at the
-   right size, and stop it waiting behind JavaScript.
-4. INP is usually one handler doing too much synchronously. Ship less JavaScript, and split what remains.
-5. CLS is almost always reserved space: an `<img>` with no dimensions, an ad slot, a cookie banner
-   inserted above content.
-6. Set a budget and enforce it in CI — kilobytes per route, not "be careful".
+3. LCP is usually one element. Find it, then make that one element arrive sooner — the table's fixes,
+   applied to it.
+4. INP is usually one handler doing too much synchronously: ship less JavaScript, split what remains.
+5. CLS is almost always an element with no dimensions — see the table.
+6. Set a budget and enforce it in CI — kilobytes per route.
 
 ## Worked example
 
@@ -51,8 +51,13 @@ not a local Lighthouse score.
   after interaction, or measure with them blocked to confirm the cause.
 - **`content-visibility: auto`** for long pages with off-screen sections. Cheap win, and it can break
   find-in-page and scroll anchoring — test both.
-- **Mobile-first measurement** because desktop lab numbers flatter everything. A 4× CPU throttle and a
-  slow 4G profile are the honest baseline.
+- **Mobile-first measurement** — desktop lab numbers flatter everything; a 4× CPU throttle on slow 4G
+  is the honest baseline.
+
+## Where this bends
+
+Assumes the metric reflects the experience. Field data averages across devices, so a good p75 with a slow
+device in the tail is the complaint, and the aggregate is why it goes unfixed. `philip-walton`
 
 ## Signals you got it wrong
 

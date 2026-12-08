@@ -4,6 +4,7 @@ component: outcomes
 domain: product-management
 summary: Decide what counts as success before shipping, so "did the feature work" has an answer.
 load_when: Shipping a feature, or asked whether it worked — "did this feature do anything".
+bends_when: the effect lands after the measurement window — retention moves in a quarter the team is no longer accountable for
 sources: [ost, rice]
 verified: 2026-12-06
 recheck_by: 2028-12-06
@@ -57,6 +58,11 @@ The third branch is the one teams skip, and it is the one that produces learning
   depended on it.
 - **Platform work** — the outcome is other teams' cycle time. Ask them before and after; they will tell
   you plainly.
+
+## Where this bends
+
+Assumes the outcome is visible in the window. Retention and habit effects arrive after the quarter closes, so
+the decision is made on a leading proxy that may not track the outcome. `rice`
 
 ## Signals you got it wrong
 

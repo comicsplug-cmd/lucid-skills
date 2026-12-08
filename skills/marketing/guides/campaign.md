@@ -4,6 +4,7 @@ component: campaign
 domain: marketing
 summary: A brief with one audience, one message, one measure, and a channel chosen for the job.
 load_when: Planning a launch, a campaign, or a quarter of marketing activity — "we're launching next month".
+bends_when: the campaign carries two jobs at once — a launch that must also convert — and one measure reports the half it was chosen for
 sources: [95-5, ebi]
 verified: 2026-12-07
 recheck_by: 2028-12-07
@@ -60,6 +61,11 @@ The last line is the pre-commitment. Without it, a miss becomes a channel argume
   they will actually say.
 - **Developer audiences** — documentation, examples, and a working sandbox outperform advertising. The
   channel is the product.
+
+## Where this bends
+
+Assumes one job per campaign. A launch has to create memory and take orders in the same window; one measure then
+reports the half it was chosen for and hides the other. `ebi`
 
 ## Signals you got it wrong
 

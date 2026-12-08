@@ -4,7 +4,8 @@ component: evaluation
 domain: ai-engineering
 summary: Assert on outcomes, keep the cases that broke, and compare against the previous version.
 load_when: Changing a prompt, a model, a retriever, or shipping anything model-dependent — "how do I know if it got worse".
-sources: [nist-ai-rmf, owasp-llm]
+bends_when: the judge shares a family with the model being judged — it prefers its own outputs and reports a score users never see
+sources: [nist-ai-rmf, owasp-llm, hamel, eugeneyan]
 verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
@@ -49,6 +50,11 @@ that visible.
 - **Online comparison** on a slice of live traffic when offline cases cannot represent the input
   distribution, with the same abort signal as any other rollout.
 - **Human review queues** for the cases a judge cannot settle, sampled rather than exhaustive.
+
+## Where this bends
+
+Assumes the judge is independent. A model judging its own family prefers its own phrasing, and the eval reports a
+higher score than users see. Keep a human-labelled set and check the judge against it. `nist-ai-rmf`
 
 ## Signals you got it wrong
 

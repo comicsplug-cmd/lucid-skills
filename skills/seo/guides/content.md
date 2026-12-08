@@ -4,7 +4,8 @@ component: content
 domain: seo
 summary: Be the best page for the query, and be identifiable as the source of it.
 load_when: Planning content, or a site has traffic but no rankings or no conversions — "I write posts but nobody finds them".
-sources: [helpful, essentials]
+bends_when: the result is a surface, not a page — a map pack, a video, a shopping unit — and the best page on the site ranks below all three
+sources: [helpful, essentials, seofomo, learningseo]
 verified: 2026-12-07
 recheck_by: 2027-07-07
 ---
@@ -57,6 +58,11 @@ The differentiation is not length. It is that someone did the work and can show 
 - **Local** — experience means the actual location: staff, hours, photographs, and reviews.
 - **Content refresh** — updating a page that already ranks usually beats publishing a new one. Keep the
   URL and the backlinks.
+
+## Where this bends
+
+Assumes the result is a document. A local query returns a map, a how-to returns a video, a product query
+returns a shopping unit; the best page on the site can sit below all three. `essentials`
 
 ## Signals you got it wrong
 

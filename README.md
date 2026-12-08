@@ -233,6 +233,7 @@ component: idempotency
 domain: backend
 summary: Make a creating request safe to retry without duplicate side effects.
 load_when: A POST or PATCH can be retried by a client, proxy, or queue — "it charged my customer twice".
+bends_when: the side effect is not observable — a retry then looks identical to a first attempt.
 sources: [idem-draft, rfc9457]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -242,11 +243,27 @@ recheck_by: 2027-06-06
 ## How to
 ## Worked example
 ## Variations
+## Where this bends
 ## Signals you got it wrong
 ```
 
-- **`## Variations` is mandatory.** It says where the guide's own advice stops applying, including a
-  `Not applicable:` line. This is what keeps a guide from becoming a funnel.
+- **`## Variations` is for alternatives**, not for exceptions. A variant is another way to get the
+  outcome the guide wants; it still sits inside the guide's frame. It keeps the `Not applicable:` line
+  that stops a guide becoming a funnel.
+- **`## Where this bends` is for the exception**, and it is a different claim: here the guide, or the
+  standard behind it, is *wrong* — either because its hidden precondition is missing, or because
+  practice does not match what the document says. A bend is written `Assumes X. Without X: Y.` and it
+  must name, in backticks, a source already in the guide's `sources`; a bend with no practitioner
+  behind it is a hunch, and `lucid check` rejects it. The section is **required**, on the same footing
+  as `## How to` and `## Variations` — a guide that never says where it stops being true is read as
+  unconditional, which is the failure this section exists to prevent.
+- **`bends_when` is the one-line version** — third person, specific, the thing a router reads before
+  loading the guide. It is the sibling of `load_when`: one says when to read this, the other says when
+  to stop trusting it. `lucid check` warns while a guide has none, and the
+  **Guide with no bend** view in the vault lists what is left.
+- **Decay is not a bend.** A claim that was true and went stale is `recheck_by` and
+  `current-affairs/drift`. A claim that is current and still false for your case is a bend. Both are
+  real; they need different mechanisms.
 - **`component`** must be one of the ids in the domain's `components.tsv`. A guide that fits none of
   them means the territory is incomplete — add the component rather than filing the guide somewhere
   it does not belong.

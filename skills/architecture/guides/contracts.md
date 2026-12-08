@@ -4,7 +4,8 @@ component: contracts
 domain: architecture
 summary: Publish what the consumer depends on, and let their tests prove the provider still meets it.
 load_when: Two components talk, and one of them is about to change — "changing one thing breaks the other".
-sources: [iso42010, aws-wa]
+bends_when: the consumer's test runs against a mock — it proves the mock, and the provider still breaks
+sources: [iso42010, aws-wa, fowler-bliki]
 verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
@@ -56,6 +57,10 @@ document.
   provider build, which is where the fix is cheap.
 - **Tolerant reader** on the consumer side: ignore unknown fields, so additive changes never need
   coordination.
+
+## Where this bends
+
+Assumes the consumer's test exercises the provider. A test against a mock proves the mock, and the provider still breaks on release. `fowler-bliki`
 
 ## Signals you got it wrong
 

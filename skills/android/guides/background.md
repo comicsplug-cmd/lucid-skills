@@ -4,7 +4,8 @@ component: background
 domain: android
 summary: WorkManager for deferrable guaranteed work; nothing else for anything else.
 load_when: Work must run later, survive a reboot, or wait for a network — "it stops working when I close the app".
-sources: [workmanager, lifecycle]
+bends_when: the work must start now — WorkManager defers, and the constraint you set becomes the delay you get
+sources: [workmanager, lifecycle, manuel-vivo, proandroiddev]
 verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
@@ -57,6 +58,10 @@ WorkManager.getInstance(ctx)
 - **Work that needs the UI** — it does not. Post a result and let the UI observe it.
 - **Exact alarms** — a different mechanism with different permissions; only for calendar-like
   precision, and check the current restriction before relying on it.
+
+## Where this bends
+
+Assumes the work can wait. When it must start now, WorkManager defers and the constraint becomes the delay. `workmanager`
 
 ## Signals you got it wrong
 

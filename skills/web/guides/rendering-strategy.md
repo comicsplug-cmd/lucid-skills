@@ -4,7 +4,8 @@ component: rendering
 domain: web
 summary: Choose where the HTML is produced, from the data's freshness and the reader's patience.
 load_when: Starting a route, or when a page is slow to paint or stale on arrival — "should this be a static page or not".
-sources: [mdn, webdev, mwg]
+bends_when: the content is per-user and must not be cached — a shared cache in front of personalised HTML serves one reader's page to another
+sources: [mdn, webdev, mwg, overreacted, css-tricks]
 verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
@@ -60,6 +61,10 @@ hidden behind the login redirect anyway.
   changes is a dependency with a vulnerability budget.
 - **Client-side only** is correct for an internal tool where SEO is irrelevant and the app is
   long-lived in the tab.
+
+## Where this bends
+
+Assumes the HTML can be shared. Personalised output behind a shared cache serves one reader's page to another. `mwg`
 
 ## Signals you got it wrong
 

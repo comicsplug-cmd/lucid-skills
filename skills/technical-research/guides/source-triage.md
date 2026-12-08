@@ -4,6 +4,7 @@ component: source-triage
 domain: technical-research
 summary: Judge the source before you read it, laterally, in under a minute.
 load_when: A page, post, or paper is about to be treated as evidence — "is this blog post trustworthy".
+bends_when: the source is the only one available — lateral reading finds nothing, and the claim has to be marked as single-sourced rather than trusted
 sources: [sift]
 verified: 2026-12-06
 recheck_by: 2028-12-06
@@ -55,6 +56,11 @@ A blog post says a framework "dropped support for Node 18 last month".
 - **Vendor documentation** — authoritative for what the product does, interested in what it is good
   for. Use it for behaviour, not for comparison.
 - **Preprints** — a preprint is a claim awaiting review. Cite it as a preprint and say so.
+
+## Where this bends
+
+Assumes a second source exists. Where only one does, lateral reading finds nothing, and the claim has to be
+marked single-sourced rather than presented as checked. `sift`
 
 ## Signals you got it wrong
 

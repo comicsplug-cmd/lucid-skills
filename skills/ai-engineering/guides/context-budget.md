@@ -4,7 +4,8 @@ component: context-budget
 domain: ai-engineering
 summary: Assemble the context and state its cost, instead of accumulating it and hoping.
 load_when: Quality drops as a thread grows, or cost per request is climbing — "it forgets what we talked about earlier".
-sources: [anthropic-tools, mcp-spec]
+bends_when: the provider bills cached tokens differently from fresh ones — a budget in tokens is not a budget in money
+sources: [anthropic-tools, mcp-spec, anthropic-eng]
 verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
@@ -51,6 +52,10 @@ changes per question.
   the reading.
 - **Prompt caching** priced per provider, usually cheaper to write once than to re-send. Measure the hit
   rate rather than assuming it.
+
+## Where this bends
+
+Assumes tokens are the unit. Providers bill cached tokens differently from fresh ones, so a budget in tokens is not a budget in money and the cheap prompt is the long one that caches. `anthropic-tools`
 
 ## Signals you got it wrong
 

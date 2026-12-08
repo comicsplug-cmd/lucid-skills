@@ -4,7 +4,8 @@ component: headlines
 domain: copywriting
 summary: Most readers stop at the headline, so it carries the claim and the specificity.
 load_when: Writing a headline, subject line, or ad title — "my headline is boring".
-sources: [ogilvy, plainlanguage]
+bends_when: the headline promises what the page cannot deliver — the click is bought and the bounce is the cost
+sources: [ogilvy, plainlanguage, verygoodcopy, copyhackers]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -54,6 +55,10 @@ The weak version is not wrong, it is unfalsifiable. That is why it feels safe an
 - **B2B enterprise** — specificity about the problem outperforms wit. The reader is at work.
 - **Brand campaigns** — a headline with no claim can work when the brand is already known and the goal
   is memory. That is a different job, and it needs the reach budget to match.
+
+## Where this bends
+
+Assumes the page can deliver the promise. Where it cannot, the click is bought and the bounce is the cost. `ogilvy`
 
 ## Signals you got it wrong
 

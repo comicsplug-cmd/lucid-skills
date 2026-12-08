@@ -4,7 +4,8 @@ component: intent
 domain: seo
 summary: Match the page type to what the query is trying to do, or the ranking never comes.
 load_when: A page does not rank, or a keyword list needs turning into pages — "I'm targeting the wrong keywords".
-sources: [essentials, helpful]
+bends_when: the query carries two intents at once — the SERP shows both a guide and a product page, and committing to one type forfeits the other half
+sources: [essentials, helpful, learningseo, ahrefs-blog]
 verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
@@ -57,6 +58,10 @@ The product page cannot win that query. The guide can, and it carries the same c
   compete.
 - **B2B with low volume** — the query may have 20 searches a month and be the entire buying committee's
   search. Volume is not the same as value.
+
+## Where this bends
+
+Assumes one intent per query. Where the SERP mixes a guide and a product page, a single page type competes for half the clicks. `ahrefs-blog`
 
 ## Signals you got it wrong
 

@@ -4,6 +4,7 @@ component: design-systems
 domain: ui
 summary: Tokens are the contract; without them a design system is a folder of screenshots.
 load_when: Starting a design system, or one has drifted from the product — "every page looks different".
+bends_when: the product has one surface — tokens are overhead, and the contract they enforce is between a team and itself
 sources: [dtcg, material, atomic-design]
 verified: 2026-12-07
 recheck_by: 2028-12-07
@@ -32,8 +33,8 @@ touches components; neither requires the other.
 6. **Document the reason, not just the rule.** "Buttons are 44px minimum because of touch targets"
    survives a redesign; "buttons are 44px" gets overridden by the next designer with an opinion.
 7. **Build from atoms to pages.** Atomic Design names five levels — atoms, molecules, organisms,
-   templates, pages — and argues for assembling upward rather than deconstructing comps. Use pages
-   with real content to test the system.
+   templates, pages — and argues for assembling upward rather than deconstructing comps. Test the
+   system with pages of real content.
 
 ## Worked example
 
@@ -58,6 +59,10 @@ The lint is the part that keeps the layering real. Without it the third layer er
   semantic layer rather than reimplementing their components.
 - **Legacy migration** — wrap the old components in new ones with the same API, then replace
   implementations one at a time. A big-bang rewrite of a design system is a rewrite of the product.
+
+## Where this bends
+
+Assumes more than one surface consumes the tokens. On a single product they are overhead. `dtcg`
 
 ## Signals you got it wrong
 

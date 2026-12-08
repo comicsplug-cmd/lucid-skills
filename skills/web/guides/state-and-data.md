@@ -4,7 +4,8 @@ component: state
 domain: web
 summary: Give each piece of state one owner, and fetch in parallel rather than in a chain.
 load_when: Deciding where a value lives, or a page loads slowly in a staircase — "the page loads one thing at a time".
-sources: [mdn, mwg]
+bends_when: two owners are correct — a server cache and a form draft legitimately hold the same field, and the reconciliation is the feature
+sources: [mdn, mwg, tkdodo]
 verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
@@ -58,6 +59,11 @@ const org = await getOrg(user.orgId);   // genuinely depends on user
   design when it fits.
 - **Local-first** with sync when offline editing is a requirement. Conflict resolution becomes the
   design problem, and it is not a small one.
+
+## Where this bends
+
+Assumes one owner is correct. A server cache and a form draft legitimately hold the same field, and reconciling
+them is the feature rather than the bug. `tkdodo`
 
 ## Signals you got it wrong
 

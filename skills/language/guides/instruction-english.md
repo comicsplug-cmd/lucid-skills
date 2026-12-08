@@ -4,7 +4,8 @@ component: instruction-english
 domain: language
 summary: Write instructions so that one reading is the only reading available.
 load_when: Writing a prompt, a procedure step, or any instruction a model or a technician must execute without asking — "the AI does something different every time".
-sources: [asd-ste100, plainlanguage, anthropic-prompting]
+bends_when: the procedure branches — one action per sentence flattens a conditional into prose the reader has to re-read at the branch
+sources: [asd-ste100, plainlanguage, anthropic-prompting, purdue-owl]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -27,18 +28,16 @@ question. The test is not elegance but whether two readers produce the same acti
 ASD-STE100 is a controlled language for maintenance docs: ~53 rules, ~900 approved words,
 93% industry-neutral. Its syntax transfers; its vocabulary does not.
 
-1. **One word, one meaning.** Pick the term for a thing and use only that term. A word used in two
-   senses in one document is two terms sharing a spelling.
-2. **One instruction per sentence.** A sentence with two verbs is two steps, and the reader decides
-   which comes first.
+1. **One word, one meaning.** Pick the term for a thing and use only it. A word used in two senses is
+   two terms sharing a spelling.
+2. **One instruction per sentence.** Two verbs is two steps, and the reader decides which comes first.
 3. **Imperative mood, named actor.** "Rotate the key" and "the operator rotates the key" both work;
-   "the key should be rotated" leaves the actor to be inferred.
+   "the key should be rotated" leaves the actor inferred.
 4. **Twenty words for a step, twenty-five for a description.** Past that the reader holds two
    clauses and loses the first.
 5. **Conditions before actions.** "If the token has expired, request a new one" — not "request a new
    one, unless the token has expired", where the reader acts before learning the condition.
-6. **Define a term once, at first use.** A definition arriving after the term has been used twice is
-   too late.
+6. **Define a term once, at first use.** A definition arriving after two uses is too late.
 7. **No `-ing` clause carrying a step.** "After clicking Save, reload" hides a step inside a
    subordinate clause. "Click Save. Reload the page." is two steps a reader can count.
 
@@ -54,21 +53,24 @@ Executable
   2. Return within 200ms at the 95th percentile.
 ```
 
-Two steps, two measurable conditions, no word needing interpretation.
+Two steps, two measurable conditions, no word to interpret.
 
 ## Variations
 
 - **Prompts** — same rules, and they matter more: a model resolves ambiguity silently rather than
   asking. See `language/prompt-structure`.
 - **API reference** — descriptive text, so the 25-word limit applies; the steps belong in a how-to.
-- **Translation** — short sentences and one meaning per word let a string be translated without a
-  glossary.
-- **Not applicable**: brand and campaign copy, where a second reading is the product. A headline that
-  can be read two ways is doing its job.
+- **Translation** — short sentences and one meaning per word translate without a glossary.
+- **Not applicable**: brand copy, where a second reading is the product — a headline read two ways is
+  doing its job.
+
+## Where this bends
+
+Assumes a linear procedure. Where steps branch, one action per sentence turns a decision table into a paragraph. `asd-ste100`
 
 ## Signals you got it wrong
 
-- A reader asks "which one?" — the instruction had a branch it did not name.
+- A reader asks "which one?" — the instruction had an unnamed branch.
 - Two people execute it differently and both are reasonable.
 - The text contains "etc.", "as appropriate", "properly", or "where necessary".
 - A step contains "and" joining two verbs.

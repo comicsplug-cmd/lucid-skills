@@ -4,6 +4,7 @@ component: ia
 domain: ux
 summary: Structure follows how people group things, and labels are theirs, not yours.
 load_when: Designing navigation, naming sections, or a menu has grown by accretion — "people can't find the settings".
+bends_when: the users are not the ones who will browse it — an expert tool's grouping follows the domain's structure, and the users' model is the domain's
 sources: [nng-cardsort, nng-heuristics]
 verified: 2026-12-07
 recheck_by: 2028-12-07
@@ -57,6 +58,11 @@ The merge is the finding. A tree test would have shown it as a coin-flip on half
   Keep a breadcrumb and a persistent search, and accept that most people will use search.
 - **Multi-product suites** — one navigation per product, not one per company. Users arrive at a
   product, not at your portfolio.
+
+## Where this bends
+
+Assumes the users' grouping is available. In an expert tool the domain's structure is the users' model, and a
+card sort returns the manual's table of contents. `nng-cardsort`
 
 ## Signals you got it wrong
 

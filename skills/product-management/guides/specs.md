@@ -4,6 +4,7 @@ component: specs
 domain: product-management
 summary: Specify the boundaries and the open questions, and leave the solution room to breathe.
 load_when: Handing work to a team, or writing a pitch, brief, or ticket — "how do I brief the team".
+bends_when: the work is contracted out — the open questions become change requests, and the room left for the solution is room for a dispute
 sources: [shape-up, ost]
 verified: 2026-12-06
 recheck_by: 2028-12-06
@@ -60,6 +61,11 @@ Done when 6 accounts can do it unaided in a 5-minute task test.
   decisions open or you have done the design badly in prose.
 - **API or platform work** — the contract is the spec. Name the guarantee and the failure behaviour,
   since those are what consumers build against.
+
+## Where this bends
+
+Assumes the builder can resolve what is left open. Under a fixed-price contract the open questions become
+change requests, and the room left for the solution is room for an argument. `shape-up`
 
 ## Signals you got it wrong
 

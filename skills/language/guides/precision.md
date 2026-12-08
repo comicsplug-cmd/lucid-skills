@@ -4,7 +4,8 @@ component: precision
 domain: language
 summary: One word, one meaning; vague qualifiers are the main source of expensive misunderstanding.
 load_when: A sentence can be read two ways, or a requirement keeps being reinterpreted — "people keep misreading this".
-sources: [strunk, plainlanguage]
+bends_when: the wording is quoted from a standard or a signed contract — normalising the term breaks the correspondence to the source
+sources: [strunk, plainlanguage, purdue-owl, economist-style]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -53,6 +54,11 @@ would have produced a support ticket.
   Define the term and then use only the term.
 - **Code comments** — "this works around a bug" without a link is imprecise in the way that matters
   later. Name the bug and the version.
+
+## Where this bends
+
+Assumes you own the vocabulary. Where the text must track an external standard or a signed contract, its
+inconsistencies are part of the text and normalising them breaks the correspondence. `economist-style`
 
 ## Signals you got it wrong
 

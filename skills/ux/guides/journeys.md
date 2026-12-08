@@ -4,6 +4,7 @@ component: journeys
 domain: ux
 summary: Map the whole task across touchpoints, including the parts you do not own.
 load_when: A step works in isolation but the whole task fails, or work spans teams — "people drop off halfway through".
+bends_when: the journey leaves your product — the touchpoint you do not own is where the drop-off is, and mapping it changes nothing you control
 sources: [nng-heuristics]
 verified: 2026-12-07
 recheck_by: 2028-12-07
@@ -57,6 +58,10 @@ cheapest place to put the repeat action.
   Instrument it before mapping it.
 - **Service blueprint** — add lanes for systems and owners when the fix crosses teams. The lanes are
   what turn a map into a plan.
+
+## Where this bends
+
+Assumes the touchpoints are yours. The drop-off is usually in the part you do not own, which no team can fix. `nng-heuristics`
 
 ## Signals you got it wrong
 

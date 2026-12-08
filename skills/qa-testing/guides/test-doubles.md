@@ -4,6 +4,7 @@ component: test-doubles
 domain: qa-testing
 summary: Prefer a fake that behaves, and treat a mock as a claim about interaction.
 load_when: A test needs a database, a clock, a network call, or a collaborator — "the test needs a real server".
+bends_when: the dependency's own behaviour is the subject — a fake asserts your model of the database, and the model is what is wrong
 sources: [fowler-mocks, google-testing]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -47,6 +48,11 @@ collaborator's behaviour would break it.
   schedule, or they become fiction.
 - **Test containers** for the real database when the query is the thing being tested — a fake repository
   cannot tell you whether the index is used.
+
+## Where this bends
+
+Assumes the fake's behaviour is known. When the dependency's semantics are the subject — isolation, ordering,
+retries — a fake asserts your model of it, and the model is what is most likely wrong. `fowler-mocks`
 
 ## Signals you got it wrong
 

@@ -4,7 +4,8 @@ component: acceptance
 domain: current-affairs
 summary: The owner decides; the checker never grades its own finding.
 load_when: A proposal is awaiting a decision, or a stale claim keeps returning — "who approves this change".
-sources: [icmje]
+bends_when: the owner is also the author — self-acceptance is the default failure and a second reader is the control
+sources: [icmje, retraction-watch]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -59,6 +60,10 @@ The rejection is as valuable as the acceptance: it stops the next sweep proposin
   the change.
 - **Quarterly review** — look at the ledger, not the guides. Accepted, rejected, and deferred counts tell
   you whether the sweep is finding real drift.
+
+## Where this bends
+
+Assumes a second reader exists. Where the owner is also the author, self-acceptance is the default and nothing catches it. `icmje`
 
 ## Signals you got it wrong
 

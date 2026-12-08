@@ -4,6 +4,7 @@ component: maintenance
 domain: technical-documentation
 summary: Docs go out of date in the same commit as the code, so make the change the trigger.
 load_when: Docs are out of date, wrong, or nobody updates them after a change — "the docs are wrong".
+bends_when: the behaviour changed in a dependency or behind a flag — no diff in the repository touches the page, so nothing triggers the update
 sources: [diataxis, google-style]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -51,6 +52,11 @@ The day the API changes, this fails and the doc gets fixed by whoever broke it.
   being the default and old versions frozen.
 - **Support-driven fixes**: tag every ticket that was answered by documentation, and fix the page rather
   than only answering.
+
+## Where this bends
+
+Assumes a code change is the trigger. A dependency upgrade or a flag flip changes behaviour with no diff in the
+repository; the trigger has to be the release or the flag, not the file. `google-style`
 
 ## Signals you got it wrong
 

@@ -4,6 +4,7 @@ component: async-delivery
 domain: backend
 summary: Move work off the request path without losing or duplicating it.
 load_when: Publishing an event, writing to a queue, or handling a webhook — "the job disappears if the server restarts".
+bends_when: the consumer must run exactly once — at-least-once delivery plus a non-idempotent handler is a duplicate every time
 sources: [outbox, rfc9110]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -51,6 +52,10 @@ SELECT id, topic, payload FROM outbox
   acknowledge before doing slow work.
 - **Work that must be visible in the response** is a synchronous call. Queueing it moves the latency
   rather than removing it.
+
+## Where this bends
+
+Assumes at-least-once is enough. Where the consumer must run exactly once, a non-idempotent handler duplicates on every redelivery. `outbox`
 
 ## Signals you got it wrong
 

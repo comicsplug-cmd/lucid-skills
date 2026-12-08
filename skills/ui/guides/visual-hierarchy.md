@@ -4,7 +4,8 @@ component: visual-hierarchy
 domain: ui
 summary: One thing is primary on every screen, and size is the last tool to reach for.
 load_when: A screen looks flat, busy, or the user's eye lands somewhere unintended — "the page looks flat".
-sources: [refactoring-ui, material]
+bends_when: everything on the screen is equally urgent — an alert console or an audit log has no primary, and forcing one hides the rest
+sources: [refactoring-ui, material, smartpatterns, learnuidesign]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -54,6 +55,11 @@ filled element on the screen.
   and pure white on black is harsher than a light grey.
 - **Native platforms** — Material and HIG both define elevation and emphasis conventions. Follow the
   platform's unless you have a reason, since users read the convention as meaning.
+
+## Where this bends
+
+Assumes something is primary. An alert console or an audit log has no primary, and forcing one demotes the rows
+that were the reason for the screen. `smartpatterns`
 
 ## Signals you got it wrong
 

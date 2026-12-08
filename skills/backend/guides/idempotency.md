@@ -4,7 +4,8 @@ component: idempotency
 domain: backend
 summary: Make a creating request safe to retry without duplicate side effects.
 load_when: A POST or PATCH can be retried by a client, proxy, or queue — "it charged my customer twice".
-sources: [idem-draft, rfc9457, stripe-idem]
+bends_when: the key is stored per process — a retry to another instance is a second charge
+sources: [idem-draft, rfc9457, stripe-idem, bytebytego, husseinnasser]
 verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
@@ -22,7 +23,7 @@ after a timeout without knowing whether the first attempt landed.
    Idempotency-Key: "8e03978e-40d5-43e8-bc93-6894a57f9324"
    ```
 
-   The quotes are part of the syntax. An unquoted UUID does not parse as a structured String field.
+   The quotes are syntax; an unquoted UUID does not parse as a structured String field.
 2. The server records `(client identity, key)` and, when bodies can differ, a **fingerprint**: a digest
    of the payload stored beside the key.
 3. First request: process, store status + body + fingerprint, return.
@@ -48,15 +49,19 @@ Same key and body again: `201`, identical body. Same key with `"qty":3`: `422`.
 ## Variations
 
 - **Natural unique constraint** (`orders.reference`): the database is the lock. Skip the dedupe store and
-  let the unique violation become `409`. Cheaper; needs a client-supplied stable identifier.
-- **At-least-once queue consumer**: the key is the message id. Set the TTL to at least the maximum
-  redelivery window, or the store expires while the broker is still retrying.
+  let the unique violation become `409` — cheaper, but needs a client-supplied stable identifier.
+- **At-least-once queue consumer**: the key is the message id. Set the TTL to the maximum redelivery
+  window, or the store expires while the broker retries.
 - **Scoping**: look keys up by client identity plus key. A globally unique key space lets a guessed key
-  read another client's stored response — a security consideration in the draft.
+  read another client's response.
 - **Missing header on a documented idempotent operation**: the draft specifies `400`.
-- **Not applicable**: `PUT` and `DELETE` are already idempotent by method semantics (RFC 9110 §9.2.2).
-  Keys on them cost storage and buy nothing.
-- **TTL**: 24 hours is common; the draft leaves expiry to the resource, which documents its choice.
+- **Not applicable**: `PUT` and `DELETE` are already idempotent by method semantics (RFC 9110 §9.2.2);
+  keys cost storage and buy nothing.
+- **TTL**: 24 hours is common; the draft leaves expiry to the resource.
+
+## Where this bends
+
+Assumes the key store is shared. Stored per process, a retry to another instance charges twice. `stripe-idem`
 
 ## Signals you got it wrong
 
@@ -69,5 +74,4 @@ Same key and body again: `201`, identical body. Same key with `"qty":3`: `422`.
 ## Status of the specification
 
 `Idempotency-Key` is **not yet an RFC**. `draft-ietf-httpapi-idempotency-key-header-09` (21 Nov 2026)
-declares intended Standards Track; the datatracker lists it as a working document. Describe it in your
-docs as a draft, not a standard.
+declares intended Standards Track; the datatracker lists it as a working document. Call it a draft.

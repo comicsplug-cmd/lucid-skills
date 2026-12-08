@@ -4,6 +4,7 @@ component: evaluation
 domain: language
 summary: Test prose with readers and tasks, not with a style score.
 load_when: Asked whether a document is well written, or a rewrite needs judging — "is this well written".
+bends_when: no reader can be recruited to test with — the proxy is a checklist against named failure modes, and it is weaker than a task
 sources: [plainlanguage, purdue-owl]
 verified: 2026-12-07
 recheck_by: 2028-12-07
@@ -59,6 +60,10 @@ A style checker would have passed both versions. The task test found the error t
 - **Regulated copy** — legal review is a separate gate, not a substitute for comprehension testing. A
    compliant sentence nobody understands fails both.
 - **Code comments** — the test is whether a reader can change the code safely without asking the author.
+
+## Where this bends
+
+Assumes readers can be recruited. Where they cannot, the fallback is a checklist against named failure modes — a proxy, not a test. `plainlanguage`
 
 ## Signals you got it wrong
 

@@ -4,15 +4,16 @@ component: structured-output
 domain: ai-engineering
 summary: Parse against a schema, and know exactly what the schema does not guarantee.
 load_when: You need JSON, a typed object, or a classification out of a model — "I need it to fill in a form".
-sources: [openai-structured, json-schema, anthropic-tools]
+bends_when: the schema admits a value the model cannot know — strict mode guarantees the shape, never the truth
+sources: [openai-structured, json-schema, anthropic-tools, eugeneyan]
 verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
 ## What good looks like
 
-The response is validated against a schema before anything reads it, invalid output is impossible or
-retried with the validator's own error message, and the code that handles a refusal is not an afterthought.
+The response is validated against a schema before anything reads it, invalid output is retried with the
+validator's own error message, and refusals are handled rather than crashing.
 
 ## How to
 
@@ -51,12 +52,17 @@ validate_business_rules(obj)                       # the part the schema cannot 
 
 ## Variations
 
-- **JSON mode** produces syntactically valid JSON with no shape guarantee. It is the fallback for a model
-  without structured outputs, and it is not a substitute for one.
+- **JSON mode** produces syntactically valid JSON with no shape guarantee. A fallback for models without
+  structured outputs, not a substitute for one.
 - **Two passes** — extract verbatim, then classify the extraction — when one schema would have to describe
   both reading and judgement.
 - **Streaming** with partial JSON parsing for long objects, so the UI can render the first field before
   the last one exists.
+
+## Where this bends
+
+Assumes the schema is the contract. Strict mode guarantees the shape and says nothing about truth: a required
+field with a plausible wrong value validates. Validation belongs before the write, not before the parse. `openai-structured`
 
 ## Signals you got it wrong
 

@@ -4,7 +4,8 @@ component: tool-design
 domain: ai-engineering
 summary: A tool is an API for a reader that cannot see your code, only its name and description.
 load_when: Defining tools, an MCP server, or a function-calling surface — "the AI keeps calling the wrong thing".
-sources: [anthropic-tools, mcp-spec]
+bends_when: the tool's error body is the model's only feedback — a bare 500 is an unrecoverable loop
+sources: [anthropic-tools, mcp-spec, anthropic-eng]
 verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
@@ -55,6 +56,10 @@ wrong-tool calls.
 - **Server-side tools** run on the provider's infrastructure, so there is no handler and no credential in
   your process — at the cost of no control over the egress.
 - **Parallel calls** when the operations are independent; the round trip is the latency, not the work.
+
+## Where this bends
+
+Assumes the model can recover. The error body is its only feedback; a bare 500 loops forever. `anthropic-tools`
 
 ## Signals you got it wrong
 

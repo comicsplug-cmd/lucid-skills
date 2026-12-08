@@ -4,7 +4,8 @@ component: targeting
 domain: paid-ads
 summary: Give the platform a clear signal and enough room to find the people who act.
 load_when: Choosing audiences, or a campaign is not spending and not delivering — "my ads go to the wrong people".
-sources: [meta-ads, meta-auction]
+bends_when: there is no conversion history yet — broad targeting has nothing to lookalike from and spends the learning budget on the wrong people
+sources: [meta-ads, meta-auction, foxwell]
 verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
@@ -58,6 +59,11 @@ Both sets kept the creative fixed, so the difference is attributable to the audi
   age. Check the policy before designing the test.
 - **Small markets** — the 2–10 million guidance cannot be met. Broaden geography rather than shrinking
   the creative set, or accept a noisier signal.
+
+## Where this bends
+
+Assumes a signal to hand over. A new account has no conversions, so broad targeting learns from nothing; the
+first spend has to buy the seed audience the algorithm later expands from. `meta-ads`
 
 ## Signals you got it wrong
 

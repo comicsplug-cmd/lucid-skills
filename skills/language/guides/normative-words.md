@@ -4,7 +4,8 @@ component: normative-words
 domain: language
 summary: MUST, SHOULD, and MAY are three different promises; a requirement with no test is a preference.
 load_when: Writing a requirement, an acceptance criterion, an API contract, or a rule a model must obey — "how do I word this requirement".
-sources: [rfc2119, rfc8174, plainlanguage]
+bends_when: the document never declares that it uses the keywords — MUST is then an ordinary word, and the obligation comes from law or from a test
+sources: [rfc2119, rfc8174, plainlanguage, purdue-owl]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -30,9 +31,9 @@ MAY / OPTIONAL            genuinely optional
 ```
 
 1. **State the convention once.** "The keywords MUST, SHOULD and MAY are used as described in RFC
-   2119." Without that line they are ordinary English and mean nothing in particular.
-2. **Uppercase carries the meaning.** RFC 8174 exists because lowercase "must" in running prose was
-   being read as normative. Lowercase is prose; uppercase is a contract.
+   2119." Without that line they are ordinary English.
+2. **Uppercase carries the meaning.** RFC 8174 exists because lowercase "must" was read as normative.
+   Lowercase is prose; uppercase is a contract.
 3. **One requirement per sentence.** Two MUSTs joined by "and" produce one test that fails for two
    reasons, and the failure message names neither.
 4. **Write the test beside the requirement.** "MUST return within 200ms at p95" is testable; "MUST be
@@ -48,16 +49,12 @@ MAY / OPTIONAL            genuinely optional
 Weak      "The API should respond quickly and must not leak
            internal errors."
 
-Usable    "The API MUST return within 200ms at the 95th
-           percentile for reads at 1,000 rps.
-           Test: 5-minute load test with a p95 assertion.
-           The API MUST NOT include stack traces, SQL, file
-           paths or internal hostnames in a response body.
-           It MUST return a correlation id the caller can
-           quote in a support request."
+Usable    "The API MUST return within 200ms at p95 for reads
+           at 1,000 rps. Test: 5-minute load test, p95.
+           It MUST NOT include stack traces, SQL, file paths
+           or internal hostnames, and MUST return a
+           correlation id the caller can quote."
 ```
-
-Both statements now carry a test, and the second names its replacement.
 
 ## Variations
 
@@ -68,6 +65,10 @@ Both statements now carry a test, and the second names its replacement.
 - **Team conventions** — a team rule can be a MUST; a preference is better written as a default with
   its exception named.
 - **Not applicable**: exploratory writing, where leaving the reader room is the point.
+
+## Where this bends
+
+Assumes the document declares its keywords. In a contract MUST is a word a court reads, and the obligation comes from elsewhere. `rfc8174`
 
 ## Signals you got it wrong
 

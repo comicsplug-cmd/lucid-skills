@@ -4,7 +4,8 @@ component: technical
 domain: seo
 summary: Crawlable, indexable, and fast enough — in that order, because the later ones do not matter.
 load_when: Pages are not indexed, traffic dropped, or a site migration is being planned — "Google won't index my site".
-sources: [essentials, vitals]
+bends_when: the site is small — crawl budget is not a constraint, and effort spent on it is effort not spent on the pages
+sources: [essentials, vitals, seroundtable, seofomo]
 verified: 2026-12-07
 recheck_by: 2027-03-07
 ---
@@ -56,6 +57,11 @@ Gate one, not gate three. The rewrite would have been wasted.
   searches for.
 - **JavaScript-dependent content** — test with JavaScript disabled. Whatever is missing is what the
   crawler may see on a bad day.
+
+## Where this bends
+
+Assumes scale makes crawl a constraint. At fifty pages the crawl is one request; the ordering still holds, but
+the work belongs to content and links, not to log analysis. `essentials`
 
 ## Signals you got it wrong
 

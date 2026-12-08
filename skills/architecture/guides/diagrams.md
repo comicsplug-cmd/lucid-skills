@@ -4,6 +4,7 @@ component: diagrams
 domain: architecture
 summary: One diagram, one question, one audience, with the level stated.
 load_when: Drawing architecture, or reading a diagram that does not answer the question — "I need a diagram people understand".
+bends_when: the diagram is the only artefact — it drifts within a week and nobody notices, because there is nothing to diff
 sources: [c4model, iso42010]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -50,6 +51,10 @@ inside `api` is a separate diagram for a different reader.
   "what talks to what".
 - **Viewpoint from ISO 42010** when the audience has a formal concern to satisfy: the standard's value is
   the vocabulary (stakeholder, concern, viewpoint, view), not a notation.
+
+## Where this bends
+
+Assumes the diagram is read. Where it is the only artefact it drifts within a week and there is nothing to diff. `c4model`
 
 ## Signals you got it wrong
 

@@ -4,7 +4,8 @@ component: data-quality
 domain: analytics
 summary: Assume the numbers are broken until the collection path has been checked.
 load_when: A metric looks implausible, a series breaks, or before trusting a report — "the numbers look wrong".
-sources: [ga4, gtm]
+bends_when: the breakage is silent and the dashboard stays up — a flat line and a real zero render identically
+sources: [ga4, gtm, dbt-blog]
 verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
@@ -54,6 +55,10 @@ The annotation is part of the fix. Without it, the gap becomes a trend in the ne
 - **Offline and delayed** — mobile events can arrive days later. Report by event date, and restate the
    last few days when looking at recent trends.
 - **Small samples** — a handful of users can swing a rate wildly. Show counts before percentages.
+
+## Where this bends
+
+Assumes breakage announces itself. A flat line and a real zero render identically, so the dashboard stays up through a pipeline that stopped. `dbt-blog`
 
 ## Signals you got it wrong
 

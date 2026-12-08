@@ -4,7 +4,8 @@ component: dependency-risk
 domain: security
 summary: Know what you ship, and triage by reachability rather than by severity label.
 load_when: Adding a dependency, upgrading one, or triaging an audit report — "npm says there's a vulnerability".
-sources: [owasp-top10, owasp-asvs]
+bends_when: the path is dynamic — reflection or a plugin loaded at runtime — and static reachability reports unreachable for code on the hot path
+sources: [owasp-top10, owasp-asvs, tldrsec, cloudseclist]
 verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
@@ -51,6 +52,11 @@ yes" — upgrade at the next scheduled window. If it is "yes, yes, no" — mitig
   exposure; it does not remove the flaw.
 - **Vulnerability-free is not the goal.** A dependency with no CVEs and no maintenance is a risk too;
   abandonment does not show up in an audit report.
+
+## Where this bends
+
+Assumes reachability is statically computable. Reflection, dynamic import, and runtime-loaded plugins defeat
+the call graph, and the tool reports "unreachable" for code on the hot path. `tldrsec`
 
 ## Signals you got it wrong
 

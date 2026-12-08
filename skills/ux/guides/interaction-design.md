@@ -4,6 +4,7 @@ component: interaction-design
 domain: ux
 summary: Every action gets feedback, every wait gets a state, and every error is recoverable.
 load_when: Designing a flow, a form, or any multi-step interaction — "the form is confusing".
+bends_when: the action cannot be undone — a destructive or financial operation needs a confirmation the reversible path does not
 sources: [nng-heuristics, baymard-checkout]
 verified: 2026-12-07
 recheck_by: 2028-12-07
@@ -28,9 +29,9 @@ through for the failure at every step rather than only the happy path.
    undo needs a confirmation that names the consequence.
 6. **Match the real world.** Order of steps, labels, and units should match how the task is done
    offline. This is where most "confusing" findings actually originate.
-7. **Design checkout as decisions, not fields.** Baymard's 2026 benchmark found 56% of sites prompt
-   for account creation before confirmation, 48% show delivery speed instead of a date, and 50% mark
-   only optional fields; 32% of tested participants missed a required field as a result.
+7. **Design checkout as decisions, not fields.** Baymard's 2026 benchmark found 56% of sites demand
+   an account before confirmation, 48% show speed instead of a date, and 32% of participants missed a
+   required field as a result.
 
 ## Worked example
 
@@ -46,7 +47,7 @@ failed    inline message above the field it concerns, form intact,
 Back from step 4 returns to step 3 with the card still filled.
 ```
 
-The last line is the one that gets skipped in design and reported in testing.
+The last line gets skipped in design and reported in testing.
 
 ## Variations
 
@@ -58,6 +59,10 @@ The last line is the one that gets skipped in design and reported in testing.
   data.
 - **Native gestures** — a custom gesture competes with the platform's. Check it does not collide with
   back or the system bar before designing it.
+
+## Where this bends
+
+Assumes the action is reversible. A destructive or financial operation cannot offer undo, so the confirmation carries the consequence. `nng-heuristics`
 
 ## Signals you got it wrong
 

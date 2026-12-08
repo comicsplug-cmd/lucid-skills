@@ -4,6 +4,7 @@ component: input-validation
 domain: security
 summary: Validate at the boundary, encode at the sink, and never build a query by concatenation.
 load_when: Accepting a request body, a header, a file, or a webhook payload — "someone can send us anything".
+bends_when: the boundary belongs to another team — their guarantee has no test on your side and lapses silently when they change
 sources: [owasp-top10, owasp-cheatsheets, cwe, portswigger-ssrf]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -16,10 +17,10 @@ sink.
 
 ## How to
 
-1. Validate at the boundary. Deeper validation runs after the value has been used.
-2. Prefer an allow-list of shape and value over a deny-list of known-bad input. Deny-lists fail on the
+1. Validate at the boundary; deeper validation runs after the value has been used.
+2. Prefer an allow-list of shape and value over a deny-list of known-bad input; deny-lists fail on the
    next encoding.
-3. Separate the two jobs that are often confused:
+3. Separate the two jobs:
    - **Validation:** "is this plausible?" — type, length, range, format.
    - **Encoding:** "is this safe in this sink?" — SQL, HTML, shell, template, header.
    Validation does not make output safe.
@@ -38,9 +39,9 @@ sink.
    validation runs.
 6. For uploads, inspect bytes for content type, store outside the web root, and serve as attachment
    unless inline is required.
-7. **Validate URL inputs as a trust boundary.** PortSwigger describes SSRF as the server requesting an
-   unintended location, often loopback or an internal backend. Blacklists fail via alternate IP forms,
-   DNS, encoding and redirects; allow-list destinations at the network layer.
+7. **Validate URL inputs as a trust boundary.** SSRF is the server requesting an unintended location —
+   loopback or an internal backend. Blacklists fail via alternate IP forms, DNS, encoding and
+   redirects; allow-list at the network layer.
 
 ## Worked example
 
@@ -52,22 +53,26 @@ q = f"SELECT * FROM invoices WHERE id = '{invoice_id}'"
 cur.execute("SELECT * FROM invoices WHERE id = %s", (invoice_id,))
 ```
 
-The second form is structurally incapable of injection: the value never becomes SQL text.
+The second form cannot inject: the value never becomes SQL text.
 
 ## Variations
 
-- **Schema validation at the edge** (OpenAPI, JSON Schema, protobuf) when the contract is already
-  declared. Generates the allow-list instead of hand-writing it.
-- **Canonicalization for paths and hostnames**: decode, normalize, resolve, then compare. Comparing
+- **Schema validation at the edge** (OpenAPI, JSON Schema, protobuf) when the contract is declared.
+  Generates the allow-list instead of hand-writing it.
+- **Canonicalization for paths and hostnames** — decode, normalize, resolve, then compare; comparing
   before normalizing lets `..%2f` through.
 - **Trusted internal callers** still validate. An internal service that echoes user input is an
   injection proxy with a trusted source address.
-- **Rich text** needs an allow-list HTML sanitizer, not escaping. Escaping rich text produces visible
-  markup; sanitizing with a maintained library produces neither markup nor script.
+- **Rich text** needs an allow-list sanitizer, not escaping — escaping produces visible markup, and a
+  maintained library produces neither markup nor script.
+
+## Where this bends
+
+Assumes the boundary is yours. An upstream guarantee has no test on your side and lapses silently when they change. `cwe`
 
 ## Signals you got it wrong
 
 - Validation that runs in the handler after the ORM call has already built the query.
 - An allow-list of "characters we strip" — a deny-list wearing a costume.
-- `escape()` applied to a value going into SQL — the escape function is for HTML.
+- `escape()` applied to a value going into SQL — that function is for HTML.
 - A regex with catastrophic backtracking on user input — a denial of service in one line.

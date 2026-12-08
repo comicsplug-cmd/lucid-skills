@@ -4,7 +4,8 @@ component: on-page
 domain: seo
 summary: Say what the page is about in the title and the first heading, in the words people search.
 load_when: Writing titles, headings, or internal links, or a page is not ranking — "my page doesn't show up on Google".
-sources: [essentials]
+bends_when: brand or legal rules forbid the common term — the title carries the trademark and the query's words live only in the body
+sources: [essentials, learningseo, ahrefs-blog]
 verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
@@ -52,6 +53,11 @@ goes.
 - **Multi-location** — the location belongs in the title and the H1, not only in the footer.
 - **Existing pages** — rewriting a title on a page with traffic is a live experiment. Change one page at
   a time and watch impressions.
+
+## Where this bends
+
+Assumes the page may use the words people search. A trademark or a legal review can forbid the common term; the
+title then carries the brand and the query's words have to work from the body. `learningseo`
 
 ## Signals you got it wrong
 

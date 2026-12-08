@@ -4,6 +4,7 @@ component: scope
 domain: code-review
 summary: Review the design before the lines, and hold the diff to eight dimensions.
 load_when: Reviewing a change, or unsure what a review is supposed to catch — "what am I supposed to look for".
+bends_when: the change is a rename across forty files — design review is noise and the mechanical diff needs only a check
 sources: [google-review, google-reviewer]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -51,6 +52,10 @@ reach for first.
 - **Domain review** by the owner of the affected area, and a separate review for the cross-cutting concern,
   when one person cannot judge both.
 - **Post-merge review** for a revert or a hotfix, where blocking would cost more than the defect.
+
+## Where this bends
+
+Assumes the change needs design review. A rename across forty files is mechanical, and only the mechanical check applies. `google-review`
 
 ## Signals you got it wrong
 

@@ -4,7 +4,8 @@ component: cta
 domain: copywriting
 summary: Name the action, say what happens next, and make it the only one on the screen.
 load_when: Writing a button, a form, or the end of a page — "what should the button say".
-sources: [plainlanguage]
+bends_when: the action is irreversible — the button then names the consequence, not the verb
+sources: [plainlanguage, whywebuy, copyhackers]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -56,6 +57,10 @@ email" tickets.
   screens of copy is a CTA for the minority who read.
 - **B2B long cycle** — the first ask should be small. "Read the 2-page summary" converts where "Book a
   demo" does not, and it starts the same relationship.
+
+## Where this bends
+
+Assumes the action is reversible. Where it is not, the button names the consequence rather than the verb. `whywebuy`
 
 ## Signals you got it wrong
 

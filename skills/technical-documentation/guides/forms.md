@@ -4,6 +4,7 @@ component: forms
 domain: technical-documentation
 summary: Name the form before writing, because each of the four answers a different need.
 load_when: Starting a document, or a page that serves nobody because it serves everybody — "what kind of doc is this".
+bends_when: the page serves two needs at once — a feature landing page explains and then lists, and each audience leaves because the other is in the way
 sources: [diataxis, google-style]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -47,6 +48,11 @@ A single page trying to be all four ends up as the fourth one nobody finishes.
   a signpost, and signposts are allowed to be short.
 - **Runbook** as a specialised how-to, written for someone woken at 03:00: symptom, check, action.
 - **ADR** as a specialised explanation, with a decision and its consequences rather than a narrative.
+
+## Where this bends
+
+Assumes one form per page. A feature landing page explains and then lists options; the two audiences want
+opposite things from the same scroll, and the split is a link, not a section. `diataxis`
 
 ## Signals you got it wrong
 

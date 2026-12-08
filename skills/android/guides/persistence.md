@@ -4,7 +4,8 @@ component: persistence
 domain: android
 summary: Export the schema, write a migration, and never ship destructive fallback.
 load_when: Adding or changing a table, or a release needs to change stored data — "the data vanishes when I reopen the app".
-sources: [room]
+bends_when: the user skips three versions — Room runs every migration in order, and one destructive step loses the data
+sources: [room, proandroiddev, android-weekly]
 verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
@@ -55,6 +56,10 @@ reader handles a case that should not exist.
   single-writer discipline. Prefer one process.
 - **Encrypted storage** — SQLCipher or equivalent changes the migration API surface; test the upgrade
   path with encryption enabled, since that is the combination that breaks.
+
+## Where this bends
+
+Assumes one upgrade at a time. Skipping three versions runs every migration in order, and one destructive step loses the data. `room`
 
 ## Signals you got it wrong
 

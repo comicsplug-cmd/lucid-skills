@@ -4,6 +4,7 @@ component: retrieval
 domain: ai-engineering
 summary: Evaluate retrieval before generation, because a missing document is not a prompting problem.
 load_when: Building or debugging RAG, or answers are wrong in ways that look like missing context — "it makes up answers about my documents".
+bends_when: the answer is absent from the corpus — better retrieval returns the nearest wrong chunk and the model grounds on it
 sources: [rag-lewis, mcp-spec]
 verified: 2026-12-06
 recheck_by: 2027-03-06
@@ -51,6 +52,11 @@ made the top 5 usable at 650 tokens instead of 2,600.
 - **Metadata filters** applied before the vector search, not after, so the top k is drawn from the eligible
   set rather than filtered down to two results.
 - **Graph edges** between sections for "what else relates to this", which a similarity score cannot express.
+
+## Where this bends
+
+Assumes the answer is in the corpus. When it is not, better retrieval returns the nearest wrong chunk with higher
+confidence and the model grounds on it — which is worse than retrieving nothing. `rag-lewis`
 
 ## Signals you got it wrong
 

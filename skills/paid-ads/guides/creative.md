@@ -4,7 +4,8 @@ component: creative
 domain: paid-ads
 summary: In an auction the creative is the targeting — give the system several genuinely different ones.
 load_when: Writing ads, or a campaign's click-through rate is declining — "nobody clicks my ad".
-sources: [meta-ads, google-ads]
+bends_when: the claim is fixed by regulation or legal review — variation is confined to execution and the system has much less to explore
+sources: [meta-ads, google-ads, theperformers, foxwell]
 verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
@@ -56,6 +57,11 @@ so set it before the test.
   A rejected ad costs a review cycle and a gap in delivery.
 - **Small budgets** — fewer variants with bigger differences. Three creatives with no budget to separate
   them is not a test.
+
+## Where this bends
+
+Assumes creative can vary the message. Where legal fixes the claim, variation is confined to execution and the
+algorithm has far less to explore — the lever moves back to audience and offer. `theperformers`
 
 ## Signals you got it wrong
 

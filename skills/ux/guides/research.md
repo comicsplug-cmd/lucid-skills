@@ -4,6 +4,7 @@ component: research
 domain: ux
 summary: Ask about the last time it happened, and pick the sample size the method needs.
 load_when: Planning interviews, or deciding how many people to talk to — "how many people do I need to ask".
+bends_when: the population is small and specialised — five users are not five of the population you need, and the sample is a judgement not a formula
 sources: [nng-5users, nng-cardsort]
 verified: 2026-12-07
 recheck_by: 2028-12-07
@@ -54,6 +55,11 @@ spread over ten weeks.
   over a month beats 100 one-off interviews.
 - **Analytics first** — numbers tell you where the drop-off is, not why. Use them to choose who to talk
   to, then ask.
+
+## Where this bends
+
+Assumes the population is broad. A specialised population of two hundred users is not sampled by five, and the
+sample becomes a judgement about who to ask rather than a formula. `nng-5users`
 
 ## Signals you got it wrong
 

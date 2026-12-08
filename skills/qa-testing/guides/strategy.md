@@ -4,6 +4,7 @@ component: strategy
 domain: qa-testing
 summary: Test where the risk is, and let coverage be a symptom rather than a target.
 load_when: Deciding what to test, or a suite is large and still misses bugs — "what should I even test".
+bends_when: the domain is new and the risk map is a guess — the strategy then tests the team's assumptions about risk rather than the risk
 sources: [fowler-testpyramid, google-testing]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -50,6 +51,11 @@ end-to-end test for it later.
   the shape, and pretending otherwise produces unit tests of glue.
 - **Risk-based selection** under time pressure: test the paths that lose money or data, and write down what
   you skipped.
+
+## Where this bends
+
+Assumes the risk is known well enough to aim at. In a new domain the map is a hypothesis; the strategy should
+buy information about where the risk is, not coverage of where it was assumed. `google-testing`
 
 ## Signals you got it wrong
 

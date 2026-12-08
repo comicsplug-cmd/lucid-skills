@@ -4,6 +4,7 @@ component: evolution
 domain: architecture
 summary: Strangle the old path instead of rewriting it, and test the property you care about.
 load_when: A system must absorb a requirement it was not shaped for, without a rewrite — "we need to add this without a rewrite".
+bends_when: the old path has no traffic to measure — the strangler has no proof and the cutover is a guess
 sources: [fowler-strangler, aws-wa]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -51,6 +52,10 @@ comment.
 - **Expand-contract at the data layer** when the hard part is the schema rather than the code.
 - **Fitness function in CI** rather than a review checklist, so the property is enforced on every commit
   instead of remembered at design time.
+
+## Where this bends
+
+Assumes the old path still has traffic. Without it the strangler has no proof of equivalence and the cutover is a guess. `fowler-strangler`
 
 ## Signals you got it wrong
 

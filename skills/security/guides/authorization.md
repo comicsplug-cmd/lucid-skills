@@ -4,7 +4,8 @@ component: authorization
 domain: security
 summary: Decide what an authenticated caller may do, on the object, every time.
 load_when: Adding a role, a permission, a shared resource, or a multi-tenant boundary — "a user can see someone else's data".
-sources: [owasp-asvs, owasp-top10]
+bends_when: the check runs per item in a list — the loop is the vulnerability and the performance problem at once, and the answer is a scoped query
+sources: [owasp-asvs, owasp-top10, owasp-cheatsheets, portswigger]
 verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
@@ -57,6 +58,10 @@ if not policy.can(principal, "read", invoice):
 - **Policy-as-code** (OPA, Cedar) when rules change without a deploy. Worth the infrastructure once the
   rule set outgrows a single function.
 - **No rule needed** for public data with no per-user variation. A check there is theatre.
+
+## Where this bends
+
+Assumes the check can run per request. Per-item on a list is N queries, and the tempting fix — check once, filter in code — is the bug. `owasp-asvs`
 
 ## Signals you got it wrong
 

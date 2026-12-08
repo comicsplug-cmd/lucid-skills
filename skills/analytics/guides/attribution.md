@@ -4,7 +4,8 @@ component: attribution
 domain: analytics
 summary: Attribution assigns credit; it does not measure cause. Keep the two questions separate.
 load_when: Deciding which channel gets credit, or a dashboard and an experiment disagree — "which ad actually brought the sale".
-sources: [ga4]
+bends_when: the channels overlap in time — every model assigns credit, none isolates cause, and only a holdout answers the causal question
+sources: [ga4, kaushik-measurement]
 verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
@@ -56,6 +57,10 @@ The campaign is not cancelled. It is just valued correctly.
   where the business has it.
 - **Privacy** — missing consent is not missing behaviour. Treat the modelled number as an estimate and
   show the coverage rate.
+
+## Where this bends
+
+Assumes credit is the question. Where channels overlap in time every model assigns credit and none isolates cause — only a holdout answers the causal one. `kaushik-measurement`
 
 ## Signals you got it wrong
 

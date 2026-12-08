@@ -4,6 +4,7 @@ component: discovery
 domain: product-management
 summary: Talk to people about the last time it happened, and keep several solutions alive.
 load_when: Deciding what to build, or validating that a problem is real — "should I build this".
+bends_when: the event is rare or has never happened — recall is reconstruction, and the useful evidence is the artefact, not the account
 sources: [ost, jtbd]
 verified: 2026-12-06
 recheck_by: 2028-12-06
@@ -62,6 +63,11 @@ which of the three problems it addresses.
   spreadsheet get filled in.
 - **Regulated domains** — some opportunities cannot be acted on. Keep them on the tree with a note, so
   the constraint is visible rather than silently shaping the design.
+
+## Where this bends
+
+Assumes the customer remembers the occasion. For a once-a-year or never-yet problem, recall is reconstruction;
+the useful evidence is the artefact — the spreadsheet, the workaround, the ticket. `jtbd`
 
 ## Signals you got it wrong
 

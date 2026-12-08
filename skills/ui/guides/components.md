@@ -4,7 +4,8 @@ component: components
 domain: ui
 summary: Design the states, not the default; the default is the one screenshot nobody needs.
 load_when: Building or reviewing a button, input, card, or any reusable element — "the button looks wrong".
-sources: [material, hig]
+bends_when: the component is composed by the consumer — the states you designed are the ones they inherit, and the ones you did not are the ones they invent
+sources: [material, hig, atomic-design, smartpatterns]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -61,6 +62,11 @@ request starts.
   do not design for it.
 - **Compose and SwiftUI** — the platform component already has states. Override tokens, not behaviour,
   or you inherit a bug you cannot see.
+
+## Where this bends
+
+Assumes the consumer uses your states. A component composed into a new context inherits the states you
+designed and invents the ones you did not — loading, empty, overflow. `atomic-design`
 
 ## Signals you got it wrong
 

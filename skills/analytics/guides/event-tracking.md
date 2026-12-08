@@ -4,6 +4,7 @@ component: event-tracking
 domain: analytics
 summary: Name events as noun_verb, version the schema, and test before shipping.
 load_when: Implementing tracking, or a metric suddenly changes without a product release — "nothing shows up in my dashboard".
+bends_when: the client was offline and the event sat in a queue — the timestamp is the flush time, not the event time
 sources: [ga4, gtm, simoahava-gtm-versions]
 verified: 2026-12-07
 recheck_by: 2027-06-07
@@ -56,6 +57,10 @@ Without the version, the day of the release shows a rise in repeat orders that n
   accepted one; the accepted path usually works by default.
 - **Bots and internal traffic** — filter them at collection, and record the filter. A filter added later
   makes historical comparisons invalid.
+
+## Where this bends
+
+Assumes the event fires now. Offline it sits in a queue, and the timestamp is the flush time. `gtm`
 
 ## Signals you got it wrong
 

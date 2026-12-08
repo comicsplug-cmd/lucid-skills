@@ -4,7 +4,8 @@ component: ambiguity
 domain: language
 summary: Most ambiguity is referential — find what "it", "this", and "the system" point at.
 load_when: A requirement is read two ways, a spec is argued over, or one instruction produces different behaviour on different runs — "they did the opposite of what I meant".
-sources: [asd-ste100, plainlanguage]
+bends_when: the ambiguity is structural, not referential — the scope of 'all' or a trailing modifier survives every pronoun fix
+sources: [asd-ste100, plainlanguage, purdue-owl]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -54,6 +55,11 @@ Three sentences, three testable rules, no pronoun.
 - **Code comments** — "it" in a comment usually points at the receiver, and readers guess wrong; name
   the type.
 - **Not applicable**: literary and brand prose, where a second reading is the intended effect.
+
+## Where this bends
+
+Assumes ambiguity is referential. Attachment and scope ambiguity — "all users must confirm before deleting",
+"we only ship on Friday" — has no missing referent to find; the sentence is rewritten or made a table. `asd-ste100`
 
 ## Signals you got it wrong
 

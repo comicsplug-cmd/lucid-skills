@@ -4,6 +4,7 @@ component: pipelines
 domain: devops
 summary: Make the pipeline the only path to production, and make it fast enough to trust.
 load_when: Setting up CI, or a pipeline that is slow, flaky, or bypassed — "the build fails randomly".
+bends_when: the pipeline is the bottleneck — a forty-minute build gets bypassed and the bypass becomes the path to production
 sources: [slsa, sre-book]
 verified: 2026-12-06
 recheck_by: 2027-03-06
@@ -54,6 +55,10 @@ is evidence about production.
   the usual reason pipelines get slow and then get bypassed.
 - **Manual approval gate** for production on a small team. A gate is a decision point; it stops being one
   when it is clicked without reading.
+
+## Where this bends
+
+Assumes the pipeline is fast enough to keep. A forty-minute build gets bypassed, and the bypass becomes the path to production. `slsa`
 
 ## Signals you got it wrong
 

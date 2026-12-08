@@ -4,6 +4,7 @@ component: appetite
 domain: product-management
 summary: Fix the time and let scope move; an estimate that can grow is not a plan.
 load_when: A project is running long, or scope is being negotiated before work starts — "this project has been going for months".
+bends_when: the scope is fixed by an obligation — a migration or a compliance deadline — and only the time can move, which is the opposite trade
 sources: [shape-up]
 verified: 2026-12-06
 recheck_by: 2028-12-06
@@ -58,6 +59,10 @@ it, inside a budget that did not move.
 - **Maintenance and bugs** — reserve a fixed share of each cycle rather than scoring individual bugs;
   the interrupt stream is not shapable.
 - **Very small teams** — shorter cycles. The mechanism is the cap, not the number six.
+
+## Where this bends
+
+Assumes scope can move. A migration or a deadline fixes scope, so time or quality moves instead, and appetite reads as a promise. `shape-up`
 
 ## Signals you got it wrong
 

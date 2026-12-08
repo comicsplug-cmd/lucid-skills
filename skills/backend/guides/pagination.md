@@ -4,7 +4,8 @@ component: pagination
 domain: backend
 summary: Bound every collection, with a token the client cannot parse.
 load_when: An endpoint returns a list that can grow — "the list loads forever".
-sources: [aip-158, rfc9110]
+bends_when: the sort key is not unique — cursors then skip or repeat rows silently
+sources: [aip-158, rfc9110, husseinnasser, fowler-bliki]
 verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
@@ -46,6 +47,11 @@ GET /v1/invoices?page_size=50&page_token=Cg0IARDK...
   count over a large collection is a second query you did not budget for.
 - **Expiring tokens**: AIP-158 suggests about three days when tokens are stored. Expiry is invisible
   until it fires, so document the window.
+
+## Where this bends
+
+Assumes a total order. Without one — `ORDER BY created_at` with ties — the cursor lands mid-run and page two
+drops rows that page one showed. Add `id` to both the sort and the token. `aip-158`
 
 ## Signals you got it wrong
 

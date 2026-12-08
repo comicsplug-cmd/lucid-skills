@@ -4,7 +4,8 @@ component: versioning
 domain: backend
 summary: Change a contract without breaking clients you cannot see.
 load_when: Removing a field, changing a type, or retiring an endpoint — "I need to remove a field nobody uses".
-sources: [rfc9745, rfc8594, rfc9110]
+bends_when: the client is a mobile app you cannot force-update — the old version lives for years and the deprecation date is unenforceable
+sources: [rfc9745, rfc8594, rfc9110, fowler-bliki]
 verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
@@ -47,6 +48,10 @@ The `Link` with `rel="successor-version"` is what lets a client find the replace
 - **Internal APIs** can skip versioning when producer and consumer deploy together — at which point the
   prefix is ceremony. Decide per boundary, not per company.
 - **Additive changes** do not need `Deprecation`. Using the header for them trains clients to ignore it.
+
+## Where this bends
+
+Assumes you can force the upgrade. A mobile client you cannot update lives for years, and the deprecation date is unenforceable. `rfc9745`
 
 ## Signals you got it wrong
 

@@ -4,7 +4,8 @@ component: voice
 domain: language
 summary: Voice is a set of measurable choices, not an adjective on a brand deck.
 load_when: Defining a voice, or a document sounds like it was written by someone else — "it doesn't sound like us".
-sources: [google-style, strunk]
+bends_when: the surface is an error, a legal notice, or a failure state — the brand voice is the wrong instrument and consistency becomes a liability
+sources: [google-style, strunk, total-annarchy]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -54,6 +55,11 @@ feel blameful.
   existence, and never make the reader repeat information.
 - **Developer-facing** — Dry, precise, and example-led. Enthusiasm reads as marketing.
 - **Multi-product** — one voice per product family. A suite with four voices reads like four companies.
+
+## Where this bends
+
+Assumes one voice across the product. An error message and a terms-of-service clause are read in different
+states, and a voice that works in marketing reads as flippant in a failure. `total-annarchy`
 
 ## Signals you got it wrong
 

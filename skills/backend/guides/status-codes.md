@@ -4,7 +4,8 @@ component: status-codes
 domain: backend
 summary: Choose the status code that answers the client's next question.
 load_when: Deciding which code an endpoint returns, or reviewing a handler that picks one — "should this be a 400 or a 404".
-sources: [rfc9110, aip-193]
+bends_when: the failure is partial — one code cannot describe a batch where half succeeded
+sources: [rfc9110, aip-193, husseinnasser]
 verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
@@ -48,6 +49,10 @@ exists, sign in instead".
 - **`409` with `If-Match`** for optimistic concurrency, which is the mechanism RFC 9110 §13.1.1 defines.
 - **`410 Gone`** for a resource that existed and was deliberately removed, which reads differently to a
   client than `404`.
+
+## Where this bends
+
+Assumes one outcome. A batch where half succeeded has no single code, and a 200 with a per-item list is the honest answer. `aip-193`
 
 ## Signals you got it wrong
 

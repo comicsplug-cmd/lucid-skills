@@ -4,7 +4,8 @@ component: reporting
 domain: analytics
 summary: Lead with the decision, show the baseline, and make a dashboard answerable.
 load_when: Building a dashboard or a review, or a report nobody acts on — "I need a dashboard".
-sources: [consumption, ga4]
+bends_when: the audience is a committee — a decision-shaped report gets read as a status update
+sources: [consumption, ga4, kaushik-measurement]
 verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
@@ -53,6 +54,10 @@ The caveat is what makes the number usable six months later.
   over-reaction to noise.
 - **Self-service** — give the definition and the source next to the metric. A metric nobody can define is
   a number people argue about.
+
+## Where this bends
+
+Assumes the reader decides. A committee reads a decision-shaped report as a status update, and nothing follows. `consumption`
 
 ## Signals you got it wrong
 

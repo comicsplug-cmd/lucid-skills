@@ -4,6 +4,7 @@ component: messaging
 domain: marketing
 summary: One message per audience, in their words, with the proof attached.
 load_when: Writing a homepage, a deck, a pitch, or a campaign headline — "what should the homepage say".
+bends_when: the category is new and the buyer has no words for it — their words describe the workaround, so the message has to teach before it persuades
 sources: [dunford, ebi]
 verified: 2026-12-07
 recheck_by: 2028-12-07
@@ -56,6 +57,11 @@ Every line is checkable, and the anti-claim does the work the adjectives were do
   the problem is a deck about you.
 - **Existing customers** — the message that won the deal is not the one that drives adoption. Expansion
   messaging is about the next job, not the original one.
+
+## Where this bends
+
+Assumes the buyer already names the problem. In a new category they describe the workaround, so a message in
+their words describes the thing you are replacing. `dunford`
 
 ## Signals you got it wrong
 

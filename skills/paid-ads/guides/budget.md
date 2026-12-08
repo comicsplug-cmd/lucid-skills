@@ -4,7 +4,8 @@ component: budget
 domain: paid-ads
 summary: Allocate to marginal return, pace deliberately, and measure increment not attributed conversions.
 load_when: Setting budgets, pacing spend, or a campaign spends in full but misses its target — "I'm spending money and getting nothing".
-sources: [meta-ads, google-ads]
+bends_when: the channel split is already committed — the lever is pacing inside the channel, not reallocation across them
+sources: [meta-ads, google-ads, solutions8]
 verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
@@ -57,6 +58,11 @@ Average ROAS would have moved the money the wrong way.
   optimiser chases cheap leads.
 - **Consent and privacy** — modelled conversions fill gaps but carry uncertainty. Treat the platform
   number as an estimate and keep the incrementality test.
+
+## Where this bends
+
+Assumes budget can move between channels. Where the split is a prior commitment, the available lever is pacing
+inside the channel, and a marginal-return analysis argues with a decision already made. `solutions8`
 
 ## Signals you got it wrong
 

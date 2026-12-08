@@ -4,6 +4,7 @@ component: incident-response
 domain: devops
 summary: Stabilise first, diagnose second, and write the postmortem without blame.
 load_when: Something is down, degraded, or losing money right now — "the site is down".
+bends_when: the incident is a security event — stabilising destroys evidence and the order of operations changes
 sources: [sre-book]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -16,8 +17,8 @@ happens on a cadence, and the postmortem changes a system rather than a person.
 
 ## How to
 
-1. Declare early. A false alarm costs ten minutes; a late declaration costs the customers. The cost of
-   declaring is asymmetric, so declare on suspicion.
+1. Declare early. A false alarm costs ten minutes; a late declaration costs customers. The cost is
+   asymmetric, so declare on suspicion.
 2. Assign roles, even on a team of three:
 
    | Role | Does |
@@ -33,8 +34,8 @@ happens on a cadence, and the postmortem changes a system rather than a person.
    than they were, and the tidy version teaches nothing.
 5. Communicate on a schedule even with nothing new: "still investigating, next update in 30 minutes". An
    update with no news is what stops a stakeholder from escalating to find out.
-6. Separate the postmortem from the incident. Blameless means the question is "what made this easy to
-   do?" not "who did it" — and the answer is usually a missing guardrail, not a person.
+6. Separate the postmortem from the incident. Blameless means "what made this easy to do?", not "who did
+   it" — and the answer is usually a missing guardrail.
 7. Give every action item an owner and a date, and track them like any other work. A postmortem with
    unowned actions is a document, not a change.
 
@@ -61,6 +62,10 @@ the last.
 - **Game days** to rehearse the runbook. A runbook nobody has executed is a hypothesis.
 - **A small incident with no postmortem** when the cause is already known and the fix is already shipped.
   Ceremony for its own sake dilutes the ones that matter.
+
+## Where this bends
+
+Assumes the incident is an outage. A security event is different: stabilising destroys evidence and the order of operations changes. `sre-book`
 
 ## Signals you got it wrong
 

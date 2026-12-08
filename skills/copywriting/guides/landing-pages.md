@@ -4,7 +4,8 @@ component: landing-pages
 domain: copywriting
 summary: Match the promise that brought the reader, then prove it, then ask once.
 load_when: Building a landing page, or a paid campaign is sending traffic that does not convert — "people visit but nobody signs up".
-sources: [plainlanguage, ogilvy]
+bends_when: the traffic is cold — the promise that brought them does not exist and the page has to earn the frame first
+sources: [plainlanguage, ogilvy, copyhackers, verygoodcopy]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -54,6 +55,10 @@ The H1 repeating the ad is not lazy. It is the confirmation that the reader is i
   immediately.
 - **Webinars and lead magnets** — the form is the friction. Ask for the minimum, and say what arrives and
   when.
+
+## Where this bends
+
+Assumes the visitor arrived with the promise. Cold traffic has not seen it, so the page has to earn the frame before it argues. `copyhackers`
 
 ## Signals you got it wrong
 

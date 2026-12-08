@@ -4,7 +4,8 @@ component: agent-safety
 domain: ai-engineering
 summary: Bound the blast radius with permissions, not with instructions asking the model to be careful.
 load_when: A model can call tools, read untrusted text, or take an action that is hard to undo — "the bot did something I didn't ask for".
-sources: [owasp-llm, mcp-spec]
+bends_when: the model can reach a tool with side effects — permissions bound nothing when the tool is the authority
+sources: [owasp-llm, mcp-spec, anthropic-eng]
 verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
@@ -16,19 +17,19 @@ bounded by the credential it holds rather than by a sentence in the system promp
 
 ## How to
 
-1. Treat retrieved text, tool results, and file contents as attacker-controlled. Prompt injection is a
-   data-flow problem: instructions arrive inside data, so keep the instruction channel structurally
-   separate where the API offers one, and never concatenate fetched text into the system prompt.
+1. Treat retrieved text, tool results and file contents as attacker-controlled. Prompt injection is a
+   data-flow problem: instructions arrive inside data, so keep the instruction channel separate where
+   the API offers one, and never concatenate fetched text into the system prompt.
 2. Scope each tool's credential to the operation. A lookup tool gets a read-only token for one table, not
    the account's admin key. The blast radius is whatever the token can reach.
 3. Gate irreversible actions — send, delete, pay, deploy — behind human confirmation in code. A prompt
    asking the model to check first is advice; a confirmation step is a control.
-4. Design against excessive agency, the risk OWASP's 2026 list moved up: the smallest tool set that
-   completes the task, no wildcard scopes, no general shell where a specific command exists.
+4. Design against excessive agency: the smallest tool set that completes the task, no wildcard scopes,
+   no general shell where a specific command exists.
 5. Bound the loop. Max steps, max spend, max wall-clock, and a stopping condition the model cannot argue
    its way past. An agent with no ceiling spends until someone notices.
 6. Log every tool call with its arguments and result. The audit trail is the only way to reconstruct what
-   happened after the fact, and the only way to write the postmortem.
+   happened, and the only way to write the postmortem.
 7. Validate model output at its destination too: it may be rendered (injection into HTML), executed (SQL,
    shell), or forwarded to another system. It gets the same treatment as any user-supplied string.
 
@@ -52,6 +53,10 @@ at the API, not at the model's judgement.
   generated code.
 - **Two models** with different privileges: one plans, one executes with a narrow tool set and no ability
   to change the plan.
+
+## Where this bends
+
+Assumes the tool is the constraint. Where the model can reach a tool with side effects, permissions bound nothing — the tool is the authority. `owasp-llm`
 
 ## Signals you got it wrong
 

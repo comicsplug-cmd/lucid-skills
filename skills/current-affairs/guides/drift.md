@@ -4,7 +4,8 @@ component: drift
 domain: current-affairs
 summary: Set the recheck interval from how the source moves, not from a calendar habit.
 load_when: Setting or changing a recheck date, or deciding what to check first — "how often should I check this".
-sources: [icmje, semver]
+bends_when: the source changes without a version — a recheck returns the same URL with different content and nothing records the diff
+sources: [icmje, semver, endoflife, caniuse]
 verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
@@ -54,6 +55,10 @@ often and the platform guides too rarely.
   calendar, not to a fixed month.
 - **Source retired** — if the source disappears, the claim becomes unverifiable even if it was true.
   That is a finding, not a reason to leave the claim.
+
+## Where this bends
+
+Assumes the source is versioned. Where it changes without one, a recheck returns the same URL with different content and nothing records the diff. `icmje`
 
 ## Signals you got it wrong
 

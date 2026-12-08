@@ -4,6 +4,7 @@ component: verify
 domain: current-affairs
 summary: Verify against the primary artefact, with a date and a confidence you can defend.
 load_when: A specific claim needs rechecking against its source — "is this claim still true".
+bends_when: the primary artefact is gone — the claim survives only in a secondary summary and the confidence has to drop
 sources: [crossref, icmje, retraction-watch]
 verified: 2026-12-07
 recheck_by: 2028-12-07
@@ -23,14 +24,14 @@ changed, unverifiable, or retracted — with the access date attached.
 3. **Prefer the primary artefact.** Specification, registry, changelog, release notes. A search result
    is a lead, not a citation.
 4. **Record the access date.** A claim without one silently becomes permanent. ICMJE's recommendations
-   are dated January 2026; five years from now that date is the only thing making the citation honest.
+   are dated January 2026; that date is the only thing making the citation honest in five years.
 5. **Check status as well as content.** For a paper, check retractions and corrections in Crossref's
    open data. A retracted source is not weak evidence; it is no longer evidence.
-6. **Allow the fourth verdict.** "Unverifiable" is a legitimate outcome when the source is gone or the
-   claim was never stated by it. Reporting "confirmed" because you found a similar claim is the failure.
-7. **Watch for integrity signals, not just retractions.** Retraction Watch treats retractions as a window
-   into the scientific process and also tracks corrections, hijacked journals and duplicated images. A
-   paper can be questionable before it is retracted, so the check is broader than one status flag.
+6. **Allow the fourth verdict.** "Unverifiable" is legitimate when the source is gone or never stated the
+   claim. Reporting "confirmed" because you found a similar claim is the failure.
+7. **Watch for integrity signals, not just retractions.** Retraction Watch also tracks corrections,
+   hijacked journals and duplicated images. A paper can be questionable before it is retracted, so the
+   check is broader than one flag.
 
 ## Worked example
 
@@ -57,6 +58,10 @@ The second case is the common one: the source is still authoritative and the loc
   not the same claim.
 - **Internal documentation** — check the file's last commit, and whether the code still matches. Docs can
   be current and wrong at the same time.
+
+## Where this bends
+
+Assumes the primary artefact exists. Where it is gone the claim survives only in a secondary summary, and the confidence has to drop. `icmje`
 
 ## Signals you got it wrong
 

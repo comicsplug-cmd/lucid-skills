@@ -4,6 +4,7 @@ component: structure
 domain: technical-documentation
 summary: Organise by what the reader is trying to do, and make the first five minutes work.
 load_when: Laying out a doc set, or readers cannot find what exists — "nobody can find anything in our docs".
+bends_when: the reader lands deep from search — the structure they experience is one page's headings, not the site's navigation
 sources: [diataxis, ms-style]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -55,6 +56,11 @@ Four sections, one path in, and the reference generated so it cannot be stale.
 - **Docs beside the code** for an internal library, so the page changes in the same review as the behaviour.
 - **Tutorial series** when the system cannot be shown working in five minutes — but say so at the top, so
   the reader knows the cost before starting.
+
+## Where this bends
+
+Assumes the reader enters at the top. Most arrive from a search result at a deep page, so the structure they
+meet is one page's headings and a breadcrumb; the navigation serves the minority. `diataxis`
 
 ## Signals you got it wrong
 

@@ -4,6 +4,7 @@ component: measurement-plan
 domain: analytics
 summary: Write the questions first, then the metrics, then the events — in that order.
 load_when: Starting measurement for a product or campaign, or a dashboard exists with no decisions — "I don't know what to measure".
+bends_when: the question arrives after the metric was fixed — the plan then documents a decision nobody made
 sources: [ga4, kaushik-measurement]
 verified: 2026-12-07
 recheck_by: 2027-06-07
@@ -56,6 +57,10 @@ The last line matters: the temptation to instrument everything grows with the to
 - **Privacy** — consent state is part of the plan, not an implementation detail. Decide what the metric
   means when a share of users decline.
 - **Small teams** — five questions, five metrics. A forty-metric plan is a wishlist.
+
+## Where this bends
+
+Assumes the question comes first. When it arrives after the metric is fixed, the plan documents a decision nobody made. `kaushik-measurement`
 
 ## Signals you got it wrong
 

@@ -4,6 +4,7 @@ component: usability
 domain: ux
 summary: A task, five people, and a severity rating — not a demo and a vote.
 load_when: Evaluating a design, or a test produced findings nobody acted on — "people can't use it".
+bends_when: the task is the product's only task — a five-person test of a single-screen tool measures the tester's familiarity, not the design
 sources: [nng-5users, nng-severity]
 verified: 2026-12-07
 recheck_by: 2028-12-07
@@ -55,6 +56,11 @@ Finding 4 is the release blocker and the severity is what says so.
   wording every time. A 5-person round is not comparable to a 40-person one.
 - **Expert review** — a heuristic pass is cheap and finds different problems. It is a supplement; it
   does not replace watching someone fail.
+
+## Where this bends
+
+Assumes the task is unfamiliar. On a single-screen tool, five users measure their familiarity with the domain,
+and the findings are about vocabulary rather than about the design. `nng-5users`
 
 ## Signals you got it wrong
 

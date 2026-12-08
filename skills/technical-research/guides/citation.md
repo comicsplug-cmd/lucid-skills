@@ -4,6 +4,7 @@ component: citation
 domain: technical-research
 summary: Cite so the next reader can recheck the claim, not so the page looks sourced.
 load_when: A claim from an external source is being written down — "where did this number come from".
+bends_when: the claim is a number that will be revised — the citation has to carry the version and date, or the next reader checks a different fact
 sources: [sift, icmje]
 verified: 2026-12-06
 recheck_by: 2028-12-06
@@ -50,6 +51,11 @@ can be falsified by one click, and a reader who disagrees can find the exact sen
 - **Datasets** — cite the version and the access date. A dataset without a version is a moving target.
 - **Conversations** — an email or call is a source; name the role and the date, and mark it as
   personal communication rather than a document.
+
+## Where this bends
+
+Assumes the claim will not be revised. A figure that gets a later correction needs its version and date in the
+citation, or the next reader checks a different fact than the one you cited. `icmje`
 
 ## Signals you got it wrong
 

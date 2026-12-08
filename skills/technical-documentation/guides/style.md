@@ -4,7 +4,8 @@ component: style
 domain: technical-documentation
 summary: Second person, present tense, sentence case, and no adjectives that sell.
 load_when: Writing or editing prose that a developer will read — "this reads badly".
-sources: [google-style, ms-style]
+bends_when: the page explains why rather than how — present-tense imperatives describe a procedure that is not there, and the tense has to carry causation
+sources: [google-style, ms-style, write-the-docs, divio]
 verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
@@ -49,6 +50,11 @@ The second version can be checked. The first cannot be wrong, which is why it is
   expired. Request a new one." rather than "Sorry, something went wrong."
 - **Localisation** in mind: short sentences, no idiom, no "simply", and no string that only parses in
   English.
+
+## Where this bends
+
+Assumes the page gives instructions. An explanation describes how something works, which needs the conditional
+and the past; forcing imperatives onto it produces instructions for nothing. `ms-style`
 
 ## Signals you got it wrong
 

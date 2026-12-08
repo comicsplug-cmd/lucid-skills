@@ -4,7 +4,8 @@ component: boundaries
 domain: architecture
 summary: Split where the rate of change differs, and prove the seam by replacing one side.
 load_when: Deciding where a module or service ends, or a boundary keeps leaking — "everything is tangled together".
-sources: [iso42010, aws-wa]
+bends_when: the two sides change together — the boundary then costs a translation layer and buys nothing
+sources: [iso42010, aws-wa, fowler-bliki, infoq]
 verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
@@ -49,6 +50,10 @@ nothing that a shared library does not.
   rather than discovered.
 - **Event boundary** where the coupling is "tell me when this happened" rather than "answer this question
   now", which removes the synchronous dependency entirely.
+
+## Where this bends
+
+Assumes the two sides change at different rates. Where they change together the boundary costs a translation layer and buys nothing. `fowler-bliki`
 
 ## Signals you got it wrong
 

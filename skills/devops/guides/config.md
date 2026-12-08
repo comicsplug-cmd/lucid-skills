@@ -4,6 +4,7 @@ component: config
 domain: devops
 summary: Keep configuration in the environment, so the same artifact runs anywhere.
 load_when: Adding a setting, an endpoint, a credential, or a per-environment difference — "it works on my machine but not on the server".
+bends_when: the configuration is a secret — the environment becomes a leak path and the artifact stops being portable
 sources: [12factor, k8s-docs]
 verified: 2026-12-06
 recheck_by: 2027-03-06
@@ -16,8 +17,8 @@ in the code or files baked into the image.
 
 ## How to
 
-1. Put configuration in environment variables, not in files committed per environment. The Twelve-Factor
-   App's third factor is exactly this: config is what varies between deploys.
+1. Put configuration in environment variables, not files committed per environment — Twelve-Factor's
+   third factor: config is what varies between deploys.
 2. Validate configuration at startup and fail loudly. A missing variable discovered on the first request
    is an outage with a confusing error; discovered at boot it is a crash loop with a clear message.
 3. Separate the three kinds of value, because they have different lifetimes and audiences:
@@ -33,7 +34,7 @@ in the code or files baked into the image.
 5. Name consistently and namespace: `APP_DB_HOST` not `DBHOST` beside `db_host`. A typo in an
    unvalidated variable is a silent fallback to a default.
 6. Change config through the same pipeline that changes code, where it is reviewable. A value edited in
-   a console at 2am is a change with no history.
+   a console at 2am has no history.
 
 ## Worked example
 
@@ -63,6 +64,10 @@ Called before the server binds. A typo becomes a startup failure with a list, no
   values and rotation without a restart.
 - **No config** when a value never varies. A variable with one possible value is indirection for its own
   sake.
+
+## Where this bends
+
+Assumes configuration is not a secret. Where it is, the environment becomes a leak path and the artifact stops being portable. `12factor`
 
 ## Signals you got it wrong
 

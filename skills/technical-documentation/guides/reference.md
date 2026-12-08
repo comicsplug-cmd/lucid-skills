@@ -4,6 +4,7 @@ component: reference
 domain: technical-documentation
 summary: Reference is a lookup table, so completeness beats prose and every entry looks the same.
 load_when: Documenting an API, a CLI, a config file, or an error catalogue — "how do I document this API".
+bends_when: the behaviour differs by version — a uniform entry hides the difference, and the version table has to live inside it
 sources: [diataxis, google-style]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -48,6 +49,11 @@ Three rows, same shape, no prose. A reader finds the row and stops reading.
 - **CLI reference** generated from `--help` output, with a narrative how-to beside it for the common paths.
 - **Error catalogue** as its own page, sorted by code, with the retry decision explicit — the one reference
   page people open during an incident.
+
+## Where this bends
+
+Assumes every entry has the same shape. Where behaviour differs by version the uniform entry hides the
+difference; the table goes inside the entry and the uniformity is lost deliberately. `diataxis`
 
 ## Signals you got it wrong
 

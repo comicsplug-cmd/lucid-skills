@@ -4,6 +4,7 @@ component: author
 domain: code-review
 summary: Write the description the reviewer needs, and self-review before anyone else does.
 load_when: Submitting a change, or a review keeps coming back with the same questions — "my PR keeps getting the same comments".
+bends_when: the change is a revert — the description needs why it was reverted, not why it was written
 sources: [google-small-cls, google-review]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -56,6 +57,10 @@ Six lines, and the reviewer now knows where to spend their ten minutes.
   budget, migration order".
 - **Pairing instead of review** when the change is small and the design is already agreed, which removes
   the round trip entirely.
+
+## Where this bends
+
+Assumes the change adds something. A revert needs why it was reverted, not why it was written. `google-review`
 
 ## Signals you got it wrong
 

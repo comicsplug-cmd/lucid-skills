@@ -4,6 +4,7 @@ component: flaky
 domain: qa-testing
 summary: A flaky test is a defect report about your system, and it is quarantined until fixed.
 load_when: A test passes and fails without a code change — "the test passes when I run it alone".
+bends_when: the flake is in shared infrastructure you do not own — quarantine becomes permanent, and the test should be removed or the environment pinned
 sources: [google-testing, fowler-testpyramid]
 verified: 2026-12-06
 recheck_by: 2027-06-06
@@ -48,6 +49,11 @@ The `sleep(1)` that was there first made it fail 1 in 50 instead of 1 in 3, whic
 - **Bisect the order** automatically — run the suite in a different order and see which pair triggers it,
   instead of guessing.
 - **Quarantine budget**: a small fixed number of slots, so a team cannot quietly accumulate a hundred.
+
+## Where this bends
+
+Assumes the flake is yours to fix. A shared runner, a clock, or a third-party sandbox flakes for reasons
+outside the repository; quarantine becomes permanent and the test should go or the environment be pinned. `fowler-testpyramid`
 
 ## Signals you got it wrong
 
