@@ -1,0 +1,30 @@
+---
+type: component
+domain: devops
+---
+
+# Incident Response
+
+## Principles (5)
+
+- [Commander](Principles/Commander.md)
+- [Declaring](Principles/Declaring.md)
+- [Memory](Principles/Memory.md)
+- [Postmortem](Principles/Postmortem.md)
+- [Recovery](Principles/Recovery.md)
+
+## Knowledge
+
+### Standards
+
+- none
+
+### Practitioner
+
+- [Site Reliability Engineering (Google)](Knowledge/Practitioner/sre-book.md)
+
+## Where this bends
+
+The incident is a security event — stabilising destroys evidence and the order of operations changes.
+
+→ [Site Reliability Engineering (Google)](Knowledge/Practitioner/sre-book.md)

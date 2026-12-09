@@ -1,54 +1,32 @@
 ---
 name: code-review
+lucid: domain
 description: |
-  Search tool for Code Review practice. MANDATORY: run FIRST for any Code Review task, before writing
-  code or answering from memory. Trigger immediately for: code review, pull request, PR, diff, review comment, nit, approve, self-review, changelist size. Do not trigger for:
-  writing the code, test strategy, deployment.
+  Reviewing a change: what to read first, how to scope a review, sizing a diff, spotting risky changes, reviewing tests, writing feedback, and preparing a change to be reviewed. Use when reviewing a pull request or preparing one. Not for: writing the feature, CI configuration, or the architecture decisions that precede the diff.
+agent_created: true
 ---
 
 # Code Review
 
-Search and retrieve the standard before you write the code or the answer, rather than
-improvising one from training data.
+A domain is one aspect of the craft. It holds no answers of its own — it divides into
+components, and each component carries principles and knowledge.
 
-## Primary workflow
+## Components (7)
 
-### 1. Search
+| Component | Principles | Knowledge |
+|---|---|---|
+| [Author](Author/Author.md) | 3 | 2 |
+| [Feedback](Feedback/Feedback.md) | 3 | 2 |
+| [Reading](Reading/Reading.md) | 3 | 2 |
+| [Risky Changes](Risky Changes/Risky Changes.md) | 3 | 2 |
+| [Scope](Scope/Scope.md) | 3 | 2 |
+| [Size](Size/Size.md) | 3 | 2 |
+| [Test Review](Test Review/Test Review.md) | 3 | 2 |
 
-```sh
-lucid search "how big should a pull request be" --domain code-review
-```
+## How to use this skill
 
-`components.tsv` lists what this domain covers, one row per component. Name the component the
-task is in, and pass it with `--component`: a component is a filing cabinet inside this skill, not a
-skill of its own, so the search still runs in the domain you already loaded. `lucid components
-<domain>` prints which components have a guide and which are still empty.
-
-Two to five words, naming the technique rather than the situation. The hits carry the guide in
-the id, so the search routes as well as retrieves.
-
-When the request arrived as a symptom rather than a technique — "it charged my customer twice" —
-run `lucid symptoms "<the symptom>"` first. It matches only the guides' trigger conditions, so it
-is precise, and it is the only search that works before the mechanism has a name.
-
-### 2. Retrieve
-
-```sh
-lucid retrieve code-review/size#how-to
-```
-
-A section, not a whole guide — a tenth of the cost and usually the answer. Drop the `#section`
-to read the whole guide.
-
-### 3. Verify and apply
-
-Check the result against the source it cites before shipping. If the guide's `recheck_by` date
-has passed, treat the version-specific claim as unconfirmed.
-
-## Version notes
-
-Google's guidance: 100 lines is usually reasonable, 1000 usually too large, and file spread counts as much as line count.
-
-## Boundaries
-
-Out of scope here: correctness is `qa-testing`; design is `architecture`.
+Name the component the task is in, then open it — the component, not the whole skill.
+Its principles are the guide for acting. Open the knowledge only when a principle is
+not enough: Standards first, then Practitioner when a standard does not cover the case.
+A bend in a component is a situation where the standard fails, and it names the
+practitioner note that resolves it.

@@ -1,0 +1,693 @@
+#!/usr/bin/env python3
+"""lucid - query and validate the Lucid domain skills.
+
+The classifier skill routes at runtime by reading its index. This CLI is the
+same index made executable: it answers "which domain", "what is in this
+component", and "is the installed set still consistent with itself".
+
+No third-party dependencies. JSON on every command with --json.
+"""
+
+import argparse
+import json
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+
+VERSION = "3.0.0"
+DEFAULT_ROOT = Path.home() / ".workbuddy-ai" / "skills"
+DEFAULT_VAULT = Path.home() / "Documents" / "Lucid Skills v3" / "Classifier"
+LINK = re.compile(r"\]\(([^)]+)\)")
+
+STOPWORDS = {
+    "a", "an", "the", "and", "or", "but", "if", "then", "than", "so", "to", "of", "in",
+    "on", "at", "for", "with", "from", "by", "as", "is", "are", "was", "were", "be",
+    "been", "being", "it", "its", "this", "that", "these", "those", "i", "we", "you",
+    "he", "she", "they", "them", "my", "our", "your", "their", "do", "does", "did",
+    "can", "could", "should", "would", "will", "shall", "may", "might", "must", "not",
+    "no", "yes", "how", "what", "when", "where", "which", "who", "why", "there", "here",
+    "make", "made", "need", "want", "use", "using", "get", "got", "have", "has", "had",
+    "about", "into", "over", "under", "up", "down", "out", "just", "also", "more",
+    "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+    "both", "each", "every", "any", "all", "some", "such", "very", "thing", "things",
+}
+
+
+class LucidError(Exception):
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
+        self.message = message
+
+
+# ---------------------------------------------------------------- parsing
+
+def parse_frontmatter(text):
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return {}, text
+    end = None
+    for i in range(1, len(lines)):
+        if lines[i].strip() == "---":
+            end = i
+            break
+    if end is None:
+        return {}, text
+    data = {}
+    key = None
+    for line in lines[1:end]:
+        if not line.strip():
+            continue
+        if line.startswith((" ", "\t")) and key:
+            data[key] = (data[key] + " " + line.strip()).strip()
+            continue
+        if ":" in line:
+            k, v = line.split(":", 1)
+            key = k.strip()
+            v = v.strip()
+            if v in ("|", ">"):
+                data[key] = ""
+            elif v in ("true", "false"):
+                data[key] = v == "true"
+            else:
+                data[key] = v
+    body = "\n".join(lines[end + 1:])
+    return data, body
+
+
+def strip_links(text):
+    return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+
+
+def section(body, heading):
+    """Return the text under '## heading' up to the next '## '."""
+    out = []
+    inside = False
+    for line in body.splitlines():
+        if line.startswith("## "):
+            if inside:
+                break
+            inside = line[3:].strip().lower().startswith(heading.lower())
+            continue
+        if inside:
+            out.append(line)
+    return "\n".join(out).strip()
+
+
+def first_paragraph(text):
+    buf = []
+    for line in text.splitlines():
+        if line.startswith("#"):
+            continue
+        if not line.strip():
+            if buf:
+                break
+            continue
+        buf.append(line.strip())
+    return " ".join(buf).strip()
+
+
+# ---------------------------------------------------------------- model
+
+class Principle:
+    def __init__(self, path, domain, component):
+        self.path = path
+        self.domain = domain
+        self.component = component
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        _, body = parse_frontmatter(text)
+        self.name = path.stem
+        self.statement = ""
+        self.action = ""
+        self.rationale = ""
+        for line in body.splitlines():
+            s = line.strip()
+            if s.startswith("**") and s.endswith("**") and len(s) > 4 and not self.statement:
+                self.statement = s.strip("*").strip()
+            elif s.startswith("\u2192") and not self.action:
+                self.action = s.lstrip("\u2192").strip()
+            elif s and not s.startswith(("#", "Stated by", "-", "**")) and not self.rationale:
+                self.rationale = s
+
+    def as_dict(self):
+        return {
+            "name": self.name,
+            "statement": self.statement,
+            "action": self.action,
+            "rationale": self.rationale,
+            "path": str(self.path),
+        }
+
+
+class Knowledge:
+    def __init__(self, path, domain, component):
+        self.path = path
+        self.domain = domain
+        self.component = component
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        fm, body = parse_frontmatter(text)
+        self.kind = fm.get("kind", "")
+        self.url = fm.get("url", "")
+        title = ""
+        for line in body.splitlines():
+            if line.startswith("# "):
+                title = line[2:].strip()
+                break
+        self.title = title or path.stem
+        self.summary = first_paragraph(body.replace("# " + title, "", 1))
+
+    def as_dict(self):
+        return {
+            "title": self.title,
+            "kind": self.kind,
+            "url": self.url,
+            "summary": self.summary,
+            "path": str(self.path),
+        }
+
+
+class Component:
+    def __init__(self, path, domain):
+        self.path = path
+        self.domain = domain
+        self.name = path.name
+        self.note = path / (path.name + ".md")
+        self.principles = []
+        self.standards = []
+        self.practitioner = []
+        self.bend = ""
+        self.resolves_to = []
+        for p in sorted((path / "Principles").glob("*.md")):
+            self.principles.append(Principle(p, domain, self.name))
+        if (path / "Knowledge" / "Standards").exists():
+            for p in sorted((path / "Knowledge" / "Standards").glob("*.md")):
+                self.standards.append(Knowledge(p, domain, self.name))
+        if (path / "Knowledge" / "Practitioner").exists():
+            for p in sorted((path / "Knowledge" / "Practitioner").glob("*.md")):
+                self.practitioner.append(Knowledge(p, domain, self.name))
+        if self.note.exists():
+            text = self.note.read_text(encoding="utf-8", errors="ignore")
+            _, body = parse_frontmatter(text)
+            raw = section(body, "Where this bends")
+            for line in raw.splitlines():
+                if line.strip().startswith("\u2192"):
+                    self.resolves_to = [
+                        {"label": strip_links(m.group(1)), "path": str((self.note.parent / m.group(1)).resolve())}
+                        for m in re.finditer(r"\[([^\]]+)\]\(([^)]+)\)", line)
+                    ]
+                    continue
+                if line.strip():
+                    self.bend = (self.bend + " " + line.strip()).strip()
+
+    def as_dict(self, full=True):
+        d = {
+            "domain": self.domain,
+            "component": self.name,
+            "path": str(self.path),
+            "counts": {
+                "principles": len(self.principles),
+                "standards": len(self.standards),
+                "practitioner": len(self.practitioner),
+            },
+        }
+        if full:
+            d["bend"] = {"situation": self.bend, "resolves_to": self.resolves_to}
+            d["principles"] = [p.as_dict() for p in self.principles]
+            d["standards"] = [k.as_dict() for k in self.standards]
+            d["practitioner"] = [k.as_dict() for k in self.practitioner]
+        return d
+
+
+class Skill:
+    def __init__(self, path):
+        self.path = path
+        self.id = path.name
+        self.skill_file = path / "SKILL.md"
+        text = self.skill_file.read_text(encoding="utf-8", errors="ignore")
+        fm, body = parse_frontmatter(text)
+        self.meta = fm
+        self.kind = fm.get("lucid", "")
+        self.name = fm.get("name", path.name)
+        self.description = fm.get("description", "")
+        title = ""
+        for line in body.splitlines():
+            if line.startswith("# "):
+                title = line[2:].strip()
+                break
+        self.title = title or self.name
+        self.components = []
+
+    def load_components(self):
+        self.components = [
+            Component(p, self.id)
+            for p in sorted(self.path.iterdir())
+            if p.is_dir() and (p / "Principles").exists()
+        ]
+        return self.components
+
+    def component(self, name):
+        key = normalise(name)
+        for c in self.components:
+            if normalise(c.name) == key:
+                return c
+        return None
+
+
+def normalise(s):
+    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+
+def has_word(text, term):
+    """Word match, tolerant of inflection: 'paginate' matches 'pagination'."""
+    if re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", text):
+        return True
+    if len(term) >= 5:
+        stem = term[:5]
+        return any(w.startswith(stem) for w in text.split() if len(w) >= 5)
+    return False
+
+
+# ---------------------------------------------------------------- repo
+
+class Repo:
+    def __init__(self, root):
+        self.root = Path(root).expanduser()
+        if not self.root.exists():
+            raise LucidError("no_root", "skills root not found: " + str(self.root))
+        self.domains = {}
+        self.router = None
+        for p in sorted(self.root.iterdir()):
+            if not p.is_dir() or not (p / "SKILL.md").exists():
+                continue
+            skill = Skill(p)
+            if skill.kind == "domain":
+                self.domains[skill.id] = skill
+            elif skill.kind == "router":
+                self.router = skill
+        if not self.domains:
+            raise LucidError("empty", "no lucid domain skills under " + str(self.root))
+
+    def domain(self, name):
+        key = normalise(name)
+        for k, d in self.domains.items():
+            if normalise(k) == key or normalise(d.title) == key:
+                return d
+        raise LucidError("unknown_domain", "no domain named '" + name + "'")
+
+    def resolve(self, target):
+        if "/" in target:
+            dname, cname = target.split("/", 1)
+            d = self.domain(dname)
+            d.load_components()
+            c = d.component(cname)
+            if not c:
+                raise LucidError("unknown_component", "no component '" + cname + "' in " + d.id)
+            return c
+        hits = []
+        for d in self.domains.values():
+            d.load_components()
+            c = d.component(target)
+            if c:
+                hits.append(c)
+        if not hits:
+            raise LucidError("unknown_component", "no component named '" + target + "'")
+        if len(hits) > 1:
+            raise LucidError(
+                "ambiguous",
+                "'" + target + "' exists in " + ", ".join(h.domain for h in hits) + "; qualify it as domain/component",
+            )
+        return hits[0]
+
+    def all_components(self):
+        for d in self.domains.values():
+            d.load_components()
+            for c in d.components:
+                yield c
+
+
+# ---------------------------------------------------------------- commands
+
+def cmd_domains(repo, args):
+    rows = []
+    for d in sorted(repo.domains.values(), key=lambda x: x.id):
+        d.load_components()
+        rows.append({
+            "domain": d.id,
+            "title": d.title,
+            "components": len(d.components),
+            "principles": sum(len(c.principles) for c in d.components),
+            "knowledge": sum(len(c.standards) + len(c.practitioner) for c in d.components),
+            "description": d.description,
+            "path": str(d.path),
+        })
+    return {"count": len(rows), "domains": rows}
+
+
+def cmd_components(repo, args):
+    d = repo.domain(args.domain)
+    d.load_components()
+    rows = [{
+        "component": c.name,
+        "principles": len(c.principles),
+        "standards": len(c.standards),
+        "practitioner": len(c.practitioner),
+        "path": str(c.path),
+    } for c in d.components]
+    return {"domain": d.id, "count": len(rows), "components": rows}
+
+
+def cmd_show(repo, args):
+    c = repo.resolve(args.target)
+    return c.as_dict(full=True)
+
+
+def cmd_search(repo, args):
+    q = args.query.strip().lower()
+    terms = [t for t in re.findall(r"[a-z0-9]+", q) if t not in STOPWORDS] or [q]
+    hits = []
+    for d in repo.domains.values():
+        d.load_components()
+        for c in d.components:
+            hay_name = normalise(c.name)
+            if all(t in hay_name for t in terms):
+                hits.append((9, {
+                    "kind": "component", "domain": d.id, "component": c.name,
+                    "title": c.name, "snippet": c.bend[:180], "path": str(c.note),
+                }))
+            for p in c.principles:
+                hay = normalise(p.name + " " + p.statement + " " + p.action + " " + p.rationale)
+                if all(t in hay for t in terms):
+                    score = 6 if all(t in normalise(p.name) for t in terms) else 4
+                    hits.append((score, {
+                        "kind": "principle", "domain": d.id, "component": c.name,
+                        "title": p.name, "snippet": p.statement, "path": str(p.path),
+                    }))
+            for k in c.standards + c.practitioner:
+                hay = normalise(k.title + " " + k.summary)
+                if all(t in hay for t in terms):
+                    hits.append((3, {
+                        "kind": k.kind or "knowledge", "domain": d.id, "component": c.name,
+                        "title": k.title, "snippet": k.summary, "path": str(k.path),
+                    }))
+    hits.sort(key=lambda x: (-x[0], x[1]["domain"], x[1]["title"]))
+    limit = args.limit
+    return {"query": args.query, "count": len(hits), "returned": min(limit, len(hits)),
+            "results": [h[1] for h in hits[:limit]]}
+
+
+def cmd_route(repo, args):
+    text = normalise(args.request)
+    terms = [t for t in text.split() if t not in STOPWORDS and len(t) > 2]
+    for d in repo.domains.values():
+        d.load_components()
+
+    # A term that names components in several domains is generic ("client", "app").
+    # Weight it down so it cannot outvote a specific term.
+    freq = {}
+    for t in terms:
+        freq[t] = sum(
+            1 for d in repo.domains.values()
+            if any(has_word(normalise(c.name), t) for c in d.components)
+        )
+
+    ranked = []
+    for d in sorted(repo.domains.values(), key=lambda x: x.id):
+        desc = normalise(d.description.split("Not for:")[0])
+        score = 0
+        matched = []
+        for t in terms:
+            if has_word(normalise(d.id), t) or has_word(normalise(d.title), t):
+                score += 3
+                matched.append(t)
+            elif any(has_word(normalise(c.name), t) for c in d.components):
+                score += 5 if freq.get(t, 0) <= 1 else max(1, 6 - freq[t])
+                matched.append(t)
+            elif has_word(desc, t):
+                score += 1
+                matched.append(t)
+        if score == 0:
+            continue
+
+        # Suggest a component only when the term names exactly one in this domain.
+        best, best_score = None, 0
+        for c in d.components:
+            s = 0
+            for t in terms:
+                hits = sum(1 for q in d.components if has_word(normalise(q.name), t))
+                if hits == 1 and has_word(normalise(c.name), t):
+                    s += 1
+            if s > best_score:
+                best, best_score = c.name, s
+        ranked.append({
+            "domain": d.id,
+            "score": score,
+            "matched": sorted(set(matched)),
+            "component": best,
+        })
+    ranked.sort(key=lambda x: (-x["score"], x["domain"]))
+    return {"request": args.request, "candidates": ranked[:args.limit]}
+
+
+def cmd_validate(repo, args):
+    problems = []
+    warnings = []
+    counts = {"domains": len(repo.domains), "components": 0, "principles": 0,
+              "knowledge": 0, "links": 0}
+
+    if repo.router is None:
+        problems.append("no router skill (lucid: router) found")
+    else:
+        body = repo.router.skill_file.read_text(encoding="utf-8", errors="ignore")
+        if LINK.search(body):
+            problems.append("router contains relative links; it must route by name only")
+        indexed = re.findall(r"^\|\s*`([a-z0-9-]+)`\s*\|", body, re.M)
+        if set(indexed) != set(repo.domains):
+            missing = set(repo.domains) - set(indexed)
+            extra = set(indexed) - set(repo.domains)
+            if missing:
+                problems.append("router index missing: " + ", ".join(sorted(missing)))
+            if extra:
+                problems.append("router index names unknown domains: " + ", ".join(sorted(extra)))
+
+    seen_desc = {}
+    for d in sorted(repo.domains.values(), key=lambda x: x.id):
+        if d.name != d.id:
+            problems.append(d.id + ": frontmatter name does not match folder")
+        if d.meta.get("agent_created") is not True:
+            problems.append(d.id + ": agent_created is not true")
+        if len(d.description) < 80:
+            problems.append(d.id + ": description too short")
+        if "Not for:" not in d.description:
+            warnings.append(d.id + ": description has no 'Not for:' clause")
+        if d.description in seen_desc:
+            problems.append(d.id + ": description duplicates " + seen_desc[d.description])
+        seen_desc[d.description] = d.id
+
+        d.load_components()
+        if not d.components:
+            problems.append(d.id + ": no components")
+        for c in d.components:
+            counts["components"] += 1
+            counts["principles"] += len(c.principles)
+            counts["knowledge"] += len(c.standards) + len(c.practitioner)
+            if not c.note.exists():
+                problems.append(c.domain + "/" + c.name + ": no component note")
+            if not c.principles:
+                warnings.append(c.domain + "/" + c.name + ": no principles")
+            if not c.standards:
+                warnings.append(c.domain + "/" + c.name + ": no standards")
+
+        for md in d.path.rglob("*.md"):
+            for m in LINK.finditer(md.read_text(encoding="utf-8", errors="ignore")):
+                u = m.group(1).strip()
+                if u.startswith(("http", "mailto", "#")):
+                    continue
+                counts["links"] += 1
+                tgt = (md.parent / u.split("#")[0]).resolve()
+                if not tgt.exists():
+                    problems.append(str(md.relative_to(d.path)) + ": broken link -> " + u)
+                elif d.path.resolve() not in tgt.parents and tgt != d.path.resolve():
+                    problems.append(str(md.relative_to(d.path)) + ": link leaves the skill -> " + u)
+
+    return {"ok": not problems, "counts": counts, "problems": problems,
+            "warnings": warnings, "warnings_count": len(warnings)}
+
+
+def cmd_doctor(repo, args):
+    total_components = total_principles = total_knowledge = 0
+    no_principles = []
+    no_standards = []
+    for c in repo.all_components():
+        total_components += 1
+        total_principles += len(c.principles)
+        total_knowledge += len(c.standards) + len(c.practitioner)
+        if not c.principles:
+            no_principles.append(c.domain + "/" + c.name)
+        if not c.standards:
+            no_standards.append(c.domain + "/" + c.name)
+
+    vault = Path(args.vault).expanduser() if args.vault else DEFAULT_VAULT
+    drift = None
+    if vault.exists():
+        vnotes = len(list(vault.rglob("*.md")))
+        installed_notes = sum(len(list(d.path.rglob("*.md"))) for d in repo.domains.values())
+        if repo.router:
+            installed_notes += len(list(repo.router.path.rglob("*.md")))
+        drift = {"vault_notes": vnotes, "installed_notes": installed_notes,
+                 "in_sync": vnotes == installed_notes}
+
+    return {
+        "version": VERSION,
+        "python": sys.version.split()[0],
+        "root": str(repo.root),
+        "root_writable": os.access(repo.root, os.W_OK),
+        "on_path": shutil.which("lucid") is not None,
+        "router": repo.router.id if repo.router else None,
+        "counts": {
+            "domains": len(repo.domains),
+            "components": total_components,
+            "principles": total_principles,
+            "knowledge": total_knowledge,
+        },
+        "gaps": {
+            "no_principles": len(no_principles),
+            "no_standards": len(no_standards),
+            "components_without_principles": no_principles,
+        },
+        "vault": drift,
+    }
+
+
+# ---------------------------------------------------------------- output
+
+def human(command, data):
+    if command == "domains":
+        print(f"{'domain':24s} {'comp':>5s} {'prin':>5s} {'know':>5s}")
+        for d in data["domains"]:
+            print(f"{d['domain']:24s} {d['components']:5d} {d['principles']:5d} {d['knowledge']:5d}")
+        print(f"{data['count']} domains")
+    elif command == "components":
+        print(f"{data['domain']}: {data['count']} components")
+        for c in data["components"]:
+            print(f"  {c['component']:32s} {c['principles']:3d} principles  "
+                  f"{c['standards']:2d} standards  {c['practitioner']:2d} practitioner")
+    elif command == "show":
+        c = data["counts"]
+        print(f"{data['domain']}/{data['component']}  ({c['principles']} principles, "
+              f"{c['standards']} standards, {c['practitioner']} practitioner)")
+        for p in data["principles"]:
+            print(f"  - {p['name']}: {p['statement']}")
+        if data["bend"]["situation"]:
+            print(f"  bend: {data['bend']['situation']}")
+    elif command == "search":
+        print(f"{data['count']} matches for '{data['query']}', showing {data['returned']}")
+        for r in data["results"]:
+            print(f"  [{r['kind']}] {r['domain']}/{r['component']} - {r['title']}")
+            print(f"      {r['snippet'][:120]}")
+    elif command == "route":
+        if not data["candidates"]:
+            print("no domain matched")
+        for c in data["candidates"]:
+            comp = f" -> {c['component']}" if c["component"] else ""
+            print(f"  {c['domain']:24s} score {c['score']:3d}{comp}   [{', '.join(c['matched'])}]")
+    elif command == "validate":
+        c = data["counts"]
+        print(f"domains {c['domains']}  components {c['components']}  principles {c['principles']}  "
+              f"knowledge {c['knowledge']}  links {c['links']}")
+        print(f"problems {len(data['problems'])}  warnings {data['warnings_count']}")
+        for p in data["problems"]:
+            print("  PROBLEM", p)
+        for w in data["warnings"][:10]:
+            print("  warning", w)
+    elif command == "doctor":
+        c = data["counts"]
+        print(f"lucid {data['version']}  python {data['python']}")
+        print(f"root {data['root']}  writable={data['root_writable']}  on_path={data['on_path']}")
+        print(f"router {data['router']}  domains {c['domains']}  components {c['components']}  "
+              f"principles {c['principles']}  knowledge {c['knowledge']}")
+        print(f"gaps: {data['gaps']['no_principles']} components without principles, "
+              f"{data['gaps']['no_standards']} without standards")
+        if data["vault"]:
+            v = data["vault"]
+            print(f"vault {v['vault_notes']} notes, installed {v['installed_notes']} notes, "
+                  f"in_sync={v['in_sync']}")
+    else:
+        print(json.dumps(data, indent=2))
+
+
+# ---------------------------------------------------------------- entry
+
+def build_parser():
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--json", action="store_true", default=argparse.SUPPRESS,
+                        help="machine-readable output")
+    common.add_argument("--root", default=argparse.SUPPRESS,
+                        help="skills root (default ~/.workbuddy-ai/skills)")
+
+    p = argparse.ArgumentParser(prog="lucid", parents=[common],
+                                description="Query and validate the Lucid domain skills.")
+    p.add_argument("--version", action="version", version="lucid " + VERSION)
+    sub = p.add_subparsers(dest="command")
+
+    s = sub.add_parser("domains", parents=[common], help="list domains")
+    s.set_defaults(func=cmd_domains)
+
+    s = sub.add_parser("components", parents=[common], help="list a domain's components")
+    s.add_argument("domain")
+    s.set_defaults(func=cmd_components)
+
+    s = sub.add_parser("show", parents=[common], help="show one component in full")
+    s.add_argument("target", help="domain/component")
+    s.set_defaults(func=cmd_show)
+
+    s = sub.add_parser("search", parents=[common], help="search principles, components, knowledge")
+    s.add_argument("query")
+    s.add_argument("--limit", type=int, default=20)
+    s.set_defaults(func=cmd_search)
+
+    s = sub.add_parser("route", parents=[common], help="rank domains for a request (test harness)")
+    s.add_argument("request")
+    s.add_argument("--limit", type=int, default=3)
+    s.set_defaults(func=cmd_route)
+
+    s = sub.add_parser("validate", parents=[common], help="check the installed set")
+    s.set_defaults(func=cmd_validate)
+
+    s = sub.add_parser("doctor", parents=[common], help="environment and state")
+    s.add_argument("--vault", help="vault path for a drift check")
+    s.set_defaults(func=cmd_doctor)
+
+    return p
+
+
+def main(argv=None):
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if not getattr(args, "command", None):
+        parser.print_help()
+        return 1
+
+    try:
+        root = (getattr(args, "root", None) or os.environ.get("LUCID_ROOT")
+                or str(DEFAULT_ROOT))
+        repo = Repo(root)
+        data = args.func(repo, args)
+    except LucidError as e:
+        if getattr(args, "json", False):
+            print(json.dumps({"ok": False, "error": {"code": e.code, "message": e.message}}, indent=2))
+        else:
+            print("error: " + e.message, file=sys.stderr)
+        return 1
+
+    failed = args.command == "validate" and not data["ok"]
+    if getattr(args, "json", False):
+        print(json.dumps({"ok": not failed, "command": args.command, "data": data}, indent=2))
+    else:
+        human(args.command, data)
+    return 2 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

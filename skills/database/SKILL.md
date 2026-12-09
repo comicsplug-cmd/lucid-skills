@@ -1,130 +1,38 @@
 ---
 name: database
+lucid: domain
 description: |
-  Storage that outlives the code writing to it: invariants, access paths, and what happens under
-  concurrency. Load before designing a schema, adding an index, or changing isolation — and before
-  answering from memory.
-  Trigger for: schema, primary key, foreign key, constraint, index, composite index, EXPLAIN,
-  query plan, isolation level, transaction, migration, N+1, backfill.
-  Not for: ORM code style, deployment, API shapes.
+  Relational data: schema design, types, indexing, query plans, N+1, transactions, migrations, partitioning, pooling, replication, backup, retention, full-text search. Use when modelling tables, diagnosing a slow query, planning a migration, or choosing a consistency trade-off. Not for: API shape, application-level caching, or analytics event design.
+agent_created: true
 ---
 
 # Database
 
-## 01 Purpose
+A domain is one aspect of the craft. It holds no answers of its own — it divides into
+components, and each component carries principles and knowledge.
 
-A database fails in ways the application cannot see: a constraint never declared, an index the
-planner ignores, a transaction that admits two valid-looking states and commits both.
+## Components (13)
 
-This discipline exists to move invariants into the storage engine, where they hold against every
-code path rather than the one that was reviewed.
+| Component | Principles | Knowledge |
+|---|---|---|
+| [Backup](Backup/Backup.md) | 5 | 2 |
+| [Data Retention](Data Retention/Data Retention.md) | 5 | 2 |
+| [Full Text Search](Full Text Search/Full Text Search.md) | 5 | 2 |
+| [Indexing](Indexing/Indexing.md) | 5 | 2 |
+| [Migrations](Migrations/Migrations.md) | 5 | 4 |
+| [N Plus One](N Plus One/N Plus One.md) | 5 | 2 |
+| [Partitioning](Partitioning/Partitioning.md) | 5 | 2 |
+| [Pooling](Pooling/Pooling.md) | 5 | 3 |
+| [Query Plans](Query Plans/Query Plans.md) | 5 | 4 |
+| [Replication](Replication/Replication.md) | 5 | 4 |
+| [Schema Design](Schema Design/Schema Design.md) | 5 | 3 |
+| [Transactions](Transactions/Transactions.md) | 5 | 4 |
+| [Types](Types/Types.md) | 5 | 2 |
 
-The cost is a specific class of bug — data that is wrong in a way no test catches until someone
-reconciles it by hand.
+## How to use this skill
 
-## 02 Principles
-
-**The database is the last place an invariant can be enforced.** Anything the application checks is
-bypassed by the next code path, script, or service. → Invariants that must hold forever are
-constraints, not validations. A check in application code holds until someone writes a one-off.
-
-**A schema is a promise to every future reader.** → A nullable column that is never null, or a
-column whose meaning depends on context, is a promise the schema cannot keep. `NOT NULL` unless
-null carries a distinct meaning.
-
-**Cost is paid where it is cheapest.** Write cost, read cost, and storage are one budget spent three
-ways. → Every index is a write tax collected on every insert to make one read cheaper. An index
-nobody reads is a tax with no purchase.
-
-**The planner is an economist, not an oracle.** It chooses by estimated cost from statistics. → A
-plan is evidence about the data, not a verdict about the query. Stale statistics produce confident
-wrong plans, and the plan is the first thing to distrust.
-
-**Concurrency is the default.** Every read happens while something else writes. → Any check-then-write
-is a race unless the engine holds the invariant. "It never happens in testing" is a statement about
-load, not about correctness.
-
-**A migration is a deploy, and a deploy is not atomic.** → Old and new code run at the same time
-against one schema. Expand, migrate, contract — never a single rename.
-
-**Data outlives the code that wrote it.** → Shape is a commitment measured in years; code is
-measured in months. Types, precision, and time zones are chosen for the reader five years out.
-
-**Deletion is a claim about the future.** → Soft delete, retention, and erasure are policies, not
-flags. Decide who may still read a row after it is "deleted", or the flag becomes permanent
-ambiguity.
-
-**The round trip is the cost.** → N+1 is a latency problem, not a CPU problem; 200 fast queries is
-200 network waits. Batch at the boundary, not in the loop.
-
-**Every table answers "what is one row?"** → If the grain cannot be stated in one sentence, it is
-two tables or a report. Ambiguous grain produces duplicate rows nobody notices until a sum is wrong.
-
-**A recurring job is re-run.** Scheduled work is retried, restarted, and run by hand during an
-incident, so the second run must produce the same state as the first. → A job that derives its
-output from data the previous run destroyed is not idempotent, it is destructive on a timer. Order
-the steps so the output is written before the input is erased, and make the write conditional on the
-input still being there.
-
-## 03 Judgement
-
-Correctness beats latency when the invariant is money or a vote. A serializable transaction that
-fails and retries is cheaper than a total that is wrong.
-
-Denormalisation is permitted when the read path is measured and the duplicate has an owner who
-reconciles it. Without an owner it is a second source of truth, and the first principle has already
-failed.
-
-Index for the query you have, not the one you might have. An index added for a hypothetical read is
-a write tax with no purchase.
-
-Constraint beats trigger beats application check. Prefer the mechanism closest to the data; each
-step outward is a step a future code path can skip.
-
-At small scale, simplicity beats the plan. A sequential scan over 500 rows is correct, and an index
-there is premature. Revisit at the measured threshold, not the aesthetic one.
-
-## 04 Adaptation
-
-On SQLite — one writer, file-backed — the concurrency principle compresses. The race is contention,
-and `busy_timeout` plus short transactions is the mechanism. Serializable isolation is unavailable,
-so the invariant has to become a constraint or an explicit lock.
-
-In a read-heavy window, indexes earn their cost. When writes are rare and reads are constant the
-write tax is nearly free, which is the one time to over-index deliberately.
-
-Across instances, the migration principle becomes mandatory. A single-instance assumption turns
-every schema change into a coordinated outage.
-
-Under legal or audit obligation, deletion stops being a design question. Retention windows and
-erasure requests outrank storage convenience, and the schema records the obligation.
-
-With long-lived data and a short-lived app, the outlives principle dominates. Choose types for the
-reader in 2031, not for the code shipping this week.
-
-## 05 Evaluation
-
-Right when an invariant violation is rejected by the engine when attempted from `psql`, not only by
-the API.
-
-Right when every index shows a scan count, or has an owner and a removal date.
-
-Right when a restored backup passes the same checks as production.
-
-Right when a migration ran while old code was still serving and nothing failed.
-
-Wrong when a cleanup job deletes orphan rows — the foreign key was never declared.
-
-Wrong when a read-check-write produced a duplicate under load and the postmortem blames the client.
-
-Wrong when a total disagrees with its detail rows and nobody can say when it started.
-
-## Operating the corpus
-
-This page is the discipline; the guides are the situation-level detail. `lucid symptoms "<what you
-see>"` when the request arrives as a symptom, `lucid search "<technique>" --domain database` when it
-arrives as a technique, `lucid retrieve database/<guide>#how-to` for one section rather than a whole
-file.
-
-Version facts, dated 2026-12-08: PostgreSQL 19 is the current major release (2026-11-19); 18 reaches
-EOL in 2030. Check the server version before citing version-specific behaviour.
+Name the component the task is in, then open it — the component, not the whole skill.
+Its principles are the guide for acting. Open the knowledge only when a principle is
+not enough: Standards first, then Practitioner when a standard does not cover the case.
+A bend in a component is a situation where the standard fails, and it names the
+practitioner note that resolves it.

@@ -1,54 +1,36 @@
 ---
 name: qa-testing
+lucid: domain
 description: |
-  Search tool for QA and Testing practice. MANDATORY: run FIRST for any QA and Testing task, before writing
-  code or answering from memory. Trigger immediately for: test strategy, unit test, integration test, mock, stub, fake, test double, flaky test, coverage, end-to-end, test pyramid. Do not trigger for:
-  writing production code, review process, deployment.
+  Test strategy and execution: unit, integration, end-to-end, exploratory, performance, security and accessibility testing; test data, doubles, flaky suites, and what to test at which level. Use when planning coverage, writing tests, or diagnosing a suite that is slow, flaky, or hollow. Not for: fixing the bug, pipeline design, or production monitoring.
+agent_created: true
 ---
 
-# QA and Testing
+# QA Testing
 
-Search and retrieve the standard before you write the code or the answer, rather than
-improvising one from training data.
+A domain is one aspect of the craft. It holds no answers of its own — it divides into
+components, and each component carries principles and knowledge.
 
-## Primary workflow
+## Components (11)
 
-### 1. Search
+| Component | Principles | Knowledge |
+|---|---|---|
+| [Accessibility Testing](Accessibility Testing/Accessibility Testing.md) | 3 | 3 |
+| [E2e](E2e/E2e.md) | 3 | 2 |
+| [Exploratory](Exploratory/Exploratory.md) | 3 | 2 |
+| [Flaky](Flaky/Flaky.md) | 3 | 2 |
+| [Integration](Integration/Integration.md) | 3 | 2 |
+| [Performance Testing](Performance Testing/Performance Testing.md) | 3 | 2 |
+| [Security Testing](Security Testing/Security Testing.md) | 3 | 3 |
+| [Strategy](Strategy/Strategy.md) | 3 | 2 |
+| [Test Data](Test Data/Test Data.md) | 3 | 2 |
+| [Test Doubles](Test Doubles/Test Doubles.md) | 3 | 2 |
+| [Unit Tests](Unit Tests/Unit Tests.md) | 3 | 2 |
 
-```sh
-lucid search "mock or fake repository" --domain qa-testing
-```
+## How to use this skill
 
-`components.tsv` lists what this domain covers, one row per component. Name the component the
-task is in, and pass it with `--component`: a component is a filing cabinet inside this skill, not a
-skill of its own, so the search still runs in the domain you already loaded. `lucid components
-<domain>` prints which components have a guide and which are still empty.
-
-Two to five words, naming the technique rather than the situation. The hits carry the guide in
-the id, so the search routes as well as retrieves.
-
-When the request arrived as a symptom rather than a technique — "it charged my customer twice" —
-run `lucid symptoms "<the symptom>"` first. It matches only the guides' trigger conditions, so it
-is precise, and it is the only search that works before the mechanism has a name.
-
-### 2. Retrieve
-
-```sh
-lucid retrieve qa-testing/test-doubles#how-to
-```
-
-A section, not a whole guide — a tenth of the cost and usually the answer. Drop the `#section`
-to read the whole guide.
-
-### 3. Verify and apply
-
-Check the result against the source it cites before shipping. If the guide's `recheck_by` date
-has passed, treat the version-specific claim as unconfirmed.
-
-## Version notes
-
-The test pyramid is Cohn's heuristic, popularised by Fowler: a trade-off, not a rule. The doubles vocabulary is Fowler's — dummy, stub, spy, mock, fake.
-
-## Boundaries
-
-Out of scope here: the review is `code-review`; the pipeline is `devops`.
+Name the component the task is in, then open it — the component, not the whole skill.
+Its principles are the guide for acting. Open the knowledge only when a principle is
+not enough: Standards first, then Practitioner when a standard does not cover the case.
+A bend in a component is a situation where the standard fails, and it names the
+practitioner note that resolves it.

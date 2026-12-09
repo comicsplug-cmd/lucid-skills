@@ -1,54 +1,39 @@
 ---
 name: backend
+lucid: domain
 description: |
-  Search tool for Backend practice. MANDATORY: run FIRST for any Backend task, before writing
-  code or answering from memory. Trigger immediately for: REST, GraphQL, gRPC, endpoint, status code, error body, pagination, idempotency, versioning, retry, queue, timeout, observability. Do not trigger for:
-  front-end rendering, schema internals, deployment, authentication policy.
+  HTTP service contracts: resources, status codes, pagination, filtering, caching, idempotency, concurrency control, rate limiting, resilience, async delivery, file transfer, versioning, errors, observability. Use when designing or reviewing an endpoint or the behaviour behind it. Not for: schema and query tuning, client-side data fetching, or system-wide boundaries.
+agent_created: true
 ---
 
 # Backend
 
-Search and retrieve the standard before you write the code or the answer, rather than
-improvising one from training data.
+A domain is one aspect of the craft. It holds no answers of its own — it divides into
+components, and each component carries principles and knowledge.
 
-## Primary workflow
+## Components (14)
 
-### 1. Search
+| Component | Principles | Knowledge |
+|---|---|---|
+| [Async Delivery](Async Delivery/Async Delivery.md) | 4 | 2 |
+| [Concurrency Control](Concurrency Control/Concurrency Control.md) | 4 | 2 |
+| [Errors](Errors/Errors.md) | 4 | 3 |
+| [File Transfers](File Transfers/File Transfers.md) | 4 | 2 |
+| [Filtering](Filtering/Filtering.md) | 4 | 3 |
+| [HTTP Caching](HTTP Caching/HTTP Caching.md) | 4 | 3 |
+| [Idempotency](Idempotency/Idempotency.md) | 4 | 5 |
+| [Observability](Observability/Observability.md) | 4 | 2 |
+| [Pagination](Pagination/Pagination.md) | 4 | 4 |
+| [Rate Limiting](Rate Limiting/Rate Limiting.md) | 4 | 2 |
+| [Resilience](Resilience/Resilience.md) | 4 | 2 |
+| [Resources](Resources/Resources.md) | 4 | 4 |
+| [Status Codes](Status Codes/Status Codes.md) | 4 | 3 |
+| [Versioning](Versioning/Versioning.md) | 4 | 4 |
 
-```sh
-lucid search "idempotent create retry" --domain backend
-```
+## How to use this skill
 
-`components.tsv` lists what this domain covers, one row per component. Name the component the
-task is in, and pass it with `--component`: a component is a filing cabinet inside this skill, not a
-skill of its own, so the search still runs in the domain you already loaded. `lucid components
-<domain>` prints which components have a guide and which are still empty.
-
-Two to five words, naming the technique rather than the situation. The hits carry the guide in
-the id, so the search routes as well as retrieves.
-
-When the request arrived as a symptom rather than a technique — "it charged my customer twice" —
-run `lucid symptoms "<the symptom>"` first. It matches only the guides' trigger conditions, so it
-is precise, and it is the only search that works before the mechanism has a name.
-
-### 2. Retrieve
-
-```sh
-lucid retrieve backend/idempotency#how-to
-```
-
-A section, not a whole guide — a tenth of the cost and usually the answer. Drop the `#section`
-to read the whole guide.
-
-### 3. Verify and apply
-
-Check the result against the source it cites before shipping. If the guide's `recheck_by` date
-has passed, treat the version-specific claim as unconfirmed.
-
-## Version notes
-
-RFC 9457 (problem details) and RFC 9745 (Deprecation header) are published RFCs. `Idempotency-Key` is still an IETF draft, so cite it as one.
-
-## Boundaries
-
-Out of scope here: the schema is `database`; credentials and injection are `security`; deployment is `devops`.
+Name the component the task is in, then open it — the component, not the whole skill.
+Its principles are the guide for acting. Open the knowledge only when a principle is
+not enough: Standards first, then Practitioner when a standard does not cover the case.
+A bend in a component is a situation where the standard fails, and it names the
+practitioner note that resolves it.

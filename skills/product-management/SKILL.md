@@ -1,55 +1,34 @@
 ---
 name: product-management
+lucid: domain
 description: |
-  Search tool for Product Management practice. MANDATORY: run FIRST for any Product Management task, before writing
-  code or answering from memory. Trigger immediately for: prioritise, roadmap, RICE, appetite, scope, spec, pitch,
-  user interview, discovery, opportunity, jobs to be done, feature request, success metric, should we build. Do not
-  trigger for: implementation, visual design, market sizing, ad campaigns.
+  Deciding what to build and why: problem framing, discovery, outcomes, appetite, prioritisation, roadmap, specs, pricing and packaging, stakeholders. Use when scoping a product bet, writing a spec, sequencing work, or aligning people on what is in and out. Not for: visual design, engineering architecture, or campaign execution.
+agent_created: true
 ---
 
 # Product Management
 
-Search and retrieve the standard before you write the code or the answer, rather than
-improvising one from training data.
+A domain is one aspect of the craft. It holds no answers of its own — it divides into
+components, and each component carries principles and knowledge.
 
-## Primary workflow
+## Components (9)
 
-### 1. Search
+| Component | Principles | Knowledge |
+|---|---|---|
+| [Appetite](Appetite/Appetite.md) | 4 | 1 |
+| [Discovery](Discovery/Discovery.md) | 4 | 2 |
+| [Outcomes](Outcomes/Outcomes.md) | 4 | 2 |
+| [Pricing Packaging](Pricing Packaging/Pricing Packaging.md) | 4 | 2 |
+| [Prioritisation](Prioritisation/Prioritisation.md) | 4 | 2 |
+| [Problem Framing](Problem Framing/Problem Framing.md) | 4 | 2 |
+| [Roadmap](Roadmap/Roadmap.md) | 4 | 3 |
+| [Specs](Specs/Specs.md) | 4 | 2 |
+| [Stakeholders](Stakeholders/Stakeholders.md) | 4 | 2 |
 
-```sh
-lucid search "how to prioritise competing work" --domain product-management
-```
+## How to use this skill
 
-`components.tsv` lists what this domain covers, one row per component. Name the component the
-task is in, and pass it with `--component`: a component is a filing cabinet inside this skill, not a
-skill of its own, so the search still runs in the domain you already loaded. `lucid components
-<domain>` prints which components have a guide and which are still empty.
-
-Two to five words, naming the technique rather than the situation. The hits carry the guide in
-the id, so the search routes as well as retrieves.
-
-When the request arrived as a symptom rather than a technique — "it charged my customer twice" —
-run `lucid symptoms "<the symptom>"` first. It matches only the guides' trigger conditions, so it
-is precise, and it is the only search that works before the mechanism has a name.
-
-### 2. Retrieve
-
-```sh
-lucid retrieve product-management/prioritisation#how-to
-```
-
-A section, not a whole guide — a tenth of the cost and usually the answer. Drop the `#section`
-to read the whole guide.
-
-### 3. Verify and apply
-
-Check the result against the source it cites before shipping. If the guide's `recheck_by` date
-has passed, treat the version-specific claim as unconfirmed.
-
-## Version notes
-
-The frameworks here are stable; the scales are what people get wrong. RICE as published (McBride, 2018-01-05) uses fixed scales — impact 3/2/1/0.5/0.25, confidence 100/80/50%, effort in person-months — and Shape Up (Singer, 2019) treats the six-week cycle as an example, not a rule.
-
-## Boundaries
-
-Out of scope here: implementing the feature is the relevant engineering domain; visual and interaction design are `ui` and `ux`; market sizing and competitor analysis are `market-research`.
+Name the component the task is in, then open it — the component, not the whole skill.
+Its principles are the guide for acting. Open the knowledge only when a principle is
+not enough: Standards first, then Practitioner when a standard does not cover the case.
+A bend in a component is a situation where the standard fails, and it names the
+practitioner note that resolves it.

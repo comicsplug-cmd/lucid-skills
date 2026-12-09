@@ -1,78 +1,55 @@
 ---
 name: classifier
+lucid: router
 description: |
-  Always loaded. Reads a request and names up to three skills from an index of what each
-  installed domain can do, ranked by relevance. Load this first on any task — code,
-  documents, design, research, marketing, data, tooling — and whenever more than one
-  skill could apply. It routes; it does not do the work.
+  Routes a request to one of 23 standalone domain skills. Holds an index of every domain
+  and the capabilities it covers, ranks the candidates, and names the component to open.
+  Load first on any task, then name one domain and stop.
+  Not for: doing the work. It holds no answers and no content of its own.
+agent_created: true
 ---
 
 # Classifier
 
-Read the request. Rank the skills. Load the first one. Stop routing.
+Read the request. Name one domain. Load that skill. Stop routing.
 
-## Domain skills
+A domain is chosen by the aspect of the craft the work is in, not by the technology named.
+The domain skills are standalone. This index routes to them by name; it never holds their
+content and never links into their folders.
 
-Each is its own skill. Rank by the capability the task needs, not by the technology named.
+## Domains (23)
 
-| domain | capabilities |
-|---|---|
-| `ai-engineering` | agent safety, context budget, evaluation, retrieval, structured output, tool design |
-| `analytics` | attribution, data quality, event tracking, measurement plans, reporting |
-| `android` | background work, lifecycle, persistence, platform target, recomposition, state |
-| `architecture` | adr, boundaries, contracts, data ownership, diagrams, evolution |
-| `backend` | async delivery, errors, idempotency, observability, pagination, resilience, resources, status codes, versioning |
-| `code-review` | author, feedback, reading, scope, size |
-| `copywriting` | calls to action, email, headlines, hooks, landing pages |
-| `current-affairs` | acceptance, drift, proposals, recheck sweeps, source verification |
-| `database` | indexing, migrations, n plus one, query plans, schema design, transactions |
-| `devops` | config, containers, incident response, pipelines, rollout |
-| `language` | ambiguity, controlled language, evaluation, patterns, precision, prompt structure, register, requirement wording, voice |
-| `marketing` | brand, campaign, messaging, positioning, segmentation |
-| `paid-ads` | bidding, budget pacing, campaign structure, creative testing, targeting |
-| `product-management` | appetite, discovery, outcomes, prioritisation, problem framing, specs |
-| `qa-testing` | flaky, integration, strategy, test doubles, unit tests |
-| `seo` | content, intent, keyword clusters, on-page, technical |
-| `security` | authentication, authorization, dependency risk, input validation, secrets, threat modelling |
-| `technical-documentation` | forms, maintenance, reference, structure, style |
-| `technical-research` | citation, source triage, triangulation, uncertainty, version check |
-| `ui` | colour, components, design systems, layout, typography, visual hierarchy |
-| `ux` | information architecture, interaction design, journeys, research, usability |
-| `web` | accessibility, hydration, performance, rendering strategy, state and data |
-
-## Re-added tool skill
-
-The host installed `obsidian` when the user attached the Obsidian skill on 2026-12-07.
-
-| skill | takes |
-|---|---|
-| `obsidian` | Obsidian vaults through the official `obsidian` CLI |
-
-## The request names an outcome, not a mechanism
-
-Most requests arrive from someone who wants a result and does not build
-software. "It charged my customer twice" is a complete description of what they
-want fixed and contains none of the corpus's vocabulary. Searching their words
-finds nothing, because no guide is written in them.
-
-Restate the request as a capability before ranking. `SYMPTOMS.md` holds the
-translation — what arrives, and the word to search for. Read it when the request
-describes a symptom, and skip it when the request already names the mechanism.
-
-Then search the mechanism, and say which mechanism you inferred, in one line,
-in the user's terms. That line is how a wrong guess costs one sentence instead
-of one answer.
+| Domain | Capabilities | Components | Principles |
+|---|---|---|---|
+| `ai-engineering` | agent orchestration, tool design, retrieval, context budgeting, memory, structured output, evaluation, guardrails, tracing, cost and latency, model selection | 13 | 52 |
+| `analytics` | event tracking, measurement plans, attribution, experimentation and A/B tests, data quality, modelling, reporting, consent | 8 | 40 |
+| `android` | lifecycle, state and recomposition, navigation graphs, permissions, notifications, background execution, persistence, networking, app size, testing, accessibility, app security, platform behaviour | 14 | 70 |
+| `architecture` | module and service boundaries, contracts, data ownership, integration style, consistency models, scaling, multi-tenancy, failure modes, evolution, ADRs, diagrams | 11 | 55 |
+| `backend` | resources, status codes, pagination, filtering, caching, idempotency, concurrency control, rate limiting, resilience, async delivery, file transfer, versioning, errors, observability | 14 | 56 |
+| `code-review` | what to read first, how to scope a review, sizing a diff, spotting risky changes, reviewing tests, writing feedback, and preparing a change to be reviewed | 7 | 21 |
+| `copywriting` | headlines, hooks, calls to action, landing pages, emails, long-form, microcopy, naming, offers, social posts | 10 | 40 |
+| `current-affairs` | sweeping for drift, verifying claims against current sources, checking internal consistency, accepting or rejecting a proposed change | 6 | 15 |
+| `database` | schema design, types, indexing, query plans, N+1, transactions, migrations, partitioning, pooling, replication, backup, retention, full-text search | 13 | 65 |
+| `devops` | containers, infrastructure as code, configuration, pipelines, rollout and rollback, monitoring, incident response, disaster recovery, cloud cost | 9 | 45 |
+| `language` | instruction English, normative words such as shall and may, ambiguity, precision, plain language, register, voice, document structure, translation, prompt structure, and judging whether a text says what it means | 12 | 60 |
+| `marketing` | positioning, messaging, segmentation, brand, campaign design, channel mix, content strategy, lifecycle stages, and price as a market signal | 9 | 36 |
+| `paid-ads` | account structure, targeting, bidding, budget, creative, feeds, retargeting, conversion measurement | 8 | 32 |
+| `product-management` | problem framing, discovery, outcomes, appetite, prioritisation, roadmap, specs, pricing and packaging, stakeholders | 9 | 36 |
+| `qa-testing` | unit, integration, end-to-end, exploratory, performance, security and accessibility testing; test data, doubles, flaky suites, and what to test at which level | 11 | 33 |
+| `reverse-engineering` | framing the question, decomposing the target, recovering and routing tools, capturing evidence, cross-checking findings, auditing coverage, final verification | 9 | 0 |
+| `security` | authentication, authorization, sessions, cloud identity, cryptography, secrets, input validation and injection, output encoding, headers, dependency risk, security logging, threat modelling | 12 | 60 |
+| `seo` | intent, keywords, on-page structure, content, links, structured data, technical crawlability, site moves, international and local search, and visibility in AI answers | 11 | 44 |
+| `technical-documentation` | structure, tutorials, reference, release notes, forms, style, maintenance, and testing that the docs work | 8 | 32 |
+| `technical-research` | search strategy, source triage, triangulation, citation, version checking, synthesis, and stating uncertainty | 7 | 21 |
+| `ui` | hierarchy, typography and type scale, colour and contrast, spacing, grid, layout, components and their states, iconography, data display, motion, theming, design tokens, dark mode. Use before choosing how something looks, or before answering from memory. Not for: user flows and research, accessibility conformance audit, or front-end rendering | 11 | 55 |
+| `ux` | research, journeys, information architecture, interaction design, content design, prototyping, usability testing, inclusive design, UX metrics | 9 | 36 |
+| `web` | rendering strategy, semantics, forms, hydration, client routing, state and data, storage, offline, performance, media, i18n, privacy, client security, accessibility, resilience | 17 | 68 |
 
 ## Rules
 
-1. Name **up to three** skills, ranked: primary, secondary, tertiary. Load the primary and work from it.
-2. Rank by degree of relevancy — how closely the task's needed capability matches the domain's listed
-   capabilities. Do not rank by keyword frequency or by which description has more matching words.
-3. Give one short reason for each named skill. The reason names the capability that matched.
-4. If no candidate is a clear fit, still name the best one and say why it is weak. Route; do not stall.
-5. Add a secondary or tertiary skill only when it would change the output. Omit weak ones rather than
-   filling three slots.
-6. Use a clarifying question only when the user's goal itself is ambiguous — not when the routing is
-   merely uncertain.
-7. Inside the loaded skill, load the smallest unit: a search hit and one section, not a whole guide.
-8. This page has no answers in it.
+1. Name one domain, or two when the task genuinely spans them. Load the primary first.
+2. Rank by the capability the task needs, not by the technology it mentions.
+3. Say which component matched. The component is the smallest unit worth opening.
+4. If no domain is a clear fit, name the closest and say why it is weak. Route; do not stall.
+5. Open the component, not the whole skill.
+6. This skill holds no answers.
