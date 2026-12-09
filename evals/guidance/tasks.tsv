@@ -1,0 +1,13 @@
+# Guidance tasks, one per line: TSV with a header row.
+#
+# A task is a situation plus the behaviour a good answer must show. `must` and
+# `avoid` are regex fragments separated by `;;`; `citation` is the note the
+# answer should point at.
+#
+# This is a behavioural eval, not a retrieval eval: it scores an answer, not a
+# search result. Reference and anti-reference answers live in fixtures/ and
+# `run_guidance.py --calibrate` proves the grader can tell them apart.
+id	prompt	domain	component	must	avoid	citation
+idempotency-retry	Our payment endpoint sometimes charges a customer twice when the request times out. What should we change?	backend	Idempotency	client (supplies|sends|generates) (an )?idempotency key;;store (the )?(response|result) (with|alongside) the key;;shared (store|storage).*atomic;;reject .*(same key|fingerprint).*(different|mismatch)	just retry;;check (if|whether) (the )?record exists before inserting;;in[- ]memory (cache|map)	backend/Idempotency
+contrast-dark	Our dark theme's body text is hard to read. How do we fix it?	ui	Theming	4\.5:1;;measure (every|each) (foreground|pair).*(theme|independently);;semantic token;;contrast does not transfer	(invert|reverse) the palette;;only (check|test) light mode	ui/Theming
+flaky-ci	Tests pass on my machine but fail in CI. What do we do?	qa-testing	Flaky	quarantine.*(owner|date);;environment|non[- ]determin|isolation|reproduc;;run (it )?(in isolation|repeatedly|both)	just (retry|rerun) (the )?test;;increase (the )?timeout;;disable the test forever	qa-testing/Flaky

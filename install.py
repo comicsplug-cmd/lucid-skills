@@ -102,6 +102,37 @@ def install_cli(source, bin_dir, dry_run):
     return target, shim if IS_WINDOWS else None
 
 
+def install_retrieval(source_root, skills_root, dry_run):
+    """The curated trigger sentences live beside skills/, not inside it, so the
+    corpus directories stay exactly as authored."""
+    source = source_root / "retrieval"
+    if not source.is_dir():
+        return None
+    target = skills_root.parent / "retrieval"
+    if dry_run:
+        return target
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(source, target)
+    return target
+
+
+def build_index(cli, dry_run):
+    """Build the SQLite FTS5 index. Failure is a warning, not an install
+    failure: the CLI falls back to scanning the markdown."""
+    if dry_run:
+        return "skipped (dry run)"
+    import subprocess
+    try:
+        p = subprocess.run([sys.executable, str(cli), "index"],
+                           capture_output=True, text=True, timeout=120)
+    except Exception as exc:  # pragma: no cover - environment dependent
+        return "skipped (" + str(exc) + ")"
+    if p.returncode != 0:
+        return "skipped (" + (p.stderr.strip().splitlines() or ["unknown error"])[-1] + ")"
+    return p.stdout.strip() or "ok"
+
+
 def path_hint(bin_dir):
     if str(bin_dir).lower() in [p.lower() for p in os.environ.get("PATH", "").split(os.pathsep) if p]:
         return None
@@ -147,12 +178,16 @@ def main():
             raise SystemExit("archive has no skills/ directory")
 
         replaced, created = install_skills(source_skills, skills_root, args.dry_run)
+        retrieval = install_retrieval(root, skills_root, args.dry_run)
         cli, shim = install_cli(source_cli, bin_dir, args.dry_run)
+        index = build_index(cli, args.dry_run) if not args.dry_run else "skipped (dry run)"
 
     prefix = "PLAN " if args.dry_run else ""
     print(prefix + "skills    " + str(len(replaced) + len(created)) +
           " total: " + str(len(created)) + " new, " + str(len(replaced)) + " replaced")
+    print(prefix + "retrieval " + (str(retrieval) if retrieval else "not in release"))
     print(prefix + "cli       " + str(cli) + (" + " + str(shim) if shim else ""))
+    print(prefix + "index     " + index)
 
     if args.dry_run:
         print("dry run: nothing written")

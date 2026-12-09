@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+    branches: [main, "v*"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Corpus validates
+        run: python3 cli/lucid validate --root skills
+
+      - name: Index builds
+        run: python3 cli/lucid index --root skills --db index/ci.db
+
+      - name: Retrieval evals
+        run: python3 evals/run_retrieval.py --root skills --db index/ci.db
+
+      - name: Guidance grader calibrates
+        run: python3 evals/run_guidance.py --calibrate
+
+      - name: CLI is syntactically clean
+        run: python3 -m py_compile cli/lucid install.py evals/run_retrieval.py evals/run_guidance.py

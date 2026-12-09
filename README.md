@@ -20,6 +20,33 @@ classifier/          the router: an index of domains and capabilities, no answer
 
 23 domains, 238 components, 972 principles, 720 knowledge notes, 227 sources.
 
+That shape is the whole core. Everything below is a projection over it: the
+retrieval index and the tables are generated, and the corpus notes are never
+edited by a tool.
+
+## Retrieval
+
+The CLI builds a search index over the corpus without changing it:
+
+```
+skills/         the corpus (source of truth, never generated)
+retrieval/      optional plain-language trigger sentences, additive
+tables/         TSV projection, written by `lucid export`
+index/lucid.db  SQLite FTS5 index, written by `lucid index`
+```
+
+```bash
+lucid index
+lucid search "cursor pagination"          # a technique you can name
+lucid symptoms "charged twice after retry" # a situation you can only describe
+lucid retrieve backend/Idempotency#bend    # one section, with a token estimate
+lucid export --out tables                  # portable TSV, one file per table
+```
+
+`index/` and `tables/` are derived and gitignored; delete and rebuild them at
+any time. `retrieval/symptoms.tsv` is the only hand-written retrieval file —
+one plain-language sentence per situation, merged into the index at build time.
+
 ## How routing works
 
 `classifier/SKILL.md` holds the index: domain, capabilities, component and principle counts.
@@ -67,6 +94,28 @@ lucid doctor
 ```
 
 See `cli/README.md` for the JSON contract and what `validate` enforces.
+
+## Evaluation
+
+Two harnesses, both runnable without an API key or a model:
+
+```bash
+python3 evals/run_retrieval.py        # route / search / symptoms against a golden set
+python3 evals/run_guidance.py --calibrate  # prove the behavioural grader is not a rubber stamp
+```
+
+`evals/retrieval.tsv` tags every query `dev`, `test` or `holdout`. The runner
+reports each split separately, because a set you tuned against measures
+regression, not quality. The holdout split is the honest number.
+
+`evals/run_guidance.py` grades an answer's behaviour — the mechanisms it names,
+the failure modes it avoids, and the note it cites. Reference and anti-reference
+answers live in `evals/guidance/fixtures/`; `--calibrate` fails if the grader
+cannot separate them. To grade a live agent, write its answers as
+`evals/guidance/answers/<id>.md` or pass `--cmd`.
+
+CI runs `validate`, `index`, the retrieval gates and the guidance calibration on
+every push and pull request.
 
 ## Known gaps
 

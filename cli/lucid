@@ -9,17 +9,93 @@ No third-party dependencies. JSON on every command with --json.
 """
 
 import argparse
+import csv
+import datetime
 import json
 import os
 import re
 import shutil
+import sqlite3
 import sys
 from pathlib import Path
 
-VERSION = "3.0.1"
+VERSION = "3.1.0"
 DEFAULT_ROOT = Path.home() / ".workbuddy-ai" / "skills"
 DEFAULT_VAULT = Path.home() / "Documents" / "Lucid Skills v3" / "Classifier"
 LINK = re.compile(r"\]\(([^)]+)\)")
+
+# A knowledge note's kind is a trust tier, not a label. Standards and RFCs
+# outrank a vendor page, which outranks an opinion piece. The index uses the
+# tier as a small boost so a search for "contrast" prefers the standard.
+TRUST = {
+    "standard": 3, "rfc": 3,
+    "vendor": 2, "practitioner": 2,
+    "opinion": 1, "draft": 1, "knowledge": 1,
+}
+
+# Paraphrases the corpus names a mechanism for but a person describes as a
+# symptom. A seed only: `lucid eval` reports the queries it still misses, and
+# this map is where those misses are paid down.
+SYMPTOM_HINTS = {
+    "charged twice": ["idempotent", "idempotency", "duplicate"],
+    "double charge": ["idempotent", "idempotency", "duplicate"],
+    "charged my customer twice": ["idempotent", "idempotency", "duplicate"],
+    "cramped": ["spacing", "density", "proximity"],
+    "page jumps": ["layout", "shift", "media"],
+    "images jump": ["layout", "shift", "media"],
+    "flaky": ["flaky", "intermittent", "test"],
+    "keeps failing": ["flaky", "intermittent", "resilience"],
+    "login": ["authentication", "session"],
+    "sign in": ["authentication", "session"],
+    "permission": ["authorization", "access", "ownership"],
+    "another user": ["authorization", "ownership"],
+    "slow": ["performance", "latency", "query"],
+    "n+1": ["query", "plans", "index"],
+    "load faster": ["performance", "latency", "rendering"],
+    "losing data": ["durability", "backup", "transaction"],
+    "secret leaked": ["secrets", "privacy", "security"],
+    "modal": ["dialog", "popover", "presentation"],
+    "dashboard": ["performance", "data display", "rendering"],
+    "features nobody uses": ["outcomes", "product", "roadmap"],
+    "nobody uses": ["outcomes", "product"],
+    "rank poorly": ["ranking", "seo", "on page"],
+    "google": ["seo", "search"],
+    "keyboard": ["accessibility", "focus"],
+    "accessible": ["accessibility"],
+    "claim still true": ["verify", "version", "research", "current"],
+    "chart": ["data display", "visualization"],
+    "user flow": ["journeys", "funnel"],
+    "drops off": ["journeys", "funnel", "drop off"],
+    "checkout": ["journeys", "conversion"],
+    "split the monolith": ["boundaries", "decomposition", "services"],
+    "monolith": ["boundaries", "decomposition", "services"],
+    "focus trap": ["accessibility", "focus", "dialog"],
+    "n+1": ["n plus one", "join"],
+    "layout shift": ["cls", "reserved space", "media"],
+    "breadcrumb": ["information architecture", "ia", "navigation"],
+    "canonical": ["canonicals", "duplicate content", "seo"],
+    "canary": ["rollout", "deployment"],
+    "blue green": ["canary", "rollout", "deployment"],
+    "design token": ["design systems", "tokens"],
+    "prompt injection": ["guardrails", "injection", "filter"],
+    "row level security": ["multi tenancy", "tenant", "isolation"],
+    "double click": ["idempotent", "duplicate"],
+    "submits twice": ["idempotent", "duplicate"],
+    "dead letter": ["async delivery", "queue"],
+    "delivered twice": ["async delivery", "idempotent"],
+    "loses state": ["lifecycle", "saved state", "rotation"],
+    "rotation": ["lifecycle", "saved state"],
+    "phone rotates": ["lifecycle", "rotation", "android"],
+    "crashes": ["lifecycle", "crash", "state"],
+    "queue backs up": ["async delivery", "backlog", "worker"],
+    "see each other": ["authorization", "tenant", "ownership"],
+    "each other's data": ["authorization", "tenant", "ownership"],
+    "fail in ci": ["flaky", "intermittent"],
+    "query takes": ["query plans", "slow", "index"],
+    "thirty seconds": ["slow", "query plans"],
+    "inconsistent json": ["structured output", "json"],
+    "cloud spend": ["cloud cost", "cost", "devops"],
+}
 
 STOPWORDS = {
     "a", "an", "the", "and", "or", "but", "if", "then", "than", "so", "to", "of", "in",
@@ -329,6 +405,579 @@ class Repo:
                 yield c
 
 
+# ---------------------------------------------------------------- retrieval store
+#
+# Three layers, one direction: MD -> TSV -> SQLite.
+#   MD      the corpus, edited by people and agents
+#   TSV     the portable projection, written by `lucid export`
+#   SQLite  the search index, built by `lucid index`
+# The index is derived and disposable: delete it and rebuild in a second.
+
+def default_db_path():
+    return Path.home() / ".workbuddy-ai" / "index" / "lucid.db"
+
+
+def db_path(args):
+    raw = getattr(args, "db", None) or os.environ.get("LUCID_DB")
+    return Path(raw).expanduser() if raw else default_db_path()
+
+
+def estimate_tokens(text):
+    return max(1, round(len(text) / 4))
+
+
+def expand_terms(query, hints=True):
+    q = query.lower().replace("n+1", "n plus one")
+    terms = [t for t in re.findall(r"[a-z0-9]+", q) if len(t) > 1 and t not in STOPWORDS]
+    if not terms:
+        terms = [t for t in re.findall(r"[a-z0-9]+", q)] or [q]
+    if "n plus one" in q:
+        terms.append("n plus one")
+    extra = []
+    if hints:
+        for phrase, adds in SYMPTOM_HINTS.items():
+            if phrase in q:
+                extra.extend(adds)
+    return list(dict.fromkeys(terms + extra))
+
+
+def fts_match(query, hints=True):
+    """OR the terms with a prefix star: partial matches still rank, unlike
+    the exact-substring scan this replaces. A hint that is a phrase stays a
+    phrase, because "n plus one" is not three independent words here."""
+    parts = []
+    for t in expand_terms(query, hints=hints):
+        parts.append('"%s"' % t if " " in t else t + "*")
+    return " OR ".join(parts)
+
+
+def stem(word):
+    """A small stemmer for matching only. 'charged' must reach 'charge' and
+    'duplicates' must reach 'duplicate'; the corpus writes the noun, the person
+    writes the verb. Deliberately crude: it only has to agree with itself."""
+    w = word.lower()
+    for suf in ("ing", "ied", "ies", "ed", "es", "s"):
+        if len(w) >= len(suf) + 3 and w.endswith(suf):
+            w = w[:-len(suf)]
+            break
+    if len(w) > 4 and w.endswith("e"):
+        w = w[:-1]
+    return w
+
+
+def stem_text(text):
+    return " ".join(stem(w) for w in normalise(text).split())
+
+
+def term_hit(hay, term):
+    """Coverage is judged on stems at word boundaries: 'mode' must not count as
+    a hit inside 'model', and 'charged' must still find 'charge'."""
+    if " " in term:
+        return stem_text(term) in hay
+    return re.search(r"\b" + re.escape(stem(term)), hay) is not None
+
+
+SENTENCE = re.compile(r"(?<=[.!?])\s+|\n+")
+
+
+def doc_freq(bodies, terms):
+    """How many documents contain each term. A word that every trigger uses
+    ('app', 'user') carries almost no signal; a word only two use ('charged')
+    carries almost all of it."""
+    counts = {t: 0 for t in terms}
+    for body in bodies:
+        hay = stem_text(body)
+        for t in terms:
+            if term_hit(hay, t):
+                counts[t] += 1
+    return counts
+
+
+def idf_weights(counts, n):
+    import math
+    return {t: math.log(1 + (n - df + 0.5) / (df + 0.5)) for t, df in counts.items()}
+
+
+def best_sentence(body, terms, weights, title=""):
+    """Score a document by its single best sentence, with whole-body coverage
+    as a floor.
+
+    A long note that mentions 'charge' once should not outrank a short note
+    whose whole sentence is about a second charge. But a note whose terms are
+    spread across a title and a description is still relevant, so the best
+    sentence never scores below most of the document-wide coverage."""
+    total = sum(weights.values()) or 1.0
+    title_hay = stem_text(title)
+    best = 0.0
+    for sent in SENTENCE.split(body or ""):
+        hay = stem_text(sent)
+        if not hay:
+            continue
+        got = sum(w for t, w in weights.items() if term_hit(hay, t))
+        best = max(best, got / total)
+    body_hay = stem_text(body or "")
+    spread = sum(w for t, w in weights.items() if term_hit(body_hay, t)) / total
+    best = max(best, spread * 0.85)
+    if title_hay:
+        got = sum(w for t, w in weights.items() if term_hit(title_hay, t))
+        best = max(best, got / total)
+    return best
+
+
+def rerank_rows(rows, query, limit, bodies=None, hints=True, boost_field=None, boost=0.35):
+    """The index supplies candidates; this decides their order.
+
+    BM25 on a concatenated body cannot tell a note that is about the query
+    from one that merely contains its words. Re-rank on the best matching
+    sentence, weighted by how rare each query word is across the corpus, then
+    exact phrase, then BM25.
+
+    `boost_field` weights the corpus's own "where this bends" text above the
+    principles. For a symptom, the bend is the failure description; a note
+    whose bend matches is about the problem, while a note that merely repeats
+    one of its words is not."""
+    terms = expand_terms(query, hints=hints)
+    if not terms:
+        return rows[:limit]
+    corpus = bodies if bodies is not None else [(r.get("title") or "") + " " + (r.get("body") or "")
+                                                for r in rows]
+    weights = idf_weights(doc_freq(corpus, terms), max(1, len(corpus)))
+    q = stem_text(query)
+    for r in rows:
+        body = (r.get("body") or "")
+        title = r.get("title") or ""
+        fit = best_sentence(body, terms, weights, title)
+        if boost_field and r.get(boost_field):
+            fit += boost * best_sentence(r[boost_field], terms, weights, title)
+        hay = stem_text(title + " " + body)
+        fit += 0.2 * (sum(1 for t in terms if term_hit(hay, t)) / len(terms))
+        r["_fit"] = fit
+        r["_phrase"] = 1 if q and q in stem_text(body) else 0
+        r["_title"] = sum(w for t, w in weights.items()
+                          if term_hit(stem_text(title), t)) / (sum(weights.values()) or 1.0)
+        r["_kind"] = {"component": 2, "principle": 1}.get(r.get("kind") or "", 0)
+    rows.sort(key=lambda r: (-r["_fit"], -r["_title"], -r["_phrase"],
+                             -r["_kind"], r.get("rank", 0)))
+    for r in rows:
+        r.pop("body", None)
+        r.pop("bend", None)
+        r.pop("_fit", None)
+        r.pop("_phrase", None)
+        r.pop("_title", None)
+        r.pop("_kind", None)
+    return rows[:limit]
+
+
+def db_ready(db):
+    if not db.exists():
+        return False
+    try:
+        con = sqlite3.connect(db)
+        n = con.execute("SELECT count(*) FROM docs").fetchone()[0]
+        con.close()
+        return n > 0
+    except sqlite3.Error:
+        return False
+
+
+def connect(db):
+    con = sqlite3.connect(db)
+    con.row_factory = sqlite3.Row
+    return con
+
+
+SCHEMA = """
+DROP TABLE IF EXISTS docs_fts;
+DROP TABLE IF EXISTS triggers_fts;
+DROP TABLE IF EXISTS docs;
+DROP TABLE IF EXISTS triggers;
+DROP TABLE IF EXISTS sources;
+DROP TABLE IF EXISTS edges;
+DROP TABLE IF EXISTS meta;
+CREATE TABLE docs(
+  id TEXT PRIMARY KEY, domain TEXT, component TEXT, kind TEXT,
+  trust INTEGER DEFAULT 1, title TEXT, body TEXT, path TEXT, url TEXT
+);
+CREATE VIRTUAL TABLE docs_fts USING fts5(
+  title, body,
+  id UNINDEXED, domain UNINDEXED, component UNINDEXED, kind UNINDEXED, trust UNINDEXED,
+  content='docs', content_rowid='rowid', tokenize='porter unicode61'
+);
+CREATE TABLE triggers(
+  id TEXT PRIMARY KEY, domain TEXT, component TEXT, kind TEXT,
+  title TEXT, body TEXT, bend TEXT, path TEXT
+);
+CREATE VIRTUAL TABLE triggers_fts USING fts5(
+  title, body,
+  id UNINDEXED, domain UNINDEXED, component UNINDEXED, kind UNINDEXED,
+  content='triggers', content_rowid='rowid', tokenize='porter unicode61'
+);
+CREATE TABLE sources(
+  url TEXT PRIMARY KEY, title TEXT, kind TEXT, domains TEXT, uses INTEGER
+);
+CREATE TABLE edges(from_id TEXT, to_id TEXT, kind TEXT);
+CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
+"""
+
+
+def load_symptoms(repo):
+    """Read the curated trigger sentences, if the repository ships them.
+
+    They are additive: the corpus is unchanged, the index gets one more
+    sentence per situation. Missing file is not an error."""
+    for base in (Path(repo.root).parent, Path(repo.root)):
+        path = base / "retrieval" / "symptoms.tsv"
+        if not path.exists():
+            continue
+        out = {}
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            parts = line.split("\t")
+            if len(parts) < 3:
+                continue
+            domain, component, text = parts[0].strip(), parts[1].strip(), "\t".join(parts[2:]).strip()
+            if text:
+                out.setdefault((domain, component), []).append(text)
+        return out, path
+    return {}, None
+
+
+def build_index(repo, db):
+    db = Path(db)
+    db.parent.mkdir(parents=True, exist_ok=True)
+    if db.exists():
+        db.unlink()
+    con = sqlite3.connect(db)
+    con.executescript(SCHEMA)
+    docs, triggers, edges, sources = [], [], [], {}
+    symptoms, symptom_path = load_symptoms(repo)
+
+    def doc(id_, domain, component, kind, trust, title, body, path, url=""):
+        docs.append((id_, domain, component, kind, trust, title, body, str(path), url))
+
+    def trigger(id_, domain, component, kind, title, body, path, bend=""):
+        triggers.append((id_, domain, component, kind, title, body, bend or "", str(path)))
+
+    for d in sorted(repo.domains.values(), key=lambda x: x.id):
+        d.load_components()
+        names = ", ".join(c.name for c in d.components)
+        doc("domain:" + d.id, d.id, "", "domain", 3, d.title,
+            d.description + " " + names, d.skill_file)
+        trigger("trigger:domain:" + d.id, d.id, "", "domain", d.title,
+                d.description.split("Not for:")[0] + " " + names, d.skill_file)
+        for c in d.components:
+            extra = symptoms.get((d.id, c.name), [])
+            body = " ".join(filter(None, [
+                c.bend,
+                " ".join(extra),
+                " ".join(p.statement for p in c.principles),
+                " ".join(p.action for p in c.principles),
+                " ".join(k.title for k in c.standards + c.practitioner),
+            ]))
+            cid = "component:%s/%s" % (d.id, c.name)
+            doc(cid, d.id, c.name, "component", 3, c.name, body, c.note)
+            trigger("trigger:" + cid[10:], d.id, c.name, "component", c.name,
+                    " ".join(filter(None, [c.bend] + extra +
+                                    [p.statement + " " + p.action for p in c.principles])),
+                    c.note, " ".join(extra) or c.bend)
+            for p in c.principles:
+                pid = "principle:%s/%s/%s" % (d.id, c.name, p.name)
+                doc(pid, d.id, c.name, "principle", 3, p.name,
+                    " ".join(filter(None, [p.statement, p.rationale, p.action])), p.path)
+                edges.append((pid, cid, "stated_by"))
+            for k in c.standards + c.practitioner:
+                kind = k.kind or "knowledge"
+                kid = "knowledge:%s/%s/%s" % (d.id, c.name, k.title)
+                doc(kid, d.id, c.name, kind, TRUST.get(kind, 1), k.title, k.summary, k.path, k.url)
+                edges.append((cid, kid, "cites"))
+                if k.url:
+                    s = sources.setdefault(k.url, {"title": k.title, "kind": kind,
+                                                   "domains": set(), "uses": 0})
+                    s["domains"].add(d.id)
+                    s["uses"] += 1
+            for r in c.resolves_to:
+                edges.append((cid, "file:" + r["path"], "resolves_to"))
+
+    con.executemany("INSERT INTO docs VALUES(?,?,?,?,?,?,?,?,?)", docs)
+    con.executemany("INSERT INTO triggers VALUES(?,?,?,?,?,?,?,?)", triggers)
+    con.execute("INSERT INTO docs_fts(docs_fts) VALUES('rebuild')")
+    con.execute("INSERT INTO triggers_fts(triggers_fts) VALUES('rebuild')")
+    con.executemany("INSERT INTO sources VALUES(?,?,?,?,?)",
+                    [(u, s["title"], s["kind"], ",".join(sorted(s["domains"])), s["uses"])
+                     for u, s in sources.items()])
+    con.executemany("INSERT INTO edges VALUES(?,?,?)", edges)
+    meta = {
+        "version": VERSION,
+        "built_at": datetime.datetime.now().isoformat(timespec="seconds"),
+        "domains": str(len(repo.domains)),
+        "docs": str(len(docs)),
+        "triggers": str(len(triggers)),
+        "sources": str(len(sources)),
+        "edges": str(len(edges)),
+        "symptoms": str(sum(len(v) for v in symptoms.values())),
+        "symptom_file": str(symptom_path) if symptom_path else "",
+    }
+    con.executemany("INSERT INTO meta VALUES(?,?)", list(meta.items()))
+    con.commit()
+    con.close()
+    return meta
+
+
+def search_db(con, query, limit, domain=None, component=None, kind=None, min_trust=None):
+    where = ["docs_fts MATCH ?"]
+    params = [fts_match(query, hints=False)]
+    if domain:
+        where.append("d.domain = ?")
+        params.append(domain)
+    if component:
+        where.append("d.component = ?")
+        params.append(component)
+    if kind:
+        where.append("d.kind = ?")
+        params.append(kind)
+    if min_trust:
+        where.append("d.trust >= ?")
+        params.append(min_trust)
+    if not kind:
+        where.append("d.kind != 'domain'")
+    base = list(params)
+    params.append(max(limit * 8, 60))
+    sql = """
+        SELECT d.kind, d.domain, d.component, d.title, d.path, d.url, d.trust,
+               d.body,
+               snippet(docs_fts, 1, '[', ']', '…', 14) AS snippet,
+               bm25(docs_fts, 5.0, 1.0) - (d.trust * 0.75) AS rank
+        FROM docs_fts JOIN docs d ON d.rowid = docs_fts.rowid
+        WHERE %s
+        ORDER BY rank
+        LIMIT ?
+    """ % " AND ".join(where)
+    rows = [dict(r) for r in con.execute(sql, params)]
+    total = con.execute("SELECT count(*) FROM docs_fts JOIN docs d ON d.rowid = docs_fts.rowid"
+                        " WHERE " + " AND ".join(where), base).fetchone()[0]
+    corpus = [r[0] for r in con.execute("SELECT body FROM docs")]
+    return rerank_rows(rows, query, limit, bodies=corpus, hints=False), total
+
+
+def search_scan(repo, query, limit, domain=None, component=None, kind=None):
+    """Fallback when no index exists: build candidates, then rank them the
+    same way the indexed path does."""
+    rows, corpus = [], []
+    for d in repo.domains.values():
+        if domain and normalise(d.id) != normalise(domain):
+            continue
+        d.load_components()
+        for c in d.components:
+            if component and normalise(c.name) != normalise(component):
+                continue
+            if not kind or kind == "component":
+                body = c.bend or ""
+                corpus.append(body)
+                rows.append({"kind": "component", "domain": d.id, "component": c.name,
+                             "title": c.name, "snippet": c.bend[:180] if c.bend else "",
+                             "path": str(c.note), "url": "", "trust": 3, "body": body})
+            for p in c.principles:
+                if kind and kind != "principle":
+                    continue
+                body = " ".join(filter(None, [p.statement, p.rationale, p.action]))
+                corpus.append(body)
+                rows.append({"kind": "principle", "domain": d.id, "component": c.name,
+                             "title": p.name, "snippet": p.statement, "path": str(p.path),
+                             "url": "", "trust": 3, "body": body})
+            for k in c.standards + c.practitioner:
+                kk = k.kind or "knowledge"
+                if kind and kind != kk:
+                    continue
+                body = k.summary or ""
+                corpus.append(body)
+                rows.append({"kind": kk, "domain": d.id, "component": c.name,
+                             "title": k.title, "snippet": k.summary, "path": str(k.path),
+                             "url": k.url, "trust": TRUST.get(kk, 1), "body": body})
+    return rerank_rows(rows, query, limit, bodies=corpus, hints=False), len(rows)
+
+
+def symptom_db(con, query, limit, domain=None):
+    where = ["triggers_fts MATCH ?", "t.kind = 'component'"]
+    params = [fts_match(query)]
+    if domain:
+        where.append("t.domain = ?")
+        params.append(domain)
+    params.append(max(limit * 8, 60))
+    base = params[:-1]
+    sql = """
+        SELECT t.domain, t.component, t.title, t.path, t.body, t.bend,
+               snippet(triggers_fts, 1, '[', ']', '…', 14) AS snippet,
+               bm25(triggers_fts, 3.0, 1.0) AS rank
+        FROM triggers_fts JOIN triggers t ON t.rowid = triggers_fts.rowid
+        WHERE %s
+        ORDER BY rank
+        LIMIT ?
+    """ % " AND ".join(where)
+    rows = [dict(r) for r in con.execute(sql, params)]
+    total = con.execute("SELECT count(*) FROM triggers_fts JOIN triggers t"
+                        " ON t.rowid = triggers_fts.rowid WHERE " + " AND ".join(where),
+                        base).fetchone()[0]
+    corpus = [r[0] for r in con.execute("SELECT body FROM triggers WHERE kind = 'component'")]
+    return rerank_rows(rows, query, limit, bodies=corpus, boost_field="bend"), total
+
+
+def symptom_scan(repo, query, limit, domain=None):
+    terms = expand_terms(query)
+    rows, corpus = [], []
+    for d in repo.domains.values():
+        if domain and normalise(d.id) != normalise(domain):
+            continue
+        d.load_components()
+        for c in d.components:
+            body = " ".join([c.bend] + [p.statement + " " + p.action for p in c.principles])
+            corpus.append(body)
+            rows.append({"domain": d.id, "component": c.name, "title": c.name,
+                         "snippet": c.bend[:180], "path": str(c.note), "body": body,
+                         "bend": c.bend or ""})
+    return rerank_rows(rows, query, limit, bodies=corpus, boost_field="bend"), len(rows)
+
+
+def route_db(con, request, limit):
+    """Rank domains from the index: a component hit outweighs a principle,
+    which outweighs the domain blurb. Coverage breaks the tie, so a domain
+    that answers three of the request's words beats one that shares a common
+    one."""
+    terms = expand_terms(request)
+    rows = con.execute("""
+        SELECT d.domain, d.kind, d.component, d.title, d.body,
+               bm25(docs_fts, 5.0, 1.0) - (d.trust * 0.75) AS rank
+        FROM docs_fts JOIN docs d ON d.rowid = docs_fts.rowid
+        WHERE docs_fts MATCH ?
+        ORDER BY rank
+        LIMIT 160
+    """, (fts_match(request),)).fetchall()
+    scores, matched, best = {}, {}, {}
+    for i, r in enumerate(rows):
+        dom = r["domain"]
+        weight = {"component": 4.0, "principle": 2.0, "domain": 1.0, "knowledge": 0.75}.get(r["kind"], 1.0)
+        scores[dom] = scores.get(dom, 0.0) + weight / (i + 1)
+        hay = stem_text((r["title"] or "") + " " + (r["body"] or ""))
+        matched.setdefault(dom, set()).update(t for t in terms if term_hit(hay, t))
+        if r["kind"] == "component" and dom not in best:
+            best[dom] = r["component"]
+    out = []
+    for dom, s in scores.items():
+        cov = len(matched.get(dom, ()))
+        out.append({"domain": dom, "score": round(s * 10 + cov * 2, 2),
+                    "matched": sorted(matched.get(dom, ())), "component": best.get(dom)})
+    out.sort(key=lambda x: (-x["score"], x["domain"]))
+    return out[:limit]
+
+
+def route_scan(repo, request, limit):
+    terms = expand_terms(request)
+    domains = []
+    for d in repo.domains.values():
+        d.load_components()
+        domains.append(d)
+    df = {}
+    for t in terms:
+        df[t] = sum(
+            1 for d in domains
+            if has_word(normalise(d.id), t) or has_word(normalise(d.title), t)
+            or any(has_word(normalise(c.name), t) for c in d.components)
+            or has_word(normalise(d.description), t)
+        )
+    out = []
+    for d in domains:
+        score, matched = 0.0, set()
+        for t in terms:
+            w = 1.0 / max(1, df.get(t, 1))
+            if has_word(normalise(d.id), t) or has_word(normalise(d.title), t):
+                score += 6 * w
+                matched.add(t)
+            elif any(has_word(normalise(c.name), t) for c in d.components):
+                score += 5 * w
+                matched.add(t)
+            elif has_word(normalise(d.description), t):
+                score += 2 * w
+                matched.add(t)
+            else:
+                for c in d.components:
+                    if any(has_word(normalise(p.statement + " " + p.action), t)
+                           for p in c.principles):
+                        score += 0.5 * w
+                        matched.add(t)
+                        break
+        if not score:
+            continue
+        best, bests = None, 0
+        for c in d.components:
+            s = sum(1 for t in terms if has_word(normalise(c.name), t))
+            if s > bests:
+                best, bests = c.name, s
+        out.append({"domain": d.id, "score": round(score, 2),
+                    "matched": sorted(matched), "component": best})
+    out.sort(key=lambda x: (-x["score"], x["domain"]))
+    return out[:limit]
+
+
+# ---------------------------------------------------------------- retrieve cards
+
+def principle_card(p):
+    out = ["# " + p.name, "", p.statement or ""]
+    if p.rationale:
+        out += ["", p.rationale]
+    if p.action:
+        out += ["", "\u2192 " + p.action]
+    out += ["", "`%s/%s`" % (p.domain, p.component), ""]
+    return "\n".join(out).strip()
+
+
+def knowledge_card(k):
+    out = ["# " + k.title, ""]
+    if k.kind:
+        out += ["*" + k.kind + "*", ""]
+    if k.summary:
+        out += [k.summary, ""]
+    if k.url:
+        out += ["<" + k.url + ">", ""]
+    return "\n".join(out).strip()
+
+
+def component_card(c, sec=None):
+    sec = (sec or "").lower()
+    if sec in ("bend", "bends", "where this bends"):
+        body = c.bend or "No bend recorded."
+        if c.resolves_to:
+            body += "\n\nResolved by: " + ", ".join(r["label"] for r in c.resolves_to)
+        return "# %s \u2014 where this bends\n\n%s" % (c.name, body)
+    if sec in ("knowledge", "sources"):
+        out = ["# %s \u2014 knowledge" % c.name, ""]
+        for k in c.standards:
+            out.append("- **%s** (standard) \u2014 %s" % (k.title, k.url or k.path))
+        for k in c.practitioner:
+            out.append("- **%s** (%s) \u2014 %s" % (k.title, k.kind or "practitioner", k.url or k.path))
+        return "\n".join(out).strip()
+    if sec in ("principles", "principle"):
+        out = ["# %s \u2014 principles" % c.name, ""]
+        for p in c.principles:
+            out.append("- **%s.** %s%s" % (p.name, p.statement,
+                                           (" \u2192 " + p.action) if p.action else ""))
+        return "\n".join(out).strip()
+    out = ["# %s \u2014 %s" % (c.name, c.domain), ""]
+    if c.bend:
+        out += [c.bend, ""]
+    if c.principles:
+        out.append("## Principles")
+        for p in c.principles:
+            out.append("- **%s.** %s%s" % (p.name, p.statement,
+                                           (" \u2192 " + p.action) if p.action else ""))
+        out.append("")
+    if c.standards or c.practitioner:
+        out.append("## Knowledge")
+        for k in c.standards + c.practitioner:
+            out.append("- **%s** (%s) \u2014 %s" % (k.title, k.kind or "knowledge", k.url or k.path))
+        out.append("")
+    return "\n".join(out).strip()
+
+
 # ---------------------------------------------------------------- commands
 
 def cmd_domains(repo, args):
@@ -366,90 +1015,128 @@ def cmd_show(repo, args):
 
 
 def cmd_search(repo, args):
-    q = args.query.strip().lower()
-    terms = [t for t in re.findall(r"[a-z0-9]+", q) if t not in STOPWORDS] or [q]
-    hits = []
-    for d in repo.domains.values():
+    db = db_path(args)
+    domain = getattr(args, "domain", None)
+    component = getattr(args, "component", None)
+    kind = getattr(args, "kind", None)
+    min_trust = getattr(args, "min_trust", None)
+    if db_ready(db):
+        con = connect(db)
+        rows, total = search_db(con, args.query, args.limit, domain=domain,
+                                component=component, kind=kind, min_trust=min_trust)
+        con.close()
+    else:
+        rows, total = search_scan(repo, args.query, args.limit, domain=domain,
+                                  component=component, kind=kind)
+    return {"query": args.query, "count": total, "returned": len(rows), "results": rows}
+
+
+def cmd_symptoms(repo, args):
+    db = db_path(args)
+    domain = getattr(args, "domain", None)
+    if db_ready(db):
+        con = connect(db)
+        rows, total = symptom_db(con, args.query, args.limit, domain=domain)
+        con.close()
+    else:
+        rows, total = symptom_scan(repo, args.query, args.limit, domain=domain)
+    for r in rows:
+        r["kind"] = "symptom"
+    return {"query": args.query, "count": total, "returned": len(rows), "results": rows}
+
+
+def cmd_retrieve(repo, args):
+    target, _, sec = args.target.partition("#")
+    sec = sec.strip()
+    parts = [p for p in target.split("/") if p]
+    if len(parts) >= 3:
+        c = repo.resolve(parts[0] + "/" + parts[1])
+        name = "/".join(parts[2:])
+        for p in c.principles:
+            if normalise(p.name) == normalise(name):
+                md = principle_card(p)
+                return {"target": target, "section": "principle", "markdown": md,
+                        "tokens": estimate_tokens(md), "path": str(p.path)}
+        for k in c.standards + c.practitioner:
+            if (normalise(k.title) == normalise(name)
+                    or normalise(Path(k.path).stem) == normalise(name)):
+                md = knowledge_card(k)
+                return {"target": target, "section": "knowledge", "markdown": md,
+                        "tokens": estimate_tokens(md), "path": str(k.path)}
+        raise LucidError("unknown_note", "no principle or knowledge note '%s' in %s/%s"
+                         % (name, c.domain, c.name))
+    c = repo.resolve(target)
+    md = component_card(c, sec or None)
+    return {"target": target, "section": sec or "all", "markdown": md,
+            "tokens": estimate_tokens(md), "path": str(c.note)}
+
+
+def cmd_index(repo, args):
+    db = db_path(args)
+    meta = build_index(repo, db)
+    return {"db": str(db), **meta}
+
+
+def cmd_export(repo, args):
+    out = Path(args.out).expanduser() if args.out else Path(repo.root).parent / "tables"
+    out.mkdir(parents=True, exist_ok=True)
+    tables = {name: [] for name in
+              ("components", "principles", "knowledge", "sources", "edges", "triggers")}
+    sources = {}
+    for d in sorted(repo.domains.values(), key=lambda x: x.id):
         d.load_components()
         for c in d.components:
-            hay_name = normalise(c.name)
-            if all(t in hay_name for t in terms):
-                hits.append((9, {
-                    "kind": "component", "domain": d.id, "component": c.name,
-                    "title": c.name, "snippet": c.bend[:180], "path": str(c.note),
-                }))
+            tables["components"].append([d.id, c.name, len(c.principles),
+                                         len(c.standards), len(c.practitioner), c.bend])
+            tables["triggers"].append([d.id, c.name, "component", c.bend])
             for p in c.principles:
-                hay = normalise(p.name + " " + p.statement + " " + p.action + " " + p.rationale)
-                if all(t in hay for t in terms):
-                    score = 6 if all(t in normalise(p.name) for t in terms) else 4
-                    hits.append((score, {
-                        "kind": "principle", "domain": d.id, "component": c.name,
-                        "title": p.name, "snippet": p.statement, "path": str(p.path),
-                    }))
+                tables["principles"].append([d.id, c.name, p.name, p.statement,
+                                             p.action, p.rationale])
+                tables["edges"].append(["principle:%s/%s/%s" % (d.id, c.name, p.name),
+                                        "component:%s/%s" % (d.id, c.name), "stated_by"])
             for k in c.standards + c.practitioner:
-                hay = normalise(k.title + " " + k.summary)
-                if all(t in hay for t in terms):
-                    hits.append((3, {
-                        "kind": k.kind or "knowledge", "domain": d.id, "component": c.name,
-                        "title": k.title, "snippet": k.summary, "path": str(k.path),
-                    }))
-    hits.sort(key=lambda x: (-x[0], x[1]["domain"], x[1]["title"]))
-    limit = args.limit
-    return {"query": args.query, "count": len(hits), "returned": min(limit, len(hits)),
-            "results": [h[1] for h in hits[:limit]]}
+                kind = k.kind or "knowledge"
+                tables["knowledge"].append([d.id, c.name, kind, TRUST.get(kind, 1),
+                                            k.title, k.url, k.summary])
+                tables["edges"].append(["component:%s/%s" % (d.id, c.name),
+                                        "knowledge:%s/%s/%s" % (d.id, c.name, k.title), "cites"])
+                if k.url:
+                    s = sources.setdefault(k.url, {"title": k.title, "kind": kind,
+                                                   "domains": set(), "uses": 0})
+                    s["domains"].add(d.id)
+                    s["uses"] += 1
+    for url, s in sources.items():
+        tables["sources"].append([url, s["title"], s["kind"],
+                                  ",".join(sorted(s["domains"])), s["uses"]])
+    headers = {
+        "components": ["domain", "component", "principles", "standards",
+                       "practitioner", "bend"],
+        "principles": ["domain", "component", "principle", "statement", "action", "rationale"],
+        "knowledge": ["domain", "component", "kind", "trust", "title", "url", "summary"],
+        "sources": ["url", "title", "kind", "domains", "uses"],
+        "edges": ["from", "to", "kind"],
+        "triggers": ["domain", "component", "kind", "text"],
+    }
+    written = {}
+    for name, rows in tables.items():
+        path = out / (name + ".tsv")
+        with path.open("w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+            w.writerow(headers[name])
+            w.writerows(rows)
+        written[name] = len(rows)
+    return {"out": str(out), "files": written}
 
 
 def cmd_route(repo, args):
-    text = normalise(args.request)
-    terms = [t for t in text.split() if t not in STOPWORDS and len(t) > 2]
-    for d in repo.domains.values():
-        d.load_components()
-
-    # A term that names components in several domains is generic ("client", "app").
-    # Weight it down so it cannot outvote a specific term.
-    freq = {}
-    for t in terms:
-        freq[t] = sum(
-            1 for d in repo.domains.values()
-            if any(has_word(normalise(c.name), t) for c in d.components)
-        )
-
-    ranked = []
-    for d in sorted(repo.domains.values(), key=lambda x: x.id):
-        desc = normalise(d.description.split("Not for:")[0])
-        score = 0
-        matched = []
-        for t in terms:
-            if has_word(normalise(d.id), t) or has_word(normalise(d.title), t):
-                score += 3
-                matched.append(t)
-            elif any(has_word(normalise(c.name), t) for c in d.components):
-                score += 5 if freq.get(t, 0) <= 1 else max(1, 6 - freq[t])
-                matched.append(t)
-            elif has_word(desc, t):
-                score += 1
-                matched.append(t)
-        if score == 0:
-            continue
-
-        # Suggest a component only when the term names exactly one in this domain.
-        best, best_score = None, 0
-        for c in d.components:
-            s = 0
-            for t in terms:
-                hits = sum(1 for q in d.components if has_word(normalise(q.name), t))
-                if hits == 1 and has_word(normalise(c.name), t):
-                    s += 1
-            if s > best_score:
-                best, best_score = c.name, s
-        ranked.append({
-            "domain": d.id,
-            "score": score,
-            "matched": sorted(set(matched)),
-            "component": best,
-        })
-    ranked.sort(key=lambda x: (-x["score"], x["domain"]))
-    return {"request": args.request, "candidates": ranked[:args.limit]}
+    db = db_path(args)
+    if db_ready(db):
+        con = connect(db)
+        candidates = route_db(con, args.request, args.limit)
+        con.close()
+    else:
+        candidates = route_scan(repo, args.request, args.limit)
+    return {"request": args.request, "candidates": candidates}
 
 
 def cmd_validate(repo, args):
@@ -540,6 +1227,20 @@ def cmd_doctor(repo, args):
         drift = {"vault_notes": vnotes, "installed_notes": installed_notes,
                  "in_sync": vnotes == installed_notes}
 
+    db = db_path(args)
+    dbinfo = {"path": str(db), "ready": db_ready(db)}
+    if dbinfo["ready"]:
+        con = connect(db)
+        dbinfo["meta"] = dict(con.execute("SELECT key, value FROM meta"))
+        con.close()
+
+    symptoms, symptom_path = load_symptoms(repo)
+    covered = {(d.id, c.name) for d in repo.domains.values() for c in d.components
+               if (d.id, c.name) in symptoms}
+    untriggered = [d.id + "/" + c.name
+                   for d in sorted(repo.domains.values(), key=lambda x: x.id)
+                   for c in d.components if (d.id, c.name) not in covered]
+
     return {
         "version": VERSION,
         "python": sys.version.split()[0],
@@ -559,6 +1260,13 @@ def cmd_doctor(repo, args):
             "components_without_principles": no_principles,
         },
         "vault": drift,
+        "db": dbinfo,
+        "triggers": {
+            "file": str(symptom_path) if symptom_path else None,
+            "components_with_triggers": len(covered),
+            "components_without_triggers": len(untriggered),
+            "untriggered": untriggered,
+        },
     }
 
 
@@ -583,11 +1291,22 @@ def human(command, data):
             print(f"  - {p['name']}: {p['statement']}")
         if data["bend"]["situation"]:
             print(f"  bend: {data['bend']['situation']}")
-    elif command == "search":
+    elif command in ("search", "symptoms"):
         print(f"{data['count']} matches for '{data['query']}', showing {data['returned']}")
         for r in data["results"]:
-            print(f"  [{r['kind']}] {r['domain']}/{r['component']} - {r['title']}")
-            print(f"      {r['snippet'][:120]}")
+            where = r["domain"] + ("/" + r["component"] if r.get("component") else "")
+            print(f"  [{r['kind']}] {where} - {r['title']}")
+            print(f"      {(r.get('snippet') or '')[:120]}")
+    elif command == "retrieve":
+        print(data["markdown"])
+        print(f"\n({data['tokens']}t, {data['path']})")
+    elif command == "index":
+        print(f"indexed {data['docs']} docs, {data['triggers']} triggers, "
+              f"{data['sources']} sources, {data['edges']} edges -> {data['db']}")
+    elif command == "export":
+        print(f"exported {sum(data['files'].values())} rows to {data['out']}")
+        for name, n in data["files"].items():
+            print(f"  {name}.tsv: {n} rows")
     elif command == "route":
         if not data["candidates"]:
             print("no domain matched")
@@ -615,6 +1334,19 @@ def human(command, data):
             v = data["vault"]
             print(f"vault {v['vault_notes']} notes, installed {v['installed_notes']} notes, "
                   f"in_sync={v['in_sync']}")
+        db = data.get("db") or {}
+        if db:
+            print(f"index {'ready' if db.get('ready') else 'missing'}  {db.get('path')}")
+            if db.get("meta"):
+                m = db["meta"]
+                print(f"  built {m.get('built_at')}  docs {m.get('docs')}  "
+                      f"triggers {m.get('triggers')}  sources {m.get('sources')}")
+        t = data.get("triggers") or {}
+        if t:
+            print(f"triggers  {t['components_with_triggers']} components covered, "
+                  f"{t['components_without_triggers']} without a curated trigger")
+            if t.get("file"):
+                print(f"  {t['file']}")
     else:
         print(json.dumps(data, indent=2))
 
@@ -627,6 +1359,8 @@ def build_parser():
                         help="machine-readable output")
     common.add_argument("--root", default=argparse.SUPPRESS,
                         help="skills root (default ~/.workbuddy-ai/skills)")
+    common.add_argument("--db", default=argparse.SUPPRESS,
+                        help="index path (default ~/.workbuddy-ai/index/lucid.db)")
 
     p = argparse.ArgumentParser(prog="lucid", parents=[common],
                                 description="Query and validate the Lucid domain skills.")
@@ -647,7 +1381,30 @@ def build_parser():
     s = sub.add_parser("search", parents=[common], help="search principles, components, knowledge")
     s.add_argument("query")
     s.add_argument("--limit", type=int, default=20)
+    s.add_argument("--domain")
+    s.add_argument("--component")
+    s.add_argument("--kind", help="principle, component, standard, practitioner, vendor, ...")
+    s.add_argument("--min-trust", type=int, dest="min_trust")
     s.set_defaults(func=cmd_search)
+
+    s = sub.add_parser("symptoms", parents=[common],
+                       help="components whose trigger text matches a situation")
+    s.add_argument("query")
+    s.add_argument("--limit", type=int, default=20)
+    s.add_argument("--domain")
+    s.set_defaults(func=cmd_symptoms)
+
+    s = sub.add_parser("retrieve", parents=[common],
+                       help="return a component or note, optionally one section")
+    s.add_argument("target", help="domain/component[#section] or domain/component/Principle")
+    s.set_defaults(func=cmd_retrieve)
+
+    s = sub.add_parser("index", parents=[common], help="build the SQLite FTS5 search index")
+    s.set_defaults(func=cmd_index)
+
+    s = sub.add_parser("export", parents=[common], help="write the TSV projections")
+    s.add_argument("--out", help="output directory (default tables/ beside skills/)")
+    s.set_defaults(func=cmd_export)
 
     s = sub.add_parser("route", parents=[common], help="rank domains for a request (test harness)")
     s.add_argument("request")
