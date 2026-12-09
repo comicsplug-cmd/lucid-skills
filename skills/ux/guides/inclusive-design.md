@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Situational exclusion is the largest category because it is temporary for everyone.** A missing arm is permanent, a broken wrist temporary and holding a baby situational; the third case is most people at some point. → Frame the constraint as permanent, temporary or situational and name who it excludes.
+
+**The edge becomes the centre when usage is concentrated.** A form used mostly one-handed on a phone is not a special case being accommodated but the primary case, so designing for it changes the layout rather than adding a mode. → Identify where the majority actually operates before deciding which case is the edge.
+
+**A constraint that works at the edge works for the middle.** A control usable with one thumb, in sunlight and at 200% text size removes the same obstacles for a user with no constraint. → Design for the tightest constraint instead of adding an accessibility mode.
+
+**Simulation cannot replace a user with the constraint.** A screen reader user hears what no empathy exercise reveals, and the team's assumptions survive until someone who depends on the path tries it. → Test with people who have the constraint.
+
 ## What good looks like
 
 The design works for someone with one hand, on a train, in a second language, at 200% zoom, with a slow connection. The team has named who it excluded, and decided that deliberately rather than by omission.

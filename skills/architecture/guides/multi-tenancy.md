@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A forgotten WHERE clause is a leak waiting for a support ticket.** Application-level filtering depends on every new query remembering the tenant. → Enforce below the application with row-level security or a repository that cannot build a query without a tenant.
+
+**A cache key without the tenant serves one customer another's record.** Identical user ids across tenants collide and the cache cannot tell them apart. → Put the tenant in every cache key, queue payload and log line.
+
+**A single-tenant test suite cannot detect a missing filter.** With one tenant in the database there is nothing to leak into. → Run every integration test with two tenants.
+
+**Isolation is bought with operational cost.** Schema-per-tenant and database-per-tenant buy stronger boundaries at the price of multiplied migrations. → Choose the model per data class and plan the path to the next one.
+
+**One tenant's batch job can starve every other customer.** A shared queue turns one customer's load into everyone's latency. → Add per-tenant rate limits and queues and keep global data explicitly outside the tenant scope.
+
 ## What good looks like
 
 The isolation model is written down, and the tenant travels with every query, cache key and background job. One tenant's load cannot degrade another's. Adding a tenant is a configuration step, not a deploy.

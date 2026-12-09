@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A name is used in sentences, not on slides.** It is said in a meeting or typed into a message by someone who has never seen it written, so visual appeal is the least of its jobs. → Test it in a sentence before testing it in a logo.
+
+**A name that is heard has to be spelled back.** Each unheard syllable is a chance for a different spelling, and those spellings multiply in support tickets and search. → Say it aloud to people outside the team and count the spellings that come back.
+
+**A name is also a search result.** It competes with everyone who already owns those words, so a collision becomes a permanent tax on being found. → Check the trademark, domain and search result before attachment.
+
+**A pun that needs one language needs a translation budget.** Wordplay is carried by the words themselves, so it disappears or changes meaning in every market that matters. → Prefer a name whose meaning survives translation.
+
 ## What good looks like
 
 The name is understandable on first hearing, pronounceable by someone who has not seen it written, and says something true about what the thing does. It survives a search, a legal check and a sentence in the interface.

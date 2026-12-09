@@ -10,6 +10,14 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**Risk is a property of the failure mode, not the diff size.** Four lines that change a payment default can lose more than a nine-hundred-line refactor that touches nothing shared. → Classify by category first and read those diffs at full attention.
+
+**The dangerous case is the default when the check is missing.** A check that exists can be inspected; an absent one is invisible in a diff about something else. → Ask what an unrecognised role, a partial failure, or a concurrent writer actually reaches.
+
+**An upgrade moves the risk out of the diff.** A lockfile records which versions changed, not what the new versions do differently. → Read the changelog and trace the transitive additions it brought in.
+
 ## What good looks like
 
 The reviewer knows which category the change belongs to before reading it, and the risky categories get a different review — the failure modes, the rollback, the test that proves it — rather than a faster version of the ordinary one.

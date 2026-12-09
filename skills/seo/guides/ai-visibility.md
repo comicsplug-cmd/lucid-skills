@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**An answer that carries no link offers nothing to win.** With no citation to earn, ranking becomes a means of being read into the corpus rather than a source of clicks. → Optimise for being the clearest source the answer draws from.
+
+**An entity the system cannot resolve is not cited.** Three descriptions of the same company give it no stable thing to refer to, so it cannot attribute an answer to you. → Keep organisation and product names consistent everywhere.
+
+**A fact is quotable only when it carries its own caveats.** "Significantly faster" cannot be lifted without losing meaning, while a number with a unit, date and source can. → Write facts as complete, extractable sentences.
+
+**The click metric undercounts the value that remains.** Brand searches and direct traffic can hold while informational clicks fall, so rankings alone describe the loss incorrectly. → Measure brand search and direct traffic alongside rankings.
+
 ## What good looks like
 
 The site is unambiguous about who it is, what it sells and where, and its facts are stated in sentences an answer engine can lift whole. Brand searches and direct traffic hold up even as click-through from informational queries falls.

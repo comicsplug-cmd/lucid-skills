@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A button is a promise about the next screen.** The label sets an expectation the destination must satisfy; a label that names the interface ("Submit") promises nothing, so the reader cannot tell whether the click will cost them anything. → Name the outcome in the verb and make the destination deliver exactly that outcome.
+
+**Surprise at the last step is the most expensive surprise.** A reader who has filled the form has already paid the effort, so a hidden cost or commitment at the button is where abandonment concentrates. → State cost, commitment and next step beside the button, before the click.
+
+**Two equally weighted actions are no action.** Attention at the moment of decision is a single resource; two buttons of equal weight split it and the reader defers both. → Give one action visual primacy and demote the rest to text.
+
+**Reversibility changes what the label must say.** An undoable action needs only the verb; a destructive one needs the object and consequence, because the reader has a last chance to check what will be lost. → Where the action cannot be undone, name what is lost in the button itself.
+
 ## What good looks like
 
 The button says what it does — "Start the 14-day trial" not "Submit" — the consequence is stated next

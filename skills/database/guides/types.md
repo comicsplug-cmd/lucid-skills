@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Binary floating point cannot represent a decimal cent.** `0.10` has no exact representation, and the error compounds across a sum until it reaches the invoice. → Store money as an exact numeric or an integer count of minor units.
+
+**A scale is a claim about the currency.** Two decimal places fit the dollar and lose the yen, so a fixed scale encodes an assumption about which money is stored. → State the scale and carry the currency alongside the amount.
+
+**A timestamp without a zone is a wall clock, not an instant.** Two offices read the same stored value as two different moments. → Use `timestamptz` for anything that happened.
+
+**A type that is hard to change is a decision made early.** A native enum can gain a value but cannot lose one without a rewrite. → Prefer a lookup table when the set changes without a deploy.
+
+**A field you filter on deserves a column.** A forty-key JSON blob hides its values behind path expressions and loses the type system. → Give equality-queried attributes their own typed columns.
+
 ## What good looks like
 
 Money is exact, timestamps carry an instant, and every numeric column states its precision. Nothing in the schema depends on the application to remember a unit, a currency or a zone.

@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A policy that permits inline script permits every inline script.** A nonce distinguishes the one snippet you meant to allow; `unsafe-inline` removes the distinction for all sinks on the page at once. → Use a per-response nonce or a hash even when a legacy template makes it inconvenient.
+
+**Rendering user content as text removes the sink.** Interpolation and `textContent` cannot produce executable markup, while `innerHTML` and `insertAdjacentHTML` are the places an injection becomes code. → Reserve HTML rendering for content that has been sanitised against an allowlist.
+
+**A message listener accepts any origin until told otherwise.** `postMessage` carries no proof of sender, so a framed page can send commands that look local. → Check `event.origin` on every listener.
+
+**A header is a policy; a meta tag is a hint.** CSP in markup arrives after scripts have begun and cannot express directives such as `frame-ancestors`. → Send the policy as a response header.
+
 ## What good looks like
 
 A successful injection still executes nothing, because the page never allowed it. The policy is in a header, not a meta tag, names a nonce per response, and third-party script is a short list with integrity.

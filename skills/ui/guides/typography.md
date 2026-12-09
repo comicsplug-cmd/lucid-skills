@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A scale makes every size a reusable decision.** An arbitrary 17px cannot be named or reused, while a role on a modular scale carries the same intent everywhere. → Fix a short scale with named roles and add sizes only when a screen needs them.
+
+**Line height is a function of size, not a constant.** Large type carries proportionally less leading than body text, so one value across the scale is wrong somewhere. → Set leading per size band instead of once globally.
+
+**A line has a comfortable length measured in characters.** Prose beyond roughly 75 characters makes the eye lose the start of the next line, so the limit is a reading fact rather than a style choice. → Constrain measure with `ch` units rather than pixels.
+
+**Emphasis by weight beats emphasis by size.** A darker heavier label at 14px outranks a lighter grey one at 18px, so size is the last and crudest lever. → Spend weight and colour first and reach for size only when the others are exhausted.
+
+**Latin calibration does not transfer to other scripts.** Devanagari and CJK carry different glyph heights and densities, so the line height, measure and scale tuned for Latin lowercase are wrong for them. → Recalibrate all three with real content in the target script.
+
 ## What good looks like
 
 Five to seven type sizes, each with a job, used consistently. Body text sits between 45 and 75

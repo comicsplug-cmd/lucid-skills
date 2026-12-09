@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**An ignored filter is wronger than a rejected one.** A typo that returns the whole collection looks like a valid answer to the caller. → Reject unknown fields with a 400 that names the field.
+
+**A filter is a query plan before it is an API feature.** A grammar can express a predicate that no index can answer, and the database will scan. → Pair each allowed filter with an index and read the plan before shipping it.
+
+**Allowlisting is what makes the grammar safe to expose.** A syntax that reaches any column is both an injection surface and an unbounded scan. → Fix the set of filterable fields and bind every value.
+
+**Pagination inherits the filter's ordering.** A sort with ties gives the cursor no unique place to resume, so the pages disagree. → Make the default sort total by adding a unique tiebreaker.
+
 ## What good looks like
 
 The filter grammar is documented, the fields it may touch are a fixed list, and an unknown field is a `400` naming it. Sorting and sparse fieldsets follow the same rules, and every accepted filter has an index that can serve it.

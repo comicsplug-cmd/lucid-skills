@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**The input type is a contract with the keyboard and the password manager.** Email and tel select a mobile keyboard; autocomplete tokens let the browser fill a form in one tap, while `autocomplete="off"` breaks that. → Choose the type and token that describe the data before styling the field.
+
+**Validating before the first blur punishes composition.** An error on the first keystroke fires mid-IME for Japanese and Chinese input and tells the user they are wrong while they are still forming a word. → Validate on blur, then on input only after an error exists.
+
+**An error in the DOM is the only error a screen reader can hear.** Red text added visually, or a message left in `placeholder`, leaves the field unnamed or the failure unreported. → Tie the message with `aria-describedby`, set `aria-invalid`, and announce async errors in a live region.
+
+**Where no native type describes the data, ARIA is the cost.** A searchable country list or a currency amount has no platform control, so the role, expanded state, active option and result count must be built and maintained. → Treat the custom control as a small component with its own keyboard and announcement contract.
+
 ## What good looks like
 
 The right keyboard appears on mobile, autofill fills the whole form in one tap, and an error is announced once, tied to the field that caused it. Nothing is marked invalid while the user is still composing a value.

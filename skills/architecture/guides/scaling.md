@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Scaling the wrong resource is expensive and changes nothing.** A saturated connection pool is unaffected by more application instances. → Instrument each tier and name the saturated resource before adding capacity.
+
+**Cheap levers precede expensive ones because they change less.** An index or a cache alters a query path; sharding alters the data model and every cross-shard operation. → Try index, cache, batch and denormalise before a bigger machine or more machines.
+
+**Capacity is a formula, not an adjective.** A claim about last year's peak cannot be planned against or priced. → Write requests per second per instance times instances, with headroom for a lost zone.
+
+**Some bottlenecks get worse with more instances.** A shared lock or a single-writer database turns added concurrency into contention. → Identify stateful tiers and partition or resize them rather than replicating the stateless ones.
+
+**Technical scale without unit economics is a different failure.** Cross-zone traffic and per-request calls can raise cost per request while the system stays up. → Track cost per request, tenant and gigabyte alongside throughput.
+
 ## What good looks like
 
 The bottleneck is measured and named — CPU, memory, IOPS, connections, lock contention, or one single-threaded component. Capacity is planned against a number, and the cost of the next order of magnitude is known before it arrives.

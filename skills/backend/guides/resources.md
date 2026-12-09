@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A client predicts a URL from the nouns it has seen.** Consistency of naming is what makes an unread endpoint guessable. → Name the thing, keep it plural and lowercase, and let the method carry the verb.
+
+**Containment is a relationship, not a hierarchy to exploit.** Nesting tells the reader the child cannot be addressed without the parent. → Nest one level and promote anything deeper to a top-level resource.
+
+**A ruled transition is an action, not a field write.** The rules for voiding an invoice belong to the operation, not to whatever the form happens to send. → Expose the transition as an explicit action endpoint.
+
+**An identifier that looks like a number becomes one to the client.** Clients do arithmetic on integers and assume the next one exists. → Keep ids opaque strings in the path regardless of the storage type.
+
 ## What good looks like
 
 Nouns are resources, verbs are methods. A developer who has read one endpoint can guess the shape of the

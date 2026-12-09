@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A rewrite puts all the risk at the cutover.** The new path earns no trust until the moment it replaces everything. → Route a slice of traffic beside the old path and let it prove itself incrementally.
+
+**Reversibility decides how much analysis a choice deserves.** A library can be swapped after a mistake; a public contract or data model cannot. → Classify decisions by reversibility and spend the analysis on the irreversible ones.
+
+**An architectural property nobody tests is a wish.** Dependency direction or a latency budget stated in a document decays on the first deadline. → Write a fitness function that fails the build when the property is violated.
+
+**A dual path with no end date becomes two systems.** The migration finishes when the old code is deleted, not when traffic reaches 100 percent. → Time-box the migration, name the end state and keep a kill switch until deletion.
+
+**Schema and code in one step cannot be rolled back independently.** A deploy that writes a new shape leaves the old artifact unable to read it. → Expand the schema, backfill, switch reads, then contract in separate steps.
+
 ## What good looks like
 
 The next requirement lands on the architecture without a rewrite, and you know which decisions are

@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A retry cannot tell whether the first attempt landed.** The response was lost, not necessarily the request, and the client has no way to distinguish the two. → Make the key the identity of the request so a repeat resolves to the original result.
+
+**The key store is shared or the guarantee is not one.** A key in process memory is invisible to the instance that receives the retry. → Put keys in storage all instances reach and make the write atomic.
+
+**A key reused with a different body is a client bug, not a new request.** Returning the first response hides a corrupted caller; treating it as new defeats the key. → Store a fingerprint of the payload and reject a mismatch.
+
+**The response is part of the idempotency record.** A retry that arrives before the first has finished is a duplicate execution in progress. → Store the status and body after completion and return 409 while it is in flight.
+
 ## What good looks like
 
 A retried request returns the first response, unchanged, and creates nothing new. The client can retry

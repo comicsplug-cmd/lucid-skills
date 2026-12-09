@@ -10,6 +10,28 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A screen reader reads the tree, not the pixels.** TalkBack has access to semantics nodes and their
+properties; a drawn pixel with no node does not exist to it. → Give every meaningful control a node
+with a name and a role, and leave decorative content out of the tree.
+
+**One idea earns one focus stop.** A screen reader visits nodes in order, so five children of one card
+become five announcements for a single thought. → Merge the card and write one sentence carrying what
+the eye takes in at a glance.
+
+**Focus order is a reading order, not a layout order.** TalkBack walks composition order while a
+floating action button may be painted last and read first; `traversalIndex` is how you say otherwise.
+→ Declare the order wherever composition and visual order diverge, then walk the screen with TalkBack.
+
+**Text that scales is measured in sp, not dp.** The system font setting changes sp and leaves dp fixed,
+so dp text silently ignores the user's largest setting. → Size text in sp and check every screen at
+200% for clipping.
+
+**A change nobody announces did not happen.** A screen reader reads the current focus unless an error
+or live region is declared, so a field that merely turns red is invisible. → Mark errors and announce
+dynamic content where the user already is.
+
 ## What good looks like
 
 Every control is reachable by TalkBack, announces a name and a role, and arrives in the order the screen reads. Text scales to 200% without clipping. A person using the screen reader can finish the task without sighted help.

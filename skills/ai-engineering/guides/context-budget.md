@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**A context window is a budget you can itemise.** Every token in a request was put there by some decision, and only some of those decisions were deliberate. → Name the cost of system, tools, retrieved text and history before tuning any of them.
+
+**Prefix caching has a boundary at the first volatile token.** A timestamp near the top invalidates everything after it, so a long shared prefix can cost less than a short changing one. → Order stable content first and volatile content last.
+
+**Retrieval is cheaper than reading.** Five relevant sections answer a narrow question for a fraction of the whole document and put the answer where the model can see it. → Retrieve the passage and leave the document behind.
+
+**An agent loop pays for its own history.** Each step resends the accumulated thread, so total cost grows faster than the step count. → Cap tool output at the source and summarise at a boundary.
+
 ## What good looks like
 
 You can name the token cost of every part of a request — system, tools, retrieved text, history — and

@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**Register follows the reader's moment, not the brand's self-image.** The same fact needs plain brevity in an outage and qualifying clauses in a legal definition. → Name the reader and their state before choosing person and formality.
+
+**Person is a claim about who is speaking.** "One should now click" and "you need to click" assign the instruction to different sources, so a change of person reads as a change of author. → Pick one person per document and read the joins where sections change hands.
+
+**Formality is read as distance.** "Please be advised that" says nothing "we know" does not, but it changes the relationship. → Match the verbs to the consequence and cut the filler.
+
+**Warmth that outruns the consequence destroys trust.** Enthusiasm in a billing or safety message tells the reader the writer is not taking the situation seriously. → Make warmth accuracy plus respect for the reader's time.
+
+**Register drifts at boundaries, not in sentences.** A new writer, template or translation takes over at section joins. → Check the joins rather than polishing the prose.
+
 ## What good looks like
 
 The register matches the reader and the situation — a runbook is direct, an incident report is precise

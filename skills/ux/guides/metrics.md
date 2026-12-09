@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A metric that answers no decision is a dashboard entry.** Forty numbers guarantee none is acted on because no one can say what would change if one moved. → Choose from the decision and retire metrics nobody acts on.
+
+**Self-report and behaviour measure different things and disagree.** Satisfaction measures memory and politeness as much as experience, while a backtrack measures the event; the disagreement is usually where the finding is. → Instrument both and report them side by side.
+
+**An average across segments describes a population that does not exist.** New and returning users, or mobile and desktop, have different baselines, so a combined number can rise while the group you care about regresses. → Segment before averaging and report the segment that changed.
+
+**Five participants give direction, not a percentage.** A rate quoted from five people will be repeated for a year as if it were measured, so the sample size has to travel with the number. → Report the sample size and a confidence interval alongside any rate.
+
 ## What good looks like
 
 Each metric answers a question someone will act on, and carries its instrument, its window and its segment. Behavioural and self-reported numbers are reported side by side, because they disagree and the disagreement is the finding.

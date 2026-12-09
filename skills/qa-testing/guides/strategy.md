@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A test is a bet about which failure would matter.** The suite's shape encodes a model of risk; if the model is wrong, perfect coverage protects the wrong things. → Start from the failure and weight by cost, not by code volume.
+
+**Coverage measures execution, not protection.** A line can be executed by an assertion-free test, so the number rises while the guarantee does not. → Read coverage as a symptom and delete tests that cannot fail.
+
+**In a new domain the risk map is a hypothesis.** The strategy can only test the team's assumptions about where risk lives, so its first job is to buy information. → Spend the early tests on finding where the risk is.
+
 ## What good looks like
 
 Each test exists because a specific failure would matter, and the suite fails when the behaviour it

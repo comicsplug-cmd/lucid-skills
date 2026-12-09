@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**An ADR records forces, not code.** Its value is what was true at the time and what the alternatives cost; a record that restates the implementation is noise. → Capture context, decision, consequences and the options that lost.
+
+**A decision that cannot be dated cannot be judged.** Its reasoning is valid only against the constraints that existed when it was made. → Number and date each record and keep the text immutable.
+
+**Reversal is a new decision, not an edit.** Rewriting the old record destroys the evidence of what the team once believed and why. → Supersede with a new entry and change only the old record's status.
+
+**A record of obvious choices crowds out the ones that matter.** If every commit gets one, the surprising and hard-to-reverse decisions become invisible in the pile. → Record only choices that are costly to reverse, surprising to a newcomer, or likely to be re-argued.
+
+**A status word with many meanings stops carrying information.** When every record says accepted, the vocabulary no longer tells a reader what is current. → Keep a small vocabulary including superseded-by and a revisit condition.
+
 ## What good looks like
 
 Every significant decision has a short dated record: the forces at the time, the choice, and what it cost.

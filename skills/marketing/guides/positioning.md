@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**Positioning is decided by the alternatives, not the product.** Customers compare you with what they already do, so a feature only matters relative to that comparison. → Identify the real alternatives before naming attributes.
+
+**"Do nothing" is a competitor that wins by default.** A buyer who sees no cost in the status quo never enters the decision, and most enterprise deals are lost to no decision. → Position against the status quo, not only against companies.
+
+**A category is a frame you choose, not a fact you find.** The same product looks different under different labels, so choosing the frame first hides the attribute that makes it distinct. → Choose the category last, after the value is known.
+
+**The five decisions are dependent.** Each component is forced by the previous one, so answering them independently produces five plausible statements that do not fit together. → Write the argument connecting them rather than filling blanks.
+
 ## What good looks like
 
 Five decisions made in order, each forced by the previous one: what customers would do without you,

@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2028-12-06
 ---
 
+## Principles
+
+**UNKNOWN is a state of the evidence, not of the decision.** Reporting it answers the research question while leaving the operational one open. → Say what would close the gap and what happens meanwhile.
+
+**Four states collapse into one confident register under pressure.** Verified, inferred, assumed, and unknown look identical in prose unless they are named. → Label each claim with the state it is in.
+
+**When the decision cannot wait, the useful output is a range with costs.** A bare UNKNOWN gives the decision-maker nothing to act on; the cost of being wrong at each end does. → Give the range and its failure direction.
+
 ## What good looks like
 
 The answer states what is known, what is not, and what would settle it — in that order. A reader can

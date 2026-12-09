@@ -10,6 +10,14 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A charter is a bet about where the risk is.** It focuses attention and also blinds it to everything outside the sentence. → Record what the session did not look at as well as what it found.
+
+**The output of exploration is knowledge, not a verdict.** Bugs, questions, and the tests that should have existed are durable; a "passed" is not. → Turn each finding into a regression test or the next charter.
+
+**In an unfamiliar area the charter encodes the tester's guess.** The session then confirms exactly what it assumed, so the first pass has to stay open. → Explore without a charter before writing one.
+
 ## What good looks like
 
 Time is aimed at a specific risk, bounded, and recorded. The session produces findings — bugs, questions, and the automated tests that should have existed — rather than a pass or fail.

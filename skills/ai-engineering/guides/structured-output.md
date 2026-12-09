@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**Constrained decoding guarantees a shape, not a fact.** A required field can hold a plausible wrong value and still satisfy the schema. → Validate business rules after parsing and before the write.
+
+**The schema's guarantee stops at the refusal.** A refusal, a truncation or an API error arrives outside the schema entirely. → Branch on finish reason and refusal before parsing.
+
+**A wide schema spends tokens on every request and invites guesses.** Each optional field is a place the model can produce a confident wrong answer. → Keep the schema small with enums and required properties.
+
+**A JSON-mode promise is syntactic only.** Valid JSON with no shape guarantee is a fallback, not the same contract. → Recognise which dialect is active and validate accordingly.
+
 ## What good looks like
 
 The response is validated against a schema before anything reads it, invalid output is retried with the

@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A value lives where its reader can reach it.** A cookie travels with the request; `localStorage` is invisible to the server, so a value the server needs cannot live there without a round trip. → Choose the store by who reads it rather than by which API is simplest.
+
+**Client storage is evictable.** The browser clears it under pressure and Safari clears after seven days of inactivity, so anything the user would miss needs a request for persistence and a server copy. → Call `persist()` for important data and surface when it was not granted.
+
+**IndexedDB is the only client store with indexes and transactions.** Records, blobs and megabyte-scale data cannot be squeezed into a synchronous string store without serialising on every keystroke. → Use IndexedDB for structured data and `localStorage` only for small key-values.
+
+**A secret on the client is readable by every script on the origin.** An injected dependency can read what your code stored in `localStorage` or IndexedDB, which is why session identifiers belong in `HttpOnly` cookies. → Keep secrets off the client and treat any client-stored value as public.
+
 ## What good looks like
 
 Each value lives where its reader can reach it: cookies for what the server must see, IndexedDB for anything structured or large, Cache API for request/response pairs. Nothing that matters assumes the store will still exist tomorrow.

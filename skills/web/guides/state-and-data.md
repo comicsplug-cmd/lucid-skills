@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**Every value has one owner, visible from where it is read.** A value copied into two stores will disagree eventually, and the component reading the stale one wins the argument in production. → Assign ownership by who needs to read it and derive everything else.
+
+**The URL is the owner of anything a user would share.** A filter held in component state vanishes on reload and cannot be sent to a colleague, so a shareable view that is not in the URL is not shareable. → Put filters, pagination and selected tabs in the URL.
+
+**A server cache is a cache, not a store.** It is keyed by resource and invalidated on mutation; copying it into a global store creates a second truth that no invalidation reaches. → Read from the cache and refetch rather than mirroring it.
+
+**Two owners can both be correct when they hold different facts.** A server cache holds the confirmed record and a form draft holds unconfirmed intent; reconciling them is the feature rather than a duplication bug. → Name each owner's fact and define the moment one supersedes the other.
+
 ## What good looks like
 
 Every value has exactly one owner, and that ownership is visible from where it is read. No value is

@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Fidelity is chosen by the question, not by the deadline.** Paper answers information order and a clickable mock answers navigation and labels, and neither contains timing, weight or gesture. → Build to the coarsest fidelity that can fail on the assumption you are testing.
+
+**A prototype that demonstrates every screen answers nothing precisely.** Showing the whole design spreads attention across choices and takes weeks, while the risk usually lives in one interaction. → Name the riskiest assumption and make the smallest thing that could disprove it.
+
+**Lorem ipsum hides the content problems it was meant to replace.** Most usability problems are content problems, and placeholder text removes exactly the labels and empty states that would reveal them. → Use real content in the test.
+
+**A prototype promoted to production carries its shortcuts forward.** Those shortcuts were acceptable because it was disposable; once shipped, nobody revisits them. → Discard it once the answer exists, or treat it as production code with a review.
+
 ## What good looks like
 
 Fidelity is chosen to answer one question, the prototype is tested with real content, and it is discarded once the answer exists. Nobody mistakes the prototype for the product.

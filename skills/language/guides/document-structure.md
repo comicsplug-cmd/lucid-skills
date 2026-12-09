@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A reader enters at the point of their question, not at the top.** Most reading is a search for an answer, so a section's position is part of what it says. → Order by the reader's question sequence and put the answer before the evidence.
+
+**The outline is the document most readers actually see.** Headings and first sentences are sampled rather than read in full, so a list of them that does not argue fails the document. → Reverse-outline the draft; make headings claims rather than topic labels.
+
+**Discovery order is not explanation order.** How you found the answer is chronological and personal; how someone needs it is question-shaped. → Cut the opening arrival paragraph and move method to an appendix.
+
+**Length is read as importance.** A two-hundred-word section between two nine-hundred-word ones announces itself as an afterthought regardless of its content. → Keep sections proportional to their claim.
+
+**A lookup shape and an argument shape are different objects.** Reference is entered at random and ordered by the product; a memo is ordered by its conclusion because the reader stops early. → Choose the shape the reader needs — claim-first for a memo, product-ordered for reference.
+
 ## What good looks like
 
 The document answers the reader's questions in the order they ask them. The headings and first sentences, read alone, still make the argument — which is how most readers will read it.

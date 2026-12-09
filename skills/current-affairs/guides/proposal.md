@@ -10,6 +10,14 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**The checker and the owner hold different kinds of authority.** One knows what is true, the other what the guide says and does. → Send evidence and a replacement sentence, not an edited guide.
+
+**A proposal that says "update the version" hands the work back.** The owner must redo the reading that produced the finding. → Quote the old text and the exact new text.
+
+**A correction that contradicts the cited standard is an argument with the source.** The guide was faithfully reporting something that has itself changed. → Address the source's status in the evidence, not the guide's wording.
+
 ## What good looks like
 
 One proposal per finding, containing the old text, the new text, the evidence, and the verification

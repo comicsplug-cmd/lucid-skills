@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A translation is a new utterance in a new market, not a recoding of the source.** Idioms and formality do not survive word-for-word, so the intent has to travel separately. → Brief the translator on meaning and market, not just the file.
+
+**The source sets the ceiling of the translation.** Fragmented strings and stacked noun phrases fix the target's word order before the translator sees them. → Write short, whole strings with placeholders.
+
+**Length is a design input, not a translation problem.** German runs about a third longer and Chinese shorter, so a layout built on English width fails in the target. → Test the layout with the longest language and budget for expansion.
+
+**Formality belongs to the market, not to the source.** German business copy is more formal and Japanese politeness changes the whole sentence. → State the register per market.
+
+**A distinction absent in the target has to be decided.** Where no equivalent category exists, the translator either invents a term or imports the source word, and both are visible to the reader. → Set the term in a glossary before translation and review it with a native speaker.
+
 ## What good looks like
 
 The translated page reads as though it was written in that language for that audience. Idioms are replaced rather than translated, formality matches the market's expectation, and the layout survives the change in length.

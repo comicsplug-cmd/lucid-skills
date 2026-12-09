@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A pool without a stage has no message.** A year of all visitors puts someone who browsed and someone who abandoned checkout in the same ad, so neither gets the argument they need. → Define pools by recency and intent.
+
+**A converter in the pool is spend against a decision already made.** The purchase happened, so further impressions can only annoy or confuse. → Exclude converters on the day they convert.
+
+**The first impressions do the work; the rest buy patience.** Marginal return falls with frequency, so an uncapped pool spends the budget repeating the message to people who already declined. → Cap frequency and check the marginal return.
+
+**Saturation appears before ROAS does.** Frequency rises and click-through falls while conversions hold flat, so the signal is available earlier than the revenue number. → Watch frequency as the leading indicator.
+
 ## What good looks like
 
 Audiences are small, recent and defined by intent. Anyone who converts leaves the pool immediately. Frequency is capped per person per week, and the message matches the stage that put them in the pool.

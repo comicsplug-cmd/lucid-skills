@@ -10,6 +10,28 @@ verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
 
+## Principles
+
+**A composable is skipped only when Compose can prove its inputs are unchanged.** An unstable parameter
+removes that proof, so everything taking it recomposes. → Make parameters stable and mark collections
+honestly, so skippability is a property of the types rather than a hope.
+
+**A list key is a row's identity, not its position.** Inserting at the top changes the position of every
+row below; a stable key keeps their identities. → Key items by a stable id so only the changed rows
+recompose.
+
+**A lambda is part of the input, not a wrapper around it.** A stable composable taking a lambda that
+captures a changing value still recomposes, because the lambda's identity changes with the capture. →
+Capture the minimum in the lambda or defer the read so invalidation stays in the smallest scope.
+
+**A frame miss is a measurement, not a hunch.** Recomposition counts show which composable ran; a trace
+shows whether it landed on the frame budget. → Measure before and after, and leave the first frame alone
+— startup is class loading and first composition.
+
+**A value read during composition invalidates composition.** An animated value read in a composable
+recomposes every frame; read in `graphicsLayer` it only redraws. → Read fast-changing values in the phase
+that uses them, so the draw phase absorbs the change.
+
 ## What good looks like
 
 Composables take stable parameters, so Compose can skip them when their inputs are unchanged. Jank is

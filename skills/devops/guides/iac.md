@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**State is the system's memory of what exists.** A local copy that is lost leaves the tool unable to know whether a resource is managed or foreign. → Keep state remote and locked, with one state per environment and blast radius.
+
+**The diff describes the code; the plan describes the provider.** A one-line version change can mean a replacement, and only the plan says so. → Review the plan and read the replacement lines before approving.
+
+**For a stateful resource, replacement is data loss with a confirmation prompt.** The plan reads like a version bump while the provider tears down the database. → Import existing resources and treat every replacement of state as an outage.
+
+**A module wrapping a whole environment cannot be reasoned about.** It has no testable boundary and no safe reuse. → Keep modules small and versioned and pin provider versions.
+
+**An apply from a laptop is how drift begins.** It uses whatever state and credentials that laptop happens to have. → Run plan on every pull request and apply only from the pipeline against the same state.
+
 ## What good looks like
 
 Every resource exists because a commit says so. State is remote and locked, plans are reviewed before they are applied, and applying happens in a pipeline rather than on a laptop.

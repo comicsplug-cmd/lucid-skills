@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**The reader arrives with a promise already in their head.** The ad or link set an expectation; a page that echoes it confirms the reader is in the right place, and one that does not starts a new argument from scratch. → Repeat the incoming promise in the headline before adding anything.
+
+**Cold traffic has no frame to inherit.** Without the ad's context, the page must first establish what the claim is about before it can argue for it. → Earn the frame on the page when the visitor did not bring it.
+
+**Proof placed late is read only by the already convinced.** Skepticism peaks at the claim, so evidence belongs immediately after it, not in a footer. → Order the page claim, proof, action.
+
+**Every exit is a competing answer.** Navigation gives the reader somewhere else to take the question the page has not yet settled. → Strip the navigation and keep one action.
+
 ## What good looks like
 
 The headline repeats the promise from the ad or link that brought the reader, the page proves the claim

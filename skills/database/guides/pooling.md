@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A connection is a scarce server process, not a client convenience.** Each backend consumes memory and contends for shared structures, so raising `max_connections` degrades every query. → Bound the total connections across every service.
+
+**Pool size follows from work, not from safety margins.** Little's law — throughput times hold time — gives the connections actually needed; a large pool is a queue that hides the bottleneck. → Size from measured throughput and database time.
+
+**The sum of pools is the number the server sees.** Ten pods at twenty connections consume a two-hundred-connection budget before any traffic arrives. → Add pods, workers, migrations and an operator into one budget.
+
+**Held time matters more than checked-out time.** A connection idle in a transaction pins a snapshot and blocks vacuum for everyone else. → Time out idle transactions and release connections around slow external calls.
+
+**Serverless breaks the assumption of a long-lived process.** Each invocation arrives with its own connection and no per-process pool survives to the next. → Put a shared pooler in front and treat its size as the real concurrency limit.
+
 ## What good looks like
 
 Pool size follows from measured throughput and hold time, and the total across every service and replica stays below `max_connections` with room for migrations and operators. Waits are measured, not guessed at.

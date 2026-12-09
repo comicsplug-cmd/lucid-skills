@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
 
+## Principles
+
+**The optimiser buys exactly the event you send it.** A page view passed off as a conversion produces cheap page views and no revenue, because the algorithm has no other objective to serve. → Fix the signal before choosing the strategy.
+
+**A target is a prediction, not a wish.** A number derived from a desired margin is not reachable from the observed auction, so the system spends the budget failing to meet it. → Set the target from observed CPA or ROAS and move in steps.
+
+**Every change restarts the learning window.** Changing bid, budget and audience together destroys the signal that would tell you which one worked. → Bundle changes, then leave the campaign alone for the stated window.
+
+**A full-spend miss is a different disease from an inefficient campaign.** A capped campaign has already spent its ceiling, so asking the bid to work harder asks it to win the same auction for less. → Diagnose reach and budget before touching the bid.
+
 ## What good looks like
 
 The bid strategy matches a conversion the business can actually measure, the target is set from

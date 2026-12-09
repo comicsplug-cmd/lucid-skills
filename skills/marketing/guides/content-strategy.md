@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Authority is depth in a subject, not a count of posts.** Ten pieces covering a topic completely support each other with links and vocabulary; sixty shallow ones compete with each other. → Own a small set of topics properly.
+
+**A calendar built from search volume assumes the demand is already querying.** In a new category the questions live in conversations, so keyword data can only find demand that exists elsewhere already. → Collect the questions from sales calls and tickets first.
+
+**A piece with no distribution is a private document.** Publishing and being read are different acts, and a calendar fills with the first without the second. → Plan distribution with the piece, not after it.
+
+**Content decays while the calendar only adds.** Prices, versions and competitors move, so a library that never refreshes is slowly becoming wrong. → Give each piece a refresh date and prune what fails.
+
 ## What good looks like
 
 There is a short list of topics the brand intends to own, each tied to a question a buyer actually asks. The calendar serves that list, every piece has an owner and a format, and old pieces are refreshed rather than abandoned.

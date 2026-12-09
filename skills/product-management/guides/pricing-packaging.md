@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Price discovered after launch is a redesign with an apology.** Once the feature set is frozen and the market has seen the price, correcting a wrong estimate means changing both and explaining why. → Measure willingness to pay before the roadmap is fixed.
+
+**The value metric should grow as the customer succeeds.** A unit that stays flat while the customer gets more benefit caps your revenue below the value you create; a unit they cannot predict makes every invoice a dispute. → Choose the metric that tracks benefit and remains budgetable.
+
+**A tier describes a customer, not a feature count.** Features differentiate tiers but do not say who each is for, so buyers cannot self-select and the ladder becomes a menu of arbitrary limits. → Name the customer for each tier and let features be the evidence.
+
+**Where value has no unit, the budget line does the metering.** Risk removed, compliance and brand deliver no countable quantity to charge against, but the buyer still has an allocated amount and a reason to spend it. → Package to the budget and the obligation instead of inventing a usage metric nobody can predict.
+
 ## What good looks like
 
 Willingness to pay was measured with target buyers before the feature set was frozen. The packaging follows a value metric that grows with the customer's benefit, and each tier has a nameable customer.

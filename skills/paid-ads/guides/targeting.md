@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
 
+## Principles
+
+**Targeting is a hypothesis until buyers prove it.** A persona document describes who you imagined, not who converted, so it is a guess with the authority of a spec. → Justify the audience from the people who actually bought.
+
+**The optimiser needs room to find the signal.** Over-constraining the audience removes the variation it uses to learn who acts. → Start broad with automated placements before narrowing.
+
+**An audience with no seed has nothing to expand from.** A new account has no conversions, so a lookalike or broad strategy learns from an empty signal. → Spend the first budget buying the seed audience.
+
+**Exclusions protect the meaning of the result.** Existing customers and recent converters appear as conversions the campaign did not create, flattering the channel. → Exclude them deliberately.
+
 ## What good looks like
 
 Audience definition follows the economics of the offer, not a guess about who the buyer looks like.

@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**The client writes the first sentence for you.** It concatenates subject and preview into one line, so the two are read as a single promise regardless of how they were drafted. → Compose them as one sentence and check the join before sending.
+
+**The ask has to survive the queue.** Email is read on a phone between other tasks, where attention lasts a few seconds and scrolling is rare. → Put the reason and the ask in the first two lines.
+
+**A link is a vote.** Every link competes for the same click, and several equally weighted links turn a decision into one the reader postpones. → Give one link primacy and put the rest in text at the bottom.
+
+**The message's job decides its voice.** A receipt that reads like a campaign gets filtered or reported as fraud, because the reader's frame for it is transactional. → Match the register to the message's purpose; status first where the mail is not marketing.
+
 ## What good looks like
 
 The subject and preview text together make a complete promise, the body delivers it in under 150 words,

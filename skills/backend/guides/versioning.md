@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A client you cannot see is a client you cannot migrate.** There is no forced upgrade for a binary already installed on a phone. → Keep the old contract serving until its traffic actually reaches zero, and watch that traffic.
+
+**Compatibility is decided by the change, not by the diff.** Adding an optional field is safe; making it required is breaking even though the schema looks additive. → Classify the change by what it does to an existing caller before choosing a version.
+
+**A deprecation without an end date schedules nothing.** Clients can plan a migration only if they know when the old contract stops. → Pair `Deprecation` with `Sunset` and a `successor-version` link.
+
+**A changelog behind a blog post is invisible to the client that needs it.** The developer debugging a failure looks at the version root. → Publish the change where the contract is advertised.
+
 ## What good looks like
 
 A client built a year ago still works, and one that reads your `Deprecation` and `Sunset` headers knows

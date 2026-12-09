@@ -36,7 +36,12 @@ ROOT = Path(__file__).resolve().parents[2]
 # its own skills/, an installed CLI scans the skills directory.
 SKILLS = Path(os.environ.get("LUCID_SKILLS_DIR", ROOT / "skills"))
 DB = Path(os.environ.get("LUCID_DB", ROOT / "index" / "lucid.db"))
-BUDGET = 700  # tokens per guide, enforced by `check`
+# v3 adds a `## Principles` section to every component guide: the reason the rules hold, stated
+# before the rules themselves. The v2 guides already sat at the 700t ceiling (median 645, max 700),
+# so the budget had to move with the structure. 1000t leaves room for 3-5 principles without
+# letting the guide grow into a manual. 1100 covers the longest v2 guide (700t) plus one
+# full principles layer (~310t) with a little headroom.
+BUDGET = 1100  # tokens per guide, enforced by `check`
 
 # chars/4.3 is the repository's long-standing estimate. tiktoken is used when
 # present so the budget is measured rather than assumed.
@@ -657,6 +662,8 @@ def check() -> int:
     required = ("id", "summary", "load_when", "component", "verified", "recheck_by")
     checked = 0
     no_bend = 0
+    no_principles = 0
+    thin_principles = 0
 
     # The declared territory, read before the guides so a filing can be checked
     # against it in one pass.
@@ -695,6 +702,16 @@ def check() -> int:
             errors.append(f"{where}: {tokens}t exceeds budget {BUDGET}t")
         if "## How to" not in body:
             errors.append(f"{where}: no '## How to' section")
+        # v3: principles are the leading edge of a component. They must be a
+        # section, and there must be enough of them to explain the rules that
+        # follow — one or two leaves most of the guide unaccounted for.
+        pm = re.search(r"## Principles\n(.*?)(?=\n## |\Z)", body, re.S)
+        if not pm:
+            no_principles += 1
+        else:
+            n = len(re.findall(r"^\*\*[^*]+\*\*", pm.group(1), re.M))
+            if n < 3:
+                thin_principles += 1
         if "## Variations" not in body:
             errors.append(f"{where}: no '## Variations' section (guidance must say where it stops applying)")
         # A bend is the claim that the guide, or the standard behind it, is wrong for this case. That
@@ -774,6 +791,12 @@ def check() -> int:
     if no_bend:
         warnings.append(f"{no_bend} of {checked} guides have no bends_when — the guide does not say "
                         f"where it stops being true; **Guide with no bend** in Checks/Integrity.base")
+    if no_principles:
+        warnings.append(f"{no_principles} of {checked} guides have no '## Principles' — the component "
+                        f"states what good looks like without explaining why")
+    if thin_principles:
+        warnings.append(f"{thin_principles} guides have fewer than 3 principles — the rules are not "
+                        f"accounted for by their reasons")
 
     for w in warnings:
         print(f"warn  {w}")

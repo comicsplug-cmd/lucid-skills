@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**Most readers stop at the headline.** Attention is a budget spent once, and the headline is where it is spent; a claim placed in the second paragraph is a claim most readers never meet. → Put the load-bearing claim in the headline, not in the setup.
+
+**Specificity is what makes a claim believable.** A number, a timeframe or a named audience can be checked against the reader's situation, while an adjective cannot be checked at all. → Carry a checkable detail in the headline itself.
+
+**A headline is a contract with the page.** It buys a click by promising something, and the bounce is the reader collecting on a promise the page does not keep. → Make the page deliver the headline's claim in its first screen.
+
+**A headline for everyone is untestable.** Without a named reader there is no audience to disagree with the claim, so it cannot fail and cannot be improved. → Name the audience in the headline so the claim can be judged.
+
 ## What good looks like
 
 The headline alone tells a reader what they get and why it is for them. A specific number, a named

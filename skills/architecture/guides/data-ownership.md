@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**Two writers to a fact produce two truths.** Their updates race and the last one silently overwrites the other's contribution. → Assign one writer per entity and route every other access through its API or events.
+
+**A copy without a stated lag is a second source of truth.** Consumers cannot tell whether they are reading current data or an old projection, so every disagreement becomes an argument. → Publish the staleness bound beside every replica and projection.
+
+**A join across service databases couples their schemas more tightly than an API.** It makes an internal column rename a cross-team incident. → Cross boundaries through contracts or event-carried state rather than joins.
+
+**A derived total recomputed by two writers converges on two answers.** Neither copy is wrong locally, but the business has no single number. → Keep aggregate maintenance with the owner of its inputs and let readers consume the result.
+
+**Copies drift even when every step succeeds.** A dropped event, a replay or a partial failure leaves a projection quietly wrong. → Run periodic reconciliation against the owner and treat it as part of the system.
+
 ## What good looks like
 
 Each fact has exactly one writer, and every other component reads it through a contract or through a copy

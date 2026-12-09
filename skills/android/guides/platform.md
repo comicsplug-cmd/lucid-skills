@@ -10,6 +10,28 @@ verified: 2026-12-07
 recheck_by: 2027-03-07
 ---
 
+## Principles
+
+**The target number is a compatibility switch, not a label.** The platform reads it to decide which
+behaviour changes to enable, so identical code runs differently at a different level. → Treat a target
+bump as a behaviour release and test the paths the new level changes.
+
+**A bump discovered at the deadline is a release with no test pass.** Finding a background restriction
+in the week Play blocks the upload leaves no room to fix the flows it breaks. → Raise targetSdk early in
+a cycle and give the behaviour changes their own test pass.
+
+**Two thresholds govern two different outcomes.** New apps and updates must target one level, while
+existing apps need a lower level to remain visible — dropping below it costs installs without a crash.
+→ Track both requirements and read install numbers as a signal of the visibility rule.
+
+**minSdk and targetSdk answer opposite questions.** One decides which devices can install the app, the
+other decides how it behaves on them. → Raise the target without dropping the floor: test on the newest
+platform while keeping the oldest supported.
+
+**A change behind an unset flag never fires.** Moving the level does not alter behaviour the flag still
+gates, so the app can pass the store check and still run the old path. → Read the behaviour changes
+between your two levels and check the flag that controls each one.
+
 ## What good looks like
 
 `targetSdk` is raised on a schedule rather than when Play blocks the upload, and the release notes list

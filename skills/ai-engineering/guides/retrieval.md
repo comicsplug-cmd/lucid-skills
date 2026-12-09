@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**A passage the retriever never returned cannot be used.** Prompting cannot reason about text outside the window, so an answerless failure that looks like missing context is a retrieval failure. → Measure recall@k before tuning anything downstream.
+
+**Embeddings match paraphrase, not identifiers.** Error codes and function names are exact tokens, and they are common in technical questions. → Run a lexical retriever alongside the vector one.
+
+**Recall and precision are different stages.** The first stage casts a wide net; asking it to be precise too fills the window with near-duplicates. → Rerank the shortlist down before the model reads it.
+
+**An index is a derived copy of the source.** Rebuilding it must reproduce the same truth, or the two disagree and nobody knows which is authoritative. → Keep the source text authoritative and the index disposable.
+
 ## What good looks like
 
 Retrieval is measured on its own, and you can say which stage lost the answer: the chunker, the first

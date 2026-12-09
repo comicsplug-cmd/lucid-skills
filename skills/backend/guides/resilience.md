@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A call without a deadline waits for the slowest possible failure.** The network will eventually answer or not, and nothing in the caller bounds which. → Give every hop a timeout and make the budget shrink inward.
+
+**Retries multiply across layers.** A client, gateway and service each retrying three times turn one request into twenty-seven. → Retry at one layer and make the operation safe to repeat.
+
+**Synchronised retries arrive as a wave.** Clients that failed together back off by the same schedule and hit the recovering service at once. → Add jitter so the retries spread out.
+
+**Backoff assumes the outage ends soon.** A dependency down for an hour turns every retry into amplified load with no prospect of success. → Add a breaker that fails fast and probes, separate from the retry policy.
+
 ## What good looks like
 
 Every network call has a deadline, retries happen only where they are safe, and a slow dependency sheds

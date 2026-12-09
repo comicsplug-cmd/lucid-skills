@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
 
+## Principles
+
+**A model that distributes credit cannot measure a counterfactual.** Every attribution rule allocates the same observed conversions among the touches that were seen; the conversions that would have happened without a channel are absent from the data. → Keep the allocation view for bookkeeping and answer causal questions with a withheld slice.
+
+**Two models are two assumptions over one dataset.** Last-click and data-driven read the same touches, so their agreement or disagreement says nothing about which is right. → State the model beside the number and settle causal disputes with an experiment rather than a model comparison.
+
+**Late touchpoints collect credit for demand they did not create.** Retargeting and brand search arrive at the end of a journey, so any position-based rule over-credits them by construction. → Read their attributed lift as a property of the rule and value them on incremental outcomes.
+
+**A window is part of the measurement, not its framing.** Seven days and twelve months observe different sets of touches, so one campaign has two numbers that are both correct. → Publish the window with the ROAS and choose it from the decision's time horizon.
+
+**Unobserved behaviour leaves a gap that looks like a result.** Consent gaps and cross-device splits remove touches, and the model reallocates their credit to what remains visible. → Report coverage alongside the estimate and treat missing consent as missing data.
+
 ## What good looks like
 
 An attributed view for bookkeeping and an incremental view for decisions, reported separately with their

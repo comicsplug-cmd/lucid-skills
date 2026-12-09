@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A constraint is the only rule that survives every writer.** Application code, migration scripts and console sessions all bypass a rule kept in one application. → Put the invariant in the table where it can be enforced.
+
+**A missing foreign key becomes a cleanup job.** The database accepts the orphan now and a script has to find it later. → Declare the relation with an explicit delete action at design time.
+
+**A type that admits the wrong value is a bug deferred.** `float` accepts a price and `timestamp` accepts a moment with no zone, so the error appears in a report months later. → Choose types that cannot hold the wrong value.
+
+**Nullability is a decision about meaning.** A column that is "never actually null" has a rule living in application code. → Mark it `NOT NULL` unless null is a distinct state.
+
+**An invariant spanning tables has no single constraint to live in.** This is the point where the database cannot carry the rule and the application becomes the enforcement. → Name that boundary and put the cross-table check in one place, with a test.
+
 ## What good looks like
 
 The database rejects bad data on its own. A second application, a migration script, or a console session

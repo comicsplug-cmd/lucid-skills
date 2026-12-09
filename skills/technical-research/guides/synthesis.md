@@ -10,6 +10,14 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**Silence is a finding.** A question none of the sources addresses differs from one they all answer the same way. → Report the gap explicitly.
+
+**A disagreement resolved by averaging is a fabrication with a number attached.** "Around 15s" hides the reason the sources differ. → Name the disagreement and keep the citation beside each claim.
+
+**Agreement across different populations is verbal, not evidential.** Pooling them answers a question neither study asked. → Keep the populations separate and say whose answer it is.
+
 ## What good looks like
 
 The answer states what the sources agree on, where they disagree and why, and what none of them addresses. Every claim sits next to the source that supports it, and inference is marked as inference.

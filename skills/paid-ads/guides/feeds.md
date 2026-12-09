@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**The feed is a projection of the catalogue, not a document.** A hand-maintained copy drifts from the product data within days, and the drift first appears as a wrong price in front of a customer. → Generate the feed from the same source as the page.
+
+**The title is the query surface.** In shopping it is the largest free ranking input, so an internal SKU description gives the matcher nothing to work with. → Write the title as the words a buyer would search.
+
+**A rule that repairs every title is a symptom, not a fix.** It hides missing attributes in the source that also feeds the product page. → Fix the data upstream and use rules only to transform.
+
+**A missing identifier fails before any bid matters.** Matching and reach are decided by attributes, so optimisation cannot recover a product the system cannot place. → Fill required attributes before tuning the campaign.
+
 ## What good looks like
 
 The feed is generated from the same source as the product page, every required attribute is populated, and a disapproval is traced to the attribute that caused it rather than to a guess.

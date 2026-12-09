@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
 
+## Principles
+
+**A metric derived from no decision measures nothing that will be used.** An event added without a question becomes a dashboard nobody opens, and its maintenance outlives the curiosity that prompted it. → Start each row with the decision it would change and drop rows with none.
+
+**A metric's four parts are the definition.** Numerator, denominator, window and exclusions each produce a different number, so a name alone leaves four meetings free to disagree. → Write the four in words before any code or event exists.
+
+**A target agreed after launch cannot tell you whether you succeeded.** A target chosen once the result is visible is fitted to the result and carries no information. → Agree targets before launch and record the baseline and the date it was measured.
+
+**Every collected field is a liability with a retention cost.** Personal data in an event property stays in logs and exports after the question that justified it is answered. → Write exclusions into the plan alongside inclusions and treat consent state as part of the metric.
+
+**Measurement rots when the product changes.** A plan with no owner becomes a description of the product at the date it was written. → Assign an owner and a review date, and connect leading behaviour to closed outcomes on long cycles.
+
 ## What good looks like
 
 A short document mapping each business question to a metric, each metric to the events that produce it,

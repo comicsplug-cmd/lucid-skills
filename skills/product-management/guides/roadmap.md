@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Precision is a promise whether or not you meant it.** A date on a horizon item is read as a commitment by whoever needs it to close a deal, and the team that did not choose it still owns the credibility when it slips. → Give each horizon its own precision and say which dates are promises.
+
+**A commitment made before shaping is a guess with a date.** Without appetite, rabbit holes and no-gos, there is no evidence the item fits the time assigned to it. → Shape the next term before moving it into the committed one.
+
+**An outcome survives a change of solution; a feature does not.** "Build a wizard" is falsified the moment the wizard is replaced, while "reduce time to first invoice" still describes the job. → Write each item as the behaviour it exists to change.
+
+**A roadmap with no exclusions says nothing about capacity.** Everything appears possible, so every new request can be added without a trade being named and the plan stops being a constraint. → Publish what is not being done and why alongside what is.
+
 ## What good looks like
 
 The roadmap has three horizons with different precision: a committed near term, a shaped next term, and a direction beyond that. Every item names the outcome it serves, and changing the plan is a normal event with a stated reason.

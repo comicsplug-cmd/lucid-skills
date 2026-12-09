@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**Readers arrive with a task, not an org chart.** They search for "deploy this", not for the team that owns deployment, so a nav mirroring the repository makes them translate your structure into their goal first. → Name pages after the goal, verb first, and organise by task.
+
+**The first five minutes are the only path most readers take.** A quickstart that requires two other pages first asks the reader to discover the doc set before they can use the product. → Make one path install, configure minimally and prove it works, with everything else reachable from its end.
+
+**A search result is a page's title and one heading.** Most readers never see the navigation, so the structure they experience is the heading outline of the page they landed on; a breadcrumb is the only evidence other pages exist. → Make each page's headings self-explanatory and keep one canonical page per topic.
+
+**A visible archive of stale pages is a search result that lies.** Old pages keep ranking and keep being trusted after the feature is gone, whereas a deleted page becomes a 404 that someone can fix. → Delete removed pages in the same release rather than moving them to an archive.
+
 ## What good looks like
 
 A reader with a goal reaches the page for it in two clicks, and a reader with no goal has one obvious path

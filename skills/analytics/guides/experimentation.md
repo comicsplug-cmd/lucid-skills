@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A test with no failure condition cannot fail.** "Does this work better" ends with a ship decision whatever the result, because there was no threshold to cross. → Write the change, metric, direction and minimum effect before the first visitor is exposed.
+
+**A test sized for a large effect reads noise as a finding.** A three-percent minimum effect has little power against a half-percent truth, so a significant-looking result is mostly variance. → Size from the smallest effect worth acting on and report the interval rather than the point estimate.
+
+**The randomisation unit must match the intervention.** Network or social effects leak between users assigned to different arms, so user-level splitting understates the variance. → Choose user, session or cluster from how the change propagates.
+
+**Repeated looks inflate false positives.** Checking a fixed-horizon test daily and stopping on significance turns a five-percent error rate into something far larger. → Fix the peeking policy before launch and use a sequential design when daily looks are required.
+
+**A metric with no stopping rule is decoration.** Guardrails that are measured but not wired to a decision cannot stop a harmful variant. → Attach each guardrail to a threshold that halts the test and record the decision including no change.
+
 ## What good looks like
 
 The hypothesis names a change, a metric and a direction. Sample size comes from the smallest effect worth acting on. The decision rule — including what counts as no result — is written down before the first visitor is exposed.

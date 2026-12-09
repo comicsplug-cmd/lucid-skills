@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A wrong answer cannot be reproduced from the answer alone.** The output was determined by a prompt, a tool result and a model version that are gone after the call. → Record the inputs with the output so a regression can be replayed.
+
+**The store inherits every promise the prompt made.** A trace is a second copy of what the user said, held under different retention rules. → Redact at write time rather than at read time.
+
+**Cost and latency belong to the step, not the request.** A single total cannot tell which of six calls spent the money. → Attribute every span before aggregating.
+
+**Uniform sampling is blind to the complaint.** A one percent sample of successes and failures is enough for a distribution and useless for the one customer who called. → Keep every failure at full fidelity and sample the successes.
+
 ## What good looks like
 
 Each request produces one trace with a span per model call and per tool call, carrying the model id, token counts, latency and the inputs. A wrong answer can be replayed from the trace without asking the user to reproduce it.

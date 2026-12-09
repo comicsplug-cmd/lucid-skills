@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
 
+## Principles
+
+**A prompt is a contract only while its shape is stable.** Model quality varies between runs; the output structure should not, so it has to be specified outside the prose. → State role, task, constraints and output as separate blocks with a schema.
+
+**Delimiters are what separate instructions from material.** Without a boundary the model cannot tell quoted content from commands. → Fence the context and keep the task outside it.
+
+**An example teaches a boundary, not a rule.** A pile of examples teaches the average of the cases, which blurs the edge the writer cares about. → Give one example per rule that is easy to get wrong.
+
+**A checkable constraint is the only kind that holds.** "Be concise" has no failure condition, so it cannot be obeyed or violated consistently. → Write constraints as tests: at most 120 words, JSON with these fields.
+
+**Position is part of the instruction in a long prompt.** The middle of a long context carries less weight, so a decisive constraint buried there can be overwritten by a later line. → Place the decisive constraint last and test with a hostile input.
+
 ## What good looks like
 
 The prompt states who is acting, what to produce, what constrains it, and what the output looks like.

@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Bytes should not pass through the process that authorises them.** Proxying a large upload consumes a connection and the application's memory for work that storage does better. → Issue a scoped URL and let the client transfer directly to storage.
+
+**A limit enforced after transfer has already been paid for.** Bandwidth and memory are spent before application code sees the first byte. → Put size and type constraints in the signed policy so storage refuses the transfer at the door.
+
+**A declared content type is a claim from the uploader.** The header describes what the client says it sent, not what it sent. → Verify by magic bytes and checksum at confirmation, when the bytes exist.
+
+**A signature is only a control where the storage is private.** On a public bucket the object is reachable by its key whether or not the URL was signed. → Classify the bucket before treating the URL as authorisation.
+
 ## What good looks like
 
 The API issues a short-lived signed URL and the client transfers directly to storage. The application server never holds the bytes. Limits are enforced before the transfer starts, and a failed upload can resume rather than restart.

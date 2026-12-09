@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**Adding pagination later is a breaking change.** A client receiving 75 items starts receiving 50 with no code to advance. → Bound every collection from the first release.
+
+**A cursor is a position in an ordering, not an offset.** An offset skips rows inserted while the client was reading, so the pages drift. → Encode the last sort key in the token and seek from it.
+
+**An ordering with ties is not a position.** `ORDER BY created_at` leaves rows sharing a timestamp in an arbitrary order that can change between queries. → Add a unique column to the sort and the token.
+
+**Opacity is a boundary, not an encoding.** A client that decodes a base64 token has coupled itself to your storage layout. → Keep the token opaque and make end-of-collection an explicit empty token.
+
 ## What good looks like
 
 Every collection is paginated from the first release, with a documented default page size, a hard

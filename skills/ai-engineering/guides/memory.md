@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A fact survives its context; a turn does not.** "Prefers TypeScript" is still true next month, while "mentioned TypeScript in turn 4" is a transcript that decays. → Store facts with an owner and a lifetime rather than transcripts.
+
+**Forgetting is a schema property, not a cleanup job.** A record that has no deletion path cannot honour a request to be forgotten. → Define the TTL, the update path and the deletion path before the first write.
+
+**The window is not the memory.** Once history outgrows the context, recency is a poor proxy for relevance. → Retrieve by relevance and keep recency as a tiebreaker.
+
+**An access control in the prompt is not an access control.** A sentence asking the model to keep users separate does not change which keys it can read. → Scope by user and workspace in the store key.
+
 ## What good looks like
 
 A new turn carries the facts it needs and not the transcript it does not. Every stored fact has an owner, a lifetime and a way to be corrected or deleted. Nothing about one user can surface in another's turn.

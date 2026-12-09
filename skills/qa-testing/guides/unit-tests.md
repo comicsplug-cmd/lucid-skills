@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A test name is the failure report.** When a test fails, the name should identify the broken rule without opening the file. → Name for the rule rather than the function or a sequence number.
+
+**Determinism is a property of construction, not of repetition.** A clock, a seed, or shared state left implicit makes the result depend on when the test happens to run. → Inject time, seed randomness, and isolate mutable state.
+
+**One assertion per test assumes the requirement is one fact.** A stateful component's requirement is an order — create, then close, then read — and splitting removes the only thing that could fail. → Keep the sequence in one test when the order is the behaviour.
+
 ## What good looks like
 
 A failing test names the behaviour that broke without opening the file, and re-running it gives the same

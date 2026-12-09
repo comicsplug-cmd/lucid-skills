@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A boundary contains a failure; it cannot repair the content.** An error boundary swaps a crashed region for a fallback, but a successful response with a malformed shape renders a broken region that no boundary recognises as failed. → Treat validation as the fallback for data failures.
+
+**The region that can fail alone is the right boundary.** Wrapping the whole app in one catch turns every failure into the same blank screen, while a boundary around one widget lets the rest survive. → Draw boundaries at independently failing regions rather than at the app root.
+
+**Retry is only safe where repeating is safe.** A retried GET with backoff converges; a retried POST without an idempotency key duplicates the write. → Retry only idempotent requests, with a cap and jitter.
+
+**A request without a timeout is a spinner without an end.** The UI cannot distinguish slow from gone if the promise never settles. → Bound every request with a timeout and degrade in a stated order.
+
 ## What good looks like
 
 One failed request costs one region. The rest of the page renders. A retry is bounded, backed off and only applied where repeating is safe. When the network is gone the reader sees the last good content with a plain statement of what is stale.

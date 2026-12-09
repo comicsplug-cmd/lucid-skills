@@ -10,6 +10,28 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A secret in the APK is a published secret.** Anything shipped in resources or `BuildConfig` is
+readable by unzipping the app, whatever the obfuscation. → Generate keys on-device in the Keystore as
+non-exportable, and keep only public identifiers in the binary.
+
+**Pinning is a rotation schedule, not a lock.** Certificates are replaced eventually, and a single pin
+without a backup turns renewal day into an outage. → Pin with a second pin and an expiry, and rehearse
+the rotation.
+
+**A compromised device is evidence, not an authorization decision.** Root detection has false positives
+on custom ROMs and work profiles, and an attacker controls the check itself. → Treat the signal as risk
+input to the backend and keep the decision there.
+
+**Obfuscation changes the cost of reading code, not the right to read it.** R8 renames symbols while the
+app still ships all its logic to the device. → Archive the mapping file for crashes, and keep anything
+that must stay secret off the client.
+
+**An exported activity is a public API.** Its intent extras arrive from any app on the device, with your
+app's permissions attached. → Validate deep links and extras as untrusted input before a loader or a
+privileged action sees them.
+
 ## What good looks like
 
 No secret ships in the APK. Traffic to the API is pinned with a backup pin and a rotation plan. Screens with sensitive data are excluded from screenshots. A compromised device is detected and handled, not trusted and not bricked.

@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Most readers audit the structure instead of reading.** Headings and first lines are read by everyone, while the prose between them is read by a fraction. → Make the argument legible from the outline alone.
+
+**A topic heading is a deleted claim.** "Background" tells a skimmer what to skip without telling them what they missed, so the argument disappears from the outline. → State the claim in the heading.
+
+**A reader who leaves early should still leave with something true.** Long-form is read in decreasing proportions, so the conclusion belongs at the front where it reaches everyone. → Put the conclusion in the first hundred words.
+
+**Uniform density is what makes length feel long.** Sustained explanation has no landmarks; alternating explanation, example and list gives the eye somewhere to land. → Change register every few sections.
+
 ## What good looks like
 
 A reader who reads only the headings and the first line of each section gets the argument. A reader who reads everything gets the detail behind it. The structure carries the piece, so the prose does not have to.

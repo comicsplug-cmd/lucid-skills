@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A page exists for a stated user need.** Content serving none is decoration with a word count, and a page that cannot name its need cannot be judged for length. → Write the need as a sentence and remove anything that does not answer it.
+
+**Reading order follows the user's questions, not the organisation's departments.** The user arrives asking what changed and what it costs, in that order; a departmental order makes them read past the answer. → Order by the questions and use the vocabulary from search logs and support tickets.
+
+**Deleting what does not serve the task assumes the content is discretionary.** A legal or safety clause may exist for an obligation the reader did not ask about, so removing it in the name of clarity removes the thing the page must carry. → Mark mandatory wording and keep it intact while shortening everything around it.
+
+**Empty, error and loading states are content.** They get written by whoever shipped the feature, in a different voice from the page, and are then the states users see most when something goes wrong. → Write them as part of the page and test comprehension on the real task.
+
 ## What good looks like
 
 Every page exists for a stated user need and answers it in the order the user asks. The words are the ones users use, and anything that does not help the task has been removed rather than relocated.

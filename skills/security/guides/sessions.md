@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A session identifier is a bearer credential.** Whoever holds it is the user, so a predictable value or one derived from a user id is a forged identity. → Generate at least 128 bits from a CSPRNG and store only a hash.
+
+**A signed token with no server state cannot be ended.** Its validity is a mathematical fact until expiry, so logging out everywhere has nothing to update. → Decide revocation before issuing the token and keep a record or token version to update.
+
+**Fixation works by keeping an identifier the attacker already knows.** Login that reuses the pre-authentication id lets the attacker ride the victim's session. → Rotate on login and every privilege change.
+
+**An idle-only session lives forever in a background tab.** Activity keeps resetting a clock that was meant to bound exposure. → Expire on both idle and absolute clocks.
+
+**Logout that only clears the cookie leaves the credential valid.** The browser forgets it; the server still accepts it. → Delete the server record and invalidate other sessions on password change.
+
 ## What good looks like
 
 The session identifier is unguessable, scoped, and revocable from the server in one operation. Logging out ends every session the user chose to end, and a privilege change issues a new identifier.

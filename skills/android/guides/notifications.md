@@ -10,6 +10,28 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A channel is a user-owned switch.** Once created, its importance can only be changed by the user, so
+every app sharing one channel loses all its notifications together. → Give each kind of interruption
+its own channel and choose importance once.
+
+**Importance is fixed at creation, not at send time.** The platform records the channel's behaviour the
+first time it exists and the app cannot raise it later. → Decide importance from what the notification
+is for before shipping the channel.
+
+**A permission asked before the value is visible is a denial.** Android 13+ requires the runtime grant,
+and a first-launch prompt carries no reason to say yes. → Ask at the moment the user follows something
+and can see what they would gain.
+
+**A tap promises a destination.** A `PendingIntent` carrying only the launcher opens the app's home, so
+the notification names one thing and delivers another. → Put the item's URI in the intent and give Back
+a stack to return to.
+
+**A progress update replaces the previous one by id.** Reusing one id across conversations collapses
+them; reusing one across progress is what makes it an update. → Choose the id from what the
+notification represents and keep the collapsed title short.
+
 ## What good looks like
 
 Each kind of notification has its own channel, and the user can turn one off without losing the others. Importance matches what the notification is for. Tapping opens the exact item, and the back stack behind it is the one the user expects.

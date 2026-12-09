@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A scale turns spacing into arithmetic.** Values outside a scale cannot be reused or reviewed, so each becomes another decision. → Use one scale in fours for every gap.
+
+**Proximity is the cheapest grouping cue.** A smaller gap inside a group and a larger one between groups says what belongs together without a border. → Make the two jobs different steps on the scale.
+
+**A breakpoint should describe where the content breaks.** Device widths are guesses at that point; a line over seventy-five characters or a row that stops fitting is the observation. → Add breakpoints from content, not from devices.
+
+**Two grids are two sources of truth.** When containers disagree about max width, alignment depends on which one the reader happens to be looking at. → Make one column system authoritative.
+
+**Some content has no breakpoint.** A data table or code block is wider than the viewport at every width, so the grid gives way. → Give those elements their own horizontal scroll instead of shrinking the grid.
+
 ## What good looks like
 
 All spacing comes from one scale, columns align to a grid, and the layout holds at 320px, 768px and

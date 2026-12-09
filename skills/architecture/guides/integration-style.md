@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**The choice follows the caller's need for the answer.** A caller that cannot continue without a result has a synchronous dependency regardless of what the queue is called. → Choose sync when the answer is required now and async when work can reconcile later.
+
+**Availability multiplies along a synchronous chain.** Three services at 99.9 percent give 99.7, and the latencies add, so each hop is a discount on both numbers. → Count the hops and give every call a timeout, bounded retry with jitter and a fallback.
+
+**A consumer that rejects unknown fields turns every producer change into an outage.** Additive schema changes are meant to be safe and strict parsing makes them the opposite. → Version asynchronous schemas and tolerate added fields.
+
+**A shared database is the strongest coupling available.** Two services reading and writing the same tables share a schema and a transaction boundary, so neither can deploy alone. → Couple to a contract and draw the boundary where the transaction ends.
+
+**Mixed orchestration and choreography per workflow hides the owner.** When some steps are commanded and others react, nobody can say who owns the sequence. → Choose one model per workflow from who knows the order.
+
 ## What good looks like
 
 Each boundary is either a synchronous contract with a timeout or an asynchronous message with a versioned schema, and the choice is written down. The two sides deploy independently, and one being down does not stop the other from doing its own work.

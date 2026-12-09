@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2027-03-07
 ---
 
+## Principles
+
+**The gates are ordered.** A page that cannot be reached cannot be helped by improving its quality, so work on the third gate before the first is wasted. → Check crawlable, then indexable, then rankable.
+
+**A crawler follows links, not click handlers.** A `div` with a script is invisible to discovery, so a page can exist and never be found. → Use real `href` links for anything that must be indexed.
+
+**Two canonicals for one topic split the signal.** Duplicates divide the authority that would have gone to one page, so the choice must be unambiguous. → Pick one canonical and make the others agree.
+
+**A threshold passed is a baseline, not a ranking strategy.** Vitals at the 75th percentile remove a penalty but do not make a page worth ranking. → Treat the thresholds as a gate, then spend effort on content and links.
+
 ## What good looks like
 
 Every page that should be indexed is reachable by a link, returns 200, and renders its content without

@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2028-12-06
 ---
 
+## Principles
+
+**A request arrives as a solution because the requester has already designed one.** The feature they name is the answer they found, not the circumstance that made them look; deleting it leaves the real problem standing or shows there was none. → Strip every shippable noun from the sentence and check that it still describes a situation.
+
+**The workaround is the competitor and its cost is the size of the opportunity.** People keep a spreadsheet or a copy-paste because it solves something the product does not; its repetition measures demand better than their stated enthusiasm. → Name what people do today and count what it costs before estimating the market.
+
+**A circumstance segments; a demographic describes.** Two people with the same title want different things in different situations, and two with different titles want the same thing in the same situation. → Write the problem as a person in a situation making progress, not as a persona attribute.
+
+**Latent needs hide inside the workaround's vocabulary.** Where the customer cannot name the problem, the words they do have describe the old solution, so a frame in their words smuggles that solution back in. → Translate the workaround into the progress it was making, then reframe without borrowing its nouns.
+
 ## What good looks like
 
 The problem is stated as a circumstance a specific person is in, with evidence that they are in it,

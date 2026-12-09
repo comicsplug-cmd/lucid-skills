@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A modal is a claim about what a conforming implementation may do.** MUST, SHOULD and MAY differ in the tests they permit, not in emphasis. → Choose the keyword by the test you intend to write.
+
+**A keyword carries strength only where the document declares it.** Uppercase is the signal; with no declaration the word is ordinary prose and each reader supplies their own strength. → State the convention once at the top and keep lowercase distinct from uppercase.
+
+**A requirement without a failure condition is a preference.** "Must be fast" gives a reviewer nothing to reject, so it never gets enforced. → Write the measurable test beside every requirement.
+
+**A SHOULD with no legitimate exception reads as a weak MUST.** Readers learn strength from the exceptions that actually occur, so a phantom exception teaches them to ignore the word. → Reserve SHOULD for cases where you can name a valid reason to skip it.
+
+**A ban creates a vacuum that the reader fills.** They must act, so they will invent a workaround the author never considered. → Pair every prohibition with the alternative that is allowed.
+
 ## What good looks like
 
 Every modal carries its RFC meaning, every MUST has a test that can fail, and the document states its

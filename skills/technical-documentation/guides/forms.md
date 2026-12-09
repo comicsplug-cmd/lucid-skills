@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**The reader's need decides the form, not the subject.** The same API can be taught, looked up, understood or acted on, and those four intents need incompatible shapes; a page with no assigned form becomes explanation by default. → Name the need first and let it fix the structure before writing a line.
+
+**A page that serves two needs serves neither.** A landing page that explains and then lists puts a skimmer and a student on one scroll, and each finds the other's content in the way. → Give a page one form and link the other need rather than appending it.
+
+**A tutorial interrupted by reference stops being a tutorial.** Alternatives, tables and tangents break the single guaranteed path, and the reader can no longer tell which parts are required. → Keep each form's content contiguous and put the other forms behind entry points.
+
+**The opening line is a routing decision.** Readers decide in a paragraph whether to read on, dip or look up; a page that opens with its topic instead of their need gives them nothing to decide with. → State the need and the endpoint in the first sentence.
+
 ## What good looks like
 
 Every page is one of four forms, and its shape tells the reader which within a paragraph — so they know

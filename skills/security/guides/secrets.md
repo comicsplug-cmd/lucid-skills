@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A credential in a URL becomes a public record.** Access logs, proxy traces, browser history and referrers capture the query string. → Put the secret in a header and log the credential id rather than the value.
+
+**Git history is not undone by a later commit.** Removing a file from the repository leaves the old value in every clone and fork. → Treat a committed secret as an incident and rotate it rather than as a lint failure to clean up.
+
+**A credential shared across environments makes them one environment.** A staging key that opens production turns a staging compromise into a production incident. → Scope per service and environment and grant the minimum the workload needs.
+
+**Rotation that needs a deploy will be deferred during an incident.** A single valid credential forces a cutover with no overlap. → Keep two credentials valid at once, cut over, then retire the old one.
+
+**A publishable key is not a secret.** Treating identifiers as secrets adds awkward architecture without reducing exposure. → Separate the secret from the identifier and make rotation routine, with short-lived tokens where the platform supports them.
+
 ## What good looks like
 
 A secret exists in a secret manager or an environment variable, is readable only by the workloads that

@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A replica is a copy at a point in time, not the same database.** Every read from it is a decision about how much staleness is acceptable. → Classify reads by tolerance and route the rest to the primary.
+
+**Read-your-writes is a position, not a duration.** A time window is a guess that fails under load; the write's LSN is the exact thing the replica must have replayed. → Store the LSN with the write and wait for the replica to pass it.
+
+**Lag measured in bytes says nothing about staleness.** Without the write rate, a stalled replica on a quiet system looks healthy. → Measure and alert on replay lag in seconds.
+
+**An untested failover is a plan, not a capability.** The data-loss window and the outage duration are only known by promoting a standby and measuring. → Rehearse failover and record the numbers.
+
+**A replication slot retains WAL for a consumer that may be gone.** The primary keeps everything the slot has not acknowledged until the disk fills. → Monitor slots and drop the abandoned ones.
+
 ## What good looks like
 
 Reads that tolerate lag go to a replica; reads that must see the write go to the primary. Lag is measured in time and alerted on. Failover has been rehearsed, and the data-loss window is a number someone wrote down.

@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
 
+## Principles
+
+**A metric is the last step of a chain that can break anywhere.** An event must fire, carry the expected name and properties, reach the property and survive filters before it becomes a number. → Walk the collection path in order and annotate the chart at the step that failed.
+
+**A stopped pipeline and a true zero draw the same line.** Aggregation cannot distinguish nothing happened from nothing arrived, so the dashboard stays healthy through the outage. → Alert on volume and freshness and keep a change log beside every chart.
+
+**A change in measured behaviour is often a change in measurement.** A release, a tag publish or a consent change moves the number without moving the customer. → Treat a step change as collection until the change log clears it.
+
+**Raw data is the only record that can answer a new question about an old period.** Aggregates preserve the answer to the question they were built for and discard everything else. → Set a retention window before the first investigation needs it.
+
+**A rate divides two numbers that can each be wrong.** A falling conversion rate with a stable numerator is a denominator problem, and a small denominator makes a large swing trivial. → Show counts before percentages and check which side of the ratio moved.
+
 ## What good looks like
 
 Collection is monitored, gaps are visible, and a metric change is checked against a release, a tag

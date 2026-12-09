@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A comment's weight is information the author cannot infer.** Without a label the author guesses, and under uncertainty they guess that everything blocks the merge. → Label the weight in the first word so the comment is actionable without a reply.
+
+**A reason travels; a preference does not.** A stated reason lets the author apply the same judgment to the next case, while a bare preference has to be re-litigated every time. → Explain what would break and offer the change you would accept.
+
+**Reasoning reaches a limit where the disagreement is taste.** No argument settles a preference, so continuing to argue spends trust without changing the outcome. → Name the tiebreaker — an owner, a user outcome, or a decision taken outside the thread.
+
 ## What good looks like
 
 The author can tell from each comment whether it blocks the merge, and what to do about it, without

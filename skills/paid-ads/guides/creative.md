@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
 
+## Principles
+
+**In an auction the creative does the targeting.** The system learns which people respond to a claim, so three synonym variations of one claim give it nothing to separate. → Vary the claim, not the wording.
+
+**A format is part of the message.** A landscape video cropped into a vertical placement loses its hook before the claim arrives, so the medium fails before the creative is judged. → Make a format-native version per placement.
+
+**A click is a promise the page must keep.** The winning ad buys a visit on a specific claim, and a page with a different claim turns that spend into a bounce. → Test the ad and its page as a pair.
+
+**A winner named on day two is noise with a label.** Variants need enough impressions and a full window before the difference between them is real. → Keep losers running long enough to separate them.
+
 ## What good looks like
 
 Several ads that differ in the claim, not the adjectives, plus one format-native version per placement.

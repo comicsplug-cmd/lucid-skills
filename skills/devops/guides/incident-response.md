@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**The cost of declaring early and the cost of declaring late are asymmetric.** Ten minutes on a false alarm is cheap; ten minutes of undeclared customer impact is not. → Declare on suspicion and assign roles before diagnosing.
+
+**The commander who debugs stops holding the whole picture.** Someone must connect the timeline, the mitigation and the communication while others go deep. → Separate the coordinating role from the operating one.
+
+**Recovery and diagnosis compete for the same minutes.** The rollback is usually available before the root cause is known. → Stabilise first with the fastest mitigation and write the cause down afterwards.
+
+**Memory tidies an incident into a story that teaches nothing.** Reconstructed timelines lose the confusing steps that explain why the fix was slow. → Write the timeline with timestamps as it happens and communicate on a fixed cadence even with no news.
+
+**A postmortem without an owned change is a document.** Naming a person produces a lesson about caution rather than a guardrail. → Ask what made the mistake easy and give every action an owner and a date.
+
 ## What good looks like
 
 One person is coordinating, the mitigation is chosen for speed rather than elegance, communication

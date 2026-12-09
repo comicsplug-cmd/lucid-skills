@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**A toolchain in the final image is a permanent attack surface.** Compilers and caches carry CVEs and shells even when the application never uses them. → Build in one stage and copy only the artifact into the runtime stage.
+
+**Layer order decides what a code change invalidates.** Dependencies installed after the source copy are reinstalled on every edit. → Put dependency manifests and their install step before the source.
+
+**A mutable tag is not a version.** A tag can resolve to different bytes tomorrow, so the same Dockerfile produces a different image. → Pin the base by digest and keep layers minimal.
+
+**Root inside a container is root on the host if isolation fails.** The namespace boundary is the only thing standing between them. → Create and use a non-root user and prefer a runtime base with no shell.
+
+**A process that ignores SIGTERM is killed mid-request.** The grace period ends with work in flight and the orchestrator sees a clean restart it did not earn. → Handle SIGTERM by stopping acceptance and draining, and publish a health check.
+
 ## What good looks like
 
 The image contains the application and its runtime, nothing else. It runs as a non-root user, has a

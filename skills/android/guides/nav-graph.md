@@ -10,6 +10,28 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A destination is identified by a route, not by the path taken to it.** A deep link and a tap must
+resolve to the same screen with the same arguments. → Declare the deep link on the destination and let
+the graph own the entry point.
+
+**The back stack is data, not a side effect.** A destination reached by a notification has no history,
+so Back exits instead of returning to the parent. → Synthesize the stack the user would have walked and
+pop to it explicitly.
+
+**Arguments parsed in more than one place are one contract with several readers.** A string passed
+through three screens is validated three times or not at all. → Type arguments at the graph boundary
+and read them once at the destination.
+
+**A result scoped to a screen must survive the screen's death.** A companion object lives in the
+process, which may be gone when the result is read. → Store results in a saved-state handle owned by
+the graph.
+
+**A start destination that depends on login is a stack you cannot predict.** The same link lands on
+different histories depending on when it is opened. → Keep the start destination stable and express
+login as a route within the graph.
+
 ## What good looks like
 
 A deep link lands on the same screen, with the same back stack, as navigating there by hand. Arguments are typed and validated at the graph boundary. A result comes back through a saved-state handle rather than a global.

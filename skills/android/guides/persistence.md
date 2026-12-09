@@ -10,6 +10,30 @@ verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
 
+## Principles
+
+**A migration is a claim about every version before it.** A user skipping three releases runs every
+migration in order, so one destructive step erases data no matter how careful the latest one was. →
+Write each migration as if the user came from the oldest supported version, and test the chain rather
+than the last hop.
+
+**A schema you cannot reconstruct is a migration you cannot test.** The previous schema lives only in
+the exported JSON; without it the migration test has no database to open. → Commit the exported schema
+per version so the upgrade path is reproducible.
+
+**A destructive fallback converts a loud failure into a silent loss.**
+`fallbackToDestructiveMigration()` turns a missing migration into data deletion instead of a crash that
+would be caught before release. → Reserve it for debug builds, and make a missing migration a test
+failure in release.
+
+**A shape change and its backfill have different lifetimes.** Adding a required column in one release
+forces every reader to handle null until the data is filled. → Add nullable, backfill, then tighten in a
+later release — or backfill inside the migration that adds the column.
+
+**Settings are a small database, not a shortcut.** SharedPreferences blocks on first read and has no
+transactional update, so a settings read stalls startup and a multi-key write can land halfway. → Use
+DataStore, where reads are asynchronous and updates are atomic.
+
 ## What good looks like
 
 Every schema version has a migration that has been run against a real previous database, the exported

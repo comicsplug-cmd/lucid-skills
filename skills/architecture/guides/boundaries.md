@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A boundary that changes on both sides is a seam with no load.** Two components that always move together pay a translation layer for independent deployment they never use. → Split where rates of change differ and keep things that change together in one module.
+
+**A boundary is proven by replacing one side.** A diagram shows an intention; the edit count after a swap shows whether the seam exists. → Swap an implementation and count the files edited outside it.
+
+**Crossings cost latency and failure on every request.** A chatty boundary or one crossed each request couples availability more tightly than a shared process. → Count crossings and justify every network hop by an independent scaling or cadence need.
+
+**Two writers to one table are one module.** Ownership follows the data, not the diagram, and the shared table is the real boundary. → Give each fact one writer and cross to readers through an API or an event.
+
+**A boundary nothing checks erodes on the first deadline.** Without a mechanical rule, an import added under pressure quietly becomes permanent. → Enforce the direction with an import lint, architecture test or build rule.
+
 ## What good looks like
 
 An implementation behind a boundary can be replaced without reading its internals, and the change touches

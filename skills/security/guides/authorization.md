@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A route is not an object.** A role check on the invoice endpoint lets any member read any invoice, because the id was never part of the decision. → Include the object in the check and verify the caller's relationship to it.
+
+**A client-side guard is a suggestion sent to the attacker.** The request can be replayed without the browser that was supposed to enforce it. → Decide at the server against the authenticated principal on every request.
+
+**Absence of a rule is a grant unless it is defined otherwise.** A new endpoint added without a check inherits whatever the framework defaults to. → Make denial the default state and test that an unlisted action is refused.
+
+**Duplicated checks drift silently.** Five copies of an admin test will disagree after the third policy change. → Centralize the decision in one policy function or engine called by every route.
+
+**A per-item check on a list turns one decision into N.** The loop is both the leak and the latency, and filtering in code after fetching is the same bug. → Push the scope into the query so the database returns only the objects the caller may see.
+
 ## What good looks like
 
 Every request that touches an object checks that *this* caller may act on *that* object. A new endpoint

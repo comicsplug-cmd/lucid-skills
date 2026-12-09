@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
 
+## Principles
+
+**A report that opens with charts delegates the conclusion.** A reader who must find their own takeaway treats the artefact as a status update and the meeting ends with no decision. → Open with the decision and the number that supports it.
+
+**Week-on-week is noise for a small population.** A planned baseline and target give a change meaning that the previous period cannot supply. → Compare against the baseline from the plan and show the sample size beside the rate.
+
+**A rate without its population is uncheckable.** The same percentage can describe a decisive shift or four people, and the reader cannot tell which. → Show the denominator next to every percentage and segment only by cuts that could change the decision.
+
+**A caveat in a footnote stops being read by the third month.** The tracking change that explains the trend is the part most likely to be forgotten when the report is reused. → Put the caveat next to the trend it affects and label modelled or consent-filtered numbers on the chart.
+
+**Self-service hands the definition to the reader.** A metric nobody can define becomes a number people argue about rather than a decision they make. → Publish the definition and source next to every self-service metric.
+
 ## What good looks like
 
 A report opens with what changed and what to do, then shows the evidence. Every chart has a definition,

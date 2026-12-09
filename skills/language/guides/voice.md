@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**Voice is a set of choices that can be copied, not a mood.** Two writers can reproduce variables; they cannot reproduce an adjective. → Specify person, tense, length range, contractions and humour as variables.
+
+**Prohibitions are what make a voice testable.** A positive description admits a wide range of outputs, while a banned word gives a reviewer something concrete to reject. → State the exclusions and give one good and bad example per variable.
+
+**A voice must survive the reader's worst moment.** An error message is read in annoyance or fear, where the marketing register reads as flippancy. → Define the voice per surface, with no humour in error, billing or security copy.
+
+**"Simply" and "just" are claims about difficulty, not about the step.** Placed before a hard step they tell the reader they are at fault for struggling. → Cut difficulty adjectives from instructions.
+
+**Voice without an owner decays by negotiation.** Every review becomes a fresh decision when no one holds the variable list. → Give one person the deciding vote on changes.
+
 ## What good looks like
 
 Voice is specified as variables — person, tense, sentence length, contraction use, humour, and what it

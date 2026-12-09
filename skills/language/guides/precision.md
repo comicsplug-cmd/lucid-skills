@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A qualifier is a claim with its threshold missing.** "Reasonably", "as appropriate" and "fast enough" let each reader supply their own number. → Replace the qualifier with a measurement or cut it.
+
+**An abstraction hides the actor.** "An issue occurs in the payment flow" names no cause and no owner, while "the billing service rejects the request" names both. → Prefer the concrete noun and the acting verb.
+
+**A modifier's meaning is decided by its neighbours.** "Only admins can export" and "admins can only export" are different contracts built from the same words. → Put the modifier next to the thing it modifies and read the sentence again.
+
+**A word used in three senses is three terms sharing a spelling.** The reader cannot tell which definition applies, so they fall back on the most familiar one. → Define once, then choose a different word for the second meaning.
+
+**Quoted text is evidence, not raw material.** When wording tracks a standard or a signed contract, its inconsistencies are part of what it refers to. → Record the correspondence in a note rather than normalising the quoted words.
+
 ## What good looks like
 
 Nouns are specific, verbs carry the action, and qualifiers state a measurable condition. A reader can

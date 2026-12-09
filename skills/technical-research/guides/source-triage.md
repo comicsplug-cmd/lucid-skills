@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2028-12-06
 ---
 
+## Principles
+
+**Reading a source tells you how it argues, not whether to trust it.** Provenance and interest live outside the page, so attention spent inside it cannot find them. → Read about the source before reading the source.
+
+**Agreement across independent origins is the signal.** Two pages repeating one press release are one source counted twice. → Trace the claim to its origin and count origins rather than pages.
+
+**When only one source exists, lateral reading has nothing to find.** The honest result is single-sourced, not checked. → Mark it as such rather than presenting it as corroborated.
+
 ## What good looks like
 
 You know what a source is — who wrote it, what they gain from it, whether anyone independent

@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**The method decides the number, not the other way round.** A usability round, a card sort and a survey surface different fractions of a problem with different confidence, so one sample size applied to all three is wrong for at least two. → Choose generative or evaluative first and size the sample for that method.
+
+**Past behaviour is evidence; a future preference is politeness.** Ask someone what they would do and they agree with the feature you just described; ask what they last did and they must produce an incident. → Ask for the last occurrence and walk through it.
+
+**A sample from a small specialised population is a judgement about who to ask.** Five drawn from two hundred specialists do not sample the population the way five drawn from millions do, so the result depends on which five you chose. → Say who was chosen and why, weight findings by the accounts represented, and report counts rather than percentages.
+
+**People describe their circumstances reliably and their designs unreliably.** They know where the work broke and what they did about it but cannot specify a solution they have never used. → Keep the design decision and ask about the situation and the workaround.
+
 ## What good looks like
 
 The method is chosen before the number, the questions ask about specific past behaviour, and the sample

@@ -10,6 +10,14 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A recheck interval is a property of the source, not the topic.** An annual standard and a monthly API both look like "reference" but decay at different rates. → Set the interval from the source's cadence and name the thing that could move.
+
+**A claim that can rot should sit where it can be replaced.** Burying a volatile fact in a durable guide makes the whole guide suspect when the fact moves. → Separate volatile claims from method.
+
+**A source that changes without a version defeats rechecking.** The same address returns new content, and nothing records what changed between visits. → Cache the checked text or record a hash with the date.
+
 ## What good looks like
 
 Each guide has a recheck date proportional to the volatility of its source: months for platform rules,

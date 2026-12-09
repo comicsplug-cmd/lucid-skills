@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A pronoun is a pointer, and a pointer needs one target.** "It" resolves against every noun in reach, and the reader picks the nearest plausible one rather than the one you meant. → Repeat the noun; one word costs less than a meeting.
+
+**A quantifier without a stated domain borrows the reader's.** "All users can export" is read against whatever set the reader has in mind, which is rarely yours. → Attach the scope — tenant, workspace, product — to every all, every, and any.
+
+**A comparative is a measurement with its reference point removed.** "Faster" supplies no operand, so each reader fills in their own baseline and calls it a fact. → State the baseline and the figure: "40% faster than the previous release".
+
+**Negation and exception take the nearest phrase they can attach to.** Moving "only" across a verb changes the promise while leaving every other word in place. → Keep one negation per sentence, and expand "unless" into if/then so the unknown case appears.
+
+**A table holds alternatives that a sentence must choose between.** "Admin or billing" has two readings, and prose can state only one without becoming a paragraph. → When a rule contains and/or, write the rows instead.
+
 ## What good looks like
 
 Every pronoun has one antecedent, every quantifier has a stated scope, every comparative has a

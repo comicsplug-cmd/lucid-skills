@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A pattern is a compressed decision, not a sentence shape.** Naming the recurring situation lets a writer reuse the decision without deriving it again. → Name the problem and the move in one sentence each.
+
+**A pattern's justification is the forces it was named under.** The name travels between contexts and the forces do not, so a transplanted pattern keeps its authority while losing its reason. → State the limit and the cost beside every pattern.
+
+**A pattern from the product's own text gets used.** An example from a style book is admired and then ignored because the reader cannot map it onto their sentence. → Keep a real before and after from the product.
+
+**The value of a pattern set is recall, not coverage.** Writers consult the short set they remember; a forty-entry index is never opened. → Keep ten patterns that cover most reviews and retire the ones that stop appearing.
+
+**A pattern lives where the mistake is made.** The writer meets the error in a draft, not in a handbook. → Link the pattern from the review comment at the point of the mistake.
+
 ## What good looks like
 
 Recurring situations have named patterns — the problem, the move, the cost, and an example from the

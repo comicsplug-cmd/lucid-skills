@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**Tests state the intended behaviour in a form the code can be checked against.** They are the part of the change most likely to survive a skim intact and most revealing when absent. → Read them before the hunks, and treat a missing test as a finding.
+
+**Risk is not distributed evenly across lines.** A getter and a transaction occupy the same number of lines but not the same capacity to cause harm, and absence is invisible in a diff. → Scan for shape, then spend the close read on writes, boundaries, error paths, and what was never written.
+
+**The artefact worth reading is the input, not the output.** A generated diff is faithful to its generator; finding a defect in a line reviews the tool's luck rather than its rules. → For generated code, read the generator and sample the output.
+
 ## What good looks like
 
 The reviewer can say in one sentence what the change does, and has spent their attention on the two or

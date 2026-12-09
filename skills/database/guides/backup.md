@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A backup is a hypothesis until it has been restored.** The job exiting zero proves a file was written, not that the file can be read back into a working database. → Restore to scratch on a schedule and record the result.
+
+**RTO is a measurement, not an intention.** Restore time grows with data volume and depends on the hardware doing the restore, so an estimate from an idle box is not a number the business can rely on. → Time the drill on hardware like production and write it down.
+
+**A second copy of the same failure is not a backup.** WAL on the data volume and a snapshot on the same disk die together with the primary. → Archive off the machine and off-site.
+
+**RPO defines the shape of the backup, not the reverse.** A nightly dump can only ever return yesterday, so a business that accepts five minutes of loss needs continuous WAL. → Write the two objectives before choosing the mechanism.
+
+**A window you cannot test is not a window.** A missing WAL segment silently truncates recovery to the last good segment, and the gap appears at the moment of need. → Verify archive continuity and exercise the oldest retained backup.
+
 ## What good looks like
 
 Recovery is defined by two numbers the business agreed to — how much data may be lost and how long recovery may take — and the backups are measured against both. A restore has been performed, timed, and written down within the last quarter.

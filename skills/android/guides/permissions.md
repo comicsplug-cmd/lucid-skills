@@ -10,6 +10,28 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A grant is a permission to try, not a permanent state.** The user can revoke it in Settings between
+sessions while a persisted "granted" flag survives without the grant. → Check at the call site, where
+the protected API is about to run.
+
+**A dialog on first launch has no context.** Before the user has seen the feature, the only rational
+answer is deny, and that answer makes the next ask harder. → Request at the moment the user tries the
+action that needs it.
+
+**The three denials are different situations.** A first refusal, a refusal with a rationale, and a
+permanent denial give different `shouldShowRequestPermissionRationale` results. → Branch on that signal
+and send a permanent denial to Settings rather than to another prompt.
+
+**The narrowest permission leaves the most features alive.** Coarse location answers a city-level
+question; the photo picker answers "choose a photo" with no permission at all. → Ask for what the
+feature needs, not for what the API makes easy.
+
+**A denied feature still owes the user a task.** A blank preview is a dead end even when the permission
+decision was correct. → Keep a working fallback — manual entry, a typed address, a picker — and
+re-check on resume.
+
 ## What good looks like
 
 The request arrives when the user has just tried to do the thing that needs it. A denial leaves a screen that still works, with a route to settings. A permanent denial is detected and handled differently from a first refusal.

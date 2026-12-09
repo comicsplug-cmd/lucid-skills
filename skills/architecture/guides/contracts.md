@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A schema describes presence, not permission.** It can tell you a field exists but not that a consumer may rely on it being absent sometimes. → Write the contract from the consumer's expectations, including errors and guarantees.
+
+**A test against a mock proves the mock.** Passing consumer expectations against a stub says nothing about the provider that will serve production. → Verify registered expectations against the provider in CI, where the fix is cheap.
+
+**Compatibility is a property of the change, not of the release note.** Adding an optional field and narrowing a type have opposite effects on consumers, so both cannot be called a v2. → Classify the change before making it and deprecate with a date and a signal.
+
+**Unstated failure behaviour gets invented by every caller.** If the contract omits timeouts and retry policy, each consumer guesses differently and the guesses multiply load on a failing provider. → Put timeout, retry and overload behaviour in the contract itself.
+
+**A tolerant reader turns additive changes into non-events.** Ignoring unknown fields removes the need to coordinate on every new field a provider adds. → Make consumers tolerant and enforce compatibility rules at publish time.
+
 ## What good looks like
 
 Each boundary has a contract written from the consumer's side, and a change to it is a versioned event

@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**The journey begins at the user's goal, which may start in an inbox.** Defining it at your login screen guarantees the map omits the entry point and the handoffs where most of the elapsed time sits. → Start from the goal and mark every touchpoint, including those you do not own.
+
+**A touchpoint you do not own is still part of the experience.** The carrier's tracking page or the support queue generates the drop-off and the tickets, but no team can redesign it by editing your product. → Mark ownership on the map and treat unowned touchpoints as metrics to influence rather than surfaces to fix.
+
+**A journey map without numbers is a storyboard.** Stages and moments describe what might happen; drop-off rates and ticket counts say where it actually breaks and which moment is worth a decision. → Put evidence at each stage and keep the map to one decision.
+
+**A service blueprint is a different instrument.** When the fix requires more than one team, the user's experience alone does not show who owns the failing step. → Add lanes for systems and owners when the change crosses teams.
+
 ## What good looks like
 
 One map from the user's goal to its outcome, showing every touchpoint — including email, support, and

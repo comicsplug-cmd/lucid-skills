@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**The first line buys the second.** Continuation is decided before context exists, on the strength of a single sentence; the rest of the message is read only if that sentence earns it. → Spend the first sentence on the reader's situation, not on describing the document.
+
+**An abstraction gives permission to stop.** A vague opening costs the reader nothing to skip, while a number or a named cost is a loss if they leave. → Open on the sharpest specific available.
+
+**Agreement is not a hook.** A reader who already knows the problem hears its restatement as a delay, because the information is old to them. → Where the problem is already known, lead with the number or the answer instead.
+
+**One ask survives the inbox.** A second ask halves the response to both, because the reader's decision at that moment is a single one. → Make the ask explicit and singular.
+
 ## What good looks like
 
 The first sentence gives the reader a reason to read the second — a problem they recognise, a specific

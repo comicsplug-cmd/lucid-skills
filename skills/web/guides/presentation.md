@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Layer order is decided before specificity.** An unlayered rule beats every layer regardless of how specific the layered selector is, which is why one stray unlayered stylesheet makes a layering scheme unreliable. → Declare the layer order up front and keep third-party CSS inside a layer.
+
+**A custom property is a theming channel a component cannot close.** Styles from another origin cannot be reached by selector, but a property inherited from `:root` still crosses the boundary. → Put theme values in custom properties rather than in rules that must be overridden.
+
+**A component's layout question is about its own width.** A card in a narrow sidebar and the same card in a wide column need different shapes, but a media query only knows how wide the window is. → Use container queries for anything appearing in more than one slot.
+
+**New syntax has to degrade to ignored rules.** A browser that does not understand a layer or a container query skips the rule, so the usable layout must exist before the enhancement. → Ship the fallback first and guard the enhancement with `@supports`.
+
 ## What good looks like
 
 A rule loses because of layer order or source order, and you can say which. Colours, spacing and radii come from custom properties, so a theme change is a handful of values rather than a search for hex codes. Components respond to their own width, not the viewport's.

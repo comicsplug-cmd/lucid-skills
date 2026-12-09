@@ -10,6 +10,28 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A client instance owns the connection pool.** Constructing one per call re-negotiates TLS and leaks
+sockets under load, so the failure appears as exhaustion rather than a slow request. → Hold one
+configured client for the app and change it in one place.
+
+**A timeout is a product decision.** Ten seconds is long enough to hold a spinner and short enough to
+fail a large upload; the default answers neither. → Set connect, read and write timeouts from what the
+user is waiting for.
+
+**A retry is safe only where repetition is harmless.** The transport knows whether a socket failed,
+not whether a POST created an order. → Retry idempotent requests with backoff and jitter, and cap the
+attempts.
+
+**A cache is governed by the server's `Cache-Control`.** Enabling a disk cache without respecting those
+headers gives either stale content or no offline behaviour. → Configure the cache deliberately and make
+the server's policy the offline contract.
+
+**A request the user is waiting on needs a scope that survives the screen.** A coroutine in a ViewModel
+dies with the screen, while a network constraint keeps deferrable work alive across process death. →
+Choose the owner from the work's lifetime and surface connectivity as a state the UI can render.
+
 ## What good looks like
 
 The app has one configured HTTP client with timeouts, interceptors and a cache. Failures surface as states the UI can render — offline, timeout, server error — rather than as an indefinite spinner. Work that must survive the app closing is a WorkManager job, not a coroutine in a screen.

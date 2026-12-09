@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**The request is the collection, not the event.** Loading a tag manager and suppressing events still sends IP and user agent to a vendor, so the observable act happens before the dashboard sees anything. → Gate the tag before it loads rather than filtering events after it runs.
+
+**A consent state without a version cannot answer what was agreed.** The same user can accept different purposes under different policy text, and the choice is interpretable only against the version that was shown. → Store purpose, timestamp and policy version per user, and re-ask when the policy changes.
+
+**Enforcement follows the request path.** A browser consent API sees only requests the browser makes; requests generated in a server container never pass through it. → Carry the consent state into the server container and enforce it there too.
+
+**Withdrawal is the same decision as consent.** A user who can grant in one click but withdraw only after a scroll has not been offered the same choice twice. → Make revocation reachable from every page in the same number of steps as acceptance.
+
+**A field collected just in case is a permanent liability.** Event properties persist in logs, exports and backups after the question that motivated them is gone. → Collect only what the measurement plan names and treat identifiability as the test for whether a banner applies.
+
 ## What good looks like
 
 No non-essential tag loads before a choice is recorded. The consent state names each purpose, carries a timestamp and a policy version, and is queryable in the warehouse so analysis can be filtered by who agreed to what.

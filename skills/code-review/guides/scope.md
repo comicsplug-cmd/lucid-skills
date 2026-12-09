@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A change can be correct and still be wrong for the system.** Line correctness is downstream of shape; a design objection makes every detail comment noise. → Answer "should this exist, in this shape" before "is this line right".
+
+**Dimensions have an order of consequence.** A design flaw survives a hundred perfect lines, while a style slip costs little to fix on the next revision. → Stop at the first failing dimension and leave the detail for later.
+
+**A mechanical change has no design to review.** Renaming forty files changes no behaviour, so asking design questions of it manufactures objections where none can be answered. → For a mechanical diff, check the mechanism and let the design question go.
+
 ## What good looks like
 
 The reviewer answers "should this exist, in this shape" before "is this line correct", and the change is

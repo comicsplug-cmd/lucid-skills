@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A counter in a process is a limit multiplied by the instance count.** Each instance sees only its own traffic, so ten instances allow ten times the configured rate. → Keep the counter in shared state with an atomic increment.
+
+**The unit being limited should match the cost being controlled.** A request is not a unit of work: a search costs more than a lookup. → Price the endpoint and key the limit on the tenant that consumes it.
+
+**A 429 without a retry window invites a tight loop.** A client told no with no when retries immediately and makes the overload worse. → Return `Retry-After` and the quota headers with every refusal.
+
+**One client shape does not describe all traffic.** An interactive script and a batch job have similar request rates but different useful windows. → Choose an algorithm and window that fit the workload, and document the batch path.
+
 ## What good looks like
 
 A client that exceeds its quota learns so before it wastes more work, and the limit applies to the tenant rather than to whichever server answered. One noisy client cannot consume another's capacity.

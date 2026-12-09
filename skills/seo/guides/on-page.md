@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
 
+## Principles
+
+**Prominent positions carry the topic signal.** The title and first heading are read as the page's subject, so the vocabulary a searcher uses belongs there rather than buried in the body. → Put the searcher's words in the title and H1.
+
+**The title is the result's headline.** It is the line a searcher reads to decide whether to click, so a slogan in that position describes nothing about the page. → Write the title as a claim plus the subject.
+
+**Link text is a description of the destination.** "Click here" tells neither the reader nor the crawler what is on the other side, so the link passes no useful information. → Name the target's topic in the link.
+
+**Repetition that reads awkwardly is a quality signal against the page.** There is no density target to reach, so adding the query to every sentence trades readability for nothing. → Use the words where they describe the subject naturally.
+
 ## What good looks like
 
 The title and main heading both name the topic in the vocabulary people use to search for it, the

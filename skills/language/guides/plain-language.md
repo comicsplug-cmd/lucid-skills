@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Comprehension fails at the subject and the verb, not at sentence length.** Long sentences hide the actor behind clauses, so the reader loses who did what. → Keep sentences short enough that actor and action stay adjacent.
+
+**Active voice is an attribution of responsibility.** "The change was approved" removes the approver, which is the part a reader needs when the decision is questioned. → Name the actor on every action that matters.
+
+**A term of art is a compressed definition.** Swapping "idempotent" for a plainer word asserts something different, because the technical word carries conditions the substitute does not. → Define it at first use in the same clause and then keep it.
+
+**A nominalisation is a verb wearing a noun's clothes.** "Make a decision" drops the actor and the tense without adding information. → Unpack the noun back into a verb.
+
+**Plainness is the removal of unnecessary difficulty, not of technical vocabulary.** The words the audience searches for are part of the comprehension contract. → Keep those terms and test with a reader outside the team.
+
 ## What good looks like
 
 A reader with the domain knowledge but no patience understands it once. Sentences are short, verbs are active, and jargon is either replaced or defined at first use.

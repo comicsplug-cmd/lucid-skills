@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**An icon is a recognition cue, not a definition.** A magnifier is understood everywhere because it has been learned everywhere; a new metaphor has no such history. → Use established glyphs for common actions and a label for the rest.
+
+**A family is a set of shared assumptions.** Grid, stroke weight and corner radius are what make a row of icons read as one voice. → Pick one family and one grid.
+
+**An icon scaled from a raster source loses its geometry.** The stroke blurs and the alignment breaks, so the icon stops matching its neighbours. → Draw on the source grid and export SVG with `currentColor`.
+
+**Where a concept has no picture, the label carries the meaning.** Every candidate glyph is a metaphor borrowed from another domain, and readers hover to discover which one you chose. → Label the action and let the icon decorate it.
+
+**Optical centre is not geometric centre.** A play triangle or a round button appears off-centre when placed by its bounding box. → Align by eye at the delivered size.
+
 ## What good looks like
 
 A single icon family, drawn on a consistent grid, at two or three sizes, inheriting text colour. Every icon whose meaning is not universal carries a label or an accessible name.

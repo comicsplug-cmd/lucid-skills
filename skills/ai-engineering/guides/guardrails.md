@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A category without an action is not a policy.** "We don't allow that" does not tell the pipeline whether to block, redact, escalate or allow with a caveat. → Map each category to one named action before writing a rule.
+
+**Harm can arrive through a harmless-looking question.** The input is fine; the injection is in the retrieved text and the failure appears in the output. → Filter the output as well as the input.
+
+**A filter tuned for recall spends its budget on lookalikes.** Rare legitimate questions sit near the harmful ones in the same space, so a broad net catches them too. → Measure the false-positive rate on benign prompts and treat over-refusal as a defect.
+
+**A refusal that offers no next step ends the session.** The user's underlying task is still there after the blocked request. → Name the adjacent thing the system can do in the refusal.
+
 ## What good looks like
 
 Each category the product must not produce has a named action — block, redact, escalate, allow with a caveat — and the action fires on output as well as input. A refusal names what the system can do, so the conversation continues instead of stopping.

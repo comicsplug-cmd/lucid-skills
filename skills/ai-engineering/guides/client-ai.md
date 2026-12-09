@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**Availability is a runtime fact, not a browser name.** A user-agent string cannot tell you whether weights are installed, downloadable or blocked on this device. → Ask the platform for the tri-state and branch on the answer.
+
+**Weights are a download the user has to agree to.** Hundreds of megabytes spent on page load are spent from someone else's data allowance. → Put the download behind an explicit action with progress and cancellation.
+
+**The no-model path is the one a new user sees first.** A device without an accelerator never reaches the local path, so the fallback is the default experience. → Make the plain control complete the task and test it as the primary path.
+
+**Local inference shares the page's budget.** The model and the interface compete for the same CPU and GPU. → Cap prompt length, output length and concurrency before the page starts to stutter.
+
 ## What good looks like
 
 The feature works where a local model exists and degrades to a server call or a plain control where it does not. The decision is made from a runtime availability check, not a user-agent string. The download is something the user asked for and can cancel.

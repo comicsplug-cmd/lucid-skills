@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A tutorial is a path, not a reference with numbers.** Its guarantee depends on one next step per step; adding alternatives multiplies the states the reader must track and the author must test. → Pick one package manager, one database and one target, and put the options in a different document.
+
+**Expected output is how the reader knows they are still on the path.** Without "you should see Y" after each command, a wrong result looks like a later step's problem and the reader continues into an increasingly broken state. → Write each step as an action with a checkable result.
+
+**A reader arriving midway has none of the state earlier steps built.** Search sends people to the one step that mentions their problem, bypassing the files, variables and assumptions it depends on. → State at each step what it assumes and how to reach that state.
+
+**The tutorial that passes on the author's machine proves nothing.** That environment is already configured, so the failure modes a new reader hits are invisible there. → Test the whole sequence on a clean environment before publishing and again each release.
+
 ## What good looks like
 
 The reader finishes with something working. Every step is runnable in order, nothing is explained before it is needed, and the tutorial teaches one skill rather than surveying the product.

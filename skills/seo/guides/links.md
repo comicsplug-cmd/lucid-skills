@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A page with no internal link is an orphan.** Discovery and authority both travel through links, so a page nothing points to ranks for nothing. → Map the hierarchy deliberately from the home page.
+
+**Anchor text is a description of the target.** "Click here" names nothing, so the link passes neither a topic to the crawler nor an expectation to the reader. → Name the destination's topic in the anchor.
+
+**A navigation with four hundred links dilutes each one.** Authority per link falls as the list grows, so enumerating everything passes less than curating forty. → Curate rather than enumerate.
+
+**External links follow citability, not budget.** A link bought or traded is a penalty risk, whereas original data or a working tool gives others a reason to link. → Build something worth citing.
+
 ## What good looks like
 
 Every page worth ranking is reachable from the home page in three clicks, with anchor text that describes it. External links arrive because something on the site is worth citing, not because a budget bought them.

@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A fake is a claim about the real dependency.** The test passes when the claim holds, which is exactly when it tests nothing about the dependency itself. → Keep one test against the real thing at every seam.
+
+**Transaction boundaries are where unit tests cannot reach.** A constraint violation or a rollback is a property of the database, not of the code calling it. → Test the boundary explicitly against a real collaborator.
+
+**A dependency that cannot be stood up limits the question to shape.** A contract test against a recorded schema proves the message fits, not that the provider behaves as assumed. → Say which claim the test cannot make.
+
 ## What good looks like
 
 Each seam has at least one test that runs against the real collaborator, and it fails when the contract

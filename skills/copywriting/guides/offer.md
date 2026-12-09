@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**An offer is an exchange, not a description.** The buyer is deciding what they give against what they get, so a list of features leaves that calculation to them. → State the outcome, the price and the terms in one view.
+
+**Unverifiable quality makes proof insufficient.** Where the buyer cannot judge the product before purchase, evidence cannot settle the decision because it cannot be checked. → Carry the risk with a conditional guarantee that does the work proof cannot.
+
+**A guarantee without a condition is a mood.** "Satisfaction guaranteed" commits to nothing the buyer can test, so it is discounted like an adjective. → Attach a time, an action and a remedy to the promise.
+
+**Objections arrive in a fixed order.** The buyer asks whether this is for them, whether it works, and what happens if it does not, before considering price. → Answer them in that sequence, each in its own paragraph.
+
 ## What good looks like
 
 A reader can state what they get, what it costs and what happens if it does not work, without scrolling back. The guarantee is specific enough to be a promise rather than a mood.

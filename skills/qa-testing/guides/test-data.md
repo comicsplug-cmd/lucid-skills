@@ -10,6 +10,14 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A fixture hidden in a file hides which field mattered.** The test's preconditions become unreadable, so a failure cannot be located from the test body. → Build state through factories with overridable fields.
+
+**Shared state is a coupling between tests that none of them declared.** Two tests that pass alone and fail together are reading or writing the same row. → Create and clean the state each test needs.
+
+**Per-test creation fails when the state is expensive.** A provisioned tenant or a signed document costs more than the test it supports; a template snapshot preserves isolation without the bill. → Template the expensive state instead of sharing a row.
+
 ## What good looks like
 
 A test states the state it needs in the test body, creates it, and asserts on what it created. Running the suite twice in a row produces the same result, and running it in parallel does not change it.

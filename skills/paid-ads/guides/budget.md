@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
 
+## Principles
+
+**The next pound is the decision, not the average.** Average ROAS describes past spend including saturated inventory, so a high average can sit on a campaign with no room to grow. → Allocate by marginal return.
+
+**Daily edits turn a signal into noise.** The optimiser needs a stable window to learn, so a budget changed each day is never judged on its own results. → Hold the budget steady for the platform's stated window.
+
+**Attributed conversions include buyers who would have come anyway.** The platform cannot see the counterfactual, so its number overstates what the spend caused. → Test incrementality on the largest channel.
+
+**Capped and constrained need opposite fixes.** A campaign spending in full but missing its target lacks room; one spending little at a good CPA lacks delivery. → Read the spend pattern before reallocating.
+
 ## What good looks like
 
 Budget moves toward the campaigns whose next pound returns the most, spend is paced against a plan, and

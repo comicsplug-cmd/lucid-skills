@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**The URL is the location, not a reflection of it.** State held only in memory vanishes on refresh and back; a view restored from a stored URL has no history entry to go back to. → Push an entry for every navigation and treat the URL as the state.
+
+**Back is a promise about position, not just about view.** Restoring the view but scrolling to the top makes the user repeat the search that got them there. → Store scroll with the entry and restore it on popstate.
+
+**A route change is a page load for assistive technology.** Without moving focus, a keyboard user stays at the old link and tabbing restarts from the wrong place; without an announcement, a screen reader sees a silent swap. → Move focus to the new heading and announce the title once.
+
+**Prefetching everything competes with the first paint.** Loading all twelve routes on page load spends bandwidth on pages the visitor may never open. → Prefetch on intent, from pointer entry or intersection.
+
 ## What good looks like
 
 Every view has a URL that survives a refresh and a shared link. Back and forward move between views and restore the scroll position the reader left. A route change moves focus to the new heading and announces it, the way a page load would.

@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**Space reserved before the bytes arrive is what prevents layout shift.** The browser derives the aspect ratio from width and height attributes, so an image without them moves the page when it loads. → Set intrinsic dimensions on every image.
+
+**The largest element on the first screen should arrive first.** Lazy-loading the hero defers exactly the resource the LCP metric measures, making the optimisation worse than the problem it solved. → Give the LCP image high priority and keep it out of lazy loading.
+
+**`sizes` is the browser's instruction for what to download.** Without it the browser assumes full viewport width and fetches the largest candidate even for a thumbnail. → Set `sizes` to the layout's real slot width.
+
+**Resizing decoration is safe; resizing content destroys it.** A photograph, chart or map carries meaning in its composition, so a smaller file can remove the thing the reader came to see. → Use art direction and adequate source sizes for content images rather than treating them as compressible assets.
+
 ## What good looks like
 
 The largest element on the first screen arrives first and is already the right size. Nothing below the fold is fetched until it is approached. Space is reserved before the bytes land, so no element moves.

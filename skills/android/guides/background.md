@@ -10,6 +10,26 @@ verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
 
+## Principles
+
+**Who is waiting decides which API is legal.** Work that must start now belongs to a live scope; work
+that must survive app death belongs to WorkManager. → Classify by latency and lifetime before choosing
+a mechanism, not afterwards.
+
+**A constraint is a promise about conditions, a sleep is a guess.** `NetworkType.CONNECTED` is
+re-evaluated when the condition holds, while a `delay` assumes it still holds on wake. → Express
+conditions as constraints and let the system schedule around them.
+
+**A queue is defined by its name.** Two unnamed chains of the same work accumulate silently and both
+run. → Name work uniquely and state whether a repeat keeps or replaces the pending request.
+
+**A retry re-executes from the beginning.** A worker killed mid-run starts over, so a side effect
+performed once may be performed twice. → Make the worker idempotent before adding retries.
+
+**Expedited is a quota, not a priority knob.** Every app gets a limited budget of expedited work, and
+spending it on ordinary work leaves none for the case that needs it. → Reserve it for work the user is
+waiting on and let a quota refusal degrade rather than fail.
+
 ## What good looks like
 
 Deferrable work is a `WorkRequest` with constraints and a unique name, so it runs once and retries

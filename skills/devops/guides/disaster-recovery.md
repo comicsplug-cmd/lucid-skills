@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Targets come from the business, not from what is easy to build.** Recovery time and data loss are statements of what the product may lose, and every strategy choice follows from them. → Agree both numbers first and pick the cheapest strategy that meets them.
+
+**An unmeasured recovery time is a claim, not a capability.** Restoring on real data volume takes longer than an estimate, and the gap grows as the database grows. → Rehearse the whole path quarterly and publish the measured time.
+
+**Replication copies corruption as faithfully as it copies data.** Every replica of a logically corrupted database holds the same wrong rows, so failover cannot repair it. → Keep a backup older than the corruption and make backup and restore the floor of the plan.
+
+**The recovery path must survive the failure it recovers from.** Credentials and runbooks stored inside the failed cluster or region disappear with it. → Keep separate credentials and a copy of the runbook outside the affected system.
+
+**Failover is half a recovery.** Writes accepted on the old side after the switch need a decision about which side wins. → Define fail-back and reconciliation as part of the same runbook.
+
 ## What good looks like
 
 Recovery time and data loss are numbers the business agreed to, and a rehearsal has measured both. The runbook names the steps, the owner and the decision point at which recovery starts costing more than it is worth.

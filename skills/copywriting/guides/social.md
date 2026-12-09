@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A feed shows the first line instead of the post.** Most readers see only what survives truncation, so the claim that comes later belongs to readers who do not exist. → Make the first line a complete thought.
+
+**The container is part of the message.** A thread, a carousel and a single post train different reading habits, so the same idea in the wrong one reads as recycled. → Choose the container from the shape of the idea.
+
+**A cadence is a promise to the reader.** An audience forms around a rhythm and notices its break, so an unsustainable daily habit costs more than a modest one kept. → Set a frequency you can sustain for a year.
+
+**Replies are the brief for the next post.** The audience states what it wanted in the comments, which is better evidence than guessing from engagement counts. → Write the next post from the replies.
+
 ## What good looks like
 
 Each post is written for one platform's format and reading habit, not adapted from a blog post. The first line carries the claim, because for most readers it is the only line they see.

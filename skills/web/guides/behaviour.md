@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A listener belongs to the lifetime of the node it serves.** One attached in a render and never released leaves ten listeners after ten renders, and a click logs ten times. → Register with an AbortController signal and abort it on teardown.
+
+**Delegation depends on the ancestor outliving its children.** It works on a container whose children come and go; where a framework owns that container and replaces it, a delegated handler fights the renderer. → Move the listener into the component lifecycle where the framework owns the DOM.
+
+**Observing a change is cheaper than polling for it.** A scroll handler reading geometry every frame forces layout repeatedly, while an observer reports only when the thing actually changed. → Use IntersectionObserver and ResizeObserver for "did this change", and rAF for "draw this now".
+
+**Layout reads and writes cannot be interleaved.** Reading `offsetHeight` after writing `style.top` inside a loop forces a synchronous reflow per iteration, turning a cheap batch into a frame-bound stall. → Read in one pass and write in the next.
+
 ## What good looks like
 
 One listener per event type on a container, not one per row. Scroll position and element size arrive as callbacks rather than `scroll` handlers. Every listener and observer registered by a component is released when that component leaves the page.

@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**Validation answers a different question from encoding.** Is this plausible and is this safe here have different answers for the same value; a valid name is still dangerous inside a script block. → Validate once at the boundary for shape then encode for the specific sink.
+
+**A deny-list describes attacks that are already known.** Every new encoding, alias or overlong form slips past a list of bad strings. → Allow-list the expected shape and value and generate the list from the contract where one exists.
+
+**The sink decides the control.** SQL, shell, HTML, file paths and outbound URLs each have their own failure mode, so one escaping function cannot cover them. → Match each sink to its mechanism: parameterized queries, argument arrays, context escaping, canonicalized prefixes, host allow-lists.
+
+**Canonicalization must precede comparison.** Decoding and normalization change the string being checked, so comparing first lets an encoded traversal through a prefix test. → Decode, normalize, resolve, then compare.
+
+**A trusted caller can still carry untrusted data.** An internal service that echoes user input makes its source address into an injection proxy. → Validate at every boundary, cap size and depth before parsing, and inspect uploaded bytes.
+
 ## What good looks like
 
 Untrusted data is checked once at the boundary against an allow-list, and encoded correctly at every

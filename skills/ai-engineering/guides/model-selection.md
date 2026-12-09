@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A model choice without a quality floor is a preference.** The largest model wins every comparison until something defines what good enough means. → Write the four numbers down before comparing candidates.
+
+**A public benchmark measures a different distribution.** Your inputs and failure costs are not the benchmark's, and the benchmark is contaminated by publication time. → Build the eval from real inputs with a pass condition.
+
+**An eval smaller than the gap cannot separate the candidates.** A handful of cases turns a real difference into a coin flip dressed as evidence. → Size the set against the difference you need to detect and report the delta, not the winner.
+
+**A floating alias changes the model under a fixed eval.** The alias moves while last month's score stays on the page. → Pin the dated version and re-run the eval on every change.
+
 ## What good looks like
 
 Four numbers decided the choice: quality on your own eval, p95 latency, cost per thousand requests, and the context length the task actually needs. The model id is pinned to a dated version, so an alias change cannot silently move the quality floor.

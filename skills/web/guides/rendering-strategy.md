@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A strategy follows from freshness and shareability, not from habit.** Whether the HTML differs per reader and whether it must be current at request time determine the option; a template inherited from another route answers neither question. → Write down the two facts and let them choose the strategy.
+
+**Personalised HTML in a shared cache is a data leak.** A cache keyed only by path serves one reader's page to the next, so per-user output must be marked private or assembled outside the shared layer. → Separate shared HTML from per-user fragments and keep personalised responses out of the cache.
+
+**A client-rendered page pays for its first paint twice.** The document arrives, then JavaScript arrives, then the content appears; an indexable or above-the-fold page cannot afford the second wait. → Server-render the shell for anything that must be seen or crawled before JS.
+
+**A route with two strategies has both sets of failures.** Statically generated HTML that also fetches per-user data on mount inherits stale-cache bugs and hydration mismatches at once. → Keep one explicit strategy per route.
+
 ## What good looks like
 
 Each route has a stated rendering strategy that follows from two facts: how fresh its data must be, and

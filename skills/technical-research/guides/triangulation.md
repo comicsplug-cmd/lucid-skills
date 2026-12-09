@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2028-12-06
 ---
 
+## Principles
+
+**A conflict is usually about the question, not the answer.** Two numbers often measure different payloads, definitions, or populations. → Check that both sources are about the same thing before weighing them.
+
+**The primary artefact outranks commentary about it.** A secondary summary inherits its author's errors and adds a layer of confidence that was never earned. → Prefer the spec, code, or dataset and keep the secondary as a footnote.
+
+**When instruments differ, averaging destroys the disagreement.** The two numbers are readings of different things, and their mean answers neither question. → Name which instrument is wrong before combining them.
+
 ## What good looks like
 
 The conflict is resolved into one of four outcomes, stated plainly: they measure different things,

@@ -10,6 +10,14 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A claim must be quoted before it is checked.** A vague "the guide says X is current" can be neither confirmed nor refuted. → Write the precise sentence, with its version and date, first.
+
+**A search result is a lead, not a citation.** The source named in the guide is the thing that can confirm or refute it. → Open that source and record the final address and access date.
+
+**When the primary artefact is gone, the receipt breaks but the sentence need not.** The claim survives in a summary with less support, and confidence has to reflect that. → Mark it unreachable, name an archived copy with its capture date, and lower the confidence.
+
 ## What good looks like
 
 The exact claim is quoted, the source it depends on is opened, and the verdict is one of confirmed,

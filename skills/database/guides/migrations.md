@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A deploy is not atomic across instances.** Old and new code run against the same database at once, so a schema change that breaks either one is an outage. → Split the change into expand, migrate, switch and contract deploys.
+
+**Lock duration is the resource being spent.** `ACCESS EXCLUSIVE` on a live table blocks every reader, and a long `ALTER` queues the whole application behind it. → Know the lock each statement takes and bound its wait with a timeout.
+
+**A batch is a unit of reversibility.** One `UPDATE` over ten million rows cannot be stopped, rolled back cheaply, or resumed after a failure. → Backfill in batches with commits between them.
+
+**A rollout needs both schemas to be valid at every instant.** Dual-writing is what makes the switch a read change rather than a data migration. → Write both columns before reading the new one.
+
+**A rollback that drops data is a second incident.** The column now holds writes the old code never saw, so reversing the schema discards them. → Write the reverse as a separate, data-preserving migration.
+
 ## What good looks like
 
 A deploy runs against a live database without an outage, the old code keeps working while the new code

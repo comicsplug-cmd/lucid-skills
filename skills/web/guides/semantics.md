@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**The element is chosen by what the content is.** A paragraph set in forty pixels is still a paragraph and a row of cards is a list; choosing by appearance empties the accessibility tree. → Pick the element before the stylesheet is written.
+
+**A button and a link differ in what they do to the URL.** A control that changes location is a link; one that runs code in place is a button. Picking by look breaks keyboard and back-button behaviour. → Decide by the action, then style the choice.
+
+**Headings form one outline, not a set of sizes.** Screen reader users jump by level, so a level chosen for font size produces an outline describing nothing. → Set level by nesting and style the level you need.
+
+**Where the element and the design disagree, one of them gives.** A button cannot become a card without giving up either its semantics or the visual design, and adding a role to a div does not make it a button. → Decide which property the design is willing to lose before building it.
+
 ## What good looks like
 
 The page still makes sense with CSS switched off. Headings form one outline a reader can jump through, landmarks divide the page into named regions, and every interactive control is an element that already carries keyboard behaviour.

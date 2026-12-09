@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**A pipeline is only the path to production if nothing else is.** A forty-minute wait invites a manual route, and the bypass becomes the real deployment mechanism. → Make the pipeline fast enough that people wait for it and keep every deploy on it.
+
+**Rebuilding per environment changes the artifact.** The bytes that passed staging are not the bytes that reach production, so the smoke test stops being evidence. → Build once and promote the same digest with provenance.
+
+**Stages ordered by cost fail cheapest first.** A lint error should not wait behind a twenty-minute integration suite. → Order lint, unit, build, integration and deploy by cost and give fast local equivalents.
+
+**A green pipeline with skipped tests manufactures confidence.** It reports safety without performing the check. → Fail loudly and quarantine flaky tests rather than marking them ignored.
+
+**A cache keyed on something that can change without the key caches a stale result.** Dependency downloads keyed by a lockfile hash are safe; caches keyed by branch are not. → Key caches on their inputs and scope pipeline tokens to the job that needs them.
+
 ## What good looks like
 
 One pipeline produces the artifact, tests it, and deploys it. Nothing reaches production by any other

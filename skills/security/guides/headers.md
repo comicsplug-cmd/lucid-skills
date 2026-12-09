@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A header added per route is forgotten on the route added next quarter.** Error responses commonly bypass route middleware entirely. → Apply the policy once at the proxy or edge so every response inherits it.
+
+**A global policy is a policy nobody can take exception to safely.** A widget that must be framed or a page that loads a third-party script needs a narrower rule in one place. → Scope the exception to that route and review it as the surface it creates.
+
+**CSP is a document policy, not an API policy.** An endpoint returning JSON has no document to protect. → Give documents a CSP and give APIs CORS and HSTS.
+
+**Preload is effectively irreversible.** Once a domain is on the list, browsers enforce HSTS until a very long max-age expires. → Confirm every subdomain serves HTTPS before preloading.
+
+**Credentials make a wildcard an open door.** A wildcard origin with credentials is rejected by the browser and sometimes accepted by a proxy. → Name the origins, keep the origin in the vary header and drive the allowlist from configuration per environment.
+
 ## What good looks like
 
 Every response — HTML, JSON, error pages — carries the same policy, applied once at the proxy or middleware rather than per route. CORS names the origins that may call the API. A new endpoint inherits protection without anyone remembering to add it.

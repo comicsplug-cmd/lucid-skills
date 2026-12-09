@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
 
+## Principles
+
+**An event name is a query written in advance.** A convention chosen once makes every later query predictable; two conventions make every query depend on who wrote it. → Fix one naming pattern and treat a change to it as a versioned migration.
+
+**A property's type is part of its meaning.** A field that is a string in one event and a number in the next cannot be aggregated across the boundary, and the failure appears only in the chart. → Keep properties flat and typed and version any change that alters a type.
+
+**Identity is a rule, not a field.** Two ids for one person double-count and one id for two people corrupts every segment built on it. → Define the anonymous-to-known merge rule once and apply it on web, app and server alike.
+
+**An offline event has two times.** The moment something happened and the moment it reached the collector differ by days on mobile, so the arrival timestamp attributes it to the wrong day. → Send an explicit event timestamp alongside the send time.
+
+**The first production event is the worst place to find a broken name.** A staging property shows the exact event and properties before a campaign spends against them. → Test in staging and review generated container version summaries for what they omitted.
+
 ## What good looks like
 
 Event names follow one convention, property names and types are stable across the product, and a schema

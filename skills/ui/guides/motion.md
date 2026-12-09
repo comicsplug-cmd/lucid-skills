@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Motion is a claim about cause, not a decoration on top.** A panel that enters from the edge it came from tells the eye where the layout changed; a card that fades in on scroll has no cause to point at. → Animate the state change and the direction it travelled, not the element's presence.
+
+**Duration is a budget the reader pays on every occurrence.** A 600ms transition felt once is charming; the same transition on a control opened twenty times a day is 600ms of waiting each time. → Keep durations in a few short steps and pick by how often the motion repeats.
+
+**Easing is the physical story of the movement.** Something arriving decelerates into place, something leaving accelerates away, and a move between two resting places does both — the wrong curve makes the same path read as a different event. → Match ease-out to entering, ease-in to leaving, ease-in-out to a move.
+
+**What animates decides whether the frame is free.** Width, height, top and left force layout on every frame, while transform and opacity stay on the compositor. → Animate only properties the compositor can handle so the explanation does not cost frames.
+
+**Reduced motion removes travel, not information.** For a vestibular-sensitive user the movement is the hazard, but the state change still needs to be signalled. → Replace travel with a fade or an instant change and keep the communication.
+
 ## What good looks like
 
 Motion answers where something came from and where it went. Durations sit in a small set of values, easing matches the direction of travel, and `prefers-reduced-motion` removes anything that moves more than a little.

@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**The decision is the cost of one qualified buyer, not the size of the audience.** Reach is an input that says nothing about what a customer costs, so a large cheap audience can be the worst channel. → Rank channels by CAC on activated buyers.
+
+**A channel is a test only if it can fail.** A test with no ceiling and no end date survives on anecdote, because every channel produces some signups. → Fix a stopping rule before spending.
+
+**Signups are upstream of the economics.** A channel that delivers trials which never activate is more expensive than one with a higher cost per signup. → Judge on activation and retention, not the top of the funnel.
+
+**A channel owned by everybody is defended by nobody.** Without one owner and one number, the channel has no advocate when the budget is cut. → Assign one owner and one number per channel.
+
 ## What good looks like
 
 The channel was chosen because the buyer is already there with intent, not because it is fashionable. A small test produced a cost per acquisition before the budget moved, and the channel has an owner and a stopping rule.

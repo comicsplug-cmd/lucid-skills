@@ -10,6 +10,28 @@ verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
 
+## Principles
+
+**A value with two owners will disagree with itself.** Two screens holding the same fact leave one
+lagging the other, and hoisting to their common ancestor can land in the Activity — a process-wide
+global. → Give the fact one writer in a scope that outlives configuration but not the app.
+
+**The lowest common ancestor is the only place one value can serve every reader.** Hoist higher and
+uninterested layers must thread it; hoist lower and siblings keep copies. → Hoist to the lowest point
+covering all readers, and no further.
+
+**Immutable state makes a frame a single coherent value.** A `val` data class replaced wholesale gives
+every frame one snapshot; state shared by reference makes the result depend on mutation order. → Replace
+the state object on change rather than mutating it in place.
+
+**A composable that fetches its own data cannot be rendered from a fixed input.** A repository call or
+`Context` inside the composable hides an input, so it cannot be previewed or tested in isolation. → Pass
+state down and events up, and let the composable render whatever it is given.
+
+**Separate flows produce half-updated frames.** Several StateFlows let a screen observe one change before
+the other, showing content from one and error from another. → Expose one `StateFlow<UiState>` with a
+sealed state, so impossible combinations cannot be represented.
+
 ## What good looks like
 
 A screen's state has one owner, the composables that display it take it as a parameter, and events go

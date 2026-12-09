@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A change you cannot see is a change you cannot schedule.** Docs-as-code ties the update to a diff in this repository, but a dependency upgrade or a flag flip changes behaviour without touching a file here, so no review will surface the need. → Attach the review trigger to the release or the flag, not only to the file diff.
+
+**An executable example fails in public; a fenced block fails silently.** A snippet that is compiled or run turns an API change into a build failure, which is the only reliable signal that the page is now wrong. → Keep examples in real files executed by CI against the version the docs claim to describe.
+
+**Undated documentation is assumed current.** A page with no version or verification date gives the reader no way to tell whether it is stale, and the staleness is discovered only when someone tries it. → Put a version, a date and a visible last-verified marker on anything that can go stale.
+
+**Repeated questions are documentation defects with a known fix.** A ticket answered from a page that did not answer it is a measurement of that page, not of the user's attention. → Tag tickets by the page they should have answered and fix the page.
+
 ## What good looks like
 
 A behaviour change and its documentation change land together, and a stale page is detectable rather than

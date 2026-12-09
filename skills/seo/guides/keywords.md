@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
 
+## Principles
+
+**A tool only sees words people already search.** It cannot report the vocabulary a buyer uses before the category has a name, so the list must start with the product's own words. → Begin from the vocabulary of the buyer's problem.
+
+**Queries share a page by intent, not by string.** Different phrasings asking the same thing belong to one page, and splitting them creates pages that compete. → Cluster by intent and check the results page.
+
+**Winnability is visible in the results page.** The sites currently ranking are the ones you must beat, so a list without that view is a guess about effort. → Look at the results before deciding to write.
+
+**A list without decisions is an artefact, not a plan.** The value lies in the write, improve or skip recorded against each cluster. → Record the decision and the reason.
+
 ## What good looks like
 
 Queries grouped into clusters that share an intent and therefore a page, each sized by real demand,

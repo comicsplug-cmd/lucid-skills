@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**The tag itself is the thing consent gates.** Loading the vendor and suppressing events still sends the request and the IP, so the choice was not actually withheld. → Gate the script element rather than only the data it emits.
+
+**Refusal is a state the page must render.** Most paths are tested with consent granted, while the refused path removes analytics, fonts and scripts and is what users who decline actually see. → Make the page work with nothing loaded and test that path.
+
+**A consent record without a policy version cannot answer what was agreed.** The choices people made under an older policy are otherwise indistinguishable from current consent. → Store the choice with a timestamp and the policy version.
+
+**Withdrawal has to be as easy as giving.** A banner that appears once and cannot be reopened fails the symmetry that makes consent meaningful. → Put one-click withdrawal on every page.
+
 ## What good looks like
 
 Before consent, the page sets no cookie that is not strictly necessary and loads no third-party tag. After consent, the choice is recorded per purpose and is as easy to withdraw as to give. The data collected is the minimum that answers the question.

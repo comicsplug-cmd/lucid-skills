@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**Every step has four states because every step can fail.** A design that defines idle and done only leaves the working state to double submission and the failed state to a cleared form. → Define idle, working, done and failed for each step before building it.
+
+**Preventing an error is cheaper than explaining one.** A constrained input removes the wrong value before it exists, while a message can only describe a mistake already made. → Constrain the input wherever the valid set is known.
+
+**Reversibility changes what the interface owes the user.** Where an action can be undone, the system can act first and offer a way back; where it cannot, that way back has to be replaced by a deliberate pause naming the consequence. → Confirm only where there is no undo, and make the confirmation state what will be lost.
+
+**A form that clears on failure destroys the user's work.** Re-entering data is the most expensive failure in a long flow and the one people abandon at, because the cost is paid again on every retry. → Preserve input across failure and back navigation.
+
 ## What good looks like
 
 The system always says what it is doing, the user can always get back, and the flow has been walked

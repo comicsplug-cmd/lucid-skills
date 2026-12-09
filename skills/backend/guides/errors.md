@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A client can only branch on what is stable.** Prose is rewritten for humans, so a client that parses it breaks on the next copy edit. → Give each problem class a URI `type` and keep `title` identical for every occurrence.
+
+**The status line is read by parties that never see the body.** Proxies, caches and generic clients decide from the code alone. → Repeat the status in the body for consumers that only see the body, and keep the two in agreement.
+
+**An error at depth needs a path, not a message.** "Invalid value" cannot tell a form which of fifty nested inputs to highlight. → Carry a pointer to the failing field beside the human prose.
+
+**Diagnosis needs a ticket number, not a stack trace.** The support engineer has the request, not the process memory, and the caller should not receive internals. → Put a trace id in the body and keep internals in the logs.
+
 ## What good looks like
 
 Every failure returns `application/problem+json` with a stable `type`, a `title`, the `status`, and a

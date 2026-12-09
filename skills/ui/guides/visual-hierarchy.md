@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**Hierarchy is a relation to a norm, not a property of an element.** A filled button ranks first only because the others are outlined; make everything filled and nothing ranks. → Establish the norm first, then break it exactly once.
+
+**A flat screen is usually too loud, not too quiet.** When every element is bold, emphasis has nowhere to go, so the fix is to lower the secondary elements rather than raise the primary. → De-emphasise secondary text, borders and icons before adding weight anywhere.
+
+**Weight and colour rank before size.** A darker heavier label at 14px outranks a lighter grey one at 18px, so size is the last and crudest lever. → Spend weight and colour first and reach for size only when the others are exhausted.
+
+**Grouping is the cheapest layer of hierarchy.** Proximity tells the eye what belongs together before any reading happens, so a larger gap between groups does work a border would. → Make between-group space visibly larger than within-group space.
+
+**Some screens have no primary by design.** An alert console or audit log is a set of equally urgent rows, and forcing one to the top hides the very rows the screen exists to show. → Let hierarchy come from alignment and column weight instead of inventing a winner.
+
 ## What good looks like
 
 Squinting at the screen still tells you what it is for. There is one primary element, a clear second,

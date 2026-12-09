@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A token layer is a contract between things that change at different rates.** Palettes rebrand, roles shift meaning, and components are rebuilt; letting one read another directly couples all three. → Layer primitives, semantics and components, and lint the boundaries.
+
+**A token that exists only in a document is a suggestion.** Three platforms reading the same written rule implement three slightly different values. → Ship tokens as data and generate each platform from one source.
+
+**Versioning is what lets consumers stay behind voluntarily.** Without versions they pin or fork, and the fork becomes the system. → Version semantic changes and provide a deprecation path.
+
+**A system that only its owners can extend gets bypassed.** The bypass solves someone's problem today and becomes the de facto system tomorrow. → Publish a path to propose, review and adopt components.
+
+**A system's cost is justified by the number of consumers it serves.** On one product and one surface the contract is between a team and itself, and the ceremony outweighs it. → Scale the machinery to the number of surfaces.
+
 ## What good looks like
 
 Three layers that change at different rates: primitive tokens (the ramp), semantic tokens (the roles),

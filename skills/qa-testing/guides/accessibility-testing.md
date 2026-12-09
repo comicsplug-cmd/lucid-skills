@@ -10,6 +10,14 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**An automated scan sees the mechanically checkable third.** Missing names and contrast are decidable; focus order after a modal and a screen-reader announcement are not. → Automate the cheap third and walk the flows by hand.
+
+**A tool's severity is not a user's impact.** A violation labelled moderate can block a checkout while a high one merely annoys a page. → Triage by the task it prevents, not by the scanner's category.
+
+**A sighted tester's screen-reader walk is a guess with no oracle.** Without daily practice the tester cannot tell an incorrect announcement from a correct one. → Have someone who uses assistive technology walk the flow.
+
 ## What good looks like
 
 Automated scans run on every build and catch the mechanical failures — missing names, contrast, duplicate ids. A person then completes each core flow with a keyboard only and with a screen reader, and the findings are filed as bugs like any other.

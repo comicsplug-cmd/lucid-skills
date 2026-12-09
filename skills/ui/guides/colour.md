@@ -10,6 +10,28 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A name outlives the value it names.** A token bound to appearance (`--blue-500`) breaks the moment
+the brand shifts; a token bound to job (`--danger`) survives the shift. → Name by role, and let the
+value move underneath without touching a consumer.
+
+**Contrast is a relation, not a property.** A foreground has no ratio until a background is named,
+so checking a colour in isolation checks nothing that will appear on screen. → Every ink token
+declares its surface, and each pair is measured rather than eyeballed.
+
+**A channel that can fail needs a second one.** Hue disappears in monochrome, forced colours,
+sunlight, and for roughly one man in twelve. → Meaning carried by colour is paired with text,
+icon, shape, or position — the semantic name survives the loss of the colour it was named for.
+
+**A ramp is a system; a pile is a set.** Eight steps of one hue give every step a neighbour and a
+direction. One-off colours give neither, so each new shade becomes another decision. → Build the
+ramp first, then choose from it; the neutral ramp and semantic accents are part of the same system.
+
+**Depth is read as lightness before it is read as shadow.** Surfaces that rise get lighter; inversion
+destroys the cue and the screen reads as a photo negative. → Dark mode raises surfaces by
+lightening them, not by running the palette backwards.
+
 ## What good looks like
 
 Tokens named for their job — `surface`, `on-surface`, `danger` — rather than their appearance, a

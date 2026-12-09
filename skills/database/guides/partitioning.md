@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Partitioning pays off only when queries prune.** The planner skips children based on the predicate on the key, so a query filtering another column visits every one. → Choose the key from the actual query predicates.
+
+**Pruning needs a literal predicate on the key.** Wrapping the partition column in a function removes the information the planner uses to skip children. → Filter on the bare key column.
+
+**Partition count is a planning cost.** Each child adds work to every plan, so thousands of partitions make planning slower than the scan they avoid. → Size partitions in the dozens, not the thousands.
+
+**Dropping metadata is cheaper than deleting rows.** `DETACH PARTITION` avoids the WAL, bloat and vacuum debt of a mass delete. → Retire time-series data by detaching the partition.
+
+**A default partition is where unplanned data hides.** Rows that miss every range land there and can never prune, so the safety net becomes a growing exception. → Monitor it and create ranges ahead of time.
+
 ## What good looks like
 
 A query filtering on the partition key touches one partition, and the plan says so. Retention is a `DETACH PARTITION` that completes in milliseconds. Partition count stays in the dozens, not the thousands.

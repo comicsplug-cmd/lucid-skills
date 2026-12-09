@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Deleting a row is not deleting the data.** The row has copies in the search index, the cache, the warehouse and the backup, each with its own lifetime and owner. → Trace every derived copy on the erasure path before calling the deletion done.
+
+**A lifetime left implicit becomes forever.** Tables grow by default, so the absence of a policy is itself a policy of indefinite retention. → State a lifetime for every table.
+
+**One large delete is a transaction, not a cleanup.** It holds locks, produces WAL and leaves bloat that outlives the statement. → Delete in bounded, restartable batches with a pause.
+
+**The cheapest deletion drops metadata.** Detaching a partition is instant where deleting forty million rows is hours of work. → Design time-series retention around partitions from the start.
+
+**A promise of erasure is bounded by the slowest copy.** Immutable backups cannot be edited, so "immediately" is false the moment a backup window exists. → State the live deletion and the backup expiry as two separate numbers.
+
 ## What good looks like
 
 Every table has a stated lifetime, and deletion is a scheduled job with a measured duration. An erasure request is a known procedure with a checklist, not an archaeology project. Backups have their own expiry that outlives the deletion by a stated interval.

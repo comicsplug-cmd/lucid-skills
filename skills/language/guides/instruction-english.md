@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**An instruction is executable only where writer and reader resolve words the same way.** A controlled vocabulary is finite precisely so that this resolution is shared rather than guessed. → Fix the rule set and one word per meaning before writing the steps.
+
+**A sentence with two verbs is two steps with an implicit order.** The reader supplies the missing order, which is where two careful readers diverge. → One instruction per sentence, imperative, with the actor named.
+
+**Working memory holds about two clauses.** Past roughly twenty words the reader loses the first clause while parsing the second. → Keep steps short and put the condition before the action.
+
+**A subordinate clause can hide a step from the count.** "After clicking Save" is an action inside a modifier, so neither writer nor reader counts it as a step. → Split -ing clauses into their own imperatives.
+
+**A branch is a table, not a paragraph.** One-action-per-sentence prose makes the reader hold the condition while executing the action, which is exactly where conditional steps go wrong. → When steps branch, write the decision table and reserve prose for the linear parts.
+
 ## What good looks like
 
 A reader who has never seen the system executes it the same way its author would, without a follow-up

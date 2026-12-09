@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Consistency is a per-operation requirement, not a system property.** A transfer and an activity feed in the same product need different guarantees, so one global answer is wrong for at least one of them. → State the requirement and the staleness window on each operation.
+
+**At-least-once delivery makes every consumer a potential duplicate writer.** A redelivered message that appends corrupts the table even though nothing failed. → Deduplicate on event id and write with an upsert.
+
+**Ordering survives transport only if the message carries its own sequence.** Queues redeliver and reorder, so arrival time is not evidence of event order. → Attach a monotonic key and let consumers detect a gap.
+
+**Publishing inside a request loses events on rollback.** The row commits and the message does not, or the message sends and the row rolls back; either way the two disagree. → Write the row and the outbox event in one transaction and let a relay publish.
+
+**A convergence nobody measures is an assumption.** Divergence from a dropped event or a slow replica stays invisible until a customer reports it. → Schedule reconciliation and record the result.
+
 ## What good looks like
 
 Each use case names the consistency it requires, and the system provides that rather than the strongest available. Where eventual consistency is chosen, the user-visible window is written down and the interface accounts for it.

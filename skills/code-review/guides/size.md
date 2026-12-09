@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A change's cost is context, not lines.** Fifty files demand fifty separate loads of context, while a nine-hundred-line deletion demands almost none. → Count files and the kind of change as well as the line total.
+
+**Splitting is a design decision with a deployability constraint.** A half that cannot land on its own is not a smaller change but a broken one, however reviewable it looks. → Split along seams that ship independently, and stack the halves when they cannot.
+
+**Splitting while writing is cheaper than carving afterwards.** The seams are visible while the change is being made and hidden once it is a finished diff. → Split as you go, before someone asks you to.
+
 ## What good looks like
 
 A pull request does one thing, carries its own tests, and can be described in a sentence that a reviewer

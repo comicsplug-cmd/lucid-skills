@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**Uniformity is what makes a lookup table scannable.** A reader knows where to look because every row answers the same questions in the same order; one entry that turns to prose breaks the scan for the whole table. → Hold one shape for every entry and answer the same fields in the same order.
+
+**Incomplete reference is worse than none.** A reader who finds an authoritative-looking table stops consulting the source, so an omitted parameter becomes a silently wrong assumption rather than a question. → Cover every parameter, flag and error, and generate the list from the schema where possible.
+
+**A version difference is information the entry must carry.** Where behaviour changed between releases, one uniform description hides the difference from exactly the reader who needs it, because they came to look up that field. → Put the version matrix inside the entry and say which version each row describes.
+
+**An example the reader must go looking for is an example they will not use.** Lookup is a scan-and-stop activity, and a link to a separate examples page adds another decision at the moment the reader wanted an answer. → Put one complete example inline with each entry.
+
 ## What good looks like
 
 A reader can answer "what are the valid values", "what does it return on failure", and "is this required"

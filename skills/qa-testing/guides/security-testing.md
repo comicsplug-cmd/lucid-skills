@@ -10,6 +10,14 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**Authorization defects live between the collection and the object.** A check on the endpoint passes while user A reads user B's record by guessing its id. → Test the matrix per role and per object.
+
+**A malformed body is an input the parser will receive.** A 500 with a stack trace is an information leak as well as a robustness failure. → Feed every parser truncated, wrong-typed, and oversized input.
+
+**A system you do not own is not yours to probe.** On a vendor or regulated platform the question becomes contractual, and the evidence is the vendor's attestation. → Test your integration and read what they publish.
+
 ## What good looks like
 
 Authorization is tested per object and per role, every parser has a malformed-input case, and dependency scanning runs on every build. The tests live in the repository, not in a report from last year.

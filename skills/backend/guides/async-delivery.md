@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A commit and a publish are two different durability domains.** The database can commit while the broker never hears about it; a publish call after commit leaves a window no retry can close. → Put the event in the same transaction as the state change and let a relay publish it.
+
+**Delivery is a promise about attempts, not about outcomes.** At-least-once guarantees the message arrives, not that it arrives once; the network cannot distinguish a lost acknowledgement from a lost message. → Give every consumer a dedupe key and make the handler produce the same result on replay.
+
+**Ordering is something you buy per key.** A global order serialises every partition, while a per-key order only needs the producer to agree on the key. → Choose the key the domain already treats as sequential and scope order to it.
+
+**A dead letter is a decision deferred to a named owner.** A message that fails five times will fail a sixth, so retrying it spends storage to postpone a judgement. → Assign the queue an owner and a review path before the first retry is configured.
+
 ## What good looks like
 
 The write and the event announcing it either both happen or neither does, and a consumer that sees the

@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A description answers what the diff cannot say.** A diff shows what changed, never why it was chosen or why an earlier choice was undone; the reader reconstructs that at the cost of a round trip. → State intent and the fact that invalidated it, then name the hunk that deserves attention.
+
+**Attention is a budget, not a blanket.** A reviewer can hold only a few questions at once, so a description that marks everything as important spends none of it usefully. → Point to the interesting part and say what can be skimmed.
+
+**An unanswered comment is a decision recorded as silence.** The author cannot tell whether a thread was resolved, ignored, or misunderstood, and the next change inherits the ambiguity. → Close every thread with the reason, including the ones you declined to change.
+
 ## What good looks like
 
 The reviewer opens the change already knowing what it does, why, and what to look at hardest — and finds

@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A flaky test is evidence of non-determinism in the system.** The race or shared state it found exists in production too, so deleting the test deletes the evidence. → Quarantine with an owner and a date rather than deleting outright.
+
+**Repetition locates the cause.** A test that fails alone has a timing assumption; one that fails only in the suite shares state with another test. → Run it both in isolation and in the full suite before fixing.
+
+**A flake outside the repository cannot be fixed by editing the test.** A shared runner or a third-party sandbox keeps flaking for reasons no local patch reaches, so quarantine becomes permanent. → Remove the test or pin the environment it depends on.
+
 ## What good looks like
 
 No test fails for a reason nobody understands, and a test that does is out of the blocking path with an

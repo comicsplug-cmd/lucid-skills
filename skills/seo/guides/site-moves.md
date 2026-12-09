@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**Authority lives at the old URL until it is told to move.** Without a map from old to new, every signal attached to the old address is stranded. → Export every URL with traffic or links before the move.
+
+**A blanket redirect to the home page is a soft 404.** It tells the system the destination has no equivalent, so nothing passes and the page drops out. → Map each old URL to its closest equivalent.
+
+**Each hop leaks and delays.** A chain of redirects spends crawl budget and dilutes the signal at every step. → Point old URLs directly at the final destination with a single 301.
+
+**Deployment is the start, not the finish.** Traffic can recover or fail in the weeks after launch, so the move is only done when the numbers return. → Watch weekly until recovery and keep the old domain serving redirects.
+
 ## What good looks like
 
 Every old URL that has traffic or links maps to exactly one new URL, with a single 301 hop. The change of address is submitted on launch day, and the traffic curve is watched until it returns.

@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**Instructions in data are instructions to the model.** Retrieved text and tool results join the same token stream as the system prompt, and the model has no channel tag that makes one authoritative. → Keep the instruction channel separate where the API offers one and treat fetched text as attacker-controlled.
+
+**The credential is the blast radius.** The model's good intentions do not narrow what a token can reach. → Scope each tool to the one operation it performs and gate irreversible actions in code.
+
+**A prompt asking for care is advice, not a control.** A confirmation step in code is a control the model cannot talk its way past. → Put the check where the action happens, outside the model's own output.
+
+**An unbounded loop spends until someone notices.** Steps, tokens and wall clock are the only ceilings a model cannot argue past. → Give the agent a hard budget and a stopping condition defined outside the prompt.
+
 ## What good looks like
 
 Model output is untrusted input at every boundary it crosses, and the worst a wrong action can do is

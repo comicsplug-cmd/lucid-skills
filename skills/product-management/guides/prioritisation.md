@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2028-12-06
 ---
 
+## Principles
+
+**A score records a decision; it does not make one.** The arithmetic only propagates the inputs, and the judgment lives in which numbers were chosen, so a ranking that surprises everyone is evidence of a bad input rather than a bad model. → Make every input traceable to a measurement and record who chose it.
+
+**A scale can only rank things that share it.** Reach in users and reach in teams cannot be divided by a common effort and still mean anything; the resulting order is a property of the units, not of the work. → Keep incomparable items on separate lists and move them by explicit override rather than by tuning a weight.
+
+**Confidence is the honesty valve.** Hiding "we have no evidence" inside a point estimate removes the one place where uncertainty could be recorded, and the list then reads more certain than the team is. → Lower confidence where evidence is thin and treat 50% as the floor that means anything.
+
+**An override is part of the ranking, not an exception to it.** Dependencies, contractual dates and table stakes reorder the list for reasons the score cannot express; leaving them implicit lets the score be cited for a decision it never made. → Write each override down with its reason and its date.
+
 ## What good looks like
 
 A ranking whose inputs are visible, whose disagreements are about the inputs rather than the score,

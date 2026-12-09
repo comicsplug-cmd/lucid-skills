@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**An access line is not an audit record.** A request log says a request happened but not who acted on which object or under which policy. → Log the decision with actor, action, object, outcome and time.
+
+**A log the application can edit is not evidence.** If the same credentials that run the app can delete the record, an attacker who owns the app owns the history. → Write to a separate account with write-only credentials and no delete permission.
+
+**Identifiers change; stable ids do not.** An email or display name in an audit record breaks the trail when the user renames themselves. → Record the actor by immutable id and correlate with a request id shared with application logs.
+
+**Logging a secret turns the audit trail into a second breach.** A token or password value in a log line is copied into every downstream system. → Log a token id or hash prefix and the fact a field was submitted.
+
+**Volume is a poor signal for an attacker's behaviour.** A single denied access to an unrelated object matters more than a thousand routine failures. → Alert on patterns: repeated failures for one account, privilege changes outside a window, access to objects with no relationship to the actor.
+
 ## What good looks like
 
 Authentication, authorization and data access each leave a record naming the actor, the action, the object, the outcome and the time. The application writes but cannot edit or delete. A reviewer can reconstruct one user's session without access to the production database.

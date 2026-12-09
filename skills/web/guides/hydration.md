@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**Hydration attaches to markup; it does not recreate it.** When the client's first tree differs, the framework discards the server DOM and rebuilds it, producing the flicker and focus loss the user noticed. → Make the first client render a pure function of the same data the server had.
+
+**A value read from the client cannot be known by the server.** A timestamp, a random id or a read of `window` produces a tree the server could not have sent, so the mismatch is an impossible contract rather than a rendering bug. → Compute the value after mount or pass it from the server as a prop.
+
+**A stable placeholder is a real answer to an unshareable value.** Rendering the same placeholder on both sides gives server and client something identical to agree on before the client fills the slot. → Use a placeholder for client-only subtrees instead of tolerating a warning.
+
+**A suppression at the root hides the evidence.** Suppressing the warning at the app root leaves the mismatch happening silently and removes the signal that would have found it. → Narrow suppression to the single text node whose difference you accept.
+
 ## What good looks like
 
 The client's first render matches the server's markup exactly, so hydration attaches without replacing

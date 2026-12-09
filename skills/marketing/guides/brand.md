@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**Availability is built by reach, not by affection.** A brand is bought when it comes to mind in a buying situation, which depends on how many people know it and how many situations it is linked to. → Invest in penetration and distinct situations before deepening existing relationships.
+
+**Loyalty follows size rather than causing it.** Small brands have fewer buyers who are also slightly less loyal, so deepening the few cannot produce the growth that adding buyers does. → Read penetration as the growth metric and loyalty as its consequence.
+
+**Most of the market is not buying right now.** Brand investment speaks to the large out-of-market majority and is repaid over quarters, so a lead metric cannot see its effect. → Measure awareness over time in the category's own survey.
+
+**Consistency is what makes an asset work.** Recall comes from repeating the same distinctive device; a refresh resets the clock on memory already built. → Carry distinctive assets across campaigns and rebrands.
+
 ## What good looks like
 
 The brand is easy to bring to mind in a buying situation and easy to find when someone acts. Investment

@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**An unnamed measure guarantees an activity report.** A campaign without a pre-committed measure will be judged by whatever is easiest to count at the end. → Set the primary measure and its baseline before launch.
+
+**A channel is a distribution decision, not a creative one.** Its job is to put the message where the audience already is in the right mindset, so team familiarity is not a reason to use it. → Choose channels from the audience, adding one at a time.
+
+**Attention with no next step is wasted.** A campaign that creates interest and has no defined action for the interested person loses the attention it paid for. → Decide the follow-up before spending.
+
+**One measure reports one half of a two-job campaign.** A launch that must create memory and take orders works on two clocks, so a single number can describe only one. → Split the jobs or name which one the measure tracks.
+
 ## What good looks like
 
 A one-page brief that names the audience, the single message, the action, the measure, and the budget —

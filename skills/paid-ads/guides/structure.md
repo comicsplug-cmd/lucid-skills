@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
 
+## Principles
+
+**The objective is the root of the tree.** Every level below it optimises toward that outcome, so a traffic objective paired with a revenue goal is an error no creative can correct. → Choose the objective before building anything.
+
+**One variable per ad set is what makes a result interpretable.** If audience, bid and creative all change together, a win cannot be attributed to any of them. → Change one thing per level.
+
+**Parallel campaigns for the same audience compete with themselves.** They bid up each other's auctions and split the conversion signal the optimiser needs. → Turn off the old before turning on the new.
+
+**An account accretes experiments by default.** Old campaigns with no spend still hold structure and confuse the next reader, so the tree decays without maintenance. → Audit on a schedule and archive what has stopped learning.
+
 ## What good looks like
 
 Every campaign has one objective and one budget decision it answers, every ad set changes exactly one

@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**The metric is the 75th percentile of real sessions.** A local Lighthouse run on a warm cache measures a machine no visitor has, so it is a debugging aid rather than the thing being reported. → Measure the field first and treat lab scores as a way to reproduce, not to claim.
+
+**Each of the three metrics usually has one cause.** LCP is one element arriving late, INP is one handler doing too much synchronously, CLS is one element with no reserved space; hunting "performance" broadly finds none of them. → Identify the specific element or handler before applying a fix.
+
+**An aggregate can be healthy while a device in the tail is not.** A good p75 averages over devices and connections, so the slow device generating the complaint hides inside the remaining quarter. → Split field data by device class and connection before concluding the page is fast.
+
+**A budget enforced in CI is the only one that holds.** A target in a wiki is renegotiated with every release, while a kilobyte limit that fails the build is enforced without a meeting. → Set a per-route budget and fail the build on regression.
+
 ## What good looks like
 
 Core Web Vitals at the 75th percentile of real users: LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1. Field data,

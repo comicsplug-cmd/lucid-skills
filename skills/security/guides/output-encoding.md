@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**The sink determines the encoding, not the value.** The same string is safe in HTML text and executable inside a script block because different characters are special in each. → Escape at the point of output for the context it lands in.
+
+**An engine that infers context is right until it misclassifies.** A value moved from text into an attribute or a URL changes context without changing the code that renders it. → Prefer APIs that choose the encoding and keep the bypass sinks few and named.
+
+**Escaping is not sanitizing.** Escaped HTML shows markup as text, which is wrong for a rich-text field that must render. → Run user HTML through an allow-list DOM sanitizer after parsing and sanitize on render.
+
+**A URL scheme is executable input.** JavaScript and data schemes in a link run code rather than navigate. → Allow only the schemes the feature needs and encode path segments separately.
+
+**Trusted Types turn a sink into a type error.** The browser refuses a raw string where a safe value is required, so a missed escape fails closed. → Enable them where supported and keep the small set of bypasses reviewable.
+
 ## What good looks like
 
 Values are escaped by the templating layer, for the context they land in, by default. The places that deliberately bypass it are few, named, and small enough to read in one sitting.

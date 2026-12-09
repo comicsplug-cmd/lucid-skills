@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A price is only right relative to a value metric.** If the metric does not grow as the customer's benefit grows, the bill eventually disagrees with the value delivered. → Choose the metric before the number.
+
+**Willingness to pay is measured, not inferred from a competitor.** A competitor's price embeds a different segment and cost base, so copying it imports a decision you cannot see. → Survey target buyers before naming a number.
+
+**Tiers are choices about who they are for.** Differences expressed as feature counts make the cheapest tier unusable, which pushes buyers to the middle by frustration rather than fit. → Describe each tier by who it serves.
+
+**An ad-hoc discount becomes the price.** A buyer who learns that asking lowers the number will ask next time, so the published price stops being the anchor. → Discount by rule with an expiry.
+
 ## What good looks like
 
 The price came from measured willingness to pay in the target segment, the packaging follows a value metric that grows with the customer's benefit, and discounting follows a rule rather than a negotiation.

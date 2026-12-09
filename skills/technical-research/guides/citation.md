@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2028-12-06
 ---
 
+## Principles
+
+**A citation is instructions for rechecking, not a badge of having checked.** A link to a homepage leaves the reader to find the claim again. → Link the specific section, line, or artefact.
+
+**A claim that changes needs its version and date inside the claim.** Without them the next reader checks a different fact and believes they confirmed yours. → Put the revision and the access date in the sentence itself.
+
+**A copied citation inherits errors you did not see.** The confidence attached to it was earned by somebody else's reading. → Open the source before citing it.
+
 ## What good looks like
 
 A reader can follow any claim to the thing that supports it in one step, see when it was checked, and

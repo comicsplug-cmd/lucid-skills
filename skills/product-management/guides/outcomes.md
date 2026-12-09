@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2028-12-06
 ---
 
+## Principles
+
+**A baseline measured after launch is chosen to fit.** Once the change exists, the comparison point can be picked to make the result look good; measuring before removes that freedom. → Record the baseline and its date before the build starts.
+
+**A decision written down before the result is the only one that cannot be rationalised.** After the number arrives, every miss has a story about confounding or seasonality; pre-committing which result triggers which action removes the story from the decision. → Write the hit and miss branches in advance and follow them literally.
+
+**A leading proxy is a bet about the lagging measure.** It earns trust only if it has been shown to move when the outcome moves, and a quarter later the team may be gone while the proxy is still quoted as proof. → Name the proxy, state the evidence linking it, and re-check the link once the outcome matures.
+
+**A miss is information about the problem model.** A feature that failed to move the metric falsifies some assumption about the circumstance, which is more valuable than an explanation of why the metric was wrong. → Record which assumption the miss disproved and revise the problem statement.
+
 ## What good looks like
 
 A metric, a baseline, a target, and a date — agreed before the work starts, so whether the feature

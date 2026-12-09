@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A task that names a control tests obedience.** "Click Repeat" tells the participant the answer, so success measures whether they followed an instruction rather than whether the design communicates. → Write the task as a goal and let the participant find the route.
+
+**Silence is the instrument.** Explaining, prompting or defending turns the session into a demo and removes the evidence of where the design failed on its own. → Say nothing while they work and record what they actually did.
+
+**An observation is data; an interpretation is an argument.** "Clicked Settings twice, then used search" can be checked; "was confused by the navigation" can be disputed in the meeting that decides whether to fix it. → Write observed behaviour and attach a severity separately.
+
+**Five people measure the design only when the task is unfamiliar.** On a single-screen tool used by experts, the same five are measuring their own familiarity and finding vocabulary problems rather than learnability. → Change the participants or the task when the product has only one thing to do.
+
 ## What good looks like
 
 Participants attempt a realistic task unaided, the failures are written as observed behaviour, and each

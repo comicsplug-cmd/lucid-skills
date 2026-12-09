@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**One artifact deployed everywhere is what makes a deploy reproducible.** A branch or file per environment means the thing tested is not the thing shipped. → Keep differences as runtime values and rebuild nothing between environments.
+
+**A value with one possible value is indirection, not configuration.** A variable that never varies adds a place to set it wrong. → Keep it in code as a default and reserve environment overrides for real differences.
+
+**When a required value is discovered, the failure has already moved.** A missing variable read on the first request becomes a confusing outage instead of a clear boot failure. → Validate required values at startup with types and fail with a list.
+
+**A secret in the environment turns the process table and logs into leak paths.** Environment values are readable by more of the system than a scoped secret store. → Keep secrets in a secret manager and give them different lifetimes from ordinary config.
+
+**A console edit has no history and no reviewer.** Configuration changed outside the pipeline drifts from the repository and nobody can say when. → Route config changes through the same reviewable pipeline as code and namespace names consistently.
+
 ## What good looks like
 
 One artifact deploys to every environment. The differences are values supplied at runtime, not branches

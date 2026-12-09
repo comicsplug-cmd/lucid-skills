@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**Each request type has its own freshness contract.** Hashed assets never change and can be cache-first; HTML and current data cannot, so one strategy for all of them is wrong for at least one. → Choose the caching strategy per request type from how stale the answer may be.
+
+**A cached read of a current value is a wrong answer, not a slow one.** A price or balance shown from yesterday's cache looks authoritative and produces a decision on false data, so the offline path has to refuse. → Treat freshness-sensitive reads as network-only and show a stale value only with its timestamp.
+
+**A cache name tied to the build is what makes deletion possible.** Without versioning, old chunks accumulate across deploys and eventually consume the quota. → Version the cache by build and purge every other name in activate.
+
+**A worker that updates without telling the page can strand an open tab.** New HTML with old JS, or the reverse, fails in ways that look unrelated to the deploy. → Activate deliberately with a reload prompt rather than silent skipWaiting.
+
 ## What good looks like
 
 A repeat visit renders without the network. A failed navigation shows a page that says the connection is down, not a browser error. A deploy reaches users on the next load rather than after a hard refresh nobody performs.

@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A substring scan is not a search index.** `LIKE '%term%'` cannot rank and cannot use a B-tree, so it reads the whole table and returns whatever order it finds. → Build a lexeme index for the text fields that matter.
+
+**A query the user typed is not a query string.** Apostrophes and operators in the input turn a concatenated `tsquery` into a syntax error or an injection surface. → Parse input into the query with a search parser.
+
+**Ranking is a business decision disguised as a score.** Text relevance puts a decade-old perfect match above today's good one. → Rank on text and then break ties with recency or popularity.
+
+**A stemmer is a claim about one language.** One configuration applied to a mixed catalogue stems one set of rows correctly and leaves the rest matching nothing. → Choose the configuration per row where the corpus is multi-language.
+
+**Approximate matching needs its own index.** Trigram similarity answers partial words and typos that lexeme matching cannot. → Add it for the failure cases rather than asking the full-text index to do both.
+
 ## What good looks like
 
 Search has its own index, a ranking that puts the most relevant row first, and a query syntax the user's input is parsed into rather than concatenated. A typo returns suggestions instead of nothing.

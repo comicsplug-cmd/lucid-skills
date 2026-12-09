@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**The description is the whole documentation.** The model cannot read the handler, the types file or the tests; it sees the name and the description. → Write them as the prompt that will be read.
+
+**One tool with a mode switch is two decisions.** The model must first choose the tool and then choose the mode, and the second choice is where it goes wrong. → Give each verb its own tool and name.
+
+**An error is the only feedback the model gets after a failed call.** A bare 500 says nothing about what to change, so the next call repeats the first. → Return an actionable message with the correction and a hint about the next call.
+
+**Every exposed tool is a token cost on every request.** Ten distinct tools beat sixty overlapping ones, and a catalogue needs a search surface instead of a list. → Budget the tool surface and return only the fields the next step needs.
+
 ## What good looks like
 
 Each tool is one verb with a name the model would have guessed, its description is the only documentation

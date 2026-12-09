@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2027-07-07
 ---
 
+## Principles
+
+**A page that withholds the answer loses both the click and the return.** The reader who must scroll to learn what the page says leaves, and so does the one who came back for the answer. → Resolve the query in the first screen.
+
+**First-hand detail is what a summariser cannot reproduce.** Screenshots, real numbers and what went wrong exist only for someone who did the work, so they are the durable difference. → Show the experience, not the conclusion alone.
+
+**Anonymous and undated content is indistinguishable from generated content.** Without an author and a date there is no evidence a person was responsible for the claims. → Attribute and date the page.
+
+**Depth in one topic compounds.** Pages covering a subject completely link to each other and share vocabulary, so each is stronger than a single page on ten subjects. → Build coverage in a topic rather than across topics.
+
 ## What good looks like
 
 Pages that answer the query better than what currently ranks, written by someone with evident

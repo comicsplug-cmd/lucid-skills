@@ -1,55 +1,125 @@
 ---
 name: ui
 description: |
-  Search tool for UI Design practice. MANDATORY: run FIRST for any UI Design task, before writing
-  code or answering from memory. Trigger immediately for: visual hierarchy, typography, type scale, colour palette, contrast,
-  spacing, grid, layout, component states, design tokens, design system, dark mode, focus ring. Do not
-  trigger for: user flows and research, accessibility conformance audit, front-end rendering strategy.
+  Visual design of interfaces: what a screen communicates before it is read. Load before choosing
+  layout, type, colour, spacing, or component states, and before answering from memory.
+  Trigger for: visual hierarchy, typography, type scale, colour palette, contrast, spacing, grid,
+  layout, component states, design tokens, design system, dark mode, focus ring.
+  Not for: user flows and research, accessibility conformance audit, front-end rendering strategy.
 ---
 
 # UI
 
-Search and retrieve the standard before you write the code or the answer, rather than
-improvising one from training data.
+## 01 Purpose
 
-## Primary workflow
+An interface fails in three ways: the user cannot tell what is actionable, what belongs together,
+and what just happened. This discipline exists to make those three legible without instruction.
 
-### 1. Search
+The cost is attention. A user who has to think about the interface spends that attention on the
+task instead — and where the action is irreversible, hesitation is either a lost action or a
+miscast one.
 
-```sh
-lucid search "spacing scale and grid" --domain ui
-```
+## 02 Principles
 
-`components.tsv` lists what this domain covers, one row per component. Name the component the
-task is in, and pass it with `--component`: a component is a filing cabinet inside this skill, not a
-skill of its own, so the search still runs in the domain you already loaded. `lucid components
-<domain>` prints which components have a guide and which are still empty.
+**Perception is comparative.** No value is seen alone; a colour, size, or gap is judged against its
+neighbours. → Spacing and type are scales of ratios, not absolute values picked one at a time. A
+16px gap beside a 15px gap reads as a mistake, not as subtlety.
 
-Two to five words, naming the technique rather than the situation. The hits carry the guide in
-the id, so the search routes as well as retrieves.
+**A name is an interface.** Anything named after its material leaks that material into every
+consumer. → Tokens named for their job (`surface`, `danger`), not their appearance (`blue-500`).
+The same principle names columns and functions.
 
-When the request arrived as a symptom rather than a technique — "it charged my customer twice" —
-run `lucid symptoms "<the symptom>"` first. It matches only the guides' trigger conditions, so it
-is precise, and it is the only search that works before the mechanism has a name.
+**Contrast is a relation, not a property.** A foreground has no contrast until it has a background.
+→ Every ink token declares its surface, and the pair is checked at build time rather than eyeballed.
 
-### 2. Retrieve
+**Lightness encodes elevation.** Depth is read as lightness before it is read as shadow. → Dark mode
+raises surfaces by lightening them. Inversion destroys the depth cue and the screen reads as a
+photo negative.
 
-```sh
-lucid retrieve ui/layout#how-to
-```
+**A channel that can fail needs redundancy.** Hue fails for about one man in twelve, on monochrome
+and forced-colours displays, and in sunlight. → Meaning carried by colour is paired with a second
+channel: text, icon, shape, or position.
 
-A section, not a whole guide — a tenth of the cost and usually the answer. Drop the `#section`
-to read the whole guide.
+**Attention is a budget.** Every emphasised element raises the cost of every other. → Hierarchy is
+built by removing weight from the majority, not by adding it to the minority. Three weights, two
+sizes, and a reason for each exception.
 
-### 3. Verify and apply
+**The interface is the state machine made visible.** What the user sees is a projection of what the
+system knows. → Every state the system can occupy has a rendering, including empty, loading,
+degraded, and failed. A state with no design ships as a blank screen.
 
-Check the result against the source it cites before shipping. If the guide's `recheck_by` date
-has passed, treat the version-specific claim as unconfirmed.
+**Motion explains change.** → Duration is proportional to distance and to the size of the change.
+Anything past ~200ms is explaining a spatial relationship or it is decoration. Reduced-motion
+carries the same information, not less of it.
 
-## Version notes
+**Space is the cheapest grouping device.** → Group with proximity first, then borders, then colour,
+then containers. Each box added is a cost paid on every screen that inherits it.
 
-Platform systems move: Material 3 Expressive shipped with Android 16 (in AOSP from 2025-11-12), and Material Views 1.14 is the final stable MDC-Android release — the system is Compose-first now. The typographic and spacing advice here does not depend on that.
+**Legibility beats expression at the constraint.** → At 320px or at 200% text, the expressive choice
+loses. Test at the constraint, not at the width the design was drawn at.
 
-## Boundaries
+**An invariant nothing checks is a comment.** A stylesheet that claims AA contrast in its header and
+is never measured is asserting a fact about itself. → Contrast, type floor, and spacing scale are
+lint rules in CI or they are wishes. The claim and the check are different artifacts, and only one
+of them survives the next commit.
 
-Out of scope here: user flows, research and information architecture are `ux`; WCAG conformance and front-end rendering are `web`; implementing components in a framework is the relevant engineering domain.
+## 03 Judgement
+
+Proximity beats similarity for **grouping**; similarity beats proximity for **category**. Two things
+serving one action sit close; two things of one kind look alike even when far apart. When both must
+hold, group with space and distinguish with weight — never with hue alone, because hue is already
+carrying meaning.
+
+Consistency loses to local legibility at the constraint. A consistent component that is unreadable
+at 320px is not consistent; it is broken everywhere it appears small.
+
+Hierarchy loses to completeness when the action is irreversible. On a confirmation screen the
+destructive choice must be unmistakable even when that flattens the visual order.
+
+Redundancy beats minimalism when the channel is unreliable. A monochrome-safe design looks heavier
+on a colour display and is correct on both.
+
+Motion yields to latency. If the action is slow, the pending indicator is the feedback and the
+transition is noise.
+
+## 04 Adaptation
+
+At 320px the ratio scale compresses to three steps. Eight cannot resolve at that width, so density
+wins over range.
+
+At 200% text, fixed heights fail first. Any container sized to its text becomes a container that
+clips.
+
+On a one-off public action, recognition beats recall: labels stay visible, and the icon-only
+affordance is for repeat users.
+
+In forced-colours mode the redundancy principle becomes absolute. Every distinction carried by
+colour has to survive as a shape or a word.
+
+For a brand-led palette, the brand colour is usually too saturated for large areas. It stays an
+accent and the surface is derived from it.
+
+## 05 Evaluation
+
+Right when a first-time user names the primary action unprompted and can say what happens next.
+
+Right when the screen holds at 320px and at 200% text with no horizontal scroll.
+
+Right when every state — empty, loading, degraded, error, success — has a rendering someone has
+seen on a device.
+
+Wrong when two elements compete at the same weight, leaving the eye no entry point.
+
+Wrong when a distinction exists only in hue, or a state exists only in the happy path.
+
+Wrong when a component looks correct in the design file and clips at the constraint.
+
+## Operating the corpus
+
+This page is the discipline; the guides are the situation-level detail. `lucid symptoms "<what you
+see>"` when the request arrives as a symptom, `lucid search "<technique>" --domain ui` when it
+arrives as a technique, `lucid retrieve ui/<guide>#how-to` for one section rather than a whole file.
+
+Version facts, dated 2026-12-08: Material 3 Expressive shipped with Android 16; Material Views 1.14
+is the final stable MDC-Android release. The typographic and spacing advice here does not depend on
+either.

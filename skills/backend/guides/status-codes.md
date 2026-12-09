@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**The status line answers the client's next question.** A code describing the server's internal state leaves the caller guessing whether to retry, fix or sign in. → Choose the code that answers what the client does next.
+
+**Intermediaries act on the status before the body is read.** Caches and generic clients treat a 200 as success regardless of a `success: false` field. → Put the outcome in the status and reserve the body for detail.
+
+**A code that reveals existence is a privacy control.** Returning 403 where 404 would do tells a caller a resource is there. → Use absence when the caller is not entitled to know.
+
+**One request can have more than one outcome.** A batch that half succeeded has no single code that is honest about both halves. → Return 200 with a per-item result and let each item carry its own outcome.
+
 ## What good looks like
 
 The code alone tells the client what happened and whether retrying could help. A client that reads only

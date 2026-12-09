@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**The vocabulary is larger than the set of results.** schema.org accepts types that earn no rich result, so valid markup can still change nothing in search. → Start from the result you want and check its eligibility.
+
+**Markup is a description of the page, not a place to make claims.** A rating or price that is not visible produces a manual action, because the machine-readable copy disagrees with the human one. → Mark up only what the page shows.
+
+**Validity and eligibility are separate checks.** A type can be syntactically perfect and still unsupported, so passing the validator says nothing about whether a result appears. → Validate against both the vocabulary and the eligibility rules.
+
+**A hard-coded price and an API-rendered price will disagree.** The markup and the page come from different sources, so one template change makes them contradict each other. → Generate both from the same data.
+
 ## What good looks like
 
 The markup describes content visible on the page, validates against both the vocabulary and Google's eligibility rules, and targets a rich result the page is actually trying to win.

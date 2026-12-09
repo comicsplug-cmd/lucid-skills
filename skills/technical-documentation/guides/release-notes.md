@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A note describing the work is written by the team for the team.** "Refactored retry handling" answers the question the author had while making the change, not the question of the reader whose integration broke. → Write what changed for the affected reader and what they should do about it.
+
+**Breaking changes are a risk signal, so they lead.** A reader scanning for whether they are affected wants the danger first; mixing it with improvements makes the scan fail exactly when it matters. → Separate breaking, added and fixed in that order and read the first section as the decision.
+
+**A breaking change without a migration path is a notice, not a note.** Naming the old call and the new one is what turns "your integration broke" into a task the reader can complete. → Give the old signature, the new one, a translation sample and the date the old one stops working.
+
+**Where the only reader is the team, the pull request is the migration path.** An internal library with one consumer has no upgraders, so the note becomes an archive record and its instruction function is served by the diff. → Write the archive entry for that reality instead of pretending there is an external audience.
+
 ## What good looks like
 
 A release note says what changed, who is affected, and what to do about it. Breaking changes are a separate section, and each one names the old call, the new call and the date the old one stops working.

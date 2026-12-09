@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Interface text is the whole explanation of state.** The system knows what happened and the user sees only the label, so a label that describes the interface rather than the outcome leaves them to guess. → Name the object and the result in every label.
+
+**An error is three questions, not one.** The user needs to know what happened, why, and what to do; an answer to only the first sends them back to guesswork. → Put all three in one sentence.
+
+**A confirmation without a count gives nothing to check.** "Are you sure?" asks for certainty about an unknown object, so the user can only guess at what they are agreeing to. → Name the object and the number being affected.
+
+**On failure, warmth reads as concealment.** A cheerful tone while the system is broken suggests the message is managing feelings rather than reporting facts. → State the break plainly and keep the register even.
+
 ## What good looks like
 
 Every label names what it does, every error says what happened and what to do next, and every empty state explains how it will fill. A reader never has to guess what a button will do to their data.

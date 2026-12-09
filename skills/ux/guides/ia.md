@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**Navigation is a prediction the user makes before looking.** They guess which section a thing lives in; when the guess fails they switch to search, so the test of IA is the first guess rather than the eventual find. → Test whether people predict the right section, not whether they can find the item.
+
+**Labels are signposts in the user's vocabulary.** A label using internal terminology points somewhere the user would never look because they would not have typed that word. → Take labels from the card sort and search logs, not from the glossary or the org chart.
+
+**A card sort reveals the grouping available to its participants.** In an expert tool the users' model is the domain's structure, so the sort reproduces the manual's table of contents and says nothing about how a newcomer would navigate. → Ask who will actually browse before treating a sort as the taxonomy.
+
+**Depth costs a click and a chance to be lost.** Each added level makes the location less predictable and the breadcrumb less useful, while breadth makes the labels carry more of the meaning. → Trade depth for breadth when the labels can still be distinguished.
+
 ## What good looks like
 
 The top-level structure has five to seven items, named in the users' vocabulary, and someone can

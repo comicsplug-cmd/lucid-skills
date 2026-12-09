@@ -10,6 +10,27 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A test's layer decides what it can fail on.** A JVM test of a ViewModel cannot observe an Activity or
+a platform version, and adding more of them cannot find that class of bug. → Keep logic on the JVM and
+reserve the device matrix for behaviour that needs the platform.
+
+**A fake at the boundary replaces one dependency, not the architecture.** Faking the repository tests
+the use case; faking the HTTP client tests a library that is already tested. → Define fakes at
+interfaces the app owns, with one fake per boundary.
+
+**Uncontrolled time is a second system under test.** `Thread.sleep` bets on scheduling while animations
+and async state settle on their own clocks. → Advance the test clock and wait on explicit conditions so
+a failure names the behaviour.
+
+**Coverage counted twice is coverage lost once.** The same flow on Robolectric and instrumentation with
+different fakes yields two suites that disagree rather than two checks that agree. → Assert each
+behaviour at one layer and let the layers differ by what they can observe.
+
+**A flaky test is a defect with an owner.** A retry hides the condition the suite existed to catch, so
+the third green run proves nothing. → Fix the cause or delete the test; CI retries are not a strategy.
+
 ## What good looks like
 
 Logic is tested on the JVM in milliseconds, Compose UI is tested with a fake at the boundary, and only the handful of flows that touch the platform run on a device. A failure names the behaviour, not the test harness.

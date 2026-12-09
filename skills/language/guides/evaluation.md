@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**Comprehension belongs to the reader-task pair, not to the text.** A score computed without a task measures the reviewer's taste, which changes with mood and seniority. → Define the task before judging the draft.
+
+**A wrong action is observable; a feeling of clarity is not.** Readers report understanding generously but show it accurately when asked to point or act. → Ask them to show where they would click, not whether it was clear.
+
+**Comprehension failures cluster.** The same fault defeats everyone who reaches it, so a few readers surface most of what a hundred would report. → Three readers and a real task beat a large survey and a preference score.
+
+**Each failure mode selects a different repair.** Wrong word, missing fact, wrong order, and too much text have different fixes, so a single verdict cannot choose one. → Classify every observed failure before rewriting.
+
+**A readability score detects density, not correctness.** It counts surface features that correlate with difficulty and is blind to a true sentence about a familiar term. → Use it as a smoke alarm; keep the task test as the verdict.
+
 ## What good looks like
 
 Quality is assessed by whether a reader can do the task or answer the question after reading, with a

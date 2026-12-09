@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**Round trips, not query time, are the cost of a loop.** Two hundred one-millisecond queries spend two hundred milliseconds in transit, which no index can remove. → Count queries per request, not just the duration of each.
+
+**Correct results hide the N+1.** Every query returns the right rows, so tests with three fixtures pass and the shape is invisible in the output. → Assert the query count with two different row counts.
+
+**Eager loading can trade a loop for a fan-out.** A join across a one-to-many relation duplicates the parent for every child and can return ten thousand rows for fifty. → Fetch children in one query by parent id and assemble in memory when the join duplicates.
+
+**A constant query count is not a constant cost.** An ORM that batches ten thousand ids into one `IN` list has fixed the count and grown the statement. → Bound the batch size and watch the parameter list as well as the count.
+
+**A high-frequency fingerprint is visible in aggregate.** One statement called millions of times with a tiny mean time is the loop, even when no single call looks slow. → Look at call counts in `pg_stat_statements`.
+
 ## What good looks like
 
 A request issues a fixed number of queries — typically one to four — regardless of how many rows it

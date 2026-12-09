@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A scale turns spacing into arithmetic a team can share.** A 37px gap cannot be reproduced or reviewed, while a step on a 4px scale can be named and reused. → Pull every gap from one scale so no value is someone's guess.
+
+**Proximity is the cheapest way to say what belongs together.** The eye groups by distance before it reads a border, so a smaller gap inside and a larger gap between states the grouping for free. → Make the two jobs different steps and keep their ratio large enough to see.
+
+**Density belongs to a surface, not to a designer.** A data table and a marketing section carry different amounts of information per pixel, so the same space reads as cramped in one and airy in the other. → Set density per surface by choosing different steps of the same tokens.
+
+**Vertical spacing is what makes a page feel composed.** Sections tuned one at a time produce a rhythm that changes without reason; consistent steps make the page read as one document. → Apply the scale down the page as well as across it.
+
+**A dense surface can exhaust the scale.** A trading screen needs gaps below the smallest step, at which point the scale stops being arithmetic and becomes a set of exceptions. → Keep the dense surface on its own lower scale rather than littering the shared one with exceptions.
+
 ## What good looks like
 
 Every margin and padding is a step on one scale, so no gap is a number someone eyeballed. Space inside a group is visibly smaller than space between groups, and the grouping is legible before any border is drawn.

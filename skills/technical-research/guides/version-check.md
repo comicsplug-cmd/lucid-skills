@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A version claim is three facts: identifier, check date, and place.** Remove any one of them and the claim cannot be audited later. → Record all three where the claim is written.
+
+**"Current" is a function of a date.** The word becomes false the moment the source moves, and nothing in the text records when it was true. → Write "as of YYYY-MM" in place of it.
+
+**A behaviour without a version has no handle to recheck.** An undated observation of a live system cannot be pinned to the state that produced it. → Give the observation a date and a scope.
+
 ## What good looks like
 
 A version claim carries three things: the identifier as published, the date you checked, and where

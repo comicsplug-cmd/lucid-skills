@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Activation is the value arriving, not an account being created.** A signup is a leading indicator that the product can still turn out to be worthless, so it cannot be the event a lifecycle optimises. → Define activation as the first delivered outcome.
+
+**The predictive action is found, not chosen.** Week-one behaviour that correlates with week-eight retention is the lever; a feature tour that looks like progress may have no such correlation. → Correlate early actions with later retention and onboard toward that action.
+
+**Averages hide the curve that matters.** Flat average retention can be a decaying cohort propped up by new growth, so it cannot tell you when users leave. → Read retention as cohort curves.
+
+**A comparison to last month measures the season.** Without a holdout, a lifecycle message is credited with whatever else changed in the period. → Test against a holdout group.
+
 ## What good looks like
 
 Each stage has one metric and one intervention, and each intervention is measured against a holdout rather than against last month. Activation is a delivered outcome, not a signup.

@@ -10,6 +10,14 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A throughput number describes the test's traffic, not the system.** Request mix, arrival shape, and data volume decide which bottleneck appears. → Build the load model from production traffic.
+
+**A threshold is what turns a chart into a test.** Without a pass condition the run is a conversation, and the number can be read whichever way the reader wants. → Put thresholds in the script and name the bottleneck behind them.
+
+**A load model transfers only if the data transfers.** At a fraction of production's volume the planner picks different plans, so a green threshold measures a system nobody runs. → Match data volume before trusting the result.
+
 ## What good looks like
 
 The load model comes from production traffic — the request mix, the arrival pattern and the think time. The result is a pass or fail against thresholds, plus a named bottleneck that someone can act on.

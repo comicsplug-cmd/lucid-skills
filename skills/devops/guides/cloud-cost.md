@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A total that grows with traffic says nothing about efficiency.** Cost per request isolates a change in unit economics from a change in volume. → Report unit cost per request, tenant or build beside the total.
+
+**A tag added after creation has no history to attach to.** The mapping from a resource to its owner exists at creation or lives only in memory. → Tag service, environment, owner and cost centre at creation.
+
+**Reserved capacity is paid whether it is used or not.** In Kubernetes you pay for requests, so a request four times the p95 buys unused capacity. → Right-size from measured utilisation and sweep idle resources.
+
+**The second-largest line is often not an instance.** Cross-zone traffic, egress and NAT appear in nobody's per-service bill. → Price the architecture, including data movement, not just compute.
+
+**A budget that halts production is an outage with a finance label.** A hard stop converts a cost signal into customer impact. → Set budgets as alerts with an owner and review the top lines monthly.
+
 ## What good looks like
 
 Spend is attributable to a service, a team and an environment, and the largest line is a decision someone owns and can change. Cost per request, per tenant or per build is tracked alongside the total.

@@ -10,6 +10,14 @@ verified: 2026-12-07
 recheck_by: 2027-06-07
 ---
 
+## Principles
+
+**A sweep from memory misses the guides that quietly rotted.** Recollection favours the domains that feel stale, not the ones that are. → Generate the due list from metadata.
+
+**An unchanged verdict is evidence.** Recording only changes gives no proof that the rest was read. → Record the check date even when nothing moved.
+
+**A manual pass over a large corpus is a sample, not a census.** Whoever happens to be free chooses it, which makes the result unreproducible. → Use a defined frame and probability-based selection.
+
 ## What good looks like
 
 Every claim carrying a date has a next check date, the due list is generated from metadata, and the pass

@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Slow holds resources while fast fails cleanly.** A dependency that never answers consumes every thread and turns a partial problem into a full outage. → Enumerate down, slow, erroring and wrong separately and bound each call with a timeout and concurrency limit.
+
+**One pool for every dependency lets the slowest set the throughput of all.** Search waiting on threads takes the ones checkout needs. → Isolate with bulkheads, a separate pool or queue per dependency.
+
+**Degradation is a state the interface must render.** A cached listing or a hidden section is only a design if someone decided it before the incident. → Write the response next to each feature, including an honest error where no fallback exists.
+
+**A circuit breaker that opens late has already queued the outage.** Waiting for certainty about health means requests piled up while the dependency was clearly unhealthy. → Fail fast once the signal is clear and shed low-priority load to protect the core.
+
+**An experiment without an abort condition is a scheduled outage.** A steady-state hypothesis with no person allowed to stop it has no boundary. → Rehearse in staging with an abort trigger and a named owner, and close the postmortem with a system change.
+
 ## What good looks like
 
 Each dependency's failure has a designed response, and one failing component costs a named set of features rather than the product. Degradation is a state the interface can render, and it has been exercised before the incident.

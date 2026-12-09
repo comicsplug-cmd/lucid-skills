@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A key that works everywhere is worth stealing everywhere.** A shared long-lived credential gives a compromise of one process the reach of all of them. → Give each workload its own identity and scope the role to the resources it touches.
+
+**Advice to assume a role needs something to attach it to.** A legacy process with a static key on disk has no platform-issued identity, so smallest-role guidance has no handle. → Provide workload identity federation or a platform role before asking for least privilege.
+
+**A trust policy with a wildcard is a role anyone can assume.** The permission looks narrow while the path into it is open. → Review cross-account roles and identity providers for wildcards and test with a call that should be denied.
+
+**Deploy and run permissions have different blast radii.** A pipeline that can delete a database eventually will, at the worst moment. → Separate deploy-time from run-time permissions and cap broad roles with permission boundaries.
+
+**An untested policy is a guess.** Policy simulators know only what was configured, not what the service actually accepts. → Make a call the role should refuse and confirm the denial, then alert on privilege changes and denied-call spikes.
+
 ## What good looks like
 
 Every workload assumes its own role, scoped to the resources it touches. There are no long-lived access keys. A permission change is a reviewable diff, and the blast radius of a compromised service is the resources in its role.

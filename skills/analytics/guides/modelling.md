@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A fan-out join is a silent multiplication.** Joining two one-row-per-order tables on a non-unique key doubles revenue and the chart still renders. → Name the grain in the model and test uniqueness on its key.
+
+**A definition written twice will diverge.** A metric in a transformation model and the same metric in a BI tool are two pieces of business logic that drift independently. → Give each metric one home in the semantic layer and have every consumer read from it.
+
+**Layers exist to keep a change local.** Staging models mirror sources, intermediate models join, and marts serve a business domain; a mart joined to staging bypasses the seam and propagates every source change. → Keep the layers and put business logic in models rather than in the query.
+
+**A source disagreement is a business decision wearing a data costume.** Two systems can each be internally correct while describing the same entity differently, and no transformation reconciles them without choosing one. → Name the authoritative source explicitly and record who made the choice.
+
+**A renamed column breaks every downstream chart at once.** Consumers depend on the shape, so a breaking change is a coordinated event rather than a local edit. → Version breaking changes, announce them, and document grain, owner and source beside every model.
+
 ## What good looks like
 
 One definition per metric, written once in code, and every dashboard reads from it. A model's name states its grain, so a join cannot silently fan out rows. Two teams asking the same question get the same number.

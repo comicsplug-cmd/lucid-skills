@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
 
+## Principles
+
+**The results page is the evidence of intent.** Google has already decided what the query means by what it ranks, so a page of a different type must be far better to compensate. → Read the current results before choosing a page type.
+
+**A page that answers below the fold has already lost the query.** The classification is decided from the first screen, where the reader and the system both look. → Put the answer above the fold.
+
+**Two pages for one intent split their own signal.** They compete for the same query and each receives half the evidence, so neither establishes authority. → Consolidate to one page per intent.
+
+**Intent is a moving target.** A core update can change the shape of the results without the page changing, so a ranking that held for years can stop. → Re-check the results page after updates.
+
 ## What good looks like
 
 Each target query has a page whose type matches the intent — a definition page for a definition, a

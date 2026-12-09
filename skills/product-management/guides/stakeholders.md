@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**Undefined decision rights are decided by volume.** When nobody owns a class of decision, the most persistent party wins by default and the outcome depends on who noticed rather than on what was right. → Assign a decider, consultees and an informed list for each class of decision.
+
+**A meeting where everyone decides is a meeting that reconvenes.** Shared authority produces agreement in the room and no action after it, because no one has the mandate to resolve the first objection that arrives later. → Separate the decider from the consulted and name a tiebreaker where authority overlaps.
+
+**A trigger turns escalation into procedure.** Escalating on frustration reads as politics and teaches people to wait for a crisis; escalating on a pre-agreed condition reads as the system working. → Define the condition, the threshold and the channel in advance.
+
+**Expectations are three things, not one.** Committed, expected and hoped-for collapse into "it's coming", so the first slip spends trust that belonged only to the committed part. → Label which category each statement belongs to when you make it.
+
 ## What good looks like
 
 Each class of decision names one decider, the people who must be consulted, and the people who are informed. Disagreement is resolved at that level rather than by whoever escalates hardest.

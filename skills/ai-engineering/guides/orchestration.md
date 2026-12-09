@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**Two steps that need the same context are one step.** Splitting them duplicates the input and each half loses what the other knew. → Decompose at information boundaries, not at nouns.
+
+**A free-text handoff drops its contract exactly when it matters.** The receiving step cannot tell a partial result from a completed one. → Give each handoff a schema and validate before the next step reads it.
+
+**The model stopping talking is not a termination condition.** A loop needs a condition defined outside the model's own output. → Make termination explicit with a done tool or a checker, and bound steps, tokens and wall clock.
+
+**Parallel work creates a merge problem.** Agents working on overlapping sub-questions produce duplicates and contradictions that the fan-out did not solve. → Keep the merge explicit and start with one agent until a named failure justifies the graph.
+
 ## What good looks like
 
 Each step has one job and an output contract the next step validates. The loop terminates because a condition was met or a budget ran out, not because the model stopped emitting tokens. A failed handoff surfaces as an error rather than a plausible-looking empty result.

@@ -10,6 +10,14 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A test is a guard only if it fails without the fix.** A test that passes against both old and new code is documentation with a runtime cost. → Ask what would break if the production change were reverted.
+
+**Assertions on steps couple the test to a structure that will change.** Call counts and private methods describe the implementation rather than the behaviour the caller depends on. → Assert on observable outcomes that survive a refactor.
+
+**A snapshot records shape, not correctness.** It fails on any change and passes on a wrong output that keeps the shape, so it cannot distinguish a regression from an intended change. → Review the snapshot diff as the assertion itself.
+
 ## What good looks like
 
 Every test in the diff would fail if the production change were reverted. The assertions describe observable behaviour, and the test would survive a refactor that keeps that behaviour.

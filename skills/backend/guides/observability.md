@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**A request is only traceable if its identifier survives every hop.** The edge that generated the id cannot see downstream work unless each service forwards it. → Propagate `traceparent` on every outbound call and return the id to the client.
+
+**Cardinality is decided by the label you choose.** A raw path makes one series per invoice; a route template makes one per endpoint. → Use the route template as the dimension and keep the raw path on the span.
+
+**A sample taken before the outcome cannot favour the interesting request.** At the edge the error has not happened yet, so a random one percent discards failures at the same rate as successes. → Decide after the outcome and keep every error and slow trace.
+
+**Alerts should fire on what a user feels.** CPU is a cause and often normal, while error rate and p99 are the symptom that prompted the page. → Alert on symptoms and use causes for diagnosis.
+
 ## What good looks like
 
 Given one failing request, you can name the service, the route, the status, and the slow dependency —

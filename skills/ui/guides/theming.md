@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A theme is a remapping, not a second stylesheet.** When a component names a primitive it hard-codes one theme; when it names a meaning the theme is one block of values elsewhere. → Keep primitives and semantics in separate layers and let components consume only semantics.
+
+**A choice that is not remembered is a promise broken.** A toggle that resets on reload tells the user a setting was kept when it was not, which is worse than offering no choice. → Default to the system scheme and persist any explicit choice.
+
+**Contrast does not transfer between themes.** A pair that clears 4.5:1 on white can fail on near-black, and whoever built the light theme is blind to it. → Measure every foreground and background pair in each theme independently.
+
+**Elevation in the dark is carried by lightness.** Shadows vanish against black, so a raised surface must be lighter rather than shadowed to read as above. → Rebuild the elevation scale for dark surfaces instead of reusing shadows.
+
+**Colour is not the only thing a theme changes.** Where type or spacing also differ per theme, semantic colour tokens remap the hue and leave the layout to drift with nothing to catch it. → Extend the theming layer to type and spacing when a theme touches them.
+
 ## What good looks like
 
 Components reference semantic tokens — `surface`, `text-muted`, `border-strong` — and a theme is a remapping of those tokens. Adding a third theme is a block of values, not a pass over every component.

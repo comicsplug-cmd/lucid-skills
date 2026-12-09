@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A locale a crawler cannot reach does not exist.** A language redirect based on IP or browser settings hides every other version from discovery and breaks shared links. → Give each locale its own crawlable URL.
+
+**An alternate set is a claim that must be returned.** A one-way annotation is ignored, so the set is only valid when each page points back to the others and to itself. → Make the alternates complete and reciprocal.
+
+**A canonical pointing at another locale cancels the translation.** It tells the system the local page is a duplicate, so the work on that locale is deindexed. → Keep each canonical self-referential.
+
+**Near-identical locales compete rather than divide.** Two pages with the same content target the same query, so the alternate set splits authority between them. → Give each locale genuinely different content.
+
 ## What good looks like
 
 Each locale has exactly one URL. The alternate set is complete, reciprocal and includes the page itself, and the canonical on each locale points at that locale. A crawler can find every version from any one of them.

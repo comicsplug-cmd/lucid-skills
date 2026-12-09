@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**Invented cases encode what you already thought of.** Real inputs carry the edge conditions nobody enumerated. → Build the set from actual failures and actual traffic.
+
+**An assertion on prose asserts nothing stable.** Model phrasing changes on every upgrade while the outcome the user cares about does not. → Assert on the tool call, the extracted field or the cited section.
+
+**A judge that shares a family with the model prefers its own phrasing.** The bias is structural, so a high agreement score can be self-preference rather than quality. → Validate the judge against human labels before trusting its score.
+
+**One end-to-end number hides which stage broke.** Retrieval and generation fail for different reasons and need different fixes. → Measure each stage separately and report the delta against the previous version.
+
 ## What good looks like
 
 A fixed set of cases runs on every change, most of them assert mechanically, and a regression blocks the

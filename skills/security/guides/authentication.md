@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**A stolen secret is reusable by whoever reads it.** A password or a one-time code presented to a phishing site works for the attacker who captured it. → Pair the secret with a factor bound to the device, or accept that theft of one factor is theft of the session.
+
+**Hashing speed is an attacker's advantage, not a provider's.** A fast hash lets a stolen database be tested against billions of guesses offline. → Use a deliberately slow memory-hard hash and screen new passwords against breached lists.
+
+**Enumeration leaks through time as well as text.** An identical response body still reveals an account when the missing-account path skips the hash. → Make the response and its timing the same for unknown users and wrong passwords.
+
+**A session without a server-side record cannot be ended.** A signed token stays valid until it expires no matter what the user did. → Keep a revocable record, rotate on privilege change and set an absolute expiry.
+
+**Lockout without rate limiting is a weapon against known users.** An attacker can lock out any account by guessing it deliberately. → Rate-limit by account and IP with progressive delay and keep reset tokens single-use and short-lived.
+
 ## What good looks like
 
 A stolen password is not enough to get in, a stolen session has a bounded lifetime, and neither the

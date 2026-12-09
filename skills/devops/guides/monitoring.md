@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A page should name a user-visible symptom and an action.** CPU above a threshold predicts nothing by itself, so it pages someone with nothing to do. → Write the SLI at the point the user experiences it and route every alert to an owner and a runbook.
+
+**A budget turns an abstract target into a decision.** A 99.9 percent target over 30 days is about 43 minutes, which changes the conversation about whether to spend it. → Set the SLO from the product need and alert on burn rate rather than the raw threshold.
+
+**Pages and tickets are enough severities.** A third category becomes a list nobody reads. → Page for fast burn and open a ticket for slow burn, then delete pages nobody acted on.
+
+**A wrong answer moves no error rate.** A service that answers quickly and incorrectly is healthy by every infrastructure signal. → Add a business metric or a synthetic check for cases where the output is wrong rather than absent.
+
+**A dashboard is for diagnosis, not decoration.** Twenty graphs without deploy markers cannot answer what changed. → Put latency, errors, saturation and traffic on one axis with deploy markers.
+
 ## What good looks like
 
 Every page corresponds to a user-visible symptom and to an action someone can take. The service has a stated reliability target, and the alert fires when the budget for it is being spent too fast — not when a CPU crosses a line someone picked.

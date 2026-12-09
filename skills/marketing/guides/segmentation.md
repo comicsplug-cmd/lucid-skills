@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A segment is a circumstance and a job, not a size band.** Firmographics describe who someone is, not what they are trying to get done, so they predict little about need. → Define the segment by job and circumstance first.
+
+**Two segments with the same message are one segment.** If the definition does not change what you say, it does not change what you do. → Require a different message for each segment.
+
+**A definition that names no exclusion qualifies by enthusiasm.** Sales then treats whoever replied as the segment, and the target expands until it is useless. → Write who is out.
+
+**A job can be identical while the need differs.** Where only budget or compliance burden separates accounts, a job-based definition merges buyers who require different products. → Split on the circumstance that changes the product, not only the job.
+
 ## What good looks like
 
 A handful of segments, each defined by a circumstance and a job rather than by firmographics alone,

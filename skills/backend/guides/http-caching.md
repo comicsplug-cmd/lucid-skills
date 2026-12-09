@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A shared cache assumes the answer is the same for everyone.** It stores one representation under one key and hands it to the next caller. → Mark anything derived from the caller `private` before it reaches a shared cache.
+
+**A cache key must contain every input the response depends on.** A header that changes the representation but not the key produces the wrong representation under the right URL. → Declare each such header in `Vary` and check the key against the real dependencies.
+
+**A validator turns a revalidation into a few bytes.** An ETag lets the cache ask whether anything changed instead of fetching the body again. → Emit a validator and honour `If-None-Match` with a 304.
+
+**Purging races every request in flight.** A purge is a point-in-time edit to a distributed store whose readers already hold the old key. → Version the key in the URL and let the old entry expire on its own.
+
 ## What good looks like
 
 Each response states its own freshness, and a shared cache in between behaves predictably because the headers say what to do. A change to the data reaches the reader within the freshness window that was promised, and nobody is paged to purge a CDN.

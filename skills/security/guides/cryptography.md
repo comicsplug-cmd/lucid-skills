@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A primitive is safe; a construction assembled by hand is not.** Composition mistakes such as unauthenticated modes, reused nonces and seeded randomness are invisible until they are exploited. → Start from a vetted library primitive and let it choose the parameters.
+
+**Encryption without authentication is mutable.** An attacker can flip bits in the ciphertext and the application cannot tell. → Use an authenticated mode and verify the tag before releasing plaintext.
+
+**A certification pins the parameters outside your control.** A compliance regime fixes the algorithm and the profile, so using the library default is not a decision you get to make. → Review the profile rather than the call and record which profile was used.
+
+**The key is the hard part, not the algorithm.** A key in an environment variable or a config file is readable by anything that can read the process. → Keep the key in a KMS or HSM, call it from the application, and rotate with a key id in the envelope.
+
+**Password cost is a moving target.** Hardware improves, so parameters calibrated today are too weak later. → Calibrate to a time budget and rehash on next successful login rather than in a bulk migration.
+
 ## What good looks like
 
 The algorithm is a current, standard choice, the parameters come from the library's recommended defaults, and the key lives somewhere the application can use it without being able to read it. Nothing here was designed by the team.

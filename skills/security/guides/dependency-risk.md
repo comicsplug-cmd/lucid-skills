@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**An unpinned dependency is an unreviewed code change by a stranger.** Every install can resolve a different version than the last one. → Pin versions, commit the lockfile and treat a lockfile change as a reviewed change.
+
+**Severity is a property of the advisory, risk is a property of the path.** A high-severity flaw in an uncalled function does not reach the request; a medium one in the hot path does. → Triage by whether the vulnerable function is called with attacker-controlled input.
+
+**Static reachability cannot see a call assembled at runtime.** Reflection and runtime-loaded plugins put code on the hot path that the call graph reports as unreachable. → Treat a clean reachability report as evidence about static paths only and verify dynamic ones by inspection.
+
+**Install-time scripts run with your build credentials.** A postinstall hook executes before any of your code reviews the dependency. → Review unfamiliar packages' scripts and disable scripts where the ecosystem allows it.
+
+**A name that looks right is the cheapest attack.** Typosquatting relies on a one-character difference and a high download count. → Confirm the publisher and repository link and generate an SBOM so a new CVE becomes a query.
+
 ## What good looks like
 
 Every dependency is pinned, the lockfile is committed, and a reported vulnerability is assessed by

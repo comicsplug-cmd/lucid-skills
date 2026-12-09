@@ -10,6 +10,18 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A chart encodes a comparison, and the encoding decides which questions can be asked.** A pie removes length comparison; a sparkline removes values. → Choose the form from the question before choosing from the library.
+
+**A shape read instantly is rarely read exactly.** Area and angle give a quick impression but no reader can recover the number from them. → Put the exact value beside the chart when the chart is the only access to the data.
+
+**An axis without a zero is a claim about magnitude.** Cropping a bar axis turns a two-percent change into a cliff. → Start bar axes at zero and label any crop on a line chart.
+
+**A number without a unit is a riddle.** The reader supplies the unit from memory, which is how milliseconds become seconds. → Put the unit on the axis.
+
+**An empty chart is not a zero.** A flat line at zero says the measurement was taken and was zero, where "no data" says nothing was measured. → Design the empty and loading states as distinct from any value.
+
 ## What good looks like
 
 Each chart answers one question, and the reader gets it without reading a caption. Axes carry units, values are rounded to the precision that matters, and the empty and loading states are designed rather than left blank.

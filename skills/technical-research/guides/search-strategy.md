@@ -10,6 +10,14 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A question a source could settle is a different object from a vague concern.** "Is X good" has no endpoint; "what does X cost" does. → Restate the question before searching.
+
+**A stopping rule is what prevents infinite research.** Without one, search continues until exhaustion rather than until an answer. → Stop when a primary source states it or three independent origins agree.
+
+**Agreement is not evidence when one body controls the record.** Three pages can be three restatements of a single statement. → Group sources by origin before counting them.
+
 ## What good looks like
 
 The question is broken into sub-questions, each answerable by one or two sources, each with a place to look. The search ends on a stated condition rather than on exhaustion.

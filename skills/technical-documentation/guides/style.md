@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**Imperatives describe an action the reader is meant to take.** An explanation page offers no such action, so putting its claims in the imperative produces instructions for a procedure that does not exist. → Match tense to form: instructions in the imperative, behaviour in the present, causation in the conditional and past.
+
+**A claim the reader cannot check is a claim they must discount.** Words like seamless, powerful and robust cannot be falsified, so they cost attention without transferring information; a number can be checked. → Replace adjectives that sell with the limit, latency or count that would prove them.
+
+**A limit without a number is not a limit.** "High throughput" describes nothing the reader can compare against their workload, while "1,000 requests per minute" can be planned around. → State the quantity and the conditions under which it holds.
+
+**Two names for one thing read as two things.** A reader who sees the same field called three ways cannot tell whether they are looking at three behaviours or one and will hedge accordingly. → Define a term once and use it identically everywhere.
+
 ## What good looks like
 
 The reader is addressed directly, the tense is now, and every sentence either tells them something or tells

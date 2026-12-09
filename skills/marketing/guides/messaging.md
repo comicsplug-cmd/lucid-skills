@@ -10,6 +10,16 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A claim without proof is discounted to zero.** The reader applies the same discount to every following claim, so one unsupported sentence poisons the message. → Attach evidence in the same breath as each claim.
+
+**The buyer's vocabulary is the cheapest differentiation available.** Customers already describe the problem in words that competitors overlook, because the product spec supplies different ones. → Use the words from support tickets and sales calls.
+
+**One message aimed at three buying centres lands on none.** The user, the buyer and finance care about different consequences, so a shared sentence is generic to all three. → Write one message per audience.
+
+**In a new category the buyer's words describe the workaround.** They have no vocabulary for the product yet, so a message in their words describes the thing being replaced. → Teach the problem before persuading with the solution.
+
 ## What good looks like
 
 A reader can say what you do, who it is for, and why it beats their current approach after one pass.

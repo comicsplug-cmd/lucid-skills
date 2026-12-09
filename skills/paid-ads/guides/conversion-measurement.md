@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A conversion is a definition, not a number.** "Purchase" meaning three different things produces three reports and one argument, so the count is unusable before it is compared. → Define the event once and use it everywhere.
+
+**Two trackers seeing one order produce two orders.** Browser and server each report the purchase without a shared key, so every channel looks better than it is. → Deduplicate with a shared event id.
+
+**A window shorter than the sales cycle erases the creator.** A seven-day click window on a sixty-day cycle credits the last touch and removes the channel that made the demand. → Match the window to the cycle.
+
+**The platform number is a direction, not a total.** Two platforms claiming the same order is arithmetic, so their sum cannot be the business's revenue. → Reconcile against the warehouse and record the gap.
+
 ## What good looks like
 
 A conversion is defined once, deduplicated between browser and server, and attributed with a window that is written down. The largest channel has an incrementality measurement, not just a platform-reported number.

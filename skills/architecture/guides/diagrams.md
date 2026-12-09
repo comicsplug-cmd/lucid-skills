@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A diagram answers one question or none.** A picture for every audience gives each reader a view at the wrong level of detail. → State the question and the audience in the title before choosing a level.
+
+**An unlabelled arrow is decoration.** Without protocol and direction the picture cannot tell a reader what a change in one box does to another. → Label every arrow with protocol and direction.
+
+**The boundary is the content; the boxes are scaffolding.** What crosses the boundary and under what contract is the information an architecture diagram exists to carry. → Show the boundary and its crossings before adding internal detail.
+
+**A diagram outside version control is accurate for one afternoon.** With nothing diffable, drift is invisible until someone compares the picture to the system by hand. → Keep the diagram beside the code and date it, or generate it from source.
+
+**A different tool is not a different model.** Changing notation changes readability, not the system's boundaries or contracts. → Keep semantics stable and use the tool the team already has.
+
 ## What good looks like
 
 Each diagram answers a single question for a named audience, its level is in the title, and every arrow

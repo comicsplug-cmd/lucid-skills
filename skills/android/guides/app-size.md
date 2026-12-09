@@ -10,6 +10,28 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**The download is not the APK on disk.** A universal APK carries every ABI, density and locale at once,
+while Play ships a split per device. → Publish a bundle and measure with `bundletool get-size total`, the
+number the user pays.
+
+**Size is decided by what the first launch needs.** Bytes behind a feature flag or a destination remain
+in the base module if the module graph says so. → Keep the base to the entry screen and move optional
+content behind delivery.
+
+**Shrinking only removes what the compiler can see.** R8 cannot delete code reached reflectively, so a
+blanket `-keep` preserves dead paths along with the live one. → Keep keep-rules narrow and treat a broad
+rule as a question about reflection.
+
+**Native libraries are outside the shrinking pipeline.** R8 and resource shrinking rewrite bytecode and
+resources, not a 40MB `.so`; the ABI split is the lever that removes it. → Split by ABI and strip debug
+symbols before blaming the code.
+
+**On-demand content needs a state in the UI.** A dynamic module can fail or be cancelled, so a tap that
+assumes it is present looks like a crash. → Render download progress and failure as states of the
+feature.
+
 ## What good looks like
 
 The base module carries only what every user needs on first launch. The rest arrives on demand, per language and per density, and the size shown in Play Console is the size users actually download rather than the size of the universal APK.

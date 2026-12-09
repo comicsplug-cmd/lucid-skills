@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2028-12-06
 ---
 
+## Principles
+
+**A budget converts predicting into designing.** Asking how long work will take invites a guess that grows to fit the work; asking how much it is worth caps the work first and forces scope to be designed down to it. → Fix the appetite before shaping and treat the cut list as the output of shaping.
+
+**An unsolved unknown is an overrun already scheduled.** The risky part discovered in week five cannot be cut in week five without losing the cycle, because the shape assumed it was solved. → Close the rabbit holes before betting or mark the project not ready.
+
+**A circuit breaker with a default extension is not a circuit breaker.** Once a missed cycle automatically earns another, the appetite stops being a constraint and becomes a forecast, so the cut decision is never taken. → Return unfinished work to shaping with what was learned instead of rolling it forward.
+
+**An obligation can reverse which variable is free.** Where scope and deadline are both fixed, time or quality is what actually moves, and calling the appetite a promise misdescribes what the team controls. → Name which variable the obligation fixes and state which one will move before committing.
+
 ## What good looks like
 
 The time is a constraint and the scope is the variable. A project that does not fit is cut down to

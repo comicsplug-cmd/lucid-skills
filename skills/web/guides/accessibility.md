@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**A native element arrives with its behaviour already implemented.** A button carries role, keyboard operation and focus for free; a clickable div carries none of them and must have each rebuilt. → Choose the element that already means what the content is before reaching for ARIA.
+
+**ARIA fills a gap; it does not add behaviour.** A role changes what is announced but not what the element does, so a div with `role="button"` can be announced as a button while staying unreachable by keyboard. → Where the platform has no element, implement role, states, key map and focus management together.
+
+**A scanner measures a fraction of compliance.** It catches contrast and missing alt but never whether a landmark is meaningful or a focus order makes sense, so a clean scan says nothing about meaning. → Test with keyboard and screen reader before claiming conformance.
+
+**A checklist is an implementation aid, not the standard.** Condensed checklists span several versions and say so; where a decision is contested the numbered criterion is the thing being judged. → Cite the W3C criterion when a decision is disputed.
+
 ## What good looks like
 
 The page works with a keyboard alone, a screen reader announces each control, and focus is visible and

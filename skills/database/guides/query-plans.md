@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**An estimate is a belief, not an observation.** `EXPLAIN` derives row counts from statistics that can be hours stale, so the plan it shows is the one the planner expected. → Use `EXPLAIN (ANALYZE, BUFFERS)` when the question is about real time.
+
+**The deepest expensive node usually owns the time.** Time accumulates up the plan tree, so the highest-cost line at the top is often the parent of the problem rather than the cause. → Read the plan bottom-up.
+
+**A large estimate gap is a statistics problem first.** A planner choosing a nested loop on one estimated row and nine hundred thousand actual rows made its decision on a fiction. → Refresh statistics before rewriting the query.
+
+**Time spent is not distributed like cost.** A query running twice a day matters less than a 400ms query running ten thousand times. → Rank work by total time, not by the worst single plan.
+
+**A hint that helps proves the estimate was wrong.** Disabling sequential scans changes the plan only because the planner believed a false row count. → Treat the hint as a diagnosis and fix the statistics.
+
 ## What good looks like
 
 You can point at the one plan node that owns the time, and say why.

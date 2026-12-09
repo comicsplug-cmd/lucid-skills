@@ -10,6 +10,14 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**An end-to-end test buys assembly evidence, not logic coverage.** It is the only test that sees the parts wired together, and that is worth its slowness once rather than twenty times. → Keep a handful of journeys chosen by business risk.
+
+**A selector is a declaration of what counts as the same interface.** A role or accessible name survives a refactor; a CSS path does not. → Select the way a user finds the control.
+
+**When copy and layout change by experiment, every semantic selector moves.** The suite's cost shifts from runtime to maintenance, and no naming scheme is an anchor. → Use a stable contract for the assertion or let that check go.
+
 ## What good looks like
 
 A short list of journeys — the ones that cost money or trust if they break — runs against a browser matrix justified by analytics. A failure points at a user-visible break, not at a selector.

@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**An index is a structure for one query shape.** A composite on `(a, b)` answers `a` alone but not `b` alone, because the order is the algorithm. → Build composite indexes in the order the query filters and sorts.
+
+**The planner, not the author, decides whether an index is used.** It chooses from statistics, so a stale estimate makes a good index invisible while its write cost remains. → Refresh statistics before concluding the index is useless.
+
+**A function on the column is a different column.** `lower(email)` cannot use an index on `email` because the stored values were never transformed. → Index the expression or store the normalised value.
+
+**An unused index is a write cost with no reader.** Every insert maintains it, so ten near-duplicate indexes tax every write for no query. → Drop indexes that no plan has touched in a month.
+
+**A covering index trades space for a heap visit.** Including the selected columns lets the index answer without returning to the table. → Add INCLUDE columns for the hot query, not for every query.
+
 ## What good looks like
 
 Every frequent query has an index that serves it end to end, and every index is used by something. An

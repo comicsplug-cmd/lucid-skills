@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**Input is controllable and output is cap-able.** The request is assembled before it is sent, and generation length is the one lever left once it is running. → Count the input first and set `max_tokens` from the task.
+
+**Time to first token and total duration are different promises.** A streaming response feels fast even when the work takes seconds, so the two belong to separate budgets. → Stream for perceived latency and measure total cost separately.
+
+**A cache that misses on every call is a surcharge.** Prefix caching charges for the write and only pays back on a hit. → Keep volatile values out of the prefix and measure the hit rate.
+
+**A failed retry costs full price.** Each attempt is a fresh request, so an unreliable cheap model can cost more than a reliable expensive one. → Price the retry path when choosing a tier, not just the unit price.
+
 ## What good looks like
 
 Cost per request is predictable from the request itself, and attributable to a feature. The stable prefix is cached, output is capped at what the task needs, and the user sees a first token in under a second regardless of total duration.

@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**The entity is held together by identical details.** Three versions of the name, address or phone split the business into partial entities, so the pack cannot trust either half. → Keep NAP identical across site, profile and directories.
+
+**A templated location page carries no reason to rank.** Swapping the town on the homepage leaves the local evidence absent, which is what a doorway page looks like. → Give each location its own address, hours, staff and photographs.
+
+**The category decides which queries you are considered for.** It is a filter applied before relevance, and changing it later is harder than choosing it correctly. → Set the primary category first.
+
+**Hiding the address also removes the proximity signal.** A service-area business must hide its address, so the pack loses the signal a storefront would have contributed. → Carry the signal with explicitly defined service areas.
+
 ## What good looks like
 
 The business profile is complete and matches the site exactly, every location has its own page with its own address and hours, and reviews are answered. A search for the service plus the town returns the business in the local pack.

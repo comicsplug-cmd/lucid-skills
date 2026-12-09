@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-03-08
 ---
 
+## Principles
+
+**A sample inside the markdown is untested by construction.** Nothing compiles or runs it, so it can drift for years while every build stays green; extracting it makes the compiler read the same bytes the reader copies. → Keep every sample in a real file imported into the page.
+
+**Testing against the branch documents a release nobody installed.** A sample passing on main says nothing about the version the page claims to describe, and the reader with a legacy install finds out first. → Run the sample matrix per supported version.
+
+**External link checks should warn rather than block.** Third-party outages and rate limits have nothing to do with your change, and a red build for someone else's downtime trains people to ignore red. → Fail on samples and internal links, warn on external links and style.
+
+**A screenshot is the executable equivalent for a UI flow.** A walkthrough through a vendor console has no command to run, so the only drift detector is a scripted browser or an image diff at the step where the interface changed. → Give non-code examples a mechanical check or accept that the page rots unmeasured.
+
 ## What good looks like
 
 Every code sample is executed by CI against the version the docs claim to describe. Internal links resolve on every build. A broken example fails the pipeline instead of reaching a reader who then files a support ticket.

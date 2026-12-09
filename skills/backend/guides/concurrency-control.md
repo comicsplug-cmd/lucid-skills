@@ -10,6 +10,16 @@ verified: 2026-12-08
 recheck_by: 2027-06-08
 ---
 
+## Principles
+
+**A lost update is invisible to both writers.** Each writer's read was correct when it happened; the overwrite only becomes wrong in the interval between the read and the write. → Put the check in the write itself, comparing the version that was read.
+
+**A conflict response without current state is a conflict that loses the edit.** Telling a client to refetch discards the unsaved change it was holding. → Return the current representation with 409 or 412 so the merge can happen at the client.
+
+**A lock outlives the process that took it.** A crashed holder cannot release a row lock or renew a lease, so the next writer waits on a dead owner. → Give every lock a timeout or a fencing token that invalidates the stale holder.
+
+**The request shape decides whether a write can be lost.** A whole-object write cannot preserve a field the sender never saw; a field-level patch can. → Send the fields that changed and keep the version check as the backstop.
+
 ## What good looks like
 
 A write that would overwrite someone else's change is refused and reported. The client receives the current representation, so the user can merge instead of retyping. The check costs one column and one comparison.

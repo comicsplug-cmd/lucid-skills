@@ -10,6 +10,18 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**A component is the set of its states, not its default screenshot.** The default is the one state a consumer rarely sees; hover, focus, loading, empty and overflow are where the interface lives. → Enumerate the states before drawing and design them together.
+
+**Placeholder content hides the failures you are trying to prevent.** Lorem ipsum and a three-character label fit any layout, so the component ships untested against the real longest case. → Design with the longest plausible content and the missing data.
+
+**A state that changes the layout is a state the reader feels.** A spinner replacing a label without locking the width moves the row every time a request starts. → Reserve the space in the default state.
+
+**Focus is a state the component owns.** Removing the browser outline without replacing it leaves keyboard users with no indication of where they are. → Design a visible focus ring as one of the states.
+
+**A consumer composes states you did not design.** Placing your component in a new context creates loading, empty and overflow cases belonging to neither of you. → Define the content rules alongside the state list so the composition has a contract.
+
 ## What good looks like
 
 Every component has its states designed — default, hover, focus, active, disabled, loading, error,

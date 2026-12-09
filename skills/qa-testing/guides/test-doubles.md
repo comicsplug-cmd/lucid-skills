@@ -10,6 +10,14 @@ verified: 2026-12-06
 recheck_by: 2027-06-06
 ---
 
+## Principles
+
+**A double is a stand-in with a specific job.** A dummy, stub, spy, mock, and fake answer different questions, so calling all of them mocks hides which question is being asked. → Name the double for the job it does.
+
+**A fake's behaviour is your model of the dependency.** When the dependency's semantics are the subject — isolation, ordering, retries — the test confirms the model rather than the truth. → Run the same contract against the real implementation.
+
+**An interaction assertion fits only when the interaction is the requirement.** "Exactly one email" is a real requirement; a call count on an internal method is an implementation detail. → Verify state where you can, and interaction where you must.
+
 ## What good looks like
 
 The double stands in for something expensive or non-deterministic, and the test still fails when the real

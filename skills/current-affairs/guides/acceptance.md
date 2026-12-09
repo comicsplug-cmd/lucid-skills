@@ -10,6 +10,14 @@ verified: 2026-12-07
 recheck_by: 2028-12-07
 ---
 
+## Principles
+
+**Ownership determines who may accept.** A central reviewer has no authority over a domain they do not maintain. → Name the owner from the guide, not from the proposal.
+
+**A rejection without a reason returns next quarter.** The same finding is proposed again because the earlier argument was never recorded. → Record the reason that will still hold later.
+
+**When the owner also wrote the document, self-acceptance is the default.** There is no second reader to catch the author's blind spot. → Bring in a second reader, or record the conflict explicitly.
+
 ## What good looks like
 
 Every proposal has a named decision maker, a recorded verdict and reason, and a follow-up date where the

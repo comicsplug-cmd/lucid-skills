@@ -10,6 +10,16 @@ verified: 2026-12-06
 recheck_by: 2028-12-06
 ---
 
+## Principles
+
+**A specific past event is evidence; a future preference is politeness.** People describe what they would do accurately enough to agree with any feature you describe, but reconstruct a past incident with a time, a place and a workaround you can inspect. → Ask when it last happened and record the incident, not the opinion.
+
+**An artefact outlives the interview that produced it.** For a rare or never-yet event, memory is rebuilt at the moment of asking and reshaped by the question; the spreadsheet, ticket or copy-paste is the record that survives. → When the event is rare, collect the artefact and treat the retelling as a hypothesis.
+
+**One opportunity with one solution is a decision wearing research's clothes.** Converging early hides the other problems the same request could be about, and the first idea then has to defend the whole tree. → Keep two or three deliberately different solutions under each opportunity until a test removes one.
+
+**A tree is a map of what could be tried, not a backlog.** Forty branches cannot be discussed, so a large tree stops being read and becomes a list legitimising whichever branch someone already liked. → Hold three opportunities at a time and test the riskiest assumption under each.
+
 ## What good looks like
 
 An opportunity map with a desired outcome at the root, real customer problems as branches, and more

@@ -10,6 +10,28 @@ verified: 2026-12-07
 recheck_by: 2027-12-07
 ---
 
+## Principles
+
+**Rotation and process death are different events.** The first destroys the activity but keeps the
+process; the second destroys the ViewModel too. → Keep what the user would miss in `SavedStateHandle`
+or on disk, and test the two events separately.
+
+**Saved state is a small parcel, not a cache.** It travels through a binder transaction with a roughly
+1MB limit, so a list or bitmap fails exactly when the app is being restored. → Save identifiers and
+scroll positions and re-fetch the data.
+
+**A scope outlives what it observes only by accident.** A flow collected in a long-lived scope keeps
+updating a screen that is gone; a composable-scoped request dies at rotation. → Tie collection to the
+lifecycle and work to the owner that should survive it.
+
+**A ViewModel holding an Activity context is a leak with a delay.** The ViewModel outlives the activity
+it captured, so that activity cannot be collected. → Keep context out of ViewModels, or use the
+application context when a resource is unavoidable.
+
+**State that survives rotation is not proven to survive the night.** The system reclaims background
+processes without a callback that looks like a crash. → Kill the process deliberately in testing and
+restore from what survived.
+
 ## What good looks like
 
 A ViewModel survives rotation, not process death; anything the user would miss is in

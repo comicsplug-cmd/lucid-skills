@@ -10,6 +10,18 @@ verified: 2026-12-06
 recheck_by: 2027-03-06
 ---
 
+## Principles
+
+**A rollout without a stated abort condition continues by default.** Five percent of traffic decides nothing unless someone defined what bad looks like before it started. → Write the threshold and window before the first slice.
+
+**The blast radius of a slice is the reason to take one.** Five percent of real traffic finds what staging cannot and costs five percent to be wrong. → Choose the strategy from the risk and scale the slice by how much failure is recoverable.
+
+**Reversibility depends on the state the code wrote.** A canary cannot unwrite a new schema shape even after reverting the artifact. → Expand the schema and deploy code separately so each step can be undone.
+
+**Rollback from a moved branch is a rebuild, not a revert.** The artifact you need is the one that was running before, not something reconstructed from current source. → Keep the previous digest and automate the obvious rollback.
+
+**Separating shipped from enabled removes the deadline.** A flag lets the deploy be safe while the behavioural decision waits for evidence. → Deploy behind a flag and give it an owner and a removal date.
+
 ## What good looks like
 
 The new version takes a fraction of traffic, one metric decides whether it continues, and reverting is a
