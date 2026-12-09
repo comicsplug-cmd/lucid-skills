@@ -31,11 +31,27 @@ without the router, so the description does that work too.
 
 ## Install
 
+One command on macOS or Linux:
+
 ```bash
-cp -r skills/* ~/.workbuddy-ai/skills/
+curl -fsSL https://raw.githubusercontent.com/comicsplug-cmd/lucid-skills/main/install.py | python3 -
 ```
 
-Restart the client afterwards so its skill index reloads.
+One command in PowerShell on Windows:
+
+```powershell
+irm https://raw.githubusercontent.com/comicsplug-cmd/lucid-skills/main/install.py | python -
+```
+
+The installer fetches the `v3.0.1` corpus, puts 24 skills in `~/.workbuddy-ai/skills/` and the
+`lucid` CLI in `~/.local/bin/`. It replaces only those 24 skill folders and leaves other skills
+alone. Re-running it is safe. Requires Python 3.9+; no third-party packages.
+
+If you would rather read the script before running it, download `install.py` from the same URL,
+inspect it, then run `python3 install.py`.
+
+The bootstrap reads `WORKBUDDY_CONFIG_DIR` if set, and accepts `LUCID_VERSION`, `--skills-root`,
+`--bin-dir` and `--dry-run`. Restart the client afterwards so its skill index reloads.
 
 ## CLI
 

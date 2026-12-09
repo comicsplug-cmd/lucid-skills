@@ -16,7 +16,7 @@ import shutil
 import sys
 from pathlib import Path
 
-VERSION = "3.0.0"
+VERSION = "3.0.1"
 DEFAULT_ROOT = Path.home() / ".workbuddy-ai" / "skills"
 DEFAULT_VAULT = Path.home() / "Documents" / "Lucid Skills v3" / "Classifier"
 LINK = re.compile(r"\]\(([^)]+)\)")
@@ -240,10 +240,12 @@ class Skill:
         self.components = []
 
     def load_components(self):
+        # A component is identified by its note, not by an empty subfolder:
+        # Git drops empty directories, so Principles/ may be absent in a clone.
         self.components = [
             Component(p, self.id)
             for p in sorted(self.path.iterdir())
-            if p.is_dir() and (p / "Principles").exists()
+            if p.is_dir() and (p / (p.name + ".md")).exists()
         ]
         return self.components
 
