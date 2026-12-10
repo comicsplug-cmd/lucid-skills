@@ -25,6 +25,11 @@ domain: language
 
 - [Purdue OWL — The Writing Process](Knowledge/Practitioner/purdue-owl.md)
 
+
+### Examples
+
+- [Worked example: prose that branches](Knowledge/Practitioner/example-worked-example-prose-that-branches.md)
+
 ## Where this bends
 
 The procedure branches — one action per sentence flattens a conditional into prose the reader has to re-read at the branch.

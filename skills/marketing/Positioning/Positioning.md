@@ -22,6 +22,11 @@ domain: marketing
 
 - [Dunford — positioning quickstart](Knowledge/Practitioner/dunford.md)
 
+
+### Examples
+
+- [Worked example: position against the alternative](Knowledge/Practitioner/example-worked-example-position-against-the-alternative.md)
+
 ## Where this bends
 
 There is no status quo product to beat — the alternative is a spreadsheet and a shrug, and a competitor set has to be invented.

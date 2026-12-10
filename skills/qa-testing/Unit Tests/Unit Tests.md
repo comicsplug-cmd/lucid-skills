@@ -22,6 +22,11 @@ domain: qa-testing
 - [Google Testing Blog](Knowledge/Practitioner/google-testing.md)
 - [The Practical Test Pyramid](Knowledge/Practitioner/fowler-testpyramid.md)
 
+
+### Examples
+
+- [Worked example: when the sequence is the requirement](Knowledge/Practitioner/example-worked-example-when-the-sequence-is-the-requirement.md)
+
 ## Where this bends
 
 The behaviour is a sequence of interactions — splitting it into one assertion per test removes the ordering that is the requirement.

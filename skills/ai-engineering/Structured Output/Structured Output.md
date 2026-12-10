@@ -24,8 +24,19 @@ domain: ai-engineering
 
 - [Eugene Yan](Knowledge/Practitioner/eugeneyan.md)
 
+
+### Examples
+
+- [Worked example: parse, validate, repair](Knowledge/Practitioner/example-worked-example-parse-validate-repair.md)
+
 ## Where this bends
 
 The schema admits a value the model cannot know — strict mode guarantees the shape, never the truth.
 
 → [Eugene Yan](Knowledge/Practitioner/eugeneyan.md)
+
+## Support
+
+Strict JSON mode and constrained decoding are provider-specific: check that the
+API you call supports them, and validate after parsing regardless. A refusal
+arrives as a finish reason, not as malformed JSON.

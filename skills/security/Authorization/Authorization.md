@@ -25,6 +25,11 @@ domain: security
 - [OWASP Cheat Sheet Series](Knowledge/Practitioner/owasp-cheatsheets.md)
 - [PortSwigger Web Security Academy](Knowledge/Practitioner/portswigger.md)
 
+
+### Examples
+
+- [Worked example: check the object, not the route](Knowledge/Practitioner/example-worked-example-check-the-object-not-the-route.md)
+
 ## Where this bends
 
 The check runs per item in a list — the loop is the vulnerability and the performance problem at once, and the answer is a scoped query.

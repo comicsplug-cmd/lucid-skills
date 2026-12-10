@@ -24,8 +24,18 @@ domain: analytics
 
 - [Simo Ahava — GTM version naming](Knowledge/Practitioner/simoahava-gtm-versions.md)
 
+
+### Examples
+
+- [Worked example: one event, versioned](Knowledge/Practitioner/example-worked-example-one-event-versioned.md)
+
 ## Where this bends
 
 The client was offline and the event sat in a queue — the timestamp is the flush time, not the event time.
 
 → [Simo Ahava — GTM version naming](Knowledge/Practitioner/simoahava-gtm-versions.md)
+
+## Support
+
+An offline event carries two times: the client's event time and the SDK's send
+time. Keep both, and treat a clock you did not set as untrusted.

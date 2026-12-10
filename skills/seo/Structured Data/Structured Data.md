@@ -24,8 +24,18 @@ domain: seo
 
 - [Search Engine Roundtable](Knowledge/Practitioner/seroundtable.md)
 
+
+### Examples
+
+- [Worked example: markup from the page's own data](Knowledge/Practitioner/example-worked-example-markup-from-the-page-s-own-data.md)
+
 ## Where this bends
 
 The markup validates but the type has no rich result — validity and eligibility are different checks.
 
 → [Search Engine Roundtable](Knowledge/Practitioner/seroundtable.md)
+
+## Support
+
+Rich-result eligibility is set by each search engine and changes over time. A
+validator checks the vocabulary, not eligibility: check both.

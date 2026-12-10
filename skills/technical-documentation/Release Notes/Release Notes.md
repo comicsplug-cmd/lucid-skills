@@ -24,6 +24,11 @@ domain: technical-documentation
 - [Keep a Changelog](Knowledge/Practitioner/keepachangelog.md)
 - [Write the Docs](Knowledge/Practitioner/write-the-docs.md)
 
+
+### Examples
+
+- [Worked example: a note a reader can act on](Knowledge/Practitioner/example-worked-example-a-note-a-reader-can-act-on.md)
+
 ## Where this bends
 
 The only consumer is the team that wrote it — the notes are a record for the archive and the migration path is the pull request.
