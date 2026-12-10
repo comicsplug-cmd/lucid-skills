@@ -21,16 +21,23 @@ No third-party dependencies; Python 3.9+.
 
 | Command | Purpose |
 |---|---|
-| `lucid domains` | every domain with component, principle and knowledge counts |
+| `lucid domains` | every domain with component, principle and knowledge counts, plus each domain's core-principle tag |
 | `lucid components ui` | the components inside one domain |
+| `lucid show ui` | one domain: its tagged core principle, then its components |
 | `lucid show ui/spacing` | one component in full: principles, knowledge, bend |
-| `lucid search "contrast ratio"` | search principles, components and knowledge |
+| `lucid search "contrast ratio"` | search principles, components and knowledge (sqlite FTS if indexed, else a scan) |
+| `lucid symptoms "it charged my customer twice"` | match a request phrased as a symptom to components by their trigger sentences |
+| `lucid retrieve ui/layout#how-to` | one section of one component, as markdown |
 | `lucid route "the spacing feels cramped"` | rank domains for a request; a test harness, not the runtime router |
+| `lucid index` | build the sqlite FTS5 index (`~/.workbuddy-ai/index/lucid.db`) from the corpus and `retrieval/` triggers |
+| `lucid export [--out DIR]` | write the TSV tables: components, principles (with `priority`), knowledge, sources, edges, triggers |
 | `lucid validate` | structural checks on the installed set; exit 2 on failure |
-| `lucid doctor` | environment, counts, gaps, and drift against the vault |
+| `lucid doctor` | environment, counts, gaps, index state, and drift against the vault |
 
-Global flags: `--json`, `--root <path>`. Root defaults to `~/.workbuddy-ai/skills`,
-then `LUCID_ROOT`.
+Global flags: `--json`, `--root <path>`, `--db <path>`. Root defaults to
+`~/.workbuddy-ai/skills`, then `LUCID_ROOT`. The markdown corpus is the source; the
+sqlite index and TSV tables are derived from it and from the curated tables in
+`retrieval/` (symptom triggers, companions). Nothing derived is committed.
 
 ## JSON policy
 
@@ -58,6 +65,9 @@ exit code. `data.counts` is stable across commands; `data.problems` and
 - descriptions are unique
 - every relative link resolves and stays inside its own skill folder
 - every component has a note
+- every domain has exactly one core principle (`Default.md`) whose `priority:` tag
+  matches its tier (`must-follow`, `consult`, or `inspiration`); component principles
+  carry no `priority:` tag
 
 Warnings, not failures: components without principles (10) and without standards (45).
 Those are known gaps in the corpus, not packaging defects.

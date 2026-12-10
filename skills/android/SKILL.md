@@ -32,6 +32,8 @@ components, and each component carries principles and knowledge.
 
 ## How to use this skill
 
+First, open the domain's core principle, [Default](Default.md), tagged `priority: consult`. It is the only core principle in this domain and governs how the principles below are used: consult it at judgement points above the floors each component names.
+
 Name the component the task is in, then open it — the component, not the whole skill.
 Its principles are the guide for acting. Open the knowledge only when a principle is
 not enough: Standards first, then Practitioner when a standard does not cover the case.

@@ -1,0 +1,96 @@
+# Natural-language triggers, one per line: domain<TAB>component<TAB>sentence
+#
+# The corpus names mechanisms; people describe situations. A bend says
+# "the key is stored per process"; a person says "the customer was charged
+# twice". This file is the bridge, and it lives outside skills/ so the
+# corpus keeps its structure.
+#
+# Write one sentence per row, in the words a person would actually use.
+# Do not copy an eval query in verbatim: the point is to generalise, and the
+# eval is there to catch a trigger that only fits one phrasing.
+#
+# `lucid doctor` reports components that have no trigger here.
+# Format: domain <TAB> component <TAB> trigger
+backend	Idempotency	A retry after a timeout charges the customer twice.
+backend	Idempotency	A payment is captured twice for a single checkout.
+backend	Idempotency	A form submit is sent twice by an impatient click.
+backend	Idempotency	The same request sent again creates a second order.
+backend	Idempotency	Two identical records appear when one was expected.
+backend	Idempotency	A duplicate charge shows up after the app retried.
+backend	Async Delivery	A cron job fires twice and duplicates its work.
+backend	Async Delivery	A message is delivered twice and the effect happens twice.
+backend	Async Delivery	A consumer replays an event and repeats the side effect.
+backend	Async Delivery	The queue backs up and nothing is processed.
+backend	Async Delivery	The dead letter queue keeps filling.
+backend	HTTP Caching	Cached responses never refresh.
+backend	HTTP Caching	Users see stale data after an update.
+backend	Status Codes	A validation error comes back as a 500 instead of a 4xx.
+backend	Status Codes	The endpoint answers with the wrong status for a client mistake.
+backend	Rate Limiting	One client exhausts the API for everyone.
+backend	Pagination	The list endpoint gets slower on later pages.
+qa-testing	Flaky	A test passes on a laptop and fails on the build server.
+qa-testing	Flaky	A test fails intermittently when it is rerun.
+qa-testing	Flaky	The same test is green locally and red in CI.
+database	Query Plans	A single query dominates the page's response time.
+database	Query Plans	The page is slow because the database does too much work.
+database	Query Plans	The query plan changed and the request became slower.
+database	Pooling	The connection pool is exhausted under load.
+database	Pooling	Requests wait for a free database connection.
+database	Full Text Search	Search finds nothing for a word that is clearly in the documents.
+database	Full Text Search	The index misses rows that contain the phrase.
+database	Full Text Search	A substring scan is used where a search index is needed.
+database	Migrations	A migration locks the table while it runs.
+database	Data Retention	Old records are kept forever because nobody owns deletion.
+security	Authorization	One user can open another user's record by changing an id.
+security	Authorization	Changing an id in the URL shows someone else's data.
+security	Authorization	A user sees data that belongs to someone else.
+security	Input Validation	Untrusted input reaches a query or a template.
+security	Threat Modelling	Nobody has written down what an attacker would try.
+architecture	Multi Tenancy	Tenants can read each other's rows.
+architecture	Multi Tenancy	One customer's data leaks into another customer's view.
+architecture	Boundaries	One monolith stops teams from shipping independently.
+architecture	Boundaries	Every change requires a release of the whole system.
+ui	Theming	Dark surfaces and text have too little contrast.
+ui	Theming	Switching to dark mode makes the colours stop working.
+ui	Theming	The same token looks wrong in the other theme.
+ui	Colour	Text is hard to read against its background.
+ui	Colour	The palette looks muddy in dark mode.
+ui	Spacing	Everything feels cramped and hard to scan.
+ui	Spacing	The layout looks cramped on a dense screen.
+ui	Data Display	A chart cannot be read at a glance.
+ui	Data Display	The report is a wall of numbers.
+ui	Design Systems	Two teams name the same token differently.
+web	Performance	The dashboard takes ten seconds to become interactive.
+web	Performance	The page is slow to respond to input.
+web	Performance	Loading the page makes the layout jump around.
+web	Accessibility	Tab does not reach the dialog's close button.
+web	Accessibility	Opening a modal leaves keyboard focus behind it.
+web	Accessibility	The button cannot be reached without a mouse.
+ai-engineering	Structured Output	The model's JSON changes shape between calls.
+ai-engineering	Structured Output	Parsing the model output fails on some responses.
+ai-engineering	Context Budget	The prompt no longer fits in the context window.
+devops	Pipelines	The build spends an hour before it fails.
+devops	Pipelines	CI is slow enough that people stop waiting for it.
+devops	Rollout	A deploy cannot be undone quickly.
+devops	Cloud Cost	The cloud bill keeps climbing with no clear owner.
+product-management	Outcomes	Reports are built but nobody changes their behaviour.
+product-management	Outcomes	Features ship and usage does not move.
+seo	On Page	Organic traffic is flat and pages sit on page three.
+seo	Technical	Search engines index the wrong URL for a page.
+ux	Journeys	People abandon the flow at the payment step.
+ux	IA	Users cannot find a section that exists.
+technical-research	Version Check	A claim in an old note may no longer be true.
+technical-research	Version Check	The source changed and the note still cites the old version.
+android	Lifecycle	Rotating the phone loses the screen's state.
+android	Lifecycle	The app restarts when the device rotates.
+web	Performance	The dashboard loads slowly and blocks input.
+web	Media	Images without dimensions push the content down.
+web	Media	The page shifts after the images arrive.
+ux	IA	Navigation aids like a breadcrumb are missing or unhelpful.
+seo	Technical	The same page is reachable at several URLs.
+ui	Design Systems	Token names drift between teams.
+ui	Design Systems	Two names exist for the same colour.
+backend	Pagination	The list endpoint returns the whole collection in one response.
+backend	Pagination	Later pages get slower and the client has to walk them.
+web	Media	Images and fonts load without reserved space and the content moves.
+web	Media	Text reflows after the web font arrives and pushes the layout.

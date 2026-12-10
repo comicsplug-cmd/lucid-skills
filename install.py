@@ -102,6 +102,25 @@ def install_cli(source, bin_dir, dry_run):
     return target, shim if IS_WINDOWS else None
 
 
+def install_retrieval(source, destination, dry_run):
+    """Copy the curated retrieval tables beside the skills root.
+
+    Additive and optional: archives without a retrieval/ directory install
+    exactly as before. The sqlite index is derived from these tables plus the
+    markdown corpus by `lucid index`; nothing derived is shipped.
+    """
+    if not source.is_dir():
+        return []
+    check_target(destination)
+    tables = sorted(p for p in source.iterdir() if p.is_file() and p.suffix == ".tsv")
+    if dry_run:
+        return [p.name for p in tables]
+    destination.mkdir(parents=True, exist_ok=True)
+    for table in tables:
+        shutil.copy2(table, destination / table.name)
+    return [p.name for p in tables]
+
+
 def path_hint(bin_dir):
     if str(bin_dir).lower() in [p.lower() for p in os.environ.get("PATH", "").split(os.pathsep) if p]:
         return None
@@ -148,11 +167,16 @@ def main():
 
         replaced, created = install_skills(source_skills, skills_root, args.dry_run)
         cli, shim = install_cli(source_cli, bin_dir, args.dry_run)
+        retrieval_dest = skills_root.parent / "retrieval"
+        retrieval_tables = install_retrieval(root / "retrieval", retrieval_dest, args.dry_run)
 
     prefix = "PLAN " if args.dry_run else ""
     print(prefix + "skills    " + str(len(replaced) + len(created)) +
           " total: " + str(len(created)) + " new, " + str(len(replaced)) + " replaced")
     print(prefix + "cli       " + str(cli) + (" + " + str(shim) if shim else ""))
+    if retrieval_tables:
+        print(prefix + "retrieval " + str(retrieval_dest) + ": " +
+              ", ".join(retrieval_tables))
 
     if args.dry_run:
         print("dry run: nothing written")
