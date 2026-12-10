@@ -86,7 +86,7 @@ sentence plus principle actions, plus the curated sentences in
 `retrieval/symptoms.tsv`. The conventions there are plain-language paraphrases;
 they are additive and live outside `skills/`.
 
-Trust tiers: `standard` and `rfc` = 3, `vendor` and `practitioner` = 2,
+Trust tiers: `standard` and `rfc` = 3, `vendor`, `practitioner` and `example` = 2,
 `opinion` and `draft` = 1. `--min-trust 2` drops opinion pieces.
 
 ## JSON policy

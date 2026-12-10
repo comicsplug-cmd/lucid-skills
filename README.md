@@ -20,6 +20,11 @@ classifier/          the router: an index of domains and capabilities, no answer
 
 23 domains, 238 components, 972 principles, 720 knowledge notes, 227 sources.
 
+Two optional companions sit inside that shape without changing it: a
+component note may end with a `## Support` section (platform and dependency
+notes), and `Knowledge/Practitioner/` may hold `kind: example` notes with
+worked code. Neither touches a principle's statement, rationale or action.
+
 That shape is the whole core. Everything below is a projection over it: the
 retrieval index and the tables are generated, and the corpus notes are never
 edited by a tool.

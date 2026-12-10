@@ -19,7 +19,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-VERSION = "3.1.0"
+VERSION = "3.2.0"
 DEFAULT_ROOT = Path.home() / ".workbuddy-ai" / "skills"
 DEFAULT_VAULT = Path.home() / "Documents" / "Lucid Skills v3" / "Classifier"
 LINK = re.compile(r"\]\(([^)]+)\)")
@@ -29,7 +29,7 @@ LINK = re.compile(r"\]\(([^)]+)\)")
 # tier as a small boost so a search for "contrast" prefers the standard.
 TRUST = {
     "standard": 3, "rfc": 3,
-    "vendor": 2, "practitioner": 2,
+    "vendor": 2, "practitioner": 2, "example": 2,
     "opinion": 1, "draft": 1, "knowledge": 1,
 }
 
@@ -254,6 +254,7 @@ class Component:
         self.standards = []
         self.practitioner = []
         self.bend = ""
+        self.support = ""
         self.resolves_to = []
         for p in sorted((path / "Principles").glob("*.md")):
             self.principles.append(Principle(p, domain, self.name))
@@ -276,6 +277,7 @@ class Component:
                     continue
                 if line.strip():
                     self.bend = (self.bend + " " + line.strip()).strip()
+            self.support = section(body, "Support").strip()
 
     def as_dict(self, full=True):
         d = {
@@ -290,6 +292,7 @@ class Component:
         }
         if full:
             d["bend"] = {"situation": self.bend, "resolves_to": self.resolves_to}
+            d["support"] = self.support
             d["principles"] = [p.as_dict() for p in self.principles]
             d["standards"] = [k.as_dict() for k in self.standards]
             d["practitioner"] = [k.as_dict() for k in self.practitioner]
@@ -975,6 +978,8 @@ def component_card(c, sec=None):
         for k in c.standards + c.practitioner:
             out.append("- **%s** (%s) \u2014 %s" % (k.title, k.kind or "knowledge", k.url or k.path))
         out.append("")
+    if c.support:
+        out += ["## Support", c.support, ""]
     return "\n".join(out).strip()
 
 
