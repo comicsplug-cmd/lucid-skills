@@ -66,7 +66,10 @@ The bootstrap reads `WORKBUDDY_CONFIG_DIR` if set, and accepts `LUCID_VERSION`, 
 
 ## CLI
 
-`cli/lucid` queries and validates the installed set. Python 3.9+, standard library only.
+The `lucid` CLI (Rust, in `cli/`) queries and validates the installed set and
+maintains the sqlite index and TSV tables. The installer downloads the release
+binary for your platform; to build it yourself, `cargo build --release
+--manifest-path cli/Cargo.toml`.
 
 ```bash
 lucid domains
