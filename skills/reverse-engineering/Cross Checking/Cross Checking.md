@@ -5,9 +5,10 @@ domain: reverse-engineering
 
 # Cross Checking
 
-## Principles (0)
+## Principles (2)
 
-- none
+- [Absence Needs Completeness](Principles/Absence Needs Completeness.md)
+- [Match Is Hypothesis](Principles/Match Is Hypothesis.md)
 
 ## Knowledge
 
