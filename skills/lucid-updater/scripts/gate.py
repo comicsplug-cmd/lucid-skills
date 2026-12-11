@@ -135,6 +135,10 @@ def scan(root, domain_filter=None, changed=None, added=None):
                 problems.append(f"{d.name}: Default.md priority tag missing or not a tier")
             else:
                 entry["tier"] = m.group(1)
+            if not re.search(r"second answer|well-known opposite|refuse both", body, re.I):
+                violations.append(
+                    f"{d.name}: Default.md names only the average answer; the disruptor must "
+                    f"disrupt the opposite too, or the third answer is never reached")
 
         for c in sorted(x for x in d.iterdir() if x.is_dir()):
             entry["components"] += 1

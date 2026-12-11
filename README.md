@@ -34,9 +34,19 @@ prints the current counts.
 ## The disruptor
 
 Every domain has exactly one tagged principle, its `Default.md`, and it sits above the
-domain's other principles rather than beside them. It names the average answer for that
-craft, refuses it, and forces the work toward a fact of the case in hand. `lucid validate`
-fails if a domain has zero or more than one, or if the tag disagrees with the tier.
+domain's other principles rather than beside them. It works in three moves, not one:
+
+1. **Name the average answer.** The first thing that comes to mind for this craft, stated in
+   one line before acting.
+2. **Name its opposite.** The reflexive contrarian answer. It is not the escape — it is the
+   second default, and it fails the same way: it could belong to any project in the craft.
+3. **Only then move to the third answer**, which has to come from a fact of this case — its
+   project, audience, constraints, or odd details.
+
+The first two moves exist to make the third possible. A disruptor that only refuses the
+average leaves the opposite standing, and the opposite is just the average wearing a
+different coat. `lucid validate` fails if a domain has zero or more than one `Default.md`, or
+if the tag disagrees with the tier.
 
 The tag sets how binding it is:
 

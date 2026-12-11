@@ -1,11 +1,12 @@
 ---
 name: lucid-updater
 description: |
-  Researches one Lucid domain at a time by finding what people actually published, verifying it
-  against the live source, and citing it in the corpus as a principle or as a knowledge note
-  (standard or practitioner). Never writes its own reasoning into the corpus: a claim without a
-  fetched, reachable source is withdrawn, not softened. Picks the domain with the worst
-  coverage, gates every addition mechanically, and advances one domain per run.
+  Updates one whole Lucid domain per run: every empty component in that domain is researched in a
+  single pass, by finding what people actually published, verifying it against the live source,
+  and citing it in the corpus as a principle or as a knowledge note (standard or practitioner).
+  Never writes its own reasoning into the corpus: a claim without a fetched, reachable source is
+  withdrawn, not softened. Picks the domain with the worst coverage, gates the pass once, commits
+  once, and stops. The unit is the domain, never the component.
   Use when expanding, filling gaps in, or auditing the Lucid corpus (`~/lucid-skills`).
   Not for authoring essays, summaries, or "papers" about a domain. Not for ML experiment loops
   — that is `autoresearch`.
@@ -13,10 +14,15 @@ lucid: updater
 agent_created: true
 ---
 
-# Lucid Domain Loop
+# Lucid Updater
 
-One domain per run. Find what is published, verify it, cite it, gate it, stop. The loop body is
-you; the gate is `scripts/gate.py` and it has veto.
+One domain per run, all of its empty components in one pass. Find what is published, verify it,
+cite it, gate the whole domain once, commit once, stop. The loop body is you; the gate is
+`scripts/gate.py` and it has veto.
+
+The unit matters: a component is not a run. Opening a domain, filling two of its seven empty
+components, gating, and stopping leaves the domain half-researched and the next run re-reading
+the same ground. Take the domain, finish it, then leave.
 
 Borrowed discipline: Karpathy's `program.md` — fixed target, fixed budget, one metric,
 keep/discard per iteration, the human edits the program and not the artifact. See
@@ -43,19 +49,21 @@ Work in `~/lucid-skills/skills/<domain>/`. Commit per domain; push only when ask
 ## The loop
 
 1. **Pick** — `python3 scripts/next.py --root ~/lucid-skills/skills`. Worst coverage first. Do
-   not pick by interest.
-2. **Read the ground** — the domain's `SKILL.md`, its `Default.md` (the disruptor: what the
-   domain is *for*), the component note, and every file in that component's `Knowledge/`. Note
-   which cited sources are thin — a note that is only a title and a URL grounds nothing.
-3. **Find** — search for what is published on this component: the formal standard, the vendor's
+   not pick by interest. The domain it prints is the whole run's scope.
+2. **Read the ground** — the domain's `SKILL.md`, its `Default.md`, and the component notes plus
+   `Knowledge/` of every component the pass will touch. Note which cited sources are thin — a
+   note that is only a title and a URL grounds nothing.
+3. **For each empty component, in one pass** — repeat steps 3–6 below inside this run. Do not
+   gate, commit, or stop between components; the pass is atomic per domain.
+4. **Find** — search for what is published on the component: the formal standard, the vendor's
    own doc, the named practitioner. Prefer, in order: standard/RFC, vendor doc, practitioner
    with a working record, opinion. Two independent sources for anything contested.
-4. **Fetch and read** — open the page. Not the search snippet. Find the sentence that states the
+5. **Fetch and read** — open the page. Not the search snippet. Find the sentence that states the
    invariant. If the page does not say it, you do not have a source.
-5. **Record the source** — a note at `<Component>/Knowledge/Standards/<id>.md` (or
+6. **Record the source** — a note at `<Component>/Knowledge/Standards/<id>.md` (or
    `Practitioner/`) with `url:`, a `## Locator` block holding the verbatim quote and its section,
    and a `Cited by [Component](...)` backlink. Repair a dead URL rather than citing it.
-6. **Write the principle, or nothing** — only now, and only if the quote supports it:
+7. **Write the principle, or nothing** — only now, and only if the quote supports it:
 
    ```markdown
    ---
@@ -76,11 +84,28 @@ Work in `~/lucid-skills/skills/<domain>/`. Commit per domain; push only when ask
    ```
 
    Add the link to the component note, bump `## Principles (N)`.
-7. **Gate** — `python3 scripts/gate.py --root ~/lucid-skills/skills --domain <domain> --since HEAD --check-urls`.
-   Exit 0 keeps. Exit 1 names the violation: fix it, or withdraw the principle.
-8. **Record** — `git -C ~/lucid-skills commit -am "principle(<domain>/<component>): <names>"`.
-9. **Stop** — one domain per run. Report coverage before/after, the sources added, and every
-   claim you withdrew.
+8. **Gate the domain once** — `python3 scripts/gate.py --root ~/lucid-skills/skills --domain <domain> --since HEAD --check-urls`.
+   Exit 0 keeps the whole pass. Exit 1 names the violation: fix it, or withdraw the claim. A
+   domain that cannot reach keep is committed as nothing, not as a partial.
+9. **Record** — one commit for the domain:
+   `git -C ~/lucid-skills commit -am "principles(<domain>): <components filled>"`.
+10. **Stop** — one domain per run. Report coverage before/after, the sources added, and every
+    claim you withdrew. Then hand back; the next run takes the next domain.
+
+## Reading the disruptor
+
+`Default.md` is a three-move test, and it applies to what you are about to write, not only to
+what the user is about to build:
+
+1. The **first** answer is the average of the craft — the thing every text on this subject says.
+   If a candidate principle could have been written without opening a source, it is this.
+2. The **second** answer is the reflex opposite, and it is a default too. It reads like
+   independent thought and is just the average inverted — equally portable to any project.
+3. Only the **third** answer is worth a principle: it comes from a fact of this case, which for
+   this corpus means a named source that says something specific, not something generally true.
+
+A principle that survives only the first two moves is padding with a citation attached. That is
+why the gate demands a locator quote and not just a URL.
 
 ## The metric
 
