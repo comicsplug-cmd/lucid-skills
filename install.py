@@ -39,7 +39,7 @@ from pathlib import Path
 
 REPO = "comicsplug-cmd/lucid-skills"
 # Only used when the GitHub API cannot be reached. Never the normal path.
-PINNED_VERSION = "v3.5.1"
+PINNED_VERSION = "v3.6.0"
 IS_WINDOWS = platform.system() == "Windows"
 USER_AGENT = "lucid-installer/2.0"
 
