@@ -4,7 +4,7 @@ type: principle
 
 # Conflict
 
-**A conflict is usually about the question, not the answer.**
+**A conflict between sources is a disagreement about the question before it is one about the answer.**
 
 Two numbers often measure different payloads, definitions, or populations.
 

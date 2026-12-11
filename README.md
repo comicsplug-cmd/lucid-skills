@@ -17,7 +17,8 @@ lucid-updater/       not a domain: the loop that researches one domain at a time
                      the only one that changes what the rest of them mean
   <Component>/
     <Component>.md   the component: principles, knowledge, where it bends
-    Principles/      short named invariants: statement, action, source
+    Principles/      short named rules of the craft: the rule as a fact, the failure it
+                     prevents, the action, and the source
     Knowledge/
       Standards/     what a formal standard says
       Practitioner/  what a practitioner does when the standard does not cover the case

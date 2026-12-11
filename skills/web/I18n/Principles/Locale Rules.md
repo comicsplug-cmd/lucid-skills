@@ -4,7 +4,7 @@ type: principle
 
 # Locale Rules
 
-**Rules the locale already carries are rules you should not reimplement.**
+**A rule the locale already carries is a rule you must not reimplement.**
 
 Plural categories, collation and currency placement differ in ways a count === 1 branch or string concatenation gets wrong.
 

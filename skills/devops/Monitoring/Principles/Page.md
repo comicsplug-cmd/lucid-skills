@@ -4,7 +4,7 @@ type: principle
 
 # Page
 
-**A page should name a user-visible symptom and an action.**
+**A page that names no symptom and no action is a notification.**
 
 CPU above a threshold predicts nothing by itself, so it pages someone with nothing to do.
 

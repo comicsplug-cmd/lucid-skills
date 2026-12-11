@@ -4,7 +4,7 @@ type: principle
 
 # User Signal
 
-**Alerts should fire on what a user feels.**
+**A page fires on the symptom, never on the cause.**
 
 CPU is a cause and often normal, while error rate and p99 are the symptom that prompted the page.
 

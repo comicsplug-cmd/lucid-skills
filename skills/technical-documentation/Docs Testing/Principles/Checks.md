@@ -4,7 +4,7 @@ type: principle
 
 # Checks
 
-**External link checks should warn rather than block.**
+**A build that fails on someone else's outage teaches people to ignore red.**
 
 Third-party outages and rate limits have nothing to do with your change, and a red build for someone else's downtime trains people to ignore red.
 

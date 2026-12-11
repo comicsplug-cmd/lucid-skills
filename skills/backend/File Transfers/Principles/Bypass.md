@@ -4,7 +4,7 @@ type: principle
 
 # Bypass
 
-**Bytes should not pass through the process that authorises them.**
+**The process that authorises a transfer is the wrong place to carry its bytes.**
 
 Proxying a large upload consumes a connection and the application's memory for work that storage does better.
 

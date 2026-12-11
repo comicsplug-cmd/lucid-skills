@@ -4,7 +4,7 @@ type: principle
 
 # Breakpoints
 
-**A breakpoint should describe where the content breaks.**
+**A breakpoint marks where the content breaks, not where a device is.**
 
 Device widths are guesses at that point; a line over seventy-five characters or a row that stops fitting is the observation.
 

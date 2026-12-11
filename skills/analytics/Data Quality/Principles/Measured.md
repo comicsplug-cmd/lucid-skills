@@ -4,7 +4,7 @@ type: principle
 
 # Measured
 
-**A change in measured behaviour is often a change in measurement.**
+**A change in instrumentation is indistinguishable from a change in behaviour.**
 
 A release, a tag publish or a consent change moves the number without moving the customer.
 

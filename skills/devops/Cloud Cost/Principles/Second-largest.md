@@ -4,7 +4,7 @@ type: principle
 
 # Second-largest
 
-**The second-largest line is often not an instance.**
+**The second-largest line is cost no service owns.**
 
 Cross-zone traffic, egress and NAT appear in nobody's per-service bill.
 

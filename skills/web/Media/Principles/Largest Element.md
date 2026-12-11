@@ -4,7 +4,7 @@ type: principle
 
 # Largest Element
 
-**The largest element on the first screen should arrive first.**
+**The largest element on the first screen sets when the page is usable.**
 
 Lazy-loading the hero defers exactly the resource the LCP metric measures, making the optimisation worse than the problem it solved.
 

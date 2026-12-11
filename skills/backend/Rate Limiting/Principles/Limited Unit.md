@@ -4,7 +4,7 @@ type: principle
 
 # Limited Unit
 
-**The unit being limited should match the cost being controlled.**
+**A limit on the wrong unit controls a cost nobody is paying.**
 
 A request is not a unit of work: a search costs more than a lookup.
 

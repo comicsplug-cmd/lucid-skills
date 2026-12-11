@@ -4,7 +4,7 @@ type: principle
 
 # Early
 
-**A reader who leaves early should still leave with something true.**
+**A long piece pays out at the front or not at all.**
 
 Long-form is read in decreasing proportions, so the conclusion belongs at the front where it reaches everyone.
 
