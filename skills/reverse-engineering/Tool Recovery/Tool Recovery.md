@@ -5,9 +5,10 @@ domain: reverse-engineering
 
 # Tool Recovery
 
-## Principles (0)
+## Principles (2)
 
-- none
+- [Name the Blocker](Principles/Name the Blocker.md)
+- [Refusal Is Not Absence](Principles/Refusal Is Not Absence.md)
 
 ## Knowledge
 

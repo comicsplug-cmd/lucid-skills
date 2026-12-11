@@ -5,9 +5,10 @@ domain: reverse-engineering
 
 # Question Framing
 
-## Principles (0)
+## Principles (2)
 
-- none
+- [Observation First](Principles/Observation First.md)
+- [Open Question Names Its Closer](Principles/Open Question Names Its Closer.md)
 
 ## Knowledge
 
@@ -15,6 +16,7 @@ domain: reverse-engineering
 
 - [REA — Evidence workflows](Knowledge/Standards/rea-evidence.md)
 - [REA — Native and artifact workflows](Knowledge/Standards/rea-native.md)
+- [REA — Runtime observation](Knowledge/Standards/rea-runtime.md)
 
 ### Practitioner
 

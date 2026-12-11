@@ -5,9 +5,10 @@ domain: reverse-engineering
 
 # Tool Use Discipline
 
-## Principles (0)
+## Principles (2)
 
-- none
+- [Batch Limit Stays With the Batch](Principles/Batch Limit Stays With the Batch.md)
+- [Result Carries Its Limits](Principles/Result Carries Its Limits.md)
 
 ## Knowledge
 

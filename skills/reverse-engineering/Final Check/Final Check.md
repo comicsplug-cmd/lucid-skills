@@ -5,9 +5,10 @@ domain: reverse-engineering
 
 # Final Check
 
-## Principles (0)
+## Principles (2)
 
-- none
+- [Ended Is Not Covered](Principles/Ended Is Not Covered.md)
+- [Evidence Closes the Question](Principles/Evidence Closes the Question.md)
 
 ## Knowledge
 

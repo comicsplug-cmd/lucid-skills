@@ -29,7 +29,7 @@ content and never links into their folders.
 | `backend` | resources, status codes, pagination, filtering, caching, idempotency, concurrency control, rate limiting, resilience, async delivery, file transfer, versioning, errors, observability | 14 | 57 |
 | `code-review` | what to read first, how to scope a review, sizing a diff, spotting risky changes, reviewing tests, writing feedback, and preparing a change to be reviewed | 7 | 22 |
 | `copywriting` | headlines, hooks, calls to action, landing pages, emails, long-form, microcopy, naming, offers, social posts | 10 | 41 |
-| `current-affairs` | sweeping for drift, verifying claims against current sources, checking internal consistency, accepting or rejecting a proposed change | 6 | 16 |
+| `current-affairs` | sweeping for drift, verifying claims against current sources, checking internal consistency, accepting or rejecting a proposed change | 6 | 18 |
 | `database` | schema design, types, indexing, query plans, N+1, transactions, migrations, partitioning, pooling, replication, backup, retention, full-text search | 13 | 66 |
 | `devops` | containers, infrastructure as code, configuration, pipelines, rollout and rollback, monitoring, incident response, disaster recovery, cloud cost | 9 | 46 |
 | `language` | instruction English, normative words such as shall and may, ambiguity, precision, plain language, register, voice, document structure, translation, prompt structure, and judging whether a text says what it means | 12 | 61 |
@@ -37,7 +37,7 @@ content and never links into their folders.
 | `paid-ads` | account structure, targeting, bidding, budget, creative, feeds, retargeting, conversion measurement | 8 | 33 |
 | `product-management` | problem framing, discovery, outcomes, appetite, prioritisation, roadmap, specs, pricing and packaging, stakeholders | 9 | 37 |
 | `qa-testing` | unit, integration, end-to-end, exploratory, performance, security and accessibility testing; test data, doubles, flaky suites, and what to test at which level | 11 | 34 |
-| `reverse-engineering` | framing the question, decomposing the target, recovering and routing tools, capturing evidence, cross-checking findings, auditing coverage, final verification | 9 | 1 |
+| `reverse-engineering` | framing the question, decomposing the target, recovering and routing tools, capturing evidence, cross-checking findings, auditing coverage, final verification | 9 | 19 |
 | `security` | authentication, authorization, sessions, cloud identity, cryptography, secrets, input validation and injection, output encoding, headers, dependency risk, security logging, threat modelling | 12 | 61 |
 | `seo` | intent, keywords, on-page structure, content, links, structured data, technical crawlability, site moves, international and local search, and visibility in AI answers | 11 | 45 |
 | `technical-documentation` | structure, tutorials, reference, release notes, forms, style, maintenance, and testing that the docs work | 8 | 33 |

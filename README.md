@@ -27,8 +27,8 @@ cli/                 the lucid CLI: a Rust binary, not a script. Filesystem quer
                      markdown corpus. Downloaded from the release, or built with cargo
 ```
 
-23 domains, 238 components, 976 component principles plus 23 tagged core principles
-(999 total), 719 knowledge notes, 227 sources. These drift as the updater runs; `lucid doctor`
+23 domains, 238 components, 992 component principles plus 23 tagged core principles
+(1015 total), 720 knowledge notes, 227 sources. These drift as the updater runs; `lucid doctor`
 prints the current counts.
 
 ## The disruptor

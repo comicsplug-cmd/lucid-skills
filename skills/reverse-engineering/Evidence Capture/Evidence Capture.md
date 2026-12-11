@@ -5,9 +5,10 @@ domain: reverse-engineering
 
 # Evidence Capture
 
-## Principles (0)
+## Principles (2)
 
-- none
+- [Capture Once](Principles/Capture Once.md)
+- [No Id No Finding](Principles/No Id No Finding.md)
 
 ## Knowledge
 

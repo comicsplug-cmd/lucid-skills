@@ -5,9 +5,10 @@ domain: current-affairs
 
 # Consistency
 
-## Principles (0)
+## Principles (2)
 
-- none
+- [Version Needs a Declared API](Principles/Version Needs a Declared API.md)
+- [Zero Promises Instability](Principles/Zero Promises Instability.md)
 
 ## Knowledge
 

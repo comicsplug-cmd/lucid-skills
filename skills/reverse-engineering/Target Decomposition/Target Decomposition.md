@@ -5,9 +5,10 @@ domain: reverse-engineering
 
 # Target Decomposition
 
-## Principles (0)
+## Principles (2)
 
-- none
+- [Analyze What the Question Names](Principles/Analyze What the Question Names.md)
+- [Split Changes the Set](Principles/Split Changes the Set.md)
 
 ## Knowledge
 

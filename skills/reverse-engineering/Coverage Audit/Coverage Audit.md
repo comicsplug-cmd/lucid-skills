@@ -5,9 +5,10 @@ domain: reverse-engineering
 
 # Coverage Audit
 
-## Principles (0)
+## Principles (2)
 
-- none
+- [Pass Covers What It Declared](Principles/Pass Covers What It Declared.md)
+- [Unpaired Is Unproven](Principles/Unpaired Is Unproven.md)
 
 ## Knowledge
 
