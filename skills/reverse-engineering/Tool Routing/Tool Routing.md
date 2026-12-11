@@ -5,9 +5,10 @@ domain: reverse-engineering
 
 # Tool Routing
 
-## Principles (0)
+## Principles (2)
 
-- none
+- [Artifact First](Principles/Artifact First.md)
+- [Disagreement](Principles/Disagreement.md)
 
 ## Knowledge
 
