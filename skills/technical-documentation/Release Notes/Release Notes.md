@@ -21,11 +21,10 @@ domain: technical-documentation
 
 ### Practitioner
 
-- [Keep a Changelog](Knowledge/Practitioner/keepachangelog.md)
-- [Write the Docs](Knowledge/Practitioner/write-the-docs.md)
+- [Keep a Changelog 1.1.0](Knowledge/Practitioner/keepachangelog-1.1.0.md)
 
 ## Where this bends
 
 The only consumer is the team that wrote it — the notes are a record for the archive and the migration path is the pull request.
 
-→ [Keep a Changelog](Knowledge/Practitioner/keepachangelog.md), [Write the Docs](Knowledge/Practitioner/write-the-docs.md)
+→ [Keep a Changelog](Knowledge/Practitioner/keepachangelog-1.1.0.md)

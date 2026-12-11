@@ -20,10 +20,10 @@ domain: technical-documentation
 
 ### Practitioner
 
-- [Diátaxis](Knowledge/Practitioner/diataxis.md)
+- [Diátaxis — The map](Knowledge/Practitioner/diataxis-map.md)
 
 ## Where this bends
 
 The reader lands deep from search — the structure they experience is one page's headings, not the site's navigation.
 
-→ [Diátaxis](Knowledge/Practitioner/diataxis.md)
+→ [Diátaxis](Knowledge/Practitioner/diataxis-map.md)

@@ -20,10 +20,10 @@ domain: technical-documentation
 
 ### Practitioner
 
-- [Diátaxis](Knowledge/Practitioner/diataxis.md)
+- [Diátaxis — Reference](Knowledge/Practitioner/diataxis-reference.md)
 
 ## Where this bends
 
 The behaviour differs by version — a uniform entry hides the difference, and the version table has to live inside it.
 
-→ [Diátaxis](Knowledge/Practitioner/diataxis.md)
+→ [Diátaxis](Knowledge/Practitioner/diataxis-reference.md)
