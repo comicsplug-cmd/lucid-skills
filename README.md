@@ -8,6 +8,9 @@ folder.
 
 ```
 classifier/          the router: an index of domains and capabilities, no answers
+lucid-updater/       not a domain: the loop that researches one domain at a time, finds what
+                     is published, verifies it against the live page, and cites it. Ships as
+                     a skill; its gate rejects a claim with no reachable source
 <domain>/            one skill, installable alone
   SKILL.md           what the domain covers, its components, how to descend
   Default.md         the disruptor: the one principle in the domain that is tagged, and
@@ -24,8 +27,9 @@ cli/                 the lucid CLI: a Rust binary, not a script. Filesystem quer
                      markdown corpus. Downloaded from the release, or built with cargo
 ```
 
-23 domains, 238 components, 972 component principles plus 23 tagged core principles
-(995 total), 720 knowledge notes, 227 sources.
+23 domains, 238 components, 976 component principles plus 23 tagged core principles
+(999 total), 719 knowledge notes, 227 sources. These drift as the updater runs; `lucid doctor`
+prints the current counts.
 
 ## The disruptor
 
