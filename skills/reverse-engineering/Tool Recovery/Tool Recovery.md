@@ -14,7 +14,6 @@ domain: reverse-engineering
 ### Standards
 
 - [REA — Connection and recovery](Knowledge/Standards/rea-connection.md)
-- [rust-anything](Knowledge/Standards/rust-anything.md)
 - [REA — Runtime observation](Knowledge/Standards/rea-runtime.md)
 
 ### Practitioner

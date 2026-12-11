@@ -7,16 +7,16 @@ domain: reverse-engineering
 
 ## Principles (2)
 
-- [Artifact First](Principles/Artifact First.md)
-- [Disagreement](Principles/Disagreement.md)
+- [Claim Decides Instrument](Principles/Claim Decides Instrument.md)
+- [Cheapest Instrument](Principles/Cheapest Instrument.md)
 
 ## Knowledge
 
 ### Standards
 
+- [REA — Skill routing](Knowledge/Standards/rea-skill.md)
 - [REA — Native and artifact workflows](Knowledge/Standards/rea-native.md)
 - [REA — Runtime observation](Knowledge/Standards/rea-runtime.md)
-- [rust-anything](Knowledge/Standards/rust-anything.md)
 - [REA — JavaScript applications](Knowledge/Standards/rea-js.md)
 
 ### Practitioner
