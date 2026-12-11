@@ -15,7 +15,7 @@ domain: code-review
 
 ### Standards
 
-- none
+- [eng-practices — What to look for in a code review](Knowledge/Standards/eng-looking-for.md)
 
 ### Practitioner
 

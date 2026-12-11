@@ -16,7 +16,7 @@ domain: seo
 
 ### Standards
 
-- none
+- [Google Search — Spam policies](Knowledge/Standards/gsc-spam-policies.md)
 
 ### Practitioner
 

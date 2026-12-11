@@ -16,7 +16,7 @@ domain: ai-engineering
 
 ### Standards
 
-- none
+- [OpenTelemetry — GenAI semantic conventions](Knowledge/Standards/otel-genai-semconv.md)
 
 ### Practitioner
 

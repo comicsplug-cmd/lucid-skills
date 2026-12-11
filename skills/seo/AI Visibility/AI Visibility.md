@@ -16,7 +16,7 @@ domain: seo
 
 ### Standards
 
-- none
+- [Google Search — AI features and your website](Knowledge/Standards/gsc-ai-features.md)
 
 ### Practitioner
 

@@ -15,7 +15,7 @@ domain: code-review
 
 ### Standards
 
-- none
+- [eng-practices — The Standard of Code Review](Knowledge/Standards/eng-standard.md)
 
 ### Practitioner
 

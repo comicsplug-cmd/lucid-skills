@@ -15,7 +15,7 @@ domain: code-review
 
 ### Standards
 
-- none
+- [eng-practices — Navigating a CL in review](Knowledge/Standards/eng-navigate.md)
 
 ### Practitioner
 

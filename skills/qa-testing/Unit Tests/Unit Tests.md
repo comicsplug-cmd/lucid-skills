@@ -15,7 +15,7 @@ domain: qa-testing
 
 ### Standards
 
-- none
+- [Google Testing Blog — Test Sizes](Knowledge/Standards/gtest-test-sizes.md)
 
 ### Practitioner
 

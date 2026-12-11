@@ -18,7 +18,7 @@ domain: current-affairs
 
 ### Practitioner
 
-- none
+- [Keep a Changelog 1.1.0](Knowledge/Practitioner/keepachangelog.md)
 
 ## Where this bends
 

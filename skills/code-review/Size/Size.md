@@ -15,7 +15,7 @@ domain: code-review
 
 ### Standards
 
-- none
+- [eng-practices — Small CLs](Knowledge/Standards/eng-small-cls.md)
 
 ### Practitioner
 

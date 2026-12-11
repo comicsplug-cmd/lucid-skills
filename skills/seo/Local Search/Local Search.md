@@ -16,7 +16,7 @@ domain: seo
 
 ### Standards
 
-- none
+- [schema.org — LocalBusiness](Knowledge/Standards/schema-localbusiness.md)
 
 ### Practitioner
 

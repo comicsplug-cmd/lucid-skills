@@ -16,7 +16,7 @@ domain: technical-documentation
 
 ### Standards
 
-- none
+- [Diátaxis — Tutorials](Knowledge/Standards/diataxis-tutorials.md)
 
 ### Practitioner
 
