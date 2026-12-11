@@ -6,25 +6,88 @@ One-line bootstrap:
     curl -fsSL https://raw.githubusercontent.com/comicsplug-cmd/lucid-skills/main/install.py | python3 -
     irm https://raw.githubusercontent.com/comicsplug-cmd/lucid-skills/main/install.py | python -
 
-The installer is plain Python 3.9+ with no third-party dependencies. It fetches a tagged
-release archive, replaces only the 24 skill folders it owns, installs the retrieval tables,
-and downloads the Rust `lucid` binary for this platform from the same release.
+The installer is plain Python 3.9+ with no third-party dependencies. It resolves the **latest
+published release** through the GitHub API, fetches that release archive, replaces only the
+skill folders it owns, installs the retrieval tables, and downloads the Rust `lucid` binary for
+this platform from the same release.
+
+Version resolution order, highest priority first:
+
+    1. --version TAG            an explicit tag, for pinning or reproducing an older install
+    2. LUCID_VERSION env var    same, for scripts
+    3. GitHub releases/latest   the default; always the newest published release
+    4. PINNED_VERSION           last resort when the API is unreachable
+
+Because the default is resolved at run time, this file never has to be edited to ship a new
+corpus — the failure mode where a "latest" install quietly pulled an older tag cannot happen
+unless the API is down, and then the run says so before writing anything.
 """
 
 import argparse
+import json
 import os
 import platform
+import re
 import shutil
 import stat
 import sys
 import tarfile
 import tempfile
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 REPO = "comicsplug-cmd/lucid-skills"
-DEFAULT_VERSION = os.environ.get("LUCID_VERSION", "v3.5.1")
+# Only used when the GitHub API cannot be reached. Never the normal path.
+PINNED_VERSION = "v3.5.1"
 IS_WINDOWS = platform.system() == "Windows"
+USER_AGENT = "lucid-installer/2.0"
+
+
+def api_headers():
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    return headers
+
+
+def latest_release_tag(timeout=15):
+    """Newest published, non-draft, non-prerelease tag, or None if unknown."""
+    url = f"https://api.github.com/repos/{REPO}/releases/latest"
+    request = urllib.request.Request(url, headers=api_headers())
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except Exception:
+        return None
+    tag = (data or {}).get("tag_name")
+    if not isinstance(tag, str) or not tag:
+        return None
+    return tag
+
+
+def parse_version(tag):
+    """(3, 5, 1) for 'v3.5.1'; None when the tag is not numeric."""
+    if not tag:
+        return None
+    match = re.match(r"^v?(\d+)\.(\d+)\.(\d+)", tag.strip())
+    if not match:
+        return None
+    return tuple(int(part) for part in match.groups())
+
+
+def resolve_version(explicit):
+    """(tag, how) — explicit flag, env var, GitHub latest, then the pinned fallback."""
+    if explicit:
+        return explicit, "--version"
+    env = os.environ.get("LUCID_VERSION")
+    if env:
+        return env, "LUCID_VERSION"
+    latest = latest_release_tag()
+    if latest:
+        return latest, "GitHub latest release"
+    return PINNED_VERSION, "pinned fallback (GitHub API unreachable)"
 
 
 def archive_url(version):
@@ -32,7 +95,7 @@ def archive_url(version):
 
 
 def download(url, destination):
-    request = urllib.request.Request(url, headers={"User-Agent": "lucid-installer/1.0"})
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             with open(destination, "wb") as out:
@@ -41,7 +104,7 @@ def download(url, destination):
         raise SystemExit(f"download failed: {exc}\n  {url}")
 
 
-def extract_archive(archive, workdir):
+def extract_archive(archive, workdir, version):
     try:
         with tarfile.open(archive, "r:gz") as tar:
             for member in tar.getmembers():
@@ -56,13 +119,49 @@ def extract_archive(archive, workdir):
     roots = [p for p in Path(workdir).iterdir() if p.is_dir()]
     if len(roots) != 1:
         raise SystemExit("unexpected archive layout")
-    return roots[0]
+    root = roots[0]
+    # A release archive is named <repo>-<version>. If the tag and the payload disagree, stop:
+    # this is exactly the mismatch that produces a "latest" install of an older corpus.
+    expected = "lucid-skills-" + version.lstrip("v")
+    if root.name not in (expected, "lucid-skills-" + version):
+        raise SystemExit(
+            f"archive does not match {version}: expected a top-level '{expected}', "
+            f"found '{root.name}'")
+    return root
 
 
 def check_target(path):
     resolved = path.resolve()
     if resolved == Path(resolved.anchor) or resolved == Path.home().resolve():
         raise SystemExit("refusing to install into a root or home directory: " + str(path))
+
+
+def version_marker(skills_root):
+    return skills_root.parent / ".lucid-version"
+
+
+def installed_version(skills_root):
+    marker = version_marker(skills_root)
+    if not marker.is_file():
+        return None
+    try:
+        return marker.read_text(encoding="utf-8").strip() or None
+    except OSError:
+        return None
+
+
+def guard_downgrade(skills_root, requested, force):
+    """Refuse to replace a newer corpus with an older one unless asked explicitly."""
+    current = installed_version(skills_root)
+    if not current or force:
+        return current
+    have, want = parse_version(current), parse_version(requested)
+    if have and want and want < have:
+        raise SystemExit(
+            f"installed corpus is {current}, older target is {requested}; refusing to downgrade.\n"
+            f"  Re-run with --force to replace {current} anyway, or drop --version to take "
+            f"the latest release.")
+    return current
 
 
 def install_skills(source, destination, dry_run):
@@ -170,16 +269,19 @@ def path_hint(bin_dir):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Install Lucid Skills and the lucid CLI")
-    parser.add_argument("--version", default=DEFAULT_VERSION,
-                        help="release tag (default: " + DEFAULT_VERSION + ", or LUCID_VERSION)")
+    parser = argparse.ArgumentParser(
+        description="Install Lucid Skills and the lucid CLI, latest release by default")
+    parser.add_argument("--version", help="pin a release tag (default: the latest published release)")
     parser.add_argument("--skills-root", help="skills directory")
     parser.add_argument("--bin-dir", help="CLI install directory")
+    parser.add_argument("--force", action="store_true", help="allow replacing a newer corpus")
     parser.add_argument("--dry-run", action="store_true", help="print the plan without writing")
     args = parser.parse_args()
 
     if sys.version_info < (3, 9):
         raise SystemExit("Python 3.9 or newer is required")
+
+    version, source = resolve_version(args.version)
 
     config_dir = os.environ.get("WORKBUDDY_CONFIG_DIR")
     skills_root = Path(args.skills_root).expanduser() if args.skills_root else (
@@ -188,19 +290,23 @@ def main():
     )
     bin_dir = Path(args.bin_dir).expanduser() if args.bin_dir else Path.home() / ".local" / "bin"
 
-    print("version   " + args.version)
+    current = guard_downgrade(skills_root, version, args.force)
+
+    print("version   " + version + "   (" + source + ")")
+    if current:
+        print("installed " + current + "   (will be replaced)")
     print("skills    " + str(skills_root))
     print("cli       " + str(bin_dir / release_asset()[1]))
 
     with tempfile.TemporaryDirectory() as work:
         workdir = Path(work)
         archive = workdir / "corpus.tar.gz"
-        download(archive_url(args.version), archive)
-        root = extract_archive(archive, workdir)
+        download(archive_url(version), archive)
+        root = extract_archive(archive, workdir, version)
         source_skills = root / "skills"
         if not source_skills.exists():
             raise SystemExit("archive has no skills/ directory")
-        binary, binary_name, asset = download_binary(args.version, workdir)
+        binary, binary_name, asset = download_binary(version, workdir)
 
         replaced, created = install_skills(source_skills, skills_root, args.dry_run)
         cli = install_cli(binary, binary_name, bin_dir, args.dry_run)
@@ -210,7 +316,7 @@ def main():
     prefix = "PLAN " if args.dry_run else ""
     print(prefix + "skills    " + str(len(replaced) + len(created)) +
           " total: " + str(len(created)) + " new, " + str(len(replaced)) + " replaced")
-    print(prefix + "cli       " + str(cli) + f" ({asset} from {args.version})")
+    print(prefix + "cli       " + str(cli) + f" ({asset} from {version})")
     if retrieval_tables:
         print(prefix + "retrieval " + str(retrieval_dest) + ": " +
               ", ".join(retrieval_tables))
@@ -218,6 +324,8 @@ def main():
     if args.dry_run:
         print("dry run: nothing written")
         return
+
+    version_marker(skills_root).write_text(version + "\n", encoding="utf-8")
 
     hint = path_hint(bin_dir)
     if hint:

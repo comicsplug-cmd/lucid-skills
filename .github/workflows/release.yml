@@ -1,0 +1,71 @@
+name: release
+
+# Publishing is driven by the tag, never by hand. A release that is missing its binaries, or a
+# `latest` pointer that disagrees with the highest tag, fails this workflow instead of shipping.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build (static, no glibc floor)
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: cargo build --release --target x86_64-unknown-linux-gnu --manifest-path cli/Cargo.toml
+      - name: Package
+        run: |
+          cp cli/target/x86_64-unknown-linux-gnu/release/lucid lucid-x86_64-linux
+          chmod +x lucid-x86_64-linux
+          file lucid-x86_64-linux
+          ./lucid-x86_64-linux --help > /dev/null || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lucid-x86_64-linux
+          path: lucid-x86_64-linux
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        run: cargo build --release --manifest-path cli/Cargo.toml
+      - name: Package
+        shell: bash
+        run: cp cli/target/release/lucid.exe lucid-x86_64-windows.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lucid-x86_64-windows.exe
+          path: lucid-x86_64-windows.exe
+
+  publish:
+    needs: [build-linux, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish release and attach both binaries
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 || \
+            gh release create "$TAG" --title "$TAG" --notes "See CHANGELOG in the repository for this tag."
+          gh release upload "$TAG" dist/lucid-x86_64-linux dist/lucid-x86_64-windows.exe --clobber
+          gh release view "$TAG" --json assets --jq '.assets[].name'
+      - name: Verify the pipeline is consistent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/check-release.py --repo "${{ github.repository }}"

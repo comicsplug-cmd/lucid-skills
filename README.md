@@ -82,14 +82,20 @@ curl -fsSL https://raw.githubusercontent.com/comicsplug-cmd/lucid-skills/main/in
 irm https://raw.githubusercontent.com/comicsplug-cmd/lucid-skills/main/install.py | python -
 ```
 
-The installer fetches the `v3.3.0` corpus, puts 24 skills in `~/.workbuddy-ai/skills/`, the
-`retrieval/` tables beside them, and the `lucid` binary in `~/.local/bin/`. It replaces only
-those 24 skill folders and leaves other skills alone. Re-running it is safe. Requires Python
-3.9+; no third-party packages. Run `lucid index` once after installing to build the sqlite
-search index the CLI's `search`, `symptoms`, `retrieve` and `route` commands use; without it
-they fall back to scanning the markdown directly.
+The installer resolves the **latest published release** through the GitHub API at run time, so
+the one-liner never installs a corpus older than the newest release. It puts the skill folders
+in `~/.workbuddy-ai/skills/`, the `retrieval/` tables beside them, and the `lucid` binary in
+`~/.local/bin/`, replacing only the folders it owns. Re-running it is safe. Requires Python 3.9+;
+no third-party packages. Run `lucid index` once after installing to build the sqlite search
+index the CLI's `search`, `symptoms`, `retrieve` and `route` commands use; without it they fall
+back to scanning the markdown directly.
 
-Prebuilt binaries in `v3.3.0`:
+Version resolution, highest priority first: `--version TAG`, then `LUCID_VERSION`, then the
+GitHub API, then a pinned fallback used only when the API is unreachable. A downgrade is refused
+unless `--force` is given, and the archive's top-level directory must match the requested tag
+before anything is written.
+
+Assets published for every release:
 
 | Asset | Platform | Notes |
 |---|---|---|
@@ -100,7 +106,7 @@ macOS (`x86_64`, `aarch64`) and `aarch64-linux` have no asset yet. The installer
 build instruction before writing anything, so install by hand there:
 
 ```bash
-git clone --depth 1 --branch v3.3.0 https://github.com/comicsplug-cmd/lucid-skills
+git clone --depth 1 https://github.com/comicsplug-cmd/lucid-skills
 mkdir -p ~/.workbuddy-ai
 cp -R lucid-skills/skills/. ~/.workbuddy-ai/skills/
 cp -R lucid-skills/retrieval ~/.workbuddy-ai/retrieval
@@ -112,8 +118,28 @@ lucid index
 If you would rather read the script before running it, download `install.py` from the same URL,
 inspect it, then run `python3 install.py`.
 
-The bootstrap reads `WORKBUDDY_CONFIG_DIR` if set, and accepts `LUCID_VERSION`, `--skills-root`,
-`--bin-dir` and `--dry-run`. Restart the client afterwards so its skill index reloads.
+The bootstrap reads `WORKBUDDY_CONFIG_DIR` if set, and accepts `LUCID_VERSION`, `--version`,
+`--skills-root`, `--bin-dir`, `--force` and `--dry-run`. Restart the client afterwards so its
+skill index reloads.
+
+## Release
+
+A tag is the only way to publish. Pushing `v*` runs `.github/workflows/release.yml`, which builds
+the Linux (static) and Windows binaries, creates the release if it does not exist, attaches both
+assets, and then runs the audit. `scripts/check-release.py` fails the build when:
+
+- `releases/latest` is not the highest published tag
+- the latest release is missing a binary the installer downloads
+- any published release has no assets and is not in the legacy allowlist
+- an asset is zero bytes
+- `install.py` pins a version ahead of the latest release, or no longer resolves `releases/latest`
+
+`main` is guarded by `.github/workflows/verify.yml`: the CLI is built, `lucid validate` runs, the
+corpus gate runs, and the release audit runs. Run the audit locally any time:
+
+```bash
+python3 scripts/check-release.py
+```
 
 ## CLI
 

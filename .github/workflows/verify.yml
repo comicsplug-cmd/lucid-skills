@@ -1,0 +1,33 @@
+name: verify
+
+# Guards main: the corpus must validate, the gate must keep, and the installer must keep
+# resolving the latest release rather than a frozen tag.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build the CLI
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: cargo build --release --target x86_64-unknown-linux-gnu --manifest-path cli/Cargo.toml
+      - name: lucid validate
+        run: |
+          export LUCID_ROOT="$PWD/skills"
+          cli/target/x86_64-unknown-linux-gnu/release/lucid validate
+      - name: gate (structure, citations, uniqueness, grounding)
+        run: python3 skills/lucid-updater/scripts/gate.py --root "$PWD/skills"
+      - name: release pipeline audit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/check-release.py --repo "${{ github.repository }}"
