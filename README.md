@@ -1,13 +1,11 @@
 # Lucid Skills
 
-A corpus of 23 domain skills for an AI assistant, plus a router that sends a request to the
-right one. Each domain is standalone: it installs on its own and links only inside its own
-folder.
+A corpus of 23 domain skills for an AI assistant, routed by the `lucid` CLI itself.
+Each domain is standalone: it installs on its own and links only inside its own folder.
 
 ## Shape
 
 ```
-classifier/          the router: an index of domains and capabilities, no answers
 lucid-updater/       not a domain: the loop that researches one domain at a time, finds what
                      is published, verifies it against the live page, and cites it. Ships as
                      a skill; its gate rejects a claim with no reachable source
@@ -61,14 +59,17 @@ The tag sets how binding it is:
 
 ## How routing works
 
-`classifier/SKILL.md` holds the index: domain, capabilities, component and principle counts.
-It routes by name to the three most relevant domains and carries no content of its own.
-Routing stays active for the session: as the scope of the work changes, the top three are
-re-ranked and the newly promoted domain's core principle is loaded with it.
+The CLI is the router; there is no router skill. `lucid route "<request>"` ranks the
+domains by capability and returns the three most relevant with the component and core
+principle to load. Routing stays active for the session: pass `--session <id>` (one stable
+id per session) and the CLI remembers the working top three in its state file, reporting
+which domains the new aspect promoted or demoted — so a scope change mid-work loads the
+new domain instead of silently finishing in the wrong frame.
 
 Every domain description is also a routing spec — capabilities, `Use when`, and a `Not for`
-naming the sibling that should take the request. A standalone skill has to be findable
-without the router, so the description does that work too.
+naming the sibling that should take the request. A standalone skill has to be findable on
+its own, so the description does that work too; each domain's "How to use" section tells
+the model to re-route through the CLI when the aspect of the work changes.
 
 ## Install
 

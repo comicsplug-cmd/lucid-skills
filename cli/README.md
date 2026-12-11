@@ -1,7 +1,7 @@
 # lucid (Rust)
 
-Query and validate the Lucid domain skills. The classifier routes at runtime
-by reading its index; this CLI is the same index made executable.
+Query and validate the Lucid domain skills. This CLI is also the router: it
+ranks domains for a request and tracks the working top three per session.
 
 The CLI is Rust-only. Build it with Cargo, or let `install.py` download the
 release binary for your platform:
@@ -27,7 +27,7 @@ takes a few minutes.
 | `lucid search "contrast ratio"` | search principles, components and knowledge (sqlite FTS if indexed, else a scan) |
 | `lucid symptoms "it charged my customer twice"` | match a request phrased as a symptom to components by their trigger sentences |
 | `lucid retrieve ui/layout#how-to` | one section of one component, as markdown |
-| `lucid route "the spacing feels cramped"` | rank domains for a request; a test harness, not the runtime router |
+| `lucid route "the spacing feels cramped" --session work-1` | rank domains for a request; with `--session`, diff against the session's top three and persist the new working set |
 | `lucid index` | build the sqlite FTS5 index (`~/.workbuddy-ai/index/lucid.db`) from the corpus and `retrieval/` triggers |
 | `lucid export [--out DIR]` | write the TSV tables: components, principles (with `priority`), knowledge, sources, edges, triggers |
 | `lucid validate` | structural checks on the installed set; exit 2 on failure |
@@ -59,8 +59,8 @@ change the exit code. `data.counts` is stable across commands;
 
 ## What validate enforces
 
-- one router, and its index names exactly the installed domains
-- the router contains no relative links
+- no router skill is required (a leftover `classifier/` from an older install
+  is a deprecation warning, not a failure)
 - `name` matches the folder, `agent_created: true`, description present
 - descriptions are unique
 - every relative link resolves and stays inside its own skill folder
@@ -69,16 +69,21 @@ change the exit code. `data.counts` is stable across commands;
   `priority:` tag matches its tier (`must-follow`, `consult`, or
   `inspiration`); component principles carry no `priority:` tag
 
-Warnings, not failures: components without principles (10) and without
-standards (45). Those are known gaps in the corpus, not packaging defects.
+Warnings, not failures: components without principles or without standards.
+Those are known gaps in the corpus, not packaging defects.
 
 ## Routing
 
 `lucid route` ranks domains by scoring the request against domain ids,
-component names, descriptions and principle statements. It is a check on
-whether the vocabulary covers how people actually phrase things — not the
-router the model uses. The model routes by reading `classifier/SKILL.md`,
-ranks the three most relevant domains, and re-ranks as the scope changes.
+component names, descriptions and principle statements, and returns the
+three most relevant with the component and core-principle tag to load.
+It is the runtime router — there is no router skill. With `--session <id>`
+it persists the working top three (plus a trail of rank changes) in a
+state file next to the index and reports `promoted`, `demoted` and
+`primary_changed` against the previous call, so when the scope of the
+work changes the model re-routes through the CLI and loads the promoted
+domain instead of finishing in the wrong frame. Each domain's "How to
+use" section carries the same instruction.
 
 ## Why Rust (race record)
 

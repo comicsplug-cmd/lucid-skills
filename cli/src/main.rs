@@ -12,7 +12,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::exit;
 
-const VERSION: &str = "3.3.0";
+const VERSION: &str = "3.7.0";
 
 fn tier_of(domain: &str) -> Option<&'static str> {
     match domain {
@@ -58,6 +58,7 @@ struct Args {
     domain: Option<String>,
     component: Option<String>,
     min_trust: Option<i64>,
+    session: Option<String>,
     out: Option<String>,
     vault: Option<String>,
     command: String,
@@ -89,6 +90,7 @@ fn parse_args() -> Args {
             "--domain" => a.domain = Some(take(&mut i)),
             "--component" => a.component = Some(take(&mut i)),
             "--min-trust" => a.min_trust = take(&mut i).parse().ok(),
+            "--session" => a.session = Some(take(&mut i)),
             "--out" => a.out = Some(take(&mut i)),
             "--vault" => a.vault = Some(take(&mut i)),
             "--version" | "-V" => { println!("lucid {}", VERSION); exit(0); }
@@ -1215,7 +1217,17 @@ fn cmd_retrieve(repo: &mut Repo, target: &str) -> R<Value> {
 
 fn estimate_tokens(s: &str) -> usize { (s.chars().count() / 4).max(1) }
 
-fn cmd_route(repo: &mut Repo, request: &str, limit: usize) -> Value {
+fn route_state_path(a: &Args, session: &str) -> PathBuf {
+    let safe: String = session.chars().map(|c| {
+        if c.is_ascii_alphanumeric() || c == '-' || c == '_' { c } else { '_' }
+    }).collect();
+    let safe = if safe.is_empty() { "default".to_string() } else { safe };
+    let db = db_of(a);
+    let dir = db.parent().map(|p| p.to_path_buf()).unwrap_or_else(|| PathBuf::from("."));
+    dir.join(format!("route-state-{}.json", safe))
+}
+
+fn cmd_route(repo: &mut Repo, a: &Args, request: &str, limit: usize) -> Value {
     let terms = expand_terms(request, true);
     let mut out: Vec<Value> = Vec::new();
     for d in repo.domains.values_mut() {
@@ -1255,7 +1267,47 @@ fn cmd_route(repo: &mut Repo, request: &str, limit: usize) -> Value {
             .then_with(|| a["domain"].as_str().cmp(&b["domain"].as_str()))
     });
     out.truncate(limit);
-    json!({"request": request, "count": out.len(), "results": out})
+    let load: Vec<Value> = out.iter().map(|r| {
+        let dom = r["domain"].as_str().unwrap_or("");
+        let core_priority = repo.domains.get(dom)
+            .and_then(|d| d.core.as_ref().map(|c| c.priority.clone()));
+        json!({"domain": dom, "component": r["component"],
+               "core_priority": core_priority})
+    }).collect();
+    let mut result = json!({"request": request, "count": out.len(),
+                            "results": out, "load": load});
+    if let Some(session) = &a.session {
+        let ranked: Vec<String> = result["load"].as_array().cloned().unwrap_or_default()
+            .iter().filter_map(|r| r["domain"].as_str().map(|s| s.to_string())).collect();
+        let top3: Vec<String> = ranked.iter().take(3).cloned().collect();
+        let path = route_state_path(a, session);
+        let mut previous: Vec<String> = Vec::new();
+        let mut trail: Vec<Value> = Vec::new();
+        if let Ok(text) = fs::read_to_string(&path) {
+            if let Ok(state) = serde_json::from_str::<Value>(&text) {
+                previous = state["current"].as_array().cloned().unwrap_or_default()
+                    .iter().filter_map(|v| v.as_str().map(|s| s.to_string())).collect();
+                trail = state["trail"].as_array().cloned().unwrap_or_default();
+            }
+        }
+        let first = previous.is_empty();
+        let promoted: Vec<String> = top3.iter().filter(|d| !previous.contains(d)).cloned().collect();
+        let demoted: Vec<String> = previous.iter().filter(|d| !top3.contains(d)).cloned().collect();
+        let primary_changed = previous.first() != top3.first();
+        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs()).unwrap_or(0);
+        trail.push(json!({"request": request, "ranked": ranked, "at": now}));
+        if trail.len() > 50 { trail.drain(0..trail.len() - 50); }
+        let state = json!({"session": session, "current": top3, "updated_at": now, "trail": trail});
+        if let Some(parent) = path.parent() { let _ = fs::create_dir_all(parent); }
+        let _ = fs::write(&path, serde_json::to_string_pretty(&state).unwrap_or_default());
+        result["session"] = json!({
+            "id": session, "first": first, "previous": previous,
+            "promoted": promoted, "demoted": demoted,
+            "primary_changed": primary_changed, "state_path": path.display().to_string(),
+        });
+    }
+    result
 }
 
 fn tsv_escape(s: &str) -> String {
@@ -1350,41 +1402,10 @@ fn cmd_validate(repo: &mut Repo) -> Value {
     let mut ncomp = 0usize; let mut nprin = 0usize; let mut nknow = 0usize;
     let mut nlinks = 0usize; let mut ncore = 0usize;
 
-    let router_path = repo.router_path.clone();
-    match &router_path {
-        None => problems.push("no router skill (lucid: router) found".into()),
-        Some(rpath) => {
-            let body = read(&rpath.join("SKILL.md"));
-            if link_labels(&body).iter().any(|(_, u)| !u.starts_with("http") && !u.starts_with('#')) 
-                || body.contains("](") && body.split("](").nth(1).map(|s| !s.starts_with("http")).unwrap_or(false) {
-                // router must contain no relative links at all (python checks any LINK match)
-                if body.contains("](") {
-                    problems.push("router contains relative links; it must route by name only".into());
-                }
-            }
-            let mut indexed: Vec<String> = Vec::new();
-            for line in body.lines() {
-                let l = line.trim();
-                if l.starts_with('|') {
-                    let fields: Vec<&str> = l.split('|').collect();
-                    if fields.len() > 1 {
-                        let raw = fields[1].trim();
-                        if raw.starts_with('`') && raw.ends_with('`') && raw.len() > 2 {
-                            let f = raw.trim_matches('`');
-                            if f.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-') {
-                                indexed.push(f.to_string());
-                            }
-                        }
-                    }
-                }
-            }
-            let have: HashSet<String> = repo.domains.keys().cloned().collect();
-            let idx: HashSet<String> = indexed.into_iter().collect();
-            let missing: Vec<String> = have.difference(&idx).cloned().collect();
-            let extra: Vec<String> = idx.difference(&have).cloned().collect();
-            if !missing.is_empty() { problems.push(format!("router index missing: {}", missing.join(", "))); }
-            if !extra.is_empty() { problems.push(format!("router index names unknown domains: {}", extra.join(", "))); }
-        }
+    // The CLI is the router (lucid route, with --session state). A leftover
+    // classifier skill from an older install is harmless but deprecated.
+    if repo.router_path.is_some() {
+        warnings.push("classifier skill present: deprecated, routing is done by `lucid route`".into());
     }
 
     let mut seen_desc: HashMap<String, String> = HashMap::new();
@@ -1591,6 +1612,17 @@ fn human(command: &str, data: &Value) {
                 println!("  {:<24} score {:>4.0}{}   [{}]",
                     r["domain"].as_str().unwrap_or(""), r["score"].as_f64().unwrap_or(0.0), comp, matched.join(", "));
             }
+            if let Some(s) = data.get("session") {
+                let names = |k: &str| s[k].as_array().map(|a| a.iter()
+                    .filter_map(|v| v.as_str()).collect::<Vec<_>>().join(", ")).unwrap_or_default();
+                if s["first"].as_bool().unwrap_or(false) {
+                    println!("session {}: first route, load: {}", s["id"].as_str().unwrap_or(""), names("promoted"));
+                } else {
+                    println!("session {}: promoted [{}] demoted [{}]{}",
+                        s["id"].as_str().unwrap_or(""), names("promoted"), names("demoted"),
+                        if s["primary_changed"].as_bool().unwrap_or(false) { " (primary changed)" } else { "" });
+                }
+            }
         }
         "validate" => {
             let c = &data["counts"];
@@ -1615,7 +1647,7 @@ fn run(repo: &mut Repo, a: &Args) -> R<Value> {
         "search" => Ok(cmd_search(repo, a, &a.pos.join(" "))),
         "symptoms" => Ok(cmd_symptoms(repo, a, &a.pos.join(" "))),
         "retrieve" => cmd_retrieve(repo, a.pos.first().map(|s| s.as_str()).unwrap_or("")),
-        "route" => Ok(cmd_route(repo, &a.pos.join(" "), if a.limit == 20 { 3 } else { a.limit })),
+        "route" => Ok(cmd_route(repo, a, &a.pos.join(" "), if a.limit == 20 { 3 } else { a.limit })),
         "index" => {
             let m = build_index(repo, &db_of(a))?;
             Ok(Value::Object(m))

@@ -150,8 +150,8 @@ citation does not raise coverage — the gate rejects the file, so the count can
   components — say so instead of writing them.
 - **`inspiration` domains still get a floor.** The tier says how binding the disruptor is, not
   whether components may be empty.
-- **Never touch `Default.md`, `SKILL.md` frontmatter, or `classifier/SKILL.md` counts.** Those
-  are routing contracts; editing them silently reroutes the corpus.
+- **Never touch `Default.md` or `SKILL.md` frontmatter.** Those are routing contracts
+  (the CLI routes from the descriptions); editing them silently reroutes the corpus.
 
 ## Scripts
 
