@@ -23,10 +23,10 @@ domain: security
 ### Practitioner
 
 - [tl;dr sec](Knowledge/Practitioner/tldrsec.md)
-- [CloudSecList](Knowledge/Practitioner/cloudseclist.md)
+- [OWASP — Vulnerable Dependency Management](Knowledge/Practitioner/owasp-cheatsheets.md)
 
 ## Where this bends
 
 The path is dynamic — reflection or a plugin loaded at runtime — and static reachability reports unreachable for code on the hot path.
 
-→ [tl;dr sec](Knowledge/Practitioner/tldrsec.md), [CloudSecList](Knowledge/Practitioner/cloudseclist.md)
+→ [tl;dr sec](Knowledge/Practitioner/tldrsec.md)

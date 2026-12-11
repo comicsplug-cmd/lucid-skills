@@ -1,16 +1,18 @@
 ---
 type: knowledge
-level: publisher
 kind: practitioner
-url: https://cheatsheetseries.owasp.org/
+level: work
+url: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
 ---
 
-# OWASP Cheat Sheet Series
+# OWASP Cheat Sheet — Cross Site Scripting Prevention Cheat Sheet
 
-Publisher-level reference: no single work identified yet. The updater upgrades this to `level: work` when it finds and verifies one.
+## Locator
 
-Implementation-level how-to per topic; the practical companion to ASVS.
+> Since no single technique will solve XSS, using the right combination of defensive techniques will be necessary to prevent XSS.
 
-<https://cheatsheetseries.owasp.org/>
+Work: "Cross Site Scripting Prevention Cheat Sheet". Verified 2026-12-11 against the URL above.
+
+<https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html>
 
 Cited by [Output Encoding](../../Output Encoding.md).

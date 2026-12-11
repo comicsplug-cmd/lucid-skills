@@ -1,16 +1,18 @@
 ---
 type: knowledge
-level: publisher
 kind: practitioner
-url: https://cheatsheetseries.owasp.org/
+level: work
+url: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
 ---
 
-# OWASP Cheat Sheet Series
+# OWASP Cheat Sheet — Threat Modeling Cheat Sheet
 
-Publisher-level reference: no single work identified yet. The updater upgrades this to `level: work` when it finds and verifies one.
+## Locator
 
-Implementation-level how-to per topic; the practical companion to ASVS.
+> A threat model is something that should be maintained, updated and refined alongside the system.
 
-<https://cheatsheetseries.owasp.org/>
+Work: "Threat Modeling Cheat Sheet". Verified 2026-12-11 against the URL above.
+
+<https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html>
 
 Cited by [Threat Modelling](../../Threat Modelling.md).

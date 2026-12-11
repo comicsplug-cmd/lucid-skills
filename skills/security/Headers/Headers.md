@@ -22,10 +22,10 @@ domain: security
 ### Practitioner
 
 - [OWASP Cheat Sheet Series](Knowledge/Practitioner/owasp-cheatsheets.md)
-- [CloudSecList](Knowledge/Practitioner/cloudseclist.md)
+- [OWASP — HTTP Headers](Knowledge/Practitioner/owasp-cheatsheets.md)
 
 ## Where this bends
 
 A route must be embeddable or load a third-party script — the global policy is what breaks it, and the exception is where the risk lives.
 
-→ [OWASP Cheat Sheet Series](Knowledge/Practitioner/owasp-cheatsheets.md), [CloudSecList](Knowledge/Practitioner/cloudseclist.md)
+→ [OWASP Cheat Sheet Series](Knowledge/Practitioner/owasp-cheatsheets.md)

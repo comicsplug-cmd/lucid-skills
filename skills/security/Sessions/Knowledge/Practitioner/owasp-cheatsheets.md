@@ -1,16 +1,18 @@
 ---
 type: knowledge
-level: publisher
 kind: practitioner
-url: https://cheatsheetseries.owasp.org/
+level: work
+url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
 ---
 
-# OWASP Cheat Sheet Series
+# OWASP Cheat Sheet — Session Management Cheat Sheet
 
-Publisher-level reference: no single work identified yet. The updater upgrades this to `level: work` when it finds and verifies one.
+## Locator
 
-Implementation-level how-to per topic; the practical companion to ASVS.
+> Enforce session expiration on the server and invalidate the session when the user logs out; deleting a cookie alone does not invalidate a stolen copy of the session ID.
 
-<https://cheatsheetseries.owasp.org/>
+Work: "Session Management Cheat Sheet". Verified 2026-12-11 against the URL above.
+
+<https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html>
 
 Cited by [Sessions](../../Sessions.md).

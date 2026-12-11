@@ -1,16 +1,18 @@
 ---
 type: knowledge
-level: publisher
 kind: practitioner
-url: https://cheatsheetseries.owasp.org/
+level: work
+url: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
 ---
 
-# OWASP Cheat Sheet Series
+# OWASP Cheat Sheet — Input Validation Cheat Sheet
 
-Publisher-level reference: no single work identified yet. The updater upgrades this to `level: work` when it finds and verifies one.
+## Locator
 
-Implementation-level how-to per topic; the practical companion to ASVS.
+> OWASP's Proactive Control C3 distinguishes validation from the additional defenses needed when using that data: Use parameterized queries for SQL and context-aware output encoding to prevent cross-site scripting (XSS).
 
-<https://cheatsheetseries.owasp.org/>
+Work: "Input Validation Cheat Sheet". Verified 2026-12-11 against the URL above.
+
+<https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html>
 
 Cited by [Input Validation](../../Input Validation.md).
