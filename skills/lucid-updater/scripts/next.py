@@ -37,7 +37,10 @@ def main():
     skip = {s.strip() for s in a.skip.split(",") if s.strip()}
 
     rows = []
-    for d in sorted(p for p in root.iterdir() if p.is_dir() and p.name != "classifier"):
+    for d in sorted(p for p in root.iterdir() if p.is_dir()):
+        # Only a directory with a Default.md is a domain; the router and the updater are not.
+        if not (d / "Default.md").is_file():
+            continue
         comps = [c for c in d.iterdir() if c.is_dir()]
         if not comps:
             continue
