@@ -10,8 +10,8 @@ folder.
 classifier/          the router: an index of domains and capabilities, no answers
 <domain>/            one skill, installable alone
   SKILL.md           what the domain covers, its components, how to descend
-  Default.md         the core principle: tagged by tier (must-follow, consult, or
-                     inspiration), it governs how the domain's principles are used
+  Default.md         the disruptor: the one principle in the domain that is tagged, and
+                     the only one that changes what the rest of them mean
   <Component>/
     <Component>.md   the component: principles, knowledge, where it bends
     Principles/      short named invariants: statement, action, source
@@ -19,12 +19,30 @@ classifier/          the router: an index of domains and capabilities, no answer
       Standards/     what a formal standard says
       Practitioner/  what a practitioner does when the standard does not cover the case
 retrieval/           curated machine-readable inputs: symptom triggers and companions
-cli/                 the lucid CLI: filesystem queries plus an sqlite FTS index and
-                     TSV export built from the markdown corpus
+cli/                 the lucid CLI: a Rust binary, not a script. Filesystem queries, an
+                     sqlite FTS5 index, TSV export, and structural validation over the
+                     markdown corpus. Downloaded from the release, or built with cargo
 ```
 
 23 domains, 238 components, 972 component principles plus 23 tagged core principles
 (995 total), 720 knowledge notes, 227 sources.
+
+## The disruptor
+
+Every domain has exactly one tagged principle, its `Default.md`, and it sits above the
+domain's other principles rather than beside them. It names the average answer for that
+craft, refuses it, and forces the work toward a fact of the case in hand. `lucid validate`
+fails if a domain has zero or more than one, or if the tag disagrees with the tier.
+
+The tag sets how binding it is:
+
+| Tier | Domains | What the disruptor obliges |
+|---|---|---|
+| `must-follow` | 9 | The move is required. A default answer is a defect, not a style choice. |
+| `consult` | 10 | Apply it where a choice is genuinely open; where the standard answer is correct, it passes silently. |
+| `inspiration` | 4 | Read it as the stance behind the domain, not a step to execute. |
+
+`lucid domains` prints each domain's tier in its last column.
 
 ## How routing works
 
@@ -39,24 +57,42 @@ without the router, so the description does that work too.
 
 ## Install
 
-One command on macOS or Linux:
+One command on Linux x86_64 or Windows x64:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/comicsplug-cmd/lucid-skills/main/install.py | python3 -
 ```
 
-One command in PowerShell on Windows:
-
 ```powershell
 irm https://raw.githubusercontent.com/comicsplug-cmd/lucid-skills/main/install.py | python -
 ```
 
-The installer fetches the `v3.0.1` corpus, puts 24 skills in `~/.workbuddy-ai/skills/`, the
-`retrieval/` tables beside them, and the `lucid` CLI in `~/.local/bin/`. It replaces only those
-24 skill folders and leaves other skills alone. Re-running it is safe. Requires Python 3.9+; no
-third-party packages. Run `lucid index` once after installing to build the sqlite search index
-the CLI's `search`, `symptoms`, `retrieve` and `route` commands use; without it they fall back
-to scanning the markdown directly.
+The installer fetches the `v3.3.0` corpus, puts 24 skills in `~/.workbuddy-ai/skills/`, the
+`retrieval/` tables beside them, and the `lucid` binary in `~/.local/bin/`. It replaces only
+those 24 skill folders and leaves other skills alone. Re-running it is safe. Requires Python
+3.9+; no third-party packages. Run `lucid index` once after installing to build the sqlite
+search index the CLI's `search`, `symptoms`, `retrieve` and `route` commands use; without it
+they fall back to scanning the markdown directly.
+
+Prebuilt binaries in `v3.3.0`:
+
+| Asset | Platform | Notes |
+|---|---|---|
+| `lucid-x86_64-linux` | Linux x86_64 | statically linked, no glibc floor |
+| `lucid-x86_64-windows.exe` | Windows x64 | no shim, no interpreter |
+
+macOS (`x86_64`, `aarch64`) and `aarch64-linux` have no asset yet. The installer stops with a
+build instruction before writing anything, so install by hand there:
+
+```bash
+git clone --depth 1 --branch v3.3.0 https://github.com/comicsplug-cmd/lucid-skills
+mkdir -p ~/.workbuddy-ai
+cp -R lucid-skills/skills/. ~/.workbuddy-ai/skills/
+cp -R lucid-skills/retrieval ~/.workbuddy-ai/retrieval
+cargo build --release --manifest-path lucid-skills/cli/Cargo.toml
+cp lucid-skills/cli/target/release/lucid ~/.local/bin/
+lucid index
+```
 
 If you would rather read the script before running it, download `install.py` from the same URL,
 inspect it, then run `python3 install.py`.
