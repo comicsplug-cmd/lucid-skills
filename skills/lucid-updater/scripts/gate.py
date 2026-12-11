@@ -108,7 +108,8 @@ def scan(root, domain_filter=None, changed=None, added=None):
         if aux:
             continue
         if not (d / "Default.md").exists():
-            problems.append(f"{d.name}: no Default.md and no 'lucid:' marker — is it a domain?")
+            # A directory with no lucid marker is a foreign skill sharing the root; not ours
+            # to judge. Only a declared lucid domain without a Default.md is a defect.
             continue
         skill_dirs.append(d)
 
