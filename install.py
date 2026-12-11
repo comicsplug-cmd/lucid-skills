@@ -23,7 +23,7 @@ import urllib.request
 from pathlib import Path
 
 REPO = "comicsplug-cmd/lucid-skills"
-DEFAULT_VERSION = os.environ.get("LUCID_VERSION", "v3.4.0")
+DEFAULT_VERSION = os.environ.get("LUCID_VERSION", "v3.5.0")
 IS_WINDOWS = platform.system() == "Windows"
 
 
