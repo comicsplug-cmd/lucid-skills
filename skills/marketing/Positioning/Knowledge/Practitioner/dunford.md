@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://www.aprildunford.com/post/a-quickstart-guide-to-positioning
 ---

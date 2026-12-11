@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://www.producttalk.org/opportunity-solution-tree/
 ---

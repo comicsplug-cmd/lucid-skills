@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://hapgood.us/2019/06/19/sift-the-four-moves/
 ---

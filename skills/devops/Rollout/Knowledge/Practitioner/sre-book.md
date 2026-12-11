@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://sre.google/sre-book/table-of-contents/
 ---

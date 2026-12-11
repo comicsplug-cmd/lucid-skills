@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://keepachangelog.com/en/1.1.0/
 ---

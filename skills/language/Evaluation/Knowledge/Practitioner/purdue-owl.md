@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://owl.purdue.edu/owl/general_writing/the_writing_process/index.html
 ---

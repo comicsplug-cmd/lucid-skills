@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://www.nngroup.com/articles/card-sorting-how-many-users-to-test/
 ---

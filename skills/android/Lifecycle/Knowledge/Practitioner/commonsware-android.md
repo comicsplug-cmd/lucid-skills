@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: opinion
 url: https://commonsware.com/Android/
 ---

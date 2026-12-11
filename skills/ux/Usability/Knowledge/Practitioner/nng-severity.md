@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/
 ---

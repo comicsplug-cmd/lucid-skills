@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: opinion
 url: https://hbr.org/2016/09/know-your-customers-jobs-to-be-done
 ---

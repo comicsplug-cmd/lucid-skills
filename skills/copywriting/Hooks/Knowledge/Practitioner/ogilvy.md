@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: book
 url: https://archive.org/details/ogilvyonadvertis0000ogil
 ---

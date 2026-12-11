@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/
 ---

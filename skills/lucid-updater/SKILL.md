@@ -107,6 +107,29 @@ what the user is about to build:
 A principle that survives only the first two moves is padding with a citation attached. That is
 why the gate demands a locator quote and not just a URL.
 
+## Acquisition rules
+
+This corpus is a small, specific library, so it is catalogued by library rules. A record is a
+**work**, never a publisher.
+
+| Rule | What it means here |
+|---|---|
+| **Identify the item** | The URL must name a specific work: an article, a spec, a book, a talk. A site root is a publisher, not a holding. |
+| **Provenance** | `url:` plus a `## Locator` quote from that page, with the section named. Verified, not remembered. |
+| **Authority** | `Standards/` holds official documentation — what the component is capable of and how it is meant to be used: a spec, an RFC, the vendor's own doc. `Practitioner/` holds unofficial documentation — a named practitioner describing what worked or what to avoid. |
+| **Currency** | A version-pinned or dated source beats a living page. Repair a moved URL; withdraw a withdrawn work. |
+| **Uniqueness** | One record per work. Two components citing the same work are two links to one record, not two records. |
+| **No accession without identification** | If the work cannot be named, the shelf stays empty. An empty component is honest; a publisher-level citation is a false holding. |
+
+`level:` in a practitioner note records which kind it is:
+
+- `level: work` — a specific work, quotable.
+- `level: publisher` — a site root that was never resolved to a work. Legacy debt, counted not
+  hidden; the gate refuses to accept a **new** one.
+
+Standards with no official documentation do not exist and are not invented. Leave the component
+without a standard and say so.
+
 ## The metric
 
 Coverage: `components with ≥1 principle / components`, per domain. Secondary: principles per

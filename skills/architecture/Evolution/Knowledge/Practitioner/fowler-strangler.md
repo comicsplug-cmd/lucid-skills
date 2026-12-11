@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://martinfowler.com/bliki/StranglerFigApplication.html
 ---

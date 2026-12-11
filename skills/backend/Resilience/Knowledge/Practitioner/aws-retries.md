@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
 ---

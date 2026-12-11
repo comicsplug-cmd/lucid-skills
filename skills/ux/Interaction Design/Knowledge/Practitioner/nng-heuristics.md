@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://www.nngroup.com/articles/ten-usability-heuristics/
 ---

@@ -157,17 +157,35 @@ def scan(root, domain_filter=None, changed=None, added=None):
             note_text = note.read_text(encoding="utf-8", errors="replace") if note.is_file() else ""
 
             for k in know:
-                if k.resolve() not in added:
-                    continue
+                is_prac = "Practitioner" in k.parts
                 kt = k.read_text(encoding="utf-8", errors="replace")
                 ktag = f"{d.name}/{c.name}/{k.relative_to(c)}"
                 kfm = frontmatter(kt)
-                if not re.search(r"^(url|source):\s*\S+", kfm, re.M):
-                    violations.append(f"{ktag}: new source note has no url:/source:")
-                if "## Locator" not in kt:
-                    violations.append(f"{ktag}: new source note has no ## Locator quote")
-                if not re.search(r"^Cited by \[", kt, re.M):
-                    violations.append(f"{ktag}: new source note has no 'Cited by' backlink")
+                new = k.resolve() in added
+                changed_k = k.resolve() in changed
+
+                # Acquisition rules: a note is a catalogue record for a work, not for a publisher.
+                if is_prac:
+                    lvl = re.search(r"^level:\s*(\S+)\s*$", kfm, re.M)
+                    if not lvl:
+                        if changed_k:
+                            violations.append(f"{ktag}: practitioner note declares no level (work|publisher)")
+                    elif lvl.group(1) == "publisher" and new:
+                        violations.append(f"{ktag}: publisher-level reference cannot be added; cite the work itself")
+                    elif lvl.group(1) == "work":
+                        u = re.search(r"^url:\s*(\S+)", kfm, re.M)
+                        if u and not re.sub(r"^https?://[^/]+", "", u.group(1)).strip("/"):
+                            violations.append(f"{ktag}: level: work but the url is a publisher homepage")
+                        if new and "## Locator" not in kt:
+                            violations.append(f"{ktag}: new level: work note has no ## Locator quote")
+
+                if new:
+                    if not re.search(r"^(url|source):\s*\S+", kfm, re.M):
+                        violations.append(f"{ktag}: new source note has no url:/source:")
+                    if "## Locator" not in kt:
+                        violations.append(f"{ktag}: new source note has no ## Locator quote")
+                    if not re.search(r"^Cited by \[", kt, re.M):
+                        violations.append(f"{ktag}: new source note has no 'Cited by' backlink")
 
             for p in princ:
                 t = p.read_text(encoding="utf-8", errors="replace")

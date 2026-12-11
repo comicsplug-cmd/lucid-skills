@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: opinion
 url: https://www.alteryx.com/glossary/self-service-analytics
 ---

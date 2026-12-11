@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: opinion
 url: https://www.gutenberg.org/ebooks/3716
 ---

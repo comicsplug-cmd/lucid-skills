@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://neilpatel.com/blog/7-proven-strategies-to-increase-your-blogs-traffic-by-206/
 ---

@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://www.kaushik.net/avinash/digital-marketing-and-measurement-model/
 ---

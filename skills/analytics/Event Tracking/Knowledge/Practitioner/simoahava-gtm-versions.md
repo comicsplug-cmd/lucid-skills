@@ -1,5 +1,6 @@
 ---
 type: knowledge
+level: work
 kind: practitioner
 url: https://www.simoahava.com/gtmtips/automatically-generate-version-information-in-gtm/
 ---
