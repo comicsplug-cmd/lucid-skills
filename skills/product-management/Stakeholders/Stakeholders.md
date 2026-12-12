@@ -23,6 +23,8 @@ domain: product-management
 - [Silicon Valley Product Group](Knowledge/Practitioner/svpg.md)
 - [Torres — Opportunity Solution Tree](Knowledge/Practitioner/ost.md)
 
+- [Wikipedia: Stakeholder (Corporate)](Knowledge/Practitioner/wikipedia-stakeholder.md)
+
 ## Where this bends
 
 No single decider exists — authority is genuinely distributed, and naming a decider relocates the argument rather than ending it.

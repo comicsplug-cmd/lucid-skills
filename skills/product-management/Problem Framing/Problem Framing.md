@@ -23,6 +23,8 @@ domain: product-management
 - [Christensen et al. — Jobs to be Done](Knowledge/Practitioner/jtbd.md)
 - [Torres — Opportunity Solution Tree](Knowledge/Practitioner/ost.md)
 
+- [Wikipedia: Framing (Social Sciences)](Knowledge/Practitioner/wikipedia-framing-social.md)
+
 ## Where this bends
 
 The problem is latent — the customer describes the workaround, so a frame in their words preserves the shape of the old solution.

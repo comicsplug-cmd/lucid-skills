@@ -23,6 +23,8 @@ domain: product-management
 - [Basecamp — Shape Up](Knowledge/Practitioner/shape-up.md)
 - [Torres — Opportunity Solution Tree](Knowledge/Practitioner/ost.md)
 
+- [Wikipedia: Functional Specification](Knowledge/Practitioner/wikipedia-functional-specification.md)
+
 ## Where this bends
 
 The work is contracted out — the open questions become change requests, and the room left for the solution is room for a dispute.

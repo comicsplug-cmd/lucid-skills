@@ -18,12 +18,12 @@ components, and each component carries principles and knowledge.
 | [Appetite](Appetite/Appetite.md) | 5 | 2 |
 | [Discovery](Discovery/Discovery.md) | 4 | 2 |
 | [Outcomes](Outcomes/Outcomes.md) | 4 | 2 |
-| [Pricing Packaging](Pricing Packaging/Pricing Packaging.md) | 4 | 2 |
+| [Pricing Packaging](Pricing Packaging/Pricing Packaging.md) | 4 | 3 |
 | [Prioritisation](Prioritisation/Prioritisation.md) | 5 | 3 |
-| [Problem Framing](Problem Framing/Problem Framing.md) | 4 | 2 |
-| [Roadmap](Roadmap/Roadmap.md) | 4 | 3 |
-| [Specs](Specs/Specs.md) | 4 | 2 |
-| [Stakeholders](Stakeholders/Stakeholders.md) | 4 | 2 |
+| [Problem Framing](Problem Framing/Problem Framing.md) | 4 | 3 |
+| [Roadmap](Roadmap/Roadmap.md) | 4 | 4 |
+| [Specs](Specs/Specs.md) | 4 | 3 |
+| [Stakeholders](Stakeholders/Stakeholders.md) | 4 | 3 |
 
 ## How to use this skill
 
