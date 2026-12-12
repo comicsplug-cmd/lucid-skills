@@ -18,7 +18,7 @@ components, and each component carries principles and knowledge.
 | [Codecs](Codecs/Codecs.md) | 3 | 2 |
 | [Containers](Containers/Containers.md) | 3 | 2 |
 | [Streams](Streams/Streams.md) | 3 | 2 |
-| [Timing](Timing/Timing.md) | 3 | 2 |
+| [Timing](Timing/Timing.md) | 4 | 3 |
 | [Pipelines](Pipelines/Pipelines.md) | 3 | 2 |
 | [Synchronization](Synchronization/Synchronization.md) | 3 | 2 |
 | [Delivery](Delivery/Delivery.md) | 3 | 2 |

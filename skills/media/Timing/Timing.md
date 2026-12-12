@@ -5,11 +5,13 @@ domain: media
 
 # Timing
 
-## Principles (3)
+## Principles (4)
 
 - [Timestamp in Microseconds](Principles/Timestamp in Microseconds.md)
 - [Duration Is Display Time](Principles/Duration Is Display Time.md)
 - [Timestamps Present Frames](Principles/Timestamps Present Frames.md)
+
+- [Sampling Rate](Principles/Sampling Rate.md)
 
 ## Knowledge
 
@@ -18,6 +20,8 @@ domain: media
 
 - [MDN: VideoFrame](Knowledge/Standards/mdn-videoframe.md)
 - [MDN: WebCodecs API](Knowledge/Standards/mdn-webcodecs.md)
+
+- [Wikipedia: Nyquist–Shannon Sampling Theorem](Knowledge/Practitioner/wikipedia-nyquist-shannon.md)
 
 ## Where this bends
 
