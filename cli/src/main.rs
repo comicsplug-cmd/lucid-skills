@@ -19,7 +19,7 @@ fn tier_of(domain: &str) -> Option<&'static str> {
         "copywriting" | "language" | "marketing" | "paid-ads" | "product-management"
         | "seo" | "technical-documentation" | "ui" | "ux" => Some("must-follow"),
         "ai-engineering" | "analytics" | "android" | "architecture" | "backend"
-        | "code-review" | "database" | "devops" | "qa-testing" | "web" => Some("consult"),
+        | "code-review" | "database" | "devops" | "programming" | "qa-testing" | "web" => Some("consult"),
         "current-affairs" | "reverse-engineering" | "security"
         | "technical-research" => Some("inspiration"),
         _ => None,
