@@ -5,12 +5,14 @@ domain: product-management
 
 # Appetite
 
-## Principles (4)
+## Principles (5)
 
 - [Circuit](Principles/Circuit.md)
 - [Converts](Principles/Converts.md)
 - [Obligation](Principles/Obligation.md)
 - [Unsolved](Principles/Unsolved.md)
+
+- [Brooks's Law](Principles/Brooks's Law.md)
 
 ## Knowledge
 
@@ -21,6 +23,8 @@ domain: product-management
 ### Practitioner
 
 - [Basecamp — Shape Up](Knowledge/Practitioner/shape-up.md)
+
+- [Wikipedia: Brooks's Law](Knowledge/Practitioner/wikipedia-brooks-law.md)
 
 ## Where this bends
 

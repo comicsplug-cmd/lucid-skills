@@ -15,11 +15,11 @@ components, and each component carries principles and knowledge.
 
 | Component | Principles | Knowledge |
 |---|---|---|
-| [Appetite](Appetite/Appetite.md) | 4 | 1 |
+| [Appetite](Appetite/Appetite.md) | 5 | 2 |
 | [Discovery](Discovery/Discovery.md) | 4 | 2 |
 | [Outcomes](Outcomes/Outcomes.md) | 4 | 2 |
 | [Pricing Packaging](Pricing Packaging/Pricing Packaging.md) | 4 | 2 |
-| [Prioritisation](Prioritisation/Prioritisation.md) | 4 | 2 |
+| [Prioritisation](Prioritisation/Prioritisation.md) | 5 | 3 |
 | [Problem Framing](Problem Framing/Problem Framing.md) | 4 | 2 |
 | [Roadmap](Roadmap/Roadmap.md) | 4 | 3 |
 | [Specs](Specs/Specs.md) | 4 | 2 |

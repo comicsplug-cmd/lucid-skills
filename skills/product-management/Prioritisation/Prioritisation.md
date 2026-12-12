@@ -5,12 +5,14 @@ domain: product-management
 
 # Prioritisation
 
-## Principles (4)
+## Principles (5)
 
 - [Confidence](Principles/Confidence.md)
 - [Override](Principles/Override.md)
 - [Score](Principles/Score.md)
 - [Things](Principles/Things.md)
+
+- [Pareto Principle](Principles/Pareto Principle.md)
 
 ## Knowledge
 
@@ -22,6 +24,8 @@ domain: product-management
 
 - [Intercom — RICE prioritisation](Knowledge/Practitioner/rice.md)
 - [Basecamp — Shape Up](Knowledge/Practitioner/shape-up.md)
+
+- [Wikipedia: Pareto Principle](Knowledge/Practitioner/wikipedia-pareto-principle.md)
 
 ## Where this bends
 
