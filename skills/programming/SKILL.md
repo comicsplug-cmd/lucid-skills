@@ -25,7 +25,7 @@ components, and each component carries principles and knowledge.
 | [Debugging](Debugging/Debugging.md) | 4 | 2 |
 | [Refactoring](Refactoring/Refactoring.md) | 4 | 1 |
 
-| [Complexity](Complexity/Complexity.md) | 2 | 1 |
+| [Complexity](Complexity/Complexity.md) | 3 | 2 |
 
 ## How to use this skill
 

@@ -5,16 +5,20 @@ domain: programming
 
 # Complexity
 
-## Principles (2)
+## Principles (3)
 
 - [Growth Rate](Principles/Growth Rate.md)
 - [Constants Lose Eventually](Principles/Constants Lose Eventually.md)
+
+- [Serial Fraction](Principles/Serial Fraction.md)
 
 ## Knowledge
 
 ### Practitioner
 
 - [Wikipedia: Big O Notation](Knowledge/Practitioner/wikipedia-big-o.md)
+
+- [Wikipedia: Amdahl's Law](Knowledge/Practitioner/wikipedia-amdahl.md)
 
 ## Where this bends
 
