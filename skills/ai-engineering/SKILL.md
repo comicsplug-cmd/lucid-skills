@@ -18,7 +18,7 @@ components, and each component carries principles and knowledge.
 | [Agent Safety](Agent Safety/Agent Safety.md) | 4 | 3 |
 | [Agent Tracing](Agent Tracing/Agent Tracing.md) | 4 | 2 |
 | [Client AI](Client AI/Client AI.md) | 4 | 3 |
-| [Context Budget](Context Budget/Context Budget.md) | 4 | 3 |
+| [Context Budget](Context Budget/Context Budget.md) | 5 | 4 |
 | [Cost Latency](Cost Latency/Cost Latency.md) | 4 | 2 |
 | [Evaluation](Evaluation/Evaluation.md) | 4 | 4 |
 | [Guardrails](Guardrails/Guardrails.md) | 4 | 3 |

@@ -5,12 +5,14 @@ domain: ai-engineering
 
 # Context Budget
 
-## Principles (4)
+## Principles (5)
 
 - [Agent](Principles/Agent.md)
 - [Context](Principles/Context.md)
 - [Prefix](Principles/Prefix.md)
 - [Retrieval](Principles/Retrieval.md)
+
+- [Lost in the Middle](Principles/Lost in the Middle.md)
 
 ## Knowledge
 
@@ -22,6 +24,8 @@ domain: ai-engineering
 ### Practitioner
 
 - [Anthropic Engineering](Knowledge/Practitioner/anthropic-eng.md)
+
+- [arXiv: Lost in the Middle](Knowledge/Practitioner/arxiv-lost-in-the-middle.md)
 
 ## Where this bends
 
