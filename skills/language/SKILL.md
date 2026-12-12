@@ -22,7 +22,7 @@ components, and each component carries principles and knowledge.
 | [Normative Words](Normative Words/Normative Words.md) | 5 | 4 |
 | [Patterns](Patterns/Patterns.md) | 5 | 4 |
 | [Plain Language](Plain Language/Plain Language.md) | 5 | 5 |
-| [Precision](Precision/Precision.md) | 5 | 4 |
+| [Precision](Precision/Precision.md) | 6 | 5 |
 | [Prompt Structure](Prompt Structure/Prompt Structure.md) | 5 | 5 |
 | [Register](Register/Register.md) | 5 | 4 |
 | [Translation](Translation/Translation.md) | 5 | 2 |
