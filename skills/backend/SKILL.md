@@ -16,7 +16,7 @@ components, and each component carries principles and knowledge.
 | Component | Principles | Knowledge |
 |---|---|---|
 | [Async Delivery](Async Delivery/Async Delivery.md) | 4 | 2 |
-| [Concurrency Control](Concurrency Control/Concurrency Control.md) | 4 | 2 |
+| [Concurrency Control](Concurrency Control/Concurrency Control.md) | 5 | 3 |
 | [Errors](Errors/Errors.md) | 4 | 3 |
 | [File Transfers](File Transfers/File Transfers.md) | 4 | 2 |
 | [Filtering](Filtering/Filtering.md) | 4 | 3 |

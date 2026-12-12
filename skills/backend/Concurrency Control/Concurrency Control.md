@@ -5,12 +5,14 @@ domain: backend
 
 # Concurrency Control
 
-## Principles (4)
+## Principles (5)
 
 - [Conflict Response](Principles/Conflict Response.md)
 - [Lost Update](Principles/Lost Update.md)
 - [Orphaned Lock](Principles/Orphaned Lock.md)
 - [Request Shape](Principles/Request Shape.md)
+
+- [Little's Law](Principles/Little's Law.md)
 
 ## Knowledge
 
@@ -21,6 +23,8 @@ domain: backend
 ### Practitioner
 
 - [Hussein Nasser](Knowledge/Practitioner/husseinnasser.md)
+
+- [Wikipedia: Little's Law](Knowledge/Practitioner/wikipedia-littles-law.md)
 
 ## Where this bends
 
