@@ -5,12 +5,14 @@ domain: web
 
 # Performance
 
-## Principles (4)
+## Principles (5)
 
 - [Budget Enforced](Principles/Budget Enforced.md)
 - [Percentile](Principles/Percentile.md)
 - [Single Cause](Principles/Single Cause.md)
 - [Tail](Principles/Tail.md)
+
+- [Thresholds](Principles/Thresholds.md)
 
 ## Knowledge
 
@@ -19,6 +21,8 @@ domain: web
 - [web.dev](Knowledge/Standards/webdev.md)
 - [MDN Web Docs](Knowledge/Standards/mdn.md)
 - [Baseline / web-features](Knowledge/Standards/baseline.md)
+
+- [web.dev: Web Vitals](Knowledge/Standards/webdev-vitals.md)
 
 ### Practitioner
 

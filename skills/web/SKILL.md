@@ -25,7 +25,7 @@ components, and each component carries principles and knowledge.
 | [I18n](I18n/I18n.md) | 4 | 3 |
 | [Media](Media/Media.md) | 4 | 5 |
 | [Offline](Offline/Offline.md) | 4 | 4 |
-| [Performance](Performance/Performance.md) | 4 | 5 |
+| [Performance](Performance/Performance.md) | 5 | 6 |
 | [Presentation](Presentation/Presentation.md) | 4 | 4 |
 | [Privacy](Privacy/Privacy.md) | 4 | 4 |
 | [Rendering Strategy](Rendering Strategy/Rendering Strategy.md) | 4 | 5 |
