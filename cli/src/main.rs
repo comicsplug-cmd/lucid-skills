@@ -1284,7 +1284,7 @@ fn cmd_brief(repo: &mut Repo, a: &Args, request: &str) -> Value {
     }
     let mut entries: Vec<Value> = Vec::new();
     if let Some(results) = routed["results"].as_array() {
-        for r in results {
+        for (idx, r) in results.iter().enumerate() {
             let did = r["domain"].as_str().unwrap_or("");
             let comp_name = r["component"].as_str().filter(|x| !x.is_empty()).map(|x| x.to_string());
             let mut entry = json!({
@@ -1302,7 +1302,7 @@ fn cmd_brief(repo: &mut Repo, a: &Args, request: &str) -> Value {
                         "action": core.action,
                     });
                 }
-                if let Some(cn) = &comp_name {
+                if idx < 2 { if let Some(cn) = &comp_name {
                     if let Some(c) = d.components.iter().find(|c| &c.name == cn) {
                         entry["principles"] = json!(c.principles.iter().map(|pr| json!({
                             "name": pr.name, "statement": pr.statement, "action": pr.action,
@@ -1317,7 +1317,7 @@ fn cmd_brief(repo: &mut Repo, a: &Args, request: &str) -> Value {
                         entry["standards"] = json!(know(&c.standards));
                         entry["practitioner"] = json!(know(&c.practitioner));
                     }
-                }
+                } }
             }
             entries.push(entry);
         }
@@ -1635,6 +1635,25 @@ fn cmd_update(repo: &mut Repo, a: &Args) -> R<Value> {
     let out = cmd_update_inner(repo, a, &installed, &latest, &work);
     let _ = fs::remove_dir_all(&work);
     out
+}
+
+
+fn cmd_index(repo: &mut Repo, a: &Args) -> R<Value> {
+    let db = db_of(a);
+    if !a.force && db_fresh(&db, &repo.root) {
+        let mut m = Map::new();
+        m.insert("db".into(), json!(db.display().to_string()));
+        m.insert("skipped".into(), json!(true));
+        if let Ok(con) = Connection::open(&db) {
+            if let Ok(mut st) = con.prepare("SELECT key, value FROM meta") {
+                if let Ok(rows) = st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?))) {
+                    for kv in rows.flatten() { m.insert(kv.0, json!(kv.1)); }
+                }
+            }
+        }
+        return Ok(Value::Object(m));
+    }
+    build_index(repo, &db).map(Value::Object)
 }
 
 fn cmd_route(repo: &mut Repo, a: &Args, request: &str, limit: usize) -> Value {
@@ -2088,10 +2107,7 @@ fn run(repo: &mut Repo, a: &Args) -> R<Value> {
         "route" => Ok(cmd_route(repo, a, &a.pos.join(" "), if a.limit == 20 { 3 } else { a.limit })),
         "brief" => Ok(cmd_brief(repo, a, &a.pos.join(" "))),
         "update" => cmd_update(repo, a),
-        "index" => {
-            let m = build_index(repo, &db_of(a))?;
-            Ok(Value::Object(m))
-        }
+        "index" => cmd_index(repo, a),
         "export" => cmd_export(repo, a),
         "validate" => Ok(cmd_validate(repo)),
         "doctor" => Ok(cmd_doctor(repo, a)),
