@@ -5,13 +5,15 @@ domain: security
 
 # Cryptography
 
-## Principles (5)
+## Principles (6)
 
 - [Certification](Principles/Certification.md)
 - [Encryption](Principles/Encryption.md)
 - [Key](Principles/Key.md)
 - [Password](Principles/Password.md)
 - [Primitive](Principles/Primitive.md)
+
+- [Public Algorithm](Principles/Public Algorithm.md)
 
 ## Knowledge
 
@@ -23,6 +25,8 @@ domain: security
 ### Practitioner
 
 - [OWASP Cheat Sheet Series](Knowledge/Practitioner/owasp-cheatsheets.md)
+
+- [Wikipedia: Kerckhoffs's Principle](Knowledge/Practitioner/wikipedia-kerckhoffs.md)
 
 ## Where this bends
 
