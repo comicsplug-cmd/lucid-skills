@@ -5,13 +5,15 @@ domain: database
 
 # Schema Design
 
-## Principles (5)
+## Principles (6)
 
 - [Admitted Value](Principles/Admitted Value.md)
 - [Constraint Rule](Principles/Constraint Rule.md)
 - [Foreign Key](Principles/Foreign Key.md)
 - [Nullability](Principles/Nullability.md)
 - [Spanning Invariant](Principles/Spanning Invariant.md)
+
+- [Normalization](Principles/Normalization.md)
 
 ## Knowledge
 
@@ -23,6 +25,8 @@ domain: database
 
 - [Use The Index, Luke](Knowledge/Practitioner/use-index-luke.md)
 - [Modern SQL](Knowledge/Practitioner/modernsql.md)
+
+- [Wikipedia: Database Normalization](Knowledge/Practitioner/wikipedia-database-normalization.md)
 
 ## Where this bends
 

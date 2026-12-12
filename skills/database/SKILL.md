@@ -25,7 +25,7 @@ components, and each component carries principles and knowledge.
 | [Pooling](Pooling/Pooling.md) | 5 | 3 |
 | [Query Plans](Query Plans/Query Plans.md) | 5 | 4 |
 | [Replication](Replication/Replication.md) | 5 | 4 |
-| [Schema Design](Schema Design/Schema Design.md) | 5 | 3 |
+| [Schema Design](Schema Design/Schema Design.md) | 6 | 4 |
 | [Transactions](Transactions/Transactions.md) | 5 | 4 |
 | [Types](Types/Types.md) | 5 | 2 |
 
