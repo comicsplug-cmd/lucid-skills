@@ -5,13 +5,15 @@ domain: ui
 
 # Iconography
 
-## Principles (5)
+## Principles (6)
 
 - [Family](Principles/Family.md)
 - [Labels](Principles/Labels.md)
 - [Optical Centre](Principles/Optical Centre.md)
 - [Recognition](Principles/Recognition.md)
 - [Source Grid](Principles/Source Grid.md)
+
+- [Small Size Detail](Principles/Small Size Detail.md)
 
 ## Knowledge
 
@@ -24,6 +26,8 @@ domain: ui
 
 - [Mobbin](Knowledge/Practitioner/mobbin.md)
 - [Smart Interface Design Patterns](Knowledge/Practitioner/smartpatterns.md)
+
+- [NN/g: Icon Usability](Knowledge/Practitioner/nng-icon-usability.md)
 
 ## Where this bends
 

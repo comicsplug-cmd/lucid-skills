@@ -19,6 +19,8 @@ domain: ui
 
 - [Material Design 3](Knowledge/Standards/material.md)
 
+- [MDN: prefers-reduced-motion](Knowledge/Standards/mdn-reduced-motion.md)
+
 ### Practitioner
 
 - [Josh W. Comeau](Knowledge/Practitioner/joshwcomeau.md)

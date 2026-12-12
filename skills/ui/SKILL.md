@@ -20,9 +20,9 @@ components, and each component carries principles and knowledge.
 | [Components](Components/Components.md) | 6 | 7 |
 | [Data Display](Data Display/Data Display.md) | 5 | 3 |
 | [Design Systems](Design Systems/Design Systems.md) | 5 | 3 |
-| [Iconography](Iconography/Iconography.md) | 5 | 4 |
+| [Iconography](Iconography/Iconography.md) | 6 | 5 |
 | [Layout](Layout/Layout.md) | 8 | 6 |
-| [Motion](Motion/Motion.md) | 5 | 2 |
+| [Motion](Motion/Motion.md) | 5 | 3 |
 | [Spacing](Spacing/Spacing.md) | 5 | 3 |
 | [Theming](Theming/Theming.md) | 5 | 3 |
 | [Typography](Typography/Typography.md) | 6 | 5 |
