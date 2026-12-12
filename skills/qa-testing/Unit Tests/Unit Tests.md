@@ -5,11 +5,14 @@ domain: qa-testing
 
 # Unit Tests
 
-## Principles (3)
+## Principles (5)
 
 - [Assumes](Principles/Assumes.md)
 - [Determinism](Principles/Determinism.md)
 - [Test 2](Principles/Test 2.md)
+
+- [Equivalence Partitioning](Principles/Equivalence Partitioning.md)
+- [Boundary Values](Principles/Boundary Values.md)
 
 ## Knowledge
 
@@ -21,6 +24,10 @@ domain: qa-testing
 
 - [Google Testing Blog](Knowledge/Practitioner/google-testing.md)
 - [The Practical Test Pyramid](Knowledge/Practitioner/fowler-testpyramid.md)
+
+- [Wikipedia: Equivalence Partitioning](Knowledge/Practitioner/wikipedia-equivalence-partitioning.md)
+
+- [Wikipedia: Boundary Value Analysis](Knowledge/Practitioner/wikipedia-boundary-value.md)
 
 ## Where this bends
 

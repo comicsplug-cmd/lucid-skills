@@ -25,7 +25,7 @@ components, and each component carries principles and knowledge.
 | [Strategy](Strategy/Strategy.md) | 3 | 2 |
 | [Test Data](Test Data/Test Data.md) | 3 | 2 |
 | [Test Doubles](Test Doubles/Test Doubles.md) | 3 | 2 |
-| [Unit Tests](Unit Tests/Unit Tests.md) | 3 | 2 |
+| [Unit Tests](Unit Tests/Unit Tests.md) | 5 | 4 |
 
 ## How to use this skill
 
