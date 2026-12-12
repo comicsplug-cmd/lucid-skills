@@ -16,10 +16,10 @@ components, and each component carries principles and knowledge.
 | Component | Principles | Knowledge |
 |---|---|---|
 | [Accessibility Testing](Accessibility Testing/Accessibility Testing.md) | 3 | 3 |
-| [E2e](E2e/E2e.md) | 3 | 2 |
-| [Exploratory](Exploratory/Exploratory.md) | 3 | 2 |
-| [Flaky](Flaky/Flaky.md) | 3 | 2 |
-| [Integration](Integration/Integration.md) | 3 | 2 |
+| [E2e](E2e/E2e.md) | 3 | 3 |
+| [Exploratory](Exploratory/Exploratory.md) | 3 | 3 |
+| [Flaky](Flaky/Flaky.md) | 3 | 3 |
+| [Integration](Integration/Integration.md) | 3 | 3 |
 | [Performance Testing](Performance Testing/Performance Testing.md) | 3 | 2 |
 | [Security Testing](Security Testing/Security Testing.md) | 3 | 3 |
 | [Strategy](Strategy/Strategy.md) | 3 | 2 |

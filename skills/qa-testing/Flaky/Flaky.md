@@ -22,6 +22,8 @@ domain: qa-testing
 - [Google Testing Blog](Knowledge/Practitioner/google-testing.md)
 - [The Practical Test Pyramid](Knowledge/Practitioner/fowler-testpyramid.md)
 
+- [Wikipedia: Flaky Test](Knowledge/Practitioner/wikipedia-flaky-test.md)
+
 ## Where this bends
 
 The flake is in shared infrastructure you do not own — quarantine becomes permanent, and the test should be removed or the environment pinned.

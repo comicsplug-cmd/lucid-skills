@@ -22,6 +22,8 @@ domain: qa-testing
 - [The Practical Test Pyramid](Knowledge/Practitioner/fowler-testpyramid.md)
 - [Google Testing Blog](Knowledge/Practitioner/google-testing.md)
 
+- [Wikipedia: End-to-End Testing](Knowledge/Practitioner/wikipedia-end-to-end.md)
+
 ## Where this bends
 
 The copy and layout change by experiment — role and label selectors are moving targets, and the suite's cost is maintenance, not runtime.
