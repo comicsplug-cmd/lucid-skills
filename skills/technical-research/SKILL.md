@@ -17,7 +17,7 @@ components, and each component carries principles and knowledge.
 |---|---|---|
 | [Citation](Citation/Citation.md) | 3 | 2 |
 | [Search Strategy](Search Strategy/Search Strategy.md) | 3 | 2 |
-| [Source Triage](Source Triage/Source Triage.md) | 3 | 1 |
+| [Source Triage](Source Triage/Source Triage.md) | 3 | 2 |
 | [Synthesis](Synthesis/Synthesis.md) | 3 | 2 |
 | [Triangulation](Triangulation/Triangulation.md) | 3 | 2 |
 | [Uncertainty](Uncertainty/Uncertainty.md) | 3 | 2 |
