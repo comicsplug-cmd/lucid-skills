@@ -5,12 +5,15 @@ domain: ux
 
 # Journeys
 
-## Principles (4)
+## Principles (6)
 
 - [Journey](Principles/Journey.md)
 - [Numbers](Principles/Numbers.md)
 - [Service](Principles/Service.md)
 - [Touchpoint](Principles/Touchpoint.md)
+
+- [Peak-End](Principles/Peak-End.md)
+- [Serial Position](Principles/Serial Position.md)
 
 ## Knowledge
 
@@ -22,6 +25,9 @@ domain: ux
 ### Practitioner
 
 - [NN/g — Ten usability heuristics](Knowledge/Practitioner/nng-heuristics.md)
+
+- [Wikipedia: Peak–End Rule](Knowledge/Practitioner/wikipedia-peak-end.md)
+- [Wikipedia: Serial Position Effect](Knowledge/Practitioner/wikipedia-serial-position.md)
 
 ## Where this bends
 

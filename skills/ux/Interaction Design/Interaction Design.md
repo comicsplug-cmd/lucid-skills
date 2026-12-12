@@ -5,7 +5,7 @@ domain: ux
 
 # Interaction Design
 
-## Principles (6)
+## Principles (7)
 
 - [Because](Principles/Because.md)
 - [Clears](Principles/Clears.md)
@@ -14,6 +14,8 @@ domain: ux
 
 - [Hick's Law](Principles/Hick's Law.md)
 - [Response Time](Principles/Response Time.md)
+
+- [Jakob's Law](Principles/Jakob's Law.md)
 
 ## Knowledge
 
@@ -29,6 +31,8 @@ domain: ux
 
 - [Wikipedia: Hick's Law](Knowledge/Practitioner/wikipedia-hicks-law.md)
 - [NN/g: Response Times — 3 Important Limits](Knowledge/Practitioner/nng-response-times.md)
+
+- [Laws of UX: Jakob's Law](Knowledge/Practitioner/lawsofux-jakob.md)
 
 ## Where this bends
 
