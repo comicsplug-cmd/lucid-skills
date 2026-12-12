@@ -19,7 +19,7 @@ components, and each component carries principles and knowledge.
 | [Generalization and Overfitting](Generalization and Overfitting/Generalization and Overfitting.md) | 3 | 2 |
 | [Evaluation Metrics](Evaluation Metrics/Evaluation Metrics.md) | 3 | 2 |
 | [Features and Data](Features and Data/Features and Data.md) | 3 | 2 |
-| [Regularization](Regularization/Regularization.md) | 3 | 2 |
+| [Regularization](Regularization/Regularization.md) | 4 | 3 |
 | [Error Analysis](Error Analysis/Error Analysis.md) | 3 | 2 |
 | [Deployment and Monitoring](Deployment and Monitoring/Deployment and Monitoring.md) | 3 | 2 |
 

@@ -5,11 +5,13 @@ domain: machine-learning
 
 # Regularization
 
-## Principles (3)
+## Principles (4)
 
 - [Prevent Too Well](Principles/Prevent Too Well.md)
 - [Loss Measures Quality](Principles/Loss Measures Quality.md)
 - [Complexity Budget](Principles/Complexity Budget.md)
+
+- [Bias Variance](Principles/Bias Variance.md)
 
 ## Knowledge
 
@@ -21,6 +23,8 @@ domain: machine-learning
 ### Practitioner
 
 - [Stanford CS231n Lecture 3 Slides](Knowledge/Practitioner/cs231n-lecture3.md)
+
+- [Wikipedia: Bias–Variance Tradeoff](Knowledge/Practitioner/wikipedia-bias-variance.md)
 
 ## Where this bends
 
