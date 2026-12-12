@@ -20,7 +20,7 @@ This skill carries no principles and no components. Its only job is to put the
    accessible buttons") — the top three span them in a single call. Do not
    route sub-aspects separately up front; that multiplies calls for nothing.
    The brief returns, per top domain: core principle (statement + action),
-   matched component's principles, its bend, and knowledge titles with paths.
+   matched component's principles, its bend, and knowledge titles with paths — the top two domains in full, the third named for escalation via `lucid show` if the task spans it.
 3. **Work from the brief.** Escalate to a full load only when it is
    insufficient: a knowledge note is needed (open it by the brief's path), an
    aspect is missing from the brief, or a choice is genuinely open and needs
