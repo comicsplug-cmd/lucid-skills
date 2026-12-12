@@ -12,7 +12,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::exit;
 
-const VERSION: &str = "3.7.0";
+const VERSION: &str = "3.8.0";
 
 fn tier_of(domain: &str) -> Option<&'static str> {
     match domain {
