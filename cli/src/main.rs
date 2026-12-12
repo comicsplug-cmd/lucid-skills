@@ -783,6 +783,40 @@ fn db_ready(db: &Path) -> bool {
         .map(|n| n > 0).unwrap_or(false)
 }
 
+fn corpus_fingerprint(root: &Path) -> String {
+    fn walk(dir: &Path, base: &Path, out: &mut Vec<String>) {
+        if let Ok(rd) = fs::read_dir(dir) {
+            for e in rd.flatten() {
+                let pth = e.path();
+                if pth.is_dir() { walk(&pth, base, out); }
+                else if pth.extension().map(|x| x == "md").unwrap_or(false) {
+                    out.push(pth.strip_prefix(base).map(|x| x.display().to_string()).unwrap_or_default());
+                }
+            }
+        }
+    }
+    let mut files = Vec::new();
+    walk(root, root, &mut files);
+    files.sort();
+    let mut h: u64 = 0xcbf29ce484222325;
+    {
+        let mut mix = |bytes: &[u8]| { for b in bytes { h ^= *b as u64; h = h.wrapping_mul(0x100000001b3); } };
+        for f in &files {
+            mix(f.as_bytes()); mix(&[0]);
+            if let Ok(data) = fs::read(root.join(f)) { mix(&data); }
+            mix(&[0]);
+        }
+    }
+    format!("{:016x}", h)
+}
+
+fn db_fresh(db: &Path, root: &Path) -> bool {
+    if !db_ready(db) { return false; }
+    let Ok(con) = Connection::open(db) else { return false };
+    let stored: Option<String> = con.query_row("SELECT value FROM meta WHERE key='fingerprint'", [], |r| r.get(0)).ok();
+    match stored { Some(v) => v == corpus_fingerprint(root), None => false }
+}
+
 fn build_index(repo: &mut Repo, db: &Path) -> R<serde_json::Map<String, Value>> {
     if let Some(parent) = db.parent() { let _ = fs::create_dir_all(parent); }
     let _ = fs::remove_file(db);
@@ -890,6 +924,7 @@ fn build_index(repo: &mut Repo, db: &Path) -> R<serde_json::Map<String, Value>> 
         ("edges".into(), edges.len().to_string()),
         ("symptoms".into(), symptoms.values().map(|v| v.len()).sum::<usize>().to_string()),
         ("symptom_file".into(), symptom_path.map(|p| p.display().to_string()).unwrap_or_default()),
+        ("fingerprint".into(), corpus_fingerprint(&repo.root)),
     ];
     for (k, v) in &meta {
         tx.execute("INSERT INTO meta VALUES(?,?)", params![k, v]).map_err(|e| LucidError::new("db", e.to_string()))?;
@@ -1288,15 +1323,14 @@ fn cmd_brief(repo: &mut Repo, a: &Args, request: &str) -> Value {
     out
 }
 
-fn cmd_route(repo: &mut Repo, a: &Args, request: &str, limit: usize) -> Value {
-    let terms = expand_terms(request, true);
+fn route_scan_out(repo: &mut Repo, terms: &Vec<String>) -> Vec<Value> {
     let mut out: Vec<Value> = Vec::new();
     for d in repo.domains.values_mut() {
         d.load_components();
         let mut score = 0.0f64;
         let mut matched: HashSet<String> = HashSet::new();
         let positive = d.description.split("Not for:").next().unwrap_or("");
-        for t in &terms {
+        for t in terms.iter() {
             if normalise(&d.id).contains(t) || positive.to_lowercase().contains(t) {
                 score += 2.0; matched.insert(t.clone());
             }
@@ -1321,6 +1355,72 @@ fn cmd_route(repo: &mut Repo, a: &Args, request: &str, limit: usize) -> Value {
         out.push(json!({"domain": d.id, "score": (score * 100.0).round() / 100.0,
                         "matched": m, "component": best}));
     }
+    out
+}
+
+fn route_db(repo: &Repo, a: &Args, terms: &[String]) -> Option<Vec<Value>> {
+    let db = db_of(a);
+    if !db_fresh(&db, &repo.root) { return None; }
+    let con = Connection::open(&db).ok()?;
+    let expr = terms.iter()
+        .map(|t| format!("\"{}\"", t.replace('"', "\"\"")))
+        .collect::<Vec<_>>().join(" OR ");
+    if expr.is_empty() { return None; }
+    let weight = |kind: &str| match kind {
+        "domain" => 3.0, "component" => 2.0, "principle" => 1.0, _ => 0.5,
+    };
+    let mut scores: std::collections::HashMap<String, f64> = Default::default();
+    let mut best_comp: std::collections::HashMap<String, (f64, String)> = Default::default();
+    let mut best_prin: std::collections::HashMap<String, (f64, String)> = Default::default();
+    {
+        let mut stmt = con.prepare(
+            "SELECT domain, kind, component, bm25(docs_fts) AS rank FROM docs_fts WHERE docs_fts MATCH ?1 ORDER BY rank LIMIT 400").ok()?;
+        let rows = stmt.query_map(params![expr], |r| Ok((
+            r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, String>(2)?, r.get::<_, f64>(3)?))).ok()?;
+        for row in rows.flatten() {
+            let (domain, kind, component, rank) = row;
+            *scores.entry(domain.clone()).or_insert(0.0) += weight(&kind) * (-rank).max(0.0);
+            if !component.is_empty() && kind == "component" {
+                let e = best_comp.entry(domain.clone()).or_insert((f64::INFINITY, String::new()));
+                if rank < e.0 { *e = (rank, component.clone()); }
+            } else if !component.is_empty() && kind == "principle" {
+                let e = best_prin.entry(domain.clone()).or_insert((f64::INFINITY, String::new()));
+                if rank < e.0 { *e = (rank, component.clone()); }
+            }
+        }
+    }
+    if scores.is_empty() { return None; }
+    let mut matched: std::collections::HashMap<String, Vec<String>> = Default::default();
+    for t in terms {
+        let q = format!("\"{}\"", t.replace('"', "\"\""));
+        if let Ok(mut st) = con.prepare("SELECT DISTINCT domain FROM docs_fts WHERE docs_fts MATCH ?1 LIMIT 200") {
+            if let Ok(rows) = st.query_map(params![q], |r| r.get::<_, String>(0)) {
+                for dom in rows.flatten() { matched.entry(dom).or_default().push(t.clone()); }
+            }
+        }
+    }
+    let mut out: Vec<Value> = Vec::new();
+    for (domain, score) in scores {
+        let component = best_comp.get(&domain).filter(|e| !e.1.is_empty()).map(|e| e.1.clone())
+            .or_else(|| best_prin.get(&domain).filter(|e| !e.1.is_empty()).map(|e| e.1.clone()));
+        let mut m = matched.remove(&domain).unwrap_or_default();
+        m.sort(); m.dedup();
+        out.push(json!({
+            "domain": domain,
+            "score": (score * 100.0).round() / 100.0,
+            "matched": m,
+            "component": component,
+        }));
+    }
+    Some(out)
+}
+
+fn cmd_route(repo: &mut Repo, a: &Args, request: &str, limit: usize) -> Value {
+    let terms = expand_terms(request, true);
+    let mut out: Vec<Value> = match route_db(repo, a, &terms) {
+        Some(v) => v,
+        None => route_scan_out(repo, &terms),
+    };
     out.sort_by(|a, b| {
         let sa = a["score"].as_f64().unwrap_or(0.0);
         let sb = b["score"].as_f64().unwrap_or(0.0);
@@ -1567,6 +1667,7 @@ fn cmd_doctor(repo: &mut Repo, a: &Args) -> Value {
     let db = db_of(a);
     let ready = db_ready(&db);
     let mut dbinfo = json!({"path": db.display().to_string(), "ready": ready});
+    dbinfo["fresh"] = json!(ready && db_fresh(&db, &repo.root));
     if ready {
         if let Ok(con) = Connection::open(&db) {
             let mut meta = Map::new();
