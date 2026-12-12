@@ -15,7 +15,7 @@ components, and each component carries principles and knowledge.
 
 | Component | Principles | Knowledge |
 |---|---|---|
-| [Pipeline](Pipeline/Pipeline.md) | 3 | 1 |
+| [Pipeline](Pipeline/Pipeline.md) | 4 | 2 |
 | [Shaders](Shaders/Shaders.md) | 3 | 2 |
 | [Geometry](Geometry/Geometry.md) | 3 | 2 |
 | [Render Loop](Render Loop/Render Loop.md) | 3 | 1 |

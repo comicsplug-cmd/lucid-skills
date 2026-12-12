@@ -5,11 +5,13 @@ domain: graphics
 
 # Pipeline
 
-## Principles (3)
+## Principles (4)
 
 - [Two Large Parts](Principles/Two Large Parts.md)
 - [Managed Transformation](Principles/Managed Transformation.md)
 - [Clipping Discards](Principles/Clipping Discards.md)
+
+- [Depth Precision](Principles/Depth Precision.md)
 
 ## Knowledge
 
@@ -17,6 +19,8 @@ domain: graphics
 ### Practitioner
 
 - [LearnOpenGL: Hello Triangle (The Graphics Pipeline)](Knowledge/Practitioner/learnopengl-hello-triangle.md)
+
+- [LearnOpenGL: Depth Testing](Knowledge/Practitioner/learnopengl-depth-testing.md)
 
 ## Where this bends
 
