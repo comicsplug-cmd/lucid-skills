@@ -20,7 +20,7 @@ components, and each component carries principles and knowledge.
 | [Geometry](Geometry/Geometry.md) | 3 | 2 |
 | [Render Loop](Render Loop/Render Loop.md) | 3 | 1 |
 | [Context](Context/Context.md) | 3 | 2 |
-| [Textures](Textures/Textures.md) | 3 | 2 |
+| [Textures](Textures/Textures.md) | 4 | 3 |
 | [WebGL](WebGL/WebGL.md) | 3 | 2 |
 
 ## How to use this skill

@@ -5,11 +5,13 @@ domain: graphics
 
 # Textures
 
-## Principles (3)
+## Principles (4)
 
 - [Coordinates Zero to One](Principles/Coordinates Zero to One.md)
 - [Wrapping Repeats by Default](Principles/Wrapping Repeats by Default.md)
 - [Sampling Is Told](Principles/Sampling Is Told.md)
+
+- [Linear Workflow](Principles/Linear Workflow.md)
 
 ## Knowledge
 
@@ -18,6 +20,8 @@ domain: graphics
 
 - [LearnOpenGL: Textures](Knowledge/Practitioner/learnopengl-textures.md)
 - [LearnOpenGL: Shaders](Knowledge/Practitioner/learnopengl-shaders.md)
+
+- [Wikipedia: Gamma Correction](Knowledge/Practitioner/wikipedia-gamma-correction.md)
 
 ## Where this bends
 
