@@ -18,6 +18,8 @@ domain: learning
 
 - [The Learning Scientists: Six Strategies Posters](Knowledge/Practitioner/ls-six-strategies-posters.md)
 
+- [Wikipedia: Elaborative Encoding](Knowledge/Practitioner/wikipedia-elaborative-encoding.md)
+
 ## Where this bends
 
 Elaboration bends for pure memorisation loads — vocabulary, codes, dates — where the item itself is the content and added detail is invention.

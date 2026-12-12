@@ -17,10 +17,10 @@ components, and each component carries principles and knowledge.
 |---|---|---|
 | [Spaced Practice](Spaced Practice/Spaced Practice.md) | 3 | 2 |
 | [Retrieval Practice](Retrieval Practice/Retrieval Practice.md) | 3 | 2 |
-| [Elaboration](Elaboration/Elaboration.md) | 3 | 1 |
+| [Elaboration](Elaboration/Elaboration.md) | 3 | 2 |
 | [Interleaving](Interleaving/Interleaving.md) | 3 | 1 |
-| [Concrete Examples](Concrete Examples/Concrete Examples.md) | 3 | 1 |
-| [Dual Coding](Dual Coding/Dual Coding.md) | 3 | 1 |
+| [Concrete Examples](Concrete Examples/Concrete Examples.md) | 3 | 2 |
+| [Dual Coding](Dual Coding/Dual Coding.md) | 3 | 2 |
 | [Feedback](Feedback/Feedback.md) | 3 | 3 |
 
 ## How to use this skill

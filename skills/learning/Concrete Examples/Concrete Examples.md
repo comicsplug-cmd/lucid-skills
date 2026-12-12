@@ -18,6 +18,8 @@ domain: learning
 
 - [The Learning Scientists: Six Strategies Posters](Knowledge/Practitioner/ls-six-strategies-posters.md)
 
+- [Wikipedia: Worked-Example Effect](Knowledge/Practitioner/wikipedia-worked-example.md)
+
 ## Where this bends
 
 Formal domains bend example-first teaching at the definition's edge; the example motivates, and the definition still has to be learned on its own terms.

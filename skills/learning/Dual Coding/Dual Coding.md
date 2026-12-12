@@ -18,6 +18,8 @@ domain: learning
 
 - [The Learning Scientists: Six Strategies Posters](Knowledge/Practitioner/ls-six-strategies-posters.md)
 
+- [Wikipedia: Dual Coding Theory](Knowledge/Practitioner/wikipedia-dual-coding.md)
+
 ## Where this bends
 
 Purely verbal material bends combine-everything; a diagram forced onto non-visual content decorates rather than codes twice.
