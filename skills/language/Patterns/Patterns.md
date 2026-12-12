@@ -5,13 +5,15 @@ domain: language
 
 # Patterns
 
-## Principles (5)
+## Principles (6)
 
 - [Mistake](Principles/Mistake.md)
 - [Pattern](Principles/Pattern.md)
 - [Pattern's](Principles/Pattern's.md)
 - [Product's](Principles/Product's.md)
 - [Set](Principles/Set.md)
+
+- [Zipf's Law](Principles/Zipf's Law.md)
 
 ## Knowledge
 
@@ -24,6 +26,8 @@ domain: language
 
 - [Ann Handley — Total Annarchy](Knowledge/Practitioner/total-annarchy.md)
 - [Purdue OWL — The Writing Process](Knowledge/Practitioner/purdue-owl.md)
+
+- [Wikipedia: Zipf's Law](Knowledge/Practitioner/wikipedia-zipfs-law.md)
 
 ## Where this bends
 

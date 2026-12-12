@@ -20,7 +20,7 @@ components, and each component carries principles and knowledge.
 | [Evaluation](Evaluation/Evaluation.md) | 5 | 2 |
 | [Instruction English](Instruction English/Instruction English.md) | 5 | 4 |
 | [Normative Words](Normative Words/Normative Words.md) | 5 | 4 |
-| [Patterns](Patterns/Patterns.md) | 5 | 4 |
+| [Patterns](Patterns/Patterns.md) | 6 | 5 |
 | [Plain Language](Plain Language/Plain Language.md) | 5 | 5 |
 | [Precision](Precision/Precision.md) | 6 | 5 |
 | [Prompt Structure](Prompt Structure/Prompt Structure.md) | 5 | 5 |
