@@ -1274,6 +1274,10 @@ fn route_state_path(a: &Args, session: &str) -> PathBuf {
 
 fn cmd_brief(repo: &mut Repo, a: &Args, request: &str) -> Value {
     let routed = cmd_route(repo, a, request, 3);
+    for r in routed["results"].as_array().cloned().unwrap_or_default() {
+        let did = r["domain"].as_str().unwrap_or("").to_string();
+        if let Some(d) = repo.domains.get_mut(&did) { d.load_components(); }
+    }
     let mut entries: Vec<Value> = Vec::new();
     if let Some(results) = routed["results"].as_array() {
         for r in results {
