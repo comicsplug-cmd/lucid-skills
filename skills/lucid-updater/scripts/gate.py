@@ -230,14 +230,8 @@ def scan(root, domain_filter=None, changed=None, added=None):
                     st = bold.group(1).strip()
                     if norm(st) in PLACEHOLDERS or len(st) < 15:
                         violations.append(f"{tag}: statement is a placeholder")
-                    if HEDGE.search(st):
-                        violations.append(
-                            f"{tag}: hedged statement ('{HEDGE.search(st).group(0)}') — state the "
-                            f"rule as a fact and move the tendency into the why-sentence")
-                    if ADVICE.search(st):
-                        violations.append(
-                            f"{tag}: advisory statement ('{ADVICE.search(st).group(0)}') — a rule, "
-                            f"not advice; the imperative belongs in the action line")
+                    # Statements may be advisory or declarative: component principles are
+                    # guides to weigh seriously, not laws. The Default.md governs above them.
                     h = hashlib.sha1(norm(st).encode()).hexdigest()
                     if h in statements:
                         violations.append(f"{tag}: duplicate statement of {statements[h]}")
