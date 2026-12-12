@@ -18,7 +18,7 @@ components, and each component carries principles and knowledge.
 | [Probability](Probability/Probability.md) | 3 | 2 |
 | [Distributions](Distributions/Distributions.md) | 3 | 2 |
 | [Sampling](Sampling/Sampling.md) | 3 | 2 |
-| [Inference](Inference/Inference.md) | 3 | 2 |
+| [Inference](Inference/Inference.md) | 4 | 3 |
 | [Regression](Regression/Regression.md) | 3 | 2 |
 | [Experiments](Experiments/Experiments.md) | 3 | 3 |
 | [Causation](Causation/Causation.md) | 4 | 3 |
