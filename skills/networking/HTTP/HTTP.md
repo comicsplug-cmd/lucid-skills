@@ -5,11 +5,13 @@ domain: networking
 
 # HTTP
 
-## Principles (3)
+## Principles (4)
 
 - [Client Initiates](Principles/Client Initiates.md)
 - [Messages Not Streams](Principles/Messages Not Streams.md)
 - [Multiplexed Streams](Principles/Multiplexed Streams.md)
+
+- [Robustness](Principles/Robustness.md)
 
 ## Knowledge
 
@@ -21,6 +23,8 @@ domain: networking
 ### Practitioner
 
 - [Wikipedia: HTTP/2](Knowledge/Practitioner/wikipedia-http2.md)
+
+- [Wikipedia: Robustness Principle](Knowledge/Practitioner/wikipedia-robustness-principle.md)
 
 ## Where this bends
 

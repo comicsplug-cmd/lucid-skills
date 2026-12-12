@@ -17,7 +17,7 @@ components, and each component carries principles and knowledge.
 |---|---|---|
 | [DNS](DNS/DNS.md) | 3 | 2 |
 | [Connections](Connections/Connections.md) | 3 | 2 |
-| [HTTP](HTTP/HTTP.md) | 3 | 2 |
+| [HTTP](HTTP/HTTP.md) | 4 | 3 |
 | [Latency](Latency/Latency.md) | 3 | 2 |
 | [Proxies and CDNs](Proxies and CDNs/Proxies and CDNs.md) | 3 | 2 |
 | [Load Balancing](Load Balancing/Load Balancing.md) | 3 | 2 |
