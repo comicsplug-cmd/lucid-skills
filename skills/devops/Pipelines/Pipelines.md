@@ -5,7 +5,7 @@ domain: devops
 
 # Pipelines
 
-## Principles (5)
+## Principles (6)
 
 - [Green](Principles/Green.md)
 - [Keyed](Principles/Keyed.md)
@@ -13,11 +13,15 @@ domain: devops
 - [Rebuilding](Principles/Rebuilding.md)
 - [Stages](Principles/Stages.md)
 
+- [Delivery Metrics](Principles/Delivery Metrics.md)
+
 ## Knowledge
 
 ### Standards
 
 - [SLSA supply-chain levels](Knowledge/Standards/slsa.md)
+
+- [DORA: Software Delivery Metrics](Knowledge/Standards/dora-metrics.md)
 
 ### Practitioner
 

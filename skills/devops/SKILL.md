@@ -19,10 +19,10 @@ components, and each component carries principles and knowledge.
 | [Config](Config/Config.md) | 5 | 2 |
 | [Containers](Containers/Containers.md) | 5 | 3 |
 | [Disaster Recovery](Disaster Recovery/Disaster Recovery.md) | 5 | 2 |
-| [Iac](Iac/Iac.md) | 5 | 3 |
+| [Iac](Iac/Iac.md) | 6 | 4 |
 | [Incident Response](Incident Response/Incident Response.md) | 5 | 1 |
 | [Monitoring](Monitoring/Monitoring.md) | 5 | 2 |
-| [Pipelines](Pipelines/Pipelines.md) | 5 | 2 |
+| [Pipelines](Pipelines/Pipelines.md) | 6 | 3 |
 | [Rollout](Rollout/Rollout.md) | 5 | 2 |
 
 ## How to use this skill
