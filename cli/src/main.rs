@@ -97,7 +97,7 @@ fn parse_args() -> Args {
             "--vault" => a.vault = Some(take(&mut i)),
             "--version" | "-V" => { println!("lucid {}", VERSION); exit(0); }
             "--help" | "-h" => {
-                println!("lucid {} - query and validate the Lucid domain skills\n\nCommands: domains, components, show, search, symptoms, retrieve, route, index, export, validate, doctor\nFlags: --json --root <path> --db <path> --limit <n>", VERSION);
+                println!("lucid {} - query and validate the Lucid domain skills\n\nCommands: domains, components, show, search, symptoms, retrieve, route, brief, index, export, validate, doctor\nFlags: --json --root <path> --db <path> --limit <n>", VERSION);
                 exit(0);
             }
             _ => positional.push(t),
@@ -105,7 +105,7 @@ fn parse_args() -> Args {
         i += 1;
     }
     if positional.is_empty() {
-        println!("lucid {} - commands: domains, components, show, search, symptoms, retrieve, route, index, export, validate, doctor", VERSION);
+        println!("lucid {} - commands: domains, components, show, search, symptoms, retrieve, route, brief, index, export, validate, doctor", VERSION);
         exit(1);
     }
     a.command = positional[0].clone();
@@ -1236,6 +1236,58 @@ fn route_state_path(a: &Args, session: &str) -> PathBuf {
     dir.join(format!("route-state-{}.json", safe))
 }
 
+
+fn cmd_brief(repo: &mut Repo, a: &Args, request: &str) -> Value {
+    let routed = cmd_route(repo, a, request, 3);
+    let mut entries: Vec<Value> = Vec::new();
+    if let Some(results) = routed["results"].as_array() {
+        for r in results {
+            let did = r["domain"].as_str().unwrap_or("");
+            let comp_name = r["component"].as_str().filter(|x| !x.is_empty()).map(|x| x.to_string());
+            let mut entry = json!({
+                "domain": did,
+                "score": r["score"],
+                "component": comp_name,
+                "core_priority": r["core_priority"],
+            });
+            if let Some(d) = repo.domains.get(did) {
+                if let Some(core) = &d.core {
+                    entry["core_priority"] = json!(core.priority.clone());
+                    entry["core"] = json!({
+                        "priority": core.priority,
+                        "statement": core.statement,
+                        "action": core.action,
+                    });
+                }
+                if let Some(cn) = &comp_name {
+                    if let Some(c) = d.components.iter().find(|c| &c.name == cn) {
+                        entry["principles"] = json!(c.principles.iter().map(|pr| json!({
+                            "name": pr.name, "statement": pr.statement, "action": pr.action,
+                        })).collect::<Vec<_>>());
+                        entry["bend"] = json!({
+                            "situation": c.bend,
+                            "resolves_to": c.resolves_to.iter().map(|x| x.0.clone()).collect::<Vec<_>>(),
+                        });
+                        let know = |v: &Vec<Knowledge>| v.iter().map(|k| json!({
+                            "title": k.title, "path": k.path.display().to_string(),
+                        })).collect::<Vec<_>>();
+                        entry["standards"] = json!(know(&c.standards));
+                        entry["practitioner"] = json!(know(&c.practitioner));
+                    }
+                }
+            }
+            entries.push(entry);
+        }
+    }
+    let mut out = json!({
+        "request": request,
+        "guidance": ADVISORY_NOTE,
+        "brief": entries,
+    });
+    if let Some(sv) = routed.get("session") { out["session"] = sv.clone(); }
+    out
+}
+
 fn cmd_route(repo: &mut Repo, a: &Args, request: &str, limit: usize) -> Value {
     let terms = expand_terms(request, true);
     let mut out: Vec<Value> = Vec::new();
@@ -1636,6 +1688,41 @@ fn human(command: &str, data: &Value) {
             }
             println!("advisory: {}", ADVISORY_NOTE);
         }
+        "brief" => {
+            println!("brief for '{}'", data["request"].as_str().unwrap_or(""));
+            for r in data["brief"].as_array().cloned().unwrap_or_default() {
+                let comp = r["component"].as_str().and_then(|x| if x.is_empty() { None } else { Some(format!(" -> {}", x)) }).unwrap_or_default();
+                println!("{} (core: {}){}  score {}",
+                    r["domain"].as_str().unwrap_or(""),
+                    r["core"]["priority"].as_str().unwrap_or("none"), comp,
+                    r["score"].as_f64().unwrap_or(0.0));
+                if !r["core"].is_null() {
+                    println!("  core: {} \u{2192} {}", r["core"]["statement"].as_str().unwrap_or(""), r["core"]["action"].as_str().unwrap_or(""));
+                }
+                for pr in r["principles"].as_array().cloned().unwrap_or_default() {
+                    println!("  - {}: {} \u{2192} {}", pr["name"].as_str().unwrap_or(""), pr["statement"].as_str().unwrap_or(""), pr["action"].as_str().unwrap_or(""));
+                }
+                if !r["bend"]["situation"].as_str().map(|x| x.is_empty()).unwrap_or(true) {
+                    println!("  bend: {}", r["bend"]["situation"].as_str().unwrap_or(""));
+                }
+                let know_names = |k: &str| r[k].as_array().map(|arr| arr.iter().filter_map(|x| x["title"].as_str().map(|t| t.to_string())).collect::<Vec<_>>().join(", ")).unwrap_or_default();
+                let (std_names, prac_names) = (know_names("standards"), know_names("practitioner"));
+                if !std_names.is_empty() || !prac_names.is_empty() {
+                    println!("  knowledge: standards=[{}] practitioner=[{}]", std_names, prac_names);
+                }
+            }
+            if let Some(sv) = data.get("session") {
+                let names = |k: &str| sv[k].as_array().map(|arr| arr.iter().filter_map(|v| v.as_str()).collect::<Vec<_>>().join(", ")).unwrap_or_default();
+                if sv["first"].as_bool().unwrap_or(false) {
+                    println!("session {}: first route, load: {}", sv["id"].as_str().unwrap_or(""), names("promoted"));
+                } else {
+                    println!("session {}: promoted [{}] demoted [{}]{}",
+                        sv["id"].as_str().unwrap_or(""), names("promoted"), names("demoted"),
+                        if sv["primary_changed"].as_bool().unwrap_or(false) { " (primary changed)" } else { "" });
+                }
+            }
+            println!("advisory: {}", ADVISORY_NOTE);
+        }
         "validate" => {
             let c = &data["counts"];
             println!("domains {}  components {}  principles {}  knowledge {}  links {}",
@@ -1660,6 +1747,7 @@ fn run(repo: &mut Repo, a: &Args) -> R<Value> {
         "symptoms" => Ok(cmd_symptoms(repo, a, &a.pos.join(" "))),
         "retrieve" => cmd_retrieve(repo, a.pos.first().map(|s| s.as_str()).unwrap_or("")),
         "route" => Ok(cmd_route(repo, a, &a.pos.join(" "), if a.limit == 20 { 3 } else { a.limit })),
+        "brief" => Ok(cmd_brief(repo, a, &a.pos.join(" "))),
         "index" => {
             let m = build_index(repo, &db_of(a))?;
             Ok(Value::Object(m))

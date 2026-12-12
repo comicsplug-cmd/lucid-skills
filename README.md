@@ -157,6 +157,7 @@ lucid search "idempotency key"
 lucid symptoms "it charged my customer twice"
 lucid retrieve ui/layout#how-to
 lucid route "the spacing feels cramped"
+lucid brief "spacing feels cramped, and the button should be obvious" --session work-1  # one-shot routed brief
 lucid index                   # build the sqlite FTS index
 lucid export                  # write the TSV tables
 lucid validate

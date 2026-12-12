@@ -28,6 +28,7 @@ takes a few minutes.
 | `lucid symptoms "it charged my customer twice"` | match a request phrased as a symptom to components by their trigger sentences |
 | `lucid retrieve ui/layout#how-to` | one section of one component, as markdown |
 | `lucid route "the spacing feels cramped" --session work-1` | rank domains for a request; with `--session`, diff against the session's top three and persist the new working set |
+| `lucid brief "<task>" --session <id>` | one-shot: route plus top domains' core principles, matched component principles, bend, and knowledge titles |
 | `lucid index` | build the sqlite FTS5 index (`~/.workbuddy-ai/index/lucid.db`) from the corpus and `retrieval/` triggers |
 | `lucid export [--out DIR]` | write the TSV tables: components, principles (with `priority`), knowledge, sources, edges, triggers |
 | `lucid validate` | structural checks on the installed set; exit 2 on failure |
