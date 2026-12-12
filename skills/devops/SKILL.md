@@ -21,7 +21,7 @@ components, and each component carries principles and knowledge.
 | [Disaster Recovery](Disaster Recovery/Disaster Recovery.md) | 5 | 2 |
 | [Iac](Iac/Iac.md) | 6 | 4 |
 | [Incident Response](Incident Response/Incident Response.md) | 5 | 1 |
-| [Monitoring](Monitoring/Monitoring.md) | 5 | 2 |
+| [Monitoring](Monitoring/Monitoring.md) | 5 | 3 |
 | [Pipelines](Pipelines/Pipelines.md) | 6 | 3 |
 | [Rollout](Rollout/Rollout.md) | 5 | 2 |
 

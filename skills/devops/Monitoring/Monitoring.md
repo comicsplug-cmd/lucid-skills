@@ -19,6 +19,8 @@ domain: devops
 
 - none
 
+- [Google SRE Workbook: Alerting on SLOs](Knowledge/Standards/sre-workbook-alerting.md)
+
 ### Practitioner
 
 - [SRE Weekly](Knowledge/Practitioner/sreweekly.md)
