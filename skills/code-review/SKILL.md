@@ -20,7 +20,7 @@ components, and each component carries principles and knowledge.
 | [Reading](Reading/Reading.md) | 3 | 2 |
 | [Risky Changes](Risky Changes/Risky Changes.md) | 3 | 2 |
 | [Scope](Scope/Scope.md) | 3 | 2 |
-| [Size](Size/Size.md) | 3 | 2 |
+| [Size](Size/Size.md) | 4 | 3 |
 | [Test Review](Test Review/Test Review.md) | 3 | 2 |
 
 ## How to use this skill

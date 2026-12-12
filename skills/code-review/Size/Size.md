@@ -5,11 +5,13 @@ domain: code-review
 
 # Size
 
-## Principles (3)
+## Principles (4)
 
 - [Change's](Principles/Change's.md)
 - [Splitting](Principles/Splitting.md)
 - [While](Principles/While.md)
+
+- [Cognitive Load](Principles/Cognitive Load.md)
 
 ## Knowledge
 
@@ -21,6 +23,8 @@ domain: code-review
 
 - [Small CLs](Knowledge/Practitioner/google-small-cls.md)
 - [Google code review process](Knowledge/Practitioner/google-review.md)
+
+- [Wikipedia: Cognitive Load](Knowledge/Practitioner/wikipedia-cognitive-load.md)
 
 ## Where this bends
 
