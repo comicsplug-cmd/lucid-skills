@@ -21,12 +21,12 @@ components, and each component carries principles and knowledge.
 | [Data Display](Data Display/Data Display.md) | 5 | 3 |
 | [Design Systems](Design Systems/Design Systems.md) | 5 | 3 |
 | [Iconography](Iconography/Iconography.md) | 5 | 4 |
-| [Layout](Layout/Layout.md) | 5 | 3 |
+| [Layout](Layout/Layout.md) | 6 | 4 |
 | [Motion](Motion/Motion.md) | 5 | 2 |
 | [Spacing](Spacing/Spacing.md) | 5 | 3 |
 | [Theming](Theming/Theming.md) | 5 | 3 |
 | [Typography](Typography/Typography.md) | 6 | 5 |
-| [Visual Hierarchy](Visual Hierarchy/Visual Hierarchy.md) | 5 | 4 |
+| [Visual Hierarchy](Visual Hierarchy/Visual Hierarchy.md) | 6 | 5 |
 
 ## How to use this skill
 

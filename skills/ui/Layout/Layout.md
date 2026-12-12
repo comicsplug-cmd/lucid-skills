@@ -5,13 +5,15 @@ domain: ui
 
 # Layout
 
-## Principles (5)
+## Principles (6)
 
 - [Breakpoints](Principles/Breakpoints.md)
 - [One Grid](Principles/One Grid.md)
 - [Overflow](Principles/Overflow.md)
 - [Proximity](Principles/Proximity.md)
 - [Scale](Principles/Scale.md)
+
+- [Gestalt Grouping](Principles/Gestalt Grouping.md)
 
 ## Knowledge
 
@@ -23,6 +25,8 @@ domain: ui
 
 - [Refactoring UI](Knowledge/Practitioner/refactoring-ui.md)
 - [Josh W. Comeau — Flexbox guide](Knowledge/Practitioner/josh-flexbox.md)
+
+- [Wikipedia: Gestalt Psychology](Knowledge/Practitioner/wikipedia-gestalt.md)
 
 ## Where this bends
 

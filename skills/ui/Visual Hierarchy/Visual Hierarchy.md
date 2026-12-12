@@ -5,13 +5,15 @@ domain: ui
 
 # Visual Hierarchy
 
-## Principles (5)
+## Principles (6)
 
 - [No Primary](Principles/No Primary.md)
 - [Norm](Principles/Norm.md)
 - [Proximity](Principles/Proximity.md)
 - [Rank](Principles/Rank.md)
 - [Restraint](Principles/Restraint.md)
+
+- [Von Restorff](Principles/Von Restorff.md)
 
 ## Knowledge
 
@@ -24,6 +26,8 @@ domain: ui
 - [Refactoring UI](Knowledge/Practitioner/refactoring-ui.md)
 - [Smart Interface Design Patterns](Knowledge/Practitioner/smartpatterns.md)
 - [Learn UI Design](Knowledge/Practitioner/learnuidesign.md)
+
+- [Wikipedia: Von Restorff Effect](Knowledge/Practitioner/wikipedia-von-restorff.md)
 
 ## Where this bends
 
