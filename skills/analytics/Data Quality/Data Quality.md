@@ -24,6 +24,8 @@ domain: analytics
 
 - [dbt Developer Blog](Knowledge/Practitioner/dbt-blog.md)
 
+- [Wikipedia: Data Quality](Knowledge/Practitioner/wikipedia-data-quality.md)
+
 ## Where this bends
 
 The breakage is silent and the dashboard stays up — a flat line and a real zero render identically.

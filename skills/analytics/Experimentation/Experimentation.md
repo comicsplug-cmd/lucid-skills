@@ -23,6 +23,8 @@ domain: analytics
 
 - [Trustworthy Online Controlled Experiments](Knowledge/Practitioner/kohavi.md)
 
+- [Wikipedia: A/B Testing](Knowledge/Practitioner/wikipedia-ab-testing.md)
+
 ## Where this bends
 
 The metric is a ratio of two random variables — the sample size for a mean understates what a conversion rate needs.

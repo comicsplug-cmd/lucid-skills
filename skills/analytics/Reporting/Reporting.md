@@ -24,6 +24,8 @@ domain: analytics
 - [self-service analytics](Knowledge/Practitioner/consumption.md)
 - [Avinash Kaushik — Digital Marketing & Measurement Model](Knowledge/Practitioner/kaushik-measurement.md)
 
+- [Wikipedia: Dashboard (Business)](Knowledge/Practitioner/wikipedia-dashboard.md)
+
 ## Where this bends
 
 The audience is a committee — a decision-shaped report gets read as a status update.

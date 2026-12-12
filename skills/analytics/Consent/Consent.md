@@ -19,6 +19,8 @@ domain: analytics
 
 - [Google Analytics Help](Knowledge/Standards/ga4.md)
 
+- [Google Tag Platform: Consent Mode](Knowledge/Standards/ga-consent-mode.md)
+
 ### Practitioner
 
 - [Simo Ahava's Blog](Knowledge/Practitioner/simoahava.md)

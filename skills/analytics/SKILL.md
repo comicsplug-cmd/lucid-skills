@@ -15,14 +15,14 @@ components, and each component carries principles and knowledge.
 
 | Component | Principles | Knowledge |
 |---|---|---|
-| [Attribution](Attribution/Attribution.md) | 5 | 2 |
-| [Consent](Consent/Consent.md) | 5 | 2 |
-| [Data Quality](Data Quality/Data Quality.md) | 5 | 3 |
-| [Event Tracking](Event Tracking/Event Tracking.md) | 5 | 3 |
-| [Experimentation](Experimentation/Experimentation.md) | 5 | 2 |
+| [Attribution](Attribution/Attribution.md) | 5 | 3 |
+| [Consent](Consent/Consent.md) | 5 | 3 |
+| [Data Quality](Data Quality/Data Quality.md) | 5 | 4 |
+| [Event Tracking](Event Tracking/Event Tracking.md) | 5 | 4 |
+| [Experimentation](Experimentation/Experimentation.md) | 5 | 3 |
 | [Measurement Plan](Measurement Plan/Measurement Plan.md) | 6 | 3 |
-| [Modelling](Modelling/Modelling.md) | 5 | 3 |
-| [Reporting](Reporting/Reporting.md) | 5 | 3 |
+| [Modelling](Modelling/Modelling.md) | 5 | 4 |
+| [Reporting](Reporting/Reporting.md) | 5 | 4 |
 
 ## How to use this skill
 

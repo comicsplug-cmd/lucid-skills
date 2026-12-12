@@ -25,6 +25,8 @@ domain: analytics
 - [dbt Developer Blog](Knowledge/Practitioner/dbt-blog.md)
 - [self-service analytics](Knowledge/Practitioner/consumption.md)
 
+- [Wikipedia: Statistical Model](Knowledge/Practitioner/wikipedia-statistical-model.md)
+
 ## Where this bends
 
 Two source systems disagree about the same entity — the model must pick one, and the pick is a business decision.

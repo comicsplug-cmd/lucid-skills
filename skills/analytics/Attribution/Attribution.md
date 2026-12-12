@@ -23,6 +23,8 @@ domain: analytics
 
 - [Avinash Kaushik — Digital Marketing & Measurement Model](Knowledge/Practitioner/kaushik-measurement.md)
 
+- [Wikipedia: Attribution (Marketing)](Knowledge/Practitioner/wikipedia-attribution-marketing.md)
+
 ## Where this bends
 
 The channels overlap in time — every model assigns credit, none isolates cause, and only a holdout answers the causal question.

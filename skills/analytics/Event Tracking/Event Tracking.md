@@ -20,6 +20,8 @@ domain: analytics
 - [Google Analytics Help](Knowledge/Standards/ga4.md)
 - [Google Tag Manager Help](Knowledge/Standards/gtm.md)
 
+- [Google Analytics 4: Events](Knowledge/Standards/ga4-events.md)
+
 ### Practitioner
 
 - [Simo Ahava — GTM version naming](Knowledge/Practitioner/simoahava-gtm-versions.md)
