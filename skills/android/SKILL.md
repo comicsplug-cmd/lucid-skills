@@ -27,7 +27,7 @@ components, and each component carries principles and knowledge.
 | [Permissions](Permissions/Permissions.md) | 5 | 4 |
 | [Persistence](Persistence/Persistence.md) | 5 | 3 |
 | [Platform](Platform/Platform.md) | 5 | 3 |
-| [Recomposition](Recomposition/Recomposition.md) | 5 | 4 |
+| [Recomposition](Recomposition/Recomposition.md) | 6 | 5 |
 | [State](State/State.md) | 5 | 3 |
 
 ## How to use this skill

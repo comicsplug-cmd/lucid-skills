@@ -5,7 +5,7 @@ domain: android
 
 # Recomposition
 
-## Principles (5)
+## Principles (6)
 
 - [During](Principles/During.md)
 - [Frame](Principles/Frame.md)
@@ -13,12 +13,16 @@ domain: android
 - [List](Principles/List.md)
 - [Skipped](Principles/Skipped.md)
 
+- [Frame Budget](Principles/Frame Budget.md)
+
 ## Knowledge
 
 ### Standards
 
 - [Compose performance](Knowledge/Standards/compose-performance.md)
 - [Compose state and state hoisting](Knowledge/Standards/compose-state.md)
+
+- [Android Developers: Rendering Performance](Knowledge/Standards/android-rendering.md)
 
 ### Practitioner
 
