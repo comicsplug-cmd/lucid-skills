@@ -40,6 +40,15 @@ working top three per session. Route first; load only what the route returns.
    outright, load that. Route only to find the component when they named just
    the domain.
 
+## Disposition of principles
+
+Component principles are advisory guides, not rules that bind: weigh each
+seriously against the case, and break one deliberately when the case demands
+it — with a one-sentence reason, as the Default asks. The domain's
+`Default.md` core principle governs above them, at its tagged strength
+(`must-follow`, `consult`, or `inspiration`). The CLI says so on every
+`show` and `route` output; this skill asks it of you in the loop.
+
 ## Symptom-shaped requests
 
 When the request describes a failure instead of naming a craft ("it charged my

@@ -35,7 +35,7 @@ First, open the domain's core principle, [Default](Default.md), tagged `priority
 Keep routing active: if the aspect of the work changes, run `lucid route "<new aspect>" --session <id>` (one stable id per session) and load the promoted domain's core principle and matched component before continuing. The CLI is the router; there is no router skill.
 
 Name the component the task is in, then open it — the component, not the whole skill.
-Its principles are the guide for acting. Open the knowledge only when a principle is
+Its principles are advisory guides: weigh each seriously against the case, and break one deliberately when the case demands it — the domain's core principle above governs. Open the knowledge only when a principle is
 not enough: Standards first, then Practitioner when a standard does not cover the case.
 A bend in a component is a situation where the standard fails, and it names the
 practitioner note that resolves it.
