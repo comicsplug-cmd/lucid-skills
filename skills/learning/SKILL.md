@@ -2,7 +2,7 @@
 name: learning
 lucid: domain
 description: |
-  Learning how to learn: spaced practice, retrieval practice, elaboration, interleaving, concrete examples, dual coding, and feedback. Use when designing study, tutoring, courses, or explanations meant to be remembered. Not for: finding sources (technical-research), writing documentation (technical-documentation), or ML training (machine-learning).
+  Learning how to learn: spaced practice, retrieval practice, elaboration, interleaving, concrete examples, dual coding, and feedback. Use when designing study, tutoring, courses, or explanations meant to be remembered in a month. Not for: finding sources (technical-research), writing documentation (technical-documentation), or ML training (machine-learning).
 agent_created: true
 ---
 
