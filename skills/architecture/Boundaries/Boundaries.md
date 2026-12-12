@@ -5,13 +5,15 @@ domain: architecture
 
 # Boundaries
 
-## Principles (5)
+## Principles (6)
 
 - [Crossing](Principles/Crossing.md)
 - [Enforcement](Principles/Enforcement.md)
 - [Proof by Replacement](Principles/Proof by Replacement.md)
 - [Seam](Principles/Seam.md)
 - [Shared Writer](Principles/Shared Writer.md)
+
+- [Mirroring](Principles/Mirroring.md)
 
 ## Knowledge
 
@@ -24,6 +26,8 @@ domain: architecture
 
 - [Martin Fowler's Bliki](Knowledge/Practitioner/fowler-bliki.md)
 - [InfoQ](Knowledge/Practitioner/infoq.md)
+
+- [Wikipedia: Conway's Law](Knowledge/Practitioner/wikipedia-conway-law.md)
 
 ## Where this bends
 
