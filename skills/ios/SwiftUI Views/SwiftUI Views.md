@@ -5,14 +5,18 @@ domain: ios
 
 # SwiftUI Views
 
-## Principles (3)
+## Principles (4)
 
 - [Body Describes State](Principles/Body Describes State.md)
 - [Containers Compose](Principles/Containers Compose.md)
 - [Interactivity Signalled](Principles/Interactivity Signalled.md)
 
+- [Dynamic Type](Principles/Dynamic Type.md)
+
 ## Knowledge
 
+
+- [Apple: Human Interface Guidelines — Accessibility](Knowledge/Standards/apple-hig-accessibility.md)
 
 ### Practitioner
 

@@ -16,7 +16,7 @@ components, and each component carries principles and knowledge.
 | Component | Principles | Knowledge |
 |---|---|---|
 | [Swift](Swift/Swift.md) | 3 | 2 |
-| [SwiftUI Views](SwiftUI Views/SwiftUI Views.md) | 3 | 2 |
+| [SwiftUI Views](SwiftUI Views/SwiftUI Views.md) | 4 | 3 |
 | [State](State/State.md) | 3 | 1 |
 | [Navigation](Navigation/Navigation.md) | 3 | 2 |
 | [Lists](Lists/Lists.md) | 3 | 1 |
