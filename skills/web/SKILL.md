@@ -2,7 +2,7 @@
 name: web
 lucid: domain
 description: |
-  Browser-side implementation: rendering strategy, semantics, forms, hydration, client routing, state and data, storage, offline, performance, media, i18n, privacy, client security, accessibility, resilience. Use when building or debugging what runs in the browser. Not for: visual design decisions, server API contracts, or native mobile apps.
+  Browser-side implementation: rendering strategy, semantics, forms, hydration, client routing, state and data, storage, offline, performance, media, i18n, privacy, client security, accessibility and accessible interaction, resilience. Use when building or debugging what runs in the browser. Not for: visual design decisions, server API contracts, or native mobile apps.
 agent_created: true
 ---
 
