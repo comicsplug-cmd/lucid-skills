@@ -5,11 +5,13 @@ domain: machine-learning
 
 # Generalization and Overfitting
 
-## Principles (3)
+## Principles (4)
 
 - [Memorization Trap](Principles/Memorization Trap.md)
 - [Diverging Curves](Principles/Diverging Curves.md)
 - [Complexity Causes](Principles/Complexity Causes.md)
+
+- [No Free Lunch](Principles/No Free Lunch.md)
 
 ## Knowledge
 
@@ -21,6 +23,8 @@ domain: machine-learning
 ### Practitioner
 
 - [Stanford CS231n Lecture 3 Slides](Knowledge/Practitioner/cs231n-lecture3.md)
+
+- [Wikipedia: No Free Lunch Theorem](Knowledge/Practitioner/wikipedia-no-free-lunch.md)
 
 ## Where this bends
 

@@ -16,7 +16,7 @@ components, and each component carries principles and knowledge.
 | Component | Principles | Knowledge |
 |---|---|---|
 | [Datasets and Splits](Datasets and Splits/Datasets and Splits.md) | 3 | 2 |
-| [Generalization and Overfitting](Generalization and Overfitting/Generalization and Overfitting.md) | 3 | 2 |
+| [Generalization and Overfitting](Generalization and Overfitting/Generalization and Overfitting.md) | 4 | 3 |
 | [Evaluation Metrics](Evaluation Metrics/Evaluation Metrics.md) | 3 | 2 |
 | [Features and Data](Features and Data/Features and Data.md) | 3 | 2 |
 | [Regularization](Regularization/Regularization.md) | 4 | 3 |
