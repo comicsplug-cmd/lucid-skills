@@ -24,6 +24,8 @@ domain: marketing
 - [Reforge](Knowledge/Practitioner/reforge.md)
 - [Ehrenberg-Bass Institute](Knowledge/Practitioner/ebi.md)
 
+- [Wikipedia: Marketing Channel](Knowledge/Practitioner/wikipedia-marketing-channel.md)
+
 ## Where this bends
 
 The channel has a minimum spend or a long cycle — there is no cheap test, and the first experiment is the commitment.

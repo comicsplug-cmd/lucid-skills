@@ -15,15 +15,15 @@ components, and each component carries principles and knowledge.
 
 | Component | Principles | Knowledge |
 |---|---|---|
-| [Brand](Brand/Brand.md) | 4 | 2 |
-| [Campaign](Campaign/Campaign.md) | 4 | 2 |
-| [Channels](Channels/Channels.md) | 4 | 3 |
-| [Content Strategy](Content Strategy/Content Strategy.md) | 4 | 2 |
+| [Brand](Brand/Brand.md) | 4 | 3 |
+| [Campaign](Campaign/Campaign.md) | 4 | 3 |
+| [Channels](Channels/Channels.md) | 4 | 4 |
+| [Content Strategy](Content Strategy/Content Strategy.md) | 4 | 3 |
 | [Lifecycle Stages](Lifecycle Stages/Lifecycle Stages.md) | 4 | 3 |
-| [Messaging](Messaging/Messaging.md) | 4 | 2 |
-| [Positioning](Positioning/Positioning.md) | 4 | 1 |
-| [Pricing](Pricing/Pricing.md) | 4 | 2 |
-| [Segmentation](Segmentation/Segmentation.md) | 4 | 2 |
+| [Messaging](Messaging/Messaging.md) | 4 | 3 |
+| [Positioning](Positioning/Positioning.md) | 4 | 2 |
+| [Pricing](Pricing/Pricing.md) | 4 | 3 |
+| [Segmentation](Segmentation/Segmentation.md) | 4 | 3 |
 
 ## How to use this skill
 

@@ -23,6 +23,8 @@ domain: marketing
 - [Reforge](Knowledge/Practitioner/reforge.md)
 - [Demand Curve](Knowledge/Practitioner/demandcurve.md)
 
+- [Wikipedia: Content Strategy](Knowledge/Practitioner/wikipedia-content-strategy.md)
+
 ## Where this bends
 
 Nobody searches for the category yet — the questions live in sales calls, and a calendar built on search volume addresses demand that is not there.

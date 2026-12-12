@@ -22,6 +22,8 @@ domain: marketing
 
 - [Dunford — positioning quickstart](Knowledge/Practitioner/dunford.md)
 
+- [Wikipedia: Positioning (Marketing)](Knowledge/Practitioner/wikipedia-positioning.md)
+
 ## Where this bends
 
 There is no status quo product to beat — the alternative is a spreadsheet and a shrug, and a competitor set has to be invented.

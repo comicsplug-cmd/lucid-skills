@@ -23,6 +23,8 @@ domain: marketing
 - [Ehrenberg-Bass Institute](Knowledge/Practitioner/ebi.md)
 - [Marketing Week — 95% of B2B buyers are not in market](Knowledge/Practitioner/95-5.md)
 
+- [Wikipedia: Brand Management](Knowledge/Practitioner/wikipedia-brand-management.md)
+
 ## Where this bends
 
 The buying population is small and named — reach buys nothing that presence in the room with fifty accounts does not.
