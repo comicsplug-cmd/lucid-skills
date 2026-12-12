@@ -40,7 +40,7 @@ from pathlib import Path
 
 REPO = "comicsplug-cmd/lucid-skills"
 # Only used when the GitHub API cannot be reached. Never the normal path.
-PINNED_VERSION = "v3.8.0"
+PINNED_VERSION = "v3.8.1"
 IS_WINDOWS = platform.system() == "Windows"
 USER_AGENT = "lucid-installer/2.0"
 
@@ -269,17 +269,23 @@ def path_hint(bin_dir):
     return 'export PATH="' + str(bin_dir) + ':$PATH"   (add to your shell profile)'
 
 
-def corpus_fingerprint(root):
-    """FNV-1a over sorted relative paths + file bytes. Must match the CLI's fingerprint."""
+def corpus_fingerprint(root, only=None):
+    """FNV-1a over sorted relative paths + file bytes of owned skills. Must match the CLI's."""
     h = 0xcbf29ce484222325
-    files = sorted(pth.relative_to(root).as_posix() for pth in root.rglob("*.md"))
+    tops = only if only is not None else None
+    files = []
+    for pth in root.rglob("*.md"):
+        rel = pth.relative_to(root)
+        if tops is None or rel.parts[0] in tops:
+            files.append(rel.as_posix())
+    files = sorted(files)
     for rel in files:
         for b in rel.encode() + b"\0" + (root / rel).read_bytes() + b"\0":
             h = ((h ^ b) * 0x100000001b3) & 0xFFFFFFFFFFFFFFFF
     return format(h, "016x")
 
 
-def install_index(version, skills_root, dry_run):
+def install_index(version, skills_root, owned, dry_run):
     """Best-effort prebuilt search index from the release; older releases have none."""
     dest_dir = skills_root.parent / "index"
     if dry_run:
@@ -291,7 +297,7 @@ def install_index(version, skills_root, dry_run):
         con = sqlite3.connect(str(tmp))
         row = con.execute("SELECT value FROM meta WHERE key='fingerprint'").fetchone()
         con.close()
-        if row and row[0] == corpus_fingerprint(skills_root):
+        if row and row[0] == corpus_fingerprint(skills_root, owned):
             tmp.replace(dest_dir / "lucid.db")
             return f"prebuilt index installed ({version})"
         tmp.unlink(missing_ok=True)
@@ -349,7 +355,7 @@ def main():
         cli = install_cli(binary, binary_name, bin_dir, args.dry_run)
         retrieval_dest = skills_root.parent / "retrieval"
         retrieval_tables = install_retrieval(root / "retrieval", retrieval_dest, args.dry_run)
-        index_note = install_index(version, skills_root, args.dry_run)
+        index_note = install_index(version, skills_root, set(replaced + created), args.dry_run)
 
     prefix = "PLAN " if args.dry_run else ""
     print(prefix + "skills    " + str(len(replaced) + len(created)) +

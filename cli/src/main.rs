@@ -12,7 +12,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::exit;
 
-const VERSION: &str = "3.8.0";
+const VERSION: &str = "3.8.1";
 
 fn tier_of(domain: &str) -> Option<&'static str> {
     match domain {
@@ -737,7 +737,7 @@ DROP TABLE IF EXISTS meta;
 CREATE TABLE docs(
   id TEXT PRIMARY KEY, domain TEXT, component TEXT, kind TEXT,
   trust INTEGER DEFAULT 1, title TEXT, body TEXT, path TEXT, url TEXT,
-  priority TEXT DEFAULT ''
+  priority TEXT DEFAULT '', hash TEXT DEFAULT ''
 );
 CREATE VIRTUAL TABLE docs_fts USING fts5(
   title, body,
@@ -746,7 +746,7 @@ CREATE VIRTUAL TABLE docs_fts USING fts5(
 );
 CREATE TABLE triggers(
   id TEXT PRIMARY KEY, domain TEXT, component TEXT, kind TEXT,
-  title TEXT, body TEXT, bend TEXT, path TEXT
+  title TEXT, body TEXT, bend TEXT, path TEXT, hash TEXT DEFAULT ''
 );
 CREATE VIRTUAL TABLE triggers_fts USING fts5(
   title, body, bend,
@@ -787,7 +787,14 @@ fn db_ready(db: &Path) -> bool {
         .map(|n| n > 0).unwrap_or(false)
 }
 
-fn corpus_fingerprint(root: &Path) -> String {
+fn owned_dirs(repo: &Repo) -> std::collections::HashSet<String> {
+    let mut set: std::collections::HashSet<String> = repo.domains.keys().cloned().collect();
+    if let Some(r) = &repo.router { set.insert(r.clone()); }
+    if repo.root.join("lucid-updater").is_dir() { set.insert("lucid-updater".to_string()); }
+    set
+}
+
+fn corpus_fingerprint(root: &Path, only: Option<&std::collections::HashSet<String>>) -> String {
     fn walk(dir: &Path, base: &Path, out: &mut Vec<String>) {
         if let Ok(rd) = fs::read_dir(dir) {
             for e in rd.flatten() {
@@ -800,7 +807,15 @@ fn corpus_fingerprint(root: &Path) -> String {
         }
     }
     let mut files = Vec::new();
-    walk(root, root, &mut files);
+    match only {
+        Some(keep) => {
+            for name in keep {
+                let dir = root.join(name);
+                if dir.is_dir() { walk(&dir, root, &mut files); }
+            }
+        }
+        None => walk(root, root, &mut files),
+    }
     files.sort();
     let mut h: u64 = 0xcbf29ce484222325;
     {
@@ -814,18 +829,169 @@ fn corpus_fingerprint(root: &Path) -> String {
     format!("{:016x}", h)
 }
 
-fn db_fresh(db: &Path, root: &Path) -> bool {
+fn db_fresh(db: &Path, root: &Path, only: Option<&std::collections::HashSet<String>>) -> bool {
     if !db_ready(db) { return false; }
     let Ok(con) = Connection::open(db) else { return false };
     let stored: Option<String> = con.query_row("SELECT value FROM meta WHERE key='fingerprint'", [], |r| r.get(0)).ok();
-    match stored { Some(v) => v == corpus_fingerprint(root), None => false }
+    match stored { Some(v) => v == corpus_fingerprint(root, only), None => false }
+}
+
+
+fn doc_row_hash(parts: &[&str]) -> String {
+    let mut h: u64 = 0xcbf29ce484222325;
+    for part in parts {
+        for b in part.as_bytes() { h ^= *b as u64; h = h.wrapping_mul(0x100000001b3); }
+        h ^= 0; h = h.wrapping_mul(0x100000001b3);
+    }
+    format!("{:016x}", h)
+}
+
+#[allow(clippy::type_complexity)]
+fn try_incremental(
+    repo: &Repo, db: &Path,
+    docs: &[(String, String, String, String, i64, String, String, String, String, String)],
+    triggers: &[(String, String, String, String, String, String, String, String)],
+    sources: &BTreeMap<String, (String, String, std::collections::BTreeSet<String>, i64)>,
+    edges: &[(String, String, String)],
+    symptoms: &HashMap<(String, String), Vec<String>>,
+    symptom_path: &Option<PathBuf>,
+) -> R<Option<serde_json::Map<String, Value>>> {
+    if !db.exists() { return Ok(None); }
+    let mut con = Connection::open(db).map_err(|e| LucidError::new("db", e.to_string()))?;
+    for tbl in ["docs", "triggers"] {
+        let mut st = con.prepare(&format!("PRAGMA table_info({tbl})"))
+            .map_err(|e| LucidError::new("db", e.to_string()))?;
+        let rows = st.query_map([], |r| r.get::<_, String>(1))
+            .map_err(|e| LucidError::new("db", e.to_string()))?;
+        let cols: Vec<String> = rows.flatten().collect();
+        if !cols.iter().any(|c| c == "hash") { return Ok(None); }
+    }
+    type DocTuple = (String, String, String, String, i64, String, String, String, String, String);
+    let doc_hash = |r: &DocTuple| doc_row_hash(&[&r.0, &r.1, &r.2, &r.3, &r.4.to_string(), &r.5, &r.6, &r.7, &r.8, &r.9]);
+    type TrgTuple = (String, String, String, String, String, String, String, String);
+    let trg_hash = |r: &TrgTuple| doc_row_hash(&[&r.0, &r.1, &r.2, &r.3, &r.4, &r.5, &r.6, &r.7]);
+    let new_docs: std::collections::HashMap<String, String> =
+        docs.iter().map(|r| (r.0.clone(), doc_hash(r))).collect();
+    let new_trgs: std::collections::HashMap<String, String> =
+        triggers.iter().map(|r| (r.0.clone(), trg_hash(r))).collect();
+    let mut old_docs: std::collections::HashMap<String, (i64, String, String, String)> = Default::default();
+    {
+        let mut st = con.prepare("SELECT id, rowid, title, body, hash FROM docs")
+            .map_err(|e| LucidError::new("db", e.to_string()))?;
+        let rows = st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?,
+            r.get::<_, String>(2)?, r.get::<_, String>(3)?, r.get::<_, String>(4)?)))
+            .map_err(|e| LucidError::new("db", e.to_string()))?;
+        for row in rows.flatten() { old_docs.insert(row.0, (row.1, row.2, row.3, row.4)); }
+    }
+    let mut old_trgs: std::collections::HashMap<String, (i64, String, String, String, String)> = Default::default();
+    {
+        let mut st = con.prepare("SELECT id, rowid, title, body, bend, hash FROM triggers")
+            .map_err(|e| LucidError::new("db", e.to_string()))?;
+        let rows = st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?,
+            r.get::<_, String>(2)?, r.get::<_, String>(3)?, r.get::<_, String>(4)?, r.get::<_, String>(5)?)))
+            .map_err(|e| LucidError::new("db", e.to_string()))?;
+        for row in rows.flatten() { old_trgs.insert(row.0, (row.1, row.2, row.3, row.4, row.5)); }
+    }
+    let tx = con.transaction().map_err(|e| LucidError::new("db", e.to_string()))?;
+    tx.execute_batch(
+        "CREATE TRIGGER IF NOT EXISTS docs_ai AFTER INSERT ON docs BEGIN INSERT INTO docs_fts(rowid,title,body) VALUES(NEW.rowid,NEW.title,NEW.body); END; \
+         CREATE TRIGGER IF NOT EXISTS docs_ad AFTER DELETE ON docs BEGIN INSERT INTO docs_fts(docs_fts,rowid,title,body) VALUES('delete',OLD.rowid,OLD.title,OLD.body); END; \
+         CREATE TRIGGER IF NOT EXISTS docs_au AFTER UPDATE ON docs BEGIN INSERT INTO docs_fts(docs_fts,rowid,title,body) VALUES('delete',OLD.rowid,OLD.title,OLD.body); INSERT INTO docs_fts(rowid,title,body) VALUES(NEW.rowid,NEW.title,NEW.body); END; \
+         CREATE TRIGGER IF NOT EXISTS triggers_ai AFTER INSERT ON triggers BEGIN INSERT INTO triggers_fts(rowid,title,body,bend) VALUES(NEW.rowid,NEW.title,NEW.body,NEW.bend); END; \
+         CREATE TRIGGER IF NOT EXISTS triggers_ad AFTER DELETE ON triggers BEGIN INSERT INTO triggers_fts(triggers_fts,rowid,title,body,bend) VALUES('delete',OLD.rowid,OLD.title,OLD.body,OLD.bend); END; \
+         CREATE TRIGGER IF NOT EXISTS triggers_au AFTER UPDATE ON triggers BEGIN INSERT INTO triggers_fts(triggers_fts,rowid,title,body,bend) VALUES('delete',OLD.rowid,OLD.title,OLD.body,OLD.bend); INSERT INTO triggers_fts(rowid,title,body,bend) VALUES(NEW.rowid,NEW.title,NEW.body,NEW.bend); END;")
+        .map_err(|e| LucidError::new("db", e.to_string()))?;
+    for (id, (rowid, title, body, oh)) in &old_docs {
+        match new_docs.get(id) {
+            None => {
+                tx.execute("DELETE FROM docs WHERE id=?1", params![id]).map_err(|e| LucidError::new("db", e.to_string()))?;
+            }
+            Some(nh) if nh != oh => {
+                tx.execute("DELETE FROM docs WHERE id=?1", params![id]).map_err(|e| LucidError::new("db", e.to_string()))?;
+            }
+            _ => {}
+        }
+    }
+    for r in docs {
+        let unchanged = old_docs.get(&r.0).map(|o| o.3 == new_docs[&r.0]).unwrap_or(false);
+        if unchanged { continue; }
+        let h = doc_hash(r);
+        tx.execute("INSERT INTO docs VALUES(?,?,?,?,?,?,?,?,?,?,?)", params![
+            r.0, r.1, r.2, r.3, r.4, r.5, r.6, r.7, r.8, r.9, h])
+            .map_err(|e| LucidError::new("db", e.to_string()))?;
+        let rowid = tx.last_insert_rowid();
+    }
+    for (id, (rowid, title, body, bend, oh)) in &old_trgs {
+        match new_trgs.get(id) {
+            None => {
+                tx.execute("DELETE FROM triggers WHERE id=?1", params![id]).map_err(|e| LucidError::new("db", e.to_string()))?;
+            }
+            Some(nh) if nh != oh => {
+                tx.execute("DELETE FROM triggers WHERE id=?1", params![id]).map_err(|e| LucidError::new("db", e.to_string()))?;
+            }
+            _ => {}
+        }
+    }
+    for r in triggers {
+        let unchanged = old_trgs.get(&r.0).map(|o| o.4 == new_trgs[&r.0]).unwrap_or(false);
+        if unchanged { continue; }
+        let h = trg_hash(r);
+        tx.execute("INSERT INTO triggers VALUES(?,?,?,?,?,?,?,?,?)", params![
+            r.0, r.1, r.2, r.3, r.4, r.5, r.6, r.7, h])
+            .map_err(|e| LucidError::new("db", e.to_string()))?;
+        let rowid = tx.last_insert_rowid();
+    }
+    tx.execute("DELETE FROM sources", []).map_err(|e| LucidError::new("db", e.to_string()))?;
+    tx.execute("DELETE FROM edges", []).map_err(|e| LucidError::new("db", e.to_string()))?;
+    for (u, (title, kind, doms, uses)) in sources {
+        tx.execute("INSERT INTO sources VALUES(?,?,?,?,?)", params![
+            u, title, kind, doms.iter().cloned().collect::<Vec<_>>().join(","), uses])
+            .map_err(|e| LucidError::new("db", e.to_string()))?;
+    }
+    for e in edges {
+        tx.execute("INSERT INTO edges VALUES(?,?,?)", params![e.0, e.1, e.2])
+            .map_err(|e| LucidError::new("db", e.to_string()))?;
+    }
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs()).unwrap_or(0);
+    let meta: Vec<(String, String)> = vec![
+        ("version".into(), VERSION.into()),
+        ("built_at".into(), format!("{}", now)),
+        ("domains".into(), repo.domains.len().to_string()),
+        ("docs".into(), docs.len().to_string()),
+        ("triggers".into(), triggers.len().to_string()),
+        ("sources".into(), sources.len().to_string()),
+        ("edges".into(), edges.len().to_string()),
+        ("symptoms".into(), symptoms.values().map(|v| v.len()).sum::<usize>().to_string()),
+        ("symptom_file".into(), symptom_path.as_ref().map(|x| x.display().to_string()).unwrap_or_default()),
+        ("fingerprint".into(), corpus_fingerprint(&repo.root, Some(&owned_dirs(repo)))),
+    ];
+    tx.execute("DELETE FROM meta", []).map_err(|e| LucidError::new("db", e.to_string()))?;
+    for (k, v) in &meta {
+        tx.execute("INSERT INTO meta VALUES(?,?)", params![k, v]).map_err(|e| LucidError::new("db", e.to_string()))?;
+    }
+    let dc: i64 = tx.query_row("SELECT count(*) FROM docs", [], |r| r.get(0))
+        .map_err(|e| LucidError::new("db", e.to_string()))?;
+    let tc: i64 = tx.query_row("SELECT count(*) FROM triggers", [], |r| r.get(0))
+        .map_err(|e| LucidError::new("db", e.to_string()))?;
+    tx.execute("INSERT INTO docs_fts(docs_fts) VALUES('integrity-check')", [])
+        .map_err(|e| LucidError::new("db", e.to_string()))?;
+    tx.execute("INSERT INTO triggers_fts(triggers_fts) VALUES('integrity-check')", [])
+        .map_err(|e| LucidError::new("db", e.to_string()))?;
+    if dc != docs.len() as i64 || tc != triggers.len() as i64 {
+        return Err(LucidError::new("db", format!(
+            "incremental count mismatch docs={dc}/{} triggers={tc}/{}", docs.len(), triggers.len())));
+    }
+    tx.commit().map_err(|e| LucidError::new("db", e.to_string()))?;
+    let mut m = Map::new();
+    m.insert("db".into(), json!(db.display().to_string()));
+    m.insert("incremental".into(), json!(true));
+    for (k, v) in meta { m.insert(k, json!(v)); }
+    Ok(Some(m))
 }
 
 fn build_index(repo: &mut Repo, db: &Path) -> R<serde_json::Map<String, Value>> {
     if let Some(parent) = db.parent() { let _ = fs::create_dir_all(parent); }
-    let _ = fs::remove_file(db);
-    let mut con = Connection::open(db).map_err(|e| LucidError::new("db", e.to_string()))?;
-    con.execute_batch(SCHEMA).map_err(|e| LucidError::new("db", e.to_string()))?;
     let (symptoms, symptom_path) = load_symptoms(repo);
     // std-only fallback body for symptoms when the map misses keys by case
     let mut docs: Vec<(String, String, String, String, i64, String, String, String, String, String)> = Vec::new();
@@ -894,15 +1060,23 @@ fn build_index(repo: &mut Repo, db: &Path) -> R<serde_json::Map<String, Value>> 
             }
         }
     }
+    if let Ok(Some(m)) = try_incremental(repo, db, &docs, &triggers, &sources, &edges, &symptoms, &symptom_path) {
+        return Ok(m);
+    }
+    let _ = fs::remove_file(db);
+    let mut con = Connection::open(db).map_err(|e| LucidError::new("db", e.to_string()))?;
+    con.execute_batch(SCHEMA).map_err(|e| LucidError::new("db", e.to_string()))?;
     let tx = con.transaction().map_err(|e| LucidError::new("db", e.to_string()))?;
     for r in &docs {
-        tx.execute("INSERT INTO docs VALUES(?,?,?,?,?,?,?,?,?,?)", params![
-            r.0, r.1, r.2, r.3, r.4, r.5, r.6, r.7, r.8, r.9])
+        let h = doc_row_hash(&[&r.0, &r.1, &r.2, &r.3, &r.4.to_string(), &r.5, &r.6, &r.7, &r.8, &r.9]);
+        tx.execute("INSERT INTO docs VALUES(?,?,?,?,?,?,?,?,?,?,?)", params![
+            r.0, r.1, r.2, r.3, r.4, r.5, r.6, r.7, r.8, r.9, h])
             .map_err(|e| LucidError::new("db", e.to_string()))?;
     }
     for r in &triggers {
-        tx.execute("INSERT INTO triggers VALUES(?,?,?,?,?,?,?,?)", params![
-            r.0, r.1, r.2, r.3, r.4, r.5, r.6, r.7])
+        let h = doc_row_hash(&[&r.0, &r.1, &r.2, &r.3, &r.4, &r.5, &r.6, &r.7]);
+        tx.execute("INSERT INTO triggers VALUES(?,?,?,?,?,?,?,?,?)", params![
+            r.0, r.1, r.2, r.3, r.4, r.5, r.6, r.7, h])
             .map_err(|e| LucidError::new("db", e.to_string()))?;
     }
     tx.execute("INSERT INTO docs_fts(docs_fts) VALUES('rebuild')", []).map_err(|e| LucidError::new("db", e.to_string()))?;
@@ -928,7 +1102,7 @@ fn build_index(repo: &mut Repo, db: &Path) -> R<serde_json::Map<String, Value>> 
         ("edges".into(), edges.len().to_string()),
         ("symptoms".into(), symptoms.values().map(|v| v.len()).sum::<usize>().to_string()),
         ("symptom_file".into(), symptom_path.map(|p| p.display().to_string()).unwrap_or_default()),
-        ("fingerprint".into(), corpus_fingerprint(&repo.root)),
+        ("fingerprint".into(), corpus_fingerprint(&repo.root, Some(&owned_dirs(repo)))),
     ];
     for (k, v) in &meta {
         tx.execute("INSERT INTO meta VALUES(?,?)", params![k, v]).map_err(|e| LucidError::new("db", e.to_string()))?;
@@ -1368,7 +1542,8 @@ fn route_scan_out(repo: &mut Repo, terms: &Vec<String>) -> Vec<Value> {
 
 fn route_db(repo: &Repo, a: &Args, terms: &[String]) -> Option<Vec<Value>> {
     let db = db_of(a);
-    if !db_fresh(&db, &repo.root) { return None; }
+    let owned = owned_dirs(repo);
+    if !db_fresh(&db, &repo.root, Some(&owned)) { return None; }
     let con = Connection::open(&db).ok()?;
     let expr = terms.iter()
         .map(|t| format!("\"{}\"", t.replace('"', "\"\"")))
@@ -1556,7 +1731,7 @@ fn cmd_update_inner(repo: &mut Repo, a: &Args, installed: &str, latest: &str, wo
             Ok(con) => {
                 let stored: Option<String> = con.query_row(
                     "SELECT value FROM meta WHERE key='fingerprint'", [], |r| r.get(0)).ok();
-                stored.map(|v| v == corpus_fingerprint(&repo.root)).unwrap_or(false)
+                stored.map(|v| v == corpus_fingerprint(&repo.root, Some(&owned_dirs(repo)))).unwrap_or(false)
             }
             Err(_) => false,
         };
@@ -1640,7 +1815,8 @@ fn cmd_update(repo: &mut Repo, a: &Args) -> R<Value> {
 
 fn cmd_index(repo: &mut Repo, a: &Args) -> R<Value> {
     let db = db_of(a);
-    if !a.force && db_fresh(&db, &repo.root) {
+    let owned = owned_dirs(repo);
+    if !a.force && db_fresh(&db, &repo.root, Some(&owned)) {
         let mut m = Map::new();
         m.insert("db".into(), json!(db.display().to_string()));
         m.insert("skipped".into(), json!(true));
@@ -1908,7 +2084,8 @@ fn cmd_doctor(repo: &mut Repo, a: &Args) -> Value {
     let db = db_of(a);
     let ready = db_ready(&db);
     let mut dbinfo = json!({"path": db.display().to_string(), "ready": ready});
-    dbinfo["fresh"] = json!(ready && db_fresh(&db, &repo.root));
+    let owned = owned_dirs(repo);
+    dbinfo["fresh"] = json!(ready && db_fresh(&db, &repo.root, Some(&owned)));
     if ready {
         if let Ok(con) = Connection::open(&db) {
             let mut meta = Map::new();
