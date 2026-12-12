@@ -20,7 +20,7 @@ components, and each component carries principles and knowledge.
 | [Maintenance](Maintenance/Maintenance.md) | 4 | 2 |
 | [Reference](Reference/Reference.md) | 4 | 2 |
 | [Release Notes](Release Notes/Release Notes.md) | 4 | 4 |
-| [Structure](Structure/Structure.md) | 4 | 2 |
+| [Structure](Structure/Structure.md) | 5 | 3 |
 | [Style](Style/Style.md) | 4 | 4 |
 | [Tutorials](Tutorials/Tutorials.md) | 4 | 2 |
 

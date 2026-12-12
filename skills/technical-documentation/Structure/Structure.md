@@ -5,18 +5,22 @@ domain: technical-documentation
 
 # Structure
 
-## Principles (4)
+## Principles (5)
 
 - [Minutes](Principles/Minutes.md)
 - [Page's](Principles/Page's.md)
 - [Task](Principles/Task.md)
 - [Visible](Principles/Visible.md)
 
+- [Four Kinds](Principles/Four Kinds.md)
+
 ## Knowledge
 
 ### Standards
 
 - [Microsoft Writing Style Guide](Knowledge/Standards/ms-style.md)
+
+- [Diátaxis Framework](Knowledge/Standards/diataxis-framework.md)
 
 ### Practitioner
 
