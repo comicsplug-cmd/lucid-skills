@@ -5,11 +5,13 @@ domain: current-affairs
 
 # Verify
 
-## Principles (3)
+## Principles (4)
 
 - [Lead](Principles/Lead.md)
 - [Primary](Principles/Primary.md)
 - [Quoted](Principles/Quoted.md)
+
+- [HARKing](Principles/HARKing.md)
 
 ## Knowledge
 
@@ -21,6 +23,8 @@ domain: current-affairs
 ### Practitioner
 
 - [Retraction Watch](Knowledge/Practitioner/retraction-watch.md)
+
+- [Wikipedia: HARKing](Knowledge/Practitioner/wikipedia-harking.md)
 
 ## Where this bends
 

@@ -20,7 +20,7 @@ components, and each component carries principles and knowledge.
 | [Drift](Drift/Drift.md) | 3 | 4 |
 | [Proposal](Proposal/Proposal.md) | 3 | 3 |
 | [Sweep](Sweep/Sweep.md) | 3 | 4 |
-| [Verify](Verify/Verify.md) | 3 | 3 |
+| [Verify](Verify/Verify.md) | 4 | 4 |
 
 ## How to use this skill
 
