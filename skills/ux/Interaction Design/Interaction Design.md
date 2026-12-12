@@ -5,12 +5,15 @@ domain: ux
 
 # Interaction Design
 
-## Principles (4)
+## Principles (6)
 
 - [Because](Principles/Because.md)
 - [Clears](Principles/Clears.md)
 - [Owes](Principles/Owes.md)
 - [Preventing](Principles/Preventing.md)
+
+- [Hick's Law](Principles/Hick's Law.md)
+- [Response Time](Principles/Response Time.md)
 
 ## Knowledge
 
@@ -23,6 +26,9 @@ domain: ux
 
 - [NN/g — Ten usability heuristics](Knowledge/Practitioner/nng-heuristics.md)
 - [Baymard — cart and checkout UX research](Knowledge/Practitioner/baymard-checkout.md)
+
+- [Wikipedia: Hick's Law](Knowledge/Practitioner/wikipedia-hicks-law.md)
+- [NN/g: Response Times — 3 Important Limits](Knowledge/Practitioner/nng-response-times.md)
 
 ## Where this bends
 
