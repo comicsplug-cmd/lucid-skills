@@ -16,7 +16,7 @@ components, and each component carries principles and knowledge.
 | Component | Principles | Knowledge |
 |---|---|---|
 | [Author](Author/Author.md) | 3 | 2 |
-| [Feedback](Feedback/Feedback.md) | 3 | 2 |
+| [Feedback](Feedback/Feedback.md) | 4 | 3 |
 | [Reading](Reading/Reading.md) | 3 | 2 |
 | [Risky Changes](Risky Changes/Risky Changes.md) | 3 | 2 |
 | [Scope](Scope/Scope.md) | 3 | 2 |

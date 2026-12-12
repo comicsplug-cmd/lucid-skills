@@ -5,11 +5,13 @@ domain: code-review
 
 # Feedback
 
-## Principles (3)
+## Principles (4)
 
 - [Comment's](Principles/Comment's.md)
 - [Reason](Principles/Reason.md)
 - [Reasoning](Principles/Reasoning.md)
+
+- [Hanlon's Razor](Principles/Hanlon's Razor.md)
 
 ## Knowledge
 
@@ -21,6 +23,8 @@ domain: code-review
 
 - [How to do a code review](Knowledge/Practitioner/google-reviewer.md)
 - [Google code review process](Knowledge/Practitioner/google-review.md)
+
+- [Wikipedia: Hanlon's Razor](Knowledge/Practitioner/wikipedia-hanlons-razor.md)
 
 ## Where this bends
 
