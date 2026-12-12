@@ -14,6 +14,8 @@ domain: graphics
 ## Knowledge
 
 
+- [MDN: requestAnimationFrame()](Knowledge/Standards/mdn-requestanimationframe.md)
+
 ### Practitioner
 
 - [LearnOpenGL: Hello Window](Knowledge/Practitioner/learnopengl-hello-window.md)

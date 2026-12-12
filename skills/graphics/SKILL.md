@@ -18,7 +18,7 @@ components, and each component carries principles and knowledge.
 | [Pipeline](Pipeline/Pipeline.md) | 4 | 2 |
 | [Shaders](Shaders/Shaders.md) | 3 | 2 |
 | [Geometry](Geometry/Geometry.md) | 3 | 2 |
-| [Render Loop](Render Loop/Render Loop.md) | 3 | 1 |
+| [Render Loop](Render Loop/Render Loop.md) | 3 | 2 |
 | [Context](Context/Context.md) | 3 | 2 |
 | [Textures](Textures/Textures.md) | 4 | 3 |
 | [WebGL](WebGL/WebGL.md) | 3 | 2 |
