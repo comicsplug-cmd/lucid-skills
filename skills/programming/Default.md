@@ -23,6 +23,7 @@ The first structure that comes to mind is the average of every similar unit alre
 | [Debugging](Debugging/Debugging.md) | Random changes until the symptom moves | Reproduce, shrink, inspect state at the failure
 | [Refactoring](Refactoring/Refactoring.md) | Structure and behavior changing together, in place | Small behavior-preserving steps, working throughout
 
+| [Complexity](Complexity/Complexity.md) | Optimising constants and hoping | Growth class chosen first, constants second |
 → Follow this principle first in every component of this domain: name the default in one line, refuse it and its well-known opposite, and move toward a fact of this case, with a one-sentence reason for every consequential choice.
 
 Stated by [Programming](SKILL.md).

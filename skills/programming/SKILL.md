@@ -11,7 +11,7 @@ agent_created: true
 A domain is one aspect of the craft. It holds no answers of its own — it divides into
 components, and each component carries principles and knowledge.
 
-## Components (9)
+## Components (10)
 
 | Component | Principles | Knowledge |
 |---|---|---|
@@ -24,6 +24,8 @@ components, and each component carries principles and knowledge.
 | [Abstraction](Abstraction/Abstraction.md) | 4 | 2 |
 | [Debugging](Debugging/Debugging.md) | 4 | 2 |
 | [Refactoring](Refactoring/Refactoring.md) | 4 | 1 |
+
+| [Complexity](Complexity/Complexity.md) | 2 | 1 |
 
 ## How to use this skill
 
