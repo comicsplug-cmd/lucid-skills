@@ -19,7 +19,7 @@ components, and each component carries principles and knowledge.
 | [Arguments](Arguments/Arguments.md) | 3 | 2 |
 | [Help Text](Help Text/Help Text.md) | 3 | 2 |
 | [Output Streams](Output Streams/Output Streams.md) | 3 | 2 |
-| [Exit Codes](Exit Codes/Exit Codes.md) | 3 | 1 |
+| [Exit Codes](Exit Codes/Exit Codes.md) | 3 | 2 |
 | [Machine-Readable Output](Machine-Readable Output/Machine-Readable Output.md) | 3 | 2 |
 | [Automation](Automation/Automation.md) | 3 | 2 |
 

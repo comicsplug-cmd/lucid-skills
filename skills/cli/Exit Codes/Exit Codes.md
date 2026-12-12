@@ -14,6 +14,8 @@ domain: cli
 ## Knowledge
 
 
+- [Rust Standard Library: process::exit](Knowledge/Standards/rust-process-exit.md)
+
 ### Practitioner
 
 - [CLI Guidelines (clig.dev)](Knowledge/Practitioner/clig-guidelines.md)
