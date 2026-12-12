@@ -14,6 +14,8 @@ domain: ios
 ## Knowledge
 
 
+- [Apple: SwiftUI State](Knowledge/Standards/apple-swiftui-state.md)
+
 ### Practitioner
 
 - [Hacking with Swift: Sharing SwiftUI State with @Observable](Knowledge/Practitioner/hws-state-observable.md)

@@ -14,6 +14,8 @@ domain: ios
 ## Knowledge
 
 
+- [Apple: SwiftData ModelContainer](Knowledge/Standards/apple-swiftdata-modelcontainer.md)
+
 ### Practitioner
 
 - [Hacking with Swift: Introduction to SwiftData and SwiftUI](Knowledge/Practitioner/hws-swiftdata-intro.md)

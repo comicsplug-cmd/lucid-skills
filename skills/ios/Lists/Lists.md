@@ -14,6 +14,8 @@ domain: ios
 ## Knowledge
 
 
+- [Apple: SwiftUI List](Knowledge/Standards/apple-swiftui-list.md)
+
 ### Practitioner
 
 - [Hacking with Swift: Fix Slow List Updates in SwiftUI](Knowledge/Practitioner/hws-list-updates.md)

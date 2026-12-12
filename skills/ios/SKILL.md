@@ -17,10 +17,10 @@ components, and each component carries principles and knowledge.
 |---|---|---|
 | [Swift](Swift/Swift.md) | 3 | 2 |
 | [SwiftUI Views](SwiftUI Views/SwiftUI Views.md) | 4 | 3 |
-| [State](State/State.md) | 3 | 1 |
+| [State](State/State.md) | 3 | 2 |
 | [Navigation](Navigation/Navigation.md) | 3 | 2 |
-| [Lists](Lists/Lists.md) | 3 | 1 |
-| [Persistence](Persistence/Persistence.md) | 3 | 1 |
+| [Lists](Lists/Lists.md) | 3 | 2 |
+| [Persistence](Persistence/Persistence.md) | 3 | 2 |
 | [API Design](API Design/API Design.md) | 3 | 2 |
 
 ## How to use this skill
