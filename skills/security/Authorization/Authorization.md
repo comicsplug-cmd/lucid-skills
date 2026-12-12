@@ -5,13 +5,15 @@ domain: security
 
 # Authorization
 
-## Principles (5)
+## Principles (6)
 
 - [Absence](Principles/Absence.md)
 - [Client-side](Principles/Client-side.md)
 - [Duplicated](Principles/Duplicated.md)
 - [Per-item](Principles/Per-item.md)
 - [Route](Principles/Route.md)
+
+- [Least Privilege](Principles/Least Privilege.md)
 
 ## Knowledge
 
@@ -24,6 +26,8 @@ domain: security
 
 - [OWASP Cheat Sheet Series](Knowledge/Practitioner/owasp-cheatsheets.md)
 - [PortSwigger Web Security Academy](Knowledge/Practitioner/portswigger.md)
+
+- [Wikipedia: Principle of Least Privilege](Knowledge/Practitioner/wikipedia-least-privilege.md)
 
 ## Where this bends
 

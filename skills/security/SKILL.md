@@ -16,7 +16,7 @@ components, and each component carries principles and knowledge.
 | Component | Principles | Knowledge |
 |---|---|---|
 | [Authentication](Authentication/Authentication.md) | 5 | 3 |
-| [Authorization](Authorization/Authorization.md) | 5 | 4 |
+| [Authorization](Authorization/Authorization.md) | 6 | 5 |
 | [Cloud Identity](Cloud Identity/Cloud Identity.md) | 5 | 2 |
 | [Cryptography](Cryptography/Cryptography.md) | 6 | 4 |
 | [Dependency Risk](Dependency Risk/Dependency Risk.md) | 5 | 4 |
