@@ -5,12 +5,14 @@ domain: backend
 
 # Async Delivery
 
-## Principles (4)
+## Principles (5)
 
 - [Dead Letter](Principles/Dead Letter.md)
 - [Delivery Semantics](Principles/Delivery Semantics.md)
 - [Dual Write](Principles/Dual Write.md)
 - [Per-Key Ordering](Principles/Per-Key Ordering.md)
+
+- [Backpressure](Principles/Backpressure.md)
 
 ## Knowledge
 
@@ -21,6 +23,8 @@ domain: backend
 ### Practitioner
 
 - [Pattern: Transactional outbox](Knowledge/Practitioner/outbox.md)
+
+- [Wikipedia: Flow Control (Data)](Knowledge/Practitioner/wikipedia-flow-control.md)
 
 ## Where this bends
 
