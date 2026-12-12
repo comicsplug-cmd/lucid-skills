@@ -123,6 +123,10 @@ The bootstrap reads `WORKBUDDY_CONFIG_DIR` if set, and accepts `LUCID_VERSION`, 
 `--skills-root`, `--bin-dir`, `--force` and `--dry-run`. Restart the client afterwards so its
 skill index reloads.
 
+Already-installed CLIs can self-update with `lucid update` (add `--check` to only report): it resolves the latest release,
+refuses downgrades, verifies the prebuilt index fingerprint against the installed skills, and swaps
+the binary last. `lucid doctor` shows `db.fresh` when the index matches the corpus on disk.
+
 ## Release
 
 A tag is the only way to publish. Pushing `v*` runs `.github/workflows/release.yml`, which builds

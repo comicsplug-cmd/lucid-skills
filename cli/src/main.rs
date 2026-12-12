@@ -63,6 +63,8 @@ struct Args {
     session: Option<String>,
     out: Option<String>,
     vault: Option<String>,
+    check: bool,
+    force: bool,
     command: String,
     pos: Vec<String>,
 }
@@ -95,9 +97,11 @@ fn parse_args() -> Args {
             "--session" => a.session = Some(take(&mut i)),
             "--out" => a.out = Some(take(&mut i)),
             "--vault" => a.vault = Some(take(&mut i)),
+            "--check" => a.check = true,
+            "--force" => a.force = true,
             "--version" | "-V" => { println!("lucid {}", VERSION); exit(0); }
             "--help" | "-h" => {
-                println!("lucid {} - query and validate the Lucid domain skills\n\nCommands: domains, components, show, search, symptoms, retrieve, route, brief, index, export, validate, doctor\nFlags: --json --root <path> --db <path> --limit <n>", VERSION);
+                println!("lucid {} - query and validate the Lucid domain skills\n\nCommands: domains, components, show, search, symptoms, retrieve, route, brief, update, index, export, validate, doctor\nFlags: --json --root <path> --db <path> --limit <n>", VERSION);
                 exit(0);
             }
             _ => positional.push(t),
@@ -105,7 +109,7 @@ fn parse_args() -> Args {
         i += 1;
     }
     if positional.is_empty() {
-        println!("lucid {} - commands: domains, components, show, search, symptoms, retrieve, route, brief, index, export, validate, doctor", VERSION);
+        println!("lucid {} - commands: domains, components, show, search, symptoms, retrieve, route, brief, update, index, export, validate, doctor", VERSION);
         exit(1);
     }
     a.command = positional[0].clone();
@@ -1419,6 +1423,220 @@ fn route_db(repo: &Repo, a: &Args, terms: &[String]) -> Option<Vec<Value>> {
     Some(out)
 }
 
+
+fn parse_semver(tag: &str) -> Option<(u64, u64, u64)> {
+    let t = tag.trim().strip_prefix('v').unwrap_or(tag.trim());
+    let mut it = t.split('.');
+    Some((it.next()?.parse().ok()?, it.next()?.parse().ok()?,
+          it.next()?.split('-').next()?.parse().ok()?))
+}
+
+fn installed_version(root: &Path) -> String {
+    if let Some(parent) = root.parent() {
+        if let Ok(v) = fs::read_to_string(parent.join(".lucid-version")) {
+            let v = v.trim().to_string();
+            if !v.is_empty() { return v; }
+        }
+    }
+    VERSION.to_string()
+}
+
+fn curl_download(url: &str, dest: &Path) -> R<()> {
+    let st = std::process::Command::new("curl").args(["-fsSL", "-o"]).arg(dest).arg(url).status()
+        .map_err(|e| LucidError::new("update", format!("could not run curl ({e}); install curl or update manually via install.py (see repo README)")))?;
+    if !st.success() {
+        return Err(LucidError::new("update", format!("download failed ({st}): {url}")));
+    }
+    Ok(())
+}
+
+fn latest_tag() -> R<String> {
+    let url = env::var("LUCID_UPDATE_API_URL").unwrap_or_else(|_| "https://api.github.com/repos/comicsplug-cmd/lucid-skills/releases/latest".to_string());
+    let dest = env::temp_dir().join(format!("lucid-latest-{}.json", std::process::id()));
+    curl_download(&url, &dest)?;
+    let text = fs::read_to_string(&dest).map_err(|e| LucidError::new("io", e.to_string()))?;
+    let _ = fs::remove_file(&dest);
+    let v: Value = serde_json::from_str(&text)
+        .map_err(|e| LucidError::new("update", format!("could not parse latest-release response: {e}")))?;
+    v["tag_name"].as_str().map(|x| x.to_string())
+        .ok_or_else(|| LucidError::new("update", "latest-release response has no tag_name".into()))
+}
+
+fn update_asset() -> R<(&'static str, &'static str)> {
+    match (env::consts::OS, env::consts::ARCH) {
+        ("linux", "x86_64") => Ok(("lucid-x86_64-linux", "lucid")),
+        ("windows", "x86_64") => Ok(("lucid-x86_64-windows.exe", "lucid.exe")),
+        (os, arch) => Err(LucidError::new("update",
+            format!("no prebuilt binary for {os}/{arch}; build from source (cargo build --release), then run: lucid index"))),
+    }
+}
+
+fn copy_tree(src: &Path, dst: &Path) -> R<usize> {
+    fs::create_dir_all(dst).map_err(|e| LucidError::new("io", e.to_string()))?;
+    let mut n = 0usize;
+    for e in fs::read_dir(src).map_err(|e| LucidError::new("io", e.to_string()))? {
+        let e = e.map_err(|e| LucidError::new("io", e.to_string()))?;
+        let (sp, dp) = (e.path(), dst.join(e.file_name()));
+        if sp.is_dir() { n += copy_tree(&sp, &dp)?; }
+        else { fs::copy(&sp, &dp).map_err(|e| LucidError::new("io", e.to_string()))?; n += 1; }
+    }
+    Ok(n)
+}
+
+fn cmd_update_inner(repo: &mut Repo, a: &Args, installed: &str, latest: &str, work: &Path) -> R<Value> {
+    let (asset, _bin_name) = update_asset()?;
+    let base = env::var("LUCID_UPDATE_BASE").unwrap_or_else(|_| "https://github.com/comicsplug-cmd/lucid-skills".to_string());
+    let archive = work.join("corpus.tar.gz");
+    curl_download(&format!("{base}/archive/refs/tags/{latest}.tar.gz"), &archive)?;
+    let list_out = std::process::Command::new("tar").args(["-tzf"]).arg(&archive).output()
+        .map_err(|e| LucidError::new("update", format!("could not run tar ({e}); update manually via install.py")))?;
+    if !list_out.status.success() {
+        return Err(LucidError::new("update", "could not read release archive".into()));
+    }
+    let listing = String::from_utf8_lossy(&list_out.stdout);
+    let mut tops: std::collections::BTreeSet<String> = Default::default();
+    for line in listing.lines() {
+        let l = line.trim();
+        if l.is_empty() { continue; }
+        if l.starts_with('/') || l.split('/').any(|c| c == "..") {
+            return Err(LucidError::new("update", format!("unsafe path in release archive: {l}")));
+        }
+        tops.insert(l.split('/').next().unwrap_or("").to_string());
+    }
+    let expected_a = format!("lucid-skills-{}", latest.trim_start_matches('v'));
+    let expected_b = format!("lucid-skills-{latest}");
+    if tops.len() != 1 || !(tops.contains(&expected_a) || tops.contains(&expected_b)) {
+        return Err(LucidError::new("update", format!("archive does not match {latest}: expected top-level '{expected_a}'")));
+    }
+    let top = tops.iter().next().unwrap().clone();
+    let extract_dir = work.join("extract");
+    fs::create_dir_all(&extract_dir).map_err(|e| LucidError::new("io", e.to_string()))?;
+    let st = std::process::Command::new("tar").args(["-xzf"]).arg(&archive).arg("-C").arg(&extract_dir).status()
+        .map_err(|e| LucidError::new("update", format!("tar extraction failed to run ({e})")))?;
+    if !st.success() { return Err(LucidError::new("update", "tar extraction failed".into())); }
+    let src_root = extract_dir.join(&top);
+    let src_skills = src_root.join("skills");
+    if !src_skills.is_dir() { return Err(LucidError::new("update", "archive has no skills/ directory".into())); }
+    let staged_bin = work.join(asset);
+    curl_download(&format!("{base}/releases/download/{latest}/{asset}"), &staged_bin)?;
+
+    let mut replaced: Vec<String> = Vec::new();
+    for e in fs::read_dir(&src_skills).map_err(|e| LucidError::new("io", e.to_string()))? {
+        let e = e.map_err(|e| LucidError::new("io", e.to_string()))?;
+        if !e.path().is_dir() { continue; }
+        let name = e.file_name().to_string_lossy().to_string();
+        let target = repo.root.join(&name);
+        if target.exists() {
+            if !target.is_dir() { return Err(LucidError::new("update", format!("not a directory, refusing to replace: {}", target.display()))); }
+            fs::remove_dir_all(&target).map_err(|e| LucidError::new("io", e.to_string()))?;
+        }
+        copy_tree(&e.path(), &target)?;
+        replaced.push(name);
+    }
+    if src_root.join("retrieval").is_dir() {
+        if let Some(parent) = repo.root.parent() {
+            let rdest = parent.join("retrieval");
+            let _ = fs::create_dir_all(&rdest);
+            if let Ok(rd) = fs::read_dir(src_root.join("retrieval")) {
+                for e in rd.flatten() {
+                    if e.path().extension().map(|x| x == "tsv").unwrap_or(false) {
+                        let _ = fs::copy(e.path(), rdest.join(e.file_name()));
+                    }
+                }
+            }
+        }
+    }
+    // index: prefer the release's prebuilt DB when its fingerprint matches the new skills
+    let dbdest = db_of(a);
+    let mut index_status = "rebuilt";
+    let prebuilt = work.join("lucid-index.db");
+    let mut installed_prebuilt = false;
+    if curl_download(&format!("{base}/releases/download/{latest}/lucid-index.db"), &prebuilt).is_ok() {
+        let fp_ok = match Connection::open(&prebuilt) {
+            Ok(con) => {
+                let stored: Option<String> = con.query_row(
+                    "SELECT value FROM meta WHERE key='fingerprint'", [], |r| r.get(0)).ok();
+                stored.map(|v| v == corpus_fingerprint(&repo.root)).unwrap_or(false)
+            }
+            Err(_) => false,
+        };
+        if fp_ok {
+            if let Some(parent) = dbdest.parent() { let _ = fs::create_dir_all(parent); }
+            installed_prebuilt = fs::copy(&prebuilt, &dbdest).is_ok();
+        }
+    }
+    if installed_prebuilt {
+        index_status = "prebuilt";
+    } else {
+        let mut fresh = Repo::load(&repo.root)?;
+        build_index(&mut fresh, &dbdest)?;
+    }
+    if let Some(parent) = repo.root.parent() {
+        let _ = fs::create_dir_all(parent);
+        fs::write(parent.join(".lucid-version"), format!("{latest}\n"))
+            .map_err(|e| LucidError::new("io", e.to_string()))?;
+    }
+    // binary last: replace the running executable
+    let exe = env::current_exe().map_err(|e| LucidError::new("io", e.to_string()))?;
+    #[cfg(windows)]
+    {
+        let backup = exe.with_extension("old");
+        let _ = fs::remove_file(&backup);
+        fs::rename(&exe, &backup).map_err(|e| LucidError::new("update", format!("could not move running binary aside: {e}")))?;
+        if let Err(e) = fs::copy(&staged_bin, &exe) {
+            let _ = fs::rename(&backup, &exe);
+            return Err(LucidError::new("update", format!("could not install new binary ({e}); previous binary restored")));
+        }
+        let _ = fs::remove_file(&backup);
+    }
+    #[cfg(not(windows))]
+    {
+        let tmp_dest = exe.with_extension("new");
+        fs::copy(&staged_bin, &tmp_dest).map_err(|e| LucidError::new("io", e.to_string()))?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let _ = fs::set_permissions(&tmp_dest, fs::Permissions::from_mode(0o755));
+        }
+        fs::rename(&tmp_dest, &exe).map_err(|e| LucidError::new("update", format!("could not replace binary: {e}")))?;
+    }
+    Ok(json!({
+        "installed": installed,
+        "installed_before": installed,
+        "latest": latest,
+        "updated": true,
+        "skills_replaced": replaced,
+        "index": index_status,
+        "binary": exe.display().to_string(),
+    }))
+}
+
+fn cmd_update(repo: &mut Repo, a: &Args) -> R<Value> {
+    let installed = installed_version(&repo.root);
+    let latest = latest_tag()?;
+    let cmp = match (parse_semver(&installed), parse_semver(&latest)) {
+        (Some(i), Some(l)) => l.cmp(&i),
+        _ => std::cmp::Ordering::Equal,
+    };
+    if a.check {
+        return Ok(json!({"installed": installed, "latest": latest,
+                         "update_available": cmp == std::cmp::Ordering::Greater, "checked_only": true}));
+    }
+    if cmp == std::cmp::Ordering::Less && !a.force {
+        return Err(LucidError::new("update",
+            format!("installed {installed} is newer than latest {latest}; refusing downgrade (use --force to reinstall anyway)")));
+    }
+    if cmp == std::cmp::Ordering::Equal && !a.force {
+        return Ok(json!({"installed": installed, "latest": latest, "updated": false, "reason": "already up to date"}));
+    }
+    let work = env::temp_dir().join(format!("lucid-update-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&work);
+    fs::create_dir_all(&work).map_err(|e| LucidError::new("io", e.to_string()))?;
+    let out = cmd_update_inner(repo, a, &installed, &latest, &work);
+    let _ = fs::remove_dir_all(&work);
+    out
+}
+
 fn cmd_route(repo: &mut Repo, a: &Args, request: &str, limit: usize) -> Value {
     let terms = expand_terms(request, true);
     let mut out: Vec<Value> = match route_db(repo, a, &terms) {
@@ -1828,6 +2046,22 @@ fn human(command: &str, data: &Value) {
             }
             println!("advisory: {}", ADVISORY_NOTE);
         }
+        "update" => {
+            if data["checked_only"].as_bool().unwrap_or(false) {
+                println!("installed {} - latest {} ({})", data["installed"].as_str().unwrap_or(""),
+                    data["latest"].as_str().unwrap_or(""),
+                    if data["update_available"].as_bool().unwrap_or(false) { "update available" } else { "up to date" });
+            } else if data["updated"].as_bool().unwrap_or(false) {
+                println!("updated {} -> {}", data["installed_before"].as_str().unwrap_or(""), data["latest"].as_str().unwrap_or(""));
+                let names: Vec<String> = data["skills_replaced"].as_array().cloned().unwrap_or_default()
+                    .iter().map(|x| x.as_str().unwrap_or("").to_string()).collect();
+                println!("skills replaced ({}): {}", names.len(), names.join(", "));
+                println!("index: {}", data["index"].as_str().unwrap_or(""));
+                println!("binary: {}", data["binary"].as_str().unwrap_or(""));
+            } else {
+                println!("up to date: {} (latest {})", data["installed"].as_str().unwrap_or(""), data["latest"].as_str().unwrap_or(""));
+            }
+        }
         "validate" => {
             let c = &data["counts"];
             println!("domains {}  components {}  principles {}  knowledge {}  links {}",
@@ -1853,6 +2087,7 @@ fn run(repo: &mut Repo, a: &Args) -> R<Value> {
         "retrieve" => cmd_retrieve(repo, a.pos.first().map(|s| s.as_str()).unwrap_or("")),
         "route" => Ok(cmd_route(repo, a, &a.pos.join(" "), if a.limit == 20 { 3 } else { a.limit })),
         "brief" => Ok(cmd_brief(repo, a, &a.pos.join(" "))),
+        "update" => cmd_update(repo, a),
         "index" => {
             let m = build_index(repo, &db_of(a))?;
             Ok(Value::Object(m))
