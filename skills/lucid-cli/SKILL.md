@@ -54,6 +54,7 @@ them, at its tagged strength. The CLI repeats this on every output.
 | `lucid symptoms "<symptom>"` | failure phrasing → components by trigger sentences |
 | `lucid search "<terms>"` / `lucid retrieve <domain>/<component>#<section>` | find / fetch one section |
 | `lucid domains` / `lucid doctor` | the map / index health |
+| `lucid update [--check]` | self-update skills + index + binary from the latest release |
 
 Global flags: `--json`, `--root`, `--db`. Root defaults to
 `~/.workbuddy-ai/skills`, then `$LUCID_ROOT`.
