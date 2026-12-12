@@ -29,6 +29,7 @@ import os
 import platform
 import re
 import shutil
+import sqlite3
 import stat
 import sys
 import tarfile
@@ -268,6 +269,42 @@ def path_hint(bin_dir):
     return 'export PATH="' + str(bin_dir) + ':$PATH"   (add to your shell profile)'
 
 
+def corpus_fingerprint(root):
+    """FNV-1a over sorted relative paths + file bytes. Must match the CLI's fingerprint."""
+    h = 0xcbf29ce484222325
+    files = sorted(pth.relative_to(root).as_posix() for pth in root.rglob("*.md"))
+    for rel in files:
+        for b in rel.encode() + b"\0" + (root / rel).read_bytes() + b"\0":
+            h = ((h ^ b) * 0x100000001b3) & 0xFFFFFFFFFFFFFFFF
+    return format(h, "016x")
+
+
+def install_index(version, skills_root, dry_run):
+    """Best-effort prebuilt search index from the release; older releases have none."""
+    dest_dir = skills_root.parent / "index"
+    if dry_run:
+        return f"would try prebuilt index for {version}"
+    tmp = dest_dir / "lucid-index-download.db"
+    try:
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        download(f"https://github.com/{REPO}/releases/download/{version}/lucid-index.db", tmp)
+        con = sqlite3.connect(str(tmp))
+        row = con.execute("SELECT value FROM meta WHERE key='fingerprint'").fetchone()
+        con.close()
+        if row and row[0] == corpus_fingerprint(skills_root):
+            tmp.replace(dest_dir / "lucid.db")
+            return f"prebuilt index installed ({version})"
+        tmp.unlink(missing_ok=True)
+        return "prebuilt index stale for installed skills - run: lucid index"
+    except (Exception, SystemExit):
+        try:
+            tmp.unlink(missing_ok=True)
+        except Exception:
+            pass
+        return f"no prebuilt index for {version} - run: lucid index"
+
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Install Lucid Skills and the lucid CLI, latest release by default")
@@ -312,6 +349,7 @@ def main():
         cli = install_cli(binary, binary_name, bin_dir, args.dry_run)
         retrieval_dest = skills_root.parent / "retrieval"
         retrieval_tables = install_retrieval(root / "retrieval", retrieval_dest, args.dry_run)
+        index_note = install_index(version, skills_root, args.dry_run)
 
     prefix = "PLAN " if args.dry_run else ""
     print(prefix + "skills    " + str(len(replaced) + len(created)) +
@@ -320,6 +358,8 @@ def main():
     if retrieval_tables:
         print(prefix + "retrieval " + str(retrieval_dest) + ": " +
               ", ".join(retrieval_tables))
+    if index_note:
+        print(prefix + "index     " + index_note)
 
     if args.dry_run:
         print("dry run: nothing written")

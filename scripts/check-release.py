@@ -35,7 +35,7 @@ LEGACY = {"v3.0.0", "v3.0.1"}
 
 # Assets the installer downloads. Missing required ones break an install on that platform.
 REQUIRED = {"lucid-x86_64-linux", "lucid-x86_64-windows.exe"}
-OPTIONAL = {"lucid-x86_64-macos", "lucid-aarch64-macos", "lucid-aarch64-linux"}
+OPTIONAL = {"lucid-x86_64-macos", "lucid-aarch64-macos", "lucid-aarch64-linux", "lucid-index.db"}
 
 
 def headers():

@@ -56,6 +56,11 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+      - name: Build search index
+        run: |
+          chmod +x dist/lucid-x86_64-linux
+          dist/lucid-x86_64-linux index --root skills --db dist/lucid-index.db
+          ls -lh dist/lucid-index.db
       - name: Publish release and attach both binaries
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -63,7 +68,7 @@ jobs:
         run: |
           gh release view "$TAG" > /dev/null 2>&1 || \
             gh release create "$TAG" --title "$TAG" --notes "See CHANGELOG in the repository for this tag."
-          gh release upload "$TAG" dist/lucid-x86_64-linux dist/lucid-x86_64-windows.exe --clobber
+          gh release upload "$TAG" dist/lucid-x86_64-linux dist/lucid-x86_64-windows.exe dist/lucid-index.db --clobber
           gh release view "$TAG" --json assets --jq '.assets[].name'
       - name: Verify the pipeline is consistent
         env:
