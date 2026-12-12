@@ -2,7 +2,7 @@
 name: statistics
 lucid: domain
 description: |
-  Statistics foundations: probability, distributions, sampling, estimation and inference, regression, experiments and power, and correlation versus causation. Use when judging whether numbers support a claim, designing a test, or reading someone else's analysis. Not for: product measurement and A/B decisions (analytics), ML model evaluation (machine-learning), or arithmetic in code (programming).
+  Statistics foundations: probability, distributions, sampling, estimation and inference, regression, experiments, sample size and statistical power, and correlation versus causation. Use when judging whether numbers support a claim, designing a test, or reading someone else's analysis. Not for: product measurement and A/B decisions (analytics), ML model evaluation (machine-learning), or arithmetic in code (programming).
 agent_created: true
 ---
 

@@ -2,7 +2,7 @@
 name: machine-learning
 lucid: domain
 description: |
-  Training and evaluating classical machine learning models: dataset splits, generalization and overfitting, evaluation metrics and thresholds, features, regularization, error analysis, and deployment monitoring and drift. Use when building, training, judging, or shipping a predictive model. Not for: LLM features in products (ai-engineering), product measurement (analytics), or statistics theory (statistics).
+  Training and evaluating classical machine learning models: dataset splits, generalization, overfitting and validation loss, evaluation metrics and thresholds, features, regularization, error analysis, and deployment monitoring and drift. Use when building, training, judging, or shipping a predictive model. Not for: LLM features in products (ai-engineering), product measurement (analytics), or statistics theory (statistics).
 agent_created: true
 ---
 
