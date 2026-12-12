@@ -5,13 +5,15 @@ domain: architecture
 
 # Failure Modes
 
-## Principles (5)
+## Principles (6)
 
 - [Abort Condition](Principles/Abort Condition.md)
 - [Degradation](Principles/Degradation.md)
 - [Late Breaker](Principles/Late Breaker.md)
 - [Shared Pool](Principles/Shared Pool.md)
 - [Slow Failure](Principles/Slow Failure.md)
+
+- [Distributed Fallacies](Principles/Distributed Fallacies.md)
 
 ## Knowledge
 
@@ -22,6 +24,8 @@ domain: architecture
 ### Practitioner
 
 - [Principles of Chaos Engineering](Knowledge/Practitioner/chaos.md)
+
+- [Wikipedia: Fallacies of Distributed Computing](Knowledge/Practitioner/wikipedia-fallacies-distributed.md)
 
 ## Where this bends
 

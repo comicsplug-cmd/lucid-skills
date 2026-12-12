@@ -22,7 +22,7 @@ components, and each component carries principles and knowledge.
 | [Data Ownership](Data Ownership/Data Ownership.md) | 5 | 2 |
 | [Diagrams](Diagrams/Diagrams.md) | 5 | 2 |
 | [Evolution](Evolution/Evolution.md) | 5 | 2 |
-| [Failure Modes](Failure Modes/Failure Modes.md) | 5 | 2 |
+| [Failure Modes](Failure Modes/Failure Modes.md) | 6 | 3 |
 | [Integration Style](Integration Style/Integration Style.md) | 5 | 2 |
 | [Multi Tenancy](Multi Tenancy/Multi Tenancy.md) | 5 | 2 |
 | [Scaling](Scaling/Scaling.md) | 5 | 3 |
