@@ -17,7 +17,7 @@ components, and each component carries principles and knowledge.
 |---|---|---|
 | [Colour](Colour/Colour.md) | 5 | 4 |
 | [Colour Theory](Colour Theory/Colour Theory.md) | 6 | 5 |
-| [Components](Components/Components.md) | 5 | 5 |
+| [Components](Components/Components.md) | 6 | 7 |
 | [Data Display](Data Display/Data Display.md) | 5 | 3 |
 | [Design Systems](Design Systems/Design Systems.md) | 5 | 3 |
 | [Iconography](Iconography/Iconography.md) | 5 | 4 |
@@ -25,7 +25,7 @@ components, and each component carries principles and knowledge.
 | [Motion](Motion/Motion.md) | 5 | 2 |
 | [Spacing](Spacing/Spacing.md) | 5 | 3 |
 | [Theming](Theming/Theming.md) | 5 | 3 |
-| [Typography](Typography/Typography.md) | 5 | 3 |
+| [Typography](Typography/Typography.md) | 6 | 5 |
 | [Visual Hierarchy](Visual Hierarchy/Visual Hierarchy.md) | 5 | 4 |
 
 ## How to use this skill

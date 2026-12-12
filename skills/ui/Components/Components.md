@@ -5,13 +5,15 @@ domain: ui
 
 # Components
 
-## Principles (5)
+## Principles (6)
 
 - [Composition](Principles/Composition.md)
 - [Focus](Principles/Focus.md)
 - [Real Content](Principles/Real Content.md)
 - [Stable Layout](Principles/Stable Layout.md)
 - [States](Principles/States.md)
+
+- [Target Size](Principles/Target Size.md)
 
 ## Knowledge
 
@@ -25,6 +27,9 @@ domain: ui
 
 - [Brad Frost — Atomic Design](Knowledge/Practitioner/atomic-design.md)
 - [Smart Interface Design Patterns](Knowledge/Practitioner/smartpatterns.md)
+
+- [WCAG 2.2: Target Size (Minimum)](Knowledge/Standards/wcag-target-size-minimum.md)
+- [Wikipedia: Fitts's Law](Knowledge/Practitioner/wikipedia-fitts-law.md)
 
 ## Where this bends
 
