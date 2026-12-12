@@ -21,7 +21,7 @@ components, and each component carries principles and knowledge.
 | [Data Display](Data Display/Data Display.md) | 5 | 3 |
 | [Design Systems](Design Systems/Design Systems.md) | 5 | 3 |
 | [Iconography](Iconography/Iconography.md) | 5 | 4 |
-| [Layout](Layout/Layout.md) | 6 | 4 |
+| [Layout](Layout/Layout.md) | 8 | 6 |
 | [Motion](Motion/Motion.md) | 5 | 2 |
 | [Spacing](Spacing/Spacing.md) | 5 | 3 |
 | [Theming](Theming/Theming.md) | 5 | 3 |

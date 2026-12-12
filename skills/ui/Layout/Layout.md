@@ -5,7 +5,7 @@ domain: ui
 
 # Layout
 
-## Principles (6)
+## Principles (8)
 
 - [Breakpoints](Principles/Breakpoints.md)
 - [One Grid](Principles/One Grid.md)
@@ -15,11 +15,16 @@ domain: ui
 
 - [Gestalt Grouping](Principles/Gestalt Grouping.md)
 
+- [Chrome Budget](Principles/Chrome Budget.md)
+- [Stacking Order](Principles/Stacking Order.md)
+
 ## Knowledge
 
 ### Standards
 
 - [Material Design 3](Knowledge/Standards/material.md)
+
+- [MDN: Responsive Design](Knowledge/Standards/mdn-responsive-design.md)
 
 ### Practitioner
 
@@ -27,6 +32,8 @@ domain: ui
 - [Josh W. Comeau — Flexbox guide](Knowledge/Practitioner/josh-flexbox.md)
 
 - [Wikipedia: Gestalt Psychology](Knowledge/Practitioner/wikipedia-gestalt.md)
+
+- [NN/g: Hamburger Menus and Hidden Navigation](Knowledge/Practitioner/nng-hamburger-menus.md)
 
 ## Where this bends
 
