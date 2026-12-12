@@ -17,10 +17,10 @@ components, and each component carries principles and knowledge.
 |---|---|---|
 | [Licensing](Licensing/Licensing.md) | 3 | 3 |
 | [Contributing](Contributing/Contributing.md) | 3 | 2 |
-| [Governance](Governance/Governance.md) | 3 | 2 |
+| [Governance](Governance/Governance.md) | 4 | 3 |
 | [Releases](Releases/Releases.md) | 3 | 2 |
 | [Triage](Triage/Triage.md) | 3 | 2 |
-| [Community](Community/Community.md) | 3 | 3 |
+| [Community](Community/Community.md) | 4 | 4 |
 | [Sustainability](Sustainability/Sustainability.md) | 3 | 2 |
 
 ## How to use this skill

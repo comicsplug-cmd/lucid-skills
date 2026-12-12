@@ -5,11 +5,13 @@ domain: open-source
 
 # Community
 
-## Principles (3)
+## Principles (4)
 
 - [Health Files Present](Principles/Health Files Present.md)
 - [Standards Enforced Alike](Principles/Standards Enforced Alike.md)
 - [First Issues Marked](Principles/First Issues Marked.md)
+
+- [Price's Law](Principles/Price's Law.md)
 
 ## Knowledge
 
@@ -22,6 +24,8 @@ domain: open-source
 ### Practitioner
 
 - [Open Source Guides: Leadership and Governance](Knowledge/Practitioner/leadership-governance.md)
+
+- [Wikipedia: Price's Law](Knowledge/Practitioner/wikipedia-price-law.md)
 
 ## Where this bends
 

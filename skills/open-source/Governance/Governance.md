@@ -5,11 +5,13 @@ domain: open-source
 
 # Governance
 
-## Principles (3)
+## Principles (4)
 
 - [Formal Rules](Principles/Formal Rules.md)
 - [Roles Beyond Code](Principles/Roles Beyond Code.md)
 - [Access Earned](Principles/Access Earned.md)
+
+- [Dunbar Limit](Principles/Dunbar Limit.md)
 
 ## Knowledge
 
@@ -21,6 +23,8 @@ domain: open-source
 ### Practitioner
 
 - [Open Source Guides: Leadership and Governance](Knowledge/Practitioner/leadership-governance.md)
+
+- [Wikipedia: Dunbar's Number](Knowledge/Practitioner/wikipedia-dunbar-number.md)
 
 ## Where this bends
 
