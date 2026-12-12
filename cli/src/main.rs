@@ -1039,6 +1039,8 @@ fn cmd_components(repo: &mut Repo, name: &str) -> R<Value> {
     Ok(json!({"domain": did, "count": rows.len(), "components": rows}))
 }
 
+const ADVISORY_NOTE: &str = "Component principles are advisory guides: weigh each seriously against the case, and break one deliberately when the case demands it, with a one-sentence reason. The domain core principle (Default.md) governs above them.";
+
 fn cmd_show(repo: &mut Repo, target: &str) -> R<Value> {
     if !target.contains('/') {
         let k = normalise(target);
@@ -1051,12 +1053,15 @@ fn cmd_show(repo: &mut Repo, target: &str) -> R<Value> {
                 "domain": did,
                 "core": d.core.as_ref().map(|c| c.json()),
                 "components": d.components.iter().map(|c| c.name.clone()).collect::<Vec<_>>(),
+                "guidance": ADVISORY_NOTE,
             }));
         }
     }
     let (did, cname) = repo.resolve(target)?;
     let c = repo.domains[&did].components.iter().find(|c| c.name == cname).unwrap().clone();
-    Ok(c.json(true))
+    let mut v = c.json(true);
+    v["guidance"] = json!(ADVISORY_NOTE);
+    Ok(v)
 }
 
 fn cmd_search(repo: &mut Repo, a: &Args, query: &str) -> Value {
@@ -1105,6 +1110,7 @@ fn cmd_symptoms(repo: &mut Repo, a: &Args, query: &str) -> Value {
 
 fn principle_card(p: &Principle) -> String {
     let mut out = vec![format!("# {}", p.name), String::new(), p.statement.clone()];
+    out.push(format!("*{}*", ADVISORY_NOTE)); out.push(String::new());
     if !p.rationale.is_empty() { out.push(String::new()); out.push(p.rationale.clone()); }
     if !p.action.is_empty() { out.push(String::new()); out.push(format!("\u{2192} {}", p.action)); }
     out.push(String::new());
@@ -1145,6 +1151,7 @@ fn component_card(c: &Component, sec: &str) -> String {
         }
         "principles" | "principle" => {
             let mut out = vec![format!("# {} \u{2014} principles", c.name), String::new()];
+            out.push(format!("*{}*", ADVISORY_NOTE)); out.push(String::new());
             for p in &c.principles {
                 out.push(format!("- **{}.)** {}{}", p.name, p.statement,
                     if p.action.is_empty() { String::new() } else { format!(" \u{2192} {}", p.action) })
@@ -1277,7 +1284,7 @@ fn cmd_route(repo: &mut Repo, a: &Args, request: &str, limit: usize) -> Value {
                "core_priority": core_priority})
     }).collect();
     let mut result = json!({"request": request, "count": out.len(),
-                            "results": out, "load": load});
+                            "results": out, "load": load, "guidance": ADVISORY_NOTE});
     if let Some(session) = &a.session {
         let ranked: Vec<String> = result["load"].as_array().cloned().unwrap_or_default()
             .iter().filter_map(|r| r["domain"].as_str().map(|s| s.to_string())).collect();
@@ -1577,11 +1584,13 @@ fn human(command: &str, data: &Value) {
                 let names: Vec<String> = data["components"].as_array().cloned().unwrap_or_default()
                     .iter().map(|c| c.as_str().unwrap_or("").to_string()).collect();
                 println!("  components: {}", names.join(", "));
+                println!("  advisory: {}", ADVISORY_NOTE);
             } else {
                 let c = &data["counts"];
                 println!("{}/{}  ({} principles, {} standards, {} practitioner)",
                     data["domain"].as_str().unwrap_or(""), data["component"].as_str().unwrap_or(""),
                     c["principles"], c["standards"], c["practitioner"]);
+                println!("  advisory: {}", ADVISORY_NOTE);
                 for p in data["principles"].as_array().cloned().unwrap_or_default() {
                     println!("  - {}: {}", p["name"].as_str().unwrap_or(""), p["statement"].as_str().unwrap_or(""));
                 }
@@ -1625,6 +1634,7 @@ fn human(command: &str, data: &Value) {
                         if s["primary_changed"].as_bool().unwrap_or(false) { " (primary changed)" } else { "" });
                 }
             }
+            println!("advisory: {}", ADVISORY_NOTE);
         }
         "validate" => {
             let c = &data["counts"];
