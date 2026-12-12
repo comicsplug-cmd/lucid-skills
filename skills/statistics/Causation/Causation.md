@@ -5,11 +5,13 @@ domain: statistics
 
 # Causation
 
-## Principles (3)
+## Principles (4)
 
 - [Correlation Found by Searching](Principles/Correlation Found by Searching.md)
 - [Relationship Is Not Mechanism](Principles/Relationship Is Not Mechanism.md)
 - [False Positives Multiply](Principles/False Positives Multiply.md)
+
+- [Simpson's Paradox](Principles/Simpson's Paradox.md)
 
 ## Knowledge
 
@@ -21,6 +23,8 @@ domain: statistics
 ### Practitioner
 
 - [Statistics Done Wrong: Introduction](Knowledge/Practitioner/sdw-introduction.md)
+
+- [Wikipedia: Simpson's Paradox](Knowledge/Practitioner/wikipedia-simpson-paradox.md)
 
 ## Where this bends
 

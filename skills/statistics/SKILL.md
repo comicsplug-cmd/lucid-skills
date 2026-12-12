@@ -21,7 +21,7 @@ components, and each component carries principles and knowledge.
 | [Inference](Inference/Inference.md) | 3 | 2 |
 | [Regression](Regression/Regression.md) | 3 | 2 |
 | [Experiments](Experiments/Experiments.md) | 3 | 3 |
-| [Causation](Causation/Causation.md) | 3 | 2 |
+| [Causation](Causation/Causation.md) | 4 | 3 |
 
 ## How to use this skill
 
