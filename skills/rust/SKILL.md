@@ -15,7 +15,7 @@ components, and each component carries principles and knowledge.
 
 | Component | Principles | Knowledge |
 |---|---|---|
-| [Ownership](Ownership/Ownership.md) | 3 | 2 |
+| [Ownership](Ownership/Ownership.md) | 4 | 3 |
 | [Borrowing](Borrowing/Borrowing.md) | 3 | 2 |
 | [Lifetimes](Lifetimes/Lifetimes.md) | 3 | 2 |
 | [Traits and Generics](Traits and Generics/Traits and Generics.md) | 3 | 2 |

@@ -5,11 +5,13 @@ domain: rust
 
 # Ownership
 
-## Principles (3)
+## Principles (4)
 
 - [One Owner](Principles/One Owner.md)
 - [Immutable by Default](Principles/Immutable by Default.md)
 - [Shadowing Transforms](Principles/Shadowing Transforms.md)
+
+- [RAII](Principles/RAII.md)
 
 ## Knowledge
 
@@ -18,6 +20,8 @@ domain: rust
 
 - [The Rust Book: What Is Ownership](Knowledge/Standards/rust-ownership.md)
 - [The Rust Book: Variables and Mutability](Knowledge/Standards/rust-variables.md)
+
+- [The Rust Book: Running Code on Cleanup with the Drop Trait](Knowledge/Standards/rust-drop.md)
 
 ## Where this bends
 
