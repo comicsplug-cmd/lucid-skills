@@ -59,7 +59,7 @@ The tag sets how binding it is:
 
 ## How routing works
 
-The CLI is the router; there is no router skill. `lucid route "<request>"` ranks the
+The CLI is the router; the `lucid-cli` skill summons it and is not a domain. `lucid route "<request>"` ranks the
 domains by capability and returns the three most relevant with the component and core
 principle to load. Routing stays active for the session: pass `--session <id>` (one stable
 id per session) and the CLI remembers the working top three in its state file, reporting

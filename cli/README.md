@@ -77,7 +77,7 @@ Those are known gaps in the corpus, not packaging defects.
 `lucid route` ranks domains by scoring the request against domain ids,
 component names, descriptions and principle statements, and returns the
 three most relevant with the component and core-principle tag to load.
-It is the runtime router — there is no router skill. With `--session <id>`
+It is the runtime router — the `lucid-cli` skill (`lucid: router`) summons it and is not a domain. With `--session <id>`
 it persists the working top three (plus a trail of rank changes) in a
 state file next to the index and reports `promoted`, `demoted` and
 `primary_changed` against the previous call, so when the scope of the
