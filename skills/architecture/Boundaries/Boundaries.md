@@ -5,7 +5,7 @@ domain: architecture
 
 # Boundaries
 
-## Principles (6)
+## Principles (7)
 
 - [Crossing](Principles/Crossing.md)
 - [Enforcement](Principles/Enforcement.md)
@@ -14,6 +14,8 @@ domain: architecture
 - [Shared Writer](Principles/Shared Writer.md)
 
 - [Mirroring](Principles/Mirroring.md)
+
+- [End-to-End](Principles/End-to-End.md)
 
 ## Knowledge
 
@@ -28,6 +30,8 @@ domain: architecture
 - [InfoQ](Knowledge/Practitioner/infoq.md)
 
 - [Wikipedia: Conway's Law](Knowledge/Practitioner/wikipedia-conway-law.md)
+
+- [Wikipedia: End-to-End Principle](Knowledge/Practitioner/wikipedia-end-to-end.md)
 
 ## Where this bends
 

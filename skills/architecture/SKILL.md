@@ -16,8 +16,8 @@ components, and each component carries principles and knowledge.
 | Component | Principles | Knowledge |
 |---|---|---|
 | [ADR](ADR/ADR.md) | 5 | 2 |
-| [Boundaries](Boundaries/Boundaries.md) | 6 | 5 |
-| [Consistency Models](Consistency Models/Consistency Models.md) | 5 | 3 |
+| [Boundaries](Boundaries/Boundaries.md) | 7 | 6 |
+| [Consistency Models](Consistency Models/Consistency Models.md) | 6 | 4 |
 | [Contracts](Contracts/Contracts.md) | 5 | 3 |
 | [Data Ownership](Data Ownership/Data Ownership.md) | 5 | 2 |
 | [Diagrams](Diagrams/Diagrams.md) | 5 | 2 |
