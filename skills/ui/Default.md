@@ -14,6 +14,7 @@ The first answer that comes to mind is the average of everything already made in
 | Component | The default | The floor |
 |---|---|---|
 | [Colour](Colour/Colour.md) | One accent colour on a dark or white ground, taken from a default palette | Contrast measured per ink/surface pair; meaning never carried by hue alone |
+| [Colour Theory](Colour Theory/Colour Theory.md) | Hues picked because they look nice together, checked by eye | Scheme first; lightness structure underneath; deficiency-checked pairs |
 | [Components](Components/Components.md) | A grid of rounded cards with chips and progress bars, in the default state only | Every component in every state; working controls plain and pressable |
 | [Data Display](Data Display/Data Display.md) | A dashboard row of stat cards plus a decorative chart | Data aligned to its axis; units stated; exact values readable at a glance |
 | [Design Systems](Design Systems/Design Systems.md) | Adopt a token set and theme wholesale because the framework ships them | Tokens name meaning, not appearance; generated from one source |

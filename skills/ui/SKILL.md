@@ -11,11 +11,12 @@ agent_created: true
 A domain is one aspect of the craft. It holds no answers of its own — it divides into
 components, and each component carries principles and knowledge.
 
-## Components (11)
+## Components (12)
 
 | Component | Principles | Knowledge |
 |---|---|---|
 | [Colour](Colour/Colour.md) | 5 | 4 |
+| [Colour Theory](Colour Theory/Colour Theory.md) | 6 | 5 |
 | [Components](Components/Components.md) | 5 | 5 |
 | [Data Display](Data Display/Data Display.md) | 5 | 3 |
 | [Design Systems](Design Systems/Design Systems.md) | 5 | 3 |
