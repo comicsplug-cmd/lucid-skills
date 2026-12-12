@@ -26,8 +26,8 @@ cli/                 the lucid CLI: a Rust binary, not a script. Filesystem quer
                      markdown corpus. Downloaded from the release, or built with cargo
 ```
 
-23 domains, 238 components, 992 component principles plus 23 tagged core principles
-(1015 total), 731 knowledge notes, 249 sources. These drift as the updater runs; `lucid doctor`
+35 domains, 326 components, 1,288 component principles plus 35 tagged core principles
+(1,323 total), 926 knowledge notes, 373 sources. These drift as the updater runs; `lucid doctor`
 prints the current counts.
 
 ## The disruptor
@@ -52,7 +52,7 @@ The tag sets how binding it is:
 | Tier | Domains | What the disruptor obliges |
 |---|---|---|
 | `must-follow` | 9 | The move is required. A default answer is a defect, not a style choice. |
-| `consult` | 10 | Apply it where a choice is genuinely open; where the standard answer is correct, it passes silently. |
+| `consult` | 22 | Apply it where a choice is genuinely open; where the standard answer is correct, it passes silently. |
 | `inspiration` | 4 | Read it as the stance behind the domain, not a step to execute. |
 
 `lucid domains` prints each domain's tier in its last column.
