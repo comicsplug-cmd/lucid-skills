@@ -20,7 +20,7 @@ components, and each component carries principles and knowledge.
 | [Data Quality](Data Quality/Data Quality.md) | 5 | 3 |
 | [Event Tracking](Event Tracking/Event Tracking.md) | 5 | 3 |
 | [Experimentation](Experimentation/Experimentation.md) | 5 | 2 |
-| [Measurement Plan](Measurement Plan/Measurement Plan.md) | 5 | 2 |
+| [Measurement Plan](Measurement Plan/Measurement Plan.md) | 6 | 3 |
 | [Modelling](Modelling/Modelling.md) | 5 | 3 |
 | [Reporting](Reporting/Reporting.md) | 5 | 3 |
 

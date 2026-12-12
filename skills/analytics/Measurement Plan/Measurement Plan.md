@@ -5,13 +5,15 @@ domain: analytics
 
 # Measurement Plan
 
-## Principles (5)
+## Principles (6)
 
 - [Collected](Principles/Collected.md)
 - [Measurement](Principles/Measurement.md)
 - [Metric](Principles/Metric.md)
 - [Metric's](Principles/Metric's.md)
 - [Target](Principles/Target.md)
+
+- [Goodhart's Law](Principles/Goodhart's Law.md)
 
 ## Knowledge
 
@@ -22,6 +24,8 @@ domain: analytics
 ### Practitioner
 
 - [Avinash Kaushik — Digital Marketing & Measurement Model](Knowledge/Practitioner/kaushik-measurement.md)
+
+- [Wikipedia: Goodhart's Law](Knowledge/Practitioner/wikipedia-goodhart.md)
 
 ## Where this bends
 
