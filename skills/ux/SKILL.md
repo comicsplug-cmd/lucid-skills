@@ -16,9 +16,9 @@ components, and each component carries principles and knowledge.
 | Component | Principles | Knowledge |
 |---|---|---|
 | [Content Design](Content Design/Content Design.md) | 4 | 4 |
-| [IA](IA/IA.md) | 4 | 4 |
+| [IA](IA/IA.md) | 5 | 5 |
 | [Inclusive Design](Inclusive Design/Inclusive Design.md) | 4 | 4 |
-| [Interaction Design](Interaction Design/Interaction Design.md) | 7 | 7 |
+| [Interaction Design](Interaction Design/Interaction Design.md) | 8 | 8 |
 | [Journeys](Journeys/Journeys.md) | 6 | 5 |
 | [Metrics](Metrics/Metrics.md) | 4 | 4 |
 | [Prototyping](Prototyping/Prototyping.md) | 4 | 4 |

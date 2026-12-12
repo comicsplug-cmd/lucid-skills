@@ -5,7 +5,7 @@ domain: ux
 
 # Interaction Design
 
-## Principles (7)
+## Principles (8)
 
 - [Because](Principles/Because.md)
 - [Clears](Principles/Clears.md)
@@ -16,6 +16,8 @@ domain: ux
 - [Response Time](Principles/Response Time.md)
 
 - [Jakob's Law](Principles/Jakob's Law.md)
+
+- [Tesler's Law](Principles/Tesler's Law.md)
 
 ## Knowledge
 
@@ -33,6 +35,8 @@ domain: ux
 - [NN/g: Response Times — 3 Important Limits](Knowledge/Practitioner/nng-response-times.md)
 
 - [Laws of UX: Jakob's Law](Knowledge/Practitioner/lawsofux-jakob.md)
+
+- [Laws of UX: Tesler's Law](Knowledge/Practitioner/lawsofux-tesler.md)
 
 ## Where this bends
 

@@ -5,12 +5,14 @@ domain: ux
 
 # IA
 
-## Principles (4)
+## Principles (5)
 
 - [Before](Principles/Before.md)
 - [Card](Principles/Card.md)
 - [Chance](Principles/Chance.md)
 - [Signposts](Principles/Signposts.md)
+
+- [Mobile Navigation](Principles/Mobile Navigation.md)
 
 ## Knowledge
 
@@ -23,6 +25,8 @@ domain: ux
 
 - [NN/g — Card sorting sample size](Knowledge/Practitioner/nng-cardsort.md)
 - [NN/g — Ten usability heuristics](Knowledge/Practitioner/nng-heuristics.md)
+
+- [NN/g: Mobile Navigation Patterns](Knowledge/Practitioner/nng-mobile-navigation.md)
 
 ## Where this bends
 
