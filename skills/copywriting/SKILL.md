@@ -24,7 +24,7 @@ components, and each component carries principles and knowledge.
 | [Microcopy](Microcopy/Microcopy.md) | 4 | 3 |
 | [Naming](Naming/Naming.md) | 4 | 2 |
 | [Offer](Offer/Offer.md) | 4 | 2 |
-| [Social](Social/Social.md) | 4 | 2 |
+| [Social](Social/Social.md) | 5 | 3 |
 
 ## How to use this skill
 
