@@ -1,0 +1,27 @@
+networking/latency/count-round-trips | Count round trips before optimising anything else
+principles: RTT Is Primary, Eliminate Round Trips, Reliability Lengthens Latency | updated: 2026-12-15
+WHEN: a page or API call feels slow at a distance from the server; deciding between more servers and fewer round trips; first byte is slow but server processing time is small
+DO:
+1. Measure round-trip time to the host before optimising anything built on top of it.
+2. Break the request into DNS, connect, TLS and first-byte timings with curl.
+3. Count the required round trips in the exchange; remove those carrying no information.
+4. Reuse connections and put a cache or CDN close to users to cut RTT.
+5. When latency spikes, check loss and retransmission before adding capacity.
+CODE bash:
+```bash
+curl -sS -o /dev/null -w 'dns=%{time_namelookup}s connect=%{time_connect}s tls=%{time_appconnect}s first_byte=%{time_starttransfer}s total=%{time_total}s\n' https://example.com/
+
+# Reuse the same connection for a second transfer and compare.
+curl -sS -o /dev/null -o /dev/null -w 'transfer %{num_connects} connects, total=%{time_total}s\n' https://example.com/ https://example.com/
+```
+PITFALLS:
+- Adding servers when distance is the cost → no server upgrade repeals RTT.
+- Counting only server processing time → handshakes and round trips are paid before it starts.
+- Chatty protocols with one fact per round trip → each fact pays full latency.
+- Calling latency spikes capacity pressure while loss counters rise → retransmission is the symptom.
+VERIFY:
+- DNS, connect, TLS and first-byte timings are recorded for the slow request.
+- A round-trip count for the exchange exists and lists what each trip carries.
+- Connection reuse or a nearby cache is in place for repeat traffic.
+- Loss and retransmission counters were checked when the spike appeared.
+SRC: cloudflare-rtt, wikipedia-tcp

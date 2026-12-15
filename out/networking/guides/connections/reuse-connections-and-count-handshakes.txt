@@ -1,0 +1,50 @@
+networking/connections/reuse-connections-and-count-handshakes | Count handshakes in the latency budget and reuse connections
+principles: Connection First, Handshake Costs Latency, HTTP Over Secure Transport | updated: 2026-12-15
+WHEN: a client makes many short requests to the same host; first-byte latency is much larger than the response time suggests; sizing a latency budget for an API call or page load
+DO:
+1. Measure one request on a fresh connection and on a reused connection separately.
+2. Count TCP and TLS handshakes as round trips in the latency budget before the first byte.
+3. Reuse connections with keep-alive or a pool keyed by host and port.
+4. Verify the connection is established before blaming the payload when requests fail.
+5. Keep handshakes out of hot loops; a one-shot diagnostic call may still open a fresh one.
+CODE python:
+```python
+import http.client
+import time
+
+def timed(fn):
+    t0 = time.perf_counter()
+    out = fn()
+    return out, round((time.perf_counter() - t0) * 1000, 1)
+
+# New connection per request: DNS + TCP + TLS handshake paid every time.
+fresh = []
+for _ in range(3):
+    conn = http.client.HTTPSConnection("example.com", timeout=10)
+    _, ms = timed(lambda: conn.request("GET", "/"))
+    conn.getresponse().read()
+    conn.close()
+    fresh.append(ms)
+
+# One connection, three requests: the handshake is paid once.
+conn = http.client.HTTPSConnection("example.com", timeout=10)
+reused = []
+for _ in range(3):
+    _, ms = timed(lambda: conn.request("GET", "/"))
+    conn.getresponse().read()
+    reused.append(ms)
+conn.close()
+print("fresh connection per request (ms):", fresh)
+print("reused connection (ms):", reused)
+```
+PITFALLS:
+- A new client per request → every call pays TCP and TLS handshakes before any data moves.
+- Debugging the payload before the connection is established → arguing with a phantom.
+- Pooling without a host/port key → requests land on the wrong service or leak connections.
+- Ignoring the TLS handshake in the budget → the first request costs two round trips more than the rest.
+VERIFY:
+- Timings for fresh versus reused connections are recorded and differ by the handshake cost.
+- A connection pool or keep-alive setting is configured for repeated calls.
+- The latency budget names both handshakes explicitly.
+- Failed requests are checked at connection establishment before payload inspection.
+SRC: wikipedia-tcp, mdn-http-overview
