@@ -1,0 +1,41 @@
+open-source/sustainability/automate-the-repetition | Give repetitive maintainer chores to a bot and track maintainer load
+principles: Burnout Is a Risk, Robots for Repetition, Happiness Non-Negotiable | updated: 2026-12-15
+WHEN: maintainer time is spent on repetitive issue chores; issue queues are growing and responses are slowing; only one person can respond to incidents
+DO:
+1. List repetitive chores (stale sweeps, welcomes, label routing) and hand them to automation.
+2. Keep judgement calls — security reports, conduct cases — with people.
+3. Track maintainer load and queue age as project metrics.
+4. Reduce bus factor by distributing ownership across at least two people.
+5. Make pausing explicit: say no early and schedule deliberate breaks.
+CODE yaml:
+```yaml
+# .github/workflows/stale.yml — a robot does the sweeping; people do the judging.
+name: stale
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+permissions:
+  issues: write
+  pull-requests: write
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          days-before-stale: 60
+          days-before-close: 14
+          stale-issue-label: stale
+          close-issue-message: "Closed as stale — comment to reopen."
+```
+PITFALLS:
+- Automating judgement calls → a bot closes a security report or conduct case.
+- Ignoring queue age → burnout shows in the issue list before it shows in the maintainer.
+- Bus factor of one → the project stops without warning when one person stops.
+- Treating rest as collapse → the project pauses only when it breaks.
+VERIFY:
+- A scheduled automation handles at least one repetitive chore (e.g. stale sweep).
+- Judgement-call queues are assigned to people, not bots.
+- Queue age and maintainer load are visible on a dashboard or weekly review.
+- At least two people can perform every critical maintainer task.
+SRC: best-practices, starting-a-project

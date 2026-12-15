@@ -1,0 +1,37 @@
+open-source/community/add-health-files-and-first-issues | Add health files and mark good first issues before newcomers arrive
+principles: Health Files Present, First Issues Marked, Price's Law, Standards Enforced Alike | updated: 2026-12-15
+WHEN: opening a project to outside contributors; newcomers ask how to help or where to start; a code-of-conduct report needs handling
+DO:
+1. Add CONTRIBUTING and CODE_OF_CONDUCT files at the repository root before inviting contributors.
+2. Label small, finishable issues as good first issue and keep the label list short.
+3. Enforce the code of conduct the same way for regulars and first-timers.
+4. Protect the small core the project depends on and plan succession for it.
+5. Point newcomers at the marked issues from the README.
+CODE bash:
+```bash
+# Community health files live at the repository root (or .github/), where newcomers look first.
+mkdir -p .github
+cat > CONTRIBUTING.md <<'EOF'
+## How to contribute
+1. Open an issue before a large change.
+2. Run `make test` before opening a pull request.
+3. Keep each pull request reviewable in one sitting.
+EOF
+cat > CODE_OF_CONDUCT.md <<'EOF'
+This code applies to everyone, regulars and first-timers alike.
+Report concerns to conduct@example.org.
+EOF
+# Mark the entry point explicitly:
+gh issue list --label "good first issue" --state open
+```
+PITFALLS:
+- No health files → every newcomer guesses whether rules exist and what they are.
+- An unmarked issue pile → first-timers cannot tell what is safe to touch.
+- Enforcing the code of conduct only on newcomers → a hierarchy, not a standard.
+- Spreading maintainer load evenly on paper → the sqrt who carry it burn out unnoticed.
+VERIFY:
+- CONTRIBUTING and CODE_OF_CONDUCT exist at the repository root or .github/.
+- At least three open issues carry good first issue and are small enough for one sitting.
+- A conduct report against a regular is handled by the same process as one against a newcomer.
+- The people producing most of the output are named and have a succession plan.
+SRC: gh-health-files, gh-healthy-contributions, wikipedia-price-law

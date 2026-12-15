@@ -1,0 +1,37 @@
+open-source/triage/label-link-and-close-stale | Label by area, link duplicates to a canonical issue, and sweep stale issues
+principles: Labels Organize, Duplicates Linked, Stale Closed | updated: 2026-12-15
+WHEN: the open issue list is growing and nobody can triage it; the same bug is reported several times; old issues sit open for months with no activity
+DO:
+1. Label by area and by newcomer-welcome; keep the label set small enough to remember.
+2. Link every duplicate to the canonical issue and close the copy with a pointer.
+3. Sweep stale issues on a cadence; reopening stays one comment away.
+4. Keep a pinned label for issues deliberately retained as roadmap reminders.
+5. Review labels and stale policy as the project grows.
+CODE python:
+```python
+from collections import Counter
+
+issues = [  # (number, labels, canonical_of)
+    (101, ["bug", "area:parser"], None),
+    (102, ["bug", "area:parser"], None),
+    (103, ["question"], None),
+    (104, ["bug", "area:parser"], 101),   # duplicate of 101
+]
+labels = Counter(l for _, ls, _ in issues for l in ls)
+open_issues = [n for n, _, canon in issues if canon is None]
+dupes = {n: canon for n, _, canon in issues if canon is not None}
+print("label counts:", dict(labels))
+print("open queue :", open_issues)
+print("duplicates :", dupes, "-> linked to canonical, copies closed with a pointer")
+```
+PITFALLS:
+- An unlabelled pile → the queue is sorted only in the maintainer's head.
+- Parallel duplicate issues → discussion, votes and verification split apart.
+- Zombie issues left open → contributors learn reporting is pointless.
+- Closing stale issues with no reopen path → legitimate reports are lost.
+VERIFY:
+- Every open issue has at least an area label or an explicit 'needs triage' label.
+- Duplicates are closed with a link to the canonical issue.
+- Stale issues are swept on a schedule and can be reopened with one comment.
+- Roadmap reminders are pinned rather than left as stale open issues.
+SRC: best-practices, gh-healthy-contributions

@@ -1,0 +1,37 @@
+open-source/releases/cut-a-release-users-can-name | Cut a release with a nameable version, user-facing notes and artifacts
+principles: Names Users Can Say, Notes for Humans, Packaged for Users | updated: 2026-12-15
+WHEN: publishing a new version of a project; a user reports a bug against 'latest'; preparing release notes or a changelog
+DO:
+1. Tag a deterministic version users can name in a bug report.
+2. Write release notes for users: what is new, what broke, what to do about it.
+3. Attach notes and downloadable artifacts; a bare tag serves builders only.
+4. Keep old releases addressable by name.
+5. Check the published release page shows the tag, notes and assets.
+CODE bash:
+```bash
+# A release = tag + notes written for users + downloadable artifacts.
+git tag -a v1.4.0 -m "v1.4.0"
+git push origin v1.4.0
+gh release create v1.4.0 dist/app-1.4.0.tar.gz dist/app-1.4.0.sha256 \
+  --title "v1.4.0" --notes "$(cat <<'EOF'
+## New
+- `lucid brief --session` keeps your place across a task.
+## Fixed
+- Windows installs no longer prompt for a password.
+## Upgrade notes
+- Run `lucid install` once to refresh the skill file.
+EOF
+)"
+gh release view v1.4.0 --json tagName,assets
+```
+PITFALLS:
+- Unversioned 'latest' builds → reports cannot be reproduced tomorrow.
+- A raw commit log as release notes → users cannot translate it into action.
+- A bare git tag with no artifacts → only builders can use the release.
+- Deleting old releases → users pinned to them lose their version.
+VERIFY:
+- The release tag is a deterministic version and appears on the release page.
+- Notes describe changes for users, not commit messages.
+- Artifacts are attached and downloadable from the release.
+- Old releases remain addressable by name.
+SRC: gh-releases, best-practices
