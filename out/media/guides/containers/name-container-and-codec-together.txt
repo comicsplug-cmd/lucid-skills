@@ -1,0 +1,31 @@
+media/containers/name-container-and-codec-together | Name the container and the codecs as separate decisions
+principles: Container Is Not Codec, Playback Sequence Defined, Format Choice | updated: 2026-12-15
+WHEN: choosing an output format for a video or audio file; a file will not play on a target device or browser; changing extension to make a file compatible
+DO:
+1. Identify the container from format_name and the codecs from the streams — they are separate facts.
+2. Choose container and codec pair from the target player's supported list.
+3. Remux with -c copy when only the container needs to change.
+4. Re-encode only the stream whose codec the target cannot play.
+5. Check playback order in the container's structure when it surprises you.
+CODE bash:
+```bash
+# The extension is the container; the codec is inside it.
+ffprobe -v error -show_entries format=format_name:stream=codec_name,codec_type -of compact input.mp4
+
+# Delivery for a broad web/player audience: MP4 container, H.264 video, AAC audio.
+ffmpeg -i input.mov -c:v libx264 -c:a aac -movflags +faststart delivery.mp4
+
+# Container change only: remux, do not re-encode.
+ffmpeg -i delivery.mp4 -c copy delivery.mkv
+```
+PITFALLS:
+- Renaming .mkv to .mp4 → the container did not change and the player still fails.
+- Re-encoding everything to change container → quality loss for a remux.
+- Naming only 'MP4' → the codec inside decides whether a device can play it.
+- Blaming streams for playback order → the container defines the sequence.
+VERIFY:
+- Container and codec are both named in the format decision.
+- ffprobe of the output shows the intended format_name and codec_name.
+- A container-only change used -c copy and kept stream codecs identical.
+- The target player's supported list was checked for the pair chosen.
+SRC: ffmpeg-formats, ffmpeg-documentation

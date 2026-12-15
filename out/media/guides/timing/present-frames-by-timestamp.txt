@@ -1,0 +1,36 @@
+media/timing/present-frames-by-timestamp | Present frames by timestamp against a media clock
+principles: Timestamp in Microseconds, Timestamps Present Frames, Sampling Rate, Duration Is Display Time | updated: 2026-12-15
+WHEN: a video renderer shows frames early, late or for the wrong length; audio and video timing disagree at the presentation stage; choosing a sample rate or checking for aliasing
+DO:
+1. Carry every frame's timestamp in microseconds and its duration to the renderer.
+2. Present a frame when the media clock reaches its timestamp; hold it for its duration.
+3. Drop a frame that arrives after its presentation time rather than shifting the clock.
+4. Keep timestamps and durations distinct from decode time and arrival order.
+5. Sample at more than twice the highest frequency present, low-pass filtering before sampling.
+CODE python:
+```python
+frames = [  # (timestamp_us, duration_us, decoded_at_us)
+    (0, 40_000, 5_000),
+    (40_000, 40_000, 30_000),
+    (80_000, 40_000, 95_000),   # decoded after its presentation time
+]
+clock = 0
+for ts, dur, decoded in frames:
+    present_at = max(ts, clock)
+    if decoded > present_at:
+        print(f"ts={ts/1e6:.2f}s DROP (decoded late at {decoded/1e6:.2f}s)")
+        continue
+    print(f"ts={ts/1e6:.2f}s show until {(present_at + dur)/1e6:.2f}s")
+    clock = present_at + dur
+```
+PITFALLS:
+- Presenting in decode order → frames appear at the decoder's convenience, not the clock's.
+- Holding a late frame and shifting the clock → every later frame drifts.
+- Treating duration as decode time → frames display for the wrong lengths.
+- Sampling below twice the highest frequency without filtering → aliases fold back irreversibly.
+VERIFY:
+- Each frame is scheduled from its timestamp against one media clock.
+- Late frames are dropped or the drop is logged; the clock does not shift.
+- Duration is carried separately from decode time to the display step.
+- Sampling rate is above twice the highest frequency and a low-pass precedes sampling.
+SRC: mdn-videoframe, mdn-webcodecs, wikipedia-nyquist-shannon
