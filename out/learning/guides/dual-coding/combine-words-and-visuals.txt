@@ -1,0 +1,39 @@
+learning/dual-coding/combine-words-and-visuals | Pair every key idea with a visual in the same card
+principles: Combine Words and Visuals, Sketch to Retrieve, Find the Visuals | updated: 2026-12-15
+WHEN: designing flashcards or study notes for a process or structure; an explanation is all words and the learner keeps forgetting it; a learner is reviewing material that already contains diagrams
+DO:
+1. State the idea in one verbal sentence first.
+2. Draw or find a diagram of the same idea and place it on the card.
+3. Ask the learner to sketch the idea from memory, then check against the source.
+4. Mine existing class materials for visuals before inventing new ones.
+5. Skip the visual when the content is purely sequential or abstract.
+CODE html:
+```html
+<article class="card">
+  <section class="draw">
+    <h2>Sketch it from memory</h2>
+    <p>Draw the water cycle: evaporation, condensation, precipitation, collection.</p>
+    <svg viewBox="0 0 120 60" width="240" height="120" aria-label="water cycle sketch">
+      <circle cx="20" cy="14" r="8" fill="none" stroke="currentColor"/>
+      <path d="M20 22 v18 M20 40 l-8 -6 M20 40 l8 -6" fill="none" stroke="currentColor"/>
+      <path d="M60 14 h36 v10 h-36 z" fill="none" stroke="currentColor"/>
+      <path d="M66 34 l-4 8 M78 34 l-4 8 M90 34 l-4 8" stroke="currentColor"/>
+    </svg>
+  </section>
+  <section class="words">
+    <h2>Say it</h2>
+    <p>Evaporation rises, condenses into clouds, falls as precipitation and collects.</p>
+  </section>
+</article>
+```
+PITFALLS:
+- Words only on the card → one memory route where there could be two.
+- Decoration that is not the idea → a pretty border adds no second code.
+- Showing the labelled diagram while asking for recall → hide it until after the sketch.
+- A forced visual for a proof or legal clause → noise instead of structure.
+VERIFY:
+- Every card carries both a verbal statement and a visual of the same idea.
+- The sketch prompt appears before the labelled visual is revealed.
+- Existing material visuals were checked before new ones were drawn.
+- The visual shows structure or process, not decoration.
+SRC: ls-six-strategies-posters, wikipedia-dual-coding

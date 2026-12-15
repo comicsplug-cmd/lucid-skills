@@ -1,0 +1,38 @@
+learning/interleaving/interleave-problem-sets | Mix problem types in one session and vary their order
+principles: Switch Between Ideas, Vary the Order, Link While Switching | updated: 2026-12-15
+WHEN: building a practice set or worksheet for related topics; a learner can do each type in a block but fails when they are mixed; planning a revision session across several chapters
+DO:
+1. List the topics and how many problems each needs in the session.
+2. Shuffle them so no topic repeats twice in a row when a different one is available.
+3. Rotate the topic order between sessions so a fixed sequence does not become the cue.
+4. At each switch, say aloud what distinguishes this type from the previous one.
+5. Use blocked practice only while a procedure is first being acquired.
+CODE python:
+```python
+import random
+
+def interleave(topics: dict[str, int], seed: int = 1) -> list[str]:
+    """Mix problem types; avoid the same topic twice in a row when possible."""
+    rng = random.Random(seed)
+    pool = [t for t, n in topics.items() for _ in range(n)]
+    rng.shuffle(pool)
+    out: list[str] = []
+    while pool:
+        pick = next((t for t in pool if not out or t != out[-1]), pool[0])
+        pool.remove(pick)
+        out.append(pick)
+    return out
+
+print(" -> ".join(interleave({"derivatives": 4, "integrals": 4, "limits": 3}, seed=7)))
+```
+PITFALLS:
+- Blocked sets only → the learner learns the block order, not which method fits.
+- Interleaving before any procedure is learned → confusion, not discrimination.
+- Same order every session → order becomes a cue that the exam will not provide.
+- Switching without naming the difference → the link between types never forms.
+VERIFY:
+- The session set contains at least two topics and no long runs of one topic.
+- The order differs between two consecutive sessions.
+- The learner can name why this problem is type A and not type B.
+- Blocked practice was used only for first acquisition.
+SRC: ls-six-strategies-posters
