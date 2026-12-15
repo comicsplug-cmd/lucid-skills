@@ -1,0 +1,58 @@
+cli/machine-readable-output/json-envelope | Print one JSON envelope for --json
+principles: Stable Format on Stdout, Line Text Pipes, Decoration Opt-Out | updated: 2026-12-15
+WHEN: a CLI's output is consumed by scripts or agents; structured output is needed alongside human text; a --json flag exists or is being added
+DO:
+1. Default to plain line-based text; add --json for structured output.
+2. --json prints exactly one JSON object on stdout; progress, warnings, logs stay on stderr.
+3. Stable envelope: {"ok":true,"command":"...","data":{...}} or {"ok":false,"error":{"code":"...","message":"..."}}; errors also exit non-zero.
+4. Never mix JSON and prose on stdout; keep it one line; make pretty-printing opt-in (--pretty).
+5. Document the schema and version breaking changes (--json=v2 or a schema field).
+CODE rust:
+```rust
+use serde_json::{json, Value};
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let json_mode = args.iter().any(|a| a == "--json");
+
+    let result: Result<Value, (&str, String)> = match args.first().map(String::as_str) {
+        Some("list") => Ok(json!(["alpha", "beta"])),
+        Some(other) => Err(("unknown_command", format!("no such command: {other}"))),
+        None => Err(("usage", "usage: tool list [--json]".into())),
+    };
+
+    match result {
+        Ok(data) => {
+            if json_mode {
+                // exactly one JSON object on stdout; nothing else
+                println!("{}", json!({"ok": true, "command": "list", "data": data}));
+            } else {
+                for item in data.as_array().into_iter().flatten() {
+                    println!("{}", item.as_str().unwrap_or(""));
+                }
+            }
+        }
+        Err((code, message)) => {
+            if json_mode {
+                println!("{}", json!({"ok": false, "error": {"code": code, "message": message}}));
+            } else {
+                eprintln!("error: {message}");
+            }
+            std::process::exit(2);
+        }
+    }
+}
+```
+PITFALLS:
+- Human text mixed into --json stdout → jq fails.
+- A JSON error printed with exit 0 → scripts must parse to know it failed.
+- Pretty-printed multi-line JSON by default → harder to pipe line by line; opt in.
+- Unstable field names or shape between versions → document and version the schema.
+- Logs on stdout in JSON mode → one stray line breaks the document.
+VERIFY:
+- bin list --json | jq -e .ok returns true.
+- bin nope --json | jq -e .ok returns false and echo $? is non-zero.
+- bin list --json | jq -e .data returns the array.
+- bin list --json >out 2>err: out is exactly one line; err has no JSON.
+- bin list --json | grep -c $'\e' returns 0.
+SRC: clig

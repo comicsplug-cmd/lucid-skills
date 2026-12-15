@@ -1,0 +1,50 @@
+cli/arguments/never-prompt-in-scripts | Never let a prompt hang a script
+principles: Flags Over Prompts, Never Require a Prompt, Force Flags for Danger, Required Means Guided | updated: 2026-12-15
+WHEN: a CLI asks questions or waits for confirmation; a command must work in CI, cron, or a pipeline; a missing argument currently fails without a hint
+DO:
+1. Every value a prompt would ask for has a flag or argument; prompts are convenience only.
+2. If stdin is not a terminal, never prompt — require flags or fail with guidance.
+3. Dangerous actions: interactive → confirm (y/N) on stderr; non-interactive → require --force / --yes.
+4. Missing or invalid input: name the missing piece and the exact invocation that supplies it; exit 2.
+5. --help and --version always exist and exit 0.
+CODE rust:
+```rust
+use std::io::{self, IsTerminal, Write};
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let force = args.iter().any(|a| a == "-f" || a == "--force");
+    let interactive = io::stdin().is_terminal();
+
+    if !interactive && !force {
+        eprintln!("error: refusing to delete in a non-interactive shell.");
+        eprintln!("hint: re-run with --force to confirm.");
+        std::process::exit(2);
+    }
+
+    if interactive && !force {
+        eprint!("Delete 3 files? [y/N] ");
+        io::stderr().flush().ok();            // the prompt is conversation, not output
+        let mut answer = String::new();
+        io::stdin().read_line(&mut answer).ok();
+        if !matches!(answer.trim(), "y" | "yes") {
+            eprintln!("aborted");
+            std::process::exit(1);
+        }
+    }
+
+    println!("deleted 3 files");
+}
+```
+PITFALLS:
+- read_line without a TTY check → CI jobs hang forever.
+- Prompt text on stdout → pollutes pipes; prompts belong on stderr.
+- Confirmation only by prompt → dangerous action is unautomatable.
+- --force silently skipping safety with no message → destructive default.
+- "invalid input" with no fix → the user goes hunting.
+VERIFY:
+- printf '' | bin delete exits 2 with guidance and does not hang.
+- bin delete --force runs and exits 0.
+- bin delete on a TTY prompts on stderr; y proceeds, n aborts.
+- bin --help and bin --version both exit 0.
+SRC: clig

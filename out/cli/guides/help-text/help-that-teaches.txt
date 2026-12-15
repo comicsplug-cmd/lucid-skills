@@ -1,0 +1,65 @@
+cli/help-text/help-that-teaches | Write --help as the manual users actually read
+principles: Comprehensive Help, Examples Included, Errors Suggest Next Step | updated: 2026-12-15
+WHEN: writing or reviewing --help and usage text; error messages do not tell the user what to do next; subcommands lack their own help
+DO:
+1. Concise help: one-line description, USAGE, 1–2 EXAMPLES, key OPTIONS, EXIT CODES.
+2. Every subcommand has its own --help with a description and a working example invocation.
+3. Errors end with the fix: name the bad input, the likely correction, and the exact command to run.
+4. --version prints the version and nothing else.
+5. Help is the answer when asked (--help) → stdout, exit 0.
+CODE rust:
+```rust
+const HELP: &str = "\
+tool — list and filter records
+
+USAGE:
+  tool list [--json] [--limit N]
+  tool --help | --version
+
+EXAMPLES:
+  tool list --limit 20
+  tool list --json | jq .data
+
+OPTIONS:
+  --json       machine-readable output (one JSON object)
+  --limit N    maximum records (default 50)
+  --help       show this help
+  --version    print version
+
+EXIT CODES:
+  0 success · 1 failure · 2 usage error
+";
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match args.first().map(String::as_str) {
+        Some("--help") | Some("-h") | None => println!("{HELP}"),
+        Some("--version") => println!("tool 1.4.0"),
+        Some("list") => run_list(&args[1..]),
+        Some(other) => {
+            eprintln!("error: unknown command '{other}'. Try: tool --help");
+            std::process::exit(2);
+        }
+    }
+}
+
+fn run_list(args: &[String]) {
+    if let Some(bad) = args.iter().find(|a| a.starts_with("--") && *a != "--json" && *a != "--limit") {
+        eprintln!("error: unknown flag {bad}. Did you mean --json? Try: tool list --json");
+        std::process::exit(2);
+    }
+    println!("alpha");
+}
+```
+PITFALLS:
+- Help that only lists flags → the tool must be learned elsewhere.
+- Errors that name the problem but not the fix → user hunts through docs.
+- Missing subcommand help → the work happens in undocumented commands.
+- --version with extra prose → breaks scripts parsing it.
+- Help dumped to stderr when the user asked for it → stdout is the answer here.
+VERIFY:
+- bin --help contains USAGE, EXAMPLES, OPTIONS, EXIT CODES.
+- bin list --bogus prints a hint naming the fix on stderr and exits 2.
+- bin list --help exits 0 and shows an example.
+- bin --version is a single line.
+SRC: clig, gnu-cli-interfaces

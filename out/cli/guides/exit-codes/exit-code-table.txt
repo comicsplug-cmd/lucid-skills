@@ -1,0 +1,67 @@
+cli/exit-codes/exit-code-table | Map failure modes to a documented exit-code table
+principles: Zero Is Success, Map Failure Modes, Signals Predictable, Documented Codes | updated: 2026-12-15
+WHEN: a CLI can fail in more than one distinguishable way; scripts branch on exit status; partial success is possible
+DO:
+1. 0 = complete success only; partial work exits non-zero under its own code.
+2. Assign a small stable set of non-zero codes to the failure modes callers must distinguish: 1 general, 2 usage, 3 not found, 4 conflict.
+3. Document the map in --help under EXIT CODES (and the README).
+4. Return the code from main via std::process::ExitCode — no scattered process::exit.
+5. Signals: clean up and exit predictably (130 on SIGINT, 143 on SIGTERM by convention).
+CODE rust:
+```rust
+use std::process::ExitCode;
+
+#[derive(Debug)]
+enum CliError {
+    Other(String),     // 1
+    Usage(String),     // 2
+    NotFound(String),  // 3
+    Conflict(String),  // 4
+}
+
+impl CliError {
+    fn code(&self) -> u8 {
+        match self {
+            CliError::Other(_) => 1,
+            CliError::Usage(_) => 2,
+            CliError::NotFound(_) => 3,
+            CliError::Conflict(_) => 4,
+        }
+    }
+}
+
+fn run() -> Result<(), CliError> {
+    let path = std::env::args()
+        .nth(1)
+        .ok_or_else(|| CliError::Usage("missing <path>".into()))?;
+    let text = std::fs::read_to_string(&path)
+        .map_err(|_| CliError::NotFound(path.clone()))?;
+    if text.is_empty() {
+        return Err(CliError::Conflict(format!("{path} is empty")));
+    }
+    println!("{path}: {} bytes", text.len());
+    Ok(())
+}
+
+fn main() -> ExitCode {
+    match run() {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("error: {e:?}");
+            ExitCode::from(e.code())
+        }
+    }
+}
+```
+PITFALLS:
+- Exit 0 on partial success → automation believes the job finished.
+- One exit code for everything → callers parse stderr prose to branch.
+- process::exit() mid-function → destructors skipped, temp files left behind.
+- Undocumented codes → callers cannot branch on them.
+- Panics → exit 101 with a backtrace; map expected failures to Result and codes.
+VERIFY:
+- Each failure mode: bin; echo $? matches the documented table.
+- bin --help | grep -A6 'EXIT CODES' shows the map.
+- Ctrl-C mid-run leaves no temp files and exits with a predictable status.
+- rg 'process::exit' src: none outside main/early CLI parsing.
+SRC: clig, rust-process-exit

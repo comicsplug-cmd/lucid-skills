@@ -1,0 +1,96 @@
+ui/layout/group-related-fields | Group related fields so the form reads without borders
+principles: Proximity, Similarity, Common Region, Alignment | updated: 2026-12-15
+WHEN: form/settings with >5 fields feels like a wall; about to add cards, dividers, or section borders; NOT: single-field form, search bar, filter panel
+DO:
+1. Group by user task, not data model; headings = the group names (Profile, Notifications, Danger zone).
+2. DOM order = visual order; tab order follows DOM.
+3. One spacing scale, ratios not values: label-to-control smallest < field-to-field < group-to-group ≥ 2× field gap (4/8/48px = 1:2:12).
+4. Labels and controls on one vertical line; hints and errors directly under their control, aligned to the control edge, tied with aria-describedby.
+5. fieldset+legend only for real semantic groups (radio/checkbox set); a heading is enough otherwise.
+6. Common Region once: enclose a group only when it must be bound across distance or carries a warning (danger zone); drop inner dividers.
+7. Similarity deliberate: one style per control kind; primary action once; destructive action only in its style.
+CODE html:
+```html
+<form class="settings" aria-labelledby="settings-title">
+  <h1 id="settings-title">Settings</h1>
+
+  <section class="group" aria-labelledby="profile-heading">
+    <h2 id="profile-heading">Profile</h2>
+    <div class="field">
+      <label for="name">Display name</label>
+      <input id="name" name="name" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email"
+             aria-describedby="email-hint">
+      <p id="email-hint" class="hint">Used for sign-in only.</p>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="notify-heading">
+    <h2 id="notify-heading">Notifications</h2>
+    <div class="field field--inline">
+      <input id="digest" name="digest" type="checkbox">
+      <label for="digest">Weekly digest</label>
+    </div>
+    <div class="field field--inline">
+      <input id="product" name="product" type="checkbox">
+      <label for="product">Product updates</label>
+    </div>
+  </section>
+
+  <section class="group group--danger" aria-labelledby="danger-heading">
+    <h2 id="danger-heading">Danger zone</h2>
+    <p>Deleting your account removes every project and cannot be undone.</p>
+    <button type="button" class="btn btn--destructive">Delete account…</button>
+  </section>
+</form>
+```
+CODE css:
+```css
+.settings {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px;
+
+  display: grid;
+  gap: var(--space-12);              /* group → group: 48px */
+  max-width: 42rem;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+.group { display: grid; gap: var(--space-2); }        /* field → field: 8px */
+.group > h2 { margin: 0 0 var(--space-2); font-size: 1.125rem; }
+.field { display: grid; gap: var(--space-1); }        /* label → control: 4px */
+.field--inline { grid-template-columns: auto 1fr; align-items: center; gap: var(--space-2); }
+.field label { font-weight: 600; }
+.field input:not([type="checkbox"]) {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid; border-radius: 6px; font: inherit;
+}
+.hint { margin: 0; font-size: 0.875rem; opacity: 0.75; }
+
+/* Common Region, spent once: the danger zone is bound by enclosure and set apart by distance */
+.group--danger {
+  display: grid; gap: var(--space-4);
+  padding: var(--space-6); border: 1px solid; border-radius: 8px;
+}
+.group--danger h2 { color: #b3261e; }
+```
+PITFALLS:
+- Borders doing proximity's job → noise; fix gaps first, enclose only what needs it.
+- Inverted ratio: field gap ≥ group gap → page reads as one flat list.
+- Grouping by data model (table/API order) reads as the system's structure, not the user's task.
+- Visual order ≠ DOM order (CSS order, absolute positioning) breaks tab and screen-reader order.
+- Labels beside controls without a shared column → ragged edges, eye jumps.
+- Hint/error floating mid-gap belongs to the wrong field; keep it inside the field block.
+- Danger zone styled like every other group: it earns enclosure and distance only if it carries a warning.
+VERIFY:
+- Squint test (blur or 25% zoom): reads as 3 groups, not 20 equal fields.
+- Grayscale: groups still distinguishable without colour.
+- Measured: group gap ≥ 2× field gap; field gap ≥ 2× label-to-control gap.
+- Tab order visits fields in visual order, group by group.
+- 320px width and 200% zoom: no horizontal scroll; label stays attached to its control.
+- Screen reader: group headings announce in order; fieldset/legend only on real groups.
+- Similarity: destructive button is the only element in its style.
+- Deliberate breaks named in the summary (e.g. 'danger zone separated by proximity + enclosure').
+SRC: wikipedia-gestalt, wcag-1-3-1

@@ -1,0 +1,72 @@
+rust/errors/result-and-question-mark | Return Result and propagate with ?
+principles: Two Variants Handled, Interpretable Failures, Repairable Returns | updated: 2026-12-15
+WHEN: a function can fail for a reason the caller can act on: missing file, bad input, timeout; about to write .unwrap() or panic! in library code; errors need to be matched by callers
+DO:
+1. Return Result<T, E> for every recoverable failure; reserve panic for bugs (index out of bounds, broken invariant).
+2. Make E carry the reason: a domain error enum implementing Display + std::error::Error, or Box<dyn Error> in an application; never String alone when callers branch.
+3. Propagate with ?; convert at the boundary with From impls or map_err.
+4. Handle both variants at the call site that can repair: match, unwrap_or_else, or ?.
+5. unwrap() only where failure is provably impossible — write expect("reason") so the assumption is greppable.
+CODE rust:
+```rust
+use std::fmt;
+use std::fs;
+use std::io;
+use std::num::ParseIntError;
+
+#[derive(Debug)]
+enum ConfigError {
+    Io(io::Error),
+    Port(ParseIntError),
+    Missing(&'static str),
+}
+
+impl fmt::Display for ConfigError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            ConfigError::Io(e) => write!(f, "cannot read config: {e}"),
+            ConfigError::Port(e) => write!(f, "invalid port: {e}"),
+            ConfigError::Missing(key) => write!(f, "missing key: {key}"),
+        }
+    }
+}
+
+impl std::error::Error for ConfigError {}
+
+impl From<io::Error> for ConfigError {
+    fn from(e: io::Error) -> Self { ConfigError::Io(e) }
+}
+
+impl From<ParseIntError> for ConfigError {
+    fn from(e: ParseIntError) -> Self { ConfigError::Port(e) }
+}
+
+fn read_port(text: &str) -> Result<u16, ConfigError> {
+    let line = text
+        .lines()
+        .find(|l| l.starts_with("port="))
+        .ok_or(ConfigError::Missing("port"))?;
+    let port: u16 = line[5..].trim().parse()?;   // ParseIntError -> ConfigError via From
+    Ok(port)
+}
+
+fn main() -> Result<(), ConfigError> {
+    let text = fs::read_to_string("app.conf")?;  // io::Error -> ConfigError via From
+    let port = read_port(&text)?;
+    println!("listening on {port}");
+    Ok(())
+}
+```
+PITFALLS:
+- .unwrap() in library code → turns a caller's recoverable case into a panic.
+- Result<T, String> → callers cannot match variants; they parse prose to branch.
+- ? with a mismatched error type → add From/map_err, never .unwrap().
+- let _ = ... swallows the error → failure disappears.
+- panic! on user input → crash instead of a message.
+- main() -> () with .unwrap() → backtrace instead of a clean exit code; return Result from main.
+VERIFY:
+- cargo clippy -- -W clippy::unwrap_used -W clippy::expect_used is clean outside tests.
+- Every unwrap()/expect() is in a test or carries a comment stating the invariant.
+- cargo test covers the Err path of each public fallible function.
+- main returns Result (or maps the error to stderr + non-zero exit).
+SRC: rust-result, rust-enums
