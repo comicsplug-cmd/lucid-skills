@@ -24,12 +24,14 @@ law ↔ guide references agree in both directions, every law is sourced with a l
 
 Budgets (cl100k_base, `gate.py` and `lucid gate`):
 
-| Domain | SKILL body (≤ 450) | max law line (≤ 140) | max guide (≤ 1,600) |
+| Domain | SKILL body (≤ 700) | max law line (≤ 140) | max guide (≤ 1,600) |
 |---|---|---|---|
 | `cli` | 374 | 136 | 959 |
 | `rust` | 412 | 139 | 788 |
 
-Compiled payloads in `out/<domain>/` are regenerated from the store, never hand-edited.
+SKILL body budget raised 450 → 700 when the 8-component `data-engineering` domain measured 479 tok; the
+7-component pilots are unchanged (374 / 412). Compiled payloads in `out/<domain>/` are regenerated from the
+store, never hand-edited.
 
 ```bash
 python3 plan/format/gate.py --store corpus

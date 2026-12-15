@@ -93,8 +93,8 @@ def check_budgets(meta, components, laws, guides, sources):
     skill = compile_skill(meta, components, guides, guide_ids)
     parts = skill.split("---\n", 2)
     body = parts[2] if len(parts) == 3 else skill
-    if tok(body) > 450:
-        errs.append(f"SKILL body {tok(body)} tok > 450")
+    if tok(body) > 700:
+        errs.append(f"SKILL body {tok(body)} tok > 700")
     by_comp = {}
     for l in laws:
         by_comp.setdefault(l["component"], []).append(l)

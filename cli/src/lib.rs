@@ -11,6 +11,7 @@ pub mod update;
 use index::Index;
 use lucid_core::compile::{
     check_budgets, compile_guide, compile_laws, compile_skill, compile_source, validate,
+    BUDGET_GUIDE, BUDGET_LAW_LINE, BUDGET_SKILL_BODY,
 };
 use lucid_core::gate::{date_tuple, format_gate, gate_store};
 use lucid_core::store::{self, DomainStore};
@@ -840,16 +841,19 @@ fn cmd_compile(p: &Parsed, json_mode: bool) -> Result<i32, String> {
                 let (skill_body_tok, max_law_tok, max_law, max_guide_tok, max_guide) =
                     budget_stats(ds);
                 println!(
-                    "{:<8} PASS  {} components · {} laws · {} guides · {} sources · skill body {}/450 tok · max law {}/140 tok ({}) · max guide {}/1600 tok ({})",
+                    "{:<8} PASS  {} components · {} laws · {} guides · {} sources · skill body {}/{} tok · max law {}/{} tok ({}) · max guide {}/{} tok ({})",
                     d,
                     ds.components.len(),
                     ds.laws.len(),
                     ds.guides.len(),
                     ds.sources.len(),
                     skill_body_tok,
+                    BUDGET_SKILL_BODY,
                     max_law_tok,
+                    BUDGET_LAW_LINE,
                     max_law,
                     max_guide_tok,
+                    BUDGET_GUIDE,
                     max_guide
                 );
             }

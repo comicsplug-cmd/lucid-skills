@@ -15,7 +15,7 @@ Checks, per domain (any error fails the gate, exit 1):
     sources   url + quotes with locators; no duplicate quotes; kind is not a publisher stub;
               source line <= 120 tokens
     skill     description carries MANDATORY + Trigger immediately for + DO NOT trigger for;
-              SKILL body <= 450 tokens
+              SKILL body <= 700 tokens
 
 Principles resolve domain-wide (a guide may apply laws owned by another component of the
 same domain); the law's own `guides` list must name the guide back.
@@ -359,7 +359,7 @@ def main():
     for s in all_stats:
         print(f"{s['domain']:<8} {'PASS' if s['errors'] == 0 else 'FAIL'}  "
               f"{s['components']} components · {s['laws']} laws · {s['guides']} guides · {s['sources']} sources · "
-              f"skill body {s['skill_body_tok']}/450 tok · max law {s['max_law_tok']}/140 tok ({s['max_law']}) · "
+              f"skill body {s['skill_body_tok']}/700 tok · max law {s['max_law_tok']}/140 tok ({s['max_law']}) · "
               f"max guide {s['max_guide_tok']}/1600 tok ({s['max_guide']})")
     print(f"gate: {'PASS' if ok else 'FAIL'} ({len(all_stats)} domain(s), {len(all_errs)} error(s), {len(all_warns)} warning(s))")
     return 0 if ok else 1

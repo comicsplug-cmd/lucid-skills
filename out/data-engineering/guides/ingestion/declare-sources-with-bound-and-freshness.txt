@@ -1,0 +1,40 @@
+data-engineering/ingestion/declare-sources-with-bound-and-freshness | Declare every source with an owner, a bound and a freshness threshold
+principles: Declared Sources, Bound Declared, Freshness Visible | updated: 2026-12-15
+WHEN: connecting a new external table or API to the pipeline; a model reads a source system directly; stale data reached a dashboard unnoticed
+DO:
+1. Declare every external table or stream as a source with its owner.
+2. Classify each input as bounded or unbounded at read time and record it.
+3. Record loaded-at time per source and alert when age passes the declared threshold.
+4. Read external data only through the declaration, never mid-model.
+5. Review source declarations when ownership or upstream systems change.
+CODE python:
+```python
+from datetime import datetime, timedelta, timezone
+
+SOURCES = {
+    "orders_api": {"owner": "sales-eng", "bound": "unbounded", "max_age_minutes": 15},
+    "fx_rates": {"owner": "finance-data", "bound": "bounded", "max_age_minutes": 24 * 60},
+}
+
+def check_freshness(name, loaded_at):
+    limit = timedelta(minutes=SOURCES[name]["max_age_minutes"])
+    age = datetime.now(timezone.utc) - loaded_at
+    status = "fresh" if age <= limit else "STALE"
+    return f"{name}: loaded {age.total_seconds() / 60:.0f} min ago -> {status}"
+
+now = datetime.now(timezone.utc)
+print(check_freshness("orders_api", now - timedelta(minutes=5)))
+print(check_freshness("orders_api", now - timedelta(minutes=40)))
+print("declared:", {k: (v["owner"], v["bound"]) for k, v in SOURCES.items()})
+```
+PITFALLS:
+- Reading a source system directly in a model → lineage is hidden and breaks are a surprise.
+- Unclassified input → nobody knows when the pipeline is done or what a rerun redoes.
+- Stale data loaded silently → the failure surfaces as a wrong decision far downstream.
+- No owner on a source → nobody to call when it changes or stops.
+VERIFY:
+- Every external table appears in the source declarations with an owner.
+- Each input carries bounded or unbounded and loaded-at time.
+- A source older than its declared threshold raises an alert.
+- No model references a source table that is not declared.
+SRC: dbt-sources, beam-programming-guide

@@ -3,6 +3,7 @@
 
 use crate::compile::{
     check_budgets, compile_guide, compile_laws, compile_skill, kebab, skill_body, validate,
+    BUDGET_GUIDE, BUDGET_LAW_LINE, BUDGET_SKILL_BODY,
 };
 use crate::store::{self, DomainStore, Law};
 use crate::token::tok;
@@ -643,8 +644,8 @@ pub fn format_gate(outcome: &GateOutcome) -> String {
         out.push_str(&format!(
             "{:<8} {}  {} components · {} laws · {} guides · {} sources · skill body {}/{} tok · max law {}/{} tok ({}) · max guide {}/{} tok ({})\n",
             s.domain, status, s.components, s.laws, s.guides, s.sources,
-            s.skill_body_tok, 450, s.max_law_tok, 140, s.max_law,
-            s.max_guide_tok, 1600, s.max_guide
+            s.skill_body_tok, BUDGET_SKILL_BODY, s.max_law_tok, BUDGET_LAW_LINE, s.max_law,
+            s.max_guide_tok, BUDGET_GUIDE, s.max_guide
         ));
     }
     out.push_str(&format!(

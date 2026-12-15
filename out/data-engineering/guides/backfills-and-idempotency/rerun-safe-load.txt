@@ -1,0 +1,43 @@
+data-engineering/backfills-and-idempotency/rerun-safe-load | Make every load rerun-safe with a key and an upsert
+principles: Rerun Safe, Bounded Backfill, Processed Window | updated: 2026-12-15
+WHEN: writing a load that may be retried after a failure; a backfill or rerun produced duplicate rows; designing an incremental model
+DO:
+1. Key every load on a natural key so a rerun can merge or replace its rows.
+2. Never append blindly to a production table; use upsert or partition replace.
+3. Track the processed window per source and resume from it after failure.
+4. Scope a backfill to an explicit date range and run it in resumable chunks.
+5. Verify a second identical run leaves row counts and totals unchanged.
+CODE python:
+```python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE orders (id TEXT PRIMARY KEY, amount REAL, updated_at TEXT)")
+
+def load(rows):
+    """Rerun-safe: upsert on the natural key, never blind append."""
+    db.executemany(
+        "INSERT INTO orders (id, amount, updated_at) VALUES (?, ?, ?) "
+        "ON CONFLICT(id) DO UPDATE SET amount = excluded.amount, updated_at = excluded.updated_at",
+        rows,
+    )
+    db.commit()
+
+batch = [("o-1", 10.0, "2026-12-15"), ("o-2", 7.5, "2026-12-15")]
+load(batch)
+first = db.execute("SELECT COUNT(*), SUM(amount) FROM orders").fetchone()
+load(batch)   # the retry
+second = db.execute("SELECT COUNT(*), SUM(amount) FROM orders").fetchone()
+print("after first run:", first, "| after rerun:", second)
+```
+PITFALLS:
+- Blind append on retry → every failure doubles the rows it loaded.
+- No processed window → recovery reprocesses everything or skips unnamed data.
+- Unbounded backfill → competes with production and cannot resume halfway.
+- Upsert without a unique key → duplicates still land beside the originals.
+VERIFY:
+- Running the same load twice leaves COUNT(*) and the totals identical.
+- The processed window is stored per source and read on the next run.
+- A backfill command names its start and end dates.
+- A failed chunk can be re-run without touching earlier chunks.
+SRC: dbt-incremental

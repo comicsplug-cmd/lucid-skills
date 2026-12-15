@@ -99,7 +99,7 @@ lucid guide search "<job>"  ->  guide ids
 No headings, no tables, no bold. The `COMPONENTS` map is kept in full: law names visible for
 free are what let the model judge before any tool call. The guide index carries id + title only
 — its `[principles]` list is dropped from `SKILL.md` (it stays in the guide payload) so the body
-holds the 450-token budget with 9 guides; every law is already named in `COMPONENTS`.
+holds the budget with 9 guides (450 tokens for the 7-component pilots; the budget is 700 since the 8–17-component domains landed); every law is already named in `COMPONENTS`.
 
 ### 3.2 Laws payload — `lucid laws ui/Layout`
 
@@ -197,7 +197,7 @@ payloads inside budgets.
   fails** on a planned guide.
 - `law.src` empty → warning in the compiler (prints `-`); **gate v2 fails** (every law grounded).
 - component law names without records → one summary warning (pilot slice); gate fails.
-- **Token budgets (fail the build when exceeded):** `SKILL.md` body ≤ 450; law line ≤ 140;
+- **Token budgets (fail the build when exceeded):** `SKILL.md` body ≤ 700 (raised from 450 when domains with 8–17 components landed; the 7-component pilots measure 374 and 412); law line ≤ 140;
   guide payload ≤ 1,600; source line ≤ 120. Enforced by `compile.py` (`check_budgets`) and
   reported by `gate.py`.
 
@@ -240,5 +240,5 @@ python3 plan/format/compile.py --compare                   # prototype slice vs 
    that makes the law stick) or drop to `law | do | break`?
 2. **Component→law map in `SKILL.md`** costs ~180 tokens — keep full (recommended: the model sees
    every law name for free) or trim to component names only and let `lucid laws` fetch?
-3. **Token budgets** — accept `SKILL.md` body ≤ 450, law line ≤ 140, guide ≤ 1,600?
+3. **Token budgets** — accept `SKILL.md` body ≤ 700, law line ≤ 140, guide ≤ 1,600?
 4. **Store keys** — long keys kept (short keys measured only −5% bytes).

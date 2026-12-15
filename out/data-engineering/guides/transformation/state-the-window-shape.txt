@@ -1,0 +1,38 @@
+data-engineering/transformation/state-the-window-shape | Write transformations as models and name every window's partition and order
+principles: Models as Queries, Lineage by Reference, Window Shape | updated: 2026-12-15
+WHEN: writing a SQL model with an aggregate or window function; a metric total differs depending on who runs the query; transformations live in scripts or notebooks
+DO:
+1. Write each transformation as a named model selecting from its inputs by reference.
+2. State the window of every aggregate: whole table, partition, or running frame.
+3. Name the partition and ordering of every window calculation.
+4. Ban writes hidden in jobs around the model; the model is the transformation.
+5. Check that the same model produces the same result when re-run on the same inputs.
+CODE python:
+```python
+rows = [  # (customer, day, amount)
+    ("c1", "2026-12-13", 10.0), ("c1", "2026-12-14", 5.0), ("c1", "2026-12-15", 7.0),
+    ("c2", "2026-12-14", 20.0), ("c2", "2026-12-15", 30.0),
+]
+
+def running_total(rows):
+    """Window: partition by customer, order by day, frame = all rows up to the current one."""
+    out, running = [], {}
+    for customer, day, amount in sorted(rows, key=lambda r: (r[0], r[1])):
+        running[customer] = running.get(customer, 0.0) + amount
+        out.append((customer, day, amount, running[customer]))
+    return out
+
+for customer, day, amount, total in running_total(rows):
+    print(f"{customer} {day} amount={amount:5.1f} running_total={total:5.1f}")
+```
+PITFALLS:
+- An unstated window → total, subtotal and running sum are indistinguishable in review.
+- Logic hidden in a job script → cannot be reviewed, tested or re-run.
+- Copied table-name strings → break silently when an object moves.
+- A running aggregate without an order → results depend on storage order.
+VERIFY:
+- Each transformation exists as a named model referring to its inputs by reference.
+- Every window function names its partition, order and frame (or the whole-table intent).
+- No writes happen outside the model that claims to produce the output.
+- Re-running the model on the same inputs yields identical rows.
+SRC: dbt-models, mode-window-functions

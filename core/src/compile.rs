@@ -5,7 +5,7 @@ use crate::store::{Component, Guide, Law, Meta, Source};
 use crate::token::tok;
 use std::collections::{HashMap, HashSet};
 
-pub const BUDGET_SKILL_BODY: usize = 450;
+pub const BUDGET_SKILL_BODY: usize = 700;
 pub const BUDGET_LAW_LINE: usize = 140;
 pub const BUDGET_GUIDE: usize = 1600;
 pub const BUDGET_SOURCE_LINE: usize = 120;

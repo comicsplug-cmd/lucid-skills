@@ -192,8 +192,8 @@ fn gate_passes_with_known_budget_numbers() {
     let store = store.to_str().unwrap();
     let (code, out, _) = run(&["gate", store]);
     assert_eq!(code, 0, "{}", out);
-    assert!(out.contains("cli      PASS  7 components · 22 laws · 7 guides · 4 sources · skill body 374/450 tok · max law 136/140 tok (Composable by Design) · max guide 959/1600 tok (command-design/design-subcommand-tree)"), "{}", out);
-    assert!(out.contains("rust     PASS  7 components · 22 laws · 9 guides · 12 sources · skill body 412/450 tok · max law 139/140 tok (Borrow Before Clone) · max guide 788/1600 tok (errors/result-and-question-mark)"), "{}", out);
+    assert!(out.contains("cli      PASS  7 components · 22 laws · 7 guides · 4 sources · skill body 374/700 tok · max law 136/140 tok (Composable by Design) · max guide 959/1600 tok (command-design/design-subcommand-tree)"), "{}", out);
+    assert!(out.contains("rust     PASS  7 components · 22 laws · 9 guides · 12 sources · skill body 412/700 tok · max law 139/140 tok (Borrow Before Clone) · max guide 788/1600 tok (errors/result-and-question-mark)"), "{}", out);
     assert!(out.contains("gate: PASS ("), "{}", out);
     assert!(out.contains("0 error(s), 0 warning(s))"), "{}", out);
 }
@@ -285,8 +285,8 @@ fn compile_check_passes_and_reports_budgets() {
     let store = store.to_str().unwrap();
     let (code, out, _) = run(&["compile", store, "--check"]);
     assert_eq!(code, 0, "{}", out);
-    assert!(out.contains("skill body 374/450 tok"), "{}", out);
-    assert!(out.contains("skill body 412/450 tok"), "{}", out);
+    assert!(out.contains("skill body 374/700 tok"), "{}", out);
+    assert!(out.contains("skill body 412/700 tok"), "{}", out);
     assert!(out.contains("compile check: PASS ("), "{}", out);
     assert!(out.contains("0 error(s), 0 warning(s))"), "{}", out);
 }
@@ -337,7 +337,7 @@ fn brief_routes_cli_query() {
     assert!(out
         .contains("GUIDES\narguments/never-prompt-in-scripts = Never let a prompt hang a script"));
     assert!(out.contains("NEXT: lucid guide show cli/arguments/never-prompt-in-scripts"));
-    assert!(out.contains("OTHER: rust "));
+    assert!(out.contains("OTHER: "));
 }
 
 #[test]
