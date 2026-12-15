@@ -274,22 +274,34 @@ guides' `when` phrases), `show` (→ `domain`), `components`, `validate` (→ `g
 ## 6. Rust workspace layout
 
 ```
-cli/                      crate `lucid`, #![forbid(unsafe_code)]
-├── build.rs              corpus JSONL → gate → compile → OUT_DIR/corpus.bin
+Cargo.toml                workspace: core + cli, shared version 4.0.0
+core/                     crate `lucid-core`, #![forbid(unsafe_code)] — no I/O beyond store files
 └── src/
-    ├── main.rs           arg dispatch, --json envelope
-    ├── store.rs          JSONL → typed records (serde)
-    ├── compile.rs        payloads + token budgets (FORMAT.md)
-    ├── gate.rs           validation rules (FORMAT.md §6)
+    ├── store.rs          JSONL -> typed records (serde)
+    ├── token.rs          cl100k_base token counting (tiktoken-rs) for the budgets
+    ├── compile.rs        payloads + reference validation + token budgets (FORMAT.md)
+    ├── gate.rs           validation rules (FORMAT.md §6), fail-closed
+    └── pack.rs           corpus blob: routing meta + deflated payloads, sha256-sealed
+cli/                      crate `lucid`, #![forbid(unsafe_code)]
+├── build.rs              corpus JSONL -> gate -> compile -> OUT_DIR/corpus.bin (fails the build)
+├── harnesses.json        harness table (data): env override, config dir, probe
+├── templates/lucid/SKILL.md          umbrella skill (written by `lucid install`)
+├── templates/lucid-updater/SKILL.md  dev-only updater skill (`--with-updater`)
+└── src/
+    ├── main.rs           arg dispatch entry
+    ├── lib.rs            CLI surface, commands, --json envelope, exit codes
+    ├── embed.rs          corpus.bin accessors + corpus hash
     ├── index.rs          tokenizer + BM25 + synonym expansion
     ├── route.rs          brief / route / session state
-    ├── install.rs        target table, skill write, legacy cleanup
-    ├── update.rs         release fetch, sha256 verify, atomic swap
-    └── embed.rs          corpus.bin accessors
+    ├── install.rs        target table, skill write, legacy cleanup, doctor
+    └── update.rs         release fetch, sha256 verify, atomic swap, release-audit
 ```
 
-CI: `cargo build --release` (per target) → `lucid gate corpus` → `lucid compile corpus --check`
-(budgets) → `cargo clippy -D warnings` → `cargo tree` purity check → `lucid release-audit`.
+CI: `cargo fmt --check` → `cargo clippy --all-targets --locked -- -D warnings` → `cargo test
+--locked` → `cargo build --release --locked` → `cargo tree` purity check (no `*-sys` crates) →
+`lucid gate corpus` → `lucid compile corpus --check` → compiled payloads diffed against `out/`
+→ `lucid release-audit` (non-blocking until v4.0.0 is published). Workflow:
+`.forgejo/workflows/ci.yml`.
 
 ---
 
@@ -327,3 +339,62 @@ CI: `cargo build --release` (per target) → `lucid gate corpus` → `lucid comp
 5. **Install targets** — workbuddy + claude + codex confirmed rows, plus **system scan** (§4.2)
    that detects which harnesses exist before installing; cursor/gemini rows added to
    `harnesses.json` once their skill dirs are confirmed. ✅
+
+---
+
+## 10. Implementation notes (Rust binary built)
+
+- **Two crates, not one.** `build.rs` cannot depend on its own crate's library, so the store,
+  compiler, gate and packer live in `lucid-core` (`core/`); `cli/` is the binary and depends on
+  `lucid-core` both as a normal and as a build dependency. Both crates are
+  `#![forbid(unsafe_code)]`.
+- **Blob format** (`core/src/pack.rs`): `LUCID4\0\x01` (8 B) + sha256(body) (32 B) + u32-LE
+  routing-meta length + routing-meta JSON (uncompressed: domains, guides, synonyms) + raw-deflate
+  of the payloads JSON (`skill`, `laws`, `guides`, `sources` per domain). `unpack` verifies the
+  hash and fails closed. `lucid --version` prints the first 12 hex chars of the hash.
+- **Budgets in Rust** use `tiktoken-rs` (`cl100k_base`, `encode_ordinary`), matching
+  `compile.py`'s token counts exactly; `lucid gate` / `lucid compile --check` print the same
+  numbers as `gate.py` (374/412 body tokens etc.), asserted by tests.
+- **Parity with the Python reference** is tested: `gate` output (human and `--json`), broken-store
+  error text, and `compile --out` byte-for-byte against `out/`. `compile --check` keeps the same
+  split as `compile.py` vs `gate.py`: it checks references + budgets; law-text and src-resolution
+  rules are gate rules.
+- **Router calibration (pilot: cli + rust).** τ = 5.0 (override `LUCID_TAU`). Probe set used:
+  in-domain (≥ 5.1): `my cli hangs waiting for confirmation in CI` 25.1 · `design a subcommand
+  tree for my tool` 25.6 · `threads for parallel work` 18.2 · `borrow checker complains about
+  two mutable borrows` 17.8 · `exit code for failed command` 10.7 · `stdout stderr` 9.6 ·
+  `exit code` 9.5 · `unwrap vs question mark` 8.1 · `borrow` 7.9 · `how do I avoid cloning when
+  borrowing` 7.1 · `command line flags` 5.9 · `clap flags` 5.1. Off-domain (≤ 4.4, all rejected):
+  `add a dark mode toggle` 4.4 · `the user login form is broken` 4.4 · `git rebase conflict`
+  3.9 · `fix the memory leak in my server` 3.9 · `write a cover letter` 2.7 · `make the settings
+  form less of a wall` 0. Re-run this set after every wave and adjust τ + `corpus/synonyms.jsonl`.
+- **Synonyms** (`corpus/synonyms.jsonl`, data only): one JSON object per line,
+  `{"from": "hang|hangs|stuck", "to": "prompt wait confirmation"}` (arrays are accepted too).
+  Each hit adds the canonical terms to the query at weight 0.7.
+- **Stopwords** include light verbs/fillers (`make`, `get`, `want`, `need`, `please`, …) so a
+  task phrased as "make the X less of a Y" is scored on its nouns.
+- **`lucid src`** prints the first `[quote, locator]` line by default to hold the ≤ 120-token
+  payload budget; `--all` prints every quote line of the work (each line is already ≤ 120 tok
+  by the gate). `--json` includes the total line count.
+- **`lucid next <store>`** ranks domains by guide coverage (components with ≥ 1 guide), then
+  law coverage, then name; reports stale guides (`updated` older than 30 days). Output is the
+  updater queue; `--json` for machines.
+- **`lucid install`** never creates a config dir for an undetected harness: `--dir` /
+  `--target` are explicit, otherwise only roots with a fired signal (env override, config dir,
+  PATH probe) are touched. Legacy ownership is the frontmatter marker (`lucid: domain`,
+  `lucid: router`, `lucid: updater`); `lucid-updater` survives only with `--with-updater`.
+  Legacy `index/lucid.db` and `retrieval/` under the config dir (root/..) are removed.
+- **`lucid update`** talks to `https://api.github.com/repos/comicsplug-cmd/lucid-skills`
+  (`LUCID_UPDATE_API` overrides the base for tests). Asset names follow §1. Unix swaps by
+  rename; Windows stages `<exe>.new` and spawns a hidden `cmd /C timeout & move /Y` helper so
+  the running exe can be replaced after exit. Checksum mismatch aborts before any swap.
+- **`lucid release-audit`** checks: latest resolves; latest tag is the highest semver among
+  published releases; latest carries the 5 binaries + `SHA256SUMS`; every published release has
+  assets except the legacy allowlist `v3.0.0`, `v3.0.1`; asset sizes are non-zero; the binary
+  version is not ahead of the latest release. Today it fails against the v3 releases (expected);
+  CI runs it with `continue-on-error: true` until v4.0.0 is published.
+- **Dependencies actually resolved**: `serde`, `serde_json`, `sha2`, `flate2` (miniz_oxide
+  backend), `tiktoken-rs`, `ureq` 3.2 + `rustls` + `ring`. `cargo tree` shows no `*-sys` crates;
+  `ring` is the one allowed non-Rust backend (§9 decision 4).
+- **Not built yet**: release binaries + `SHA256SUMS` upload, `install.sh` / `install.ps1`
+  bootstrap scripts, installed-copy refresh, pilot eval.
