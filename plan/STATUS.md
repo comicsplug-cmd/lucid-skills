@@ -12,7 +12,7 @@ Where the plan stands. Update this file whenever a wave or gate state changes.
 | Reference gate v2 (fail-closed store validation) | `plan/format/gate.py` | green on all 13 domains |
 | Rust crate `lucid-core` (store, compiler, gate v2, corpus packer) | `core/` | gate + compile byte-identical to Python; 7 unit tests |
 | Rust binary `lucid` (embedded corpus, BM25 router, install, update, dev cmds) | `cli/` | 23 integration tests; clippy `-D warnings` clean |
-| Router synonym table + τ = 5.0 | `corpus/synonyms.jsonl`, `cli/src/route.rs` | calibrated on the pilot only — recalibrate after this wave |
+| Router synonym table + τ = 9.0 | `corpus/synonyms.jsonl`, `cli/src/route.rs`, `plan/tools/route_probes.py` | recalibrated on 13 domains: 48 in-domain probes 10.9–62.9, 6 off-domain ≤ 6.8, battery green |
 | Umbrella skill + updater templates, CI workflow, README | `cli/templates/`, `.forgejo/workflows/ci.yml`, `README.md` | done |
 | v3 → v4 converter + content files | `plan/tools/convert/` | 11 Wave 1 domains converted with it; web evidence vendored in `evidence/web/` |
 
@@ -32,9 +32,9 @@ Where the plan stands. Update this file whenever a wave or gate state changes.
 | `open-source` | 7 | 23 | 7 | 11 | 422 |
 | `ios` | 7 | 23 | 7 | 11 | 446 |
 | `programming` | 10 | 39 | 10 | 19 | 620 |
-| `web` | 17 | 69 | 17 | 60 | 681 |
+| `web` | 17 | 69 | 17 | 61 | 681 |
 
-Totals: 105 components · 357 laws · 107 guides · 181 sources. Every domain passes both gates with
+Totals: 105 components · 357 laws · 107 guides · 182 sources. Every domain passes both gates with
 0 errors / 0 warnings; every guide payload ≤ 860 tok; every law line ≤ 140 tok.
 
 SKILL body budget raised 450 → 700 when the 8-component `data-engineering` domain measured 479 tok; the
@@ -63,7 +63,3 @@ cargo run --release -- next corpus
 3. **Delivery — release publishing**: tag `v4.0.0`, build the five target binaries + `SHA256SUMS`,
    attach to a release on `comicsplug-cmd/lucid-skills`, flip the CI release-audit step to
    blocking, write `install.sh` / `install.ps1`, refresh the installed copy.
-4. **Router recalibration**: τ = 5.0 and `corpus/synonyms.jsonl` are calibrated for the
-   two-domain pilot; with 10 domains in the corpus re-run the probe set (`plan/DELIVERY.md` §10)
-   and adjust. The `brief` tests still pass, but `OTHER:` now lists data-engineering and
-   machine-learning above rust for the CLI probe.

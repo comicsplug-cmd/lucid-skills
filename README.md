@@ -81,5 +81,5 @@ and a diff of compiled payloads against `out/`.
 ## Status
 
 See `plan/STATUS.md` and `plan/TASKS.md`. Open: pilot eval (`eval/`), Wave 0 `ui` / `backend`, Waves 2–3 evidence backfill,
-router recalibration, publishing
+publishing
 v4.0.0 release binaries + `SHA256SUMS` and bootstrap scripts.

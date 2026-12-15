@@ -51,5 +51,5 @@ rust  PASS   SKILL body 412/450 · max law 139/140 · max guide 788/1600
 - [ ] Convert Wave 0 pilots — `ui`, `backend` (grade B/C: backfill stubs first, worked examples in `plan/example-ui/`, `plan/example-web/`).
 - [ ] Convert Wave 2 domains (11) — `database`, `security`, `architecture`, `devops`, `code-review`, `qa-testing`, `ai-engineering`, `analytics`, `seo`, `ux`, `android` (evidence backfill first).
 - [ ] Convert Wave 3 domains (8) — `copywriting`, `marketing`, `paid-ads`, `product-management`, `technical-documentation`, `technical-research`, `reverse-engineering`, `language` (evidence backfill first).
-- [ ] Recalibrate the router for 10+ domains — re-run the probe set, update τ and `corpus/synonyms.jsonl`.
+- [x] Recalibrate the router for 10+ domains — τ 5.0 → 9.0; 11 new synonym groups; probe battery `plan/tools/route_probes.py` (48 in-domain + 6 off-domain) green with separation (6.8, 10.9].
 - [ ] Publish v4.0.0 release — build the five target binaries + `SHA256SUMS`, attach to a release on `comicsplug-cmd/lucid-skills`, flip the CI release-audit step to blocking; write `install.sh` / `install.ps1` bootstrap scripts; refresh the installed copy (`lucid install`).

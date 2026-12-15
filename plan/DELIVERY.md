@@ -359,15 +359,16 @@ CI: `cargo fmt --check` → `cargo clippy --all-targets --locked -- -D warnings`
   error text, and `compile --out` byte-for-byte against `out/`. `compile --check` keeps the same
   split as `compile.py` vs `gate.py`: it checks references + budgets; law-text and src-resolution
   rules are gate rules.
-- **Router calibration (pilot: cli + rust).** τ = 5.0 (override `LUCID_TAU`). Probe set used:
-  in-domain (≥ 5.1): `my cli hangs waiting for confirmation in CI` 25.1 · `design a subcommand
-  tree for my tool` 25.6 · `threads for parallel work` 18.2 · `borrow checker complains about
-  two mutable borrows` 17.8 · `exit code for failed command` 10.7 · `stdout stderr` 9.6 ·
-  `exit code` 9.5 · `unwrap vs question mark` 8.1 · `borrow` 7.9 · `how do I avoid cloning when
-  borrowing` 7.1 · `command line flags` 5.9 · `clap flags` 5.1. Off-domain (≤ 4.4, all rejected):
-  `add a dark mode toggle` 4.4 · `the user login form is broken` 4.4 · `git rebase conflict`
-  3.9 · `fix the memory leak in my server` 3.9 · `write a cover letter` 2.7 · `make the settings
-  form less of a wall` 0. Re-run this set after every wave and adjust τ + `corpus/synonyms.jsonl`.
+- **Router calibration (13 domains, Wave 1 complete).** τ = 9.0 (override `LUCID_TAU`), gating
+  the best single guide score as `brief_from_hits` does. Battery: `plan/tools/route_probes.py`
+  (48 in-domain probes across all 13 domains + 6 off-domain), run after every wave. Current
+  results: every in-domain probe's best guide belongs to the intended domain, scores 10.9–62.9;
+  off-domain probes score 0–6.8, so the safe band is (6.8, 10.9] and τ = 9.0 sits mid-gap.
+  Synonym groups added for the new domains (data-engineering pipelines, programming structure,
+  web theming/hydration/vitals, learning retrieval practice, ios SwiftUI/SwiftData,
+  machine-learning training, statistics correlation, open-source licensing, networking DNS);
+  `pipeline` moved out of the cli group because it pulled data-engineering probes into cli.
+  Pilot baseline for comparison: in-domain 5.1–25.6, off-domain ≤ 4.4 at τ = 5.0 with two domains.
 - **Synonyms** (`corpus/synonyms.jsonl`, data only): one JSON object per line,
   `{"from": "hang|hangs|stuck", "to": "prompt wait confirmation"}` (arrays are accepted too).
   Each hit adds the canonical terms to the query at weight 0.7.
