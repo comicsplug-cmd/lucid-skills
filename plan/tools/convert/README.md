@@ -63,9 +63,9 @@ the domain; law ↔ guide backlinks are computed both ways.
 ## Converted so far (Wave 1)
 
 `statistics`, `learning`, `networking`, `media`, `graphics`, `machine-learning`,
-`data-engineering`, `open-source` — content files live in `content/`.
+`data-engineering`, `open-source`, `ios`, `programming` — content files live in `content/`.
 
-Not yet converted: `ios`, `programming`, `web` (Wave 1); Wave 0 (`ui`, `backend`); Wave 2
-(11 domains); Wave 3 (8 domains). `web`, `ui`, `backend` and the Wave 2–3 domains are grade
+Not yet converted: `web` (Wave 1); Wave 0 (`ui`, `backend`); Wave 2 (11 domains); Wave 3
+(8 domains). `web`, `ui`, `backend` and the Wave 2–3 domains are grade
 B/C/D in `plan/AUDIT.md`: their evidence is mostly ungrounded stubs and needs fresh locator
 research rather than a mechanical rewrite from v3 notes.

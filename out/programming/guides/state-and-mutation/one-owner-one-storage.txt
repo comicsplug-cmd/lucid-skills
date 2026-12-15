@@ -1,0 +1,40 @@
+programming/state-and-mutation/one-owner-one-storage | Give each piece of state one owner and store each fact once
+principles: One Owner, Single Storage, Flat State, Ownership Rules | updated: 2026-12-15
+WHEN: two parts of a program update the same value; the same fact is stored in several places; state is nested behind long access paths
+DO:
+1. Name the single owner of every mutable value and transfer ownership explicitly.
+2. Store each fact once and derive every other view at read time.
+3. Flatten state whose nesting carries no meaning.
+4. When a second owner appears, copy or transfer; never share the write.
+5. If sharing is unavoidable, guard it with one synchronisation rule.
+CODE python:
+```python
+from dataclasses import dataclass, field
+
+@dataclass
+class Cart:
+    prices: list[int] = field(default_factory=list)
+
+    @property
+    def total(self) -> int:
+        return sum(self.prices)   # derived, never stored twice
+
+    def add(self, price: int) -> None:
+        self.prices.append(price)
+
+cart = Cart()
+cart.add(12)
+cart.add(8)
+print(cart.total)
+```
+PITFALLS:
+- Two owners writing → the value is whichever write landed last.
+- The same fact stored twice → copies diverge after the first missed update.
+- Deep pointless nesting → every update journeys through empty containers.
+- Shared writes without a rule → state bugs wait for a schedule.
+VERIFY:
+- Every mutable value has one named owner.
+- Derived values are computed from the stored fact, not kept in sync.
+- Nesting only mirrors real structure in the problem.
+- No value has two unguarded writers.
+SRC: rust-ownership, react-state-structure

@@ -46,7 +46,8 @@ rust  PASS   SKILL body 412/450 · max law 139/140 · max guide 788/1600
 
 ## Open
 - [ ] Record pilot eval — `eval/` with 20 tasks per pilot domain; rubric from guide Verify lists + laws kept/broken with reason; arms old skill vs new vs no skill; metrics pass rate, unstated violations, tool calls, tokens, locator-backed claims. Last pilot exit condition.
-- [ ] Convert remaining Wave 1 domains — `ios`, `programming` (grade A, via `plan/tools/convert/`), `web` (grade C: backfill evidence first).
+- [x] Convert Wave 1 grade-A domains — `ios` (7 · 23 · 7 · 11) and `programming` (10 · 39 · 10 · 19), via `plan/tools/convert/`; gate + compile green, Python snippets run.
+- [ ] Convert `web` (Wave 1, grade C) — backfill evidence first (`plan/example-web/`), then convert.
 - [ ] Convert Wave 0 pilots — `ui`, `backend` (grade B/C: backfill stubs first, worked examples in `plan/example-ui/`, `plan/example-web/`).
 - [ ] Convert Wave 2 domains (11) — `database`, `security`, `architecture`, `devops`, `code-review`, `qa-testing`, `ai-engineering`, `analytics`, `seo`, `ux`, `android` (evidence backfill first).
 - [ ] Convert Wave 3 domains (8) — `copywriting`, `marketing`, `paid-ads`, `product-management`, `technical-documentation`, `technical-research`, `reverse-engineering`, `language` (evidence backfill first).

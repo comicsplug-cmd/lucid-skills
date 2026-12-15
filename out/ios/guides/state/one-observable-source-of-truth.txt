@@ -1,0 +1,43 @@
+ios/state/one-observable-source-of-truth | Keep shared state in one @Observable model and one source of truth
+principles: One Shared Copy, Struct State Updates Views, Observable Classes, Single Source | updated: 2026-12-15
+WHEN: two views need to show and update the same data; a view shows stale values when data changes; deciding between @State, @Observable and @Environment
+DO:
+1. Keep view-local value state in @State structs so changes redraw the view.
+2. Put state shared by many views in one @Observable class.
+3. Create the shared model once with @State or at the app level, then inject it.
+4. Let views read and mutate the model; never keep hand-synced copies.
+5. Derive computed values instead of storing the same fact twice.
+CODE swift:
+```swift
+import Observation
+import SwiftUI
+
+@Observable
+final class CounterModel {
+    var count = 0
+
+    func increment() { count += 1 }
+}
+
+struct CounterView: View {
+    @State private var model = CounterModel()
+
+    var body: some View {
+        VStack {
+            Text("Count: \(model.count)")
+            Button("Add") { model.increment() }
+        }
+    }
+}
+```
+PITFALLS:
+- Shared state copied into each view's @State → copies diverge on the first missed sync.
+- A class used with @State but not @Observable → the view shows stale values.
+- Recreating an @Observable model inside every body evaluation → state resets on redraw.
+- Storing the same fact twice and syncing by hand → two truths after the first update.
+VERIFY:
+- View-local value state uses @State on a struct.
+- Shared state lives in one @Observable class owned at a stable scope.
+- No view holds a synced copy of shared state.
+- Changing the model redraws every view that reads it.
+SRC: hws-state-observable, apple-swiftui-state

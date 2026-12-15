@@ -1,0 +1,44 @@
+ios/persistence/model-data-with-swiftdata | Model persisted objects with SwiftData @Model and a ModelContainer
+principles: Model Defines Data, Beyond Key-Value, Permanent Storage Shape | updated: 2026-12-15
+WHEN: adding persistence to a SwiftUI app; data needs sorting, querying or linking between objects; deciding between SwiftData, Codable and UserDefaults
+DO:
+1. Declare each persisted type once as an @Model class with the properties it stores.
+2. Attach a ModelContainer to the app's scene.
+3. Read and write objects through the model context and @Query rather than hand-written files.
+4. Use SwiftData when data sorts, queries or links; keep lone settings in UserDefaults.
+5. Let the framework save changes; call save explicitly only at meaningful boundaries.
+CODE swift:
+```swift
+import SwiftData
+import SwiftUI
+
+@Model
+final class TaskItem {
+    var title: String
+    var isDone: Bool
+
+    init(title: String, isDone: Bool = false) {
+        self.title = title
+        self.isDone = isDone
+    }
+}
+
+@main
+struct TasksApp: App {
+    var body: some Scene {
+        WindowGroup { ContentView() }
+            .modelContainer(for: TaskItem.self)
+    }
+}
+```
+PITFALLS:
+- Hand-written serialisation beside @Model → two schemas to keep aligned.
+- Reaching for SwiftData for a single toggle → schema and container for a key-value fact.
+- Flattening linked objects into key-value storage → relations become manual lookups.
+- Saving after every keystroke by hand → needless I/O the framework already manages.
+VERIFY:
+- Each persisted type is declared once as an @Model class.
+- A ModelContainer is installed on the app scene and used by its views.
+- Queries and sorting go through SwiftData; lone settings stay in UserDefaults.
+- The schema matches the properties the app reads and writes.
+SRC: hws-swiftdata-intro, apple-swiftdata-modelcontainer

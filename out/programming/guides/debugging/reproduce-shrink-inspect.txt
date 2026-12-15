@@ -1,0 +1,38 @@
+programming/debugging/reproduce-shrink-inspect | Reproduce the failure, shrink it, and inspect at the origin
+principles: Reproduce First, Smallest Case, Breakpoint at Origin, State as Evidence | updated: 2026-12-15
+WHEN: a bug report arrives with vague symptoms; a test fails intermittently or a crash resists reasoning; someone is about to change code to see if it helps
+DO:
+1. Capture a failing input and steps that reproduce the failure on demand.
+2. Remove inputs and lines until any further removal makes it pass.
+3. Set a breakpoint or inspection where the wrong value first appears.
+4. Inspect frames and variables before editing any code.
+5. Turn the smallest case into a regression test before fixing.
+CODE python:
+```python
+def parse_quantity(text: str) -> int:
+    return int(text.strip())
+
+# Smallest reproduced case: trailing whitespace was the whole trigger.
+case = "42 "
+print("input repr:", repr(case))
+try:
+    print(parse_quantity(case))
+except ValueError as exc:
+    print("reproduced:", exc)
+
+# Inspect at the origin before changing the parser.
+import pdb
+# pdb.set_trace()  # uncomment in an interactive session
+assert parse_quantity("42") == 42
+```
+PITFALLS:
+- Editing before reproducing → every change is a guess tested against nothing.
+- Keeping extra inputs in the repro → each one is a suspect you carry.
+- Breakpoint at the use site → the value already went wrong earlier.
+- Trusting memory of state → the actual value is the evidence.
+VERIFY:
+- A failing case reproduces on demand before any edit.
+- Removing any remaining part of the small case makes it pass.
+- The inspected location is where the wrong value first appears.
+- The small case exists as an automated regression test.
+SRC: cs50-debugging, python-pdb

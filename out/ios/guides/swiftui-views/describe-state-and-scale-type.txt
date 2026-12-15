@@ -1,0 +1,42 @@
+ios/swiftui-views/describe-state-and-scale-type | Describe the interface from state and let Dynamic Type scale the text
+principles: Body Describes State, Containers Compose, Dynamic Type, Interactivity Signalled | updated: 2026-12-15
+WHEN: building or reviewing a SwiftUI view; a view stops updating or updates imperatively; text clips at large Dynamic Type sizes or taps do not look interactive
+DO:
+1. Make the body a pure description of the current state; change state to change the view.
+2. Compose views inside containers and declare destinations at their links.
+3. Use semantic text styles and avoid fixed heights on text containers.
+4. Let SwiftUI signal interactivity by default; restyle only where it would mislead.
+5. Test layouts at the largest accessibility Dynamic Type sizes.
+CODE swift:
+```swift
+struct MessageRow: View {
+    let message: Message
+    @State private var isExpanded = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(message.title)
+                .font(.headline)
+            if isExpanded {
+                Text(message.body)
+                    .font(.body)
+            }
+            Button(isExpanded ? "Show less" : "Show more") {
+                isExpanded.toggle()
+            }
+        }
+        .padding()
+    }
+}
+```
+PITFALLS:
+- Imperatively poking views to match data → views drift from state.
+- Fixed heights or font sizes on text → clipping at accessibility sizes.
+- Removing SwiftUI's interaction styling with no replacement → tappable text looks dead.
+- Destinations wired in callbacks outside containers → the navigation graph disappears.
+VERIFY:
+- Every view body is a function of its state with no imperative view mutation.
+- Text uses semantic styles and survives the largest Dynamic Type sizes.
+- Tappable elements keep a visible interaction signal.
+- Navigation destinations are declared at their links inside a container.
+SRC: hws-state-observable, hws-navigationview, apple-hig-accessibility

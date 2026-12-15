@@ -1,4 +1,4 @@
-# STATUS: corpus at 10 of 34 domains
+# STATUS: corpus at 12 of 34 domains
 
 Where the plan stands. Update this file whenever a wave or gate state changes.
 
@@ -9,14 +9,14 @@ Where the plan stands. Update this file whenever a wave or gate state changes.
 | Content model (laws per component, MWG-style guides, deduped sources) | `plan/PLAN.md`, `plan/PRINCIPLES.md` | approved |
 | Storage + payload format | `plan/FORMAT.md`, `plan/format/compile.py` | implemented, budgets enforced (SKILL body ≤ 700 since the 8-component domain) |
 | Delivery design (pure safe Rust binary, embedded corpus, BM25, harness scan) | `plan/DELIVERY.md` | implemented |
-| Reference gate v2 (fail-closed store validation) | `plan/format/gate.py` | green on all 10 domains |
+| Reference gate v2 (fail-closed store validation) | `plan/format/gate.py` | green on all 12 domains |
 | Rust crate `lucid-core` (store, compiler, gate v2, corpus packer) | `core/` | gate + compile byte-identical to Python; 7 unit tests |
 | Rust binary `lucid` (embedded corpus, BM25 router, install, update, dev cmds) | `cli/` | 23 integration tests; clippy `-D warnings` clean |
 | Router synonym table + τ = 5.0 | `corpus/synonyms.jsonl`, `cli/src/route.rs` | calibrated on the pilot only — recalibrate after this wave |
 | Umbrella skill + updater templates, CI workflow, README | `cli/templates/`, `.forgejo/workflows/ci.yml`, `README.md` | done |
-| v3 → v4 converter + content files | `plan/tools/convert/` | 8 Wave 1 domains converted with it |
+| v3 → v4 converter + content files | `plan/tools/convert/` | 10 Wave 1 domains converted with it |
 
-### Corpus (10 domains, gate green)
+### Corpus (12 domains, gate green)
 
 | Domain | Components | Laws | Guides | Sources | SKILL body tok |
 |---|---|---|---|---|---|
@@ -30,8 +30,10 @@ Where the plan stands. Update this file whenever a wave or gate state changes.
 | `machine-learning` | 7 | 23 | 7 | 10 | 431 |
 | `data-engineering` | 8 | 24 | 8 | 11 | 479 |
 | `open-source` | 7 | 23 | 7 | 11 | 422 |
+| `ios` | 7 | 23 | 7 | 11 | 446 |
+| `programming` | 10 | 39 | 10 | 19 | 620 |
 
-Totals: 71 components · 226 laws · 73 guides · 91 sources. Every domain passes both gates with
+Totals: 88 components · 288 laws · 90 guides · 121 sources. Every domain passes both gates with
 0 errors / 0 warnings; every guide payload ≤ 860 tok; every law line ≤ 140 tok.
 
 SKILL body budget raised 450 → 700 when the 8-component `data-engineering` domain measured 479 tok; the

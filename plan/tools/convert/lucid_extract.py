@@ -10,7 +10,7 @@ import re
 import sys
 
 V3 = os.path.join(os.environ.get("TEMP", "/tmp"), "lucid-v3", "skills")
-REPO = "C:/Users/heycl/WorkBuddy AI/2026-12-15-14-17-36/lucid-skills-v4"
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 
 
 def parse_principles_map():

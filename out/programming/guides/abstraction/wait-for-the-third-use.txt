@@ -1,0 +1,34 @@
+programming/abstraction/wait-for-the-third-use | Extract an abstraction only after concrete uses repeat
+principles: Concrete First, Duplication First, Hidden Inside, Smaller Problems | updated: 2026-12-15
+WHEN: two pieces of code look similar and someone wants a shared helper; a new abstraction is proposed before any working version exists; a caller depends on an implementation detail
+DO:
+1. Write the concrete version for the first use and keep it readable.
+2. Copy the code for a second use; let the copies diverge if they need to.
+3. Extract the abstraction once the same shape survives a third use.
+4. Name the smaller problem each abstraction owns and hide its internals.
+5. Treat any caller that reaches inside the abstraction as a leak to seal.
+CODE python:
+```python
+def area_rectangle(width: float, height: float) -> float:
+    return width * height
+
+def area_triangle(base: float, height: float) -> float:
+    return base * height / 2
+
+# Only after repeated shapes appear: name the shared boundary.
+def area_scaled(base: float, height: float, factor: float) -> float:
+    return base * height * factor
+
+print(area_rectangle(3, 4), area_triangle(6, 4), area_scaled(6, 4, 0.5))
+```
+PITFALLS:
+- Abstraction before concrete uses → it guesses at a sameness that does not exist.
+- Abstracting on second use → copies that would diverge are forced together.
+- Callers reaching inside → every internal change breaks every caller.
+- An abstraction with no named smaller problem → untestable and hard to replace.
+VERIFY:
+- The abstraction follows at least two working concrete uses.
+- Each boundary names the smaller problem it owns.
+- No caller reaches into the abstraction's internals.
+- Removing the abstraction would leave the copies simpler to read right now.
+SRC: metz-wrong-abstraction, cs50-abstraction

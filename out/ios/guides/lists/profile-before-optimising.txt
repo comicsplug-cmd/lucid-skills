@@ -1,0 +1,28 @@
+ios/lists/profile-before-optimising | Profile a slow SwiftUI List, fix the measured hotspot, then profile again
+principles: Profile First, Measure While Running, Fix Where Measured | updated: 2026-12-15
+WHEN: a SwiftUI List drops frames while scrolling or updating; someone proposes a list optimisation based on reading the code; a list fix needs confirmation that it helped
+DO:
+1. Reproduce the slow interaction in the simulator or on device.
+2. Record a Time Profiler trace of the exact scrolling or update interaction.
+3. Identify the hottest work in the trace and keep each row's identity stable.
+4. Change the measured hotspot first; measure any second fix separately.
+5. Re-take the profile after the change and compare frame cost.
+CODE bash:
+```bash
+# Record the slow interaction with Time Profiler, then inspect the hottest stack.
+xcrun xctrace record --template 'Time Profiler' \
+  --device booted --output list-scroll.trace --launch -- com.example.app
+# After the run, open list-scroll.trace in Instruments and read the heaviest frames.
+open list-scroll.trace
+```
+PITFALLS:
+- Optimising by guesswork → effort lands on code that was never slow.
+- Changing several things at once → nobody knows which change moved the cost.
+- Measuring on a tiny dataset → the cost only appears under real data.
+- Skipping the second profile → regressions hide behind an unverified fix.
+VERIFY:
+- A Time Profiler trace of the slow interaction exists.
+- The fix names the hotspot the trace reported, not a guessed one.
+- A second profile after the fix shows the cost moved or the frame restored.
+- Row identity is stable so SwiftUI can diff updates instead of rebuilding rows.
+SRC: hws-list-updates, apple-swiftui-list

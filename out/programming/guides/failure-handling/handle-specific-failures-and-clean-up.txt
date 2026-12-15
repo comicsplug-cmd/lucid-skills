@@ -1,0 +1,38 @@
+programming/failure-handling/handle-specific-failures-and-clean-up | Handle the exact failure, return repairable ones, and always clean up
+principles: Nothing Swallowed, Repairable as Values, Specific Handling, Cleanup Guaranteed | updated: 2026-12-15
+WHEN: writing a try/except or error return; a caller needs to decide what to do after failure; a resource must be released on success and failure
+DO:
+1. Name the exact failure the handler absorbs; let unexpected ones propagate.
+2. Return a failure as a value when the caller holds the repair decision.
+3. Stop the work where nobody downstream can repair the failure.
+4. Log with context and re-raise instead of swallowing.
+5. Release resources in a finally-style construct on every path.
+CODE python:
+```python
+def load_config(path: str) -> dict[str, str] | None:
+    try:
+        with open(path, encoding="utf-8") as f:
+            return dict(line.strip().split("=", 1) for line in f if "=" in line)
+    except FileNotFoundError:
+        return None          # caller can supply a default
+
+def write_report(path: str, lines: list[str]) -> None:
+    handle = open(path, "w", encoding="utf-8")
+    try:
+        handle.write("\n".join(lines))
+    finally:
+        handle.close()       # runs on success and failure
+
+print(load_config("missing.txt"))
+```
+PITFALLS:
+- An empty except block → the caller believes the operation succeeded.
+- Catching Exception everywhere → unintended failures vanish.
+- Crashing on a locally repairable failure → a repair becomes an outage.
+- Releasing resources only on success → they leak when trouble hits.
+VERIFY:
+- Every handler names the specific failure it absorbs.
+- Repairable failures return to a caller that can act on them.
+- No caught failure is left unhandled, logged, or re-raised.
+- Cleanup runs in a finally-style block on both success and failure.
+SRC: python-exceptions, rust-result

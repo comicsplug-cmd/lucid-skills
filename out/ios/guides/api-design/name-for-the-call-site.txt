@@ -1,0 +1,40 @@
+ios/api-design/name-for-the-call-site | Design Swift APIs by reading their call sites
+principles: Clarity at Use, Declared Once, Fluent Calls | updated: 2026-12-15
+WHEN: designing or reviewing a public Swift API; a method or property name reads clearly at declaration but awkwardly at use; choosing defaults or argument labels for a Swift type
+DO:
+1. Write two or three realistic call sites before fixing the declaration.
+2. Name API elements in the caller's vocabulary so the use reads as a sentence.
+3. Keep each declaration once, and shape names and defaults around repeated uses.
+4. Read the call sites aloud and rename anything that needs translation.
+5. Spend naming polish on the public surface; keep private helpers brief.
+CODE swift:
+```swift
+// Read the call site first: the declaration serves these sentences.
+struct User {
+    var name: String
+}
+
+extension User {
+    // Fluent at use: user.renamed(to: "Ada")
+    func renamed(to newName: String) -> User {
+        var copy = self
+        copy.name = newName
+        return copy
+    }
+}
+
+let user = User(name: "Grace")
+let updated = user.renamed(to: "Ada")
+print(updated.name)  // Ada
+```
+PITFALLS:
+- Naming from the implementation's vocabulary → every caller translates.
+- Choosing argument labels before writing call sites → awkward uses go unnoticed.
+- Abbreviating public names to save typing → repeated uses pay the riddle each time.
+- Restating parameter types in names → noise that goes stale when the type changes.
+VERIFY:
+- At least two realistic call sites were written and read before finalising the name.
+- Each call site reads fluently in the caller's vocabulary.
+- Public names are clear at the point of use; private helpers stay brief.
+- No name repeats a type already stated by its declaration.
+SRC: swift-api-guidelines, hws-swift-overview

@@ -1,0 +1,36 @@
+ios/swift/separate-language-from-toolkit | Keep logic in plain Swift and interface code in the toolkit
+principles: Language vs Toolkit, One Language Many Platforms, Variables or Constants | updated: 2026-12-15
+WHEN: deciding where logic belongs in a Swift app; sharing code between iOS and macOS targets; choosing between let and var or between Swift and SwiftUI types
+DO:
+1. Write models, validation and business rules in plain Swift with no UI imports.
+2. Render that logic with SwiftUI on each platform rather than splitting the logic.
+3. Default to let constants and switch to var only where a value truly changes.
+4. Keep view code in views and logic out of view bodies.
+CODE swift:
+```swift
+// Plain Swift: shared across iOS, macOS and tests.
+struct PriceCalculator {
+    let rate: Double
+
+    func total(for quantity: Int) -> Double {
+        Double(quantity) * rate
+    }
+}
+
+// Constants by default; var only when the value must change.
+let calculator = PriceCalculator(rate: 4.5)
+var quantity = 2
+quantity += 1
+print(calculator.total(for: quantity))  // 13.5
+```
+PITFALLS:
+- Importing SwiftUI in a logic file → the model layer couples to one toolkit.
+- Duplicating shared logic per platform → two behaviours drift apart.
+- Declaring everything var by default → writes the design never intended.
+- Pushing interface styling into plain Swift models → platform code becomes untestable.
+VERIFY:
+- Models and business rules compile without importing SwiftUI or UIKit.
+- Platform-specific views render the shared plain-Swift logic.
+- Values that never change are declared with let.
+- View bodies contain display logic, not business rules.
+SRC: hws-swift-overview, hws-variables-constants
