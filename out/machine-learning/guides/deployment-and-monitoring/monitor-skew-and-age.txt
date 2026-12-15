@@ -1,0 +1,45 @@
+machine-learning/deployment-and-monitoring/monitor-skew-and-age | Monitor training-serving skew, drift against a reference window, and model age
+principles: Skew Monitored, Model Age, Leakage Watched | updated: 2026-12-15
+WHEN: shipping a model to production; production performance differs from offline metrics; setting up monitoring for a deployed model
+DO:
+1. Record the training date with every model and set a review age before it ships.
+2. Compare serving-time feature distributions against the training reference continuously.
+3. Audit every feature for information unavailable at prediction time, in training and serving.
+4. Build proxy signals for delayed ground truth and state their lag beside every metric.
+5. Alert on distribution shift, model age and skew as first-class production signals.
+CODE python:
+```python
+import math
+
+def shares(values, lo, hi, buckets):
+    step = (hi - lo) / buckets or 1.0
+    counts = [0] * buckets
+    for v in values:
+        idx = min(max(int((v - lo) / step), 0), buckets - 1)
+        counts[idx] += 1
+    total = sum(counts)
+    return [max(c / total, 1e-6) for c in counts]
+
+def psi(expected, actual, buckets=5):
+    """Population Stability Index: < 0.1 stable, 0.1-0.2 watch, > 0.2 investigate."""
+    lo, hi = min(expected), max(expected)
+    e = shares(expected, lo, hi, buckets)
+    a = shares(actual, lo, hi, buckets)
+    return sum((ai - ei) * math.log(ai / ei) for ai, ei in zip(a, e))
+
+training = [round(i * 0.1, 1) for i in range(100)]
+serving = [round(i * 0.1 + 0.4, 1) for i in range(100)]
+print("PSI training vs serving:", round(psi(training, serving), 3))
+print("training date: 2026-12-15 | review age: 90 days")
+```
+PITFALLS:
+- Monitoring only offline metrics → skew and drift are invisible in training numbers.
+- No reference window → drift alarms with nothing to compare against.
+- Shipping with no review age → a perishable model stays until it silently fails.
+- A leaked feature monitored instead of removed → offline scores stay high while serving collapses.
+VERIFY:
+- Every model record carries a training date and a review age.
+- Serving feature distributions are compared to training data on a schedule (e.g. PSI).
+- Each feature is checked for information unavailable at prediction time.
+- Delayed-label metrics carry proxy signals and their lag.
+SRC: mlcc-monitoring, madewithml-monitoring

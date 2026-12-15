@@ -1,0 +1,61 @@
+machine-learning/regularization/diagnose-bias-variance-first | Diagnose bias versus variance before adding regularization
+principles: Bias Variance, Complexity Budget, Loss Measures Quality, Prevent Too Well | updated: 2026-12-15
+WHEN: deciding whether to regularize, shrink or grow a model; validation error is worse than training error and you need the cause; choosing a regularization strength
+DO:
+1. Compare training and validation error to diagnose underfitting (bias) or overfitting (variance).
+2. If both are high, grow the model or improve features — regularization will not help underfitting.
+3. If validation diverges, sweep the penalty strength and read validation error at each value.
+4. Size the penalty by the divergence it must cure; spend complexity only where validation pays.
+5. State the loss you optimise and read it on validation data, not only training data.
+CODE python:
+```python
+import random
+
+random.seed(1)
+xs = [i / 10 for i in range(-10, 11)]
+ys = [1 + 0.5 * x - 0.8 * x * x + random.gauss(0, 0.4) for x in xs]
+cut = int(len(xs) * 0.65)
+train = list(zip(xs[:cut], ys[:cut]))
+val = list(zip(xs[cut:], ys[cut:]))
+DEGREE = 6
+
+def solve(a, b):   # Gaussian elimination
+    n = len(b)
+    for i in range(n):
+        p = max(range(i, n), key=lambda r: abs(a[r][i]))
+        a[i], a[p], b[i], b[p] = a[p], a[i], b[p], b[i]
+        for r in range(i + 1, n):
+            f = a[r][i] / a[i][i]
+            for c in range(i, n):
+                a[r][c] -= f * a[i][c]
+            b[r] -= f * b[i]
+    x = [0.0] * n
+    for i in range(n - 1, -1, -1):
+        x[i] = (b[i] - sum(a[i][c] * x[c] for c in range(i + 1, n))) / a[i][i]
+    return x
+
+def ridge(lam):
+    m = DEGREE + 1
+    a = [[sum(x ** (i + j) for x, _ in train) + (lam if i == j and i > 0 else 0)
+          for j in range(m)] for i in range(m)]
+    b = [sum(y * x ** i for x, y in train) for i in range(m)]
+    return solve(a, b)
+
+def mse(w, data):
+    return sum((sum(wi * x ** i for i, wi in enumerate(w)) - y) ** 2 for x, y in data) / len(data)
+
+for lam in (0.0, 0.01, 0.1, 1.0, 10.0):
+    w = ridge(lam)
+    print(f"lambda={lam:<5} train MSE={mse(w, train):.3f}  val MSE={mse(w, val):.3f}")
+```
+PITFALLS:
+- Adding regularization to an underfitting model → both errors stay high.
+- Choosing lambda on training error → the penalty that fits training least wins.
+- Growing complexity with no validation gain → complexity debt.
+- Treating loss as the business metric → the surrogate measures fit, not the decision.
+VERIFY:
+- Bias or variance is diagnosed from train vs validation error before any penalty is added.
+- A penalty sweep reports validation error for each strength and the best is chosen.
+- Any complexity increase is justified by a validation gain.
+- The stated loss is read on validation data and its link to the business metric is written down.
+SRC: wikipedia-bias-variance, cs231n-lecture3, mlcc-overfitting-lesson

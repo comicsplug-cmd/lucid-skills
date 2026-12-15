@@ -1,0 +1,40 @@
+machine-learning/evaluation-metrics/price-errors-with-a-threshold | Choose the metric from error costs and set the threshold deliberately
+principles: Metric from Error Costs, Threshold Trades Errors, Accuracy Counts Alike | updated: 2026-12-15
+WHEN: choosing a metric for a classifier or detector; a model reports 95% accuracy on a skewed dataset; deciding the probability threshold at which to act
+DO:
+1. Name the cost of a false positive and a false negative in the decision's terms.
+2. Report accuracy beside the class balance; on skewed data judge by precision and recall.
+3. Compute the confusion matrix at candidate thresholds and read precision/recall at each.
+4. Set the threshold from the error costs; treat 0.5 as a decision someone must make.
+5. State any proxy metric as a proxy while true costs are unknown.
+CODE python:
+```python
+scores = [(0.9, 1), (0.8, 1), (0.7, 0), (0.6, 1), (0.55, 0), (0.4, 0), (0.3, 1), (0.1, 0)]
+
+def confusion(threshold):
+    tp = fp = tn = fn = 0
+    for score, label in scores:
+        pred = 1 if score >= threshold else 0
+        tp += pred == 1 and label == 1
+        fp += pred == 1 and label == 0
+        tn += pred == 0 and label == 0
+        fn += pred == 0 and label == 1
+    return tp, fp, tn, fn
+
+for t in (0.3, 0.5, 0.7):
+    tp, fp, tn, fn = confusion(t)
+    precision = tp / (tp + fp) if tp + fp else 0.0
+    recall = tp / (tp + fn) if tp + fn else 0.0
+    print(f"t={t}: TP={tp} FP={fp} FN={fn} precision={precision:.2f} recall={recall:.2f}")
+```
+PITFALLS:
+- Quoting accuracy on a 99:1 dataset → predicting the majority class scores 99%.
+- Using the default 0.5 threshold without choosing it → the error trade nobody decided.
+- Optimising precision alone → recall collapses and the costly misses disappear from view.
+- A metric picked because it is handy → it certifies the model's strength, not the decision.
+VERIFY:
+- The costs of false positives and false negatives are written down before the metric is chosen.
+- Accuracy is reported with the class balance; precision and recall appear on skewed data.
+- The threshold is justified by those costs and the confusion matrix is shown at it.
+- Any proxy metric is labelled as a proxy with its revisit date.
+SRC: mlcc-accuracy, mlcc-thresholding
