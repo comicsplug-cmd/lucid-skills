@@ -31,10 +31,24 @@ cli   PASS   SKILL body 374/450 · max law 136/140 · max guide 959/1600
 rust  PASS   SKILL body 412/450 · max law 139/140 · max guide 788/1600
 ```
 
-## Open
+## Done — Wave 1 conversion (this pass, converted from the v3 corpus via `plan/tools/convert/`)
 
+- [x] `statistics` — 7 components · 23 laws · 7 guides · 14 sources (body 411 tok)
+- [x] `learning` — 7 · 21 · 7 · 6 (417 tok; two new map laws authored: Specific First, Examples Show Essentials)
+- [x] `networking` — 7 · 22 · 7 · 8 (406 tok; Robustness Principle authored)
+- [x] `media` — 7 · 22 · 7 · 7 (394 tok; Format Choice, Live Per-Frame Control, Bins Make Elements authored)
+- [x] `graphics` — 7 · 24 · 7 · 8 (432 tok; ten map laws authored from the cited notes)
+- [x] `machine-learning` — 7 · 23 · 7 · 10 (431 tok)
+- [x] `data-engineering` — 8 · 24 · 8 · 11 (479 tok; Bounded Backfill authored; SKILL body budget raised 450 → 700 across compile.rs / gate.rs / compile.py / gate.py / tests / docs)
+- [x] `open-source` — 7 · 23 · 7 · 11 (422 tok)
+- [x] Converter committed — `plan/tools/convert/` (`lucid_extract.py`, `lucid_build.py`, `content/<domain>.py`, README)
+- [x] Gate + compile green on all 10 domains; Python snippets executed for every guide; tests updated to be corpus-growth tolerant
+
+## Open
 - [ ] Record pilot eval — `eval/` with 20 tasks per pilot domain; rubric from guide Verify lists + laws kept/broken with reason; arms old skill vs new vs no skill; metrics pass rate, unstated violations, tool calls, tokens, locator-backed claims. Last pilot exit condition.
-- [ ] Convert remaining Wave 1 domains — `web`, `programming`, `data-engineering`, `ios`, `graphics`, `machine-learning`, `media`, `networking`, `open-source`, `learning`, `statistics`; 6–10 guides each, gate green.
-- [ ] Run Waves 2–3 evidence backfill and conversion — 15 C + 4 D domains, order per `plan/AUDIT.md` phase 3.
-- [ ] Publish v4.0.0 release — build the five target binaries + `SHA256SUMS`, attach to a release on `comicsplug-cmd/lucid-skills`, flip the CI release-audit step to blocking; write `install.sh` / `install.ps1` bootstrap scripts (fetch + verify + exec only); refresh the installed copy (`lucid install`).
-- [ ] Recalibrate the router per wave — re-run the probe set, update τ and `corpus/synonyms.jsonl` when new domains land.
+- [ ] Convert remaining Wave 1 domains — `ios`, `programming` (grade A, via `plan/tools/convert/`), `web` (grade C: backfill evidence first).
+- [ ] Convert Wave 0 pilots — `ui`, `backend` (grade B/C: backfill stubs first, worked examples in `plan/example-ui/`, `plan/example-web/`).
+- [ ] Convert Wave 2 domains (11) — `database`, `security`, `architecture`, `devops`, `code-review`, `qa-testing`, `ai-engineering`, `analytics`, `seo`, `ux`, `android` (evidence backfill first).
+- [ ] Convert Wave 3 domains (8) — `copywriting`, `marketing`, `paid-ads`, `product-management`, `technical-documentation`, `technical-research`, `reverse-engineering`, `language` (evidence backfill first).
+- [ ] Recalibrate the router for 10+ domains — re-run the probe set, update τ and `corpus/synonyms.jsonl`.
+- [ ] Publish v4.0.0 release — build the five target binaries + `SHA256SUMS`, attach to a release on `comicsplug-cmd/lucid-skills`, flip the CI release-audit step to blocking; write `install.sh` / `install.ps1` bootstrap scripts; refresh the installed copy (`lucid install`).
