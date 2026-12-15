@@ -111,7 +111,7 @@ _SRC = {
     "Native Element": ["mdn-button"],
     "ARIA": ["mdn-aria"],
     "Scanner": ["w3-wai-tools"],
-    "Standard": ["wcag22"],
+    "Standard": ["wcag22", "webaim-checklist"],
     "Delegation": ["mdn-event-bubbling"],
     "Layout Read": ["webdev-layout-thrashing"],
     "Listener Lifetime": ["mdn-addeventlistener"],
