@@ -1,0 +1,38 @@
+graphics/geometry/draw-triangles-from-a-vertex-buffer | Match the primitive topology and attribute layout to the vertex buffer
+principles: Primitives Drawn, Attribute Limits, Organization Specified | updated: 2026-12-15
+WHEN: setting up a vertex buffer and attribute pointers; a mesh renders as scattered points or the wrong shape; adding a new attribute to an existing vertex layout
+DO:
+1. Define the vertex struct and write its stride and attribute offsets down together.
+2. Pack the buffer in that layout and keep the shader declarations identical to it.
+3. Pick the primitive topology for the shape: triangles for surfaces, strips for lines.
+4. Stay within the guaranteed attribute count by packing data into vec4s.
+5. Draw with the vertex count derived from the buffer size and stride.
+CODE python:
+```python
+import struct
+
+# Interleaved vertex: position (3 floats) + colour (3 floats) = 6 floats = 24 bytes
+VERTEX = struct.Struct("6f")
+vertices = [
+    (0.0, 0.5, 0.0, 1.0, 0.0, 0.0),
+    (-0.5, -0.5, 0.0, 0.0, 1.0, 0.0),
+    (0.5, -0.5, 0.0, 0.0, 0.0, 1.0),
+]
+buffer = b"".join(VERTEX.pack(*v) for v in vertices)
+
+attributes = [("aPos", 3, 0), ("aColor", 3, 3 * 4)]   # name, components, offset in bytes
+stride = VERTEX.size
+print("bytes:", len(buffer), "| stride:", stride, "| vertices:", len(buffer) // stride)
+print("attributes:", attributes, "| topology: GL_TRIANGLES (3 vertices per triangle)")
+```
+PITFALLS:
+- Offset in floats instead of bytes → attributes read from the middle of other fields.
+- Stride missing the colour fields → every second vertex is garbage.
+- Line-strip topology for a closed triangle → a missing closing edge.
+- Buffer layout changed without updating shader declarations → silent wrong geometry.
+VERIFY:
+- The attribute offsets plus their sizes add up to the stride.
+- Vertex count equals buffer byte length divided by stride.
+- The topology matches the assembled shape in the rendered frame.
+- The shader's input declarations match the attribute names and component counts.
+SRC: learnopengl-hello-triangle, learnopengl-shaders

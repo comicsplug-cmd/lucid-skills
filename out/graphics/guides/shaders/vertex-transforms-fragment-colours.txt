@@ -1,0 +1,40 @@
+graphics/shaders/vertex-transforms-fragment-colours | Transform coordinates in the vertex shader and decide colour in the fragment shader
+principles: Attributes Are the Input, Vertex Transforms, Fragment Calculates Color | updated: 2026-12-15
+WHEN: writing or debugging a GLSL shader pair; lighting or colour looks flat or wrong on a mesh; an attribute does not reach the shader as expected
+DO:
+1. Declare each vertex shader input as a named attribute matching the buffer layout.
+2. Transform coordinates in the vertex shader and pass results as out varyings.
+3. Receive the varyings in the fragment shader and compute the final per-pixel colour there.
+4. Keep lighting, shading and texture effects in the fragment stage.
+5. Stay within the hardware's attribute limit by packing data into vec4 inputs.
+CODE glsl:
+```glsl
+// vertex shader: runs once per vertex
+#version 330 core
+layout (location = 0) in vec3 aPos;
+uniform mat4 model, view, projection;
+out vec3 vColor;
+void main() {
+    gl_Position = projection * view * model * vec4(aPos, 1.0);
+    vColor = aPos * 0.5 + 0.5;      // pass data to the fragment stage
+}
+
+// fragment shader: runs once per fragment (pixel candidate)
+#version 330 core
+in vec3 vColor;
+out vec4 FragColor;
+void main() {
+    FragColor = vec4(vColor, 1.0);  // per-pixel colour is decided here
+}
+```
+PITFALLS:
+- Lighting computed per vertex passed off as smooth → faceted highlights on low-poly meshes.
+- Attribute name or location mismatch → the input silently reads zero.
+- More attributes than the hardware allows → shader link failure on some GPUs.
+- Declaring a uniform that is never set → black output with no error.
+VERIFY:
+- Each in attribute has a matching location and buffer layout entry.
+- The vertex shader sets gl_Position; the fragment shader sets its out colour.
+- Per-pixel effects live only in the fragment shader.
+- The shader links without attribute-limit warnings on the target hardware.
+SRC: learnopengl-shaders, learnopengl-hello-triangle

@@ -1,0 +1,35 @@
+graphics/render-loop/swap-poll-and-frame-budget | Swap and poll every frame, and keep each frame inside the display budget
+principles: Swap and Poll, Keep Drawing Until Stopped, Frame Budget | updated: 2026-12-15
+WHEN: writing or reviewing an animation loop; an animation stutters or drops frames; deciding whether a frame's work fits the display budget
+DO:
+1. Run one loop that draws and handles input until an explicit stop condition.
+2. Swap buffers and poll events every iteration of a windowed loop.
+3. Drive browser animation from requestAnimationFrame so frames align with repaints.
+4. Measure frame time against the cadence (16.7 ms at 60 Hz) and log overruns.
+5. Cut or defer work that exceeds the budget instead of letting the loop fall behind.
+CODE javascript:
+```javascript
+let last = performance.now();
+let worst = 0;
+
+function frame(now) {
+  const dt = now - last;
+  last = now;
+  worst = Math.max(worst, dt);
+  if (dt > 16.7) console.warn(`over budget: ${dt.toFixed(1)} ms`);
+  render(dt);                      // draw this frame
+  requestAnimationFrame(frame);    // ask for the next frame before the next repaint
+}
+requestAnimationFrame(frame);
+```
+PITFALLS:
+- Drawing without swapping → the window stays blank.
+- A setTimeout or setInterval loop for animation → frames drift against the display refresh.
+- Heavy work inside the frame callback → overruns appear as stutter and dropped frames.
+- Quitting after a single draw → that is a screenshot, not an application.
+VERIFY:
+- Every loop iteration draws, swaps and polls (or calls requestAnimationFrame).
+- Frame times are logged and stay under 16.7 ms at 60 Hz for the interactive loop.
+- Over-budget frames are identified with the work that caused them.
+- The loop ends only on an explicit stop condition (window close, unmount, cancel).
+SRC: learnopengl-hello-window, mdn-requestanimationframe
