@@ -1,0 +1,35 @@
+web/media/lcp-and-space | LCP first, space reserved, sized
+principles: Largest Element, Reserved Space, Sizing, Sizes Attribute | updated: 2026-12-15
+WHEN: the hero image is lazy-loaded; content jumps when images arrive; small screens download desktop-sized images
+DO:
+1. Identify the largest above-the-fold element and give its image fetchpriority high, never lazy.
+2. Set width and height attributes so the browser derives the aspect ratio before bytes arrive.
+3. Provide srcset candidates for the slots the image fills.
+4. Set sizes to the layout's real slot width so the browser picks the right candidate.
+CODE html:
+```html
+<!-- LCP image: eager, high priority, space reserved, candidates sized by the real slot. -->
+<img src="/hero-1280.jpg"
+     srcset="/hero-640.jpg 640w, /hero-1280.jpg 1280w, /hero-2560.jpg 2560w"
+     sizes="(min-width: 1200px) 1080px, 100vw"
+     width="1280" height="720"
+     fetchpriority="high" decoding="async"
+     alt="Team reviewing the quarterly report">
+
+<!-- Below the fold: lazy loading is the optimisation, not the defect. -->
+<img src="/chart-800.png" srcset="/chart-400.png 400w, /chart-800.png 800w"
+     sizes="(min-width: 900px) 400px, 100vw"
+     width="800" height="450" loading="lazy" decoding="async"
+     alt="Weekly active users by region">
+```
+PITFALLS:
+- Lazy hero → the resource LCP measures is deferred by the optimisation itself.
+- Missing width and height → the page moves when the image loads.
+- srcset without sizes → the browser assumes full viewport width and over-fetches.
+- sizes copied from another layout → the wrong candidate is downloaded.
+VERIFY:
+- The LCP image is eager with fetchpriority high.
+- Every image reserves its space before bytes arrive.
+- Each responsive image has srcset candidates and an accurate sizes slot.
+- The network panel shows small viewports fetching small candidates.
+SRC: webdev-lcp, mdn-img, webdev-responsive-images

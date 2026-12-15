@@ -1,0 +1,37 @@
+web/client-security/headers-text-sinks | Headers, origins and text sinks
+principles: Header Policy, Inline Policy, Origin Check, Text Sink | updated: 2026-12-15
+WHEN: a CSP is shipped in a meta tag; user-generated content is interpolated into HTML; a postMessage listener handles commands
+DO:
+1. Send Content-Security-Policy as a response header, including frame-ancestors.
+2. Allow inline script only through a per-response nonce or a hash.
+3. Check event.origin exactly on every message listener before acting.
+4. Render untrusted content with textContent; reserve HTML sinks for allowlisted, sanitised markup.
+CODE javascript:
+```javascript
+// Response header (server): Content-Security-Policy: default-src 'self';
+//   script-src 'nonce-4a9f2c'; frame-ancestors 'none'
+// <script nonce="4a9f2c">boot();</script>
+
+window.addEventListener('message', (event) => {
+  if (event.origin !== 'https://partner.example') return;   // no proof of sender otherwise
+  const data = event.data;
+  if (typeof data?.text !== 'string') return;
+  document.querySelector('#preview').textContent = data.text; // text sink, no markup
+});
+
+// Defect: name becomes markup and script.
+// preview.innerHTML = `<p>${name}</p>`;
+// Only sanitised, allowlisted markup may use an HTML sink:
+// preview.innerHTML = sanitizer.sanitize(trustedHtml);
+```
+PITFALLS:
+- CSP in a meta tag → arrives after scripts start and cannot express frame-ancestors.
+- unsafe-inline → every inline sink on the page is permitted at once.
+- Missing origin check → a framed page sends commands that look local.
+- innerHTML with user content → the injection becomes code.
+VERIFY:
+- The policy arrives as a response header on every document.
+- No script runs without the per-response nonce or a declared hash.
+- Every message listener compares event.origin before acting.
+- Untrusted content reaches only text sinks or an allowlisted sanitiser.
+SRC: mdn-csp, mdn-postmessage, owasp-html5

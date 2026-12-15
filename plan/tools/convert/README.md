@@ -63,9 +63,18 @@ the domain; law ↔ guide backlinks are computed both ways.
 ## Converted so far (Wave 1)
 
 `statistics`, `learning`, `networking`, `media`, `graphics`, `machine-learning`,
-`data-engineering`, `open-source`, `ios`, `programming` — content files live in `content/`.
+`data-engineering`, `open-source`, `ios`, `programming`, `web` — content files live in `content/`.
 
-Not yet converted: `web` (Wave 1); Wave 0 (`ui`, `backend`); Wave 2 (11 domains); Wave 3
-(8 domains). `web`, `ui`, `backend` and the Wave 2–3 domains are grade
-B/C/D in `plan/AUDIT.md`: their evidence is mostly ungrounded stubs and needs fresh locator
+Not yet converted: Wave 0 (`ui`, `backend`); Wave 2 (11 domains); Wave 3 (8 domains). They are
+grade B/C/D in `plan/AUDIT.md`: their evidence is mostly ungrounded stubs and needs fresh locator
 research rather than a mechanical rewrite from v3 notes.
+
+## Evidence backfill (grade B/C domains)
+
+`web` is the pattern. Backfilled notes are vendored under `evidence/<domain>/` with the same
+relative layout as the v3 domain (`<Component>/Knowledge/<Standards|Practitioner>/<id>.md`), each
+with frontmatter `kind`/`url` and a `## Locator` section of `> quote` + `> — attribution` pairs.
+Every quote was verified verbatim against the live page on 2026-12-15 (whitespace-insensitive
+match). `lucid_extract.extract()` copies these files over a fresh v3 checkout before reading, so
+the build is reproducible without the backfill session. Laws whose v3 principle has no
+`Sourced from` note get their `src` from the content file's `OVERRIDES`.

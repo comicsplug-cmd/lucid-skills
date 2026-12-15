@@ -1,0 +1,48 @@
+web/privacy/gate-tags | Gate tags; allow withdrawal
+principles: Consent Symmetry, Consent Version, Refusal, Tag Itself | updated: 2026-12-15
+WHEN: a consent banner is added; analytics events are suppressed but the vendor still loads; the refused path has never been tested
+DO:
+1. Load each vendor script element only after consent, not merely its events.
+2. Record the choice with a timestamp and the policy version.
+3. Render the refused path with no vendors, fonts or analytics loaded.
+4. Put one-click withdrawal on every page and test that it unloads gated behaviour.
+CODE javascript:
+```javascript
+const POLICY_VERSION = '2026-12-01';
+
+function recordConsent(choice) {
+  localStorage.setItem('consent', JSON.stringify({
+    choice, at: new Date().toISOString(), policy: POLICY_VERSION,
+  }));
+}
+
+function loadVendorIfConsented() {
+  const record = JSON.parse(localStorage.getItem('consent') || 'null');
+  if (record?.choice !== 'granted' || record.policy !== POLICY_VERSION) return;
+  const tag = document.createElement('script');       // the tag itself is what consent gates
+  tag.src = 'https://vendor.example/analytics.js';
+  tag.id = 'vendor-analytics';
+  document.head.append(tag);
+}
+
+function withdraw() {
+  recordConsent('refused');                           // one click, reachable on every page
+  document.querySelector('#vendor-analytics')?.remove();
+  location.reload();                                  // the refused path renders with nothing loaded
+}
+
+document.querySelector('#accept').addEventListener('click', () => { recordConsent('granted'); loadVendorIfConsented(); });
+document.querySelector('#withdraw').addEventListener('click', withdraw);
+loadVendorIfConsented();
+```
+PITFALLS:
+- Vendor loaded, events suppressed → the request and the IP still leave the browser.
+- Consent without a policy version → old choices are indistinguishable from current consent.
+- Banner that cannot be reopened → withdrawal is harder than giving.
+- Only the granted path tested → refusers get a broken page or silent tracking.
+VERIFY:
+- No vendor request fires before consent is recorded.
+- Each record carries a timestamp and the policy version.
+- The refused path renders correctly with nothing third-party loaded.
+- Withdrawal is one click on every page and takes effect immediately.
+SRC: gdpr-art7, gdpr-recital30

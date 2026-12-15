@@ -1,0 +1,45 @@
+web/storage/store-by-reader | Store chosen by its reader
+principles: Client Secret, Client Store, Eviction, Reader Value | updated: 2026-12-15
+WHEN: a session token is stored in localStorage; records are serialised into key-value storage; user data disappeared after a week away
+DO:
+1. Keep session identifiers in HttpOnly cookies and treat every client-stored value as public.
+2. Use IndexedDB for records, blobs and large data; localStorage only for small key-values.
+3. Request persist() for important data and surface when it is not granted.
+4. Choose each store by who reads the value: cookies travel with requests, web storage does not.
+CODE javascript:
+```javascript
+// Server-issued session: Set-Cookie: session=…; HttpOnly; Secure; SameSite=Lax
+// Client scripts cannot read it, and it travels with each request.
+
+function openDb() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open('reports', 1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      const store = db.createObjectStore('drafts', { keyPath: 'id' });
+      store.createIndex('byUpdated', 'updated');        // indexes and transactions live here
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function keepUserData() {
+  const granted = await navigator.storage.persist();   // client storage is evictable by default
+  if (!granted) showNotice('Browser may clear offline data; keep the server copy synced.');
+}
+
+localStorage.setItem('theme', 'dark');                 // small, non-sensitive, browser-only
+keepUserData();
+```
+PITFALLS:
+- Token in localStorage → every script on the origin can read it.
+- Records serialised into key-value strings → serialisation on every keystroke.
+- Only copy of user data in the browser → eviction becomes data loss.
+- Server-needed value in web storage → an avoidable round trip on every request.
+VERIFY:
+- No secret is readable from client-side script.
+- Structured records and blobs live in IndexedDB, small preferences in web storage.
+- persist() is requested for important data and refusal is surfaced.
+- Every stored value has a named reader in the right location.
+SRC: owasp-html5, mdn-indexeddb, mdn-eviction

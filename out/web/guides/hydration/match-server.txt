@@ -1,0 +1,42 @@
+web/hydration/match-server | Match server markup on hydration
+principles: Attachment, Placeholder, Suppression, Unknown Value | updated: 2026-12-15
+WHEN: a hydration mismatch warning appears; the page flickers and loses focus on load; a timestamp or random id differs between server and client
+DO:
+1. Make the first client render a pure function of the data the server had.
+2. Pass unknown values from the server, or compute them after mount.
+3. Render a stable placeholder on both sides for client-only subtrees.
+4. Narrow any suppression to the single text node whose difference is accepted.
+CODE javascript:
+```javascript
+import { useEffect, useState } from 'react';
+import { hydrateRoot } from 'react-dom/client';
+
+function Timestamp({ serverValue }) {
+  const [value, setValue] = useState(serverValue);   // first render matches the server
+  useEffect(() => {
+    setValue(new Date().toLocaleString());            // client-only value after mount
+  }, []);
+  return <time>{value}</time>;
+}
+
+function ClientOnlyChart() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  return ready ? <Chart /> : <div className="chart-placeholder" />;  // same placeholder both sides
+}
+
+// Accepted difference: suppression on this one text node only, never at the root.
+// <span suppressHydrationWarning>{serverProvidedLabel}</span>
+hydrateRoot(document.getElementById('root'), <Timestamp serverValue={window.__SERVED_AT__} />);
+```
+PITFALLS:
+- Reading window or Date.now() in the first render → a tree the server could not have sent.
+- Random ids instead of useId → server and client markup disagree.
+- Tolerating the warning → the framework discards the server DOM and rebuilds it.
+- Suppression at the app root → the mismatch evidence disappears.
+VERIFY:
+- The first client render uses only data the server also had.
+- Client-only values appear after mount or behind a stable placeholder.
+- No hydration warnings remain in the console.
+- Any suppression covers exactly one accepted text node.
+SRC: react-hydrateroot, react-useid

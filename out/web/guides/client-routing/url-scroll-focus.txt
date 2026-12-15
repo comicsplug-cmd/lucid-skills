@@ -1,0 +1,45 @@
+web/client-routing/url-scroll-focus | URL, scroll and focus on navigate
+principles: Back, Prefetching, Route Change, URL as Location | updated: 2026-12-15
+WHEN: refresh loses the current view; back returns to the right view at the wrong scroll position; a screen reader stays silent after navigation
+DO:
+1. Push a history entry for every navigation and derive the view from the URL.
+2. Store scroll with the entry and restore it on popstate.
+3. Prefetch on pointer entry or intersection, not for every route on load.
+4. Move focus to the new heading and announce the title once per route change.
+CODE javascript:
+```javascript
+function navigate(url) {
+  history.replaceState({ scroll: window.scrollY }, '', location.href);
+  history.pushState({ scroll: 0 }, '', url);
+  renderFromUrl();
+}
+
+window.addEventListener('popstate', (event) => {
+  renderFromUrl();
+  requestAnimationFrame(() => window.scrollTo(0, event.state?.scroll ?? 0));
+});
+
+function renderFromUrl() {
+  const view = renderRoute(new URL(location.href));
+  document.title = `${view.title} · Reports`;
+  const heading = document.querySelector('h1');
+  heading.setAttribute('tabindex', '-1');
+  heading.focus();                    // the route change is announced as a page load
+}
+
+// Prefetch on intent only.
+document.querySelectorAll('a[data-route]').forEach((link) => {
+  link.addEventListener('pointerenter', () => prefetch(link.href), { once: true });
+});
+```
+PITFALLS:
+- View state only in memory → refresh and back lose the location.
+- Restored view at scroll top → the user repeats the search that got them there.
+- Prefetching all routes on load → bandwidth spent competing with the first paint.
+- Silent content swap → focus stays on the old link and nothing is announced.
+VERIFY:
+- Refresh and share reproduce the exact view from the URL alone.
+- Back restores both the view and its scroll position.
+- Prefetch happens on intent signals, not on page load.
+- Each route change moves focus to the heading and updates the title once.
+SRC: mdn-history, mdn-scrollrestoration, wcag-focus-order

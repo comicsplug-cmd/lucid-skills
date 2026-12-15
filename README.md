@@ -26,7 +26,7 @@ cli/             crate `lucid`: embedded corpus, BM25 router, installer, self-up
 ```
 
 Pilot domains in the store: `cli` and `rust` (7 components / 22 laws each, 7 + 9 guides);
-converted Wave 1 adds 10 more domains (12 of 34 in the store).
+converted Wave 1 adds 11 more domains (13 of 34 in the store).
 
 ## Quick start
 
@@ -80,6 +80,6 @@ and a diff of compiled payloads against `out/`.
 
 ## Status
 
-See `plan/STATUS.md` and `plan/TASKS.md`. Open: pilot eval (`eval/`), Wave 1 domain `web`,
-Waves 2–3 evidence backfill, publishing
+See `plan/STATUS.md` and `plan/TASKS.md`. Open: pilot eval (`eval/`), Wave 0 `ui` / `backend`, Waves 2–3 evidence backfill,
+router recalibration, publishing
 v4.0.0 release binaries + `SHA256SUMS` and bootstrap scripts.

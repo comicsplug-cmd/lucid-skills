@@ -1,4 +1,4 @@
-# STATUS: corpus at 12 of 34 domains
+# STATUS: corpus at 13 of 34 domains
 
 Where the plan stands. Update this file whenever a wave or gate state changes.
 
@@ -9,12 +9,12 @@ Where the plan stands. Update this file whenever a wave or gate state changes.
 | Content model (laws per component, MWG-style guides, deduped sources) | `plan/PLAN.md`, `plan/PRINCIPLES.md` | approved |
 | Storage + payload format | `plan/FORMAT.md`, `plan/format/compile.py` | implemented, budgets enforced (SKILL body ≤ 700 since the 8-component domain) |
 | Delivery design (pure safe Rust binary, embedded corpus, BM25, harness scan) | `plan/DELIVERY.md` | implemented |
-| Reference gate v2 (fail-closed store validation) | `plan/format/gate.py` | green on all 12 domains |
+| Reference gate v2 (fail-closed store validation) | `plan/format/gate.py` | green on all 13 domains |
 | Rust crate `lucid-core` (store, compiler, gate v2, corpus packer) | `core/` | gate + compile byte-identical to Python; 7 unit tests |
 | Rust binary `lucid` (embedded corpus, BM25 router, install, update, dev cmds) | `cli/` | 23 integration tests; clippy `-D warnings` clean |
 | Router synonym table + τ = 5.0 | `corpus/synonyms.jsonl`, `cli/src/route.rs` | calibrated on the pilot only — recalibrate after this wave |
 | Umbrella skill + updater templates, CI workflow, README | `cli/templates/`, `.forgejo/workflows/ci.yml`, `README.md` | done |
-| v3 → v4 converter + content files | `plan/tools/convert/` | 10 Wave 1 domains converted with it |
+| v3 → v4 converter + content files | `plan/tools/convert/` | 11 Wave 1 domains converted with it; web evidence vendored in `evidence/web/` |
 
 ### Corpus (12 domains, gate green)
 
@@ -32,8 +32,9 @@ Where the plan stands. Update this file whenever a wave or gate state changes.
 | `open-source` | 7 | 23 | 7 | 11 | 422 |
 | `ios` | 7 | 23 | 7 | 11 | 446 |
 | `programming` | 10 | 39 | 10 | 19 | 620 |
+| `web` | 17 | 69 | 17 | 60 | 681 |
 
-Totals: 88 components · 288 laws · 90 guides · 121 sources. Every domain passes both gates with
+Totals: 105 components · 357 laws · 107 guides · 181 sources. Every domain passes both gates with
 0 errors / 0 warnings; every guide payload ≤ 860 tok; every law line ≤ 140 tok.
 
 SKILL body budget raised 450 → 700 when the 8-component `data-engineering` domain measured 479 tok; the
@@ -55,15 +56,14 @@ cargo run --release -- next corpus
    20 tasks per pilot domain, rubric from each guide's `verify` list + laws kept/broken with a
    stated reason; arms = old lucid skill vs new skill vs no skill; metrics = pass rate, unstated
    law violations, guides retrieved / tool calls, tokens, claims backed by locator quotes.
-2. **Wave 1 — remaining 3 domains**: `ios`, `programming` (grade A, v3 notes available, use
-   `plan/tools/convert/`), and `web` (grade C: backfill evidence first; `plan/example-web/`).
-3. **Wave 0 pilots (`ui`, `backend`)** and **Waves 2–3 (19 domains)**: grade B/C/D in
-   `plan/AUDIT.md` — evidence backfill first (most v3 notes are stubs without locator quotes),
-   then conversion. Order per `plan/AUDIT.md` phase 3.
-4. **Delivery — release publishing**: tag `v4.0.0`, build the five target binaries + `SHA256SUMS`,
+2. **Wave 0 pilots (`ui`, `backend`)** and **Waves 2–3 (19 domains)**: grade B/C/D in
+   `plan/AUDIT.md` — evidence backfill first (most v3 notes are stubs without locator quotes;
+   `web` shows the pattern: vendored notes under `plan/tools/convert/evidence/`), then
+   conversion. Order per `plan/AUDIT.md` phase 3. Wave 1 is complete (11 domains).
+3. **Delivery — release publishing**: tag `v4.0.0`, build the five target binaries + `SHA256SUMS`,
    attach to a release on `comicsplug-cmd/lucid-skills`, flip the CI release-audit step to
    blocking, write `install.sh` / `install.ps1`, refresh the installed copy.
-5. **Router recalibration**: τ = 5.0 and `corpus/synonyms.jsonl` are calibrated for the
+4. **Router recalibration**: τ = 5.0 and `corpus/synonyms.jsonl` are calibrated for the
    two-domain pilot; with 10 domains in the corpus re-run the probe set (`plan/DELIVERY.md` §10)
    and adjust. The `brief` tests still pass, but `OTHER:` now lists data-engineering and
    machine-learning above rust for the CLI probe.

@@ -1,0 +1,40 @@
+web/i18n/locale-messages | Locale rules and whole messages
+principles: Instant, Calendar Formatting, Locale Rules, String Fragment | updated: 2026-12-15
+WHEN: times render wrong for travelling readers; plural or currency formatting is hand-branched; translators cannot reorder a sentence
+DO:
+1. Store the instant in UTC with the chosen IANA zone and format at the edge.
+2. Ask the locale for calendar and week information before drawing a date grid.
+3. Use Intl formatters and plural rules instead of hand-built branches.
+4. Keep messages whole, with plural and select arguments the translator can move.
+CODE javascript:
+```javascript
+const instant = new Date('2026-12-15T18:30:00Z');   // one moment, stored in UTC
+const zone = 'Asia/Tokyo';                             // the reader's IANA zone
+
+new Intl.DateTimeFormat('ja-JP', { dateStyle: 'full', timeStyle: 'short', timeZone: zone })
+  .format(instant);
+
+// The locale decides calendar and week start, not a hard-coded grid.
+new Intl.DateTimeFormat('th-TH', { dateStyle: 'full', timeZone: zone }).format(instant);
+
+new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(1234.5);
+
+// Plural categories come from the locale, not from count === 1.
+const plural = new Intl.PluralRules('ar');
+function label(count) { return plural.select(count); }
+
+// ICU message: one whole unit, arguments the translator can reorder.
+// '{count, plural, =0 {No reports} one {# report} other {# reports}}'
+console.log(label(0), label(1), label(3));
+```
+PITFALLS:
+- Bare local datetime stored → ambiguous the moment the reader travels.
+- Assumed Gregorian calendar or Monday week start → Intl faithfully renders the wrong grid.
+- count === 1 branch → languages with more plural categories break.
+- Concatenated label, count and noun → English word order is frozen into the code.
+VERIFY:
+- Instants are stored in UTC and formatted with an explicit IANA zone.
+- Calendar and week information come from the locale.
+- Plural, currency and collation use Intl rules, not local branches.
+- Every translatable string is a whole message with movable arguments.
+SRC: mdn-date, mdn-datetimeformat, icu-messageformat

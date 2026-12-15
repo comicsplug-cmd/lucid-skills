@@ -1,0 +1,44 @@
+web/state-and-data/one-owner | One owner per value; URL state
+principles: Server Cache, Shareable URL, Single Ownership, Two Owners | updated: 2026-12-15
+WHEN: a server response is copied into a global store; a filtered view cannot be shared; a form draft and the server record disagree
+DO:
+1. Read server data from the cache and refetch on invalidation instead of mirroring it.
+2. Put filters, pagination and selected tabs in the URL.
+3. Assign each value one owner visible from where it is read and derive everything else.
+4. Name the fact each owner holds and define the moment one supersedes the other.
+CODE javascript:
+```javascript
+// URL owns the shareable view; the server cache owns the confirmed record.
+const url = new URL(location.href);
+const filters = { region: url.searchParams.get('region') || 'all', page: Number(url.searchParams.get('page') || 1) };
+
+function setFilter(region) {
+  url.searchParams.set('region', region);
+  url.searchParams.set('page', '1');
+  history.pushState({}, '', url);            // refresh and share reproduce the view
+}
+
+// One owner per fact: total is derived, never stored twice.
+function Totals({ rows }) {
+  const total = rows.reduce((sum, row) => sum + row.amount, 0);
+  return <output>{total}</output>;
+}
+
+// Two owners, different facts: the draft is intent, the cache is the confirmed record.
+const draft = { amount: 0 };                 // owned by the form until submit
+async function submit() {
+  await saveDraft(draft);
+  await queryClient.invalidateQueries({ queryKey: ['reports'] });  // the cache supersedes the draft
+}
+```
+PITFALLS:
+- Server response mirrored into a store → a second truth no invalidation reaches.
+- Filter in component state → the view vanishes on reload and cannot be shared.
+- Same value in two stores → the stale copy wins in production.
+- Draft and record merged as duplication → the reconciliation feature is deleted.
+VERIFY:
+- Server data is read from the cache and refetched, not mirrored.
+- Filters, pagination and tabs survive refresh and sharing via the URL.
+- Each value has exactly one owner; everything else is derived.
+- Draft versus record reconciliation has a named superseding moment.
+SRC: tanstack-query, react-state-structure, mdn-history

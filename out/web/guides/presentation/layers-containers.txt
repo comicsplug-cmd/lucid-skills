@@ -1,0 +1,46 @@
+web/presentation/layers-containers | Layers, containers and fallbacks
+principles: Container Width, Layer Order, Custom Property, Graceful Syntax | updated: 2026-12-15
+WHEN: a component must adapt to a sidebar and a wide column; third-party CSS overrides the design system; a new CSS feature must not break older browsers
+DO:
+1. Declare the layer order up front and put third-party CSS inside a layer.
+2. Expose theme values as custom properties rather than rules others must override.
+3. Use container queries for any component appearing in more than one slot.
+4. Ship the usable fallback first and guard enhancements with @supports.
+CODE css:
+```css
+@layer reset, vendor, components, utilities;
+
+:root {
+  --card-bg: #fff;                 /* the theming channel a component cannot close */
+  --card-fg: #1c1c1e;
+}
+
+.card {
+  background: var(--card-bg);
+  color: var(--card-fg);
+  padding: 1rem;                   /* usable layout exists before the enhancement */
+}
+
+.card-container { container-type: inline-size; }
+
+@supports (container-type: inline-size) {
+  @container (min-width: 480px) {
+    .card { display: grid; grid-template-columns: 120px 1fr; }
+  }
+}
+
+@layer components {
+  .card-title { font-weight: 600; }   /* layer order decides before specificity */
+}
+```
+PITFALLS:
+- Media query for a reusable card → it knows the window, not the slot.
+- Unlayered third-party rule → it beats every layered selector regardless of specificity.
+- Theme values as ordinary rules → other origins must override them with specificity wars.
+- Enhancement without fallback → an older browser loses the usable layout.
+VERIFY:
+- Layer order is declared once, up front, and vendor CSS is layered.
+- Theme values cross boundaries only as custom properties.
+- Reusable components respond to their container's width.
+- The base layout works with the enhancement's rules ignored.
+SRC: mdn-container-queries, mdn-layer, mdn-supports

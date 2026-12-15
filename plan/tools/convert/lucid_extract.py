@@ -106,9 +106,36 @@ def parse_principle(path):
     return {"statement": statement, "why": " ".join(why_lines), "action": " ".join(action_lines), "notes": notes}
 
 
+def sync_evidence(domain):
+    """Install repo-vendored locator notes (evidence backfill) over the v3 checkout.
+
+    Grade B/C domains had stub notes in v3; the backfilled notes live in
+    plan/tools/convert/evidence/<domain>/ so a fresh v3 clone reproduces the build.
+    """
+    src_root = os.path.join(REPO, "plan", "tools", "convert", "evidence", domain)
+    if not os.path.isdir(src_root):
+        return 0
+    copied = 0
+    for root, _, files in os.walk(src_root):
+        for f in files:
+            if not f.endswith(".md"):
+                continue
+            src = os.path.join(root, f)
+            rel = os.path.relpath(src, src_root)
+            dst = os.path.join(V3, domain, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            with open(src, encoding="utf-8") as fh:
+                text = fh.read()
+            with open(dst, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+            copied += 1
+    return copied
+
+
 def extract(domain):
     comps = parse_principles_map().get(domain, [])
     base = os.path.join(V3, domain)
+    sync_evidence(domain)
     out = {"domain": domain, "components": []}
     all_notes = {}
     for comp, laws in comps:
