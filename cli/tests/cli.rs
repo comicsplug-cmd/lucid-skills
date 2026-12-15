@@ -194,7 +194,8 @@ fn gate_passes_with_known_budget_numbers() {
     assert_eq!(code, 0, "{}", out);
     assert!(out.contains("cli      PASS  7 components · 22 laws · 7 guides · 4 sources · skill body 374/450 tok · max law 136/140 tok (Composable by Design) · max guide 959/1600 tok (command-design/design-subcommand-tree)"), "{}", out);
     assert!(out.contains("rust     PASS  7 components · 22 laws · 9 guides · 12 sources · skill body 412/450 tok · max law 139/140 tok (Borrow Before Clone) · max guide 788/1600 tok (errors/result-and-question-mark)"), "{}", out);
-    assert!(out.contains("gate: PASS (2 domain(s), 0 error(s), 0 warning(s))"));
+    assert!(out.contains("gate: PASS ("), "{}", out);
+    assert!(out.contains("0 error(s), 0 warning(s))"), "{}", out);
 }
 
 #[test]
@@ -207,13 +208,19 @@ fn gate_json_envelope_matches_python_shape() {
     assert_eq!(v["ok"], true);
     assert_eq!(v["command"], "gate");
     let domains = v["data"]["domains"].as_array().unwrap();
-    assert_eq!(domains.len(), 2);
-    assert_eq!(domains[0]["domain"], "cli");
-    assert_eq!(domains[0]["skill_body_tok"], 374);
-    assert_eq!(domains[0]["max_law_tok"], 136);
-    assert_eq!(domains[0]["max_guide_tok"], 959);
-    assert_eq!(domains[1]["domain"], "rust");
-    assert_eq!(domains[1]["skill_body_tok"], 412);
+    assert!(domains.len() >= 2);
+    let cli = domains
+        .iter()
+        .find(|d| d["domain"] == "cli")
+        .expect("cli domain");
+    assert_eq!(cli["skill_body_tok"], 374);
+    assert_eq!(cli["max_law_tok"], 136);
+    assert_eq!(cli["max_guide_tok"], 959);
+    let rust = domains
+        .iter()
+        .find(|d| d["domain"] == "rust")
+        .expect("rust domain");
+    assert_eq!(rust["skill_body_tok"], 412);
     assert_eq!(v["data"]["errors"].as_array().unwrap().len(), 0);
     assert_eq!(v["data"]["warnings"].as_array().unwrap().len(), 0);
 }
@@ -280,7 +287,8 @@ fn compile_check_passes_and_reports_budgets() {
     assert_eq!(code, 0, "{}", out);
     assert!(out.contains("skill body 374/450 tok"), "{}", out);
     assert!(out.contains("skill body 412/450 tok"), "{}", out);
-    assert!(out.contains("compile check: PASS (2 domain(s), 0 error(s), 0 warning(s))"));
+    assert!(out.contains("compile check: PASS ("), "{}", out);
+    assert!(out.contains("0 error(s), 0 warning(s))"), "{}", out);
 }
 
 #[test]
@@ -469,11 +477,17 @@ fn laws_law_domain_src_list() {
 
     let (code, out, _) = run(&["list", "domains"]);
     assert_eq!(code, 0);
-    assert_eq!(out.lines().collect::<Vec<_>>(), vec!["cli", "rust"]);
+    let domains: Vec<&str> = out.lines().collect();
+    assert!(
+        domains.contains(&"cli") && domains.contains(&"rust"),
+        "{}",
+        out
+    );
+    assert_eq!(domains[0], "cli", "domains are sorted");
     let (_, out, _) = run(&["list", "components"]);
-    assert_eq!(out.lines().count(), 14);
+    assert!(out.lines().count() >= 14);
     let (_, out, _) = run(&["list", "guides"]);
-    assert_eq!(out.lines().count(), 16);
+    assert!(out.lines().count() >= 16);
 }
 
 #[test]
@@ -581,7 +595,7 @@ fn doctor_reports_isolated_machine_as_empty() {
     assert_eq!(code, 0, "{}", out);
     assert!(out.starts_with("lucid 4.0.0 (corpus "), "{}", out);
     assert!(
-        out.contains("corpus: 2 domains · 14 components · 44 laws · 16 guides · 16 sources"),
+        out.contains("corpus: ") && out.contains(" domains · ") && out.contains(" guides · "),
         "{}",
         out
     );
@@ -595,8 +609,8 @@ fn doctor_reports_isolated_machine_as_empty() {
     let (code, out, _) = run_isolated(&["doctor", "--json"], &home);
     assert_eq!(code, 0);
     let v: Value = serde_json::from_str(&out).unwrap();
-    assert_eq!(v["data"]["domains"], 2);
-    assert_eq!(v["data"]["guides"], 16);
+    assert!(v["data"]["domains"].as_u64().unwrap() >= 2);
+    assert!(v["data"]["guides"].as_u64().unwrap() >= 16);
     assert_eq!(v["data"]["on_path"], false);
     assert_eq!(v["data"]["corpus_hash"].as_str().unwrap().len(), 64);
     assert!(v["data"]["harnesses"]

@@ -1,0 +1,36 @@
+statistics/distributions/describe-shape-before-mean | Describe the shape of a distribution before quoting its mean
+principles: Name the Shape, Binomial by Normal, Standard Normal Reference | updated: 2026-12-15
+WHEN: a mean or standard deviation is about to be quoted for a variable; a metric is skewed by outliers or a long tail; choosing between mean and median for a dashboard or report
+DO:
+1. Plot the variable — histogram or density — before computing any summary number.
+2. Report n, mean, median, standard deviation and the interquartile range side by side.
+3. When mean and median diverge by more than a few percent, state that the shape is skewed.
+4. Convert to standard units before comparing tails or extremes across different scales.
+5. Use a normal approximation only after checking the count or sample is large enough for it.
+CODE python:
+```python
+import random
+import statistics as st
+
+random.seed(7)
+wait = sorted(round(random.expovariate(1 / 12), 1) for _ in range(500))
+q = st.quantiles(wait, n=4)
+
+summary = {
+    "n": len(wait), "mean": st.mean(wait), "median": st.median(wait),
+    "std": st.stdev(wait), "q25": q[0], "q75": q[2],
+}
+print({k: round(v, 2) for k, v in summary.items()})
+print("mean/median:", round(st.mean(wait) / st.median(wait), 2))  # > 1.1 -> skewed, report median
+```
+PITFALLS:
+- A mean of a skewed variable hides the tail → report the median and quartiles beside it.
+- Standard deviation on a bimodal variable → two peaks average into a valley nobody has.
+- Comparing raw-unit spreads across scales → convert to standard units first.
+- Using the normal approximation for small binomial counts → check the expected counts first.
+VERIFY:
+- A histogram or density plot sits next to every table of means.
+- Mean and median are both reported; a gap above 10% is labelled skewed.
+- Standard units are stated whenever distributions on different scales are compared.
+- Any normal approximation names the count or sample size that justifies it.
+SRC: ose-normal-distribution, ose-sampling-distributions

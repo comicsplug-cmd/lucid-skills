@@ -1,0 +1,46 @@
+statistics/sampling/count-independent-units | Count independent units, not rows, as your sample size
+principles: Independent Units Count, Pseudoreplication Refused, Sampling Distribution of the Mean | updated: 2026-12-15
+WHEN: stating the sample size of a study with repeated measurements; the same subject, batch or cluster is measured many times; a p-value came out significant from a small number of independent units
+DO:
+1. Name the independent unit — patient, batch, cluster — and the level it was assigned at.
+2. Count that unit for sample size; repeated measures of one unit are one sample.
+3. If subsamples are used, model the within-unit correlation (mixed model, GEE) or average them first.
+4. Judge estimates by the sampling distribution of the statistic, with its standard error attached.
+5. Declare the unit before analysis; changing it after seeing significance is pseudoreplication.
+CODE python:
+```python
+import random
+import statistics as st
+
+random.seed(11)
+rows = []
+for well in range(12):                      # 6 treated + 6 control wells
+    arm = "treated" if well < 6 else "control"
+    well_effect = random.gauss(10.0 if arm == "treated" else 10.8, 0.6)
+    for rep in range(4):                    # 4 technical replicates of the same well
+        rows.append({"well": well, "arm": arm, "rep": rep,
+                     "value": well_effect + random.gauss(0, 0.2)})
+
+def sem(values):
+    return st.stdev(values) / len(values) ** 0.5
+
+unit = {}
+for r in rows:
+    unit.setdefault((r["well"], r["arm"]), []).append(r["value"])
+unit_means = [{"arm": arm, "value": st.mean(vals)} for (_, arm), vals in unit.items()]
+
+print("rows:", len(rows), "| independent units:", len(unit))
+print("naive SE:", round(sem([r["value"] for r in rows if r["arm"] == "treated"]), 3),
+      "| unit-level SE:", round(sem([u["value"] for u in unit_means if u["arm"] == "treated"]), 3))  # about 2x larger
+```
+PITFALLS:
+- Treating technical replicates as independent subjects → the p-value is computed on a sample that does not exist.
+- Reporting n = 48 wells when only 12 were independently treated → the real sample is 12.
+- Switching the unit after seeing significance → that is pseudoreplication.
+- Averaging subsamples without saying so → the model should state the unit it counts.
+VERIFY:
+- The independent unit is named and its count matches the stated sample size.
+- Replicates are averaged or modelled with their correlation; rows ≠ n in the report.
+- The standard error comes from the sampling distribution of the independent-unit statistic.
+- The unit was declared before the analysis ran (plan, protocol or commit).
+SRC: sdw-pseudoreplication, ose-sampling-distributions
