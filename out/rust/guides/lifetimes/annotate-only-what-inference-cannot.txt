@@ -1,0 +1,56 @@
+rust/lifetimes/annotate-only-what-inference-cannot | Annotate lifetimes only where inference cannot
+principles: Inferred by Default, Scope of Validity, Lifetimes Ensure Validity | updated: 2026-12-15
+WHEN: missing lifetime specifier or expected named lifetime parameter; a struct or enum stores a reference; a function takes two references and returns a reference
+DO:
+1. Try without annotations first: one input reference makes the output borrow it; &self makes the output borrow self.
+2. Annotate only where elision cannot decide: two input references with a returned reference, or a struct holding a reference.
+3. Name the relationship, not a duration: fn longest<'a>(x: &'a str, y: &'a str) -> &'a str ties the output to both inputs.
+4. On a struct holding a reference, add one lifetime parameter and repeat it on the impl block.
+5. Let the checker reject a caller that keeps the output past its inputs; fix ownership there, never with 'static.
+CODE rust:
+```rust
+// No annotations needed: one input reference -> the output borrows it.
+fn first_word(s: &str) -> &str {
+    s.split_whitespace().next().unwrap_or("")
+}
+
+// Two input references, one returned: the annotation states which relation holds.
+fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {
+    if x.len() >= y.len() { x } else { y }
+}
+
+// A struct that stores a reference needs a lifetime parameter.
+struct Excerpt<'a> {
+    part: &'a str,
+}
+
+impl<'a> Excerpt<'a> {
+    fn part(&self) -> &str {
+        // Elided: the output borrows from &self.
+        self.part
+    }
+
+    fn choose(&self, note: &'a str) -> &'a str {
+        // Explicit: both inputs share 'a, so either can be returned.
+        if note.is_empty() { self.part } else { note }
+    }
+}
+
+fn main() {
+    let text = String::from("hello world");
+    let e = Excerpt { part: first_word(&text) };
+    println!("{} {}", e.choose(""), longest(e.part(), "hi"));
+}
+```
+PITFALLS:
+- Annotating every reference → annotations stop carrying information; readers learn to ignore them.
+- Returning 'static to dodge the error → only literals and leaked data qualify; a caller's String does not.
+- Cloning to end a lifetime error → hides the ownership question; return the owned value or take ownership.
+- Storing a reference in a struct that should own its data → String or Vec<T> fields need no lifetime parameter.
+- Two input references with an elided output → the compiler refuses; annotate which input the output ties to.
+VERIFY:
+- cargo check passes with no missing lifetime specifier errors.
+- rg "'static" src shows no 'static added to silence a borrow error.
+- Functions with one input reference carry no explicit lifetime; structs with reference fields do.
+- A caller that outlives its input fails to compile.
+SRC: rust-lifetimes, rust-borrowing

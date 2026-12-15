@@ -24,10 +24,10 @@ Theming: Contrast Transfer, Elevation, Persistence, Remapping, Theme Scope
 Typography: Type Scale, Modular Ratio, Measure, Leading, Rank, Script
 Visual Hierarchy: Rank, Proximity, Restraint, Von Restorff, No Primary, Norm
 
-PAYLOADS
-lucid laws ui/<Component>  ->  Name | law: ... | why: ... | do: ... | break: ... | guides: ... | src: ...
-lucid guide show ui/<id>   ->  WHEN / DO / CODE / PITFALLS / VERIFY / SRC
-lucid guide search "<job>"  ->  guide ids
-
 GUIDES
-layout/group-related-fields = Group related fields so the form reads without borders [Proximity, Similarity, Common Region, Alignment]
+layout/group-related-fields = Group related fields so the form reads without borders
+
+PAYLOADS
+lucid laws ui/<Component>  ->  law lines (Name | law | why | do | break | guides | src)
+lucid guide show ui/<id>  ->  WHEN / DO / CODE / PITFALLS / VERIFY / SRC
+lucid guide search "<job>"  ->  guide ids

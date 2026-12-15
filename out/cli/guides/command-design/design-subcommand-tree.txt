@@ -1,0 +1,74 @@
+cli/command-design/design-subcommand-tree | Design a guessable, composable subcommand tree
+principles: Composable by Design, Guessable Patterns, Subcommand Help | updated: 2026-12-15
+WHEN: a CLI has outgrown a single command; naming subcommands for a new tool; deciding between flags and subcommands
+DO:
+1. Model the domain as nouns and verbs in one order at every level: tool issue list, tool issue close <id>.
+2. Use the words users already say for the job; copy the established pattern (git, docker, gh) instead of inventing one.
+3. Give every subcommand its own --help with a one-line description and a working example.
+4. Keep flag names consistent across subcommands and accept global flags on the parent.
+5. Compose through standard streams: results on stdout, messages on stderr, honest exit codes, --json opt-in.
+6. With no arguments, print concise help and exit 2 when a subcommand is required.
+CODE rust:
+```rust
+const HELP: &str = "\
+tool — manage issues
+
+USAGE:
+  tool issue <list|open|close> [OPTIONS]
+
+COMMANDS:
+  issue list [--state open|closed] [--json]   List issues
+  issue open <id>                             Reopen an issue
+  issue close <id> [--force]                  Close an issue
+
+Run `tool issue <command> --help` for command help.";
+
+fn help_for(topic: &str) -> String {
+    let key = topic.split_whitespace().take(2).collect::<Vec<_>>().join(" ");
+    match key.as_str() {
+        "issue list" => "tool issue list [--state open|closed] [--json]\n\nList issues.\nExample: tool issue list --state open".into(),
+        "issue open" => "tool issue open <id>\n\nReopen an issue.\nExample: tool issue open 42".into(),
+        "issue close" => "tool issue close <id> [--force]\n\nClose an issue.\nExample: tool issue close 42 --force".into(),
+        _ => HELP.into(),
+    }
+}
+
+fn list_issues(rest: &[&str]) -> String {
+    if rest.contains(&"--json") { r#"{"issues":[]}"#.into() } else { "no open issues".into() }
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.iter().any(|a| a == "--help" || a == "-h") {
+        let topic = args.iter().filter(|a| !a.starts_with('-')).cloned().collect::<Vec<_>>().join(" ");
+        println!("{}", help_for(&topic));
+        return;
+    }
+    match args.iter().map(String::as_str).collect::<Vec<_>>().as_slice() {
+        ["issue", "list", rest @ ..] => println!("{}", list_issues(rest)),
+        ["issue", "open", id, ..] => println!("opened issue {id}"),
+        ["issue", "close", id, rest @ ..] => {
+            if rest.contains(&"--force") {
+                println!("closed issue {id}");
+            } else {
+                eprintln!("error: closing is destructive; pass --force. Try: tool issue close {id} --force");
+                std::process::exit(2);
+            }
+        }
+        [] => { eprintln!("{HELP}"); std::process::exit(2); }
+        _ => { eprintln!("error: unknown command. Try: tool --help"); std::process::exit(2); }
+    }
+}
+```
+PITFALLS:
+- One flat command with dozens of flags → verbs are undiscoverable; split into subcommands.
+- Mixing tool <verb> <noun> and tool <noun> <verb> at one level → users guess wrong; keep one order.
+- Subcommands without their own --help → the actual work stays undocumented.
+- Flags accepted only before the subcommand → tool issue list --json fails; accept them in both positions or document one.
+- Synonym subcommands (remove, delete, rm) → pick one name and alias the rest.
+VERIFY:
+- bin --help lists every subcommand with a one-line description.
+- bin <cmd> --help exits 0 and shows an example for each subcommand.
+- bin with no arguments prints concise help and exits 2.
+- bin <cmd> --json | jq . parses when --json is supported.
+SRC: clig, clap-tutorial

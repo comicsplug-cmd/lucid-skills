@@ -85,6 +85,35 @@ def validate(meta, components, laws, guides, sources):
     return errs, warns, guide_ids
 
 
+def check_budgets(meta, components, laws, guides, sources):
+    """Token budgets (FORMAT.md §6): the build fails when any payload exceeds its budget."""
+    errs = []
+    domain = meta["name"]
+    guide_ids = {g["id"] for g in guides}
+    skill = compile_skill(meta, components, guides, guide_ids)
+    parts = skill.split("---\n", 2)
+    body = parts[2] if len(parts) == 3 else skill
+    if tok(body) > 450:
+        errs.append(f"SKILL body {tok(body)} tok > 450")
+    by_comp = {}
+    for l in laws:
+        by_comp.setdefault(l["component"], []).append(l)
+    for comp, ls in by_comp.items():
+        txt = compile_laws(domain, comp, ls, guide_ids)
+        for line in txt.strip().split("\n")[1:]:
+            if tok(line) > 140:
+                errs.append(f"law line {line.split(' | ')[0]!r} {tok(line)} tok > 140")
+    for g in guides:
+        t = tok(compile_guide(domain, g))
+        if t > 1600:
+            errs.append(f"guide {g['id']}: payload {t} tok > 1600")
+    for s in sources:
+        for line in compile_source(s).strip().split("\n"):
+            if tok(line) > 120:
+                errs.append(f"source {s['id']}: line {tok(line)} tok > 120")
+    return errs
+
+
 def compile_skill(meta, components, guides, guide_ids):
     out = ["---", f"name: {meta['name']}", "lucid: domain", "agent_created: true", "description: |"]
     out.append("  " + meta["description"])
@@ -92,24 +121,25 @@ def compile_skill(meta, components, guides, guide_ids):
             f"RULE: {meta['preamble']}", "", "COMPONENTS"]
     for c in components:
         out.append(f"{c['id']}: " + ", ".join(c["laws"]))
-    out += ["", "PAYLOADS",
-            f"lucid laws {meta['name']}/<Component>  ->  Name | law: ... | why: ... | do: ... | break: ... | guides: ... | src: ...",
-            f"lucid guide show {meta['name']}/<id>   ->  WHEN / DO / CODE / PITFALLS / VERIFY / SRC",
-            "lucid guide search \"<job>\"  ->  guide ids", "", "GUIDES"]
+    out += ["", "GUIDES"]
     for g in guides:
-        out.append(f"{g['id']} = {g['title']} [{', '.join(g['principles'])}]")
+        out.append(f"{g['id']} = {g['title']}")
+    out += ["", "PAYLOADS",
+            f"lucid laws {meta['name']}/<Component>  ->  law lines (Name | law | why | do | break | guides | src)",
+            f"lucid guide show {meta['name']}/<id>  ->  WHEN / DO / CODE / PITFALLS / VERIFY / SRC",
+            "lucid guide search \"<job>\"  ->  guide ids"]
     return "\n".join(out) + "\n"
 
 
 def compile_laws(domain, component, comp_laws, guide_ids):
-    planned = []
+    referenced = []
     lines = []
     for l in comp_laws:
         gs = []
         for gid in l.get("guides", []):
             gs.append(gid if gid in guide_ids else gid + "?")
-            if gid not in guide_ids and gid not in planned:
-                planned.append(gid)
+            if gid not in referenced:
+                referenced.append(gid)
         src = ", ".join(l.get("src") or []) or "-"
         lines.append(" | ".join([
             l["name"],
@@ -120,7 +150,8 @@ def compile_laws(domain, component, comp_laws, guide_ids):
             "guides: " + (", ".join(gs) or "-"),
             "src: " + src,
         ]))
-    header = f"{domain}/{component} | {len(comp_laws)} laws | guides: " + (", ".join(g if g in guide_ids else g + "?" for g in planned) or "-")
+    header = f"{domain}/{component} | {len(comp_laws)} laws | guides: " + (
+        ", ".join(g if g in guide_ids else g + "?" for g in referenced) or "-")
     return header + "\n" + "\n".join(lines) + "\n"
 
 
@@ -176,6 +207,7 @@ def main():
     sources = load_jsonl(os.path.join(a.store, "sources.jsonl"))
 
     errs, warns, guide_ids = validate(meta, components, laws, guides, sources)
+    errs = errs + check_budgets(meta, components, laws, guides, sources)
     for e in errs:
         print("ERROR  " + e)
     for w in warns:

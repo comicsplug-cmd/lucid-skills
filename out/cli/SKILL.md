@@ -18,14 +18,16 @@ Help Text: Comprehensive Help, Examples Included, Errors Suggest Next Step
 Machine-Readable Output: Stable Format on Stdout, Decoration Opt-Out, Line Text Pipes
 Output Streams: Primary to Stdout, Messaging to Stderr, Clean Pipes
 
-PAYLOADS
-lucid laws cli/<Component>  ->  Name | law: ... | why: ... | do: ... | break: ... | guides: ... | src: ...
-lucid guide show cli/<id>   ->  WHEN / DO / CODE / PITFALLS / VERIFY / SRC
-lucid guide search "<job>"  ->  guide ids
-
 GUIDES
-output-streams/stdout-vs-stderr = Keep stdout for the answer, stderr for the conversation [Primary to Stdout, Messaging to Stderr, Clean Pipes, Decoration Opt-Out]
-exit-codes/exit-code-table = Map failure modes to a documented exit-code table [Zero Is Success, Map Failure Modes, Signals Predictable, Documented Codes]
-machine-readable-output/json-envelope = Print one JSON envelope for --json [Stable Format on Stdout, Line Text Pipes, Decoration Opt-Out]
-arguments/never-prompt-in-scripts = Never let a prompt hang a script [Flags Over Prompts, Never Require a Prompt, Force Flags for Danger, Required Means Guided]
-help-text/help-that-teaches = Write --help as the manual users actually read [Comprehensive Help, Examples Included, Errors Suggest Next Step]
+output-streams/stdout-vs-stderr = Keep stdout for the answer, stderr for the conversation
+exit-codes/exit-code-table = Map failure modes to a documented exit-code table
+machine-readable-output/json-envelope = Print one JSON envelope for --json
+arguments/never-prompt-in-scripts = Never let a prompt hang a script
+help-text/help-that-teaches = Write --help as the manual users actually read
+automation/run-unattended = Make destructive commands safe to run unattended
+command-design/design-subcommand-tree = Design a guessable, composable subcommand tree
+
+PAYLOADS
+lucid laws cli/<Component>  ->  law lines (Name | law | why | do | break | guides | src)
+lucid guide show cli/<id>  ->  WHEN / DO / CODE / PITFALLS / VERIFY / SRC
+lucid guide search "<job>"  ->  guide ids

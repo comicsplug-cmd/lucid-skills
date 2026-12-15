@@ -1,6 +1,6 @@
 # Plan: law-governed domains with MWG-style guides
 
-Status: proposal v3 for approval. Nothing in `references/lucid-skills/` has been modified.
+Status: approved. Pilot `rust` + `cli` store, compiler and gate v2 are in place — see `plan/STATUS.md`.
 Law map for all 34 domains: `plan/PRINCIPLES.md`. Domain-fit review: `plan/TAXONOMY.md`. Worked example: `plan/example-ui/`.
 Principles audit (all 35 domains / 327 components): `plan/AUDIT.md`.
 Storage + payload format: `plan/FORMAT.md` (+ prototype `plan/format/`).

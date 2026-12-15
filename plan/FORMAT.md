@@ -86,17 +86,20 @@ Layout: Proximity, Similarity, Common Region, Continuity, Closure, Alignment, Br
 Colour: Contrast, Naming, Ramp, Redundancy, Elevation
 …
 
-PAYLOADS
-lucid laws ui/<Component>  ->  Name | law: ... | why: ... | do: ... | break: ... | guides: ... | src: ...
-lucid guide show ui/<id>   ->  WHEN / DO / CODE / PITFALLS / VERIFY / SRC
-lucid guide search "<job>"  ->  guide ids
-
 GUIDES
-layout/group-related-fields = Group related fields so the form reads without borders [Proximity, Similarity, Common Region, Alignment]
+layout/group-related-fields = Group related fields so the form reads without borders
+…
+
+PAYLOADS
+lucid laws ui/<Component>  ->  law lines (Name | law | why | do | break | guides | src)
+lucid guide show ui/<id>  ->  WHEN / DO / CODE / PITFALLS / VERIFY / SRC
+lucid guide search "<job>"  ->  guide ids
 ```
 
 No headings, no tables, no bold. The `COMPONENTS` map is kept in full: law names visible for
-free are what let the model judge before any tool call.
+free are what let the model judge before any tool call. The guide index carries id + title only
+— its `[principles]` list is dropped from `SKILL.md` (it stays in the guide payload) so the body
+holds the 450-token budget with 9 guides; every law is already named in `COMPONENTS`.
 
 ### 3.2 Laws payload — `lucid laws ui/Layout`
 
@@ -166,15 +169,15 @@ wikipedia-gestalt | practitioner | https://en.wikipedia.org/wiki/Gestalt_psychol
 
 | Payload | Baseline (markdown) | Tokens | Compiled | Tokens | Δ |
 |---|---|---|---|---|---|
-| `SKILL.md` | `plan/example-ui/SKILL.md` | 861 | `out/ui/SKILL.md` | **599** | −30% |
-| `SKILL.md` | repo `ui/SKILL.md` + `Default.md` | 1,473 | same | **599** | −59% |
+| `SKILL.md` | `plan/example-ui/SKILL.md` | 861 | `out/ui/SKILL.md` | **583** | −32% |
+| `SKILL.md` | repo `ui/SKILL.md` + `Default.md` | 1,473 | same | **583** | −60% |
 | Layout laws | `example-ui` Layout.md + 3 law records (3 laws) | 1,410 | `out/ui/laws/Layout.txt` (6 laws) | **714** | −49% (per law 470 → 113) |
 | Guide | `example-ui` guide markdown | 1,856 | `out/ui/guides/…txt` | **1,322** | −29% |
 | — guide prose | markdown prose | 1,107 | compiled prose | **585** | −47% |
 | — guide code | markdown code | 749 | compiled code | **737** | unchanged (kept verbatim) |
 | **Per-task load** (Layout) | repo: 17 files (SKILL+Default+Layout+8 principles+6 notes) | **3,363** | 3 payloads (SKILL + laws + guide) | **2,635** | **−22%** with 6 laws incl. break clauses + full guide + 2 code blocks |
 
-Compiled `SKILL.md` breakdown: frontmatter 199 + body 399. Law line: 99–132 tokens (avg 113).
+Compiled `SKILL.md` breakdown: frontmatter 200 + body 383. Law line: 99–132 tokens (avg 113).
 Guide: 737 code + 585 prose/labels.
 
 Whole corpus today: **338,494 tokens / 2,718 files** — 87,094 (26%) frontmatter + backlink
@@ -184,19 +187,29 @@ payloads inside budgets.
 
 ---
 
-## 6. What the compiler enforces
+## 6. What the compiler and gate enforce
 
-- `guide.principles` ⊆ laws recorded for that component → error otherwise.
+- `guide.principles` resolve to law records in the same domain → error otherwise. A guide may
+  apply laws owned by another component of its domain, but the owning law's `guides` list must
+  name the guide back (law ↔ guide symmetry is checked in both directions).
 - `guide.sources` ⊆ `sources.jsonl` → error otherwise.
-- `law.guides` missing from store → warning + `?` suffix (planned).
-- `law.src` empty → warning (unsourced, prints `-`).
-- component law names without records → one summary warning (pilot slice).
+- `law.guides` missing from store → warning + `?` suffix (planned) in the compiler; **gate v2
+  fails** on a planned guide.
+- `law.src` empty → warning in the compiler (prints `-`); **gate v2 fails** (every law grounded).
+- component law names without records → one summary warning (pilot slice); gate fails.
 - **Token budgets (fail the build when exceeded):** `SKILL.md` body ≤ 450; law line ≤ 140;
-  guide payload ≤ 1,600; source line ≤ 120. Budgets are part of the format so the corpus
-  cannot silently bloat back to markdown.
+  guide payload ≤ 1,600; source line ≤ 120. Enforced by `compile.py` (`check_budgets`) and
+  reported by `gate.py`.
 
-`gate.py` v2 validates the store (schemas, references, budgets); it never parses payloads.
-`out/` is gitignored; the runtime SQLite index is built from the store.
+`plan/format/gate.py` v2 is the fail-closed validator over the store; it never parses payloads.
+It checks: meta + SKILL description contract (`MANDATORY`, `Trigger immediately for:`,
+`DO NOT trigger for:`); 3–8 laws per component; law id `<domain>.<component>.<name>`; law ≤ 160
+chars and declarative; why/do/break present; src resolves; guide id `<component>/<slug>`; when
+2–4; do 3–7 steps ≤ 30 words; pitfalls 3–8; verify 3–8; ≥ 1 code block; sources resolve with
+locators, no duplicate quotes, no publisher stubs; every component has ≥ 1 guide; every law is
+served by ≥ 1 existing guide; law ↔ guide symmetry; all four token budgets. Exit 0 pass, 1 fail;
+`--json` prints the `{ok, command, data}` envelope.
+`out/` is disposable: regenerated by the compiler from the store, never hand-edited.
 
 ---
 
@@ -204,14 +217,21 @@ payloads inside budgets.
 
 ```
 plan/format/
-├── compile.py                 # store → payloads + validation + token report
-├── store/ui/                  # meta.json, components.jsonl, laws.jsonl (6 Layout laws),
-│                              # guides.jsonl (1 guide), sources.jsonl (2 works)
+├── compile.py                 # store → payloads + validation + token budgets + token report
+├── gate.py                    # gate v2: fail-closed store validation (coverage, symmetry, budgets)
+├── store/ui/                  # prototype slice: meta, 1 component, 6 Layout laws, 1 guide, 2 works
 └── out/ui/                    # SKILL.md, laws/Layout.txt, guides/layout/group-related-fields.txt
+
+corpus/<domain>/               # the real store (pilot: rust, cli)
+out/<domain>/                  # compiled payloads for every domain in corpus/
 ```
 
 ```bash
-python3 plan/format/compile.py --compare
+python3 plan/format/gate.py --store corpus                 # all domains, fail-closed
+python3 plan/format/gate.py --store corpus --domain rust --json
+python3 plan/format/compile.py --store corpus/rust --out out/rust
+python3 plan/format/compile.py --store corpus/cli  --out out/cli
+python3 plan/format/compile.py --compare                   # prototype slice vs markdown baselines
 ```
 
 ## 8. Decisions for you

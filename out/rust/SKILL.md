@@ -18,12 +18,18 @@ Enums and Matching: Absence Encoded, Exhaustive Matching, One Variant
 Errors: Two Variants Handled, Interpretable Failures, Repairable Returns
 Concurrency: Independent Parts, Immutability Enables Safety, Spawned Closures
 
-PAYLOADS
-lucid laws rust/<Component>  ->  Name | law: ... | why: ... | do: ... | break: ... | guides: ... | src: ...
-lucid guide show rust/<id>   ->  WHEN / DO / CODE / PITFALLS / VERIFY / SRC
-lucid guide search "<job>"  ->  guide ids
-
 GUIDES
-ownership/borrow-or-clone = Borrow before you clone [Borrow Before Clone, One Owner, One Mutable Reference, Immutable by Default]
-errors/result-and-question-mark = Return Result and propagate with ? [Two Variants Handled, Interpretable Failures, Repairable Returns]
-enums-and-matching/make-illegal-states-unrepresentable = Make illegal states unrepresentable [One Variant, Exhaustive Matching, Absence Encoded]
+ownership/borrow-or-clone = Borrow before you clone
+errors/result-and-question-mark = Return Result and propagate with ?
+enums-and-matching/make-illegal-states-unrepresentable = Make illegal states unrepresentable
+ownership/drop-and-raii = Tie resource cleanup to scope with Drop
+ownership/shadow-to-transform = Shadow to transform a value, not to mutate it
+borrowing/resolve-conflicting-borrows = Resolve conflicting borrows without cloning
+lifetimes/annotate-only-what-inference-cannot = Annotate lifetimes only where inference cannot
+traits-and-generics/bound-exactly-what-you-use = Bound generics by exactly what the body uses
+concurrency/spawn-independent-work = Spawn threads for independent work and join them
+
+PAYLOADS
+lucid laws rust/<Component>  ->  law lines (Name | law | why | do | break | guides | src)
+lucid guide show rust/<id>  ->  WHEN / DO / CODE / PITFALLS / VERIFY / SRC
+lucid guide search "<job>"  ->  guide ids
