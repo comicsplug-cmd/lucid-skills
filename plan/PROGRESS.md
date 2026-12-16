@@ -70,6 +70,15 @@ cargo clippy --all-targets --locked -- -D warnings
 git add -A && git commit -m "Add <domain> domain: N of 34 domains" && git push origin main
 ```
 
+## Environment notes
+
+- The v3 source corpus at `/tmp/lucid-v3` is a shallow clone and can vanish; re-create it with
+  the clone command above before any build. The builder reads law/why/do text from it, so a
+  missing tree fails the gate with "law missing or empty".
+- Backfilled notes live in the repo at `plan/tools/convert/evidence/<domain>/` and are
+  auto-synced into the v3 tree by `lucid_extract.py`, so a re-clone does not lose them.
+- `/tmp/lucid-v3-old-backfill` holds the previous tree before the re-clone; safe to delete.
+
 ## Hard-won rules (don't rediscover)
 
 - Quotes are extracted verbatim from the live page and verified by a normalized substring check;

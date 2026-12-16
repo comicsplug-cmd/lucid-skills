@@ -9,7 +9,8 @@ REPO = os.path.expanduser("~/lucid-skills-v4")
 
 
 def main(domain):
-    spec = importlib.util.spec_from_file_location("cfg", f"/tmp/cfg_{domain}.py")
+    HERE = os.path.dirname(os.path.abspath(__file__))
+    spec = importlib.util.spec_from_file_location("cfg", os.path.join(HERE, f"cfg_{domain}.py"))
     cfg = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(cfg)
     n = 0
