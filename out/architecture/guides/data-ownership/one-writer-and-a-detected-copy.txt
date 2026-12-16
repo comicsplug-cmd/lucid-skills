@@ -1,0 +1,36 @@
+architecture/data-ownership/one-writer-and-a-detected-copy | One writer per fact and a drift-checked copy
+principles: Single Writer, Derived Total, Cross-Join Cost, Stated Lag, Drift Detection | updated: 2026-12-15
+WHEN: two services update the same table; readers recompute the same total; a reporting copy is queried
+DO:
+1. Give every fact one owning writer.
+2. Recompute derived totals once, from the owning write side.
+3. Cost cross-service joins as latency and partial failures.
+4. State a copy's lag and reconcile it against the source on a schedule.
+CODE python:
+```python
+SOURCE = {'orders': [{'id': 'o1', 'total': 20}, {'id': 'o2', 'total': 5}]}
+REPLICA = {'orders': [{'id': 'o1', 'total': 20}], 'lag_seconds': 30, 'checked_at': 0}
+
+SOURCE['orders'].append({'id': 'o3', 'total': 7})      # replica not yet refreshed
+print('source total:', sum(r['total'] for r in SOURCE['orders']))
+print('copy total:', sum(r['total'] for r in REPLICA['orders']), f"(lag {REPLICA['lag_seconds']}s)")
+
+def reconcile(replica, source):
+    source_total = sum(r['total'] for r in source['orders'])
+    copy_total = sum(r['total'] for r in replica['orders'])
+    return 200 if source_total == copy_total else 409, {'source': source_total, 'copy': copy_total}
+
+print('drift check:', reconcile(REPLICA, SOURCE))
+```
+PITFALLS:
+- Two writers to one fact → two truths that disagree later.
+- Each reader deriving the total → divergent answers to the same question.
+- Join split across services → latency and partial failures where one query used to be.
+- Copy presented as current → a second source of truth with no stated lag.
+- Drift undetected → the first person to notice is a customer.
+VERIFY:
+- Every fact has one owning writer.
+- Derived totals are computed once from the write side.
+- Cross-service joins are costed explicitly.
+- Copies state their lag and are reconciled on a schedule.
+SRC: fowler-cqrs, fowler-event-sourcing, fowler-reporting-database

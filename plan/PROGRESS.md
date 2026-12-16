@@ -70,6 +70,20 @@ cargo clippy --all-targets --locked -- -D warnings
 git add -A && git commit -m "Add <domain> domain: N of 34 domains" && git push origin main
 ```
 
+## Parallel work on this repo
+
+Another session pushes domains to the same `main` (seen 2026-12-16: `architecture`,
+`devops`, `code-review`). Before pushing, `git fetch && git log HEAD..origin/main` and
+rebase; keep the other session's corpus for any domain it owns unless yours is strictly
+more complete and gate-green, and say so in the commit message.
+
+Two traps seen during that rebase:
+- `out/` must be regenerated with `rm -rf out && cargo run --release -- compile corpus --out out`
+  when a domain is replaced; stale files left in `out/` make
+  `compile_output_is_byte_identical_to_checked_in_payloads` fail.
+- The rebase can leave a duplicated `plan/tools/convert/evidence/<domain>/Knowledge/` tree if
+  notes were copied with `cp -r src/*/Knowledge dest/`; keep only the component-relative dirs.
+
 ## Environment notes
 
 - The v3 source corpus at `/tmp/lucid-v3` is a shallow clone and can vanish; re-create it with

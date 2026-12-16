@@ -1,0 +1,44 @@
+architecture/boundaries/own-every-flow-end-to-end | Own each flow end to end and guard its boundary
+principles: Seam, Enforcement, Shared Writer, Proof by Replacement, Mirroring Cost, End-to-End Ownership | updated: 2026-12-15
+WHEN: two services share a table; a boundary is drawn but nothing checks it; a flow spans four teams
+DO:
+1. Draw a boundary only where the two sides change independently.
+2. Assign one owner to the whole flow, interface, logic and data.
+3. Enforce the boundary at runtime, not only in the diagram.
+4. Prove the boundary by replacing one side without touching the other.
+CODE python:
+```python
+class Orders:
+    # One owner owns interface, logic and data for this capability.
+    def __init__(self, table):
+        self.table = table
+
+    def place(self, order):
+        if order['total'] < 0:
+            raise ValueError('boundary check, not diagram comment')
+        self.table.append(order)
+        return order['id']
+
+orders = Orders([])
+print(orders.place({'id': 'o1', 'total': 20}))
+
+# Proof by replacement: a second implementation satisfies the same boundary.
+class OrdersFromCache(Orders):
+    def place(self, order):
+        return f'cached:{order["id"]}'
+
+print(OrdersFromCache([]).place({'id': 'o2', 'total': 5}))
+print('a shared table written by two services would dissolve this boundary')
+```
+PITFALLS:
+- Boundary drawn over code that always changes together → a seam with no load.
+- Interface owned by one team, data by another → no one can change the flow alone.
+- Boundary in the diagram only → it erodes at the first deadline.
+- Mirror copy added without measuring lag and rebuild cost → a second system nobody budgeted.
+VERIFY:
+- Each boundary separates sides that change independently.
+- Each capability has one owner from interface to data.
+- Boundary rules are enforced at runtime.
+- One side has been replaced without changing the other.
+- Any mirror states its lag and rebuild cost.
+SRC: fowler-bounded-context, wikipedia-end-to-end, fowler-integration-database

@@ -1,0 +1,45 @@
+architecture/consistency-models/name-the-guarantee-per-operation | Name the guarantee per operation and dedupe consumers
+principles: CAP Tradeoff, Consistency Scope, Duplicate Delivery, Self-Sequencing, Measured Convergence, Committed Publish | updated: 2026-12-15
+WHEN: a replica is read after a write; a consumer may receive duplicates; ordering is assumed from the broker
+DO:
+1. Decide CAP for the store explicitly rather than assuming all three.
+2. State the consistency guarantee per operation, not per system.
+3. Give consumers a dedupe key so at-least-once delivery is safe.
+4. Carry the sequence in the message so ordering survives transport.
+5. Measure convergence and publish from the committed log.
+CODE python:
+```python
+import hashlib
+
+def dedupe(message_id, payload, seen):
+    fingerprint = hashlib.sha256(str(sorted(payload.items())).encode()).hexdigest()
+    if message_id in seen:
+        return 'duplicate'                      # at-least-once means consumers dedupe
+    seen.add(message_id)
+    return f'applied {fingerprint[:8]}'
+
+seen = set()
+print(dedupe('m1', {'order': 'o1'}, seen))
+print(dedupe('m1', {'order': 'o1'}, seen))
+
+# Self-sequencing: the message carries its position, not the transport's order.
+messages = [{'seq': 1, 'body': 'created'}, {'seq': 2, 'body': 'paid'}]
+state = None
+for message in sorted(messages, key=lambda m: m['seq']):
+    state = message['body']
+print('state after ordered replay:', state)
+print('per-operation guarantee: read-your-writes on /orders/{id}, eventual on /reports')
+```
+PITFALLS:
+- CAP treated as three simultaneous claims → strong consistency and availability assumed together.
+- Consistency demanded everywhere → either unavailable or expensive.
+- Exactly-once assumed → a duplicate write on every retry.
+- Ordering expected from transport → a partitioned consumer applies them wrongly.
+- Publish inside the request → a rollback silently drops the event.
+VERIFY:
+- Each operation's consistency guarantee is written down.
+- Consumers dedupe by key and are idempotent.
+- Messages carry their own sequence.
+- Convergence is measured, not assumed.
+- Events publish from the committed log.
+SRC: wikipedia-cap-theorem, aws-idempotent-apis, kleppmann-locking

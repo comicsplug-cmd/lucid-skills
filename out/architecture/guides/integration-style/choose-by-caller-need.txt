@@ -1,0 +1,40 @@
+architecture/integration-style/choose-by-caller-need | Choose integration by the caller's need and cost the chain
+principles: Caller Need, Shared Database Ban, Chain Cost, Unknown Fields, Owner Decides | updated: 2026-12-15
+WHEN: a service-to-service flow is designed; two services share a database; a request fans out through many hops
+DO:
+1. Choose events when no answer is needed and request-response when it is.
+2. Let the owner of the data decide its model; negotiate the contract.
+3. Ban other services writing to a service's database.
+4. Count the chain's latency and availability before adding a hop.
+CODE python:
+```python
+def choose_integration(needs_answer):
+    return 'request-response' if needs_answer else 'event'
+
+print(choose_integration(False), '- audit trail: fire and forget')
+print(choose_integration(True), '- checkout total: caller needs the number')
+
+OWNERSHIP = {'orders': 'orders-team', 'customers': 'identity-team'}
+OTHER_SERVICE_READING = 'reports-team'
+print('owner decides the model:', OWNERSHIP['orders'])
+print('other services read through the interface, never its tables')
+
+CHAIN = [{'service': 'gateway', 'ms': 5, 'uptime': 0.999},
+         {'service': 'orders', 'ms': 40, 'uptime': 0.999},
+         {'service': 'payments', 'ms': 60, 'uptime': 0.995}]
+print('chain latency:', sum(hop['ms'] for hop in CHAIN), 'ms')
+print('chain availability:', round(__import__('math').prod(hop['uptime'] for hop in CHAIN), 4))
+```
+PITFALLS:
+- Events forced where an answer is needed → the caller invents polling.
+- Consumer dictating the owner's schema → one consumer's convenience becomes every consumer's constraint.
+- Another service writing to the database → the boundary dissolves without a vote.
+- Chain assumed to be one call → latency and availability multiply.
+- Consumers rejecting unknown fields → additive changes become outages.
+VERIFY:
+- Each integration choice follows the caller's need for an answer.
+- The data owner shapes the model.
+- No service writes to another's database.
+- Chain latency and availability are counted.
+- Consumers tolerate unknown fields.
+SRC: fowler-event-driven, fowler-microservices, fowler-consumer-driven-contracts
