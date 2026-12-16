@@ -1,0 +1,38 @@
+qa-testing/exploratory/charter-every-session | Charter every session and record unfamiliar outputs
+principles: Charter, Unfamiliar Output, Output Note | updated: 2026-12-15
+WHEN: a feature has no scripted tests; a tester has time for exploration; a release candidate is being assessed
+DO:
+1. Write a charter that names the mission and the time box.
+2. Focus attention on the charter's mission.
+3. Record unfamiliar outputs as signals, not noise.
+4. Record what the session did not cover as well as what it found.
+CODE python:
+```python
+session = {
+    'charter': 'Explore report export with large datasets',
+    'time_box_minutes': 60,
+    'covered': ['export to CSV', 'export with 10k rows', 'export with filters'],
+    'not_covered': ['export to PDF', 'scheduled export', 'export permissions'],
+    'unfamiliar_outputs': ['CSV with 10k rows opens slowly in Excel'],
+}
+
+def summarize(session):
+    return {
+        'charter': session['charter'],
+        'coverage': f"{len(session['covered'])}/{len(session['covered']) + len(session['not_covered'])}",
+        'signals': len(session['unfamiliar_outputs']),
+    }
+
+print(summarize(session))
+```
+PITFALLS:
+- No charter → the session drifts and covers nothing deeply.
+- Unfamiliar output ignored → a real defect is dismissed as noise.
+- Nothing recorded → findings cannot be reviewed or reproduced.
+- Everything tested → no focus, no depth.
+VERIFY:
+- Every session has a written charter.
+- Unfamiliar outputs are recorded as signals.
+- Coverage and gaps are both documented.
+- Findings lead to bugs or scripted tests.
+SRC: wikipedia-exploratory-testing

@@ -1,0 +1,58 @@
+qa-testing/unit-tests/partition-boundary-determinism | Partition inputs, test boundaries, and keep tests deterministic
+principles: Equivalence Partitioning, Boundary Values, Determinism, Assumes | updated: 2026-12-15
+WHEN: a new function is added; tests are slow and redundant; a test passes locally but fails in CI
+DO:
+1. Partition inputs into valid and invalid equivalence classes.
+2. Test one representative from each class.
+3. Test minimum, maximum, just inside and just outside every range.
+4. Inject time, seed randomness, and isolate mutable state.
+5. One assertion per test when order is the behaviour.
+CODE python:
+```python
+def classify_age(age):
+    if age < 0:
+        return 'invalid'
+    if age < 18:
+        return 'minor'
+    if age < 65:
+        return 'adult'
+    return 'senior'
+
+PARTITIONS = {
+    'invalid': [-1, -100],
+    'minor': [0, 1, 17],
+    'adult': [18, 40, 64],
+    'senior': [65, 66, 120],
+}
+
+def test_partition():
+    for cls, values in PARTITIONS.items():
+        for v in values:
+            result = classify_age(v)
+            assert result == cls, f'{v}: expected {cls}, got {result}'
+
+BOUNDARIES = [-1, 0, 1, 17, 18, 64, 65, 120]
+
+def test_boundaries():
+    for v in BOUNDARIES:
+        classify_age(v)  # must not crash
+
+test_partition()
+test_boundaries()
+print('partition and boundary tests pass')
+
+import random
+random.seed(42)
+print(f'deterministic random: {random.random()}')
+```
+PITFALLS:
+- Every input tested → redundant suite, no added confidence.
+- Boundaries skipped → off-by-one errors reach production.
+- Tests depend on clock or random seed → results change between runs.
+- Multiple assertions per test → the failing step is hidden.
+VERIFY:
+- Every equivalence class has at least one representative test.
+- Minimum, maximum, just inside, and just outside are tested for every range.
+- No test depends on wall-clock time or unseeded randomness.
+- Tests with ordering behaviour have one assertion each.
+SRC: wikipedia-equivalence-partitioning, wikipedia-boundary-value

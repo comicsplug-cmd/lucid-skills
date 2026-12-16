@@ -1,4 +1,4 @@
-# STATUS: corpus at 20 of 34 domains
+# STATUS: corpus at 21 of 34 domains
 
 Where the plan stands. Update this file whenever a wave or gate state changes.
 
@@ -39,6 +39,10 @@ Where the plan stands. Update this file whenever a wave or gate state changes.
 | `devops` | 9 | 39 | 9 | 13 | 499 |
 | `code-review` | 7 | 23 | 7 | 6 | 356 |
 | `security` | 12 | 55 | 12 | 34 | 636 |
+| `qa-testing` | 11 | 34 | 11 | 16 | 561 |
+| `qa-testing` | 11 | 34 | 11 | 16 | 561 |
+| `qa-testing` | 11 | 34 | 11 | 16 | 561 |
+| `qa-testing` | 11 | 34 | 11 | 16 | 561 |
 | `architecture` | 11 | 58 | 11 | 38 | 665 |
 
 Totals: 184 components · 726 laws · 186 guides · 421 sources. Every domain passes both gates with

@@ -1,0 +1,47 @@
+qa-testing/test-data/per-test-fixtures-with-ownership | Use per-test fixtures and assign fixture ownership
+principles: Per-test Fixture, Shared Fixture, Fixture Ownership | updated: 2026-12-15
+WHEN: tests are order-dependent; test data drifts between runs; a shared fixture is mutated
+DO:
+1. Create fixture data inside each test by default.
+2. Share read-only fixtures only when tests agree on state.
+3. Assign an owner to every fixture.
+4. Review fixture ownership on a schedule.
+CODE python:
+```python
+import uuid
+
+def create_order(owner='test', total=100.0):
+    return {'id': str(uuid.uuid4()), 'owner': owner, 'total': total}
+
+def test_order_creation():
+    order = create_order(owner='alice')
+    assert order['owner'] == 'alice'
+    assert order['total'] == 100.0
+
+def test_order_total():
+    order = create_order(owner='bob', total=250.0)
+    assert order['total'] == 250.0
+
+test_order_creation()
+test_order_total()
+print('fixtures are independent per test')
+
+FIXTURE_OWNERS = {'order_factory': 'payments-team', 'user_factory': 'identity-team'}
+
+def fixture_owner(name):
+    return FIXTURE_OWNERS.get(name, 'unowned')
+
+print(fixture_owner('order_factory'))
+print(fixture_owner('unknown_factory'))
+```
+PITFALLS:
+- Shared mutable fixtures → tests are order-dependent.
+- No fixture owner → test data drifts unnoticed.
+- Every test rebuilds expensive data → suite is slow for no benefit.
+- Fixture state leaks between tests → failures are non-deterministic.
+VERIFY:
+- Each test creates its own data by default.
+- Shared fixtures are read-only and documented.
+- Every fixture has a named owner.
+- Fixture ownership is reviewed periodically.
+SRC: fixture-per-test

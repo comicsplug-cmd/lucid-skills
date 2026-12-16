@@ -1,0 +1,48 @@
+qa-testing/performance-testing/model-traffic-and-set-thresholds | Model production traffic and set pass/fail thresholds
+principles: Load Model, Threshold, Throughput | updated: 2026-12-15
+WHEN: a new feature is released; performance regressions are suspected; a service is approaching capacity
+DO:
+1. Build the load model from production traffic, not synthetic patterns.
+2. Set thresholds as pass/fail conditions in the test script.
+3. Name the bottleneck behind every threshold breach.
+4. Distinguish test traffic volume from system capacity.
+CODE python:
+```python
+import json
+
+TRAFFIC_MODEL = {
+    'requests_per_second': 50,
+    'request_mix': {'browse': 0.7, 'checkout': 0.2, 'search': 0.1},
+    'data_volume_gb': 5,
+}
+
+THRESHOLDS = {
+    'p95_response_ms': 400,
+    'error_rate_percent': 1.0,
+}
+
+def evaluate(result):
+    passed = (
+        result['p95_ms'] <= THRESHOLDS['p95_response_ms']
+        and result['error_rate'] <= THRESHOLDS['error_rate_percent']
+    )
+    return passed, {
+        'traffic_model': TRAFFIC_MODEL,
+        'bottleneck': 'database connection pool' if not passed else None,
+    }
+
+result = {'p95_ms': 520, 'error_rate': 0.5}
+passed, info = evaluate(result)
+print(f'passed: {passed}, bottleneck: {info["bottleneck"]}')
+```
+PITFALLS:
+- Synthetic traffic → finds the wrong bottleneck.
+- No pass condition → results are a conversation, not a decision.
+- Throughput mistaken for capacity → test traffic is read as system limit.
+- No bottleneck named → the breach cannot be acted on.
+VERIFY:
+- The load model matches production traffic patterns.
+- Every run has pass/fail thresholds.
+- Every threshold breach names a bottleneck.
+- Test traffic and system capacity are reported separately.
+SRC: k6

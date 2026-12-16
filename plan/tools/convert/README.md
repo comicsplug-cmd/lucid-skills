@@ -69,7 +69,7 @@ defaults and the qualified key wins per field.
 `statistics`, `learning`, `networking`, `media`, `graphics`, `machine-learning`,
 `data-engineering`, `open-source`, `ios`, `programming`, `web`, `backend`, `ui`, `database`, `security` — content files live in `content/`.
 
-Not yet converted: Wave 2 (9 remaining); Wave 3 (8 domains). They are
+Not yet converted: Wave 2 (5 remaining); Wave 3 (8 domains). They are
 grade B/C/D in `plan/AUDIT.md`: their evidence is mostly ungrounded stubs and needs fresh locator
 research rather than a mechanical rewrite from v3 notes.
 

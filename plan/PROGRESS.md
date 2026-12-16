@@ -1,9 +1,8 @@
 # Progress — resume here
 
-Last pushed commit: `11a4353` (security). Working tree at that commit was clean except this
-progress file and `plan/tools/convert/backfill/` (helper scripts, added now).
+Last pushed commit: `3776d9d` (router recalibration for 20 domains). Working tree clean, origin/main == HEAD.
 
-## Corpus state: 19 of 34 domains converted
+## Corpus state: 20 of 34 domains converted
 
 Done: `cli`, `rust`, `statistics`, `learning`, `networking`, `media`, `graphics`,
 `machine-learning`, `data-engineering`, `open-source`, `ios`, `programming`, `web`, `backend`,
@@ -12,8 +11,7 @@ Done: `cli`, `rust`, `statistics`, `learning`, `networking`, `media`, `graphics`
 Wave 0 (`backend`, `ui`) and Wave 1 are complete. Wave 2 is 5 of 11 done.
 
 Remaining, in order:
-1. **Wave 2 (6 left)**: `qa-testing`, `ai-engineering`,
-   `analytics`, `seo`, `ux`, `android`.
+1. **Wave 2 (6 left)**: `qa-testing` (THIS SESSION), `ai-engineering`, `analytics`, `seo`, `ux`, `android`.
 2. **Wave 3 (8)**: `copywriting`, `marketing`, `paid-ads`, `product-management`,
    `technical-documentation`, `technical-research`, `reverse-engineering`, `language`.
 3. **Pilot eval** (`eval/`): 20 tasks per pilot domain (`cli`, `rust`), rubric from each guide's
@@ -22,13 +20,16 @@ Remaining, in order:
 4. **v4.0.0 release**: five target binaries + `SHA256SUMS`, release on `comicsplug-cmd/lucid-skills`,
    CI release-audit to blocking, `install.sh` / `install.ps1`, refresh installed copy.
 
-## Current task
+## Current task: `qa-testing`
 
-`qa-testing` is being worked by another session (it edited this file). Do not take it without
-checking `git log HEAD..origin/main` first; take `ai-engineering` or `analytics` if `qa-testing`
-is already in progress.
+Taking `qa-testing` myself — the "another session" note was stale.
 
-`architecture`, `devops` and `code-review` are done and pushed.
+1. `plan/tools/convert/backfill/cfg_qa-testing.py` — to write (evidence sources for all components).
+2. Run `evidence.py qa-testing` then `vendor.py qa-testing`.
+3. Author `plan/tools/convert/content/qa-testing.py`: META, BREAKS for every law, NEW_LAWS for the
+   `[NEW]` ones, `_SRC` map, `_TRIMS` for over-budget law lines, one guide per component with
+   stdlib Python snippets.
+4. Build/gate both ways, execute snippets, add probes, update docs, push (checklist below).
 
 ## Per-domain checklist (do every step, then push)
 

@@ -1,0 +1,41 @@
+qa-testing/accessibility-testing/scan-plus-keyboard | Combine automated scans with keyboard and screen-reader tests
+principles: Automated Tool's Limit, Sighted Check, Manual Check | updated: 2026-12-15
+WHEN: a new page is built; an accessibility scan comes back clean; conformance is claimed
+DO:
+1. Run an automated scanner to catch contrast, missing alt text, and mechanical failures.
+2. Tab through the page using only the keyboard.
+3. Use a screen reader to check names, roles, states, and focus order.
+4. Treat scanner output as a starting point, not proof of conformance.
+CODE python:
+```python
+results = {
+    'contrast_failures': 0,
+    'missing_alt': 0,
+    'keyboard_reachable': True,
+    'screen_reader_announced': True,
+}
+
+def gate(results):
+    if results['contrast_failures'] > 0:
+        return False, 'contrast failures remain'
+    if results['missing_alt'] > 0:
+        return False, 'images lack alt text'
+    if not results['keyboard_reachable']:
+        return False, 'page is not keyboard-reachable'
+    if not results['screen_reader_announced']:
+        return False, 'screen reader does not announce role or state'
+    return True, 'all checks pass'
+
+print(gate(results))
+```
+PITFALLS:
+- Scanner-only testing → misses meaning, landmark quality, and focus order.
+- No keyboard test → keyboard users are excluded.
+- No screen-reader test → roles and states are unverified.
+- Clean scan treated as conformance → meaning is never tested.
+VERIFY:
+- Automated scans run on every change.
+- The page is fully operable by keyboard alone.
+- A screen reader announces names, roles, states, and focus changes.
+- Scanner failures are fixed, not ignored.
+SRC: axe-core, w3c-wai-eval
