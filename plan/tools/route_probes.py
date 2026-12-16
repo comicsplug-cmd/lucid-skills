@@ -102,6 +102,11 @@ PROBES = [
     ("zero-downtime database migration strategy", "architecture"),
     ("ADR status field and supersession", "architecture"),
     ("tenant isolation in shared database", "architecture"),
+    # --- code-review
+    ("review a pull request before merging", "code-review"),
+    ("review comments with reasons not opinions", "code-review"),
+    ("split a large diff into smaller changes", "code-review"),
+    ("review tests as part of the change", "code-review"),
     # --- off-domain: must be rejected
     ("write a cover letter", None),
     ("git rebase conflict", None),

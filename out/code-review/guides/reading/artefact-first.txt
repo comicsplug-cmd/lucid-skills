@@ -1,0 +1,23 @@
+code-review/reading/artefact-first | Review the artefact, read the tests, go in risk order
+principles: Artefact First, Risk Order, Tests Read | updated: 2026-12-15
+WHEN: you are reviewing a change; tests were not read; safe changes are reviewed before risky ones
+DO:
+1. Direct all comments at the code, never at the author.
+2. Read test files with the same care as production files.
+3. Review security, data and money changes first.
+4. Review tests like any other file in the change.
+CODE python:
+```python
+files = ['auth.py', 'test_auth.py', 'styles.css']
+for f in files:
+    print('reviewing:', f)
+```
+PITFALLS:
+- Criticism of the author is personal; criticism of the change is professional.
+- Tests define expected behaviour; skipping them means reviewing half the change.
+- Risky changes can cause outages; safe changes cannot.
+VERIFY:
+- Comments are directed at the code, not the author.
+- Test files are read with the same care as production files.
+- Risky changes are reviewed before safe ones.
+SRC: google-reviewer, google-review

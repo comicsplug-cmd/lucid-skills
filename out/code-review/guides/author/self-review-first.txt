@@ -1,0 +1,22 @@
+code-review/author/self-review-first | Self-review before asking for review
+principles: Attention Budget, Diff Scope, Unanswered Comments, Self-Review First | updated: 2026-12-15
+WHEN: you are about to send a change for review; your change has grown large; you have not read your own diff
+DO:
+1. Read your own diff as if you were the reviewer.
+2. Keep the change focused on a single concern.
+3. Split unrelated changes into separate reviews.
+4. Stay within the change size budget.
+CODE python:
+```python
+change = {'scope': 'single'}
+print('within budget')
+```
+PITFALLS:
+- A reviewer's attention is finite; spending it on low-value details wastes it.
+- A diff that tries to do too much cannot be reviewed well.
+- A change over the size budget is hard to review.
+VERIFY:
+- You have read your own diff before submitting.
+- The change addresses one concern.
+- The change is within the size budget.
+SRC: google-reviewer, google-small-cls, google-review

@@ -7,13 +7,13 @@ progress file and `plan/tools/convert/backfill/` (helper scripts, added now).
 
 Done: `cli`, `rust`, `statistics`, `learning`, `networking`, `media`, `graphics`,
 `machine-learning`, `data-engineering`, `open-source`, `ios`, `programming`, `web`, `backend`,
-`ui`, `database`, `security`, `architecture`, `devops`.
+`ui`, `database`, `security`, `architecture`, `devops`, `code-review`.
 
-Wave 0 (`backend`, `ui`) and Wave 1 are complete. Wave 2 is 4 of 11 done.
+Wave 0 (`backend`, `ui`) and Wave 1 are complete. Wave 2 is 5 of 11 done.
 
 Remaining, in order:
-1. **Wave 2 (7 left)**: `code-review`, `qa-testing`,
-   `ai-engineering`, `analytics`, `seo`, `ux`, `android`.
+1. **Wave 2 (6 left)**: `qa-testing`, `ai-engineering`,
+   `analytics`, `seo`, `ux`, `android`.
 2. **Wave 3 (8)**: `copywriting`, `marketing`, `paid-ads`, `product-management`,
    `technical-documentation`, `technical-research`, `reverse-engineering`, `language`.
 3. **Pilot eval** (`eval/`): 20 tasks per pilot domain (`cli`, `rust`), rubric from each guide's
@@ -22,7 +22,7 @@ Remaining, in order:
 4. **v4.0.0 release**: five target binaries + `SHA256SUMS`, release on `comicsplug-cmd/lucid-skills`,
    CI release-audit to blocking, `install.sh` / `install.ps1`, refresh installed copy.
 
-## Current task: `code-review`
+## Current task: `qa-testing`
 
 - `plan/tools/convert/backfill/cfg_architecture.py` is written (evidence sources for all 12
   components, ~60 laws, 26 new).

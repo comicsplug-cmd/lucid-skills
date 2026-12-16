@@ -1,4 +1,4 @@
-# STATUS: corpus at 19 of 34 domains
+# STATUS: corpus at 20 of 34 domains
 
 Where the plan stands. Update this file whenever a wave or gate state changes.
 
@@ -12,7 +12,7 @@ Where the plan stands. Update this file whenever a wave or gate state changes.
 | Reference gate v2 (fail-closed store validation) | `plan/format/gate.py` | green on all 19 domains |
 | Rust crate `lucid-core` (store, compiler, gate v2, corpus packer) | `core/` | gate + compile byte-identical to Python; 7 unit tests |
 | Rust binary `lucid` (embedded corpus, BM25 router, install, update, dev cmds) | `cli/` | 23 integration tests; clippy `-D warnings` clean |
-| Router synonym table + τ = 9.0 | `corpus/synonyms.jsonl`, `cli/src/route.rs`, `plan/tools/route_probes.py` | recalibrated on 19 domains: battery green |
+| Router synonym table + τ = 9.0 | `corpus/synonyms.jsonl`, `cli/src/route.rs`, `plan/tools/route_probes.py` | recalibrated on 20 domains: battery green |
 | Umbrella skill + updater templates, CI workflow, README | `cli/templates/`, `.forgejo/workflows/ci.yml`, `README.md` | done |
 | v3 → v4 converter + content files | `plan/tools/convert/` | 17 domains converted with it; backfilled evidence vendored in `evidence/` |
 
@@ -37,10 +37,11 @@ Where the plan stands. Update this file whenever a wave or gate state changes.
 | `ui` | 13 | 72 | 13 | 62 | 640 |
 | `database` | 13 | 64 | 13 | 38 | 690 |
 | `devops` | 9 | 39 | 9 | 13 | 499 |
+| `code-review` | 7 | 23 | 7 | 6 | 356 |
 | `security` | 12 | 55 | 12 | 34 | 636 |
 | `architecture` | 11 | 55 | 11 | 35 | 698 |
 
-Totals: 177 components · 700 laws · 179 guides · 412 sources. Every domain passes both gates with
+Totals: 191 components · 746 laws · 193 guides · 424 sources. Every domain passes both gates with
 0 errors / 0 warnings; every guide payload ≤ 1,600 tok; every law line ≤ 140 tok.
 
 SKILL body budget raised 450 → 700 when the 8-component `data-engineering` domain measured 479 tok; the

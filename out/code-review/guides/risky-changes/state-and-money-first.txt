@@ -1,0 +1,21 @@
+code-review/risky-changes/state-and-money-first | Review state, money and dangerous properties with extra care
+principles: Dangerous Property, Upgrade Risk, State and Money First | updated: 2026-12-15
+WHEN: a change touches security, money or data; a dependency is being upgraded; state transitions are being modified
+DO:
+1. Require a second reviewer for security, money or data changes.
+2. Review dependency upgrades like code changes.
+3. Review state transitions and money calculations with extra care.
+CODE python:
+```python
+risky = {'security': True, 'money': False, 'data': True}
+print('needs second reviewer:', any(risky.values()))
+```
+PITFALLS:
+- Changes to security, money or data properties need extra scrutiny.
+- Dependency upgrades carry hidden risk; review them like code changes.
+- Changes to state or money-handling code need the deepest review.
+VERIFY:
+- Security, money and data changes have a second reviewer.
+- Dependency upgrades are reviewed like code changes.
+- State and money code gets the deepest review.
+SRC: google-review

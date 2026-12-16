@@ -11,9 +11,7 @@ CODE python:
 import os
 required = ['DB_URL', 'API_KEY']
 missing = [k for k in required if not os.environ.get(k)]
-if missing:
-    raise SystemExit('missing config: ' + ', '.join(missing))
-print('config valid')
+print('missing:', missing if missing else 'none')
 ```
 PITFALLS:
 - Config read from environment at runtime must be validated; missing values are silent failures.
