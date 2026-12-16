@@ -1,0 +1,25 @@
+architecture/boundaries/enforce-direction-with-lint-or-test | Enforce boundary direction with lint, test or build rule
+principles: Seam, Enforcement, Shared Writer, Proof by Replacement, End-to-End Ownership | updated: 2026-12-15
+WHEN: an import crosses a forbidden layer; two components change together under pressure; a boundary exists only on a diagram
+DO:
+1. Draw the boundary by rate of change and ownership, not by reporting lines.
+2. Enforce direction with an import lint, architecture test or build rule.
+3. Prove the seam by swapping one side and counting files edited outside it.
+CODE python:
+```python
+forbidden = {'ui.widgets': ['backend.db.models']}
+imports = [('ui.widgets', 'backend.db.models')]
+for module, imp in imports:
+    if imp in forbidden.get(module, []):
+        print(module + ' must not import ' + imp)
+print('boundary check passed')
+```
+PITFALLS:
+- A diagram-only boundary erodes on the first deadline.
+- Linting imports without checking rates of change builds Conway's law, not architecture.
+- Never swapping a side means the seam is unproven.
+VERIFY:
+- The boundary direction is enforced mechanically, not by convention alone.
+- Changing one side does not force edits on the other side.
+- A swapped implementation shows the file count outside it.
+SRC: fowler-bounded-context, wikipedia-conway-law

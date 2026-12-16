@@ -1,0 +1,23 @@
+architecture/contracts/state-failure-and-tolerate-additive-change | State failure behaviour and tolerate additive change
+principles: Tolerant Reader, Stated Failure, Compatibility Rule, Presence Rule, Contract Test | updated: 2026-12-15
+WHEN: a provider adds a field to a response; a caller depends on a provider's retry policy; an additive schema change breaks a consumer
+DO:
+1. Make consumers tolerant of unknown fields.
+2. Put timeout, retry and overload behaviour in the contract itself.
+3. Define compatibility rules publishers and consumers both check.
+4. Tolerate added fields; version asynchronous schemas.
+5. Encode compatibility rules as tests run on every change.
+CODE python:
+```python
+data = {'name': 'ann', 'age': 30}
+print(data['name'])
+```
+PITFALLS:
+- Strict parsing turns additive producer changes into outages.
+- Unstated timeout and retry behaviour is invented differently by each caller.
+- A contract without a test is a wish, not a rule.
+VERIFY:
+- Consumers ignore unknown fields without failing.
+- Timeout, retry and overload behaviour are written in the contract.
+- Compatibility rules are tested on every change.
+SRC: fowler-consumer-driven-contracts, semver, json-schema

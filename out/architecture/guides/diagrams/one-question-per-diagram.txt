@@ -1,0 +1,25 @@
+architecture/diagrams/one-question-per-diagram | One question per diagram, boundary first, every edge labeled
+principles: One Question Per Diagram, Boundary First, Label Every Edge, Versioned Diagram, Model the Tool | updated: 2026-12-15
+WHEN: a diagram answers several questions at once; a diagram has no boundaries; an edge has no relationship label
+DO:
+1. Give each diagram one question it answers.
+2. Draw the boundary before the components inside it.
+3. Label every edge with its protocol or dependency.
+4. Keep the diagram beside the code, dated, or generated from source.
+5. Model the concrete tool, queue or database with its real interface.
+CODE mermaid:
+```mermaid
+graph TD
+    A[Client] -->|HTTPS| B[API]
+    B -->|SQL| C[(Database)]
+    style A fill:#f9f,style C fill:#bbf
+```
+PITFALLS:
+- A diagram answering several questions answers none well.
+- An unlabeled edge is an assumption about the relationship.
+- A diagram outside version control is accurate for one afternoon.
+VERIFY:
+- Each diagram has one question it answers.
+- Boundaries are drawn before internal components.
+- Every edge carries a named protocol or dependency.
+SRC: c4model, fowler-continuous-integration

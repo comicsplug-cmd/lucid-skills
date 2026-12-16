@@ -1,0 +1,27 @@
+architecture/integration-style/caller-needs-sync-not-chains | Choose sync or async by caller need; ban shared databases; shorten chains
+principles: Caller Need, Shared Database Ban, Chain Cost, Unknown Fields, Owner Decides | updated: 2026-12-15
+WHEN: a queue adds latency to a synchronous answer; two services share one database; a call chain grows longer than necessary
+DO:
+1. Choose sync when the answer is required now; async when work reconciles later.
+2. Ban shared databases; each service owns its data behind an API.
+3. Collapse call chains where the caller can get the answer directly.
+4. Tolerate added fields so additive schema changes stay safe.
+5. Name an owner for every architecture law.
+CODE python:
+```python
+import queue
+q = queue.Queue()
+def enqueue(work):
+    q.put(work)
+    return 'accepted'
+print(enqueue({'task': 'report'}))
+```
+PITFALLS:
+- A caller that cannot continue without a result has a synchronous dependency.
+- A shared database couples every writer into one module.
+- Every hop adds latency and failure modes.
+VERIFY:
+- Sync is used only when the answer is required now.
+- Each service owns its data behind an API, not a shared table.
+- Every architecture law names a responsible owner.
+SRC: fowler-event-driven, fowler-integration-database, fowler-microservices

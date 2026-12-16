@@ -1,0 +1,23 @@
+architecture/scaling/name-the-bottleneck-before-adding-capacity | Name the saturated resource; try cheap levers first; watch negative scaling
+principles: Unit Economics, Capacity Model, Right Resource, Cheap Levers, Negative Scaling | updated: 2026-12-15
+WHEN: throughput rises but cost per request rises too; more instances make a shared lock worse; an index or cache is not tried first
+DO:
+1. Track cost per request, tenant and gigabyte alongside throughput.
+2. Instrument each tier and name the saturated resource before adding capacity.
+3. Try index, cache, batch and denormalise before a bigger machine.
+4. Identify stateful tiers and partition or resize them under contention.
+5. Add capacity at the bottleneck tier only.
+CODE python:
+```python
+total_cost = 1000; request_count = 100; cost_per_request = total_cost / request_count
+print('cost per request: ' + str(cost_per_request))
+```
+PITFALLS:
+- Technical scale without unit economics is a different failure.
+- Scaling the wrong resource is expensive and changes nothing.
+- Some bottlenecks get worse with more instances.
+VERIFY:
+- Unit economics are tracked per request, tenant and gigabyte.
+- The saturated resource is named before capacity is added.
+- Cheap levers are tried before expensive scaling.
+SRC: aws-queue-backlogs-scaling, fowler-serverless, wikipedia-scalability

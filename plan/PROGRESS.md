@@ -3,16 +3,16 @@
 Last pushed commit: `11a4353` (security). Working tree at that commit was clean except this
 progress file and `plan/tools/convert/backfill/` (helper scripts, added now).
 
-## Corpus state: 17 of 34 domains converted
+## Corpus state: 18 of 34 domains converted
 
 Done: `cli`, `rust`, `statistics`, `learning`, `networking`, `media`, `graphics`,
 `machine-learning`, `data-engineering`, `open-source`, `ios`, `programming`, `web`, `backend`,
-`ui`, `database`, `security`.
+`ui`, `database`, `security`, `architecture`.
 
-Wave 0 (`backend`, `ui`) and Wave 1 are complete. Wave 2 is 2 of 11 done.
+Wave 0 (`backend`, `ui`) and Wave 1 are complete. Wave 2 is 3 of 11 done.
 
 Remaining, in order:
-1. **Wave 2 (9 left)**: `architecture` (IN PROGRESS), `devops`, `code-review`, `qa-testing`,
+1. **Wave 2 (8 left)**: `devops`, `code-review`, `qa-testing`,
    `ai-engineering`, `analytics`, `seo`, `ux`, `android`.
 2. **Wave 3 (8)**: `copywriting`, `marketing`, `paid-ads`, `product-management`,
    `technical-documentation`, `technical-research`, `reverse-engineering`, `language`.
@@ -22,7 +22,7 @@ Remaining, in order:
 4. **v4.0.0 release**: five target binaries + `SHA256SUMS`, release on `comicsplug-cmd/lucid-skills`,
    CI release-audit to blocking, `install.sh` / `install.ps1`, refresh installed copy.
 
-## Current task: `architecture`
+## Current task: `devops`
 
 - `plan/tools/convert/backfill/cfg_architecture.py` is written (evidence sources for all 12
   components, ~60 laws, 26 new).

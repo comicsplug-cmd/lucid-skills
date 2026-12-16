@@ -97,6 +97,11 @@ PROBES = [
     ("session fixation after login", "security"),
     ("iam role trust policy wildcard", "security"),
     ("secret committed to git history", "security"),
+    # --- architecture
+    ("design a circuit breaker for my service", "architecture"),
+    ("zero-downtime database migration strategy", "architecture"),
+    ("ADR status field and supersession", "architecture"),
+    ("tenant isolation in shared database", "architecture"),
     # --- off-domain: must be rejected
     ("write a cover letter", None),
     ("git rebase conflict", None),

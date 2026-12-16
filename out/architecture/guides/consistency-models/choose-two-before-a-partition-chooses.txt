@@ -1,0 +1,29 @@
+architecture/consistency-models/choose-two-before-a-partition-chooses | Choose two guarantees before a partition chooses for you
+principles: CAP Tradeoff, Consistency Scope, Duplicate Delivery, Self-Sequencing, Measured Convergence, Committed Publish | updated: 2026-12-15
+WHEN: a distributed service must stay available during a partition; an event might be delivered twice; a replica diverges from its primary
+DO:
+1. State the consistency and availability choice per operation.
+2. Deduplicate on event id and write with an upsert.
+3. Attach a monotonic sequence to every message.
+4. Reconcile replicas on a schedule and record the result.
+5. Publish outbox events inside the same transaction as the row.
+CODE python:
+```python
+seen = set()
+def consume(event):
+    if event["id"] in seen:
+        return
+    seen.add(event["id"])
+print(consume({"id": "e1"}))
+print(consume({"id": "e1"}))
+```
+PITFALLS:
+- Choosing one consistency model for every operation over-partitions availability.
+- Redelivery without dedup makes every consumer a duplicate writer.
+- Arrival time is not event order without a monotonic key.
+VERIFY:
+- Each operation states its consistency and availability choice.
+- Duplicate event ids are detected and skipped.
+- Messages carry a monotonic sequence consumers can check.
+- Reconciliation runs on a schedule and records its result.
+SRC: wikipedia-cap-theorem, kleppmann-linearizability, aws-idempotent-apis
