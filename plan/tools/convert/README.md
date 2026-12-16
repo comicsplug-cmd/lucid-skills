@@ -52,6 +52,10 @@ Rules the builder enforces: every law has a `BREAKS` (or override) clause, resol
 locator-quoted note, and is cited by at least one guide; every guide's principles are laws of
 the domain; law ↔ guide backlinks are computed both ways.
 
+Duplicate law names across components (`Proximity`, `Rank`, `Scale`, `Elevation` in `ui`) can be
+overridden per component with the key `"<Component>/<Law Name>"`; the unqualified key supplies
+defaults and the qualified key wins per field.
+
 ## Conventions used on the converted domains
 
 - Sources are the v3 notes with `## Locator` quotes; ids are the note file stems.
@@ -63,15 +67,15 @@ the domain; law ↔ guide backlinks are computed both ways.
 ## Converted so far (Wave 1)
 
 `statistics`, `learning`, `networking`, `media`, `graphics`, `machine-learning`,
-`data-engineering`, `open-source`, `ios`, `programming`, `web`, `backend` — content files live in `content/`.
+`data-engineering`, `open-source`, `ios`, `programming`, `web`, `backend`, `ui` — content files live in `content/`.
 
-Not yet converted: Wave 0 (`ui`); Wave 2 (11 domains); Wave 3 (8 domains). They are
+Not yet converted: Wave 2 (11 domains); Wave 3 (8 domains). They are
 grade B/C/D in `plan/AUDIT.md`: their evidence is mostly ungrounded stubs and needs fresh locator
 research rather than a mechanical rewrite from v3 notes.
 
 ## Evidence backfill (grade B/C domains)
 
-`web` and `backend` are the pattern. Backfilled notes are vendored under `evidence/<domain>/` with the same
+`web`, `backend` and `ui` are the pattern. Backfilled notes are vendored under `evidence/<domain>/` with the same
 relative layout as the v3 domain (`<Component>/Knowledge/<Standards|Practitioner>/<id>.md`), each
 with frontmatter `kind`/`url` and a `## Locator` section of `> quote` + `> — attribution` pairs.
 Every quote was verified verbatim against the live page on 2026-12-15 (whitespace-insensitive

@@ -1,0 +1,42 @@
+ui/data-display/choose-the-encoding | Choose the encoding by the comparison it must answer
+principles: Encoding, Precision, Units, Zero, Empty State | updated: 2026-12-15
+WHEN: a chart type is chosen by habit; an axis starts above zero; a filtered chart shows nothing
+DO:
+1. Name the comparison the reader must make and pick the encoding that answers it most accurately.
+2. Label every axis and series with its unit.
+3. Start magnitude axes at zero or show the break and say why.
+4. Keep exact values in a table or tooltip when the encoding is only approximate.
+5. Design the empty state to say what happened and what to do next.
+CODE python:
+```python
+ROWS = [{'region': 'North', 'revenue': 1_250_000}, {'region': 'South', 'revenue': 980_000}]
+
+def bar_chart(rows):
+    if not rows:
+        return 'No data for these filters. Clear filters or add a region.'  # empty is not zero
+    peak = max(r['revenue'] for r in rows)
+    lines = ['Revenue (EUR, thousands) — axis starts at 0']
+    for row in rows:
+        width = round(row['revenue'] / peak * 40)
+        lines.append(f"{row['region']:6} {'#' * width} {row['revenue'] / 1000:,.0f}")
+    return '\n'.join(lines)
+
+print(bar_chart(ROWS))
+print()
+print(bar_chart([]))
+# Position on a common scale beats angle for accuracy: bars, not a pie.
+# Exact figures travel beside the shape, never read off a pie slice's angle.
+```
+PITFALLS:
+- Pie chart for precise comparison → angles are read less accurately than position.
+- Missing units → the number is a riddle the reader must guess.
+- Truncated axis → small changes read as dramatic ones.
+- Values read off an approximate encoding → false precision.
+- Blank chart after filtering → the reader cannot tell empty from broken.
+VERIFY:
+- The chart's encoding matches the comparison it must answer.
+- Every axis and series carries its unit.
+- Magnitude axes start at zero or show a labelled break.
+- Exact values are available outside the approximate encoding.
+- Empty states explain the situation and the next step.
+SRC: wikipedia-graphical-perception, wikipedia-misleading-graph, nng-empty-states

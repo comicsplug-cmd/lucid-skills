@@ -73,14 +73,14 @@ def build(domain, content_path, out_root=None):
             name = l["name"]
             if name in drop:
                 continue
-            ov = overrides.get(name, {})
+            ov = {**overrides.get(name, {}), **overrides.get(f"{comp}/{name}", {})}
             if not l.get("exists") and not ov:
                 raise SystemExit(f"{domain}/{comp}/{name}: law missing in v3 and no OVERRIDES entry")
             law_text = ov.get("law", l.get("law", ""))
             why = ov.get("why", l.get("why", ""))
             do = ov.get("do", l.get("do", ""))
             src = ov.get("src", l.get("src", []))
-            brk = ov.get("break", breaks.get(name, ""))
+            brk = ov.get("break", breaks.get(f"{comp}/{name}", breaks.get(name, "")))
             if not brk:
                 raise SystemExit(f"{domain}/{comp}/{name}: missing BREAKS entry")
             if not src:

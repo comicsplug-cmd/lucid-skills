@@ -1,0 +1,38 @@
+ui/colour-theory/perceptual-ramps | Step ramps perceptually and spend chroma on emphasis
+principles: Lightness, Chroma, Harmony, Convention, Perceptual Ramp, Vision Deficiency | updated: 2026-12-15
+WHEN: a colour ramp looks uneven despite even steps; every element is saturated; a palette mixes unrelated hues
+DO:
+1. Step lightness in a perceptually uniform space such as Oklch, not in HSL.
+2. Build the palette from one hue relationship and document the convention for the audience.
+3. Reserve high chroma for the elements that must advance and grey the rest.
+4. Verify every red-green distinction survives a colour-blindness check with a second channel.
+CODE python:
+```python
+# Even lightness steps in Oklch: L is perceptual, so equal steps look equal.
+def ramp(hue, chroma, steps=6):
+    start, end = 0.97, 0.35
+    return [f'oklch({start - i * (start - end) / (steps - 1):.3f} {chroma:.3f} {hue})'
+            for i in range(steps)]
+
+for css in ramp(hue=250, chroma=0.12):
+    print(css)
+
+# Emphasis budget: one saturated accent, everything else greyed.
+ACCENT = 'oklch(0.62 0.19 250)'
+MUTED = 'oklch(0.65 0.02 250)'
+print('primary action:', ACCENT, '| secondary text:', MUTED)
+
+# A hue relationship, not favourites: analogous neighbours of 250.
+print('analogous palette hues:', [230, 250, 270])
+```
+PITFALLS:
+- HSL lightness steps → some steps invisible, others huge, because the space is not perceptual.
+- Saturated everything → nothing advances and the accent budget is spent.
+- Unrelated hues per section → a palette with no relationship holding it together.
+- Red-green as the only signal → a distinction that vanishes for colour-blind readers.
+VERIFY:
+- Ramp steps are computed in a perceptually uniform space.
+- The palette follows one documented hue relationship.
+- Only the elements that must advance carry high chroma.
+- Every red-green distinction has a non-hue channel.
+SRC: mdn-oklch, wikipedia-color-theory, webaim-colorblind

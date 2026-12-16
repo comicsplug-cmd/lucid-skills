@@ -1,0 +1,41 @@
+ui/visual-hierarchy/rank-by-weight | Rank by weight and restraint, break the norm once
+principles: Rank, Proximity, Restraint, Von Restorff, No Primary, Norm | updated: 2026-12-15
+WHEN: everything on the screen is bold; a dashboard has five primary buttons; a quiet screen feels unfinished
+DO:
+1. Establish the norm first, then rank by weight and colour before size.
+2. Group related elements so hierarchy comes from structure, not more ink.
+3. Restrain the loud elements: a working screen is usually too loud, not too quiet.
+4. Break the norm exactly once for the element that must be remembered.
+5. Accept screens with no primary action and do not invent one to fill the slot.
+CODE html:
+```html
+<style>
+  .metric { font-weight: 400; color: #525252; }      /* the norm: quiet, uniform */
+  .metric--primary { font-weight: 600; color: #161616; } /* weight ranks before size */
+  .metric--alert { color: #da1e28; font-weight: 600; }   /* the one norm break */
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .group { border-block-start: 1px solid #ddd; padding-block: 12px; }
+</style>
+
+<section class="group">
+  <div class="metrics">
+    <p class="metric">Open: 12</p>
+    <p class="metric metric--primary">Due today: 4</p>
+    <p class="metric metric--alert">Overdue: 1</p>
+  </div>
+  <!-- No primary action on this screen: it is for scanning, not for one job. -->
+</section>
+```
+PITFALLS:
+- Everything bold → nothing ranks, because the norm itself is shouting.
+- Five primary buttons → the Von Restorff effect is spent on all of them at once.
+- Flat design without signifiers → hierarchy removed along with the decoration.
+- A primary invented per screen → users trained to click the wrong thing.
+- Hierarchy claimed in isolation → no norm for the accent to deviate from.
+VERIFY:
+- The norm is established before any accent is added.
+- Weight and colour rank before size.
+- Grouping carries structure without extra ink.
+- Exactly one element breaks the norm per screen.
+- No-primary screens are accepted as a deliberate design.
+SRC: nng-visual-hierarchy, wikipedia-von-restorff, nng-flat-design

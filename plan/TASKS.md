@@ -49,7 +49,7 @@ rust  PASS   SKILL body 412/450 · max law 139/140 · max guide 788/1600
 - [x] Convert Wave 1 grade-A domains — `ios` (7 · 23 · 7 · 11) and `programming` (10 · 39 · 10 · 19), via `plan/tools/convert/`; gate + compile green, Python snippets run.
 - [x] Convert `web` (Wave 1, grade C) — evidence backfilled (61 locator-quoted notes vendored in `plan/tools/convert/evidence/web/`, verified against live sources), then converted: 17 components · 69 laws · 17 guides · 60 sources; both gates green.
 - [x] Convert Wave 0 `backend` (grade C) — 46 evidence notes backfilled + 7 authored map laws; 14 components · 58 laws · 14 guides · 48 sources; both gates green, 14 Python snippets executed; router probes extended (53 in-domain, τ = 9.0 still mid-gap).
-- [ ] Convert Wave 0 `ui` (grade B: backfill stubs first, worked examples in `plan/example-ui/`).
+- [x] Convert Wave 0 `ui` (grade B) — 48 evidence notes backfilled + 11 authored map laws (Layout split, Responsive Layout); 13 components · 72 laws · 13 guides · 62 sources; both gates green, Python snippets executed; builder now supports component-qualified overrides for duplicate law names.
 - [ ] Convert Wave 2 domains (11) — `database`, `security`, `architecture`, `devops`, `code-review`, `qa-testing`, `ai-engineering`, `analytics`, `seo`, `ux`, `android` (evidence backfill first).
 - [ ] Convert Wave 3 domains (8) — `copywriting`, `marketing`, `paid-ads`, `product-management`, `technical-documentation`, `technical-research`, `reverse-engineering`, `language` (evidence backfill first).
 - [x] Recalibrate the router for 10+ domains — τ 5.0 → 9.0; 11 new synonym groups; probe battery `plan/tools/route_probes.py` (48 in-domain + 6 off-domain) green with separation (6.8, 10.9].

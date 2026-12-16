@@ -82,6 +82,11 @@ PROBES = [
     ("return 429 with retry-after", "backend"),
     ("etag conditional requests", "backend"),
     ("dead letter queue for failed messages", "backend"),
+    # --- ui
+    ("fix contrast ratio on my buttons", "ui"),
+    ("build a type scale with a modular ratio", "ui"),
+    ("design an icon family on a grid", "ui"),
+    ("empty state for my dashboard", "ui"),
     # --- off-domain: must be rejected
     ("write a cover letter", None),
     ("git rebase conflict", None),
