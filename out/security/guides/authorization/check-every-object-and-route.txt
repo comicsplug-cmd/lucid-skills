@@ -1,0 +1,44 @@
+security/authorization/check-every-object-and-route | Deny by default and check every object and route
+principles: Least Privilege, Per-Item Check, Route Check, Absence, Client-Side Trap | updated: 2026-12-15
+WHEN: an endpoint serves another tenant's object; a new method is added to a route; a button is hidden for unauthorized users
+DO:
+1. Deny by default and grant only what each subject needs.
+2. Check the subject's right to the specific object on every read and write.
+3. Apply the policy to every method and route variant.
+4. Treat any undefined rule as a denial, not a grant.
+5. Enforce everything on the server; client-side checks are usability only.
+CODE python:
+```python
+POLICY = {'ann': {'role': 'reader', 'tenant': 'a'}, 'bob': {'role': 'admin', 'tenant': 'b'}}
+REPORTS = {7: {'tenant': 'a'}, 8: {'tenant': 'b'}}
+
+def authorize(user, method, report_id):
+    subject = POLICY.get(user)
+    if subject is None:
+        return 403, 'no rule means no grant'
+    report = REPORTS.get(report_id)
+    if report is None:
+        return 404, 'not found'
+    if method not in ('GET', 'PUT', 'DELETE'):     # every verb is decided, not just GET
+        return 405, 'method not allowed'
+    if subject['role'] != 'admin' and report['tenant'] != subject['tenant']:
+        return 404, 'not found'                    # per-object check, without existence disclosure
+    return 200, 'allowed'
+
+print(authorize('ann', 'GET', 7))
+print(authorize('ann', 'GET', 8))      # same route, another tenant's object
+print(authorize('ann', 'DELETE', 7))   # the write path is decided too
+print(authorize('mallory', 'GET', 7))
+```
+PITFALLS:
+- Route allowed, object unchecked → another tenant's record is served.
+- GET guarded, POST forgotten → the write path is open while the read is protected.
+- Undefined rule read as allow → absence becomes a grant by accident.
+- Hidden button as enforcement → anyone can call the endpoint directly.
+VERIFY:
+- Default is deny, with each grant explicit and minimal.
+- Every object access is checked against the subject.
+- Every method and variant is covered by the policy.
+- Undefined rules resolve to denial.
+- No authorization decision is made in the browser.
+SRC: owasp-authorization, owasp-idor, wikipedia-least-privilege

@@ -1,0 +1,41 @@
+security/dependency-risk/pin-review-and-monitor | Pin, review and keep monitoring dependencies
+principles: Unpinned, Install-Time, Severity, Static Check, Right Dependency | updated: 2026-12-15
+WHEN: a dependency is added or upgraded; a scanner comes back clean; an advisory names a package you use
+DO:
+1. Pin versions and treat every upgrade as a reviewed code change.
+2. Disable or sandbox install scripts unless they are needed and reviewed.
+3. Triage advisories by whether your path actually reaches the vulnerable code.
+4. Keep advisory monitoring after release; a clean scan is a snapshot.
+5. Weigh each dependency's trust and maintenance cost against owning the code.
+CODE python:
+```python
+LOCK = {'left-pad': '1.3.0', 'requests': '2.32.3'}
+ADVISORIES = [{'package': 'left-pad', 'severity': 'high', 'reachable_in_our_code': False},
+              {'package': 'requests', 'severity': 'medium', 'reachable_in_our_code': True}]
+
+def triage(advisory):
+    # Severity belongs to the advisory; risk belongs to our path.
+    if not advisory['reachable_in_our_code']:
+        return 'backlog: vulnerable code is not called (document why)'
+    return 'fix this sprint: the vulnerable path is reachable'
+
+for advisory in ADVISORIES:
+    print(advisory['package'], advisory['severity'], '->', triage(advisory))
+
+print('lockfile diff is a reviewed code change, not an implementation detail')
+print('install scripts: disabled unless required and reviewed')
+print('after release: advisory watch continues; a green scan proves nothing new')
+```
+PITFALLS:
+- Floating versions → a stranger's unreviewed change ships silently.
+- Install scripts ignored → dependency code runs before any review.
+- Triage by CVSS alone → the unreachable critical outranks the reachable medium.
+- Clean scan as verdict → new advisories arrive after the scan.
+- Dependency for one function → an author and an install path for a trivial gain.
+VERIFY:
+- Every dependency is pinned and upgrades are reviewed.
+- Install scripts are disabled or sandboxed by default.
+- Advisories are triaged by reachability in our code.
+- Advisory monitoring continues after release.
+- Each dependency's cost is weighed against owning the code.
+SRC: owasp-dependency-management, npm-scripts, github-advisories

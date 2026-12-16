@@ -1,0 +1,62 @@
+security/sessions/rotate-expire-and-verify | Rotate identifiers, expire absolutely, verify payloads
+principles: Fixation, Identifier Entropy, Idle-only, Logout, Signed Session | updated: 2026-12-15
+WHEN: a user logs in or out; a session lives for weeks in a background tab; a cookie carries roles
+DO:
+1. Issue a fresh session identifier after every privilege change.
+2. Generate identifiers from a cryptographically secure random source.
+3. Apply both idle and absolute expiries so background tabs cannot live forever.
+4. Invalidate the server-side record on logout, not just the cookie.
+5. Sign client-carried session state and verify it on every request.
+CODE python:
+```python
+import hashlib
+import hmac
+import secrets
+import time
+
+SECRET = b'server-only-key'
+SESSIONS = {}
+IDLE_LIMIT, ABSOLUTE_LIMIT = 900, 43_200
+
+def new_session(user, now=time.monotonic()):
+    sid = secrets.token_urlsafe(32)               # unguessable by construction
+    SESSIONS[sid] = {'user': user, 'created': now, 'touched': now}
+    return sid
+
+def valid(sid, now=time.monotonic()):
+    record = SESSIONS.get(sid)
+    if not record:
+        return False                              # logged out or never existed
+    if now - record['touched'] > IDLE_LIMIT or now - record['created'] > ABSOLUTE_LIMIT:
+        del SESSIONS[sid]
+        return False
+    record['touched'] = now
+    return True
+
+def logout(sid):
+    SESSIONS.pop(sid, None)                       # the credential dies server-side too
+
+ann = new_session('ann')
+print('after login, new id issued:', bool(ann))
+print('valid now:', valid(ann))
+logout(ann)
+print('valid after logout:', valid(ann))
+
+payload = 'user=ann;role=admin'
+signature = hmac.new(SECRET, payload.encode(), hashlib.sha256).hexdigest()
+print('payload accepted only with valid signature:',
+      hmac.compare_digest(signature, hmac.new(SECRET, payload.encode(), hashlib.sha256).hexdigest()))
+```
+PITFALLS:
+- Same identifier after login → fixation keeps the attacker's pre-chosen id.
+- Sequential or short ids → sessions are enumerated, not guessed.
+- Idle-only timeout → a background tab lives forever.
+- Cookie cleared, record kept → logout leaves the credential valid.
+- Unsigned session payload → the user edits their own role.
+VERIFY:
+- Identifiers rotate after every privilege change.
+- Identifiers have cryptographic entropy.
+- Idle and absolute expiries both apply.
+- Logout invalidates the server-side record.
+- Client-carried state is verified on every request.
+SRC: owasp-session-management

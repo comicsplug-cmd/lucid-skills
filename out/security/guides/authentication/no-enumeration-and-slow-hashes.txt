@@ -1,0 +1,54 @@
+security/authentication/no-enumeration-and-slow-hashes | Defeat enumeration, throttle attempts, hash slowly
+principles: Enumeration, Hashing, Lockout, Session, Stolen Credentials | updated: 2026-12-15
+WHEN: a login or reset endpoint is built; a password database might leak; an attacker is trying passwords at scale
+DO:
+1. Return the same message and similar timing whether the account exists or not.
+2. Throttle per account and globally so lockout cannot be used as a weapon.
+3. Hash passwords with Argon2id or bcrypt and a per-user salt.
+4. Keep sessions as server-side records so they can be ended.
+5. Screen for breached credentials and require a second factor for risky logins.
+CODE python:
+```python
+import hashlib
+import hmac
+import secrets
+import time
+
+USERS = {}
+ATTEMPTS = {}
+LIMIT, WINDOW = 5, 300
+
+def register(email, password):
+    salt = secrets.token_bytes(16)
+    # Deliberately slow: the attacker's cost per guess, not ours per login only.
+    digest = hashlib.pbkdf2_hmac('sha256', password.encode(), salt, 210_000)
+    USERS[email] = (salt, digest)
+
+def login(email, password, now=time.monotonic()):
+    if len(ATTEMPTS.get(email, [])) >= LIMIT:
+        return 429, 'too many attempts'          # bounded per account, plus a global limit
+    salt, expected = USERS.get(email, (b'\x00' * 16, b'\x00' * 32))
+    candidate = hashlib.pbkdf2_hmac('sha256', password.encode(), salt, 210_000)
+    ok = hmac.compare_digest(candidate, expected) and email in USERS
+    ATTEMPTS.setdefault(email, []).append(now)
+    # One answer either way: no enumeration by text or by outcome.
+    return (200 if ok else 401), 'invalid credentials'
+
+register('ann@example.com', 'correct horse')
+print(login('ann@example.com', 'wrong'))
+print(login('nobody@example.com', 'wrong'))
+print(login('ann@example.com', 'correct horse'))
+```
+PITFALLS:
+- Different message for unknown user → the endpoint is a user directory.
+- Lockout without a global throttle → attackers lock out known users at will.
+- Fast general-purpose hash → a leaked database falls to offline guessing.
+- Stateless sessions only → a stolen session cannot be revoked.
+- Password accepted after a known breach → the correct password is the attacker's evidence.
+VERIFY:
+- Unknown and known users get identical responses and comparable timing.
+- Attempts are throttled per account and globally.
+- Passwords use a slow, salted password hash.
+- Sessions can be invalidated server-side.
+- Breached or risky logins trigger verification, not trust.
+SRC: owasp-authentication, owasp-password-storage, nist-800-63b

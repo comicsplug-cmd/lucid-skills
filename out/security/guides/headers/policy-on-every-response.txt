@@ -1,0 +1,40 @@
+security/headers/policy-on-every-response | Send the policy on every response, with no wildcards
+principles: CSP, Credentials, Global Header, Preload | updated: 2026-12-15
+WHEN: CSP is added or relaxed; an API allows credentialed cross-origin calls; HSTS preload is considered
+DO:
+1. Send CSP as a response header with nonces or hashes and no unsafe-inline.
+2. Never combine credentials with a wildcard origin.
+3. Emit the security headers on every response, including errors and APIs.
+4. Preload only when every subdomain is HTTPS and staying that way.
+CODE python:
+```python
+def security_headers(nonce, path):
+    return {
+        'Content-Security-Policy': f"default-src 'self'; script-src 'nonce-{nonce}'; frame-ancestors 'none'",
+        'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',  # preload only when ready
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        # Applied on /, /settings, /api/* and error pages alike — never just the homepage.
+    }
+
+def cors_origin(request_origin, allowed):
+    if request_origin in allowed:
+        return {'Access-Control-Allow-Origin': request_origin,  # the named origin, never *
+                'Access-Control-Allow-Credentials': 'true'}
+    return {}
+
+print(security_headers('4a9f2c', '/settings'))
+print(cors_origin('https://app.example.com', {'https://app.example.com'}))
+print(cors_origin('https://evil.example', {'https://app.example.com'}))
+```
+PITFALLS:
+- unsafe-inline → every inline sink on the page is permitted again.
+- Credentials with a wildcard origin → any site can make credentialed calls.
+- Headers only on the homepage → the attacker picks the unprotected page.
+- Preload before subdomains are ready → an effectively irreversible commitment.
+VERIFY:
+- CSP is header-delivered and uses nonces or hashes.
+- Credentialed CORS is limited to named origins.
+- Every response carries the security headers.
+- Preload is enabled only with all subdomains ready.
+SRC: mdn-csp, mdn-cors-credentials, owasp-headers

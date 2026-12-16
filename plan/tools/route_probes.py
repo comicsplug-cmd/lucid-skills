@@ -92,6 +92,11 @@ PROBES = [
     ("n+1 queries on my list page", "database"),
     ("zero-downtime migration for a renamed column", "database"),
     ("restore drill for my postgres backup", "database"),
+    # --- security
+    ("prevent xss in user comments", "security"),
+    ("session fixation after login", "security"),
+    ("iam role trust policy wildcard", "security"),
+    ("secret committed to git history", "security"),
     # --- off-domain: must be rejected
     ("write a cover letter", None),
     ("git rebase conflict", None),

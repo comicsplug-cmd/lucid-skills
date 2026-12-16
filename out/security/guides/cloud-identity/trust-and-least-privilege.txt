@@ -1,0 +1,39 @@
+security/cloud-identity/trust-and-least-privilege | Condition trust, split permissions, validate advice
+principles: Trust, Permissions, Everywhere, Untested Advice | updated: 2026-12-15
+WHEN: a role trust policy is written; a CI role also runs the service; a policy is copied from a tutorial
+DO:
+1. Condition every trust policy and never ship an unconditioned wildcard principal.
+2. Split deployment permissions from runtime permissions by blast radius.
+3. Scope each credential to one account, service and task.
+4. Validate and simulate every policy in your account before trusting it.
+CODE python:
+```python
+TRUST = {'Principal': {'AWS': '*'},
+         'Condition': {'StringEquals': {'sts:ExternalId': 'build-2026-12'}}}
+
+def may_assume(principal, external_id):
+    if TRUST['Principal']['AWS'] == '*' and not TRUST.get('Condition'):
+        return False                              # an unconditioned wildcard admits anyone
+    expected = TRUST['Condition']['StringEquals']['sts:ExternalId']
+    return external_id == expected
+
+print(may_assume('any-aws-account', 'wrong-id'))
+print(may_assume('partner-ci', 'build-2026-12'))
+
+PERMISSIONS = {'deploy': ['cloudformation:Deploy', 'iam:PassRole'],
+               'runtime': ['s3:GetObject']}
+for role, actions in PERMISSIONS.items():
+    print(f'{role}: {actions}  (separate roles, separate blast radii)')
+print('validate: simulate the policy in our account before applying it')
+```
+PITFALLS:
+- Wildcard principal without conditions → the role is public to every account.
+- Deploy and runtime permissions together → a compromised runtime can redeploy the world.
+- One key for everything → one leak opens everything.
+- Tutorial policy pasted verbatim → wildcards and stale services shipped unseen.
+VERIFY:
+- Every trust policy has conditions and no bare wildcard.
+- Deploy and runtime roles are separate.
+- Each credential is scoped to one task.
+- Every policy is validated and simulated before use.
+SRC: aws-iam-trust, aws-iam-least-privilege, aws-access-analyzer
