@@ -1,0 +1,24 @@
+devops/rollout/limit-blast-radius-gate-every-change | Limit blast radius; gate every change; roll back to the previous digest
+principles: Blast Radius, Rollback Moved, Deploy ≠ Release, Rollout Gate | updated: 2026-12-15
+WHEN: a change touches all customers at once; rollback rebuilds from current source instead of restoring the artifact; a deploy proceeds without a release gate
+DO:
+1. Use canary deployments, feature flags and traffic splitting to limit exposure.
+2. Keep the previous artifact digest.
+3. Automate rollback to the previous digest, not a rebuild from current source.
+4. Separate deploy from release; use feature flags to control user visibility.
+5. Add automated checks and manual approval gates between rollout stages.
+CODE python:
+```python
+previous_digest = 'sha256:abc123'
+print('rollback to:', previous_digest)
+```
+PITFALLS:
+- A change that touches every customer at once is a blast radius with no containment.
+- Rollback from a moved branch is a rebuild, not a revert.
+- Deploying without a release gate pushes unvetted changes to users.
+- A rollout with no gate lets a bad change proceed to all customers.
+VERIFY:
+- Every change has a contained blast radius.
+- Rollback restores the previous digest, not a reconstruction.
+- Deploy and release are separate steps with a gate between them.
+SRC: sre-book, k8s-docs

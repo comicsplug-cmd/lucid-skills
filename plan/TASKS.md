@@ -53,7 +53,8 @@ rust  PASS   SKILL body 412/450 · max law 139/140 · max guide 788/1600
 - [x] Convert Wave 2 `database` — 38 evidence notes + 12 authored map laws; 13 components · 64 laws · 13 guides · 38 sources; both gates green, 13 Python snippets executed; router probes extended (61 in-domain); hyphenated synonym terms cleaned (generic-token misfires).
 - [x] Convert Wave 2 `security` — 32 evidence notes + 25 authored map laws; 12 components · 55 laws · 12 guides · 34 sources; both gates green, 12 Python snippets executed; router probes extended (65 in-domain).
 - [x] Convert Wave 2 `architecture` — 11 components · 55 laws · 11 guides · 35 sources; both gates green, Python snippets executed; router probes extended (69 in-domain).
-- [ ] Convert Wave 2 remaining (8) — `devops`, `code-review`, `qa-testing`, `ai-engineering`, `analytics`, `seo`, `ux`, `android` (evidence backfill first).
+- [x] Convert Wave 2 `devops` — 9 components · 39 laws · 9 guides · 13 sources; both gates green, Python snippets executed.
+- [ ] Convert Wave 2 remaining (7) — `code-review`, `qa-testing`, `ai-engineering`, `analytics`, `seo`, `ux`, `android` (evidence backfill first).
 - [ ] Convert Wave 3 domains (8) — `copywriting`, `marketing`, `paid-ads`, `product-management`, `technical-documentation`, `technical-research`, `reverse-engineering`, `language` (evidence backfill first).
 - [x] Recalibrate the router for 10+ domains — τ 5.0 → 9.0; 11 new synonym groups; probe battery `plan/tools/route_probes.py` (69 in-domain + 6 off-domain) green with separation (7.5, 8.6].
 - [ ] Publish v4.0.0 release — build the five target binaries + `SHA256SUMS`, attach to a release on `comicsplug-cmd/lucid-skills`, flip the CI release-audit step to blocking; write `install.sh` / `install.ps1` bootstrap scripts; refresh the installed copy (`lucid install`).

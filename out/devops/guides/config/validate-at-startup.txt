@@ -1,0 +1,26 @@
+devops/config/validate-at-startup | Validate config at startup; fail fast on missing required values
+principles: Environment Config, Required Config, Artifact Config, Console Drift | updated: 2026-12-15
+WHEN: an application starts without checking config; a config key is missing at runtime; config is baked into a container image
+DO:
+1. Validate all required config on startup.
+2. Fail fast if any required value is absent.
+3. Keep environment-specific values out of artifacts.
+4. Route infrastructure changes through version-controlled code.
+CODE python:
+```python
+import os
+required = ['DB_URL', 'API_KEY']
+missing = [k for k in required if not os.environ.get(k)]
+if missing:
+    raise SystemExit('missing config: ' + ', '.join(missing))
+print('config valid')
+```
+PITFALLS:
+- Config read from environment at runtime must be validated; missing values are silent failures.
+- A config key with no default must fail fast if absent.
+- Changes made through a console are untracked and unrepeatable.
+VERIFY:
+- Startup fails when required config is missing.
+- Environment-specific values are not baked into artifacts.
+- No infrastructure changes are made through a console.
+SRC: 12factor, k8s-docs, terraformweekly

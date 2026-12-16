@@ -1,0 +1,25 @@
+devops/containers/rootless-immutable-pinned | Run rootless, build immutable images, pin toolchains
+principles: Rootless Process, Immutable Image, Layer Cache, Toolchain Pinned | updated: 2026-12-15
+WHEN: a container runs as root; an image build is not reproducible; a toolchain version is unpinned
+DO:
+1. Run containers as a configured non-root user.
+2. Build images from deterministic inputs with pinned dependency versions.
+3. Hash dependency files into cache keys.
+4. Pin compilers, linters and package managers to exact versions.
+CODE python:
+```python
+from hashlib import sha256
+import json
+deps = {'requests': '2.28.0', 'flask': '2.3.0'}
+key = sha256(json.dumps(deps, sort_keys=True).encode()).hexdigest()[:12]
+print('cache key:', key)
+```
+PITFALLS:
+- Containers running as root are a privilege-escalation risk.
+- An image rebuilt from the same source must be byte-identical.
+- A stale layer cache can hide changed dependencies.
+VERIFY:
+- Containers run as a non-root user.
+- Image rebuilds are byte-identical from the same source.
+- Cache keys include dependency file hashes.
+SRC: learnk8s, oci-image-spec, terraform-docs

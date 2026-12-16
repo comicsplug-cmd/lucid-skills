@@ -1,0 +1,22 @@
+devops/pipelines/dora-keyed-gated | Measure DORA keys; key pipelines to content; gate before deployable
+principles: Delivery Metrics, Green Means Deployable, Keyed Pipeline, Rebuilding Stages | updated: 2026-12-15
+WHEN: a pipeline is judged only by green builds; a pipeline is triggered by branch name; every stage rebuilds on every change
+DO:
+1. Measure lead time, deployment frequency, failure rate and recovery time.
+2. Require the release gate to pass before marking an artifact deployable.
+3. Key pipelines to content hashes or immutable refs.
+4. Cache stages by input hash and rebuild only what changed.
+CODE python:
+```python
+dora = {'lead_time_days': 2.5, 'deploys_per_day': 12, 'failure_rate': 0.03, 'recovery_hours': 1}
+print('DORA:', dora)
+```
+PITFALLS:
+- Delivery performance is four numbers; a pipeline judged only by green builds measures itself.
+- A green build is not deployable unless the artifact has passed the release gate.
+- A pipeline triggered by a branch name can run stale code.
+VERIFY:
+- All four DORA keys are measured continuously.
+- The release gate passes before any artifact is deployable.
+- Pipelines are keyed to content hashes or immutable refs.
+SRC: dora-metrics, slsa, sre-book

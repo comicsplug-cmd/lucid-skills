@@ -1,0 +1,22 @@
+devops/monitoring/page-on-symptoms | Page on customer symptoms; own the page budget; use dashboards to investigate
+principles: Symptom Pages, Page Budget, Dashboard Rule, Wrong Pages | updated: 2026-12-15
+WHEN: pages fire on every slow request; no one owns the page budget; the wrong team is paged
+DO:
+1. Page only on customer-visible symptoms or SLA breaches.
+2. Assign a page owner and review page volume weekly.
+3. Use dashboards to investigate paged symptoms.
+4. Route pages by service ownership, not by schedule.
+CODE python:
+```python
+pages = {'symptom': 3}
+print('actionable:', pages.get('symptom', 0))
+```
+PITFALLS:
+- A page that fires on every slow request trains engineers to ignore it.
+- A page budget with no owner is never enforced.
+- Paging the wrong team wastes the response window.
+VERIFY:
+- Pages fire only on customer-visible symptoms or SLA breaches.
+- Page volume is reviewed weekly by a named owner.
+- Pages route to the owning team.
+SRC: sre-workbook-alerting, sreweekly, sre-book

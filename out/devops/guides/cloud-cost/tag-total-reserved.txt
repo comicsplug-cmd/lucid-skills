@@ -1,0 +1,24 @@
+devops/cloud-cost/tag-total-reserved | Tag everything, report unit cost, right-size reserved capacity
+principles: Tag, Total, Second-Largest, Reserved, Halts | updated: 2026-12-15
+WHEN: a cloud bill is growing faster than traffic; resources lack ownership tags; reserved capacity sits idle
+DO:
+1. Tag service, environment, owner and cost centre at creation.
+2. Report unit cost per request, tenant or build beside the total.
+3. Price the architecture, including data movement, not just compute.
+4. Right-size from measured utilisation and sweep idle resources.
+CODE python:
+```python
+costs = {'compute': 1000, 'egress': 300, 'storage': 50}
+total = sum(costs.values())
+print('total:', total)
+print('unit cost per GB:', total / 1000)
+```
+PITFALLS:
+- A tag added after creation has no history to attach to.
+- A total that grows with traffic says nothing about efficiency.
+- Reserved capacity is paid whether it is used or not.
+VERIFY:
+- Every resource carries ownership tags at creation.
+- Unit cost is reported beside the total.
+- Idle reserved resources are swept monthly.
+SRC: lastweekinaws, k8s-docs

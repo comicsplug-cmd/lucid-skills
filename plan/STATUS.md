@@ -1,4 +1,4 @@
-# STATUS: corpus at 18 of 34 domains
+# STATUS: corpus at 19 of 34 domains
 
 Where the plan stands. Update this file whenever a wave or gate state changes.
 
@@ -9,14 +9,14 @@ Where the plan stands. Update this file whenever a wave or gate state changes.
 | Content model (laws per component, MWG-style guides, deduped sources) | `plan/PLAN.md`, `plan/PRINCIPLES.md` | approved |
 | Storage + payload format | `plan/FORMAT.md`, `plan/format/compile.py` | implemented, budgets enforced (SKILL body ≤ 700 since the 8-component domain) |
 | Delivery design (pure safe Rust binary, embedded corpus, BM25, harness scan) | `plan/DELIVERY.md` | implemented |
-| Reference gate v2 (fail-closed store validation) | `plan/format/gate.py` | green on all 18 domains |
+| Reference gate v2 (fail-closed store validation) | `plan/format/gate.py` | green on all 19 domains |
 | Rust crate `lucid-core` (store, compiler, gate v2, corpus packer) | `core/` | gate + compile byte-identical to Python; 7 unit tests |
 | Rust binary `lucid` (embedded corpus, BM25 router, install, update, dev cmds) | `cli/` | 23 integration tests; clippy `-D warnings` clean |
-| Router synonym table + τ = 9.0 | `corpus/synonyms.jsonl`, `cli/src/route.rs`, `plan/tools/route_probes.py` | recalibrated on 18 domains: 69 in-domain probes 8.6–62.9, 6 off-domain ≤ 7.5, battery green |
+| Router synonym table + τ = 9.0 | `corpus/synonyms.jsonl`, `cli/src/route.rs`, `plan/tools/route_probes.py` | recalibrated on 19 domains: battery green |
 | Umbrella skill + updater templates, CI workflow, README | `cli/templates/`, `.forgejo/workflows/ci.yml`, `README.md` | done |
-| v3 → v4 converter + content files | `plan/tools/convert/` | 16 domains converted with it; backfilled evidence vendored in `evidence/` |
+| v3 → v4 converter + content files | `plan/tools/convert/` | 17 domains converted with it; backfilled evidence vendored in `evidence/` |
 
-### Corpus (18 domains, gate green)
+### Corpus (19 domains, gate green)
 
 | Domain | Components | Laws | Guides | Sources | SKILL body tok |
 |---|---|---|---|---|---|
@@ -36,10 +36,11 @@ Where the plan stands. Update this file whenever a wave or gate state changes.
 | `backend` | 14 | 58 | 14 | 48 | 693 |
 | `ui` | 13 | 72 | 13 | 62 | 640 |
 | `database` | 13 | 64 | 13 | 38 | 690 |
+| `devops` | 9 | 39 | 9 | 13 | 499 |
 | `security` | 12 | 55 | 12 | 34 | 636 |
 | `architecture` | 11 | 55 | 11 | 35 | 698 |
 
-Totals: 168 components · 661 laws · 170 guides · 399 sources. Every domain passes both gates with
+Totals: 177 components · 700 laws · 179 guides · 412 sources. Every domain passes both gates with
 0 errors / 0 warnings; every guide payload ≤ 1,600 tok; every law line ≤ 140 tok.
 
 SKILL body budget raised 450 → 700 when the 8-component `data-engineering` domain measured 479 tok; the
