@@ -1,0 +1,43 @@
+database/data-retention/erasure-with-a-deadline | Erase against a deadline and delete as metadata
+principles: Deletion Deadline, Slowest Copy, Batched Delete, Metadata Deletion, Implicit Lifetime | updated: 2026-12-15
+WHEN: a user asks for their data to be erased; a delete job locks the table; old data has no lifetime
+DO:
+1. Name the erasure deadline for every store, replica, backup and export.
+2. Measure the slowest copy and only then confirm erasure.
+3. Delete in small reversible batches instead of one long transaction.
+4. Drop partitions or truncate where whole ranges must go.
+5. Write an explicit lifetime for every table rather than inheriting forever.
+CODE python:
+```python
+STORES = {'primary': 0, 'replica': 2, 'nightly-export': 26, 'pitroffsite-backup': 30}
+DEADLINE_DAYS = 30
+
+def erasure_complete_when(stores):
+    # The promise is bounded by the slowest copy, not by the primary delete.
+    slowest = max(stores, key=stores.get)
+    return slowest, stores[slowest]
+
+store, days = erasure_complete_when(STORES)
+print(f'erasure complete at day {days} via {store}; within deadline: {days <= DEADLINE_DAYS}')
+
+BATCH = 5000
+def delete_batches(total_rows):
+    # Small, individually committable units instead of one hours-long transaction.
+    batches = -(-total_rows // BATCH)
+    return [f'DELETE FROM events WHERE id IN (SELECT id FROM events LIMIT {BATCH});'] * batches
+
+plan = delete_batches(12_000)
+print(f'{len(plan)} batches, then DROP PARTITION events_2025_11 (metadata, not rows)')
+```
+PITFALLS:
+- Primary deleted, exports ignored → the promise is met in one store and broken in three.
+- One giant DELETE → hours of lock and a vacuum problem afterwards.
+- Row-by-row deletion of a whole partition → metadata work done the slow way.
+- No declared lifetime → every table quietly becomes permanent.
+VERIFY:
+- Every store has a named erasure deadline.
+- Confirmation waits for the slowest copy.
+- Large deletes are batched and individually reversible.
+- Whole ranges are dropped as metadata.
+- Every table has an explicit lifetime.
+SRC: gdpr-art17, pg-vacuum, pg-drop-partition

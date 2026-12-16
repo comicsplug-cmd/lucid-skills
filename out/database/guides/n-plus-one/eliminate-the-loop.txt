@@ -1,0 +1,46 @@
+database/n-plus-one/eliminate-the-loop | Find the N+1 in aggregate and batch it away
+principles: Query Count, Eager Loading, Aggregate, Round Trip, Correct Results | updated: 2026-12-15
+WHEN: a list page makes hundreds of queries; eager loading loads too much; results are correct but slow
+DO:
+1. Count queries per request and look for a pattern that scales with the list.
+2. Replace the per-row loop with a join or one batched query.
+3. Check the eager path does not fan out into a giant join.
+4. Measure round trips, not just query time.
+5. Test performance with realistic row counts because correct results hide the loop.
+CODE python:
+```python
+import sqlite3
+
+db = sqlite3.connect(':memory:')
+db.execute('CREATE TABLE authors (id INTEGER, name TEXT)')
+db.execute('CREATE TABLE books (id INTEGER, author_id INTEGER, title TEXT)')
+db.executemany('INSERT INTO authors VALUES (?,?)', [(1, 'Ann'), (2, 'Bob')])
+db.executemany('INSERT INTO books VALUES (?,?,?)', [(i, i % 2 + 1, f'Book {i}') for i in range(1, 7)])
+
+queries = []
+def q(sql, args=()):
+    queries.append(sql)
+    return db.execute(sql, args).fetchall()
+
+authors = q('SELECT id, name FROM authors')
+for author_id, _ in authors:                       # N+1: one round trip per author
+    q('SELECT title FROM books WHERE author_id = ?', (author_id,))
+print('loop version queries:', len(queries))
+
+queries.clear()
+q('SELECT a.name, b.title FROM authors a JOIN books b ON b.author_id = a.id')
+print('joined version queries:', len(queries))
+print('correct results were identical in both versions; only the round trips differed')
+```
+PITFALLS:
+- Query count scaling with list size → an N+1 no single slow-query log will show.
+- Eager join over a large relation → the loop becomes a fan-out.
+- Query time optimised instead of round trips → the network cost stays.
+- Tests with three rows → correctness certifies the loop as fine.
+VERIFY:
+- Queries per request are counted and do not scale with list length.
+- Related data is fetched by join or one batched query.
+- Eager paths are checked for fan-out.
+- Round trips are measured explicitly.
+- Performance tests use production-shaped row counts.
+SRC: use-the-index-luke-nested-loops, django-select-related

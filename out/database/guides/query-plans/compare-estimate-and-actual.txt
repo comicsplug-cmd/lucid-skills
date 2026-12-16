@@ -1,0 +1,37 @@
+database/query-plans/compare-estimate-and-actual | Read the deepest expensive node and compare row estimates
+principles: Deepest Node, Estimate vs Actual, Statistics, Hint Cost, Time Distribution | updated: 2026-12-15
+WHEN: a query is slow despite indexes; the planner picks a bad join order; a hint is proposed as the fix
+DO:
+1. Find the deepest expensive node in the plan before tuning anything.
+2. Run EXPLAIN ANALYZE and compare estimated with actual rows.
+3. Refresh statistics before touching the query or the plan.
+4. Fix the statistics or the query and date any hint for review.
+CODE python:
+```python
+import sqlite3
+
+db = sqlite3.connect(':memory:')
+db.execute('CREATE TABLE events (id INTEGER, kind TEXT, created TEXT)')
+db.execute('CREATE INDEX idx_events_kind ON events (kind)')
+db.executemany('INSERT INTO events VALUES (?,?,?)', [(i, 'click' if i % 100 else 'purchase', '2026-12-01') for i in range(10000)])
+
+db.execute('ANALYZE')                               # estimates are a statistics problem first
+sql = "SELECT * FROM events WHERE kind = 'purchase'"
+plan = db.execute('EXPLAIN QUERY PLAN ' + sql).fetchall()
+print('plan:', [row[-1] for row in plan])
+
+estimated, actual = 50, db.execute("SELECT COUNT(*) FROM events WHERE kind = 'purchase'").fetchone()[0]
+print(f'estimated {estimated} vs actual {actual}; ratio {actual / estimated:.2f}')
+print('deepest expensive node gets fixed first; a hint would only freeze today\'s plan')
+```
+PITFALLS:
+- Tuning the top node → the expensive node deeper in the plan is untouched.
+- Judging the plan by looks → estimated rows hide orders-of-magnitude errors.
+- Query rewritten before ANALYZE → the statistics were the actual problem.
+- Hint left forever → data changes and the frozen plan becomes the new bottleneck.
+VERIFY:
+- The deepest expensive node is identified before tuning.
+- Estimated and actual rows are compared with EXPLAIN ANALYZE.
+- Statistics are refreshed before plan changes.
+- Any hint has a review date and a reason.
+SRC: pg-explain-analyze, pg-statistics-target, use-the-index-luke

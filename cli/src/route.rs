@@ -8,9 +8,11 @@ use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Below this best-guide score the router says no (exit 3). Override with LUCID_TAU.
-/// Recalibrated on the 15-domain corpus (Wave 0 + Wave 1) with `plan/tools/route_probes.py`:
-/// 57 in-domain probes all route to the intended domain, best-guide scores 10.4–62.9;
-/// 6 off-domain probes score ≤ 7.2. τ = 9.0 sits mid-gap. Re-run the battery after every wave.
+/// Recalibrated on the 16-domain corpus (Wave 0 + Wave 1 + database) with
+/// `plan/tools/route_probes.py`: 61 in-domain probes all route to the intended domain,
+/// best-guide scores 9.1–62.9; 6 off-domain probes score ≤ 7.4. τ = 9.0 sits mid-gap.
+/// Hyphenated `from` terms are avoided: they tokenize into generic words and misfire.
+/// Re-run the battery after every wave.
 pub const TAU_DEFAULT: f64 = 9.0;
 pub const SESSION_TTL_SECS: u64 = 24 * 3600;
 

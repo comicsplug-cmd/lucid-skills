@@ -87,6 +87,11 @@ PROBES = [
     ("build a type scale with a modular ratio", "ui"),
     ("design an icon family on a grid", "ui"),
     ("empty state for my dashboard", "ui"),
+    # --- database
+    ("slow query, read the execution plan", "database"),
+    ("n+1 queries on my list page", "database"),
+    ("zero-downtime migration for a renamed column", "database"),
+    ("restore drill for my postgres backup", "database"),
     # --- off-domain: must be rejected
     ("write a cover letter", None),
     ("git rebase conflict", None),

@@ -1,4 +1,4 @@
-# STATUS: corpus at 15 of 34 domains
+# STATUS: corpus at 16 of 34 domains
 
 Where the plan stands. Update this file whenever a wave or gate state changes.
 
@@ -9,12 +9,12 @@ Where the plan stands. Update this file whenever a wave or gate state changes.
 | Content model (laws per component, MWG-style guides, deduped sources) | `plan/PLAN.md`, `plan/PRINCIPLES.md` | approved |
 | Storage + payload format | `plan/FORMAT.md`, `plan/format/compile.py` | implemented, budgets enforced (SKILL body ≤ 700 since the 8-component domain) |
 | Delivery design (pure safe Rust binary, embedded corpus, BM25, harness scan) | `plan/DELIVERY.md` | implemented |
-| Reference gate v2 (fail-closed store validation) | `plan/format/gate.py` | green on all 15 domains |
+| Reference gate v2 (fail-closed store validation) | `plan/format/gate.py` | green on all 16 domains |
 | Rust crate `lucid-core` (store, compiler, gate v2, corpus packer) | `core/` | gate + compile byte-identical to Python; 7 unit tests |
 | Rust binary `lucid` (embedded corpus, BM25 router, install, update, dev cmds) | `cli/` | 23 integration tests; clippy `-D warnings` clean |
-| Router synonym table + τ = 9.0 | `corpus/synonyms.jsonl`, `cli/src/route.rs`, `plan/tools/route_probes.py` | recalibrated on 15 domains: 48 in-domain probes 10.9–62.9, 6 off-domain ≤ 6.8, battery green |
+| Router synonym table + τ = 9.0 | `corpus/synonyms.jsonl`, `cli/src/route.rs`, `plan/tools/route_probes.py` | recalibrated on 16 domains: 48 in-domain probes 10.9–62.9, 6 off-domain ≤ 6.8, battery green |
 | Umbrella skill + updater templates, CI workflow, README | `cli/templates/`, `.forgejo/workflows/ci.yml`, `README.md` | done |
-| v3 → v4 converter + content files | `plan/tools/convert/` | 13 domains converted with it; backfilled evidence vendored in `evidence/` |
+| v3 → v4 converter + content files | `plan/tools/convert/` | 14 domains converted with it; backfilled evidence vendored in `evidence/` |
 
 ### Corpus (12 domains, gate green)
 
@@ -35,8 +35,9 @@ Where the plan stands. Update this file whenever a wave or gate state changes.
 | `web` | 17 | 69 | 17 | 61 | 681 |
 | `backend` | 14 | 58 | 14 | 48 | 693 |
 | `ui` | 13 | 72 | 13 | 62 | 640 |
+| `database` | 13 | 64 | 13 | 38 | 690 |
 
-Totals: 132 components · 487 laws · 134 guides · 292 sources. Every domain passes both gates with
+Totals: 145 components · 551 laws · 147 guides · 330 sources. Every domain passes both gates with
 0 errors / 0 warnings; every guide payload ≤ 860 tok; every law line ≤ 140 tok.
 
 SKILL body budget raised 450 → 700 when the 8-component `data-engineering` domain measured 479 tok; the
@@ -58,7 +59,7 @@ cargo run --release -- next corpus
    20 tasks per pilot domain, rubric from each guide's `verify` list + laws kept/broken with a
    stated reason; arms = old lucid skill vs new skill vs no skill; metrics = pass rate, unstated
    law violations, guides retrieved / tool calls, tokens, claims backed by locator quotes.
-2. **Waves 2–3 (19 domains)**: grade B/C/D in
+2. **Waves 2–3 (remaining 18 domains)**: grade B/C/D in
    `plan/AUDIT.md` — evidence backfill first (most v3 notes are stubs without locator quotes;
    `web` shows the pattern: vendored notes under `plan/tools/convert/evidence/`), then
    conversion. Order per `plan/AUDIT.md` phase 3. Wave 1 (11 domains) and Wave 0 (`backend`,

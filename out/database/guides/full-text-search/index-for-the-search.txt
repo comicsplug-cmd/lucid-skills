@@ -1,0 +1,46 @@
+database/full-text-search/index-for-the-search | Parse user text, rank deliberately, index the matching
+principles: Typed Query, Ranking, Stemmer, Approximate Matching, Scan Cost | updated: 2026-12-15
+WHEN: search breaks on quotes or operators; results are ordered by habit; users misspell terms
+DO:
+1. Parse user text through the safe query parser rather than concatenating syntax.
+2. Choose and review the ranking inputs as a product decision.
+3. Select the stemmer per language instead of one global default.
+4. Give approximate matching a trigram index and read the plan.
+CODE python:
+```python
+import re
+from collections import Counter
+
+def trigrams(term):
+    padded = f'  {term.lower()} '
+    return {padded[i:i+3] for i in range(len(padded) - 2)}
+
+DOCS = {1: 'PostgreSQL query planner', 2: 'Postgres query planning', 3: 'MySQL optimizer'}
+INDEX = {}
+for doc_id, text in DOCS.items():
+    for gram in trigrams(text):
+        INDEX.setdefault(gram, set()).add(doc_id)
+
+def approximate_search(term):
+    grams = trigrams(term)
+    scores = Counter()
+    for gram in grams:
+        for doc_id in INDEX.get(gram, ()):      # index lookup, never a table scan
+            scores[doc_id] += 1
+    # Ranking is a business decision: similarity over raw text, not insertion order.
+    return sorted(scores, key=lambda d: -scores[d] / max(1, len(grams)))
+
+print(approximate_search('postgre planing'))   # misspelling still matches
+print('query text is parsed, never concatenated into query syntax')
+```
+PITFALLS:
+- Raw user text as query syntax → one quote or operator breaks or injects the query.
+- Default ranking shipped → relevance is decided by accident.
+- One English stemmer for every language → other languages lose their words.
+- Approximate matching by full scan → the feature works until the table grows.
+VERIFY:
+- User text goes through the safe parser.
+- The ranking inputs are documented and reviewed.
+- Each language has its own stemmer and stop words.
+- Approximate matching uses a trigram index with a checked plan.
+SRC: pg-fts-controls, pg-fts-dictionaries, pg-trgm

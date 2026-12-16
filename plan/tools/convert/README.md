@@ -67,15 +67,15 @@ defaults and the qualified key wins per field.
 ## Converted so far (Wave 1)
 
 `statistics`, `learning`, `networking`, `media`, `graphics`, `machine-learning`,
-`data-engineering`, `open-source`, `ios`, `programming`, `web`, `backend`, `ui` — content files live in `content/`.
+`data-engineering`, `open-source`, `ios`, `programming`, `web`, `backend`, `ui`, `database` — content files live in `content/`.
 
-Not yet converted: Wave 2 (11 domains); Wave 3 (8 domains). They are
+Not yet converted: Wave 2 (10 remaining); Wave 3 (8 domains). They are
 grade B/C/D in `plan/AUDIT.md`: their evidence is mostly ungrounded stubs and needs fresh locator
 research rather than a mechanical rewrite from v3 notes.
 
 ## Evidence backfill (grade B/C domains)
 
-`web`, `backend` and `ui` are the pattern. Backfilled notes are vendored under `evidence/<domain>/` with the same
+`web`, `backend`, `ui` and `database` are the pattern. Backfilled notes are vendored under `evidence/<domain>/` with the same
 relative layout as the v3 domain (`<Component>/Knowledge/<Standards|Practitioner>/<id>.md`), each
 with frontmatter `kind`/`url` and a `## Locator` section of `> quote` + `> — attribution` pairs.
 Every quote was verified verbatim against the live page on 2026-12-15 (whitespace-insensitive

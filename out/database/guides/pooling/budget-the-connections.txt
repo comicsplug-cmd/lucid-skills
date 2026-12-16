@@ -1,0 +1,39 @@
+database/pooling/budget-the-connections | Budget connections across every pool and shorten holds
+principles: Pool Size, Held Time, Sum of Pools, Long-Lived Process | updated: 2026-12-15
+WHEN: max_connections is exhausted after scale-out; connections idle while checked out; serverless functions open connections directly
+DO:
+1. Size each pool from measured work and the server's connection budget.
+2. Divide the budget across every pool and keep an administration reserve.
+3. Hold connections only for the work itself and release before slow steps.
+4. Put short-lived or serverless clients behind a connection proxy.
+CODE python:
+```python
+MAX_CONNECTIONS, RESERVE = 200, 10
+
+def pool_budget(instances, pools_per_instance):
+    # The budget is the sum of every pool, never one pool's size alone.
+    total = (MAX_CONNECTIONS - RESERVE) // (instances * pools_per_instance)
+    return total
+
+for instances in (2, 10, 40):
+    print(f'{instances} instances x 1 pool -> {pool_budget(instances, 1)} connections per pool')
+
+WORK_MS, LATENCY_MS = 2.0, 0.5
+throughput = 800
+in_flight = throughput * (WORK_MS + LATENCY_MS) / 1000
+print(f'in-flight work: {in_flight:.1f} connections (size from work, not safety margin)')
+
+steps = [('checkout', 0), ('query', 2), ('slow-call-without-connection', 0), ('release', 0)]
+print('held time:', sum(ms for _, ms in steps), 'ms; the slow call holds no connection')
+```
+PITFALLS:
+- Pool sized by safety margin → idle capacity in every instance.
+- Per-instance pools summed nowhere → scale-out exceeds max_connections.
+- Connection held across slow work → other requests queue behind an idle holder.
+- Serverless connecting directly → thousands of short-lived connections with no reuse.
+VERIFY:
+- Pool sizes come from measured work and the server budget.
+- The sum of all pools plus reserve stays under max_connections.
+- Connections are held only during actual work.
+- Short-lived clients go through a proxy.
+SRC: pgbouncer-config, pg-max-connections, aws-rds-proxy
