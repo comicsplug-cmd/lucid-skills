@@ -1,0 +1,322 @@
+#!/usr/bin/env python3
+"""Write locator-quoted knowledge notes into /tmp/lucid-v3/skills/backend and verify quotes."""
+import os
+import re
+import sys
+
+BASE = "/tmp/lucid-v3/skills/backend"
+FETCH = "/tmp/backendfetch"
+
+NOTES = {
+"Async Delivery": [
+ ("aws-sqs-delivery", "standard", "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html",
+  "AWS: Amazon SQS at-least-once delivery",
+  "Redundant copies mean a message can be delivered more than once.",
+  [("On rare occasions, one of the servers that stores a copy of a message might be unavailable when you receive or delete a message.",
+    "Amazon SQS at-least-once delivery, AWS Documentation"),
+   ("If this occurs, the copy of the message isn't deleted on the server that is unavailable, and you might get that message copy again when you receive messages.",
+    "Amazon SQS at-least-once delivery, AWS Documentation")]),
+ ("aws-sqs-dlq", "standard", "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+  "AWS: Using dead-letter queues in Amazon SQS",
+  "Unprocessable messages are isolated for inspection after a receive count is exhausted.",
+  [("Amazon SQS supports dead-letter queues (DLQs), which source queues can target for messages that are not processed successfully.",
+    "Using dead-letter queues in Amazon SQS, AWS Documentation"),
+   ("The maxReceiveCount is the number of times a consumer can receive a message from a source queue before it is moved to a dead-letter queue.",
+    "Using policies for dead-letter queues, AWS Documentation")]),
+ ("aws-sqs-fifo", "standard", "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html",
+  "AWS: Amazon SQS FIFO queues",
+  "FIFO queues order messages within named message groups.",
+  [("Additionally, FIFO queues support message groups that allow multiple ordered message groups within a single queue.",
+    "Amazon SQS FIFO queues, AWS Documentation")]),
+ ("aws-sqs-dedupe", "standard", "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/using-messagededuplicationid-property.html",
+  "AWS: Using the message deduplication ID in Amazon SQS",
+  "A deduplication token suppresses duplicate messages in FIFO queues.",
+  [("MessageDeduplicationId is a token used only in Amazon SQS FIFO queues to prevent duplicate message delivery.",
+    "Using the message deduplication ID in Amazon SQS, AWS Documentation")]),
+ ("outbox-pattern", "practitioner", "https://microservices.io/patterns/data/transactional-outbox.html",
+  "Chris Richardson: Transactional outbox pattern",
+  "The event is written to an outbox table in the same transaction as the state, then relayed.",
+  [("A service command typically needs to create/update/delete aggregates in the database and send messages/events to a message broker.",
+    "Pattern: Transactional outbox, microservices.io")]),
+],
+"Concurrency Control": [
+ ("mdn-if-match", "standard", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match",
+  "MDN: If-Match header",
+  "Conditional writes proceed only when the stored ETag matches; otherwise 412.",
+  [("If the conditional does not match, the 412 Precondition Failed response is returned instead.",
+    "If-Match header, MDN Web Docs")]),
+ ("mdn-409", "standard", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/409",
+  "MDN: 409 Conflict",
+  "409 reports a conflict with the current state of the target resource.",
+  [("The HTTP 409 Conflict client error response status code indicates a request conflict with the current state of the target resource.",
+    "409 Conflict, MDN Web Docs")]),
+ ("mdn-412", "standard", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/412",
+  "MDN: 412 Precondition Failed",
+  "412 denies a conditional request whose precondition failed.",
+  [("The HTTP 412 Precondition Failed client error response status code indicates that access to the target resource was denied.",
+    "412 Precondition Failed, MDN Web Docs")]),
+ ("kleppmann-locking", "practitioner", "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+  "Martin Kleppmann: How to do distributed locking",
+  "Fencing tokens make writes from stale lock holders rejectable.",
+  [("you need to include a fencing token with every write request to the storage service.",
+    "How to do distributed locking: Making the lock safe with fencing")]),
+ ("rfc5789", "standard", "https://www.rfc-editor.org/rfc/rfc5789.html",
+  "RFC 5789: PATCH Method for HTTP",
+  "PUT replaces the whole document; PATCH modifies part of a resource.",
+  [("The existing HTTP PUT method only allows a complete replacement of a document. This proposal adds a new HTTP method, PATCH, to modify an existing HTTP resource.",
+    "RFC 5789, Abstract")]),
+],
+"Errors": [
+ ("rfc9457", "standard", "https://www.rfc-editor.org/rfc/rfc9457.html",
+  "RFC 9457: Problem Details for HTTP APIs",
+  "A problem details object carries type, title, status, detail and instance.",
+  [("Consumers MUST use the \"type\" URI (after resolution, if necessary) as the problem type's primary identifier.",
+    "RFC 9457 §3.1.1 \"type\""),
+   ("It SHOULD NOT change from occurrence to occurrence of the problem, except for localization",
+    "RFC 9457 §3.1.3 \"title\"")]),
+],
+"File Transfers": [
+ ("mdn-content-type", "standard", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type",
+  "MDN: Content-Type header",
+  "In a request the client declares the type; the declaration is not the bytes.",
+  [("In requests such as POST or PUT , the client uses the Content-Type header to specify the type of content being sent to the server.",
+    "Content-Type header, MDN Web Docs")]),
+ ("owasp-file-upload", "practitioner", "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+  "OWASP: File Upload Cheat Sheet",
+  "Size limits, authorised uploaders and signature validation for uploaded files.",
+  [("The application should set proper size limits for the upload service in order to protect the file storage capacity.",
+    "File Upload Cheat Sheet: Upload and Download Limits, OWASP"),
+   ("Only allow authorized users to upload files",
+    "File Upload Cheat Sheet, OWASP")]),
+ ("gcs-policy-document", "standard", "https://cloud.google.com/storage/docs/authentication/signatures#policy-document",
+  "Google Cloud Storage: Policy documents",
+  "The signed policy carries conditions such as content-length-range, enforced at upload time.",
+  [("Specifies a range of acceptable values that can be used in the Content-Length field.",
+    "Policy document: Content Length Range, Cloud Storage documentation")]),
+ ("aws-s3-public", "standard", "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteAccessPermissionsReqd.html",
+  "AWS: Setting permissions for website access",
+  "A public bucket policy makes objects readable by anyone, signature or not.",
+  [("To make your bucket publicly readable, you must disable block public access settings for the bucket and write a bucket policy that grants public read access.",
+    "Setting permissions for website access, Amazon S3 User Guide")]),
+ ("aws-s3-presign", "standard", "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+  "AWS: Download and upload objects with presigned URLs",
+  "Presigned URLs grant time-limited access while the API keeps the authorisation decision.",
+  [("You can use presigned URLs to grant time-limited access to objects in Amazon S3 without updating your bucket policy.",
+    "Download and upload objects with presigned URLs, Amazon S3 User Guide")]),
+],
+"Filtering": [
+ ("owasp-sqli", "practitioner", "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+  "OWASP: SQL Injection Prevention Cheat Sheet",
+  "Parameterized queries and allow-list input validation are primary defences.",
+  [("Primary Defenses Parameterized Queries Allow-List Input Validation",
+    "SQL Injection Prevention Cheat Sheet: Primary Defenses, OWASP")]),
+ ("pg-explain", "standard", "https://www.postgresql.org/docs/current/using-explain.html",
+  "PostgreSQL: Using EXPLAIN",
+  "The planner chooses a plan per query; EXPLAIN shows what a filter costs.",
+  [("PostgreSQL devises a query plan for each query it receives.",
+    "14.1. Using EXPLAIN, PostgreSQL Documentation")]),
+ ("mdn-400", "standard", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400",
+  "MDN: 400 Bad Request",
+  "400 reports a client error such as malformed request syntax.",
+  [("The HTTP 400 Bad Request client error response status code indicates that the server would not process the request due to something the server considered to be a client error.",
+    "400 Bad Request, MDN Web Docs")]),
+],
+"HTTP Caching": [
+ ("mdn-vary", "standard", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Vary",
+  "MDN: Vary header",
+  "Vary puts the named request headers into the cache key.",
+  [("Most often, this is used to create a cache key when content negotiation is in use.",
+    "Vary header, MDN Web Docs")]),
+ ("mdn-if-none-match", "standard", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-None-Match",
+  "MDN: If-None-Match header",
+  "A matching validator turns the revalidation into a 304 with no body.",
+  [("When the condition fails for GET and HEAD methods, the server must return a 304 Not Modified",
+    "If-None-Match header, MDN Web Docs")]),
+ ("mdn-etag", "standard", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag",
+  "MDN: ETag header",
+  "The ETag identifies a specific representation, typically as a content hash.",
+  [("Typically, the ETag value is a hash of the content, a hash of the last modification timestamp, or just a revision number.",
+    "ETag header, MDN Web Docs")]),
+ ("rfc9111", "standard", "https://www.rfc-editor.org/rfc/rfc9111.html",
+  "RFC 9111: HTTP Caching",
+  "Shared caches reuse one stored response across users; private caches serve one.",
+  [("A \"shared cache\" is a cache that stores responses for reuse by more than one user; shared caches are usually (but not always) deployed as a part of an intermediary.",
+    "RFC 9111 §1.1 Terminology")]),
+],
+"Idempotency": [
+ ("stripe-idempotency", "standard", "https://docs.stripe.com/api/idempotent_requests",
+  "Stripe: Idempotent requests",
+  "The first response is saved against the key and returned to retries.",
+  [("Stripe saves the status code and body of the first request made with a given idempotency key after endpoint execution begins.",
+    "Idempotent requests, Stripe Documentation"),
+   ("Retries with the same key return the saved response, including 500 errors.",
+    "Idempotent requests, Stripe Documentation")]),
+ ("rfc9110", "standard", "https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods",
+  "RFC 9110: HTTP Semantics — Idempotent Methods",
+  "Repeating an idempotent request has the same intended effect as one attempt.",
+  [("A request method is considered \"idempotent\" if the intended effect on the server of multiple identical requests with that method is the same as the effect for a single such request.",
+    "RFC 9110 §9.2.2 Idempotent Methods")]),
+],
+"Observability": [
+ ("prometheus-instrumentation", "standard", "https://prometheus.io/docs/practices/instrumentation/",
+  "Prometheus: Instrumentation practices",
+  "Keep metric cardinality low; high-cardinality analysis belongs elsewhere.",
+  [("As a general guideline, try to keep the cardinality of your metrics below 10, and for metrics that exceed that, aim to limit them to a handful across your whole system.",
+    "Prometheus Instrumentation: Things to watch out for")]),
+ ("prometheus-cardinality", "standard", "https://prometheus.io/docs/practices/naming/",
+  "Prometheus: Metric and label naming",
+  "Labels differentiate characteristics of the measured thing, not individual requests.",
+  [("Use labels to differentiate the characteristics of the thing that is being measured:",
+    "Prometheus Metric and label naming: Labels")]),
+ ("sre-alerting", "standard", "https://sre.google/sre-book/monitoring-distributed-systems/",
+  "Google SRE Book: Monitoring Distributed Systems",
+  "Symptoms answer what is broken; causes answer why.",
+  [("Your monitoring system should address two questions: what’s broken, and why?",
+    "Site Reliability Engineering, Chapter 6: Symptoms Versus Causes")]),
+ ("otel-tail-sampling", "standard", "https://opentelemetry.io/docs/concepts/sampling/",
+  "OpenTelemetry: Sampling",
+  "Tail sampling decides after inspecting the whole trace, so errors can be kept.",
+  [("Tail sampling is where the decision to sample a trace takes place by considering all or most of the spans within the trace.",
+    "OpenTelemetry Concepts: Tail Sampling")]),
+ ("w3c-trace-context", "standard", "https://www.w3.org/TR/trace-context/",
+  "W3C: Trace Context",
+  "traceparent and tracestate propagate a request's identity across services.",
+  [("Context information uniquely identifies individual requests in a distributed system and also defines a means to add and propagate provider-specific context information.",
+    "W3C Trace Context, Abstract")]),
+],
+"Pagination": [
+ ("stripe-pagination", "standard", "https://docs.stripe.com/api/pagination",
+  "Stripe: Pagination",
+  "Cursor-based pagination seeks from the id of the last object seen.",
+  [("Stripe’s list API methods use cursor-based pagination through the starting_after and ending_before parameters.",
+    "Pagination, Stripe Documentation"),
+   ("starting_after is an object ID that defines your place in the list.",
+    "Pagination: starting_after, Stripe Documentation")]),
+],
+"Rate Limiting": [
+ ("rfc6585", "standard", "https://www.rfc-editor.org/rfc/rfc6585.html",
+  "RFC 6585: Additional HTTP Status Codes",
+  "429 reports too many requests in a time window and may carry Retry-After.",
+  [("The 429 status code indicates that the user has sent too many requests in a given amount of time (\"rate limiting\").",
+    "RFC 6585 §4: 429 Too Many Requests")]),
+ ("mdn-retry-after", "standard", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After",
+  "MDN: Retry-After header",
+  "Retry-After tells the client when to try again instead of looping.",
+  [("It is useful to send it along with a 503 response, so that search engines will keep indexing your site when the downtime is over.",
+    "Retry-After header, MDN Web Docs")]),
+ ("ratelimit-headers", "standard", "https://www.ietf.org/archive/id/draft-ietf-httpapi-ratelimit-headers-09.txt",
+  "IETF: RateLimit header fields for HTTP",
+  "Quota policies and current limits advertised to clients in header fields.",
+  [("This document defines the RateLimit-Policy and RateLimit HTTP header fields for servers to advertise their quota policies and the current service limits, thereby allowing clients to avoid being throttled.",
+    "draft-ietf-httpapi-ratelimit-headers, Abstract")]),
+],
+"Resilience": [
+ ("aws-builders-backoff", "practitioner", "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+  "AWS Builders' Library: Timeouts, retries, and backoff with jitter",
+  "Retries amplify load; backoff and jitter spread them out.",
+  [("A retry can increase the load on the system being called, if the system is already failing because it’s approaching an overload.",
+    "AWS Builders' Library: Timeouts, retries, and backoff with jitter"),
+   ("This is a random amount of time before making or retrying a request to help prevent large bursts by spreading out the arrival rate.",
+    "AWS Builders' Library: Jitter")]),
+ ("fowler-circuit-breaker", "practitioner", "https://martinfowler.com/bliki/CircuitBreaker.html",
+  "Martin Fowler: CircuitBreaker",
+  "A breaker wraps a call, monitors failures and stops calling when they cross a threshold.",
+  [("You wrap a protected function call in a circuit breaker object, which monitors for failures.",
+    "CircuitBreaker, Martin Fowler, 6 March 2014")]),
+ ("mdn-503", "standard", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+  "MDN: 503 Service Unavailable",
+  "503 says the server is not ready, a temporary condition the client may retry.",
+  [("The HTTP 503 Service Unavailable server error response status code indicates that the server is not ready to handle the request.",
+    "503 Service Unavailable, MDN Web Docs")]),
+],
+"Resources": [
+ ("gcp-resources", "standard", "https://aip.dev/121",
+  "Google AIP-121: Resource-oriented design",
+  "APIs are modelled as named resources (nouns) and their relationships.",
+  [("The fundamental building blocks of an API are individually-named resources (nouns)",
+    "AIP-121: Resource-oriented design")]),
+ ("gcp-custom-methods", "standard", "https://aip.dev/136",
+  "Google AIP-136: Custom methods",
+  "Custom methods cover operations standard methods cannot express.",
+  [("Custom methods should only be used for functionality that can not be easily expressed via standard methods; prefer standard methods if possible, due to their consistent semantics.",
+    "AIP-136: Custom methods, Guidance")]),
+ ("gcp-naming", "standard", "https://aip.dev/122",
+  "Google AIP-122: Resource names and naming conventions",
+  "Names are straightforward, intuitive and consistent so clients can predict them.",
+  [("all names used by an API should be: straightforward intuitive consistent",
+    "AIP-122: Resource names, Guidance")]),
+],
+"Status Codes": [
+ ("mdn-403", "standard", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+  "MDN: 403 Forbidden",
+  "A 404 may replace 403 when acknowledging existence is itself a disclosure.",
+  [("Server owners may decide to send a 404 response instead of a 403 if acknowledging the existence of a resource to clients with insufficient privileges is not desired.",
+    "403 Forbidden, MDN Web Docs")]),
+ ("mdn-207", "standard", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/207",
+  "MDN: 207 Multi-Status",
+  "207 carries a mixture of per-item outcomes in one response.",
+  [("The HTTP 207 Multi-Status successful response status code indicates a mixture of responses.",
+    "207 Multi-Status, MDN Web Docs")]),
+],
+"Versioning": [
+ ("rfc9745", "standard", "https://www.rfc-editor.org/rfc/rfc9745.html",
+  "RFC 9745: The Deprecation HTTP Response Header Field",
+  "Deprecation signals that a resource will be or has been deprecated.",
+  [("The Deprecation HTTP response header field is used to signal to consumers of a resource (identified by a URI) that the resource will be or has been deprecated.",
+    "RFC 9745, Abstract")]),
+ ("rfc8594", "standard", "https://www.rfc-editor.org/rfc/rfc8594.html",
+  "RFC 8594: The Sunset HTTP Header Field",
+  "Sunset states when the resource is likely to become unresponsive.",
+  [("This specification defines the Sunset HTTP response header field, which indicates that a URI is likely to become unresponsive at a specified point in the future.",
+    "RFC 8594, Abstract")]),
+ ("semver", "standard", "https://semver.org/",
+  "Semantic Versioning 2.0.0",
+  "Incompatible API changes require a new major version.",
+  [("MAJOR version when you make incompatible API changes",
+    "Semantic Versioning 2.0.0, Summary")]),
+ ("keepachangelog", "practitioner", "https://keepachangelog.com/en/1.1.0/",
+  "Keep a Changelog",
+  "Notable changes are documented where the project's consumers look.",
+  [("All notable changes to this project will be documented in this file.",
+    "Keep a Changelog 1.1.0")]),
+],
+}
+
+
+def norm(s):
+    s = s.replace("’", "'").replace("‘", "'")
+    s = s.replace("“", '"').replace("”", '"')
+    s = s.replace("–", "-").replace("—", "-")
+    return re.sub(r"\s+", "", s).strip()
+
+
+def main():
+    bad = 0
+    for comp, notes in NOTES.items():
+        for nid, kind, url, title, summary, quotes in notes:
+            path = os.path.join(FETCH, nid + ".txt")
+            text = norm(open(path, encoding="utf-8").read()) if os.path.isfile(path) else None
+            for q, _loc in quotes:
+                if text is None:
+                    print("NOFETCH", nid)
+                    bad += 1
+                elif norm(q) not in text:
+                    print("MISS ", comp, nid, "|", q[:110])
+                    bad += 1
+            if not quotes:
+                continue
+            sub = "Standards" if kind == "standard" else "Practitioner"
+            d = os.path.join(BASE, comp, "Knowledge", sub)
+            os.makedirs(d, exist_ok=True)
+            lines = ["---", "type: knowledge", f"kind: {kind}", f"url: {url}", "---", "",
+                     f"# {title}", "", summary, "", f"<{url}>", "", "## Locator", ""]
+            for q, loc in quotes:
+                lines += [f"> {q}", f"> — {loc}", ""]
+            lines += [f"Cited by [{comp}](../../{comp}.md).", ""]
+            with open(os.path.join(d, nid + ".md"), "w", encoding="utf-8") as f:
+                f.write("\n".join(lines))
+    print("done, problems:", bad)
+
+
+if __name__ == "__main__":
+    main()
