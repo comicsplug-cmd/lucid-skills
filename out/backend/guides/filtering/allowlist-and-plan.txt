@@ -1,0 +1,45 @@
+backend/filtering/allowlist-and-plan | Allowlist filter fields, bind values and read the plan
+principles: Allowlisting, Filter Plan, Inherited Ordering, Rejected Filter | updated: 2026-12-15
+WHEN: a filter grammar accepts arbitrary columns; a new filter makes the endpoint scan; an unknown parameter silently returns everything
+DO:
+1. Fix the set of filterable fields and bind every value as a parameter.
+2. Pair each allowed filter with an index and read the query plan before shipping.
+3. Make the default sort total with a unique tiebreaker so pagination can resume.
+4. Reject unknown fields with a 400 that names the field.
+CODE python:
+```python
+import sqlite3
+
+ALLOWED = {'status': 'status', 'region': 'region'}     # the exposed grammar is this set
+
+def build_query(params):
+    unknown = set(params) - set(ALLOWED) - {'sort'}
+    if unknown:
+        return 400, f"unknown filter field: {sorted(unknown)[0]}"
+    where = ' AND '.join(f'{ALLOWED[k]}=?' for k in params if k in ALLOWED)
+    sql = 'SELECT id, status, region FROM reports'
+    if where:
+        sql += f' WHERE {where}'
+    sql += ' ORDER BY created_at, id'                  # total order: ties end at the unique key
+    return 200, (sql, [v for k, v in params.items() if k in ALLOWED])
+
+db = sqlite3.connect(':memory:')
+db.execute('CREATE TABLE reports (id TEXT, status TEXT, region TEXT, created_at TEXT)')
+db.execute('CREATE INDEX idx_reports_status ON reports (status, created_at, id)')
+print(build_query({'status': 'open', 'bogus': 'x'})[0])
+status, (sql, values) = build_query({'status': 'open'})
+print(sql, values)
+plan = db.execute('EXPLAIN QUERY PLAN ' + sql, values).fetchall()
+print([row[-1] for row in plan])                        # read the plan, not just the SQL
+```
+PITFALLS:
+- Client-named columns → injection surface plus an unbounded scan.
+- Filter without an index → the grammar expresses what the database cannot answer.
+- Sort with ties → the cursor has no unique place to resume and pages disagree.
+- Unknown field ignored → the whole collection looks like a valid answer.
+VERIFY:
+- Only allowlisted fields reach the query and every value is bound.
+- Each allowed filter has a supporting index whose plan was read.
+- The default sort ends with a unique key.
+- Unknown fields are rejected with a 400 naming the field.
+SRC: owasp-sqli, pg-explain

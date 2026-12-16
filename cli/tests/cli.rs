@@ -483,7 +483,11 @@ fn laws_law_domain_src_list() {
         "{}",
         out
     );
-    assert_eq!(domains[0], "cli", "domains are sorted");
+    assert!(
+        domains.windows(2).all(|w| w[0] <= w[1]),
+        "domains are sorted: {}",
+        out
+    );
     let (_, out, _) = run(&["list", "components"]);
     assert!(out.lines().count() >= 14);
     let (_, out, _) = run(&["list", "guides"]);

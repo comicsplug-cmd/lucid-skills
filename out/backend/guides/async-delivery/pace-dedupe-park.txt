@@ -1,0 +1,53 @@
+backend/async-delivery/pace-dedupe-park | Pace, dedupe and park queue messages
+principles: Backpressure, Dead Letter, Delivery Semantics, Dual Write, Per-Key Ordering | updated: 2026-12-15
+WHEN: a queue grows without bound behind a slow consumer; a broker redelivers a processed message; the database committed but the event was never published
+DO:
+1. Bound every queue edge and decide the shed policy before the flood.
+2. Give each consumer a dedupe key and make replay produce the same result.
+3. Write the event in the same transaction as the state and let a relay publish it.
+4. Key messages by the entity the domain treats as sequential and scope order to it.
+5. Route exhausted retries to a dead-letter queue with a named owner and review path.
+CODE python:
+```python
+import sqlite3
+from collections import deque
+
+QUEUE = deque(maxlen=100)          # bounded edge: overflow sheds, never grows
+DEAD_LETTER = {'owner': 'billing-oncall', 'items': []}
+
+db = sqlite3.connect(':memory:')
+db.execute('CREATE TABLE outbox (id TEXT PRIMARY KEY, payload TEXT)')
+db.execute('CREATE TABLE dedupe (key TEXT PRIMARY KEY)')
+
+def handle(message):
+    if db.execute('SELECT 1 FROM dedupe WHERE key=?', (message['id'],)).fetchone():
+        return 'duplicate'           # at-least-once: replay is expected, not exceptional
+    with db:                         # state change and outbox event commit together
+        db.execute('INSERT INTO dedupe VALUES (?)', (message['id'],))
+        db.execute('INSERT INTO outbox VALUES (?,?)', (message['id'], message['payload']))
+    return 'processed'
+
+def consume(message, attempts):
+    if attempts >= 5:
+        DEAD_LETTER['items'].append(message)   # parked for the named owner, not retried forever
+        return 'dead-lettered'
+    return handle(message)
+
+print(consume({'id': 'm1', 'payload': 'charge', 'key': 'customer-7'}, attempts=1))
+print(consume({'id': 'm1', 'payload': 'charge', 'key': 'customer-7'}, attempts=2))
+print(consume({'id': 'm2', 'payload': 'refund', 'key': 'customer-7'}, attempts=5))
+print('outbox rows:', db.execute('SELECT COUNT(*) FROM outbox').fetchone()[0])
+```
+PITFALLS:
+- Unbounded buffer → the rate mismatch becomes memory pressure, then collapse.
+- Publish after commit → a crash in between loses the event with no retry to close it.
+- Exactly-once assumed → a lost acknowledgement looks like a lost message and reprocesses.
+- Global order demanded → every partition serialises behind the slowest key.
+- Dead letters without an owner → storage spent postponing a judgement nobody makes.
+VERIFY:
+- Every queue has a bound and a documented shed policy.
+- Replaying a message returns the original outcome without re-executing.
+- State and event commit in one transaction; a relay publishes.
+- Ordering is scoped to the domain's sequential key.
+- The dead-letter queue has an owner and a review path.
+SRC: aws-sqs-delivery, outbox-pattern, aws-sqs-dlq

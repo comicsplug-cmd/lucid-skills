@@ -1,0 +1,42 @@
+backend/versioning/deprecate-with-a-date | Change compatibly, deprecate with a date, watch old traffic
+principles: Compatibility Rule, End Date, Invisible Client, Visible Changelog | updated: 2026-12-15
+WHEN: a field must be removed or renamed; an old API version is scheduled for retirement; installed clients cannot be force-upgraded
+DO:
+1. Add rather than remove, and reserve breaking changes for a new major version.
+2. Pair Deprecation with Sunset and a successor-version link.
+3. Publish changes where the contract itself is advertised, not only in a blog post.
+4. Keep the old contract serving until its measured traffic actually reaches zero.
+CODE python:
+```python
+from datetime import date
+
+DEPRECATION = date(2026, 12, 15)
+SUNSET = date(2027, 6, 15)
+
+def v1_response(payload, traffic_today):
+    headers = {
+        'Deprecation': f'@{int(DEPRECATION.strftime("%s"))}',
+        'Sunset': SUNSET.strftime('%a, %d %b %Y 00:00:00 GMT'),
+        'Link': '</v2/reports>; rel="successor-version"',
+        'X-Change-Log': 'https://api.example.com/changelog#v1-deprecation',
+    }
+    if traffic_today > 0:
+        return 200, headers, payload          # still serving: installed clients cannot be forced
+    return 410, headers, {'title': 'Gone', 'detail': 'v1 sunset; use the successor link'}
+
+status, headers, _ = v1_response({'reports': []}, traffic_today=42)
+print(status, headers['Sunset'], headers['Link'])
+print(v1_response({}, traffic_today=0)[0])
+# Compatible change: add report.summary. Breaking change (rename report.title) waits for v2.
+```
+PITFALLS:
+- Field renamed in place → binaries compiled against the old contract break silently.
+- Deprecation without Sunset → clients cannot plan a migration.
+- Changelog only in a blog post → the developer debugging a failure never sees it.
+- Retirement by calendar alone → installed clients still calling are abandoned.
+VERIFY:
+- Changes within a major version are additive only.
+- Every deprecation carries a sunset date and a successor link.
+- The changelog lives at the contract's own home.
+- Retirement waits for measured traffic to reach zero.
+SRC: rfc9745, rfc8594, semver

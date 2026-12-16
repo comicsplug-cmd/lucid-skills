@@ -76,6 +76,12 @@ PROBES = [
     ("improve largest contentful paint on the landing page", "web"),
     ("consent banner must block analytics tags", "web"),
     ("validate a form without annoying the user", "web"),
+    # --- backend
+    ("design cursor pagination for my api", "backend"),
+    ("idempotency key for payment retries", "backend"),
+    ("return 429 with retry-after", "backend"),
+    ("etag conditional requests", "backend"),
+    ("dead letter queue for failed messages", "backend"),
     # --- off-domain: must be rejected
     ("write a cover letter", None),
     ("git rebase conflict", None),
