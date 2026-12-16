@@ -52,7 +52,7 @@ rust  PASS   SKILL body 412/450 · max law 139/140 · max guide 788/1600
 - [x] Convert Wave 0 `ui` (grade B) — 48 evidence notes backfilled + 11 authored map laws (Layout split, Responsive Layout); 13 components · 72 laws · 13 guides · 62 sources; both gates green, Python snippets executed; builder now supports component-qualified overrides for duplicate law names.
 - [x] Convert Wave 2 `database` — 38 evidence notes + 12 authored map laws; 13 components · 64 laws · 13 guides · 38 sources; both gates green, 13 Python snippets executed; router probes extended (61 in-domain); hyphenated synonym terms cleaned (generic-token misfires).
 - [x] Convert Wave 2 `security` — 32 evidence notes + 25 authored map laws; 12 components · 55 laws · 12 guides · 34 sources; both gates green, 12 Python snippets executed; router probes extended (65 in-domain).
-- [x] Convert Wave 2 `architecture` — 11 components · 55 laws · 11 guides · 35 sources; both gates green, Python snippets executed; router probes extended (69 in-domain).
+- [x] Convert Wave 2 `architecture` — 38 evidence notes + 21 authored map laws; 11 components · 58 laws · 11 guides · 38 sources; both gates green, Python snippets executed; router probes extended.
 - [x] Convert Wave 2 `devops` — 9 components · 39 laws · 9 guides · 13 sources; both gates green, Python snippets executed.
 - [x] Convert Wave 2 `code-review` — 7 components · 23 laws · 7 guides · 6 sources; both gates green, Python snippets executed.
 - [ ] Convert Wave 2 remaining (6) — `qa-testing`, `ai-engineering`, `analytics`, `seo`, `ux`, `android` (evidence backfill first).

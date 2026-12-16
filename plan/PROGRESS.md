@@ -22,17 +22,13 @@ Remaining, in order:
 4. **v4.0.0 release**: five target binaries + `SHA256SUMS`, release on `comicsplug-cmd/lucid-skills`,
    CI release-audit to blocking, `install.sh` / `install.ps1`, refresh installed copy.
 
-## Current task: `qa-testing`
+## Current task
 
-- `plan/tools/convert/backfill/cfg_architecture.py` is written (evidence sources for all 12
-  components, ~60 laws, 26 new).
-- NOT yet run: `python3 plan/tools/convert/backfill/evidence.py architecture` (auto-fetches with
-  2s spacing + retries and writes notes into `/tmp/lucid-v3/skills/architecture`).
-- Then `python3 plan/tools/convert/backfill/vendor.py architecture` to copy notes into
-  `plan/tools/convert/evidence/architecture/`.
-- Then author `plan/tools/convert/content/architecture.py` (META, BREAKS for every law,
-  NEW_LAWS for the 26 new laws, _SRC map, 12 guides with stdlib Python snippets).
-- Build/gate/finish exactly like the last domains (see "Per-domain checklist" below).
+`qa-testing` is being worked by another session (it edited this file). Do not take it without
+checking `git log HEAD..origin/main` first; take `ai-engineering` or `analytics` if `qa-testing`
+is already in progress.
+
+`architecture`, `devops` and `code-review` are done and pushed.
 
 ## Per-domain checklist (do every step, then push)
 

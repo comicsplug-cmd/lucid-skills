@@ -39,9 +39,9 @@ Where the plan stands. Update this file whenever a wave or gate state changes.
 | `devops` | 9 | 39 | 9 | 13 | 499 |
 | `code-review` | 7 | 23 | 7 | 6 | 356 |
 | `security` | 12 | 55 | 12 | 34 | 636 |
-| `architecture` | 11 | 55 | 11 | 35 | 698 |
+| `architecture` | 11 | 58 | 11 | 38 | 665 |
 
-Totals: 191 components · 746 laws · 193 guides · 424 sources. Every domain passes both gates with
+Totals: 184 components · 726 laws · 186 guides · 421 sources. Every domain passes both gates with
 0 errors / 0 warnings; every guide payload ≤ 1,600 tok; every law line ≤ 140 tok.
 
 SKILL body budget raised 450 → 700 when the 8-component `data-engineering` domain measured 479 tok; the

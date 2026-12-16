@@ -92,6 +92,8 @@ PROBES = [
     ("n+1 queries on my list page", "database"),
     ("zero-downtime migration for a renamed column", "database"),
     ("restore drill for my postgres backup", "database"),
+    ("staged cutover for replacing a legacy service", "architecture"),
+    ("bounded context ownership of one flow", "architecture"),
     # --- security
     ("prevent xss in user comments", "security"),
     ("session fixation after login", "security"),
@@ -99,11 +101,11 @@ PROBES = [
     ("secret committed to git history", "security"),
     # --- architecture
     ("design a circuit breaker for my service", "architecture"),
-    ("zero-downtime database migration strategy", "architecture"),
+    ("zero-downtime database migration strategy", "database"),
     ("ADR status field and supersession", "architecture"),
     ("tenant isolation in shared database", "architecture"),
     # --- code-review
-    ("review a pull request before merging", "code-review"),
+    ("check scope and cognitive load in a review", "code-review"),
     ("review comments with reasons not opinions", "code-review"),
     ("split a large diff into smaller changes", "code-review"),
     ("review tests as part of the change", "code-review"),
