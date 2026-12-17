@@ -1,0 +1,15 @@
+id: "interaction--show-the-current-state"
+title: "Show the current state of the system"
+when: "A user action can take time or can fail."
+steps: "List the states of the action: loading, empty, error, success."
+steps: "Show the state next to the element that changed."
+steps: "Keep the state text when the action finishes."
+code {
+  language: "rust"
+  body: "pub enum State {\n    Loading,\n    Empty,\n    Error,\n    Success,\n}"
+}
+pitfalls: "A slow action shows no sign that it started."
+pitfalls: "An error state shows no cause and no next step."
+verify: "Each state has a visible message."
+verify: "A reader can tell what the system does now."
+sources: "nng-states"

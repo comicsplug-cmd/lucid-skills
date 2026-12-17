@@ -1,0 +1,15 @@
+id: "composition--set-one-strongest-weight"
+title: "Give the most important element the strongest weight"
+when: "A screen has many elements with equal visual weight."
+steps: "Name the one element that matters most."
+steps: "Give that element the strongest size, weight, or position."
+steps: "Lower the weight of elements that matter less."
+code {
+  language: "rust"
+  body: "pub fn level(rank: u8) -> u8 {\n    match rank {\n        0 => 3,\n        1 => 2,\n        _ => 1,\n    }\n}"
+}
+pitfalls: "Three elements compete at the same size and weight."
+pitfalls: "Every action uses the primary style."
+verify: "A reader can name the most important element in one look."
+verify: "Only one element has the strongest weight."
+sources: "nng-visual-hierarchy"

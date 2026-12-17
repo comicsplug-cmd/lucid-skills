@@ -1,0 +1,15 @@
+id: "interaction--mark-the-control"
+title: "Mark each control as a control"
+when: "A clickable element has no visible sign of its function."
+steps: "List each clickable element."
+steps: "Add a sign that shows the element is clickable."
+steps: "Test the sign without colour."
+code {
+  language: "rust"
+  body: "pub fn is_control(tag: &str) -> bool {\n    matches!(tag, \"button\" | \"a\" | \"input\" | \"select\" | \"textarea\")\n}"
+}
+pitfalls: "Flat design removes the border from a button."
+pitfalls: "A link uses the same colour and weight as body text."
+verify: "Each clickable element has a visible sign."
+verify: "The sign stays visible without colour."
+sources: "nng-flat-design"

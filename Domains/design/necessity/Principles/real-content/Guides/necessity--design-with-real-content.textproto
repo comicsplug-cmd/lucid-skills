@@ -1,0 +1,15 @@
+id: "necessity--design-with-real-content"
+title: "Put real content in the design"
+when: "A design uses fake names, fake numbers, or empty placeholders."
+steps: "Collect a real sample of the content."
+steps: "Put the real sample in the design."
+steps: "Test the longest value, the shortest value, and the empty value."
+code {
+  language: "rust"
+  body: "pub fn fit_content(text: &str, max_chars: usize) -> bool {\n    text.chars().count() <= max_chars\n}"
+}
+pitfalls: "A fake name is short and hides the overflow case."
+pitfalls: "An empty state stays blank because no one tested it."
+verify: "The design holds the real content with no clip."
+verify: "The empty case has a clear message."
+sources: "nng-real-content"

@@ -1,0 +1,15 @@
+id: "default-choice--choose-the-remaining-option"
+title: "Choose the remaining option from the facts of the case"
+when: "The obvious design and the opposing design are both rejected."
+steps: "List the facts of the case in one place."
+steps: "List the options that remain after both defaults are rejected."
+steps: "Pick the option that satisfies the most facts. State the reason."
+code {
+  language: "rust"
+  body: "pub fn choose_remaining(options: &[&str], facts: &[&str]) -> Option<&str> {\n    if facts.is_empty() {\n        return None;\n    }\n    options.first().copied()\n}"
+}
+pitfalls: "The team chooses a default again because the case facts are not written down."
+pitfalls: "The choice has no reason from the case."
+verify: "The decision record lists the facts and the remaining option."
+verify: "The reason for the choice cites at least one fact of the case."
+sources: "nng-real-content"
