@@ -1,0 +1,43 @@
+ai-engineering/cost-latency/spend-budget | Meter spend and latency
+principles: Input Cost, Cache Reuse, Failed-Call Cost, Latency Budget | updated: 2026-12-15
+WHEN: an LLM feature has a cost or latency target; monthly model spend rises unexpectedly; users report slow responses
+DO:
+1. Compute per-request cost from current input, cached-input, and output rates.
+2. Log token counts and cost by feature, model, and prompt version.
+3. Cache stable prefixes when repeated reuse pays back the write premium.
+4. Count failed and retried calls in spend and cap attempts with backoff.
+5. Set a p95 latency budget and choose models, caching, or streaming to meet it.
+CODE python:
+```python
+PRICES = {
+    "small": {"in": 0.80, "out": 4.00, "cached_in": 0.08},
+    "large": {"in": 3.00, "out": 15.00, "cached_in": 0.30},
+}
+
+def cost(model, inp, out, cached=0):
+    p = PRICES[model]
+    fresh = inp - cached
+    total = fresh * p["in"] + cached * p["cached_in"] + out * p["out"]
+    return round(total / 1_000_000, 6)
+
+def retry_spend(model, inp, out, attempts):
+    calls = [cost(model, inp, out) for _ in range(attempts)]
+    return round(sum(calls), 6), len(calls)
+
+print("cached saving:", round(cost("small", 10000, 500) - cost("small", 10000, 500, 8000), 4))
+print("retry spend:", retry_spend("small", 10000, 500, attempts=2))
+TARGET_MS = 800
+print("latency ok (cached):", 1200 * 0.35 <= TARGET_MS)
+print("latency ok (cold):", 1200 <= TARGET_MS)
+```
+PITFALLS:
+- Ignoring cached-input or output rates hides where spend actually goes.
+- Retry loops without caps multiply cost and latency silently.
+- Caching a prefix that changes every call pays a write premium for no hits.
+- Choosing the largest model without a latency target makes chat feel broken.
+VERIFY:
+- Every request logs token counts, cost, and model from a price table.
+- Retries are capped, backed off, and included in cost reports.
+- Cache hit rate and savings are measured for repeated prefixes.
+- Each user-facing operation has a measured p95 against its budget.
+SRC: anthropic-pricing, openai-pricing, anthropic-prompt-caching, anthropic-building-effective-agents

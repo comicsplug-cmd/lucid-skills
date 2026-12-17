@@ -27,7 +27,7 @@ cli/             crate `lucid`: embedded corpus, BM25 router, installer, self-up
 ```
 
 Pilot domains in the store: `cli` and `rust` (7 components / 22 laws each, 7 + 9 guides);
-converted Wave 1 adds 11 domains, Wave 0 adds `backend` and `ui`, Wave 2 adds 7 more (21 of 34 in the store).
+converted Wave 1 adds 11 domains, Wave 0 adds `backend` and `ui`, Wave 2 adds 7 more (22 of 34 in the store).
 
 ## Quick start
 

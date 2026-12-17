@@ -1,0 +1,56 @@
+ai-engineering/orchestration/bounded-run | Bounded workflow with checkpoints
+principles: Structured Handoff, Parallel Fan-Out, Step Budget, Stopping Rule | updated: 2026-12-15
+WHEN: an agent runs multi-step workflows; steps hand off to subagents or tools; a run can loop, stall, or exceed its budget
+DO:
+1. Define and validate a structured schema for every handoff between steps.
+2. Fan out independent subtasks in parallel and aggregate results deterministically.
+3. Enforce maximum step, token, and wall-clock budgets in the workflow code.
+4. Name explicit success, failure, and human-checkpoint terminal states.
+5. Checkpoint state after each step so a run can resume or await approval safely.
+CODE python:
+```python
+import json
+
+CHECKPOINTS = {}
+
+def checkpoint(run_id, state):
+    CHECKPOINTS[run_id] = json.dumps(state)
+    return CHECKPOINTS[run_id]
+
+def run_workflow(run_id, steps, budget=3):
+    state = json.loads(CHECKPOINTS.get(run_id, "{}"))
+    state.setdefault("done", [])
+    state.setdefault("cursor", 0)
+    while state["cursor"] < len(steps) and len(state["done"]) < budget:
+        step = steps[state["cursor"]]
+        if step["needs_human"] and not state.get("approved"):
+            state["status"] = "awaiting_human"
+            checkpoint(run_id, state)
+            return state
+        state["done"].append({"step": step["name"], "result": step["run"]()})
+        state["cursor"] += 1
+        checkpoint(run_id, state)
+    state["status"] = "complete" if state["cursor"] == len(steps) else "step_budget_exhausted"
+    return state
+
+steps = [
+    {"name": "fetch", "needs_human": False, "run": lambda: "docs"},
+    {"name": "publish", "needs_human": True, "run": lambda: "published"},
+]
+result = run_workflow("run-1", steps)
+print(result["status"], [d["step"] for d in result["done"]])
+result["approved"] = True
+checkpoint("run-1", result)
+print("resumed:", run_workflow("run-1", steps)["status"])
+```
+PITFALLS:
+- Free-form prose handoffs lose state and hide schema drift between agents.
+- Running independent subtasks serially wastes latency for no gain.
+- A loop with no step or time cap can spend the budget before completing.
+- Letting the model decide when to stop ends runs early or never.
+VERIFY:
+- Every step boundary validates a structured artifact.
+- Independent subtasks run concurrently and merge deterministically.
+- Step, token, and time caps are enforced and tested.
+- Terminal states and human checkpoints are explicit and resumable.
+SRC: anthropic-building-effective-agents, temporal-durable-execution, langgraph

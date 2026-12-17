@@ -1,0 +1,42 @@
+ai-engineering/evaluation/eval-loop | Assertions, then calibrated judge
+principles: End-to-End Eval, Assertion Check, Judge Calibration, Invented Metric Guard | updated: 2026-12-15
+WHEN: an LLM feature is being tuned; a prompt or model changes; a judge or score is used to ship a change
+DO:
+1. Define success criteria and build a versioned end-to-end test set.
+2. Run deterministic schema, exact, and code assertions before LLM judging.
+3. Reserve LLM judges for subjective criteria and randomize option order.
+4. Calibrate judges on human-labeled samples and report precision and recall separately.
+5. Track results over time and guard against invented or imbalanced raw-agreement metrics.
+CODE python:
+```python
+def grade(rows):
+    n = len(rows)
+    tp = sum(1 for r in rows if r["pred"] == "pass" and r["label"] == "pass")
+    fp = sum(1 for r in rows if r["pred"] == "pass" and r["label"] == "fail")
+    fn = sum(1 for r in rows if r["pred"] == "fail" and r["label"] == "pass")
+    precision = round(tp / (tp + fp), 3) if tp + fp else 0.0
+    recall = round(tp / (tp + fn), 3) if tp + fn else 0.0
+    return {"n": n, "passed": tp, "precision": precision, "recall": recall}
+
+cases = [
+    {"assert": "schema", "pred": "pass", "label": "pass"},
+    {"assert": "schema", "pred": "pass", "label": "fail"},
+    {"assert": "contains_citation", "pred": "fail", "label": "fail"},
+]
+print(grade(cases))
+judge = ["pass", "pass", "fail", "pass"]
+human = ["pass", "fail", "fail", "pass"]
+agreement = sum(a == b for a, b in zip(judge, human)) / len(human)
+print("judge agreement on labeled sample:", round(agreement, 3))
+```
+PITFALLS:
+- Spot-checking a few prompts is not evaluation.
+- Using an LLM judge for facts that a deterministic assertion could grade wastes signal.
+- Trusting a judge without a human-labeled calibration sample hides position and verbosity bias.
+- Reporting one vague score hides class imbalance and precision/recall failures.
+VERIFY:
+- A versioned eval set runs through the real end-to-end path.
+- Deterministic assertions run before judge calls and results are stored over time.
+- Judge agreement against human labels is measured with precision and recall.
+- Every reported metric maps to a written success criterion.
+SRC: ragas, hamel-husain-evals, llm-as-judge, anthropic-evals

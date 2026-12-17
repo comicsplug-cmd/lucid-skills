@@ -109,6 +109,12 @@ PROBES = [
     ("review comments with reasons not opinions", "code-review"),
     ("split a large diff into smaller changes", "code-review"),
     ("review tests as part of the change", "code-review"),
+    # --- ai-engineering
+    ("prompt injection in retrieved documents", "ai-engineering"),
+    ("llm token cost per request", "ai-engineering"),
+    ("calibrate llm judge against human labels", "ai-engineering"),
+    ("structured output json schema strict validation", "ai-engineering"),
+    ("agent memory path traversal", "ai-engineering"),
     # --- off-domain: must be rejected
     ("write a cover letter", None),
     ("git rebase conflict", None),

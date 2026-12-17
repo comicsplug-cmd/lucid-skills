@@ -1,0 +1,59 @@
+ai-engineering/structured-output/schema-strict | Strict schema and stop reasons
+principles: Constrained Decoding, Schema Is the Contract, Wide vs Strict, JSON-Mode Limits | updated: 2026-12-15
+WHEN: a model response is parsed by code; an API contract requires JSON fields; structured output fails or returns unexpected keys
+DO:
+1. Use constrained decoding or native structured outputs with the schema at generation time.
+2. Make the schema strict with additionalProperties false and explicit required fields.
+3. Validate the parsed object and check business rules the schema cannot express.
+4. Branch explicitly on refusal and length stop reasons before parsing.
+5. Prefer structured outputs over plain JSON mode and version the schema.
+CODE python:
+```python
+import json
+
+SCHEMA = {
+    "required": ["status", "items"],
+    "properties": {
+        "status": {"enum": ["ok", "refused"]},
+        "items": {"type": list},
+    },
+}
+
+def validate(obj):
+    errs = []
+    for key in SCHEMA["required"]:
+        if key not in obj:
+            errs.append(f"missing {key}")
+    extra = set(obj) - set(SCHEMA["properties"])
+    errs.extend(f"unexpected {k}" for k in extra)
+    if "status" in obj and obj["status"] not in SCHEMA["properties"]["status"]["enum"]:
+        errs.append("invalid status")
+    if "items" in obj and not isinstance(obj["items"], list):
+        errs.append("items must be list")
+    return errs
+
+def parse_response(raw, stop_reason, refusal):
+    if refusal:
+        return {"error": "refusal", "next": "rephrase safely"}
+    if stop_reason == "length":
+        return {"error": "truncated", "next": "retry with higher limit"}
+    data = json.loads(raw)
+    errs = validate(data)
+    return {"data": data} if not errs else {"error": "schema", "details": errs}
+
+print(parse_response('{"status":"ok","items":["a"]}', "stop", None))
+print(parse_response('{"status":"ok","items":["a"],"extra":1}', "stop", None))
+print(parse_response("{}", "length", None))
+print(parse_response("", "stop", "safety"))
+```
+PITFALLS:
+- Regex repairs after generation break on nested values and hide schema mismatch.
+- Trusting JSON mode accepts valid JSON with missing or wrong fields.
+- Skipping validation lets extra fields and invalid enums reach business logic.
+- Ignoring refusal or truncation causes crashes on empty or partial output.
+VERIFY:
+- Generation uses schema constraints or structured outputs, not post-hoc repair.
+- Schemas set required fields and reject additional properties.
+- Refusals and length stops are handled before JSON parsing.
+- Every parsed response is validated against the versioned schema.
+SRC: openai-structured-outputs, anthropic-structured-outputs, outlines, guidance, json-schema

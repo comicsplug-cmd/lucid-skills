@@ -1,0 +1,46 @@
+ai-engineering/context-budget/token-budget | Smallest high-signal context
+principles: Context Budget, Lost in the Middle, Prefix Reuse, Retrieval Budget, Context Scope | updated: 2026-12-15
+WHEN: a prompt approaches the context window limit; retrieved passages or long documents fill the prompt; answer quality drops as more context is added
+DO:
+1. Set a token budget per request and measure quality as context grows.
+2. Keep only high-signal passages and scope each request to its current task.
+3. Place stable prefixes, tools, and long documents first so caching can reuse them.
+4. Put critical instructions and decisive facts at the start or end, not in the middle.
+5. Summarize older turns and retrieve details just in time instead of loading everything.
+CODE python:
+```python
+def words(text):
+    return max(1, len(text.split()))
+
+def budget_context(stable_prefix, documents, query, budget=40):
+    used = words(stable_prefix) + words(query)
+    kept = []
+    for doc in sorted(documents, key=lambda d: d["score"], reverse=True):
+        cost = words(doc["text"])
+        if used + cost <= budget:
+            kept.append(doc)
+            used += cost
+    ordered = stable_prefix + "\n" + "\n".join(d["text"] for d in kept) + "\n" + query
+    return ordered, kept
+
+docs = [
+    {"id": "policy", "text": "Returns accepted within 30 days with receipt.", "score": 0.9},
+    {"id": "faq", "text": "Shipping takes three to five days.", "score": 0.2},
+]
+prefix = "You are a support agent. Follow the policy."
+prompt, kept = budget_context(prefix, docs, "Can I return this?", budget=21)
+print("kept:", [d["id"] for d in kept])
+print("first line:", prompt.splitlines()[0])
+print("last line:", prompt.splitlines()[-1])
+```
+PITFALLS:
+- Pasting every retrieved document crowds out the passage that answers the question.
+- Reordering tools or system text every call destroys prompt-cache hits.
+- Burying decisive facts mid-context lowers recall even on long-context models.
+- Loading full unrelated history increases cost and distracts the model.
+VERIFY:
+- Each request has a token budget and records context size.
+- Retrieved passages are ranked, deduped, and capped before insertion.
+- Stable prefix sits before variable input and cache reads are observed.
+- Critical instructions and evidence sit at the start or end of the prompt.
+SRC: anthropic-context-engineering, lost-in-the-middle, anthropic-prompt-caching

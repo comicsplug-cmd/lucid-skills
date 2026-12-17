@@ -1,6 +1,7 @@
 //! Domain data converted from JSONL corpus into safe Rust source.
 //! Each module defines one domain's components, laws, guides, and sources as static Rust data.
 
+pub mod ai_engineering;
 pub mod architecture;
 pub mod backend;
 pub mod cli;

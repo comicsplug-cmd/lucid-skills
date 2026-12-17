@@ -359,11 +359,11 @@ CI: `cargo fmt --check` → `cargo clippy --all-targets --locked -- -D warnings`
   error text, and `compile --out` byte-for-byte against `out/`. `compile --check` keeps the same
   split as `compile.py` vs `gate.py`: it checks references + budgets; law-text and src-resolution
   rules are gate rules.
-- **Router calibration (17 domains).** τ = 9.0 (override `LUCID_TAU`), gating the best single
-  guide score as `brief_from_hits` does. Battery: `plan/tools/route_probes.py` (65 in-domain
-  probes across all 17 domains + 6 off-domain), run after every wave. Current results: every
-  in-domain probe's best guide belongs to the intended domain, scores 9.4–62.9; off-domain
-  probes score 0–7.5, so the safe band is (7.5, 9.4] and τ = 9.0 sits mid-gap. Synonym `from` terms must be single unambiguous tokens: hyphenated
+- **Router calibration (22 domains).** τ = 9.0 (override `LUCID_TAU`), gating the best single
+  guide score as `brief_from_hits` does. Battery: `plan/tools/route_probes.py` (80 in-domain
+  probes across all 22 domains + 6 off-domain), run after every wave. Current results: every
+  in-domain probe's best guide belongs to the intended domain, scores 9.2–72.4; off-domain
+  probes score 0–7.9, so the safe band is (7.9, 9.2] and τ = 9.0 sits mid-gap. Synonym `from` terms must be single unambiguous tokens: hyphenated
   forms (`query-plan`, `empty-state`) tokenize into generic words (`plan`, `state`) and pull
   off-domain queries into a domain.
   Synonym groups added for the new domains (data-engineering pipelines, programming structure,

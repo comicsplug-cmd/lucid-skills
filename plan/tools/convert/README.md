@@ -64,18 +64,22 @@ defaults and the qualified key wins per field.
 - `code` snippets are executed before committing: run each `python` block and confirm output.
 - Guide `updated` is `2026-12-15`; `meta.updated` is `2026-12-15`.
 
-## Converted so far (Wave 1)
+## Converted so far (22 of 34)
 
-`statistics`, `learning`, `networking`, `media`, `graphics`, `machine-learning`,
-`data-engineering`, `open-source`, `ios`, `programming`, `web`, `backend`, `ui`, `database`, `security` — content files live in `content/`.
+`cli`, `rust`, `statistics`, `learning`, `networking`, `media`, `graphics`,
+`machine-learning`, `data-engineering`, `open-source`, `ios`, `programming`, `web`, `backend`,
+`ui`, `database`, `security`, `architecture`, `devops`, `code-review`, `qa-testing`,
+`ai-engineering` — content files live in `content/`.
 
-Not yet converted: Wave 2 (5 remaining); Wave 3 (8 domains). They are
+Not yet converted: Wave 2 (4 remaining: `analytics`, `seo`, `ux`, `android`); Wave 3 (8
+domains: `copywriting`, `marketing`, `paid-ads`, `product-management`,
+`technical-documentation`, `technical-research`, `reverse-engineering`, `language`). They are
 grade B/C/D in `plan/AUDIT.md`: their evidence is mostly ungrounded stubs and needs fresh locator
 research rather than a mechanical rewrite from v3 notes.
 
 ## Evidence backfill (grade B/C domains)
 
-`web`, `backend`, `ui`, `database` and `security` are the pattern. Backfilled notes are vendored under `evidence/<domain>/` with the same
+`web`, `backend`, `ui`, `database`, `security`, `qa-testing` and `ai-engineering` are the pattern. Backfilled notes are vendored under `evidence/<domain>/` with the same
 relative layout as the v3 domain (`<Component>/Knowledge/<Standards|Practitioner>/<id>.md`), each
 with frontmatter `kind`/`url` and a `## Locator` section of `> quote` + `> — attribution` pairs.
 Every quote was verified verbatim against the live page on 2026-12-15 (whitespace-insensitive

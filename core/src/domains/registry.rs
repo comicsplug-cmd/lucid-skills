@@ -5,6 +5,7 @@ use crate::store::DomainStore;
 type DomainBuilder = fn() -> DomainStore;
 
 const DOMAINS: &[(&str, DomainBuilder)] = &[
+    ("ai-engineering", super::ai_engineering::domain),
     ("architecture", super::architecture::domain),
     ("backend", super::backend::domain),
     ("cli", super::cli::domain),

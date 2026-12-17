@@ -1,0 +1,46 @@
+ai-engineering/agent-tracing/trace-spans | Uniform spans and outcome
+principles: Uniform Spans, Trace Storage, Wrong-Success Detection, Latency Attribution | updated: 2026-12-15
+WHEN: an LLM or agent feature is headed to production; a slow or wrong answer needs diagnosis; cost or accuracy regresses
+DO:
+1. Emit a span for every model, retrieval, embedding, and tool call with standard GenAI attributes.
+2. Persist inputs, outputs, token usage, cost, and timestamps keyed by session and prompt version.
+3. Record task outcome and user feedback so confident wrong answers are visible.
+4. Time each stage as a child span and attribute latency to the slowest named stage.
+5. Review traces for wrong-success and outliers after every prompt or model change.
+CODE python:
+```python
+import json
+
+class Trace:
+    def __init__(self, task_id):
+        self.task_id = task_id
+        self.spans = []
+    def add(self, name, kind, duration_ms, attrs):
+        self.spans.append({"name": name, "kind": kind, "duration_ms": duration_ms, **attrs})
+    def summary(self):
+        slowest = max(self.spans, key=lambda s: s["duration_ms"])
+        return {
+            "task_id": self.task_id,
+            "total_ms": sum(s["duration_ms"] for s in self.spans),
+            "slowest": slowest["name"],
+            "wrong_success": [s["name"] for s in self.spans if s.get("answer.correct") is False],
+        }
+
+trace = Trace("answer-42")
+trace.add("retrieve", "RETRIEVER", 180, {"gen_ai.usage.cost": 0.0})
+trace.add("llm.call", "CLIENT", 900, {"gen_ai.usage.input_tokens": 1200, "gen_ai.usage.cost": 0.004})
+trace.add("tool.search", "TOOL", 250, {"tool.name": "search"})
+trace.add("outcome", "INTERNAL", 5, {"answer.correct": False, "answer.confident": True})
+print(json.dumps(trace.summary(), sort_keys=True))
+```
+PITFALLS:
+- Provider-specific ad hoc logs cannot be correlated across retrieval and tool stages.
+- Dropping trace payloads or cost makes regressions impossible to reproduce.
+- Successful HTTP status is mistaken for a correct task outcome.
+- A single total latency hides whether retrieval, the model, or a tool was slow.
+VERIFY:
+- Every model and tool call produces a span with standard attribute names.
+- Stored traces include inputs, outputs, cost, and stage latency.
+- Outcome fields distinguish correct, incorrect, and confident-wrong answers.
+- Slow traces point to a named stage on the timeline.
+SRC: otel-semantic-conventions, otel-genai-semconv, langfuse-docs
