@@ -1,0 +1,15 @@
+id: "measurement--define-the-metric"
+title: "Define the metric before collection"
+when: "A team asks for a metric with no definition."
+steps: "Write the event and its properties"
+steps: "Write the numerator and the denominator"
+steps: "Publish the definition with the dashboard"
+code {
+  language: "rust"
+  body: "pub fn rate(hits: u32, total: u32) -> f64 { if total == 0 { 0.0 } else { hits as f64 / total as f64 } }"
+}
+pitfalls: "A rate has no denominator"
+pitfalls: "Two dashboards show two numbers for one metric"
+verify: "Each metric has a written definition"
+verify: "Each reader gets the same number from the definition"
+sources: "web-analytics-ab"

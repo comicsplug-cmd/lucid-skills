@@ -1,0 +1,15 @@
+id: "framing--state-the-question"
+title: "State the question before the inspection"
+when: "An investigation starts with a tool and no question."
+steps: "Write the question"
+steps: "Write the answer that closes the case"
+steps: "Keep the question on the record"
+code {
+  language: "rust"
+  body: "pub fn has_question(q: &str) -> bool { !q.trim().is_empty() }"
+}
+pitfalls: "The team runs tools with no question"
+pitfalls: "No result can close the case"
+verify: "Each case has one question"
+verify: "Each finding answers that question"
+sources: "re-dynamic"

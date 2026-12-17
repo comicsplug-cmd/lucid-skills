@@ -1,0 +1,15 @@
+id: "coverage--list-ambiguous-readings"
+title: "List the valid readings of the disassembly"
+when: "A disassembly is treated as the only reading."
+steps: "Name the architecture"
+steps: "Check the alignment of each entry point"
+steps: "List the other valid readings"
+code {
+  language: "rust"
+  body: "pub fn fixed_width(bits: u32) -> bool { if bits == 32 { true } else { bits == 64 } }"
+}
+pitfalls: "A CISC binary has one reading only"
+pitfalls: "The alignment is not checked"
+verify: "The report names the architecture"
+verify: "The report lists the other readings"
+sources: "re-variable"

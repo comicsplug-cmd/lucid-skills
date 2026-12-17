@@ -1,0 +1,15 @@
+id: "activity--own-the-window"
+title: "Give each screen one activity window"
+when: "A screen draws its UI outside its activity."
+steps: "Give the screen one activity"
+steps: "Draw the UI in the activity window"
+steps: "Keep state inside the activity scope"
+code {
+  language: "rust"
+  body: "pub fn owns_window(activity_id: &str, screen_id: &str) -> bool { activity_id == screen_id }"
+}
+pitfalls: "Two screens draw in one window"
+pitfalls: "State leaks between screens"
+verify: "Each screen has one activity"
+verify: "The UI draws inside that activity"
+sources: "android-activity"

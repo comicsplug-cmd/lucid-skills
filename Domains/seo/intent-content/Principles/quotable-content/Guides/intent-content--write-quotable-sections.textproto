@@ -1,0 +1,15 @@
+id: "intent-content--write-quotable-sections"
+title: "Write sections that a reader can quote"
+when: "A section buries the answer in a long narrative."
+steps: "Write the answer in one sentence"
+steps: "Add the fact and the source"
+steps: "Keep the section self-contained"
+code {
+  language: "rust"
+  body: "pub fn quotable(answer: &str, fact: &str) -> bool { !answer.is_empty() && !fact.is_empty() }"
+}
+pitfalls: "The answer has no fact"
+pitfalls: "The section needs another section to make sense"
+verify: "Each section has one answer sentence"
+verify: "Each claim has a source"
+sources: "seo-geo"

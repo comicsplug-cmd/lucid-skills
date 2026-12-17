@@ -1,0 +1,15 @@
+id: "activity--release-on-destroy"
+title: "Release resources when the activity stops"
+when: "An activity holds a listener after destroy."
+steps: "Observe the lifecycle"
+steps: "Release each listener and timer"
+steps: "Check the resource after destroy"
+code {
+  language: "rust"
+  body: "pub fn release(on_destroy: bool) -> bool { on_destroy }"
+}
+pitfalls: "A timer runs after destroy"
+pitfalls: "A listener holds the old view"
+verify: "Each resource has a release point"
+verify: "No resource outlives the activity"
+sources: "android-lifecycle"

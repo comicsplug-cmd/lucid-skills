@@ -1,0 +1,15 @@
+id: "crawl-index--confirm-indexing"
+title: "Confirm that the page is indexed"
+when: "A new page does not appear in search."
+steps: "Check the robots rules"
+steps: "Check the meta robots tag"
+steps: "Confirm the page in the index"
+code {
+  language: "rust"
+  body: "pub fn indexable(robots_ok: bool, meta_noindex: bool) -> bool { robots_ok && !meta_noindex }"
+}
+pitfalls: "A noindex tag stays on a live page"
+pitfalls: "The robots file blocks the whole site"
+verify: "Each page that must rank is in the index"
+verify: "Each blocked page has a reason"
+sources: "seo-index"

@@ -1,0 +1,15 @@
+id: "strategy--fit-message-to-channel"
+title: "Fit the message to the channel and moment"
+when: "An email message is copied to a search ad."
+steps: "Name the channel and the moment"
+steps: "Write the message for that moment"
+steps: "Cut what does not fit"
+code {
+  language: "rust"
+  body: "pub fn fits(channel: &str, moment: &str, message: &str) -> bool { !channel.is_empty() && !moment.is_empty() && !message.is_empty() }"
+}
+pitfalls: "A long email subject becomes a short ad"
+pitfalls: "The message ignores the moment"
+verify: "Each message names its channel"
+verify: "Each message matches the moment"
+sources: "mkt-segment"

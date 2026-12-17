@@ -1,0 +1,15 @@
+id: "channels--keep-the-promise"
+title: "Keep the same promise across the path"
+when: "The ad promises one offer and the page shows another."
+steps: "Repeat the ad promise in the page headline"
+steps: "Keep the offer the same"
+steps: "Check the full path"
+code {
+  language: "rust"
+  body: "pub fn same_promise(ad: &str, page: &str) -> bool { ad == page }"
+}
+pitfalls: "The ad offers a trial and the page asks for a card"
+pitfalls: "The headline changes the offer"
+verify: "The ad and the page state one promise"
+verify: "The offer is the same on both"
+sources: "mkt-customer"

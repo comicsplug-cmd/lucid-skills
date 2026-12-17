@@ -1,0 +1,15 @@
+id: "state--hoist-to-common-owner"
+title: "Hoist state to the lowest common owner"
+when: "Two screens read one value from two places."
+steps: "Find the lowest common owner"
+steps: "Move the state to that owner"
+steps: "Pass the value down and the change up"
+code {
+  language: "rust"
+  body: "pub fn hoisted(owner_level: u32, need_level: u32) -> bool { owner_level <= need_level }"
+}
+pitfalls: "The state lives in a child and in a parent"
+pitfalls: "A screen cannot see the change"
+verify: "Each state value has one owner"
+verify: "Each reader gets the same value"
+sources: "android-lifecycle"

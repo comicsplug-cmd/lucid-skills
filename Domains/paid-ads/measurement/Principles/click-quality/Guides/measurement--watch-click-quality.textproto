@@ -1,0 +1,15 @@
+id: "measurement--watch-click-quality"
+title: "Watch the quality of the clicks"
+when: "A placement has many clicks and no sales."
+steps: "Measure the bounce rate"
+steps: "Measure the time on page"
+steps: "Block the placements with accidental clicks"
+code {
+  language: "rust"
+  body: "pub fn quality(clicked: u32, stayed: u32) -> f64 { if clicked == 0 { 0.0 } else { stayed as f64 / clicked as f64 } }"
+}
+pitfalls: "Many clicks and no sales"
+pitfalls: "The placement is never checked"
+verify: "Each placement reports quality"
+verify: "Each low-quality placement is blocked"
+sources: "ads-accidental"

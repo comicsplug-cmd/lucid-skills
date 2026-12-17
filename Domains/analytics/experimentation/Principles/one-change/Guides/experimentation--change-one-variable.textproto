@@ -1,0 +1,15 @@
+id: "experimentation--change-one-variable"
+title: "Change one variable per test"
+when: "A test changes the layout and the copy at the same time."
+steps: "Name the one variable"
+steps: "Keep all other conditions equal"
+steps: "Record the variable in the test record"
+code {
+  language: "rust"
+  body: "pub fn one_variable(changed: &[&str]) -> bool { changed.len() == 1 }"
+}
+pitfalls: "The layout and the copy change together"
+pitfalls: "The test cannot name the cause"
+verify: "The test record names one variable"
+verify: "The result names that variable as the cause"
+sources: "web-analytics-ab"

@@ -1,0 +1,15 @@
+id: "background--show-progress"
+title: "Show the state of background work"
+when: "A long task shows no sign that it started."
+steps: "Show a progress state"
+steps: "Show the result when the task ends"
+steps: "Keep the state near the action"
+code {
+  language: "rust"
+  body: "pub fn show_progress(elapsed_ms: u32) -> bool { elapsed_ms > 1000 }"
+}
+pitfalls: "The screen looks frozen"
+pitfalls: "The user starts the task again"
+verify: "The task shows a progress state"
+verify: "The result is visible at the end"
+sources: "android-activity"

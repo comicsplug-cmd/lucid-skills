@@ -1,0 +1,15 @@
+id: "site-moves--set-the-canonical"
+title: "Name the canonical URL"
+when: "Two URLs show the same content with no canonical tag."
+steps: "Pick the canonical URL"
+steps: "Add the canonical tag"
+steps: "Check the tag on each duplicate"
+code {
+  language: "rust"
+  body: "pub fn is_canonical(url: &str, canonical: &str) -> bool { url == canonical }"
+}
+pitfalls: "Two pages name themselves canonical"
+pitfalls: "A duplicate page has no canonical tag"
+verify: "Each duplicate page names one canonical URL"
+verify: "The canonical URL returns 200"
+sources: "seo-index"

@@ -1,0 +1,15 @@
+id: "attribution--ingest-offline-events"
+title: "Give offline events a separate path"
+when: "A business has offline sales and online ads."
+steps: "Collect offline events from the source system"
+steps: "Join on a stated key"
+steps: "Report the match rate"
+code {
+  language: "rust"
+  body: "pub fn joined(online: u32, matched: u32) -> f64 { if online == 0 { 0.0 } else { matched as f64 / online as f64 } }"
+}
+pitfalls: "Offline sales are missing"
+pitfalls: "The join key is a guess"
+verify: "Each offline event has a source"
+verify: "The report states the match rate"
+sources: "web-analytics-segment"

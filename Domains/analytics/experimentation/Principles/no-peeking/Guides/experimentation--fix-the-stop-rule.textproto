@@ -1,0 +1,15 @@
+id: "experimentation--fix-the-stop-rule"
+title: "Fix the stop rule before the test"
+when: "A team checks the test each day and stops when it looks good."
+steps: "Write the stop rule before the test"
+steps: "Check the result only at the end"
+steps: "Record each early stop and its reason"
+code {
+  language: "rust"
+  body: "pub fn stop_ok(day: u32, end_day: u32, fault: bool) -> bool { if day >= end_day { true } else { fault } }"
+}
+pitfalls: "The test stops on the first good day"
+pitfalls: "The stop rule changes after the result"
+verify: "The stop rule is written before the test"
+verify: "No early stop has no stated fault"
+sources: "web-analytics-ab"

@@ -1,0 +1,6 @@
+id: "lifecycle-aware"
+name: "Lifecycle Aware"
+law: "Register lifecycle observers and release each resource."
+why: "A resource that outlives the activity leaks memory and holds a dead view."
+how: "Observe the lifecycle. Release each observer, timer, and listener on stop or destroy."
+deliberate_break: "Keep a resource for the whole process only when the process needs it. State the owner."

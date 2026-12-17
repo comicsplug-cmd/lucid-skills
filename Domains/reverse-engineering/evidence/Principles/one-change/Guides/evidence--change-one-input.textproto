@@ -1,0 +1,15 @@
+id: "evidence--change-one-input"
+title: "Change one input per experiment"
+when: "An experiment changes the input and the build together."
+steps: "Change one input"
+steps: "Hold the rest constant"
+steps: "Record the input and the output"
+code {
+  language: "rust"
+  body: "pub fn one_change(changes: &[&str]) -> bool { changes.len() == 1 }"
+}
+pitfalls: "The build and the input change together"
+pitfalls: "The result has no cause"
+verify: "Each experiment changes one input"
+verify: "Each result names that input"
+sources: "re-variable"
