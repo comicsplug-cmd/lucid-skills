@@ -2,6 +2,7 @@
 //! sealed with a SHA-256 of the body so binary and corpus can never drift (DELIVERY.md §1).
 
 use crate::compile::{compile_guide, compile_laws, compile_skill, compile_source};
+use crate::domains::registry;
 use crate::gate::gate_store;
 use crate::store::{self, DomainStore};
 use flate2::read::DeflateDecoder;
@@ -257,13 +258,20 @@ pub fn build_corpus(root: &Path) -> Result<Vec<u8>, Vec<String>> {
         errs.extend(outcome.warnings);
         return Err(errs);
     }
+    let mut meta = RoutingMeta::default();
+    let mut payloads = Payloads::default();
+    // Load Rust-defined domains first
+    registry::register_all(&mut meta, &mut payloads);
+    // Get set of Rust-defined domain names to skip them in JSONL loading
+    let rust_domains: HashSet<String> = registry::domain_names().into_iter().collect();
     let domains = match store::list_domains(root) {
         Ok(d) => d,
         Err(e) => return Err(vec![e]),
     };
-    let mut meta = RoutingMeta::default();
-    let mut payloads = Payloads::default();
     for d in &domains {
+        if rust_domains.contains(d.as_str()) {
+            continue; // Already loaded from Rust
+        }
         let ds = store::load_domain(&root.join(d))?;
         compile_domain(&ds, &mut meta, &mut payloads);
     }

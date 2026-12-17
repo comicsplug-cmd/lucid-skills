@@ -18,8 +18,9 @@ installs itself as a single harness skill.
 plan/            design docs — PLAN.md (content model), PRINCIPLES.md (law map, 34 domains),
                  FORMAT.md (store + payload format), DELIVERY.md (binary, routing, install),
                  AUDIT.md, TAXONOMY.md, STATUS.md, TASKS.md; plan/format/*.py reference gate
-corpus/<domain>/ JSONL store (source of truth): meta.json, components/laws/guides/sources.jsonl
+corpus/<domain>/ authoring JSONL store: meta.json, components/laws/guides/sources.jsonl
 corpus/synonyms.jsonl   router synonym table (user words -> canonical terms)
+core/src/domains/ safe Rust domain modules (compiled source of truth for embedded corpus)
 out/<domain>/    compiled payloads (SKILL.md, laws/*.txt, guides/**, sources/*.txt) — generated
 core/            crate `lucid-core`: store, payload compiler, gate v2, corpus packer
 cli/             crate `lucid`: embedded corpus, BM25 router, installer, self-update

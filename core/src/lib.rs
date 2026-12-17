@@ -3,6 +3,7 @@
 //! (FORMAT.md §6), and the packed embedded corpus.
 
 pub mod compile;
+pub mod domains;
 pub mod gate;
 pub mod pack;
 pub mod store;
