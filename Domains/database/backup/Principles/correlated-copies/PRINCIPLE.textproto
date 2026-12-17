@@ -1,0 +1,6 @@
+id: "correlated-copies"
+name: "Correlated Copies"
+law: "A second copy of the same failure is not a backup."
+why: "WAL on the data volume and a snapshot on the same disk die together with the primary."
+how: "Archive off the machine and off-site."
+deliberate_break: "Copies in independent failure domains may be few for cost; replicas that share the same corruption path are the defect."

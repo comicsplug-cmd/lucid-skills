@@ -1,0 +1,6 @@
+id: "constrained-decoding"
+name: "Constrained Decoding"
+law: "Schema constraints are enforced during generation rather than repaired after it."
+why: "Outlines and Guidance guarantee structure during generation; regex repairs after generation are fragile and break on edge cases."
+how: "Use native structured outputs or constrained decoding against the schema for every machine-read response."
+deliberate_break: "Invalid JSON may be caught with regex after generation; repairing output instead of constraining generation is the defect."

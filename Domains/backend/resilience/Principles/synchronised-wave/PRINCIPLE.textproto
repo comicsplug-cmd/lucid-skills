@@ -1,0 +1,6 @@
+id: "synchronised-wave"
+name: "Synchronised Wave"
+law: "Synchronised retries arrive as a wave."
+why: "Clients that failed together back off by the same schedule and hit the recovering service at once."
+how: "Add jitter so the retries spread out."
+deliberate_break: "A single client's retries need no jitter; many clients backing off on the same schedule are the defect."

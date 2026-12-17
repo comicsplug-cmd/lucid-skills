@@ -1,0 +1,6 @@
+id: "tie-breaker"
+name: "Tie Breaker"
+law: "A cursor requires a total order, so ties end with a unique key."
+why: "Two rows sharing the sort value give the cursor no stable place between them, and rows jump or vanish between pages."
+how: "Append the primary key to the sort and encode both values in the cursor."
+deliberate_break: "A sort key already unique needs no extra column; a cursor over a non-unique sort is the defect."

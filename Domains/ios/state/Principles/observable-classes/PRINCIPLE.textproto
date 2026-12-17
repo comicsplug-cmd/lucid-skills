@@ -1,0 +1,6 @@
+id: "observable-classes"
+name: "Observable Classes"
+law: "A class used with @State must be marked @Observable for views to update."
+why: "Classes lack structs' automatic observation; without @Observable the view shows stale values while the class changes."
+how: "Mark shared state classes @Observable, or keep their state in structs."
+deliberate_break: "A service with no view-observed state needs no @Observable; a state-holding class left unobserved is the defect."

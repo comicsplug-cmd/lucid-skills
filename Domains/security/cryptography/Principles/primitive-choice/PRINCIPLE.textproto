@@ -1,0 +1,6 @@
+id: "primitive-choice"
+name: "Primitive Choice"
+law: "Cryptographic primitives are chosen from current reviewed standards, not from memory."
+why: "MD5, SHA-1 and ECB are still defaults in libraries, and using them inherits breaks that are already public."
+how: "Pick the algorithm and mode the current guidance names, and record any legacy exception."
+deliberate_break: "A legacy primitive kept for interop with a migration plan may remain; new systems choosing deprecated primitives is the defect."

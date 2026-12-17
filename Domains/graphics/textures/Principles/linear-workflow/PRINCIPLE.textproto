@@ -1,0 +1,6 @@
+id: "linear-workflow"
+name: "Linear Workflow"
+law: "Lighting math happens in linear space; gamma encoding is for display only."
+why: "Gamma encoding is a nonlinear display encoding; lighting or blending in encoded values compounds the curve and darkens wrongly."
+how: "Decode textures to linear on sample, light entirely in linear, and gamma-encode once at output."
+deliberate_break: "A stylised pipeline may deliberately work in gamma space for a retro look when every stage agrees; mixing gamma and linear stages is the defect."

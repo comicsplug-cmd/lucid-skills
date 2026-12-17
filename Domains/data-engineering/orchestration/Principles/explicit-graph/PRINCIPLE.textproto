@@ -1,0 +1,6 @@
+id: "explicit-graph"
+name: "Explicit Graph"
+law: "Dependencies between steps exist as an explicit graph the scheduler can see."
+why: "Hidden dependencies — a step that waits for a file to appear — run in an order nobody declared and fail in ways nobody can replay."
+how: "Declare upstream steps for every step; a step never waits on a side effect."
+deliberate_break: "A sensor or event trigger may start a pipeline outside the graph when the trigger is declared as an input; waiting on an undeclared file is the defect."

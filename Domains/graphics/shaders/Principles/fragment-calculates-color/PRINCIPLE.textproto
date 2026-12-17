@@ -1,0 +1,6 @@
+id: "fragment-calculates-color"
+name: "Fragment Calculates Color"
+law: "The fragment shader calculates the final color of a pixel, where advanced effects occur."
+why: "The stage where all advanced effects occur works per fragment; effects needing per-pixel data belong here, not in the vertex stage."
+how: "Put lighting, shading and effects in the fragment shader, per pixel."
+deliberate_break: "Flat or per-vertex colour may be computed in the vertex shader deliberately for a stylised look; per-pixel effects placed in the vertex stage are the defect."

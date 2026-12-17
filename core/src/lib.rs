@@ -1,10 +1,13 @@
 #![forbid(unsafe_code)]
-//! Lucid content store: JSONL records, the payload compiler (FORMAT.md), gate v2
-//! (FORMAT.md §6), and the packed embedded corpus.
 
 pub mod compile;
-pub mod domains;
+pub mod error;
 pub mod gate;
+pub mod model;
 pub mod pack;
 pub mod store;
-pub mod token;
+pub mod textproto;
+pub mod wire;
+
+pub use error::{Error, Result};
+pub use model::{CodeBlock, Component, Guide, Principle, Skill, Source};

@@ -1,0 +1,6 @@
+id: "self-sequencing"
+name: "Self-Sequencing"
+law: "Ordering survives transport only if the message carries its own sequence."
+why: "Queues redeliver and reorder, so arrival time is not evidence of event order."
+how: "Attach a monotonic key and let consumers detect a gap."
+deliberate_break: "A single-partition log may order for you; ordering expected from transport alone is the defect."

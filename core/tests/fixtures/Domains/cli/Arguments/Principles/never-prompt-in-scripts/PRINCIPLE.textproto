@@ -1,0 +1,6 @@
+id: "never-prompt-in-scripts"
+name: "Never Prompt in Scripts"
+law: "A command must not wait for input when no terminal is attached."
+why: "A prompt in a script blocks automation and hides the cause of the failure."
+how: "Check that stdin is a terminal. If it is not a terminal, read the value from a flag or an environment variable."
+deliberate_break: "Break this law only when the command cannot continue without a secret. State the reason in the error message."

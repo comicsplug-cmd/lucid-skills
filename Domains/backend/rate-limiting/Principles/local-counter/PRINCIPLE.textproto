@@ -1,0 +1,6 @@
+id: "local-counter"
+name: "Local Counter"
+law: "A counter in a process is a limit multiplied by the instance count."
+why: "Each instance sees only its own traffic, so ten instances allow ten times the configured rate."
+how: "Keep the counter in shared state with an atomic increment."
+deliberate_break: "A single-process deployment may count locally with the caveat documented; per-process counters behind replicas are the defect."

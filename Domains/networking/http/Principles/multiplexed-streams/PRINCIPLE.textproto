@@ -1,0 +1,6 @@
+id: "multiplexed-streams"
+name: "Multiplexed Streams"
+law: "HTTP/2 multiplexes multiple requests over a single TCP connection."
+why: "Multiplexing fixes HTTP-transaction-level head-of-line blocking by interleaving streams on one connection; the blocking does not vanish, it moves to the transport."
+how: "Expect many streams on one connection under HTTP/2; diagnose stalls at stream and connection level both."
+deliberate_break: "HTTP/1.1 with several connections may be deliberately kept to avoid multiplexing head-of-line blocking; calling it obsolete without measuring the stall is the defect."

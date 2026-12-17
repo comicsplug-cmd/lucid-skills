@@ -1,0 +1,6 @@
+id: "raii"
+name: "RAII"
+law: "Cleanup is acquired with the value and runs automatically when it goes out of scope."
+why: "Drop releases a type's resources (files, locks, sockets, buffers) at scope end; cleanup is a property of the type, not caller discipline."
+how: "Implement Drop for every type that owns files, locks, sockets, or buffers; never make callers remember to release."
+deliberate_break: "Manual cleanup (explicit close, mem::forget) only when a resource must outlive its scope or close order is a protocol step (flush before close) — say why Drop is not enough."

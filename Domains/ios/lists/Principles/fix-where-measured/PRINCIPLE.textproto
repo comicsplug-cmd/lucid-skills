@@ -1,0 +1,6 @@
+id: "fix-where-measured"
+name: "Fix Where Measured"
+law: "A list fix lands where the profile pointed, and the profile is re-taken after it."
+why: "Optimising the wrong layer leaves the hotspot untouched and risks regressions in code that was never slow."
+how: "Change the measured hotspot, then profile again to confirm the cost actually moved."
+deliberate_break: "A correctness bug in list identity may be fixed from the diff; calling a performance change confirmed without re-profiling is the defect."

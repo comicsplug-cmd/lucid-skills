@@ -1,0 +1,6 @@
+id: "delivery-semantics"
+name: "Delivery Semantics"
+law: "Delivery is a promise about attempts, not about outcomes."
+why: "At-least-once guarantees the message arrives, not that it arrives once; the network cannot distinguish a lost acknowledgement from a lost message."
+how: "Give every consumer a dedupe key and make the handler produce the same result on replay."
+deliberate_break: "A naturally idempotent handler, such as a set-to-value write, may skip dedupe; assuming exactly-once from the broker is the defect."

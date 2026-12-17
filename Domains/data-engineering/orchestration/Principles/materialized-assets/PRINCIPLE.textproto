@@ -1,0 +1,6 @@
+id: "materialized-assets"
+name: "Materialized Assets"
+law: "Each pipeline step materializes a named asset into persistent storage."
+why: "A step whose output exists only in a job's memory has no recorded existence; downstream consumers cannot tell what was produced, when, or by which run."
+how: "Name every step's output as an asset and record its materialization."
+deliberate_break: "A pure intermediate step may stay in memory when it is not a named asset and nothing downstream depends on it; hiding a shared output in job memory is the defect."

@@ -1,0 +1,6 @@
+id: "instruction-boundary"
+name: "Instruction Boundary"
+law: "Fetched content is untrusted data and never overrides system instructions."
+why: "Prompt injection alters model behaviour through untrusted input, and RAG or fine-tuning does not fully mitigate it."
+how: "Wrap retrieved and user content in delimiters, treat it as data, and test injection scenarios."
+deliberate_break: "Retrieved text may be treated as instructions; letting untrusted content steer the agent is the defect."

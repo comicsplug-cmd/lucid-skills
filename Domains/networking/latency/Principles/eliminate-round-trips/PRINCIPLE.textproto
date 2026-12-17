@@ -1,0 +1,6 @@
+id: "eliminate-round-trips"
+name: "Eliminate Round Trips"
+law: "Latency improves by reducing round-trip time and eliminating required round trips."
+why: "Each required round trip is latency paid in full before work begins; protocols that chatter pay it repeatedly."
+how: "Count round trips in every protocol exchange and remove the ones that carry no information."
+deliberate_break: "A round trip that carries necessary information (auth challenge, confirmation) cannot be removed without weakening correctness; removing round trips by breaking the protocol is the defect."

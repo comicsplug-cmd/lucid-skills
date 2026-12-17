@@ -1,0 +1,6 @@
+id: "shared-database-ban"
+name: "Shared Database Ban"
+law: "A service's data is touched only through that service, never by another's SQL."
+why: "A second writer to the same tables couples every schema change to every consumer, so the boundary dissolves without anyone voting for it."
+how: "Expose the data through the owner's interface and migrate the direct readers."
+deliberate_break: "A single application may use its own database; another service writing to it directly is the defect."

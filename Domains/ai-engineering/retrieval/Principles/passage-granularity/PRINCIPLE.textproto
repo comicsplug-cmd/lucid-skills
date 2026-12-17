@@ -1,0 +1,6 @@
+id: "passage-granularity"
+name: "Passage Granularity"
+law: "Passages are a few hundred tokens and carry enough context to stand alone."
+why: "Chunking a corpus into smaller chunks and adding context before embedding and BM25 cuts failed retrievals substantially."
+how: "Chunk by structure to a few hundred tokens, add title and section context to each passage, and test retrieval by question."
+deliberate_break: "Whole documents may be embedded as one chunk; passages too large or too small are the defect."

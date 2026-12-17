@@ -1,0 +1,6 @@
+id: "history-preserved"
+name: "History Preserved"
+law: "A warehouse table that overwrites history destroys the record of what was believed at the time."
+why: "A mutable source overwrites a status in place; the warehouse that copies it loses every earlier state and every decision made from one."
+how: "Model changing attributes as slowly changing dimensions with validity windows, not overwrites."
+deliberate_break: "A high-churn append-only log or a scratch table may overwrite state when history is kept elsewhere and declared; silently overwriting a status dimension is the defect."

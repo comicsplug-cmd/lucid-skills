@@ -1,0 +1,6 @@
+id: "text-sink"
+name: "Text Sink"
+law: "Rendering user content as text removes the sink."
+why: "Interpolation and textContent cannot produce executable markup, while innerHTML and insertAdjacentHTML are the places an injection becomes code."
+how: "Reserve HTML rendering for content that has been sanitised against an allowlist."
+deliberate_break: "Sanitised, allowlisted markup may be rendered as HTML; interpolating untrusted content into innerHTML is the defect."

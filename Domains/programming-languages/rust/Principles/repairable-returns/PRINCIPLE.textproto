@@ -1,0 +1,6 @@
+id: "repairable-returns"
+name: "Repairable Returns"
+law: "Most errors are not serious enough to require the program to stop entirely."
+why: "A missing file is a reason to create it, not to terminate; stopping over repairable failures trades local repairs for total outages."
+how: "Return recoverable failures as Result values to the caller holding the repair."
+deliberate_break: "Abort the process only when the caller has no repair path and continuing would corrupt data (a failed migration in main) — exit non-zero with a message; never abort on input errors."

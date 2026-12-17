@@ -1,0 +1,6 @@
+id: "outliers-handled-early"
+name: "Outliers Handled Early"
+law: "Outliers are handled before training, not discovered after it."
+why: "Squared-error training lets a handful of extreme values dominate the loss; the discovery after training costs a retrain the handling before training would not."
+how: "Detect outliers and skewed distributions in preprocessing; record how each was treated."
+deliberate_break: "A model deliberately trained with a robust loss (MAE, Huber) can keep outliers when the loss is the point; trimming data while using squared error and calling it handled is the defect."

@@ -1,0 +1,6 @@
+id: "skew-monitored"
+name: "Skew Monitored"
+law: "Training-serving skew is monitored as a first-class production signal."
+why: "A feature computed one way in training and another in serving silently changes the model users get; nothing in training metrics can see it."
+how: "Compare serving-time feature values against their training distributions continuously."
+deliberate_break: "A feature computed identically in both places needs no skew alarm; skipping monitoring because 'it is the same code' is the defect."

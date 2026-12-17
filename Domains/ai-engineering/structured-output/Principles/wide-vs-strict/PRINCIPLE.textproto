@@ -1,0 +1,6 @@
+id: "wide-vs-strict"
+name: "Wide vs Strict"
+law: "Strict schemas reject missing and extra fields and list every required property."
+why: "Strict mode with additionalProperties false catches drift; permissive schemas hide unexpected keys."
+how: "Set additionalProperties false, mark required properties, and test extra and missing fields."
+deliberate_break: "Extra fields may be silently accepted; a permissive schema that ignores boundary violations is the defect."

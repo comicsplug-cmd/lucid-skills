@@ -1,0 +1,6 @@
+id: "covering-index"
+name: "Covering Index"
+law: "A covering index trades space for a heap visit."
+why: "Including the selected columns lets the index answer without returning to the table."
+how: "Add INCLUDE columns for the hot query, not for every query."
+deliberate_break: "A small, hot table may visit the heap anyway; a wide index added without measuring its write cost is the defect."

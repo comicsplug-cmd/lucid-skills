@@ -1,0 +1,6 @@
+id: "metadata-deletion"
+name: "Metadata Deletion"
+law: "The cheapest deletion drops metadata."
+why: "Dropping a partition or truncating reclaims whole ranges as metadata, while deleting rows one by one pays for each."
+how: "Drop or truncate whole ranges; reserve row deletes for small or selective cleanup."
+deliberate_break: "Rows needing individual scrubbing for compliance need real deletes; millions of rows deleted one by one when a drop would do is the defect."

@@ -1,0 +1,6 @@
+id: "attributes-are-the-input"
+name: "Attributes Are the Input"
+law: "Each vertex shader input variable is a vertex attribute, received straight from vertex data."
+why: "The vertex shader receives its input straight from the vertex data; attribute declarations are the contract between CPU buffers and GPU stages."
+how: "Declare vertex attributes to match the buffer layout exactly, component for component."
+deliberate_break: "Computed or instanced attributes are still declared as inputs and fed from buffers or constants; assuming a shader global without declaration is the defect."

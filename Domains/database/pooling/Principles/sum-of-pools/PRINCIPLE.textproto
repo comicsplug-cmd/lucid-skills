@@ -1,0 +1,6 @@
+id: "sum-of-pools"
+name: "Sum of Pools"
+law: "The connection budget is the sum of every pool, not the size of one."
+why: "Ten instances each allowed a hundred connections demand a thousand from a server capped at two hundred, so scale-out becomes an outage."
+how: "Divide the server's connection budget across all pools and keep a reserve for administration."
+deliberate_break: "One pool per database may be sized alone; per-instance pools whose sum exceeds max_connections are the defect."

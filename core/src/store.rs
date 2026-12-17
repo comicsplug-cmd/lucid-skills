@@ -1,190 +1,147 @@
-//! JSONL store records (FORMAT.md §2) and loaders.
+use crate::error::{Error, Result};
+use crate::model::{Component, Guide, Principle, Skill, Source};
+use std::fs;
+use std::path::{Path, PathBuf};
 
-use serde::{Deserialize, Serialize};
-use std::path::Path;
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-pub struct Meta {
-    #[serde(default)]
-    pub name: String,
-    #[serde(default)]
-    pub description: String,
-    #[serde(default)]
-    pub preamble: String,
-    #[serde(default)]
-    pub updated: String,
+fn io(path: &Path, err: std::io::Error) -> Error {
+    Error::Io(format!("{}: {err}", path.display()))
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-pub struct Component {
-    #[serde(default)]
-    pub id: String,
-    #[serde(default)]
-    pub laws: Vec<String>,
+fn read_text(path: &Path) -> Result<String> {
+    fs::read_to_string(path).map_err(|e| io(path, e))
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-pub struct Law {
-    #[serde(default)]
-    pub id: String,
-    #[serde(default)]
-    pub component: String,
-    #[serde(default)]
-    pub name: String,
-    #[serde(default)]
-    pub law: String,
-    #[serde(default)]
-    pub why: String,
-    #[serde(default, rename = "do")]
-    pub do_: String,
-    #[serde(default, rename = "break")]
-    pub break_: String,
-    #[serde(default)]
-    pub guides: Vec<String>,
-    #[serde(default)]
-    pub src: Vec<String>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-pub struct Guide {
-    #[serde(default)]
-    pub id: String,
-    #[serde(default)]
-    pub component: String,
-    #[serde(default)]
-    pub title: String,
-    #[serde(default)]
-    pub description: String,
-    #[serde(default)]
-    pub principles: Vec<String>,
-    #[serde(default)]
-    pub when: Vec<String>,
-    #[serde(default, rename = "do")]
-    pub do_: Vec<String>,
-    #[serde(default)]
-    pub code: Vec<Vec<String>>,
-    #[serde(default)]
-    pub pitfalls: Vec<String>,
-    #[serde(default)]
-    pub verify: Vec<String>,
-    #[serde(default)]
-    pub sources: Vec<String>,
-    #[serde(default)]
-    pub updated: String,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-pub struct Source {
-    #[serde(default)]
-    pub id: String,
-    #[serde(default)]
-    pub kind: String,
-    #[serde(default)]
-    pub url: String,
-    #[serde(default)]
-    pub title: String,
-    #[serde(default)]
-    pub quotes: Vec<Vec<String>>,
-    #[serde(default)]
-    pub level: Option<String>,
-}
-
-#[derive(Debug, Clone, Default)]
-pub struct DomainStore {
-    pub meta: Meta,
-    pub components: Vec<Component>,
-    pub laws: Vec<Law>,
-    pub guides: Vec<Guide>,
-    pub sources: Vec<Source>,
-}
-
-/// Parse one JSON object per line; blank lines are skipped.
-pub fn parse_jsonl<T: serde::de::DeserializeOwned>(text: &str) -> Result<Vec<T>, String> {
-    let mut rows = Vec::new();
-    for (i, line) in text.lines().enumerate() {
-        let line = line.trim();
-        if line.is_empty() {
-            continue;
-        }
-        let row = serde_json::from_str::<T>(line).map_err(|e| format!("line {}: {}", i + 1, e))?;
-        rows.push(row);
+fn sorted_dirs(dir: &Path) -> Result<Vec<PathBuf>> {
+    let mut out = Vec::new();
+    if !dir.is_dir() {
+        return Ok(out);
     }
-    Ok(rows)
-}
-
-pub fn load_jsonl<T: serde::de::DeserializeOwned>(path: &Path) -> Result<Vec<T>, String> {
-    let text = std::fs::read_to_string(path)
-        .map_err(|e| format!("cannot read {}: {}", path.display(), e))?;
-    parse_jsonl(&text).map_err(|e| format!("{}: {}", path.display(), e))
-}
-
-/// Load one domain directory. Err carries the list of missing/unparseable files.
-pub fn load_domain(dir: &Path) -> Result<DomainStore, Vec<String>> {
-    let names = [
-        "meta.json",
-        "components.jsonl",
-        "laws.jsonl",
-        "guides.jsonl",
-        "sources.jsonl",
-    ];
-    let mut errs = Vec::new();
-    for n in names {
-        if !dir.join(n).is_file() {
-            errs.push(format!("missing {}", n));
+    for entry in fs::read_dir(dir).map_err(|e| io(dir, e))? {
+        let entry = entry.map_err(|e| io(dir, e))?;
+        let path = entry.path();
+        if path.is_dir() {
+            out.push(path);
         }
     }
-    if !errs.is_empty() {
-        return Err(errs);
-    }
-    let read = |n: &str| -> Result<String, String> {
-        std::fs::read_to_string(dir.join(n)).map_err(|e| format!("cannot read {}: {}", n, e))
-    };
-    let meta_text = match read("meta.json") {
-        Ok(t) => t,
-        Err(e) => return Err(vec![e]),
-    };
-    let meta: Meta = match serde_json::from_str(&meta_text) {
-        Ok(m) => m,
-        Err(e) => return Err(vec![format!("meta.json does not parse: {}", e)]),
-    };
-    let components = match load_jsonl::<Component>(&dir.join("components.jsonl")) {
-        Ok(v) => v,
-        Err(e) => return Err(vec![format!("components.jsonl does not parse: {}", e)]),
-    };
-    let laws = match load_jsonl::<Law>(&dir.join("laws.jsonl")) {
-        Ok(v) => v,
-        Err(e) => return Err(vec![format!("laws.jsonl does not parse: {}", e)]),
-    };
-    let guides = match load_jsonl::<Guide>(&dir.join("guides.jsonl")) {
-        Ok(v) => v,
-        Err(e) => return Err(vec![format!("guides.jsonl does not parse: {}", e)]),
-    };
-    let sources = match load_jsonl::<Source>(&dir.join("sources.jsonl")) {
-        Ok(v) => v,
-        Err(e) => return Err(vec![format!("sources.jsonl does not parse: {}", e)]),
-    };
-    Ok(DomainStore {
-        meta,
-        components,
-        laws,
-        guides,
-        sources,
-    })
+    out.sort();
+    Ok(out)
 }
 
-/// Domain directory names under `root` that look like domains (have meta.json), sorted.
-pub fn list_domains(root: &Path) -> Result<Vec<String>, String> {
-    let rd =
-        std::fs::read_dir(root).map_err(|e| format!("cannot read {}: {}", root.display(), e))?;
-    let mut names = Vec::new();
-    for entry in rd.flatten() {
-        let p = entry.path();
-        if p.is_dir() && p.join("meta.json").is_file() {
-            if let Some(n) = p.file_name().and_then(|s| s.to_str()) {
-                names.push(n.to_string());
+fn sorted_files(dir: &Path, ext: &str) -> Result<Vec<PathBuf>> {
+    let mut out = Vec::new();
+    if !dir.is_dir() {
+        return Ok(out);
+    }
+    for entry in fs::read_dir(dir).map_err(|e| io(dir, e))? {
+        let entry = entry.map_err(|e| io(dir, e))?;
+        let path = entry.path();
+        if path.is_file() {
+            let ok = path
+                .extension()
+                .and_then(|e| e.to_str())
+                .map(|e| e == ext)
+                .unwrap_or(false);
+            if ok {
+                out.push(path);
             }
         }
     }
-    names.sort();
-    Ok(names)
+    out.sort();
+    Ok(out)
+}
+
+fn parse_file<T>(path: &Path, parse: impl Fn(&str) -> Result<T>) -> Result<T> {
+    let text = read_text(path)?;
+    parse(&text).map_err(|e| Error::Model(format!("{}: {e}", path.display())))
+}
+
+pub fn load_source_file(path: &Path) -> Result<Source> {
+    parse_file(path, Source::from_textproto)
+}
+
+pub fn load_guide_file(path: &Path) -> Result<Guide> {
+    parse_file(path, Guide::from_textproto)
+}
+
+pub fn load_principle_dir(dir: &Path) -> Result<Principle> {
+    let mut principle = parse_file(&dir.join("PRINCIPLE.textproto"), Principle::from_textproto)?;
+
+    for path in sorted_files(&dir.join("Guides"), "textproto")? {
+        principle.guides.push(load_guide_file(&path)?);
+    }
+    for path in sorted_files(&dir.join("Standards"), "textproto")? {
+        principle.standards.push(load_source_file(&path)?);
+    }
+    for path in sorted_files(&dir.join("Practitioner-Notes"), "textproto")? {
+        principle
+            .practitioner_notes
+            .push(load_source_file(&path)?);
+    }
+    Ok(principle)
+}
+
+pub fn load_component_dir(dir: &Path) -> Result<Component> {
+    let mut component =
+        parse_file(&dir.join("COMPONENT.textproto"), Component::from_textproto)?;
+    for principle_dir in sorted_dirs(&dir.join("Principles"))? {
+        component.principles.push(load_principle_dir(&principle_dir)?);
+    }
+    Ok(component)
+}
+
+pub fn load_domain(dir: &Path) -> Result<Skill> {
+    let mut skill = parse_file(&dir.join("SKILL.textproto"), Skill::from_textproto)?;
+    for component_dir in sorted_dirs(dir)? {
+        if component_dir
+            .file_name()
+            .and_then(|n| n.to_str())
+            .map(|n| n == "Guides" || n == "Principles" || n == "Standards")
+            .unwrap_or(false)
+        {
+            continue;
+        }
+        if component_dir.join("COMPONENT.textproto").is_file() {
+            skill.components.push(load_component_dir(&component_dir)?);
+        }
+    }
+    Ok(skill)
+}
+
+pub fn load_all(domains_root: &Path) -> Result<Vec<Skill>> {
+    let mut out = Vec::new();
+    for dir in sorted_dirs(domains_root)? {
+        if dir.join("SKILL.textproto").is_file() {
+            out.push(load_domain(&dir)?);
+        }
+    }
+    Ok(out)
+}
+
+/// Find files under `root` that violate the storage rule (JSON is banned).
+pub fn find_banned_files(root: &Path) -> Result<Vec<PathBuf>> {
+    let mut out = Vec::new();
+    let mut stack = vec![root.to_path_buf()];
+    while let Some(dir) = stack.pop() {
+        if !dir.is_dir() {
+            continue;
+        }
+        for entry in fs::read_dir(&dir).map_err(|e| io(&dir, e))? {
+            let entry = entry.map_err(|e| io(&dir, e))?;
+            let path = entry.path();
+            if path.is_dir() {
+                stack.push(path);
+                continue;
+            }
+            let name = path
+                .file_name()
+                .and_then(|n| n.to_str())
+                .unwrap_or("")
+                .to_ascii_lowercase();
+            if name.ends_with(".json") || name.ends_with(".jsonl") {
+                out.push(path);
+            }
+        }
+    }
+    out.sort();
+    Ok(out)
 }

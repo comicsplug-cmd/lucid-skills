@@ -1,0 +1,6 @@
+id: "first-blur"
+name: "First Blur"
+law: "Validating before the first blur punishes composition."
+why: "An error on the first keystroke fires mid-IME for Japanese and Chinese input and tells the user they are wrong while they are still forming a word."
+how: "Validate on blur, then on input only after an error exists."
+deliberate_break: "Validation may run on input for a field the user has already left once; erroring on the first keystroke, especially during composition, is the defect."

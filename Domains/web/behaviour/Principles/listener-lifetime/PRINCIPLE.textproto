@@ -1,0 +1,6 @@
+id: "listener-lifetime"
+name: "Listener Lifetime"
+law: "A listener belongs to the lifetime of the node it serves."
+why: "One attached in a render and never released leaves ten listeners after ten renders, and a click logs ten times."
+how: "Register with an AbortController signal and abort it on teardown."
+deliberate_break: "A listener on a document-lived singleton may never be removed; listeners re-registered per render without teardown are the defect."

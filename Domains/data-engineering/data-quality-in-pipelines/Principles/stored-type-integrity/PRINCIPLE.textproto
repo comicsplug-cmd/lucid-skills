@@ -1,0 +1,6 @@
+id: "stored-type-integrity"
+name: "Stored Type Integrity"
+law: "Quality checks include whether values are stored in the type their meaning requires."
+why: "A column that displays as numbers but is stored as text passes eyeball checks and fails every aggregate over it."
+how: "Test stored types, not just displayed values; numbers stored as text fail the load."
+deliberate_break: "A text column that is genuinely an identifier (postal code, phone) stays text; storing a numeric quantity as text is the defect."

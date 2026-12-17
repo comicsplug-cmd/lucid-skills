@@ -1,0 +1,62 @@
+// Schema for all Lucid skill records.
+// Authored records use protobuf text format. Compiled payloads use the
+// deterministic proto3 binary wire format. JSON is not used.
+
+syntax = "proto3";
+
+package lucid.v5;
+
+message Skill {
+  string domain = 1;
+  string description = 2;
+  string preamble = 3;
+  repeated Component components = 4;
+}
+
+message Component {
+  string id = 1;
+  string summary = 2;
+  repeated Principle principles = 3;
+}
+
+message Principle {
+  string id = 1;
+  string name = 2;
+  string law = 3;
+  string why = 4;
+  string how = 5;
+  string deliberate_break = 6;
+  repeated Guide guides = 7;
+  repeated Source standards = 8;
+  repeated Source practitioner_notes = 9;
+}
+
+message Guide {
+  string id = 1;
+  string title = 2;
+  string when = 3;
+  repeated string steps = 4;
+  repeated CodeBlock code = 5;
+  repeated string pitfalls = 6;
+  repeated string verify = 7;
+  repeated string sources = 8;
+}
+
+message CodeBlock {
+  string language = 1;
+  string body = 2;
+}
+
+message Source {
+  string id = 1;
+  string title = 2;
+  string url = 3;
+  string locator = 4;
+  string quote = 5;
+  string path = 6;
+}
+
+message Corpus {
+  string schema_version = 1;
+  repeated Skill skills = 2;
+}

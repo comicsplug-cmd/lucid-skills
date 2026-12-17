@@ -1,0 +1,6 @@
+id: "prefix-reuse"
+name: "Prefix Reuse"
+law: "Stable prompt prefixes precede variable input so prompt caching can hit."
+why: "Caching reuses previously processed prefixes for lower cost and latency, but reordering or editing the prefix invalidates the cache."
+how: "Put system prompt, tools, examples, and long documents before the changing user input, and monitor cache reads."
+deliberate_break: "Prompt sections may be reordered each call; variable content before a stable prefix is the defect."

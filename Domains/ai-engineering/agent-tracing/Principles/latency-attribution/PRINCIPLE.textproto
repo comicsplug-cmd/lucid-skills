@@ -1,0 +1,6 @@
+id: "latency-attribution"
+name: "Latency Attribution"
+law: "Latency is attributed to named stages on the trace timeline."
+why: "One total duration cannot show whether retrieval, model generation, or a tool call caused the delay."
+how: "Time each stage as child spans and inspect the slowest span on every slow trace."
+deliberate_break: "Total latency may be one number; failing to attribute time to named stages is the defect."

@@ -1,0 +1,6 @@
+id: "independent-rollback"
+name: "Independent Rollback"
+law: "Schema and code in one step cannot be rolled back independently."
+why: "A deploy that writes a new shape leaves the old artifact unable to read it."
+how: "Expand the schema, backfill, switch reads, then contract in separate steps."
+deliberate_break: "A stateless code change may roll back alone; schema and code forced into one step is the defect."

@@ -1,0 +1,6 @@
+id: "compatibility-rule"
+name: "Compatibility Rule"
+law: "A published contract changes only in compatible ways until a new major version."
+why: "Clients are compiled against the old contract, so removing or renaming a field breaks binaries that cannot be redeployed with the server."
+how: "Add rather than remove, and reserve breaking changes for a versioned contract with a migration window."
+deliberate_break: "A private API with one coordinated consumer may break in lockstep; silent breaking changes to a published contract are the defect."

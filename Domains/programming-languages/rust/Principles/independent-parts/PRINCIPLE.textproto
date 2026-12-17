@@ -1,0 +1,6 @@
+id: "independent-parts"
+name: "Independent Parts"
+law: "Within a program, independent parts that run simultaneously are threads."
+why: "Threads are the features that run independent parts simultaneously under operating-system management; independence is the design question to settle first."
+how: "Split work into independent parts before spawning threads; dependent parts belong in one thread."
+deliberate_break: "Threads are the wrong tool when the work is I/O-bound and a single async task or channel-driven worker is cheaper — threads for CPU parallelism, async for waiting."

@@ -1,0 +1,6 @@
+id: "stored-types-are-real"
+name: "Stored Types Are Real"
+law: "A warehouse column's stored type is part of its meaning, not a display detail."
+why: "Numbers stored as text look correct and aggregate wrong; the warehouse holds the stored form, so the stored form is the truth."
+how: "Store numbers as numbers; text that merely looks numeric is a defect to fix at ingestion."
+deliberate_break: "Identifiers that look numeric (ZIP codes, phone numbers) are legitimately text; storing measures as text is the defect."

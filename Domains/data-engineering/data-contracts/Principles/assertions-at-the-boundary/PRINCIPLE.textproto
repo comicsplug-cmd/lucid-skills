@@ -1,0 +1,6 @@
+id: "assertions-at-the-boundary"
+name: "Assertions at the Boundary"
+law: "Contract checks run at the boundary, before downstream models consume the data."
+why: "Checks downstream of consumption find violations after they have propagated into every derived table."
+how: "Assert shape and invariants on arrival; fail the load, not the downstream model."
+deliberate_break: "A cheap structural check may run at the boundary while expensive semantic checks run after staging — both before consumers; checks only after consumption are the defect."

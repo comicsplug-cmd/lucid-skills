@@ -1,0 +1,6 @@
+id: "time-zone"
+name: "Time Zone"
+law: "An instant is stored with its zone; a wall clock without one is not an instant."
+why: "The same local time occurs at two different UTC instants across daylight-saving changes, so a bare timestamp cannot be ordered or compared correctly."
+how: "Store timestamps with time zone and convert to local time at the edge."
+deliberate_break: "A local-only daily schedule may store local time; instants stored without a zone are the defect."

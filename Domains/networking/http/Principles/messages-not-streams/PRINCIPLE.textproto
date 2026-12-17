@@ -1,0 +1,6 @@
+id: "messages-not-streams"
+name: "Messages Not Streams"
+law: "Clients and servers exchange individual messages, as opposed to a stream of data."
+why: "HTTP's unit is the message — request and response — not the byte stream; corruption shows at message boundaries first."
+how: "Debug at message boundaries: request line, headers, body, response status."
+deliberate_break: "Streaming responses (chunked transfer, SSE) are one long message body delivered incrementally; debugging chunk boundaries as separate messages is the defect."

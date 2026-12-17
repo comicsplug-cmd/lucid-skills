@@ -1,0 +1,6 @@
+id: "swap-and-poll"
+name: "Swap and Poll"
+law: "Each loop iteration draws a frame, swaps the buffers, and polls events."
+why: "A loop that draws without swapping shows nothing; one that never polls freezes the window; both are half a render loop."
+how: "Swap buffers and poll events every iteration, then check the stop condition."
+deliberate_break: "An offscreen or headless render may skip swap and poll because no window exists; skipping them in a windowed app is the defect."

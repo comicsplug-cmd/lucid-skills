@@ -1,0 +1,6 @@
+id: "transcode-by-default"
+name: "Transcode by Default"
+law: "Transcoding is the default; streams are copied only when explicitly told to copy."
+why: "ffmpeg will transcode all audio, video, and subtitle streams unless you specify -c copy for them; an unexamined pipeline rewrites streams nobody asked to change."
+how: "Decide per stream: transcode, copy, or drop — and write the decision in the command."
+deliberate_break: "A transcode is deliberate when a filter or codec change is the point (normalising sources, cutting, burning subtitles); transcoding by accident is the defect."

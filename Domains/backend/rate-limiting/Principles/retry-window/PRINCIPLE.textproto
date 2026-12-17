@@ -1,0 +1,6 @@
+id: "retry-window"
+name: "Retry Window"
+law: "A 429 without a retry window invites a tight loop."
+why: "A client told no with no when retries immediately and makes the overload worse."
+how: "Return Retry-After and the quota headers with every refusal."
+deliberate_break: "A client under your own control may implement its own schedule; refusing without Retry-After is the defect."

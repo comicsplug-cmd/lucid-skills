@@ -1,0 +1,6 @@
+id: "sampling-told"
+name: "Sampling Told"
+law: "The shader must be told how to sample a texture; the sampler state is part of the contract."
+why: "Sampling behaviour — filtering, mipmaps, wrap — is configured explicitly; leaving it to chance gives different results per driver and scale."
+how: "Set and state filtering, mipmap and wrap modes for every texture sampler."
+deliberate_break: "A pixel-art game may deliberately use nearest filtering to keep hard edges; defaulting to whatever the driver chooses is the defect."

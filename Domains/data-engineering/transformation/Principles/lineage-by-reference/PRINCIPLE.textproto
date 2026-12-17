@@ -1,0 +1,6 @@
+id: "lineage-by-reference"
+name: "Lineage by Reference"
+law: "A model reads its inputs by referring to them, so lineage is the code itself."
+why: "Copied table-name strings break silently when an object moves; references fail loudly at build time."
+how: "Refer to upstream models and sources by reference, never by copied table-name strings."
+deliberate_break: "A dynamic table name may be needed for multi-tenant sharding when a declared macro generates the reference; copied literals are the defect."

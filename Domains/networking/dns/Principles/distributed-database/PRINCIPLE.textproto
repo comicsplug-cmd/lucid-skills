@@ -1,0 +1,6 @@
+id: "distributed-database"
+name: "Distributed Database"
+law: "DNS is maintained by a distributed database using the client-server model."
+why: "Authority is distributed per domain; a wrong answer is located in a specific zone's database, not in 'the DNS' as a whole."
+how: "Debug the authoritative server for the zone before blaming resolvers or caches in between."
+deliberate_break: "A hosts-file override or local resolver may deliberately bypass the distributed database for one machine; shipping that as the fleet configuration is the defect."

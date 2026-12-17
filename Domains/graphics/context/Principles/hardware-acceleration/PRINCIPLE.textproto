@@ -1,0 +1,6 @@
+id: "hardware-acceleration"
+name: "Hardware Acceleration"
+law: "Rendering targets the GPU by default; a software path is the fallback, never the plan."
+why: "Real-time frame budgets assume hardware acceleration; choosing a software path silently spends the budget on the CPU."
+how: "Create the hardware-backed context first and treat software rendering as a declared fallback for unsupported devices."
+deliberate_break: "A headless test renderer or a device with no GPU may deliberately use software rendering when output is checked offline; shipping the software path as the default is the defect."

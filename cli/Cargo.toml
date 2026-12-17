@@ -4,27 +4,11 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-description = "Law-governed craft guides: embedded corpus, BM25 router, harness installer"
-default-run = "lucid"
-
-[lib]
-name = "lucid"
-path = "src/lib.rs"
+description = "Lucid skill router: gate, compile, route, install domain skills"
 
 [[bin]]
 name = "lucid"
 path = "src/main.rs"
 
 [dependencies]
-lucid-core.workspace = true
-serde.workspace = true
-serde_json.workspace = true
-sha2.workspace = true
-flate2.workspace = true
-ureq.workspace = true
-
-[build-dependencies]
-lucid-core.workspace = true
-
-[dev-dependencies]
-lucid-core.workspace = true
+lucid-core = { path = "../core" }

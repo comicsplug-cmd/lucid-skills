@@ -1,0 +1,6 @@
+id: "managed-transformation"
+name: "Managed Transformation"
+law: "Transforming 3D coordinates to 2D pixels is managed by the graphics pipeline, stage by stage."
+why: "The process is managed by the pipeline, not by the application drawing pixels itself; the app supplies vertices and shaders, the pipeline does the transforming."
+how: "Feed the pipeline vertices and shaders; never hand-rasterize pixels the pipeline owns."
+deliberate_break: "A post-process or debug overlay that composites pixels in a full-screen pass is still pipeline work; hand-rasterising in application loops is the defect."

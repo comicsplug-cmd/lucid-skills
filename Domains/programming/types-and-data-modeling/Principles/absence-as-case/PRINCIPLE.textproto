@@ -1,0 +1,6 @@
+id: "absence-as-case"
+name: "Absence as Case"
+law: "Absence of a value is one case of its type, handled like every case."
+why: "Absence smuggled beside the type — null, a sentinel, an empty value — is missed by every reader who trusts the type."
+how: "Encode absence in the type and handle it in the same switch as the present cases."
+deliberate_break: "A default value may stand for absence at an API boundary when the protocol requires it; smuggling absence internally is the defect."

@@ -1,0 +1,6 @@
+id: "initialize-before-configure"
+name: "Initialize Before Configure"
+law: "GLFW is initialized before the window and its context are configured."
+why: "We first initialize GLFW with glfwInit, after which we can configure GLFW; configuring an uninitialized library is undefined from the first call."
+how: "Initialize the windowing library first; only then set hints and create windows."
+deliberate_break: "A framework that initializes the library implicitly may let configuration come first; calling hints before explicit init in raw GLFW is the defect."

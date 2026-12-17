@@ -1,0 +1,6 @@
+id: "serialization-failure"
+name: "Serialization Failure"
+law: "A serialization failure is a normal outcome."
+why: "Under SERIALIZABLE the database rejects one writer by design, so the application must treat 40001 as a retry rather than an error."
+how: "Retry the whole transaction with backoff and an idempotent body."
+deliberate_break: "A transaction that cannot be repeated may fail to the user; treating serialization failure as a bug to eliminate is the defect."

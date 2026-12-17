@@ -1,0 +1,6 @@
+id: "required-config"
+name: "Required Config"
+law: "A config key with no default must fail fast if absent."
+why: "Silently continuing with a missing key produces subtle failures downstream."
+how: "Treat missing required config as a startup error, not a runtime surprise."
+deliberate_break: "A config key with no default must fail fast if absent; silently continuing is the defect."

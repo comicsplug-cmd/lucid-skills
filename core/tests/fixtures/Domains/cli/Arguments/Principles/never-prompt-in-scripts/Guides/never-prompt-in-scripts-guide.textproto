@@ -1,0 +1,12 @@
+id: "never-prompt-in-scripts-guide"
+title: "Fail fast when no terminal is attached"
+when: "A command needs a value and stdin is not a terminal."
+steps: "Check that stdin is a terminal."
+steps: "If stdin is not a terminal, read the value from a flag."
+code {
+  language: "rust"
+  body: "if !std::io::stdin().is_terminal() {\n    return Err(Error::MissingFlag);\n}"
+}
+pitfalls: "A prompt hides the missing flag from the caller."
+verify: "Run the command with stdin closed. It exits with code 2 and no prompt."
+sources: "clig-guidelines"

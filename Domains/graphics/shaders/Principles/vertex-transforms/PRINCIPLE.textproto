@@ -1,0 +1,6 @@
+id: "vertex-transforms"
+name: "Vertex Transforms"
+law: "The vertex shader runs once per vertex and transforms its coordinates."
+why: "Per-vertex work belongs in the vertex stage; moving per-pixel colour into it produces flat, wrong-looking results."
+how: "Put coordinate transforms in the vertex shader and pass varyings to the fragment stage."
+deliberate_break: "Deliberately flat or low-poly shading may compute colour per vertex to save fragment work when that look is intended; per-vertex lighting passed off as smooth shading is the defect."

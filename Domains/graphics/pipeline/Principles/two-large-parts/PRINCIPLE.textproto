@@ -1,0 +1,6 @@
+id: "two-large-parts"
+name: "Two Large Parts"
+law: "The graphics pipeline transforms 3D coordinates to 2D pixels in two large parts."
+why: "The first part transforms 3D coordinates into 2D coordinates and the second transforms 2D coordinates into actual colored pixels; debugging knows which part owns a symptom."
+how: "Localize every visual bug to a pipeline part before touching code."
+deliberate_break: "A bug caused by data or state (wrong buffer, unbound texture) may cross both parts; localising to geometry or raster first is still the fastest path."

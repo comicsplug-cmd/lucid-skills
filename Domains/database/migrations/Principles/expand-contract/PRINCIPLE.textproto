@@ -1,0 +1,6 @@
+id: "expand-contract"
+name: "Expand-Contract"
+law: "A schema change rolls out as expand, migrate, then contract."
+why: "Old and new code run side by side during a rollout, so deleting or renaming first breaks whichever side has not deployed yet."
+how: "Add the new shape, migrate readers and writers, and remove the old shape only after nothing uses it."
+deliberate_break: "A single-deploy system with no old consumers may migrate in one step; rolling deploys with only one valid schema are the defect."

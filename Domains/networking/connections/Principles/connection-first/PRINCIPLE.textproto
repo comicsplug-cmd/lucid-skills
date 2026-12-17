@@ -1,0 +1,6 @@
+id: "connection-first"
+name: "Connection First"
+law: "TCP is connection-oriented: sender and receiver establish a connection before data flows."
+why: "Connection establishment is a separate, fallible step with agreed parameters; payload debugging before it succeeds argues with a phantom."
+how: "Verify the connection is established before sending or blaming any payload."
+deliberate_break: "A stateless UDP exchange or a raw packet test legitimately skips connection setup; TCP debugging that assumes no handshake is the defect."

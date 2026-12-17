@@ -1,0 +1,6 @@
+id: "duration-is-display-time"
+name: "Duration Is Display Time"
+law: "A frame's duration is how long it displays after aspect-ratio adjustment."
+why: "Duration is display time, distinct from decode time; conflating them shows frames for the wrong lengths."
+how: "Carry duration with every frame from decode to display; drop or repeat by timestamp arithmetic."
+deliberate_break: "A container may store only timestamps and derive duration from the next frame; the rule binds wherever duration is carried."

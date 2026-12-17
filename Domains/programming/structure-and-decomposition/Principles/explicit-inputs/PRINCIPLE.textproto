@@ -1,0 +1,6 @@
+id: "explicit-inputs"
+name: "Explicit Inputs"
+law: "A function receives its inputs as arguments and returns its result."
+why: "Inputs arriving through globals or hidden state make the unit depend on its caller, so it cannot be reused or tested alone."
+how: "Pass state in and return results out; make hidden dependencies into arguments."
+deliberate_break: "A framework entry point may read configuration from its context; a reusable unit hiding dependencies in globals is the defect."

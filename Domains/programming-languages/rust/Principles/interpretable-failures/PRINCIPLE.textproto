@@ -1,0 +1,6 @@
+id: "interpretable-failures"
+name: "Interpretable Failures"
+law: "A function that fails for an interpretable reason returns that reason to its caller."
+why: "The caller who can respond to a failure needs the failure as data; a panic denies it the chance to interpret anything."
+how: "Propagate failures as values with their reason intact; reserve panic for the unrecoverable."
+deliberate_break: "panic! is the deliberate break for broken invariants and programmer bugs (index out of range, impossible state) — never for input the caller could have fixed; expect(\"why it cannot happen\") states the invariant."

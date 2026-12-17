@@ -1,0 +1,6 @@
+id: "client-secret"
+name: "Client Secret"
+law: "A secret on the client is readable by every script on the origin."
+why: "An injected dependency can read what your code stored in localStorage or IndexedDB, which is why session identifiers belong in HttpOnly cookies."
+how: "Keep secrets off the client and treat any client-stored value as public."
+deliberate_break: "Non-sensitive preferences may live in client storage; session identifiers or tokens stored where scripts can read them are the defect."

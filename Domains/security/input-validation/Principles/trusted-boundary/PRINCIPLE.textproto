@@ -1,0 +1,6 @@
+id: "trusted-boundary"
+name: "Trusted Boundary"
+law: "Every value that crosses a trust boundary is untrusted until validated there."
+why: "Your form, a partner API and a database row all cross a boundary; trusting them by origin is second-order injection."
+how: "Validate at the boundary where the value enters your control, whatever produced it."
+deliberate_break: "Values produced entirely inside the trusted boundary need no revalidation; trusting input because it came from your own UI is the defect."

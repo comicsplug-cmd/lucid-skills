@@ -1,0 +1,6 @@
+id: "chain-cost"
+name: "Chain Cost"
+law: "A synchronous chain costs the sum of its links' latency and its weakest link's availability."
+why: "Five sequential calls at 40ms each and 99.9% uptime each become a slow, fragile 'single' request, even though every service looks healthy alone."
+how: "Count the chain's latency and availability before adding another synchronous hop."
+deliberate_break: "A co-located call may be cheap; a long synchronous chain treated as one call is the defect."

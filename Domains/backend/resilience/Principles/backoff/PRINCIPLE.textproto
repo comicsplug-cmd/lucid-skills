@@ -1,0 +1,6 @@
+id: "backoff"
+name: "Backoff"
+law: "Backoff assumes the outage ends soon."
+why: "A dependency down for an hour turns every retry into amplified load with no prospect of success."
+how: "Add a breaker that fails fast and probes, separate from the retry policy."
+deliberate_break: "A short, bounded retry burst for a blip is the intended case; retrying through a long outage without a breaker is the defect."

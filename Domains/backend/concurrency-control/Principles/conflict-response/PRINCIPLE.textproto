@@ -1,0 +1,6 @@
+id: "conflict-response"
+name: "Conflict Response"
+law: "A conflict response without current state is a conflict that loses the edit."
+why: "Telling a client to refetch discards the unsaved change it was holding."
+how: "Return the current representation with 409 or 412 so the merge can happen at the client."
+deliberate_break: "A 409 whose client is documented to refetch may omit the body when the edit is reproducible; discarding the client's unsaved change by default is the defect."

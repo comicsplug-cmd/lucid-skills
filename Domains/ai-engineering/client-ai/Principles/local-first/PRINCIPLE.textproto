@@ -1,0 +1,6 @@
+id: "local-first"
+name: "Local First"
+law: "Inference runs on-device when the task and hardware allow it."
+why: "In-browser or local inference reduces server cost and keeps private input off the network."
+how: "Default suitable tasks to WebGPU or local runtimes and send only cases needing a larger model to the server."
+deliberate_break: "Every request may go to the cloud; sending private or frequent tasks to a server by default is the defect."

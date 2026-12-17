@@ -1,0 +1,6 @@
+id: "avoid-uneven-overload"
+name: "Avoid Uneven Overload"
+law: "Load balancing optimizes response time and avoids overloading some nodes while others idle."
+why: "Response time is set by the busiest node; averages look healthy while the overloaded node dictates every user's wait."
+how: "Watch the busiest node, not the average; the average hides the overload that sets response time."
+deliberate_break: "Deliberate skew (consistent hashing for cache locality, sticky sessions) can beat even load; calling skew a defect without measuring the busiest node is the defect."

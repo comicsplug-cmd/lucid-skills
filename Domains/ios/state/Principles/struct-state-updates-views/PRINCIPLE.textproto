@@ -1,0 +1,6 @@
+id: "struct-state-updates-views"
+name: "Struct State Updates Views"
+law: "When @State on a struct changes, SwiftUI updates the view automatically."
+why: "Struct state carries its own observation; manual view refresh duplicates what the framework already does on change."
+how: "Hold view-local state in @State structs and let changes redraw the view."
+deliberate_break: "A shared value may live in an @Observable model instead of a view's @State; imperatively poking views is the defect."

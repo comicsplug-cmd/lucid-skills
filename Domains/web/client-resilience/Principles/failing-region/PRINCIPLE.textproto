@@ -1,0 +1,6 @@
+id: "failing-region"
+name: "Failing Region"
+law: "The region that can fail alone is the right boundary."
+why: "Wrapping the whole app in one catch turns every failure into the same blank screen, while a boundary around one widget lets the rest survive."
+how: "Draw boundaries at independently failing regions rather than at the app root."
+deliberate_break: "A root boundary may remain as the last resort; relying on it as the only boundary for independently failing widgets is the defect."

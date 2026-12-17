@@ -1,0 +1,6 @@
+id: "primitives-drawn"
+name: "Primitives Drawn"
+law: "Geometry is drawn as points, triangles, and line strips from vertex data."
+why: "Draw calls name their primitive topology — GL_POINTS, GL_TRIANGLES, GL_LINE_STRIP; a wrong topology assembles right vertices into the wrong shapes."
+how: "Choose the primitive type that matches the assembled shape, not the buffer's raw order."
+deliberate_break: "A topology that deliberately assembles vertices into a strip for debugging or wireframe display is valid when that shape is intended; a wrong topology for the intended surface is the defect."

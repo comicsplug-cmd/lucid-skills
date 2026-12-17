@@ -1,0 +1,6 @@
+id: "spawned-closures"
+name: "Spawned Closures"
+law: "A new thread is created by passing a closure to thread::spawn."
+why: "The spawn call is where a unit of independent work crosses into simultaneous execution; what it captures decides what it may touch."
+how: "Pass each thread a closure owning or borrowing exactly what its work needs."
+deliberate_break: "thread::scope is the deliberate alternative when workers must borrow non-'static data — scoped threads let the borrow checker prove they join before the data drops."

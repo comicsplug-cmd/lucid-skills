@@ -1,0 +1,6 @@
+id: "scope-of-validity"
+name: "Scope of Validity"
+law: "Every reference has a lifetime: the scope for which that reference is valid."
+why: "Validity has a boundary in scope, and the lifetime names it; an unnamed scope is discovered by error messages."
+how: "Name the scope a reference needs before writing the signature that carries it."
+deliberate_break: "When a value must outlive its natural scope, move it to the owner that lives long enough ('static literal, or Box::leak only for process-lifetime data) — say why."

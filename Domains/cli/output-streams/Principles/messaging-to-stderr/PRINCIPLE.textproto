@@ -1,0 +1,6 @@
+id: "messaging-to-stderr"
+name: "Messaging to Stderr"
+law: "Log messages and errors go to stderr, never stdout."
+why: "Messaging on stdout mixes with data and corrupts every pipe it passes through; stderr keeps the data stream parseable."
+how: "Route logs, progress and errors to stderr; keep stdout for the result alone."
+deliberate_break: "A command whose only product is a message (tool say, --version) may use stdout as its product — when the text IS the answer."

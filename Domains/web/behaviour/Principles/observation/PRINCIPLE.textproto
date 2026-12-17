@@ -1,0 +1,6 @@
+id: "observation"
+name: "Observation"
+law: "Observing a change is cheaper than polling for it."
+why: "A scroll handler reading geometry every frame forces layout repeatedly, while an observer reports only when the thing actually changed."
+how: "Use IntersectionObserver and ResizeObserver for \"did this change\", and rAF for \"draw this now\"."
+deliberate_break: "Animation frames may still drive continuous drawing; polling geometry on a timer to detect a change is the defect."

@@ -1,0 +1,6 @@
+id: "attribute-limits"
+name: "Attribute Limits"
+law: "The number of vertex attributes a shader can declare is capped by the hardware."
+why: "Every attribute consumes a hardware slot; a layout that exceeds the guaranteed minimum works on one GPU and fails on another."
+how: "Pack data into vectors and stay within the guaranteed minimum of 16 four-component attributes."
+deliberate_break: "A known target GPU may allow more attributes when the deployment hardware is fixed and checked; assuming more than the guaranteed minimum on unknown hardware is the defect."

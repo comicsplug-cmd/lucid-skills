@@ -1,0 +1,6 @@
+id: "models-as-queries"
+name: "Models as Queries"
+law: "A transformation is a query over declared inputs, saved as a model."
+why: "Transformations living in job scripts and notebooks cannot be reviewed, tested, or re-run; a saved model is all three."
+how: "Write each transformation as a named model selecting from its inputs; ban writes hidden in jobs around it."
+deliberate_break: "A custom imperative step (e.g. model training or an API call) may be a job when its output is materialized as a declared asset; hidden writes around models are the defect."

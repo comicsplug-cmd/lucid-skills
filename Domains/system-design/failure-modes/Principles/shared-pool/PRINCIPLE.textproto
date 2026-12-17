@@ -1,0 +1,6 @@
+id: "shared-pool"
+name: "Shared Pool"
+law: "One pool for every dependency lets the slowest set the throughput of all."
+why: "Search waiting on threads takes the ones checkout needs."
+how: "Isolate with bulkheads, a separate pool or queue per dependency."
+deliberate_break: "A single, uniform dependency may share a pool; the slowest dependency setting everyone's throughput is the defect."

@@ -1,0 +1,6 @@
+id: "personalised-page"
+name: "Personalised Page"
+law: "Personalised HTML in a shared cache is a data leak."
+why: "A cache keyed only by path serves one reader's page to the next, so per-user output must be marked private or assembled outside the shared layer."
+how: "Separate shared HTML from per-user fragments and keep personalised responses out of the cache."
+deliberate_break: "Shared fragments with no per-user data may be cached; caching personalised HTML under a path-only key is the defect."

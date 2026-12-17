@@ -1,0 +1,6 @@
+id: "timestamps-present-frames"
+name: "Timestamps Present Frames"
+law: "Frames are presented when their timestamps say, held for their durations."
+why: "A frame decoded early waits for its timestamp; a frame decoded late is dropped or repeated by the clock, not by the decoder's convenience."
+how: "Present by timestamp against a media clock; let late frames drop rather than drift."
+deliberate_break: "A low-latency live view may drop late frames aggressively to stay at the live edge; holding every late frame to preserve completeness is the defect there."

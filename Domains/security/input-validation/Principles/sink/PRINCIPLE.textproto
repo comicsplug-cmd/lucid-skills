@@ -1,0 +1,6 @@
+id: "sink"
+name: "Sink"
+law: "The sink decides the control."
+why: "SQL, shell, HTML, file paths and outbound URLs each have their own failure mode, so one escaping function cannot cover them."
+how: "Match each sink to its mechanism: parameterized queries, argument arrays, context escaping, canonicalized prefixes, host allow-lists."
+deliberate_break: "Parameterized queries need no escaping; one sanitiser applied to every sink is the defect."

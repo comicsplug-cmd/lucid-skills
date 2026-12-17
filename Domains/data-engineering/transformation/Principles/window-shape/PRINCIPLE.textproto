@@ -1,0 +1,6 @@
+id: "window-shape"
+name: "Window Shape"
+law: "Row-wise transformations state their window: whole table, partition, or running frame."
+why: "An unstated window makes an aggregate ambiguous: the same query means a total, a group subtotal, or a running sum depending on a clause nobody can see."
+how: "Name the partition and ordering of every window calculation in the model."
+deliberate_break: "A plain aggregate over the whole table may omit a frame clause when the whole-table window is the obvious intent; leaving partition or order unstated is the defect."

@@ -1,0 +1,6 @@
+id: "incremental-by-default"
+name: "Incremental by Default"
+law: "A repeated load processes only what changed since the last successful run."
+why: "Reprocessing everything on every run makes cost grow with history; the change since yesterday is the only new work."
+how: "Make the incremental path the default load; keep full refresh as the recovery path."
+deliberate_break: "A small lookup table may be fully refreshed every run when a full scan is cheaper than change tracking; defaulting a large history to full refresh is the defect."

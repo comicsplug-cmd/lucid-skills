@@ -1,0 +1,6 @@
+id: "single-ownership"
+name: "Single Ownership"
+law: "Every value has one owner, visible from where it is read."
+why: "A value copied into two stores will disagree eventually, and the component reading the stale one wins the argument in production."
+how: "Assign ownership by who needs to read it and derive everything else."
+deliberate_break: "Server records and form drafts may be owned separately as different facts; copying one value into two stores is the defect."

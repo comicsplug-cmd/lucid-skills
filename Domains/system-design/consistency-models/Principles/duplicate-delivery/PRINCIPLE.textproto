@@ -1,0 +1,6 @@
+id: "duplicate-delivery"
+name: "Duplicate Delivery"
+law: "At-least-once delivery makes every consumer a potential duplicate writer."
+why: "A redelivered message that appends corrupts the table even though nothing failed."
+how: "Deduplicate on event id and write with an upsert."
+deliberate_break: "A handler that is naturally idempotent may skip dedupe; assuming exactly-once from the broker is the defect."

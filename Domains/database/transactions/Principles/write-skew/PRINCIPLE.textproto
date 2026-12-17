@@ -1,0 +1,6 @@
+id: "write-skew"
+name: "Write Skew"
+law: "Write skew comes from two valid snapshots, not from bad code."
+why: "Each transaction reads a state that is true when it reads it, and both commit a combination that is false."
+how: "Use SERIALIZABLE or an explicit lock when an invariant spans rows."
+deliberate_break: "An invariant enforced by constraint or lock may allow snapshots; accepting write skew unknowingly is the defect."

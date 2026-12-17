@@ -1,0 +1,6 @@
+id: "bounded-means-done"
+name: "Bounded Means Done"
+law: "A bounded pipeline can say when it is finished; an unbounded one checkpoints instead of finishing."
+why: "A pipeline that cannot state its completion rule cannot be monitored: nobody knows whether quiet means done or means stuck."
+how: "State every pipeline's completion rule: a final answer, or continuous running with checkpoints."
+deliberate_break: "A bounded batch job may checkpoint too, for resumability; an unbounded job that claims to be 'done' is the defect."

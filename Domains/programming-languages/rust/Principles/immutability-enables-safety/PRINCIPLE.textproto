@@ -1,0 +1,6 @@
+id: "immutability-enables-safety"
+name: "Immutability Enables Safety"
+law: "Immutability by default makes concurrent access safe by construction."
+why: "Default immutability is a nudge toward the safety and easy concurrency Rust offers; shared immutable data needs no guard at all."
+how: "Prefer immutable shared data across threads; grant mutability only inside the owning thread."
+deliberate_break: "Shared mutation is a deliberate choice when the design requires it (a cache behind Mutex, an atomic counter) — keep the lock scope minimal and name what is shared."

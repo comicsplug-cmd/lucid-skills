@@ -1,0 +1,6 @@
+id: "authoritative-per-domain"
+name: "Authoritative Per Domain"
+law: "Each domain has at least one authoritative server publishing its information."
+why: "The authoritative answer is the source of truth for a name; caches and resolvers only repeat it, accurately or late."
+how: "Compare the authoritative answer with what clients actually received when a name misbehaves."
+deliberate_break: "A local override may intentionally diverge from the authoritative zone for testing or a failover drill; silently diverging from authority in production is the defect."

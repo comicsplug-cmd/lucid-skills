@@ -1,0 +1,6 @@
+id: "error-contract"
+name: "Error Contract"
+law: "Tool errors return structured, actionable messages that tell the model how to correct the call."
+why: "Lots of invalid-parameter errors suggest unclear descriptions or examples; actionable errors let the model recover instead of repeating the failure."
+how: "Return stable error codes, the offending field, and a concrete hint for the corrected call, without stack traces."
+deliberate_break: "A tool may return a raw exception; giving the model unactionable errors is the defect."

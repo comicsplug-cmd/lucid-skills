@@ -1,0 +1,6 @@
+id: "worker-update"
+name: "Worker Update"
+law: "A worker that updates without telling the page can strand an open tab."
+why: "New HTML with old JS, or the reverse, fails in ways that look unrelated to the deploy."
+how: "Activate deliberately with a reload prompt rather than silent skipWaiting."
+deliberate_break: "skipWaiting may be used when old and new assets are verified compatible; activating silently while tabs run the previous build is the defect."

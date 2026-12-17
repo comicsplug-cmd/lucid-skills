@@ -1,0 +1,6 @@
+id: "nothing-swallowed"
+name: "Nothing Swallowed"
+law: "A caught failure is handled, logged, or re-raised; it is never dropped."
+why: "A dropped failure leaves the caller believing an operation succeeded, and the damage surfaces far from its cause."
+how: "Log the failure with context and re-raise it, or handle it completely; an empty handler is a defect."
+deliberate_break: "A top-level boundary may log and terminate the request; returning success after dropping a failure is the defect."

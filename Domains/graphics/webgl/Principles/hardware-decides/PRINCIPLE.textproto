@@ -1,0 +1,6 @@
+id: "hardware-decides"
+name: "Hardware Decides"
+law: "The device's GPU and driver decide what WebGL can do; capabilities are queried, not assumed."
+why: "Limits, extensions and precision differ per device; assuming a capability that was not queried fails on the device that lacks it."
+how: "Query limits and extensions at startup and adapt the rendering path to what the device reports."
+deliberate_break: "A known fleet may skip checks for capabilities every device in it is verified to have; assuming them for unknown devices is the defect."

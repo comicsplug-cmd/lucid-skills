@@ -1,0 +1,6 @@
+id: "approximate-matching"
+name: "Approximate Matching"
+law: "Approximate matching needs its own index."
+why: "Trigram similarity answers partial words and typos that lexeme matching cannot."
+how: "Add it for the failure cases rather than asking the full-text index to do both."
+deliberate_break: "Exact-prefix search needs no trigram index; approximate matching done by scanning is the defect."

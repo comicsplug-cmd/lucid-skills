@@ -1,0 +1,6 @@
+id: "one-owner"
+name: "One Owner"
+law: "Each value in Rust has exactly one owner at a time."
+why: "A moved value leaves its previous owner unable to use it; the compiler enforces the single story of who holds the value now."
+how: "Name the owner of each value; when it moves, the old name stops working by design."
+deliberate_break: "Shared ownership is deliberate when lifetimes are unknowable — Rc<RefCell<T>> or Arc<Mutex<T>>: state who shares and why. Rc to dodge ownership hides the story."

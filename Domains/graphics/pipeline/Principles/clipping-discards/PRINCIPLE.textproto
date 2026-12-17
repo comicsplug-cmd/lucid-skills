@@ -1,0 +1,6 @@
+id: "clipping-discards"
+name: "Clipping Discards"
+law: "Clipping discards fragments outside the view, increasing performance."
+why: "Work outside the view is discarded before the expensive fragment stage; geometry far off-screen costs transform, not shading."
+how: "Keep off-screen geometry cheap; let clipping earn the performance it promises."
+deliberate_break: "Geometry that must cast shadows or feed a render-to-texture pass is not off-screen work to drop; assuming clipping removes it is the defect."

@@ -1,0 +1,6 @@
+id: "bounds-match-use"
+name: "Bounds Match Use"
+law: "Trait bounds specify that a generic type can be any type with certain behavior."
+why: "A bound wider than the behaviour used admits types the function cannot handle as intended and hides the real requirement."
+how: "Bound generics by exactly the behaviour the function uses, nothing more."
+deliberate_break: "Add a bound beyond the body's use only when it is part of the public contract callers need (Clone so callers can duplicate) — document it; otherwise the extra bound rejects valid types."

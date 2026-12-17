@@ -1,0 +1,6 @@
+id: "committed-publish"
+name: "Committed Publish"
+law: "Publishing inside a request loses events on rollback."
+why: "The row commits and the message does not, or the message sends and the row rolls back; either way the two disagree."
+how: "Write the row and the outbox event in one transaction and let a relay publish."
+deliberate_break: "A relay reading the committed log may publish afterwards; publishing inside the request transaction is the defect."

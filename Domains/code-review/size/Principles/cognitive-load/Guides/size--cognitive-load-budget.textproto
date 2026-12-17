@@ -1,0 +1,18 @@
+id: "size--cognitive-load-budget"
+title: "Respect cognitive load; split changes; keep a size budget"
+when: "a diff is too large to hold in working memory; a change cannot be reviewed in one sitting; a half cannot ship independently"
+steps: "Split changes until a reviewer can hold the whole change in working memory."
+steps: "Split along seams that ship independently."
+steps: "Keep changes within the size budget."
+code {
+  language: "python"
+  body: "change_lines = 350\nbudget = 200\nprint('needs split:', change_lines > budget)"
+}
+pitfalls: "A review's comprehensibility is bounded by working memory, not by line count."
+pitfalls: "A half that cannot land on its own is not a smaller change."
+pitfalls: "A change over the size budget is hard to review."
+verify: "Changes fit within working memory limits."
+verify: "Each half can ship independently or is stacked."
+verify: "Changes are within the size budget."
+sources: "wikipedia-cognitive-load"
+sources: "google-small-cls"

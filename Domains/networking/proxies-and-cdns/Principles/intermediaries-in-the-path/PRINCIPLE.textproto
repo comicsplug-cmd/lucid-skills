@@ -1,0 +1,6 @@
+id: "intermediaries-in-the-path"
+name: "Intermediaries in the Path"
+law: "Proxy servers and reverse proxy servers stand in the delivery path HTTP now assumes."
+why: "A request crosses intermediaries that terminate, cache and re-originate it; debugging endpoints alone misses the middle where behaviour changes."
+how: "Map every intermediary between client and origin before debugging either end."
+deliberate_break: "A direct origin-to-origin health probe may deliberately bypass intermediaries to test the origin alone; debugging only the endpoints and ignoring the middle is the defect."

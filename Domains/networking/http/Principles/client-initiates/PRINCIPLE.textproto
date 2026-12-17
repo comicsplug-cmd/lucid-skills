@@ -1,0 +1,6 @@
+id: "client-initiates"
+name: "Client Initiates"
+law: "HTTP is a client-server protocol: requests are initiated by the recipient."
+why: "Servers answer; clients ask. Tracing a failure from the wrong end reads responses for a request nobody sent."
+how: "Trace every HTTP failure from the initiating request outward."
+deliberate_break: "Server-push protocols (WebSocket, SSE) send data the client did not ask for per message, but the session still begins with a client request; reading push as a server-initiated connection is the defect."

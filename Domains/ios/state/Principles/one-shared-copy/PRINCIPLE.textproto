@@ -1,0 +1,6 @@
+id: "one-shared-copy"
+name: "One Shared Copy"
+law: "Shared state lives in one @Observable model, not in synced @State copies per view."
+why: "Copies of shared state diverge at the first missed sync; one observable model is the single fact every view reads."
+how: "Share through one observable model; views read it, none of them own a copy."
+deliberate_break: "A preview may own a throwaway local model; views of the live feature holding synced copies of shared state are the defect."

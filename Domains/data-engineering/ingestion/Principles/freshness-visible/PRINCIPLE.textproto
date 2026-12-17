@@ -1,0 +1,6 @@
+id: "freshness-visible"
+name: "Freshness Visible"
+law: "An ingestion carries its freshness with it, so stale data fails loudly."
+why: "Stale data loaded silently is trusted silently; the failure surfaces as a wrong decision downstream, far from the load that caused it."
+how: "Record loaded-at time per source and alert when its age passes the stated threshold."
+deliberate_break: "A source with no freshness expectation (static reference data) declares an infinite threshold; loading stale time-series data silently is the defect."
