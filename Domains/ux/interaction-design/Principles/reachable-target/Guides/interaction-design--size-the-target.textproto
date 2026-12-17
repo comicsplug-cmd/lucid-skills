@@ -1,0 +1,15 @@
+id: "interaction-design--size-the-target"
+title: "Make the target easy to hit"
+when: "A control has a small hit area."
+steps: "Measure the target."
+steps: "Increase the target to 24 by 24 pixels or more."
+steps: "Add space between adjacent targets."
+code {
+  language: "rust"
+  body: "pub fn target_ok(width: u32, height: u32) -> bool {\n    width >= 24 && height >= 24\n}"
+}
+pitfalls: "A close icon has a 12 pixel hit area."
+pitfalls: "Two targets touch with no gap."
+verify: "Each target measures at least 24 by 24 pixels."
+verify: "Adjacent targets have a gap."
+sources: "wcag-target-size-minimum"

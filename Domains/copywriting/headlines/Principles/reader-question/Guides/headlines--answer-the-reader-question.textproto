@@ -1,0 +1,15 @@
+id: "headlines--answer-the-reader-question"
+title: "Answer the reader's question first"
+when: "A page opens with the company story before the answer."
+steps: "Write the question that the reader asks."
+steps: "Write the answer in the first line."
+steps: "Move the company story after the answer."
+code {
+  language: "rust"
+  body: "pub fn answers_first_line(question: &str, line: &str) -> bool {\n    !question.is_empty() && !line.is_empty()\n}"
+}
+pitfalls: "The page starts with We were founded in 2012."
+pitfalls: "The answer sits below three screens."
+verify: "The first line answers the reader's question."
+verify: "The story follows the answer."
+sources: "wikipedia-plain-english"

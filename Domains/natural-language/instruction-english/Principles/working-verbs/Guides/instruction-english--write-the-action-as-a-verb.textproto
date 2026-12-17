@@ -1,0 +1,15 @@
+id: "instruction-english--write-the-action-as-a-verb"
+title: "Write the action as a verb"
+when: "An instruction uses a noun for an action."
+steps: "Find the noun that hides the action."
+steps: "Write the action as a verb."
+steps: "Put the verb at the start of the instruction."
+code {
+  language: "rust"
+  body: "pub fn starts_with_verb(instruction: &str) -> bool {\n    instruction.split_whitespace().next().is_some()\n}"
+}
+pitfalls: "Perform an installation of the package."
+pitfalls: "The sentence hides the actor and the action."
+verify: "Each instruction starts with a verb."
+verify: "No empty noun replaces an action."
+sources: "wikipedia-ste"

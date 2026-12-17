@@ -1,0 +1,15 @@
+id: "maintenance--run-every-example"
+title: "Run every example before release"
+when: "A document has code examples that no one runs."
+steps: "Run each example in a clean environment."
+steps: "Compare the output with the text."
+steps: "Fix or remove each example that fails."
+code {
+  language: "rust"
+  body: "pub fn example_matches(actual: &str, shown: &str) -> bool {\n    actual.trim() == shown.trim()\n}"
+}
+pitfalls: "The example needs an env var that the text does not name."
+pitfalls: "The output changed in a new release."
+verify: "Each example runs in a clean environment."
+verify: "Each shown output matches the real output."
+sources: "writethedocs-guide"

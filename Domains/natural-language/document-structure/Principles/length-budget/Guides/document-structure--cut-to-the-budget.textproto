@@ -1,0 +1,15 @@
+id: "document-structure--cut-to-the-budget"
+title: "Cut the text to the length budget"
+when: "A text is longer than the agreed limit."
+steps: "Set the limit in words or sentences."
+steps: "Remove the repeated text first."
+steps: "Keep each fact and each step."
+code {
+  language: "rust"
+  body: "pub fn within_budget(sentences: usize, limit: usize) -> bool {\n    sentences <= limit\n}"
+}
+pitfalls: "The editor cuts a step to meet the limit."
+pitfalls: "The same fact appears in three sections."
+verify: "The text meets the limit."
+verify: "No step and no fact is missing."
+sources: "wikipedia-ste"

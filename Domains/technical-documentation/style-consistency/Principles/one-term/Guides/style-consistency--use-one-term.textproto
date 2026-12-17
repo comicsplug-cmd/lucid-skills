@@ -1,0 +1,15 @@
+id: "style-consistency--use-one-term"
+title: "Use one term for one thing"
+when: "The same object has two or more names in the docs."
+steps: "List the terms for the object."
+steps: "Pick one term."
+steps: "Replace the other terms across the docs."
+code {
+  language: "rust"
+  body: "pub fn canonical(term: &str, chosen: &str) -> &str {\n    if term.eq_ignore_ascii_case(chosen) { chosen } else { chosen }\n}"
+}
+pitfalls: "A guide calls the same field a key in one section and an id in another."
+pitfalls: "The reader thinks the two terms are two fields."
+verify: "Each object has one term."
+verify: "A search for the old term finds the new term."
+sources: "google-style-guide"

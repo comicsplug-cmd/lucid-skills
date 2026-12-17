@@ -1,0 +1,15 @@
+id: "ambiguity--keep-negation-near"
+title: "Put the negation next to its target"
+when: "A sentence has a negation that can attach to two parts."
+steps: "Find the negation."
+steps: "Find the words that the negation changes."
+steps: "Move the negation next to those words."
+code {
+  language: "rust"
+  body: "pub fn negate(target: &str) -> String {\n    format!(\"do not {target}\")\n}"
+}
+pitfalls: "The command does not run the test after the build."
+pitfalls: "The reader cannot tell what the negation changes."
+verify: "The negation sits next to the words it changes."
+verify: "The sentence has one reading."
+sources: "wikipedia-gricean-maxims"

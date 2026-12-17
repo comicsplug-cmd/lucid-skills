@@ -1,0 +1,15 @@
+id: "doc-types--write-install-steps"
+title: "Write the install steps in order"
+when: "A README has no install section or has steps out of order."
+steps: "List each install command in order."
+steps: "Show the expected output after the command."
+steps: "Test the steps on a clean machine."
+code {
+  language: "rust"
+  body: "pub fn install_step(command: &str, expected: &str) -> String {\n    format!(\"run: {command}\\nexpect: {expected}\")\n}"
+}
+pitfalls: "A step assumes a tool that the reader does not have."
+pitfalls: "The install command fails on a clean machine."
+verify: "Each step has one command."
+verify: "The steps work on a clean machine."
+sources: "writethedocs-guide"

@@ -1,0 +1,15 @@
+id: "headlines--name-the-subject"
+title: "Name the subject in the headline"
+when: "A headline could fit any product."
+steps: "Name the subject."
+steps: "Add one specific fact."
+steps: "Remove adjectives that carry no fact."
+code {
+  language: "rust"
+  body: "pub fn specific(headline: &str) -> bool {\n    headline.split_whitespace().count() >= 3\n}"
+}
+pitfalls: "A headline says Unlock your potential."
+pitfalls: "The headline has no subject and no fact."
+verify: "The headline names the subject."
+verify: "The headline has one specific fact."
+sources: "wikipedia-copywriting"

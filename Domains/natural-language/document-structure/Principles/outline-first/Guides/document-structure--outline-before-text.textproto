@@ -1,0 +1,15 @@
+id: "document-structure--outline-before-text"
+title: "Write the headings before the body"
+when: "You write a document with more than one section."
+steps: "Write each heading."
+steps: "Put one idea under each heading."
+steps: "Write the body text for each heading."
+code {
+  language: "rust"
+  body: "pub fn outline(headings: &[&str]) -> Vec<String> {\n    headings.iter().map(|h| format!(\"## {h}\")).collect()\n}"
+}
+pitfalls: "The document has one long section with no heading."
+pitfalls: "Two headings cover the same idea."
+verify: "Each heading covers one idea."
+verify: "The headings appear before the body text."
+sources: "wikipedia-ste"

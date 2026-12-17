@@ -1,0 +1,15 @@
+id: "clarity--cut-long-lines"
+title: "Cut long lines into short sentences"
+when: "A sentence has more than 20 words."
+steps: "Count the words."
+steps: "Find the second idea."
+steps: "Split the sentence into two sentences."
+code {
+  language: "rust"
+  body: "pub fn short(line: &str) -> bool {\n    line.split_whitespace().count() <= 20\n}"
+}
+pitfalls: "One sentence holds the offer and the proof."
+pitfalls: "The reader loses the action in the long line."
+verify: "Each instruction has 20 words or fewer."
+verify: "Each sentence holds one idea."
+sources: "wikipedia-ste"

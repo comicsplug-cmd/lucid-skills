@@ -1,0 +1,15 @@
+id: "headlines--prove-each-claim"
+title: "Add proof to each claim"
+when: "A landing page makes a claim with no evidence."
+steps: "Write each claim."
+steps: "Add a number, a source, or a demo."
+steps: "Remove each claim with no proof."
+code {
+  language: "rust"
+  body: "pub fn claim_has_proof(claim: &str, proof: &str) -> bool {\n    !claim.is_empty() && !proof.trim().is_empty()\n}"
+}
+pitfalls: "The page says fastest with no measure."
+pitfalls: "A testimonial has no name."
+verify: "Each claim has a proof."
+verify: "No claim rests on an adjective alone."
+sources: "wikipedia-gricean-maxims"

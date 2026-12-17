@@ -1,0 +1,15 @@
+id: "document-structure--use-searchable-headings"
+title: "Use a heading that the reader can search"
+when: "A section has a vague or a clever heading."
+steps: "Name the task of the section."
+steps: "Write the word that a reader will search for."
+steps: "Use that word in the heading and in the text."
+code {
+  language: "rust"
+  body: "pub fn heading_matches(term: &str, heading: &str) -> bool {\n    heading.to_lowercase().contains(&term.to_lowercase())\n}"
+}
+pitfalls: "A heading says Next steps but the section covers rollback."
+pitfalls: "The heading uses a different word from the text."
+verify: "Each heading holds the word that a reader will search."
+verify: "The heading and the text use the same term."
+sources: "wikipedia-plain-english"

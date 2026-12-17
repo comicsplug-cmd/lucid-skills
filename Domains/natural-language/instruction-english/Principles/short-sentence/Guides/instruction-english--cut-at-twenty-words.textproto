@@ -1,0 +1,15 @@
+id: "instruction-english--cut-at-twenty-words"
+title: "Cut instructions at 20 words"
+when: "An instruction has more than 20 words."
+steps: "Count the words in the instruction."
+steps: "Find the second idea in the sentence."
+steps: "Cut the sentence into two sentences."
+code {
+  language: "rust"
+  body: "pub fn word_count(sentence: &str) -> usize {\n    sentence.split_whitespace().count()\n}\n\npub fn instruction_ok(sentence: &str) -> bool {\n    word_count(sentence) <= 20\n}"
+}
+pitfalls: "One sentence holds the action and the reason."
+pitfalls: "The reader loses the first step before the second step starts."
+verify: "Each instruction has 20 words or fewer."
+verify: "Each instruction holds one idea."
+sources: "wikipedia-ste"

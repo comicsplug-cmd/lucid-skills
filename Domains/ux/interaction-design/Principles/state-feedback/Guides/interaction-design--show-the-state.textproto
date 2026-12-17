@@ -1,0 +1,15 @@
+id: "interaction-design--show-the-state"
+title: "Show the current state near the action"
+when: "A user action can take time or can fail."
+steps: "List the states: loading, empty, error, success."
+steps: "Show each state next to the element that changed."
+steps: "Keep the state text until the next action."
+code {
+  language: "rust"
+  body: "pub enum Status {\n    Loading,\n    Empty,\n    Error,\n    Success,\n}"
+}
+pitfalls: "A slow action shows no sign that it started."
+pitfalls: "An error shows no cause and no next step."
+verify: "Each state has a visible message."
+verify: "The message sits near the element that changed."
+sources: "nng-states"

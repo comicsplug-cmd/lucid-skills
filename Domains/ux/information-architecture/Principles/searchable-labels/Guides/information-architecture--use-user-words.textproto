@@ -1,0 +1,15 @@
+id: "information-architecture--use-user-words"
+title: "Use the words that users say"
+when: "A navigation label or a page title uses an internal term."
+steps: "List the words that users say for the task."
+steps: "Pick the most common word."
+steps: "Use that word in the label and in the text."
+code {
+  language: "rust"
+  body: "pub fn label_for(user_word: &str, internal: &str) -> &str {\n    if user_word.is_empty() { internal } else { user_word }\n}"
+}
+pitfalls: "A menu label uses an internal project name."
+pitfalls: "The page text uses a different word from the label."
+verify: "Each label uses a user word."
+verify: "The label and the page text use the same term."
+sources: "nng-visual-hierarchy"

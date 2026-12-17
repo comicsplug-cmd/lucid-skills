@@ -1,0 +1,15 @@
+id: "doc-types--give-a-support-path"
+title: "Give the reader a support path"
+when: "A document has no support or issue link."
+steps: "Add the issue tracker link."
+steps: "Add the question channel."
+steps: "State what to include in a report."
+code {
+  language: "rust"
+  body: "pub fn support_link(issue_url: &str) -> String {\n    format!(\"Report an issue: {issue_url}\")\n}"
+}
+pitfalls: "The reader has no place to report a fault."
+pitfalls: "The support link points to a dead page."
+verify: "The support section has a live link."
+verify: "The report steps are clear."
+sources: "writethedocs-guide"
