@@ -7,6 +7,25 @@ banned. All code is safe Rust.
 Read `SYSTEM.md` before you change the taxonomy, the folder layout, the storage format,
 or the skill model.
 
+## Install (one paste)
+
+Linux and macOS:
+
+```sh
+curl -fsSL https://codeberg.org/comicsplug-cmd/lucid-skills-v4/raw/branch/main/install.sh | sh
+```
+
+Windows PowerShell:
+
+```powershell
+irm https://codeberg.org/comicsplug-cmd/lucid-skills-v4/raw/branch/main/install.ps1 | iex
+```
+
+The installer clones the repo, builds the `lucid` binary with cargo, copies the
+`Domains/` tree to the local data directory, and installs each domain skill,
+the router, and the single `Lucid Updater` into the detected harness skills
+directories. Rust (`cargo`) and `git` are required.
+
 ## Commands
 
 ```sh

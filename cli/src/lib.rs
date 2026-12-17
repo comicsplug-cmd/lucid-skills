@@ -89,8 +89,8 @@ fn print_help() {
          \x20 compile [--domains DIR] [--out DIR]  Compile domains to binary payloads.\n\
          \x20 list    [--domains DIR]              List domains and components.\n\
          \x20 route   [--domains DIR] <task>       Select the domain, principle, and guide.\n\
-         \x20 install --root DIR [--dry-run]       Install domain skills, router, and updater.\n\
-         \x20 update  --root DIR [--dry-run]       Update all installed Lucid skills at once."
+         \x20 install [--root DIR | --auto]         Install domain skills, router, and updater.\n\
+         \x20 update  [--root DIR | --auto]         Update all installed Lucid skills at once."
     );
 }
 
@@ -196,6 +196,34 @@ fn cmd_route(args: &[String]) -> Result<()> {
     Ok(())
 }
 
+fn harness_roots() -> Vec<PathBuf> {
+    let home = std::env::var_os("HOME")
+        .or_else(|| std::env::var_os("USERPROFILE"))
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("."));
+    let mut roots = Vec::new();
+    for name in ["workbuddy", "claude", "codex", "cursor", "gemini"] {
+        let base = home.join(format!(".{name}"));
+        if base.is_dir() {
+            roots.push(base.join("skills"));
+        }
+    }
+    if roots.is_empty() {
+        roots.push(home.join(".lucid").join("skills"));
+    }
+    roots
+}
+
+fn target_roots(parsed: &Args) -> Result<Vec<PathBuf>> {
+    if let Some(root) = parsed.values.get("--root") {
+        return Ok(vec![PathBuf::from(root)]);
+    }
+    if parsed.flags.iter().any(|f| f == "--auto") {
+        return Ok(harness_roots());
+    }
+    Err(Error::Model("install needs --root DIR or --auto".into()))
+}
+
 fn load_and_check(root: &Path) -> Result<Vec<lucid_core::Skill>> {
     let skills = load_all(root)?;
     for skill in &skills {
@@ -213,20 +241,17 @@ fn load_and_check(root: &Path) -> Result<Vec<lucid_core::Skill>> {
 fn cmd_install(args: &[String]) -> Result<()> {
     let parsed = parse_args(args, &["--domains", "--root"])?;
     let root = domains_root(&parsed);
-    let skills_root = parsed
-        .values
-        .get("--root")
-        .map(PathBuf::from)
-        .ok_or_else(|| Error::Model("install needs --root DIR".into()))?;
     let dry_run = parsed.flags.iter().any(|f| f == "--dry-run");
     let skills = load_and_check(&root)?;
-    let written = install::install(&skills, &skills_root, dry_run)?;
-    for path in &written {
-        println!(
-            "{} {}",
-            if dry_run { "would write" } else { "wrote" },
-            path.display()
-        );
+    for skills_root in target_roots(&parsed)? {
+        let written = install::install(&skills, &skills_root, dry_run)?;
+        for path in &written {
+            println!(
+                "{} {}",
+                if dry_run { "would write" } else { "wrote" },
+                path.display()
+            );
+        }
     }
     Ok(())
 }
@@ -234,27 +259,24 @@ fn cmd_install(args: &[String]) -> Result<()> {
 fn cmd_update(args: &[String]) -> Result<()> {
     let parsed = parse_args(args, &["--domains", "--root"])?;
     let root = domains_root(&parsed);
-    let skills_root = parsed
-        .values
-        .get("--root")
-        .map(PathBuf::from)
-        .ok_or_else(|| Error::Model("update needs --root DIR".into()))?;
     let dry_run = parsed.flags.iter().any(|f| f == "--dry-run");
     let skills = load_and_check(&root)?;
-    let report = install::update(&skills, &skills_root, dry_run)?;
-    for path in &report.written {
-        println!(
-            "{} {}",
-            if dry_run { "would write" } else { "wrote" },
-            path.display()
-        );
-    }
-    for path in &report.removed {
-        println!(
-            "{} {}",
-            if dry_run { "would remove" } else { "removed" },
-            path.display()
-        );
+    for skills_root in target_roots(&parsed)? {
+        let report = install::update(&skills, &skills_root, dry_run)?;
+        for path in &report.written {
+            println!(
+                "{} {}",
+                if dry_run { "would write" } else { "wrote" },
+                path.display()
+            );
+        }
+        for path in &report.removed {
+            println!(
+                "{} {}",
+                if dry_run { "would remove" } else { "removed" },
+                path.display()
+            );
+        }
     }
     Ok(())
 }
