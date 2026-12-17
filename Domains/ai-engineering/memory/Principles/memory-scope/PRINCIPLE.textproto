@@ -1,6 +1,6 @@
 id: "memory-scope"
 name: "Memory Scope"
 law: "Memory is partitioned by user, session, and application scope so contexts never bleed."
-why: "Long-term memory persists across sessions, tools, and runs; an unscoped key can leak one user's facts into another's prompt."
+why: "Long-term memory persists across sessions, tools, and runs. An unscoped key can leak one user's facts into another's prompt."
 how: "Namespace memory keys by user and app, pass identity on every operation, and test cross-user isolation."
-deliberate_break: "Memory keys may omit the user; sharing namespaces across sessions or tenants is the defect."
+deliberate_break: "Memory keys may omit the user. Sharing namespaces across sessions or tenants is the defect."

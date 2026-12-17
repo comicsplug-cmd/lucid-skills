@@ -1,6 +1,6 @@
 id: "partitioning--prune-and-drop"
-title: "Partition for pruning and drop as metadata"
-when: "a large table is partitioned but queries scan everything; a default partition grows silently; millions of rows must be removed"
+title: "Partition for pruning and drop as metadata."
+when: "A large table is partitioned but queries scan everything. A default partition grows silently. Millions of rows must be removed."
 steps: "Partition only when the common queries can prune to a few partitions."
 steps: "Write predicates as literal comparisons on the partition key."
 steps: "Watch the default partition for unplanned rows."

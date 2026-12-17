@@ -1,9 +1,9 @@
 id: "media--lcp-and-space"
-title: "LCP first, space reserved, sized"
-when: "the hero image is lazy-loaded; content jumps when images arrive; small screens download desktop-sized images"
+title: "LCP first, space reserved, sized."
+when: "The hero image is lazy-loaded. Content jumps when images arrive. Small screens download desktop-sized images."
 steps: "Identify the largest above-the-fold element and give its image fetchpriority high, never lazy."
 steps: "Set width and height attributes so the browser derives the aspect ratio before bytes arrive."
-steps: "Provide srcset candidates for the slots the image fills."
+steps: "Give srcset candidates for the slots the image fills."
 steps: "Set sizes to the layout's real slot width so the browser picks the right candidate."
 code {
   language: "html"
@@ -11,8 +11,8 @@ code {
 }
 pitfalls: "Lazy hero → the resource LCP measures is deferred by the optimisation itself."
 pitfalls: "Missing width and height → the page moves when the image loads."
-pitfalls: "srcset without sizes → the browser assumes full viewport width and over-fetches."
-pitfalls: "sizes copied from another layout → the wrong candidate is downloaded."
+pitfalls: "Srcset without sizes → the browser assumes full viewport width and over-fetches."
+pitfalls: "Sizes copied from another layout → the wrong candidate is downloaded."
 verify: "The LCP image is eager with fetchpriority high."
 verify: "Every image reserves its space before bytes arrive."
 verify: "Each responsive image has srcset candidates and an accurate sizes slot."

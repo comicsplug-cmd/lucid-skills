@@ -1,6 +1,6 @@
 id: "stable-format-on-stdout"
 name: "Stable Format on Stdout"
 law: "Machine-readable output goes to stdout in a stable, documented format."
-why: "Scripts parse what the tool emits today; a format that drifts with decoration changes breaks callers silently."
+why: "Scripts parse what the tool emits today. A format that drifts with decoration changes breaks callers silently."
 how: "Document the machine format as an interface and version it like one."
-deliberate_break: "A breaking format change is allowed only with a version bump (--json=v2 or a schema field) — never silent drift."
+deliberate_break: "A breaking format change is allowed only with a version bump (--json=v2 or a schema field). Never silent drift."

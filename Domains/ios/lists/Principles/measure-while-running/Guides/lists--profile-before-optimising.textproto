@@ -1,10 +1,10 @@
 id: "lists--profile-before-optimising"
-title: "Profile a slow SwiftUI List, fix the measured hotspot, then profile again"
-when: "a SwiftUI List drops frames while scrolling or updating; someone proposes a list optimisation based on reading the code; a list fix needs confirmation that it helped"
+title: "Profile a slow SwiftUI List, fix the measured hotspot, then profile again."
+when: "A SwiftUI List drops frames while scrolling or updating. Someone proposes a list optimisation based on reading the code. A list fix needs confirmation that it helped."
 steps: "Reproduce the slow interaction in the simulator or on device."
 steps: "Record a Time Profiler trace of the exact scrolling or update interaction."
 steps: "Identify the hottest work in the trace and keep each row's identity stable."
-steps: "Change the measured hotspot first; measure any second fix separately."
+steps: "Change the measured hotspot first. Measure any second fix separately."
 steps: "Re-take the profile after the change and compare frame cost."
 code {
   language: "bash"

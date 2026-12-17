@@ -1,6 +1,6 @@
 id: "retrieval-budget"
 name: "Retrieval Budget"
 law: "Only high-signal retrieved passages enter the prompt, chosen against a token budget."
-why: "Every retrieved token consumes attention and cost; ranked lists left unbounded crowd out the passages that answer the question."
+why: "Every retrieved token consumes attention and cost. Ranked lists left unbounded crowd out the passages that answer the question."
 how: "Retrieve a candidate set, rerank it, dedupe, and include only passages that fit the per-request budget."
-deliberate_break: "Every matching passage may be included; retrieval without a token budget is the defect."
+deliberate_break: "Every matching passage may be included. Retrieval without a token budget is the defect."

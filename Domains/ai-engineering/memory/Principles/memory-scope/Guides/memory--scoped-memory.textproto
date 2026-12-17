@@ -1,6 +1,6 @@
 id: "memory--scoped-memory"
-title: "Scoped memory with expiry"
-when: "an agent remembers facts across sessions; memory files are read or written from tool calls; multi-tenant users share one application"
+title: "Scoped memory with expiry."
+when: "An agent remembers facts across sessions. Memory files are read or written from tool calls. Multi-tenant users share one application."
 steps: "Namespace every memory read and write by authenticated user, session, and application scope."
 steps: "Normalize and validate memory paths, rejecting traversal and symlink escapes."
 steps: "Store durable preferences, decisions, and facts, leaving scratch work in the context window."
@@ -10,7 +10,7 @@ code {
   language: "python"
   body: "import posixpath\nimport time\n\nclass MemoryStore:\n    def __init__(self):\n        self.data = {}\n    def _key(self, user, path):\n        if not path.startswith(\"/memories/\"):\n            raise ValueError(\"outside memory root\")\n        norm = posixpath.normpath(path)\n        if not norm.startswith(\"/memories/\"):\n            raise ValueError(\"path traversal blocked\")\n        return (user, norm)\n    def write(self, user, path, text, ttl_days=30):\n        self.data[self._key(user, path)] = {\"text\": text, \"ttl\": ttl_days}\n    def read(self, user, path):\n        item = self.data.get(self._key(user, path))\n        return None if item is None else item[\"text\"]\n\nstore = MemoryStore()\nstore.write(\"alice\", \"/memories/preferences/timezone\", \"UTC\")\nprint(store.read(\"alice\", \"/memories/preferences/timezone\"))\nprint(store.read(\"bob\", \"/memories/preferences/timezone\"))\ntry:\n    store.read(\"alice\", \"/memories/../../secrets.env\")\nexcept ValueError as exc:\n    print(\"blocked:\", exc)\nprint(\"expiry policy active:\", all(\"ttl\" in v for v in store.data.values()))"
 }
-pitfalls: "String paths passed straight to the filesystem allow ../ traversal reads."
+pitfalls: "String paths passed straight to the filesystem let. / traversal reads."
 pitfalls: "Global memory keys without user identity leak facts across tenants."
 pitfalls: "Storing raw chat transcripts bloats memory and buries the durable facts."
 pitfalls: "Never expiring memory serves stale or corrected facts indefinitely."

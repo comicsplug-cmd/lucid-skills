@@ -1,6 +1,6 @@
 id: "attachment"
 name: "Attachment"
-law: "Hydration attaches to markup; it does not recreate it."
+law: "Hydration attaches to markup. It does not recreate it."
 why: "When the client's first tree differs, the framework discards the server DOM and rebuilds it, producing the flicker and focus loss the user noticed."
 how: "Make the first client render a pure function of the same data the server had."
-deliberate_break: "Intentional client-only rendering may skip hydration entirely; letting the first client render differ from the server markup is the defect."
+deliberate_break: "Intentional client-only rendering may skip hydration entirely. Letting the first client render differ from the server markup is the defect."

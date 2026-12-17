@@ -1,6 +1,6 @@
 id: "weights-budget"
 name: "Weights Budget"
 law: "Model weights fit the client's memory, storage, and download budget before shipping."
-why: "Large weights exhaust device memory, stall downloads, and cost users bandwidth; quantized models must still meet eval thresholds."
+why: "Large weights exhaust device memory, stall downloads, and cost users bandwidth. Quantized models must still meet eval thresholds."
 how: "Measure model size against device memory and download time, quantize where safe, and cache weights locally."
-deliberate_break: "A large model may ship without measuring device memory or download cost; unbudgeted weights are the defect."
+deliberate_break: "A large model may ship without measuring device memory or download cost. Unbudgeted weights are the defect."

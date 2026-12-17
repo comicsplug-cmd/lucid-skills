@@ -1,6 +1,6 @@
 id: "deadline"
 name: "Deadline"
 law: "A request without a timeout is a spinner without an end."
-why: "The UI cannot distinguish slow from gone if the promise never settles. ## Also stated in - Backend — Resilience"
+why: "The UI cannot distinguish slow from gone if the promise never settles. ## Also stated in - Backend. Resilience."
 how: "Bound every request with a timeout and degrade in a stated order."
-deliberate_break: "A request already bounded by the platform or an outer deadline may omit its own timer; an unbounded promise behind a spinner is the defect."
+deliberate_break: "A request already bounded by the platform or an outer deadline may omit its own timer. An unbounded promise behind a spinner is the defect."

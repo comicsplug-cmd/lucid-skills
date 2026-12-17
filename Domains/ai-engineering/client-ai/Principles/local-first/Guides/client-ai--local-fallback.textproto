@@ -1,10 +1,10 @@
 id: "client-ai--local-fallback"
-title: "Local first with fallback"
-when: "an AI feature runs in the browser or on the user's device; a local model must download or load; WebGPU or memory support varies across clients"
+title: "Local first with fallback."
+when: "An AI feature runs in the browser or on the user's device. A local model must download or load. WebGPU or memory support varies across clients."
 steps: "Detect hardware and runtime capability before selecting a local or cloud path."
 steps: "Measure model weights against device memory, storage, and download time, then quantize if needed."
 steps: "Cache weights locally and show downloading, ready, and unavailable states to the user."
-steps: "Provide a defined fallback or degraded mode when capability is missing or loading fails."
+steps: "Give a defined fallback or degraded mode when capability is missing or loading fails."
 steps: "Send only tasks that need a larger model to the server, with user consent for private data."
 code {
   language: "python"

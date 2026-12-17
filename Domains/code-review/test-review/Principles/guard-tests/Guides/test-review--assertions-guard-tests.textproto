@@ -1,6 +1,6 @@
 id: "test-review--assertions-guard-tests"
-title: "Assert on outcomes; guard risky code; avoid snapshot cost"
-when: "tests assert on implementation structure; risky code has no guard tests; snapshot tests break on innocent changes"
+title: "Assert on outcomes. Guard risky code. Avoid snapshot cost."
+when: "Tests assert on implementation structure. Risky code has no guard tests. Snapshot tests break on innocent changes."
 steps: "Assert on observable outcomes that survive a refactor."
 steps: "Write guard tests for risky code."
 steps: "Prefer explicit assertions over snapshots where possible."
@@ -10,7 +10,7 @@ code {
 }
 pitfalls: "Assertions on steps couple the test to a structure that will change."
 pitfalls: "Risky code without guard tests can regress silently."
-pitfalls: "Snapshot tests couple to output structure; they break on innocent changes."
+pitfalls: "Snapshot tests couple to output structure. They break on innocent changes."
 verify: "Test assertions survive refactors."
 verify: "Risky code has guard tests."
 verify: "Snapshot tests are minimised."

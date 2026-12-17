@@ -1,10 +1,10 @@
 id: "state--one-observable-source-of-truth"
-title: "Keep shared state in one @Observable model and one source of truth"
-when: "two views need to show and update the same data; a view shows stale values when data changes; deciding between @State, @Observable and @Environment"
+title: "Keep shared state in one @Observable model and one source of truth."
+when: "Two views need to show and update the same data. A view shows stale values when data changes. Deciding between @State, @Observable and @Environment."
 steps: "Keep view-local value state in @State structs so changes redraw the view."
 steps: "Put state shared by many views in one @Observable class."
 steps: "Create the shared model once with @State or at the app level, then inject it."
-steps: "Let views read and mutate the model; never keep hand-synced copies."
+steps: "Let views read and mutate the model. Never keep hand-synced copies."
 steps: "Derive computed values instead of storing the same fact twice."
 code {
   language: "swift"

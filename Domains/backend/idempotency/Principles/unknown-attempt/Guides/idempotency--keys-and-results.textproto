@@ -1,6 +1,6 @@
 id: "idempotency--keys-and-results"
-title: "One key, one stored result, shared across instances"
-when: "a client retries after a lost response; a key is reused with a different payload; two instances process the same retry"
+title: "One key, one stored result, shared across instances."
+when: "A client retries after a lost response. A key is reused with a different payload. Two instances process the same retry."
 steps: "Make the key the identity of the attempt because the client cannot know whether the first landed."
 steps: "Store keys in storage every instance reaches and claim them atomically."
 steps: "Fingerprint the payload and reject a mismatch as a client bug."

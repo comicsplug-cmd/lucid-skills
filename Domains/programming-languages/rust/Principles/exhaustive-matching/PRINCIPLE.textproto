@@ -1,6 +1,6 @@
 id: "exhaustive-matching"
 name: "Exhaustive Matching"
 law: "Matching on an enum covers every variant, and the compiler proves the coverage."
-why: "A missing case falls through silently in flag-based code; in enum matching the compiler rejects the match until every variant is handled."
+why: "A missing case falls through silently in flag-based code. In enum matching the compiler rejects the match until every variant is handled."
 how: "Match exhaustively and let a new variant break every match site until it is handled."
-deliberate_break: "A _ => arm is a deliberate break for a #[non_exhaustive] or foreign enum you cannot list — handle the unknown case explicitly; inside your own crate, do not."
+deliberate_break: "A _ => arm is a deliberate break for a #[non_exhaustive] or foreign enum you cannot list. Handle the unknown case explicitly. Inside your own crate, do not."

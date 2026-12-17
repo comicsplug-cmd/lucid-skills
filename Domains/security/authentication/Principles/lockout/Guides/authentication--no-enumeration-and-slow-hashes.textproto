@@ -1,6 +1,6 @@
 id: "authentication--no-enumeration-and-slow-hashes"
-title: "Defeat enumeration, throttle attempts, hash slowly"
-when: "a login or reset endpoint is built; a password database might leak; an attacker is trying passwords at scale"
+title: "Defeat enumeration, throttle attempts, hash slowly."
+when: "A login or reset endpoint is built. A password database might leak. An attacker is trying passwords at scale."
 steps: "Return the same message and similar timing whether the account exists or not."
 steps: "Throttle per account and globally so lockout cannot be used as a weapon."
 steps: "Hash passwords with Argon2id or bcrypt and a per-user salt."

@@ -1,6 +1,6 @@
 id: "lost-update"
 name: "Lost Update"
 law: "A lost update is invisible to both writers."
-why: "Each writer's read was correct when it happened; the overwrite only becomes wrong in the interval between the read and the write."
+why: "Each writer's read was correct when it happened. The overwrite only becomes wrong in the interval between the read and the write."
 how: "Put the check in the write itself, comparing the version that was read."
-deliberate_break: "An append-only write with no read-modify-write needs no version check; overwriting a value read earlier without one is the defect."
+deliberate_break: "An append-only write with no read-change-write needs no version check. Overwriting a value read earlier without one is the defect."

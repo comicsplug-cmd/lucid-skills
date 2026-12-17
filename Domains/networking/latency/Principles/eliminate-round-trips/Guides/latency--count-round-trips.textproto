@@ -1,9 +1,9 @@
 id: "latency--count-round-trips"
-title: "Count round trips before optimising anything else"
-when: "a page or API call feels slow at a distance from the server; deciding between more servers and fewer round trips; first byte is slow but server processing time is small"
+title: "Count round trips before optimising anything else."
+when: "A page or API call feels slow at a distance from the server. Deciding between more servers and fewer round trips. First byte is slow but server processing time is small."
 steps: "Measure round-trip time to the host before optimising anything built on top of it."
 steps: "Break the request into DNS, connect, TLS and first-byte timings with curl."
-steps: "Count the required round trips in the exchange; remove those carrying no information."
+steps: "Count the required round trips in the exchange. Remove those carrying no information."
 steps: "Reuse connections and put a cache or CDN close to users to cut RTT."
 steps: "When latency spikes, check loss and retransmission before adding capacity."
 code {

@@ -1,9 +1,9 @@
 id: "diagnosis--isolate-by-phase"
-title: "Time each network phase separately before changing anything"
-when: "a request is slow or fails and the layer is unknown; an incident is being triaged under time pressure; an HTTP client error gives no clue whether DNS, TCP or TLS failed"
+title: "Time each network phase separately before changing anything."
+when: "A request is slow or fails and the layer is unknown. An incident is being triaged under time pressure. An HTTP client error gives no clue whether DNS, TCP or TLS failed."
 steps: "Time resolve, connect, TLS handshake and first response byte as separate phases."
 steps: "Name the failing or slow phase with evidence before touching another phase."
-steps: "Capture the messages at each boundary the request crosses — client, proxy, origin."
+steps: "Capture the messages at each boundary the request crosses. Client, proxy, origin."
 steps: "When latency spikes, read retransmission and loss counters before capacity numbers."
 steps: "Log any simultaneous multi-phase fix made during an incident for later isolation."
 code {

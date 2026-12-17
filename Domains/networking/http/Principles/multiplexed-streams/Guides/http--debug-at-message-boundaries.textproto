@@ -1,10 +1,10 @@
 id: "http--debug-at-message-boundaries"
-title: "Debug HTTP at message boundaries, not mid-stream"
-when: "an HTTP call returns an unexpected status or empty body; a proxy or gateway sits between client and origin; a streaming response is being misread as separate messages"
-steps: "Trace the exchange from the request the client sent outward — the client initiates."
+title: "Debug HTTP at message boundaries, not mid-stream."
+when: "An HTTP call returns an unexpected status or empty body. A proxy or gateway sits between client and origin. A streaming response is being misread as separate messages."
+steps: "Trace the exchange from the request the client sent outward. The client initiates."
 steps: "Print the request line and headers sent, then the status and response headers received."
 steps: "Measure the body against its Content-Length or transfer encoding before parsing it."
-steps: "Expect many streams on one HTTP/2 connection; inspect stream-level errors beside connection-level ones."
+steps: "Expect many streams on one HTTP/2 connection. Inspect stream-level errors beside connection-level ones."
 steps: "Send strictly conforming requests and tolerate unknown response fields."
 code {
   language: "python"
@@ -12,7 +12,7 @@ code {
 }
 pitfalls: "Debugging from the server side for a request that never arrived → the client initiates."
 pitfalls: "Reading a chunked stream as separate messages → one body arrived in pieces."
-pitfalls: "Ignoring intermediaries that terminate and rewrite the message → the middle is where behaviour changes."
+pitfalls: "Ignoring intermediaries that stop and rewrite the message → the middle is where behaviour changes."
 pitfalls: "Treating an HTTP/2 stream reset as a connection failure → inspect both levels."
 verify: "The exact request line and headers sent are logged."
 verify: "The status, response headers and body byte count are recorded together."

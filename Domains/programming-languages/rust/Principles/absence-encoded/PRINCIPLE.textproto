@@ -1,6 +1,6 @@
 id: "absence-encoded"
 name: "Absence Encoded"
 law: "Option encodes something-or-nothing as a type-level case, not a sentinel."
-why: "Nothing is a case the type states; a sentinel value is a case the type hides and every reader must rediscover."
+why: "Nothing is a case the type states. A sentinel value is a case the type hides and every reader must rediscover."
 how: "Return Option for absence and handle nothing in the same match as something."
-deliberate_break: "Option may be broken on purpose when absence is a measurable hot-path sentinel (NonZeroU32, Option<NonNull<T>>) — the type still encodes it; never a magic value."
+deliberate_break: "Option may be broken on purpose when absence is a measurable hot-path sentinel (NonZeroU32, Option<NonNull<T>>). The type still encodes it. Never a magic value."

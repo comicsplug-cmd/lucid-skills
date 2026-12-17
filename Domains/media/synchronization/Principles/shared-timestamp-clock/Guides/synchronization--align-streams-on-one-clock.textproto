@@ -1,6 +1,6 @@
 id: "synchronization--align-streams-on-one-clock"
-title: "Convert every stream to one clock before mixing or joining"
-when: "audio and video drift apart or start offset after muxing; joining two independently produced streams; a player shows frames for the wrong length"
+title: "Convert every stream to one clock before mixing or joining."
+when: "Audio and video drift apart or start offset after muxing. Joining two independently produced streams. A player shows frames for the wrong length."
 steps: "Read each stream's timestamps in microseconds and pick one shared origin."
 steps: "Convert every stream's timestamps to that clock before mixing or joining."
 steps: "Align at every join between independently flowing elements and measure drift there."

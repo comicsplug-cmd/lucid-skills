@@ -1,6 +1,6 @@
 id: "http-caching--keys-and-validators"
-title: "Key caches on every input and revalidate with validators"
-when: "a cache serves the wrong language or encoding; every conditional request downloads the body again; a purge leaves stale entries behind"
+title: "Key caches on every input and revalidate with validators."
+when: "A cache serves the wrong language or encoding. Every conditional request downloads the body again. A purge leaves stale entries behind."
 steps: "Declare every header that changes the representation in Vary and audit the key."
 steps: "Emit a strong ETag and honour If-None-Match with 304 and no body."
 steps: "Mark caller-derived responses private before any shared cache sees them."

@@ -1,6 +1,6 @@
 id: "restricted-parameters"
 name: "Restricted Parameters"
 law: "Generic parameters restricted to implementing types compile only where the behaviour exists."
-why: "Restricting T to PartialOrd makes comparisons compile for i32 and char and fail for types without ordering — the bound is the contract."
+why: "Restricting T to PartialOrd makes comparisons compile for i32 and char and fail for types without ordering. The bound is the contract."
 how: "Restrict generic parameters to the traits the code actually exercises."
-deliberate_break: "Widening a bound (accepting impl Trait instead of a concrete type) is the deliberate move at a library boundary — it trades monomorphization for caller freedom."
+deliberate_break: "Widening a bound (accepting impl Trait instead of a concrete type) is the deliberate move at a library boundary. It trades monomorphization for caller freedom."

@@ -1,6 +1,6 @@
 id: "pipelines--dora-keyed-gated"
-title: "Measure DORA keys; key pipelines to content; gate before deployable"
-when: "a pipeline is judged only by green builds; a pipeline is triggered by branch name; every stage rebuilds on every change"
+title: "Measure DORA keys. Key pipelines to content. Gate before deployable."
+when: "A pipeline is judged only by green builds. A pipeline is triggered by branch name. Every stage rebuilds on every change."
 steps: "Measure lead time, deployment frequency, failure rate and recovery time."
 steps: "Require the release gate to pass before marking an artifact deployable."
 steps: "Key pipelines to content hashes or immutable refs."
@@ -9,7 +9,7 @@ code {
   language: "python"
   body: "dora = {'lead_time_days': 2.5, 'deploys_per_day': 12, 'failure_rate': 0.03, 'recovery_hours': 1}\nprint('DORA:', dora)"
 }
-pitfalls: "Delivery performance is four numbers; a pipeline judged only by green builds measures itself."
+pitfalls: "Delivery performance is four numbers. A pipeline judged only by green builds measures itself."
 pitfalls: "A green build is not deployable unless the artifact has passed the release gate."
 pitfalls: "A pipeline triggered by a branch name can run stale code."
 verify: "All four DORA keys are measured continuously."

@@ -1,6 +1,6 @@
 id: "i18n--locale-messages"
-title: "Locale rules and whole messages"
-when: "times render wrong for travelling readers; plural or currency formatting is hand-branched; translators cannot reorder a sentence"
+title: "Locale rules and whole messages."
+when: "Times render wrong for travelling readers. Plural or currency formatting is hand-branched. Translators cannot reorder a sentence."
 steps: "Store the instant in UTC with the chosen IANA zone and format at the edge."
 steps: "Ask the locale for calendar and week information before drawing a date grid."
 steps: "Use Intl formatters and plural rules instead of hand-built branches."
@@ -11,7 +11,7 @@ code {
 }
 pitfalls: "Bare local datetime stored → ambiguous the moment the reader travels."
 pitfalls: "Assumed Gregorian calendar or Monday week start → Intl faithfully renders the wrong grid."
-pitfalls: "count === 1 branch → languages with more plural categories break."
+pitfalls: "Count === 1 branch → languages with more plural categories break."
 pitfalls: "Concatenated label, count and noun → English word order is frozen into the code."
 verify: "Instants are stored in UTC and formatted with an explicit IANA zone."
 verify: "Calendar and week information come from the locale."

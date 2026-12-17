@@ -1,9 +1,9 @@
 id: "codecs--transcode-or-copy-per-stream"
-title: "Decide transcode, copy or drop for every stream explicitly"
-when: "remuxing or converting a media file with ffmpeg; a conversion silently re-encoded video or dropped subtitles; cutting or normalising only one stream of a file"
+title: "Decide transcode, copy or drop for every stream explicitly."
+when: "Remuxing or converting a media file with ffmpeg. A conversion silently re-encoded video or dropped subtitles. Cutting or normalising only one stream of a file."
 steps: "List every stream and its codec before writing the command."
-steps: "Write the decision per stream: transcode, copy, or drop — never leave it implicit."
-steps: "Use -c copy for streams that need no change; target only the stream type that does."
+steps: "Write the decision per stream: transcode, copy, or drop. Never leave it implicit."
+steps: "Use -c copy for streams that need no change. Target only the stream type that does."
 steps: "Map streams explicitly with -map so nothing is added or dropped by default."
 steps: "Verify the output stream codecs match the decisions you wrote."
 code {

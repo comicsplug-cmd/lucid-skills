@@ -1,6 +1,6 @@
 id: "concurrency-control--version-check"
-title: "Check the version in the write and bound every lock"
-when: "two editors overwrite each other's changes; a crashed worker leaves a lock behind; a connection pool size is chosen by guesswork"
+title: "Check the version in the write and bound every lock."
+when: "Two editors overwrite each other's changes. A crashed worker leaves a lock behind. A connection pool size is chosen by guesswork."
 steps: "Compare the version that was read inside the write itself."
 steps: "Send only changed fields and keep the version check as backstop."
 steps: "Return the current representation with 409 or 412 so the client can merge."

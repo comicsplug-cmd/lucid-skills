@@ -1,6 +1,6 @@
 id: "failed-call-cost"
 name: "Failed-Call Cost"
 law: "Retries and failed calls are counted in cost and capped by a retry budget."
-why: "Retried or tool-looping calls multiply spend; without counting failures, runaway retries appear as unexplained cost."
+why: "Retried or tool-looping calls multiply spend. Without counting failures, runaway retries appear as unexplained cost."
 how: "Cap attempts, use backoff, and record cost and latency for failed and retried calls."
-deliberate_break: "Retries may spend without limit; not counting failed calls and retries in cost is the defect."
+deliberate_break: "Retries may spend without limit. Not counting failed calls and retries in cost is the defect."

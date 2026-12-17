@@ -1,9 +1,9 @@
 id: "pipelines--group-elements-into-bins"
-title: "Group elements that change state together into a bin"
-when: "a pipeline has several elements that always change state together; pipeline state handling has become a list of set_state calls per element; reusing a sub-pipeline in more than one place"
+title: "Group elements that change state together into a bin."
+when: "A pipeline has several elements that always change state together. Pipeline state handling has become a list of set_state calls per element. Reusing a sub-pipeline in more than one place."
 steps: "Identify elements that always change state together and belong to one job."
 steps: "Wrap them in a bin and treat the bin as a single element in the pipeline."
-steps: "Call set_state on the bin; let it propagate to its children."
+steps: "Call set_state on the bin. Let it propagate to its children."
 steps: "Let the bin forward its children's bus messages instead of subscribing to each."
 steps: "Keep a flat pipeline when it has only two or three elements."
 code {
