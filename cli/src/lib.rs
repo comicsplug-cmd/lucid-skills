@@ -22,11 +22,44 @@ fn default_domains() -> PathBuf {
     }
 }
 
-fn flag(args: &[String], name: &str) -> Option<String> {
-    args.iter()
-        .position(|a| a == name)
-        .and_then(|i| args.get(i + 1))
-        .cloned()
+struct Args {
+    values: std::collections::BTreeMap<String, String>,
+    flags: Vec<String>,
+    positionals: Vec<String>,
+}
+
+fn parse_args(args: &[String], value_flags: &[&str]) -> Result<Args> {
+    let mut parsed = Args {
+        values: std::collections::BTreeMap::new(),
+        flags: Vec::new(),
+        positionals: Vec::new(),
+    };
+    let mut i = 0;
+    while i < args.len() {
+        let arg = &args[i];
+        if value_flags.contains(&arg.as_str()) {
+            let value = args
+                .get(i + 1)
+                .ok_or_else(|| Error::Model(format!("{arg} needs a value")))?;
+            parsed.values.insert(arg.clone(), value.clone());
+            i += 2;
+        } else if arg.starts_with("--") {
+            parsed.flags.push(arg.clone());
+            i += 1;
+        } else {
+            parsed.positionals.push(arg.clone());
+            i += 1;
+        }
+    }
+    Ok(parsed)
+}
+
+fn domains_root(parsed: &Args) -> PathBuf {
+    parsed
+        .values
+        .get("--domains")
+        .map(PathBuf::from)
+        .unwrap_or_else(default_domains)
 }
 
 pub fn run(args: &[String]) -> Result<()> {
@@ -38,6 +71,7 @@ pub fn run(args: &[String]) -> Result<()> {
         "list" => cmd_list(rest),
         "route" | "brief" => cmd_route(rest),
         "install" => cmd_install(rest),
+        "update" => cmd_update(rest),
         "help" | "--help" | "-h" => {
             print_help();
             Ok(())
@@ -51,16 +85,18 @@ fn print_help() {
         "lucid — skill router and tooling\n\
          \n\
          Commands:\n\
-         \x20 gate    [--domains DIR]           Validate every domain. Fail closed.\n\
+         \x20 gate    [--domains DIR]              Validate every domain. Fail closed.\n\
          \x20 compile [--domains DIR] [--out DIR]  Compile domains to binary payloads.\n\
-         \x20 list    [--domains DIR]           List domains and components.\n\
-         \x20 route   <task>                    Select the domain, principle, and guide.\n\
-         \x20 install --root DIR [--dry-run]   Install domain skills, router, and updater."
+         \x20 list    [--domains DIR]              List domains and components.\n\
+         \x20 route   [--domains DIR] <task>       Select the domain, principle, and guide.\n\
+         \x20 install --root DIR [--dry-run]       Install domain skills, router, and updater.\n\
+         \x20 update  --root DIR [--dry-run]       Update all installed Lucid skills at once."
     );
 }
 
 fn cmd_gate(args: &[String]) -> Result<()> {
-    let root = flag(args, "--domains").map(PathBuf::from).unwrap_or_else(default_domains);
+    let parsed = parse_args(args, &["--domains"])?;
+    let root = domains_root(&parsed);
     let banned = find_banned_files(&root)?;
     let skills = load_all(&root)?;
     let mut failures = 0usize;
@@ -80,15 +116,22 @@ fn cmd_gate(args: &[String]) -> Result<()> {
         }
     }
     if failures > 0 {
-        return Err(Error::Model(format!("gate failed with {failures} issue(s)")));
+        return Err(Error::Model(format!(
+            "gate failed with {failures} issue(s)"
+        )));
     }
     println!("gate ok: {} domain(s)", skills.len());
     Ok(())
 }
 
 fn cmd_compile(args: &[String]) -> Result<()> {
-    let root = flag(args, "--domains").map(PathBuf::from).unwrap_or_else(default_domains);
-    let out = flag(args, "--out").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("out"));
+    let parsed = parse_args(args, &["--domains", "--out"])?;
+    let root = domains_root(&parsed);
+    let out = parsed
+        .values
+        .get("--out")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("out"));
     let compiled = compile_all(&root)?;
     fs::create_dir_all(&out).map_err(|e| io(&out, e))?;
     let mut skills = Vec::new();
@@ -102,12 +145,17 @@ fn cmd_compile(args: &[String]) -> Result<()> {
     let corpus = encode_corpus(&skills);
     let corpus_path = out.join("corpus.pb");
     fs::write(&corpus_path, &corpus).map_err(|e| io(&corpus_path, e))?;
-    println!("corpus: {} bytes, {} domain(s)", corpus.len(), compiled.len());
+    println!(
+        "corpus: {} bytes, {} domain(s)",
+        corpus.len(),
+        compiled.len()
+    );
     Ok(())
 }
 
 fn cmd_list(args: &[String]) -> Result<()> {
-    let root = flag(args, "--domains").map(PathBuf::from).unwrap_or_else(default_domains);
+    let parsed = parse_args(args, &["--domains"])?;
+    let root = domains_root(&parsed);
     let skills = load_all(&root)?;
     for skill in &skills {
         println!("{} ({} components)", skill.domain, skill.components.len());
@@ -119,13 +167,9 @@ fn cmd_list(args: &[String]) -> Result<()> {
 }
 
 fn cmd_route(args: &[String]) -> Result<()> {
-    let root = flag(args, "--domains").map(PathBuf::from).unwrap_or_else(default_domains);
-    let query = args
-        .iter()
-        .filter(|a| !a.starts_with("--"))
-        .cloned()
-        .collect::<Vec<_>>()
-        .join(" ");
+    let parsed = parse_args(args, &["--domains"])?;
+    let root = domains_root(&parsed);
+    let query = parsed.positionals.join(" ");
     if query.trim().is_empty() {
         return Err(Error::Model("route needs a task text".into()));
     }
@@ -152,25 +196,65 @@ fn cmd_route(args: &[String]) -> Result<()> {
     Ok(())
 }
 
-fn cmd_install(args: &[String]) -> Result<()> {
-    let root = flag(args, "--domains").map(PathBuf::from).unwrap_or_else(default_domains);
-    let skills_root = flag(args, "--root")
-        .map(PathBuf::from)
-        .ok_or_else(|| Error::Model("install needs --root DIR".into()))?;
-    let dry_run = args.iter().any(|a| a == "--dry-run");
-    let skills = load_all(&root)?;
+fn load_and_check(root: &Path) -> Result<Vec<lucid_core::Skill>> {
+    let skills = load_all(root)?;
     for skill in &skills {
         let issues = validate(skill);
         if !issues.is_empty() {
             return Err(Error::Model(format!(
-                "domain {} fails the gate; fix it before install",
+                "domain {} fails the gate; fix it first",
                 skill.domain
             )));
         }
     }
+    Ok(skills)
+}
+
+fn cmd_install(args: &[String]) -> Result<()> {
+    let parsed = parse_args(args, &["--domains", "--root"])?;
+    let root = domains_root(&parsed);
+    let skills_root = parsed
+        .values
+        .get("--root")
+        .map(PathBuf::from)
+        .ok_or_else(|| Error::Model("install needs --root DIR".into()))?;
+    let dry_run = parsed.flags.iter().any(|f| f == "--dry-run");
+    let skills = load_and_check(&root)?;
     let written = install::install(&skills, &skills_root, dry_run)?;
     for path in &written {
-        println!("{} {}", if dry_run { "would write" } else { "wrote" }, path.display());
+        println!(
+            "{} {}",
+            if dry_run { "would write" } else { "wrote" },
+            path.display()
+        );
+    }
+    Ok(())
+}
+
+fn cmd_update(args: &[String]) -> Result<()> {
+    let parsed = parse_args(args, &["--domains", "--root"])?;
+    let root = domains_root(&parsed);
+    let skills_root = parsed
+        .values
+        .get("--root")
+        .map(PathBuf::from)
+        .ok_or_else(|| Error::Model("update needs --root DIR".into()))?;
+    let dry_run = parsed.flags.iter().any(|f| f == "--dry-run");
+    let skills = load_and_check(&root)?;
+    let report = install::update(&skills, &skills_root, dry_run)?;
+    for path in &report.written {
+        println!(
+            "{} {}",
+            if dry_run { "would write" } else { "wrote" },
+            path.display()
+        );
+    }
+    for path in &report.removed {
+        println!(
+            "{} {}",
+            if dry_run { "would remove" } else { "removed" },
+            path.display()
+        );
     }
     Ok(())
 }

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  rust:
+    runs-on: docker
+    container:
+      image: rust:1.85-bookworm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Format
+        run: cargo fmt --check
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --release
+      - name: Build
+        run: cargo build --release
+      - name: Gate
+        run: ./target/release/lucid gate --domains Domains
+      - name: Compile
+        run: ./target/release/lucid compile --domains Domains --out out
+      - name: Compile determinism
+        run: |
+          ./target/release/lucid compile --domains Domains --out out2
+          diff -r out out2
+      - name: Banned formats
+        run: |
+          if find . -path ./.git -prune -o -path ./target -prune -o -path ./out -prune -o -path ./out2 -prune -o -type f \( -name '*.py' -o -name '*.json' -o -name '*.jsonl' -o -name '*.c' -o -name '*.h' -o -name '*.cpp' \) -print | grep -q .; then
+            echo "banned file type found"
+            exit 1
+          fi
+      - name: No C dependencies
+        run: |
+          if cargo tree | grep -q -- '-sys'; then
+            echo "*-sys crate found"
+            exit 1
+          fi

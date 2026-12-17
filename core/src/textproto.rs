@@ -231,9 +231,7 @@ impl Parser {
                 }
                 Ok(Value::Str(s))
             }
-            Some(c) if c.is_ascii_alphabetic() || c == '_' => {
-                Ok(Value::Ident(self.parse_ident()?))
-            }
+            Some(c) if c.is_ascii_alphabetic() || c == '_' => Ok(Value::Ident(self.parse_ident()?)),
             Some(c) => self.err(format!("unexpected character '{c}' in value")),
             None => self.err("missing value"),
         }

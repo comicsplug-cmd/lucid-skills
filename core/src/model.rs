@@ -127,14 +127,7 @@ impl Principle {
             standards: Vec::new(),
             practitioner_notes: Vec::new(),
         };
-        r.check_unknown(&[
-            "id",
-            "name",
-            "law",
-            "why",
-            "how",
-            "deliberate_break",
-        ])?;
+        r.check_unknown(&["id", "name", "law", "why", "how", "deliberate_break"])?;
         require_ident(&principle.id, "principle id")?;
         Ok(principle)
     }
@@ -164,14 +157,7 @@ impl Guide {
             sources: r.take_repeated_string("sources")?,
         };
         r.check_unknown(&[
-            "id",
-            "title",
-            "when",
-            "steps",
-            "code",
-            "pitfalls",
-            "verify",
-            "sources",
+            "id", "title", "when", "steps", "code", "pitfalls", "verify", "sources",
         ])?;
         require_ident(&guide.id, "guide id")?;
         Ok(guide)

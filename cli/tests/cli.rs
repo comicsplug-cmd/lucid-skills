@@ -1,4 +1,4 @@
-use lucid::install::{install, ROUTER_SKILL, UPDATER_SKILL};
+use lucid::install::{install, update, ROUTER_SKILL, UPDATER_SKILL};
 use lucid::router::{best_domain, route};
 use lucid_core::store::load_all;
 use std::fs;
@@ -53,13 +53,61 @@ fn install_writes_domain_skill_router_and_single_updater() {
         .iter()
         .filter(|n| n.to_ascii_lowercase().contains("updater"))
         .count();
-    assert_eq!(updaters, 1, "only one updater skill is allowed: {entries:?}");
+    assert_eq!(
+        updaters, 1,
+        "only one updater skill is allowed: {entries:?}"
+    );
     let domain_skill = fs::read_to_string(root.join("cli").join("SKILL.md")).unwrap();
     assert!(domain_skill.contains("name: cli"));
     assert!(domain_skill.contains("Never Prompt in Scripts"));
     let updater = fs::read_to_string(root.join(UPDATER_SKILL).join("SKILL.md")).unwrap();
     assert!(updater.contains("all installed Lucid skills at one time"));
     assert_eq!(written.len(), 4);
+    fs::remove_dir_all(&root).unwrap();
+}
+
+#[test]
+fn update_replaces_owned_skills_and_keeps_foreign_skills() {
+    let skills = load_all(&fixture_domains()).unwrap();
+    let root = temp_root("update");
+    install(&skills, &root, false).unwrap();
+    // Stale owned skill from an older install.
+    let stale = root.join("old-domain");
+    fs::create_dir_all(&stale).unwrap();
+    fs::write(
+        stale.join("SKILL.md"),
+        "---\nname: old-domain\nlucid: domain\n---\n",
+    )
+    .unwrap();
+    // Foreign skill must stay.
+    let foreign = root.join("foreign-skill");
+    fs::create_dir_all(&foreign).unwrap();
+    fs::write(foreign.join("SKILL.md"), "---\nname: foreign-skill\n---\n").unwrap();
+
+    let report = update(&skills, &root, false).unwrap();
+    assert!(!stale.exists());
+    assert!(foreign.is_dir());
+    assert_eq!(report.removed.len(), 1);
+    assert!(root.join("cli").join("skill.pb").is_file());
+    assert!(root.join(UPDATER_SKILL).join("SKILL.md").is_file());
+    fs::remove_dir_all(&root).unwrap();
+}
+
+#[test]
+fn update_dry_run_removes_nothing() {
+    let skills = load_all(&fixture_domains()).unwrap();
+    let root = temp_root("update-dry");
+    install(&skills, &root, false).unwrap();
+    let stale = root.join("old-domain");
+    fs::create_dir_all(&stale).unwrap();
+    fs::write(
+        stale.join("SKILL.md"),
+        "---\nname: old-domain\nlucid: domain\n---\n",
+    )
+    .unwrap();
+    let report = update(&skills, &root, true).unwrap();
+    assert!(stale.is_dir());
+    assert_eq!(report.removed.len(), 1);
     fs::remove_dir_all(&root).unwrap();
 }
 

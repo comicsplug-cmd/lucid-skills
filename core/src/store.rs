@@ -55,16 +55,53 @@ fn parse_file<T>(path: &Path, parse: impl Fn(&str) -> Result<T>) -> Result<T> {
     parse(&text).map_err(|e| Error::Model(format!("{}: {e}", path.display())))
 }
 
+fn folder_name(dir: &Path) -> String {
+    dir.file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or("")
+        .to_string()
+}
+
+fn check_folder(dir: &Path, id: &str) -> Result<()> {
+    let name = folder_name(dir);
+    if name != id {
+        return Err(Error::Model(format!(
+            "{}: folder name '{name}' does not match id '{id}'",
+            dir.display()
+        )));
+    }
+    Ok(())
+}
+
 pub fn load_source_file(path: &Path) -> Result<Source> {
-    parse_file(path, Source::from_textproto)
+    let source = parse_file(path, Source::from_textproto)?;
+    let stem = path.file_stem().and_then(|s| s.to_str()).unwrap_or("");
+    if stem != source.id {
+        return Err(Error::Model(format!(
+            "{}: file name '{stem}' does not match source id '{}'",
+            path.display(),
+            source.id
+        )));
+    }
+    Ok(source)
 }
 
 pub fn load_guide_file(path: &Path) -> Result<Guide> {
-    parse_file(path, Guide::from_textproto)
+    let guide = parse_file(path, Guide::from_textproto)?;
+    let stem = path.file_stem().and_then(|s| s.to_str()).unwrap_or("");
+    if stem != guide.id {
+        return Err(Error::Model(format!(
+            "{}: file name '{stem}' does not match guide id '{}'",
+            path.display(),
+            guide.id
+        )));
+    }
+    Ok(guide)
 }
 
 pub fn load_principle_dir(dir: &Path) -> Result<Principle> {
     let mut principle = parse_file(&dir.join("PRINCIPLE.textproto"), Principle::from_textproto)?;
+    check_folder(dir, &principle.id)?;
 
     for path in sorted_files(&dir.join("Guides"), "textproto")? {
         principle.guides.push(load_guide_file(&path)?);
@@ -73,24 +110,25 @@ pub fn load_principle_dir(dir: &Path) -> Result<Principle> {
         principle.standards.push(load_source_file(&path)?);
     }
     for path in sorted_files(&dir.join("Practitioner-Notes"), "textproto")? {
-        principle
-            .practitioner_notes
-            .push(load_source_file(&path)?);
+        principle.practitioner_notes.push(load_source_file(&path)?);
     }
     Ok(principle)
 }
 
 pub fn load_component_dir(dir: &Path) -> Result<Component> {
-    let mut component =
-        parse_file(&dir.join("COMPONENT.textproto"), Component::from_textproto)?;
+    let mut component = parse_file(&dir.join("COMPONENT.textproto"), Component::from_textproto)?;
+    check_folder(dir, &component.id)?;
     for principle_dir in sorted_dirs(&dir.join("Principles"))? {
-        component.principles.push(load_principle_dir(&principle_dir)?);
+        component
+            .principles
+            .push(load_principle_dir(&principle_dir)?);
     }
     Ok(component)
 }
 
 pub fn load_domain(dir: &Path) -> Result<Skill> {
     let mut skill = parse_file(&dir.join("SKILL.textproto"), Skill::from_textproto)?;
+    check_folder(dir, &skill.domain)?;
     for component_dir in sorted_dirs(dir)? {
         if component_dir
             .file_name()

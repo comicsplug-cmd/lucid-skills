@@ -25,13 +25,19 @@ fn valid_ident(value: &str) -> bool {
 
 fn check_source(path: &str, s: &Source, issues: &mut Vec<Issue>) {
     if !valid_ident(&s.id) {
-        issues.push(Issue::new(path, format!("source id '{}' is not valid", s.id)));
+        issues.push(Issue::new(
+            path,
+            format!("source id '{}' is not valid", s.id),
+        ));
     }
     if s.title.trim().is_empty() {
         issues.push(Issue::new(path, format!("source '{}' has no title", s.id)));
     }
     if s.locator.trim().is_empty() {
-        issues.push(Issue::new(path, format!("source '{}' has no locator", s.id)));
+        issues.push(Issue::new(
+            path,
+            format!("source '{}' has no locator", s.id),
+        ));
     }
     if s.quote.trim().is_empty() {
         issues.push(Issue::new(path, format!("source '{}' has no quote", s.id)));
@@ -106,7 +112,11 @@ pub fn validate(skill: &Skill) -> Vec<Issue> {
             }
 
             let mut source_ids = BTreeSet::new();
-            for s in principle.standards.iter().chain(principle.practitioner_notes.iter()) {
+            for s in principle
+                .standards
+                .iter()
+                .chain(principle.practitioner_notes.iter())
+            {
                 check_source(&ppath, s, &mut issues);
                 if !source_ids.insert(s.id.as_str()) {
                     issues.push(Issue::new(
