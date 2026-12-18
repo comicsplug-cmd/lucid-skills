@@ -1,0 +1,15 @@
+id: "setting--measure-before-setting"
+title: "Measure the stone before you build the setting"
+when: "The stone rocks in the bezel after closing."
+steps: "Measure the stone in two axes"
+steps: "Cut the seat"
+steps: "Test the fit before closing"
+code {
+  language: "rust"
+  body: "pub fn fits(seat: f32, stone: f32) -> bool { (seat - stone).abs() < 0.05 }"
+}
+pitfalls: "The stone falls out of the ring"
+pitfalls: "The bezel gaps on one side"
+verify: "The seat matches the stone"
+verify: "The fit is tested before closing"
+sources: "example-jewelry"

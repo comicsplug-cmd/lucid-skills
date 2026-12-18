@@ -1,0 +1,15 @@
+id: "pattern--keep-one-dye-lot"
+title: "Keep one dye lot for each order"
+when: "One curtain is lighter than the other three."
+steps: "Record the dye lot"
+steps: "Order enough for the job"
+steps: "Check the lot on arrival"
+code {
+  language: "rust"
+  body: "pub fn same_lot(a: &str, b: &str) -> bool { a == b }"
+}
+pitfalls: "The two curtains show a line of colour"
+pitfalls: "No one knows the lot number"
+verify: "Each order has one dye lot"
+verify: "The lot number is recorded"
+sources: "example-textile"

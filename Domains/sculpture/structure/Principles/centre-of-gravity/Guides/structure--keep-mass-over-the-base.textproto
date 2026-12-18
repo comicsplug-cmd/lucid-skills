@@ -1,0 +1,15 @@
+id: "structure--keep-mass-over-the-base"
+title: "Keep the centre of gravity over the base"
+when: "The work tips forward on its base."
+steps: "Find the centre of gravity"
+steps: "Move it over the base"
+steps: "Widen the base if needed"
+code {
+  language: "rust"
+  body: "pub fn stable(centre: f32, base: f32) -> bool { centre >= 0.0 && centre <= base }"
+}
+pitfalls: "The work tips forward"
+pitfalls: "The base is too narrow"
+verify: "The centre sits over the base"
+verify: "The work stands with no prop"
+sources: "example-sculpture"

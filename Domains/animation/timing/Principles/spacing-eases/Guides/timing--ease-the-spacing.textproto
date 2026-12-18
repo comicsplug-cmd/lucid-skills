@@ -1,0 +1,15 @@
+id: "timing--ease-the-spacing"
+title: "Space frames close at the ends of a move"
+when: "The ball moves at one speed like a lift."
+steps: "Set the key poses"
+steps: "Space frames close at the ends"
+steps: "Space frames far in the middle"
+code {
+  language: "rust"
+  body: "pub fn ease(t: f32) -> f32 { t * t * (3.0 - 2.0 * t) }"
+}
+pitfalls: "The ball moves like a robot"
+pitfalls: "The move starts with a jerk"
+verify: "The move eases at both ends"
+verify: "The spacing curve is smooth"
+sources: "example-animation"

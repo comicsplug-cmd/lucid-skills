@@ -1,0 +1,15 @@
+id: "society--match-travel-time-to-geography"
+title: "Make travel time match geography and technology"
+when: "A rider reaches the capital in one hour across a mountain."
+steps: "Measure the distance"
+steps: "Set the speed"
+steps: "Compute the time"
+code {
+  language: "rust"
+  body: "pub fn time_hours(km: f32, speed: f32) -> f32 { km / speed }"
+}
+pitfalls: "The message arrives before it is sent"
+pitfalls: "The army teleports across the map"
+verify: "Each journey has a travel time"
+verify: "The plot clock matches the map"
+sources: "example-worldbuilding"

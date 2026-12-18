@@ -1,0 +1,15 @@
+id: "provenance--separate-evidence-and-attribution"
+title: "Separate the evidence from the attribution"
+when: "The label says the master painted it with no evidence."
+steps: "Write the evidence"
+steps: "Write the attribution"
+steps: "State the doubt"
+code {
+  language: "rust"
+  body: "pub fn attributed(evidence: &str, doubt: &str) -> bool { !evidence.is_empty() && !doubt.is_empty() }"
+}
+pitfalls: "The label states an attribution as fact"
+pitfalls: "No evidence is cited"
+verify: "The evidence is listed first"
+verify: "The doubt is stated"
+sources: "example-art-history"

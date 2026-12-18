@@ -1,0 +1,15 @@
+id: "raster--match-brush-to-form"
+title: "Match the brush to the form and the surface"
+when: "A hard metal edge looks soft and flat."
+steps: "Name the edge"
+steps: "Pick the brush for it"
+steps: "Test on a sample layer"
+code {
+  language: "rust"
+  body: "pub fn brush_hard(edge: &str) -> bool { edge == \"hard\" }"
+}
+pitfalls: "The metal edge looks like cotton"
+pitfalls: "The form has no edge"
+verify: "The brush matches the edge"
+verify: "The test layer shows the form"
+sources: "example-digital-art"

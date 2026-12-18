@@ -1,0 +1,15 @@
+id: "assessment--record-before-treatment"
+title: "Write the condition report before treatment"
+when: "No one can tell what the treatment changed."
+steps: "Photograph the work"
+steps: "Write the condition"
+steps: "Date the record"
+code {
+  language: "rust"
+  body: "pub fn has_record(before: bool, dated: bool) -> bool { before && dated }"
+}
+pitfalls: "The crack has no before photo"
+pitfalls: "The treatment changes the surface with no record"
+verify: "A dated condition report exists"
+verify: "The before state is photographed"
+sources: "example-art-conservation"

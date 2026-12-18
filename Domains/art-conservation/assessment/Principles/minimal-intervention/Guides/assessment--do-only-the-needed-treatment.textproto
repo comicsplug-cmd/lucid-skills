@@ -1,0 +1,15 @@
+id: "assessment--do-only-the-needed-treatment"
+title: "Do only the treatment that the condition needs"
+when: "The restorer cleans more than the stain area."
+steps: "Name the fault"
+steps: "Name the smallest treatment"
+steps: "Stop when stable"
+code {
+  language: "rust"
+  body: "pub fn minimal(area_treated: f32, area_fault: f32) -> bool { area_treated <= area_fault * 1.2 }"
+}
+pitfalls: "The whole surface is cleaned for one stain"
+pitfalls: "Original material is lost"
+verify: "The treatment matches the fault"
+verify: "No stable area is treated"
+sources: "example-art-conservation"

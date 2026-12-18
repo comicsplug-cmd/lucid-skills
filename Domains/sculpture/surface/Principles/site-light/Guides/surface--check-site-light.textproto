@@ -1,0 +1,15 @@
+id: "surface--check-site-light"
+title: "Check the finish in the site light"
+when: "The surface glares in the sun on site."
+steps: "Take a sample to the site"
+steps: "Check the site light"
+steps: "Change the finish if needed"
+code {
+  language: "rust"
+  body: "pub fn glare_ok(reflect: f32, limit: f32) -> bool { reflect <= limit }"
+}
+pitfalls: "The surface glares in the sun"
+pitfalls: "The colour changes on site"
+verify: "The finish is checked on site"
+verify: "The glare stays under the limit"
+sources: "example-sculpture"

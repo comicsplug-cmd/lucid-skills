@@ -1,0 +1,15 @@
+id: "clay--keep-the-wall-even"
+title: "Keep the wall thickness even across the form"
+when: "The rim cracks away from the thick base."
+steps: "Measure the wall"
+steps: "Thin the thick area"
+steps: "Check base and rim"
+code {
+  language: "rust"
+  body: "pub fn even(min: f32, max: f32) -> bool { max - min < 0.3 }"
+}
+pitfalls: "The rim cracks in drying"
+pitfalls: "The form warps in the kiln"
+verify: "The wall is even across the form"
+verify: "The base thickness has a reason"
+sources: "example-ceramics"

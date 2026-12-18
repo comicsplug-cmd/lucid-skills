@@ -1,0 +1,15 @@
+id: "rights--write-the-credit-clause"
+title: "Write the credit line and its placement"
+when: "The author name is missing from the poster."
+steps: "Write the credit text"
+steps: "Write placement and size"
+steps: "Put both in the contract"
+code {
+  language: "rust"
+  body: "pub fn credit_set(text: &str, place: &str) -> bool { !text.is_empty() && !place.is_empty() }"
+}
+pitfalls: "The poster has no author name"
+pitfalls: "The credit is in the end crawl only"
+verify: "The contract states the credit"
+verify: "The placement is defined"
+sources: "example-adaptation"

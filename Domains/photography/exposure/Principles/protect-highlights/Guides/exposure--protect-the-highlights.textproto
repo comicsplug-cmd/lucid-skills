@@ -1,0 +1,15 @@
+id: "exposure--protect-the-highlights"
+title: "Protect the important highlights"
+when: "The face highlight is pure white with no detail."
+steps: "Find the highlight"
+steps: "Set the exposure below clipping"
+steps: "Check the histogram"
+code {
+  language: "rust"
+  body: "pub fn highlight_ok(value: u32) -> bool { value < 255 }"
+}
+pitfalls: "The forehead is pure white"
+pitfalls: "The highlight cannot be recovered"
+verify: "The highlight keeps detail"
+verify: "The histogram shows no clip"
+sources: "example-photography"

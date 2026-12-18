@@ -1,0 +1,15 @@
+id: "revision--cut-for-a-named-cause"
+title: "Cut a line only for a named cause"
+when: "A good line is cut because the editor was tired."
+steps: "Name the cause"
+steps: "Cut the line"
+steps: "Check the scene still works"
+code {
+  language: "rust"
+  body: "pub fn has_cause(cause: &str) -> bool { !cause.is_empty() }"
+}
+pitfalls: "The cut removes a needed clue"
+pitfalls: "The scene loses its turn"
+verify: "Each cut has a named cause"
+verify: "The scene works after the cut"
+sources: "example-creative-writing"

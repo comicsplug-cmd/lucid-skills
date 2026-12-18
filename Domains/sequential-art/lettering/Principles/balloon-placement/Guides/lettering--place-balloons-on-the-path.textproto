@@ -1,0 +1,15 @@
+id: "lettering--place-balloons-on-the-path"
+title: "Place each balloon on the reading path"
+when: "The balloon pulls the eye to the next panel first."
+steps: "Place the balloon near the speaker"
+steps: "Keep the tail clear"
+steps: "Check the reading path"
+code {
+  language: "rust"
+  body: "pub fn on_path(balloon: f32, panel: f32) -> bool { balloon >= panel }"
+}
+pitfalls: "The eye jumps to the last panel"
+pitfalls: "The speaker is unclear"
+verify: "Each balloon sits on the path"
+verify: "Each tail points to the speaker"
+sources: "example-sequential-art"

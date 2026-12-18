@@ -1,0 +1,15 @@
+id: "submission--one-market-at-a-time"
+title: "Send one work to one market at a time"
+when: "The agent learns that the story went to five markets at once."
+steps: "Check the market rule"
+steps: "Send to one market"
+steps: "Wait for the reply"
+code {
+  language: "rust"
+  body: "pub fn one(active: u32) -> bool { active <= 1 }"
+}
+pitfalls: "Two agents ask for the full text"
+pitfalls: "The market blacklists the author"
+verify: "One market holds the work"
+verify: "The reply arrives before the next send"
+sources: "example-publishing"

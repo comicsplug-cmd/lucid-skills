@@ -1,0 +1,15 @@
+id: "vector--use-the-fewest-nodes"
+title: "Use the fewest nodes that hold the curve"
+when: "The curve has ten nodes for one arc."
+steps: "Find nodes that do not change the curve"
+steps: "Remove them"
+steps: "Check the shape"
+code {
+  language: "rust"
+  body: "pub fn nodes_ok(nodes: u32, limit: u32) -> bool { nodes <= limit }"
+}
+pitfalls: "The curve is hard to edit"
+pitfalls: "The render slows on one shape"
+verify: "Each curve has the fewest nodes"
+verify: "The shape stays the same"
+sources: "example-digital-art"

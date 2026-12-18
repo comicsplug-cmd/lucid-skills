@@ -1,0 +1,15 @@
+id: "interpretation--write-labels-for-one-work"
+title: "Write each label about one work and one idea"
+when: "Every label repeats the exhibition theme."
+steps: "Name the work"
+steps: "Name one idea"
+steps: "Write the label for that pair"
+code {
+  language: "rust"
+  body: "pub fn one_work(work: &str, idea: &str) -> bool { !work.is_empty() && !idea.is_empty() }"
+}
+pitfalls: "The label repeats the theme"
+pitfalls: "The visitor learns nothing about the work"
+verify: "Each label names its work"
+verify: "Each label carries one idea"
+sources: "example-curation"

@@ -1,0 +1,15 @@
+id: "treatment--document-each-step"
+title: "Record each material and step of the treatment"
+when: "A later conservator cannot tell what was applied."
+steps: "Write each material and dose"
+steps: "Photograph each stage"
+steps: "Store the record with the work"
+code {
+  language: "rust"
+  body: "pub fn documented(steps: u32, recorded: u32) -> bool { steps == recorded }"
+}
+pitfalls: "The solvent is unknown"
+pitfalls: "The record has no photo"
+verify: "Each step has a record"
+verify: "Each material has a dose"
+sources: "example-art-conservation"

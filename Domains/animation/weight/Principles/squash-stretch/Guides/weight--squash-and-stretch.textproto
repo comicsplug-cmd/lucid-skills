@@ -1,0 +1,15 @@
+id: "weight--squash-and-stretch"
+title: "Use squash and stretch to show force"
+when: "The ball hits the floor and stays round."
+steps: "Squash on impact"
+steps: "Stretch on the fast move"
+steps: "Keep volume the same"
+code {
+  language: "rust"
+  body: "pub fn volume(w: f32, h: f32) -> f32 { w * h }"
+}
+pitfalls: "The ball looks like a stone"
+pitfalls: "The impact has no force"
+verify: "The form deforms on impact"
+verify: "The volume stays constant"
+sources: "example-animation"

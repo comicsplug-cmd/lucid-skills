@@ -1,0 +1,15 @@
+id: "surface--match-ground-to-paint"
+title: "Match the ground texture to the paint"
+when: "A fine line breaks on a rough ground."
+steps: "Check the ground tooth"
+steps: "Match the brush size"
+steps: "Match the paint thickness"
+code {
+  language: "rust"
+  body: "pub fn tooth_ok(tooth: f32, brush: f32) -> bool { tooth <= brush }"
+}
+pitfalls: "The line breaks on the texture"
+pitfalls: "The paint sinks into the ground"
+verify: "The brush fits the ground"
+verify: "The paint holds the mark"
+sources: "example-painting"

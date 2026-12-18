@@ -1,0 +1,15 @@
+id: "line--break-the-lost-edge"
+title: "Break the line at a turning form"
+when: "A hard outline circles the whole form."
+steps: "Find the edge in shadow"
+steps: "Break the line there"
+steps: "Let the value show the form"
+code {
+  language: "rust"
+  body: "pub fn keep_edge(light: f32, threshold: f32) -> bool { light >= threshold }"
+}
+pitfalls: "The outline is hard on every edge"
+pitfalls: "The form looks cut out"
+verify: "Shadow edges are broken"
+verify: "Light edges stay clear"
+sources: "example-drawing"

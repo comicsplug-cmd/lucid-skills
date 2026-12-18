@@ -1,0 +1,15 @@
+id: "pattern--match-the-repeat"
+title: "Match the pattern repeat at each seam"
+when: "The stripe breaks at the curtain seam."
+steps: "Measure the repeat"
+steps: "Match at the seam"
+steps: "Cut after the match"
+code {
+  language: "rust"
+  body: "pub fn matched(a: f32, b: f32, repeat: f32) -> bool { ((a - b) % repeat).abs() < 0.1 }"
+}
+pitfalls: "The stripe jumps at the seam"
+pitfalls: "The join shows from across the room"
+verify: "Each seam matches the repeat"
+verify: "The pattern line stays continuous"
+sources: "example-textile"

@@ -1,0 +1,15 @@
+id: "narrative--set-the-reading-path"
+title: "Set the reading path through the image"
+when: "The eye enters at an empty corner and leaves."
+steps: "Place contrast at the entry"
+steps: "Lead the eye to the subject"
+steps: "Check from a distance"
+code {
+  language: "rust"
+  body: "pub fn entry_contrast(entry: f32, others: f32) -> bool { entry >= others }"
+}
+pitfalls: "The eye enters at the border"
+pitfalls: "The subject is the last thing the eye finds"
+verify: "The eye enters at the entry point"
+verify: "The path ends at the subject"
+sources: "example-illustration"

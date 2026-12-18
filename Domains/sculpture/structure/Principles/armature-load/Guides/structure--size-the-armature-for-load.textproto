@@ -1,0 +1,15 @@
+id: "structure--size-the-armature-for-load"
+title: "Size the armature for the wet load"
+when: "The armature bends as the clay dries."
+steps: "Compute the wet weight"
+steps: "Size the armature"
+steps: "Test the flex"
+code {
+  language: "rust"
+  body: "pub fn load_ok(capacity: f32, load: f32) -> bool { capacity >= load }"
+}
+pitfalls: "The armature bends under the clay"
+pitfalls: "The base cracks under the weight"
+verify: "The armature holds the wet load"
+verify: "The flex test passes"
+sources: "example-sculpture"

@@ -1,0 +1,15 @@
+id: "structure--place-landmarks-before-muscle"
+title: "Place the bony landmarks before the muscle"
+when: "The shoulder and elbow sit at guessed positions."
+steps: "Mark the joints and bony points"
+steps: "Connect them with the skeleton"
+steps: "Add muscle after"
+code {
+  language: "rust"
+  body: "pub fn joint_ok(x: f32, y: f32) -> bool { x >= 0.0 && y >= 0.0 }"
+}
+pitfalls: "The elbow bends at the wrong point"
+pitfalls: "The shoulder has no joint"
+verify: "Each joint has a landmark"
+verify: "The skeleton sits under the muscle"
+sources: "example-figure-anatomy"

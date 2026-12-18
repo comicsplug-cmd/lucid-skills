@@ -1,0 +1,15 @@
+id: "heat--heat-the-glass-evenly"
+title: "Heat the glass evenly before you shape it"
+when: "The rod cracks at a cold point in the flame."
+steps: "Move the glass through the flame"
+steps: "Check the glow"
+steps: "Shape after heat is even"
+code {
+  language: "rust"
+  body: "pub fn glow_even(min: f32, max: f32) -> bool { max - min < 50.0 }"
+}
+pitfalls: "The rod cracks in the flame"
+pitfalls: "The gather slumps on one side"
+verify: "The glass heats evenly"
+verify: "The glow shows no cold spot"
+sources: "example-glass"

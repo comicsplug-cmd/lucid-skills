@@ -1,0 +1,15 @@
+id: "value--place-the-core-shadow"
+title: "Put the darkest value at the turn of the form"
+when: "The darkest line sits on the outer outline."
+steps: "Find the turn of the form"
+steps: "Put the dark value there"
+steps: "Keep reflected light lighter"
+code {
+  language: "rust"
+  body: "pub fn darkest_at_turn(turn: f32, outline: f32) -> bool { turn < outline }"
+}
+pitfalls: "The outline is the darkest mark"
+pitfalls: "The form has no turn in light"
+verify: "The darkest value sits at the turn"
+verify: "Reflected light stays lighter"
+sources: "example-drawing"

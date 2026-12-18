@@ -1,0 +1,15 @@
+id: "firing--ramp-slowly-first"
+title: "Heat slowly through the first part of the firing"
+when: "The work explodes before the kiln glows."
+steps: "Set a slow first ramp"
+steps: "Hold at the water point"
+steps: "Raise heat after"
+code {
+  language: "rust"
+  body: "pub fn ramp_ok(rate: f32, limit: f32) -> bool { rate <= limit }"
+}
+pitfalls: "The piece cracks in the first hour"
+pitfalls: "The kiln heats too fast for the wall"
+verify: "The first ramp is slow"
+verify: "The water hold is set"
+sources: "example-ceramics"

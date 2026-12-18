@@ -1,0 +1,15 @@
+id: "society--derive-institutions-from-resources"
+title: "Make each institution follow from resources and power"
+when: "A council rules the water with no reason."
+steps: "Name the resource"
+steps: "Name who controls it"
+steps: "Write the institution from them"
+code {
+  language: "rust"
+  body: "pub fn has_base(resource: &str, power: &str) -> bool { !resource.is_empty() && !power.is_empty() }"
+}
+pitfalls: "The council has no link to the water"
+pitfalls: "The institution appears from nowhere"
+verify: "Each institution has a base"
+verify: "Each base names resource and power"
+sources: "example-worldbuilding"

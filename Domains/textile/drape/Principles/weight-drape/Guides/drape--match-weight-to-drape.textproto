@@ -1,0 +1,15 @@
+id: "drape--match-weight-to-drape"
+title: "Match the cloth weight to the drape"
+when: "A light skirt hangs like a tube with heavy cloth."
+steps: "Name the drape"
+steps: "Pick the weight"
+steps: "Hang a sample and check"
+code {
+  language: "rust"
+  body: "pub fn drapes(weight: f32, target: f32) -> bool { (weight - target).abs() < 0.2 }"
+}
+pitfalls: "The skirt stands out from the body"
+pitfalls: "The curtain has no folds"
+verify: "The cloth weight matches the drape"
+verify: "The sample hangs as designed"
+sources: "example-textile"

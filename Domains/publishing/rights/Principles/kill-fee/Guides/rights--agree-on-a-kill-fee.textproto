@@ -1,0 +1,15 @@
+id: "rights--agree-on-a-kill-fee"
+title: "Agree on the fee for a cancelled project before work"
+when: "The publisher cancels the book and pays nothing."
+steps: "Write the kill fee in the contract"
+steps: "Set the amount by stage"
+steps: "Sign before work"
+code {
+  language: "rust"
+  body: "pub fn paid(cancelled: bool, fee: f32) -> bool { if cancelled { fee > 0.0 } else { true } }"
+}
+pitfalls: "The book is cancelled with no payment"
+pitfalls: "The writer works for free for a year"
+verify: "The contract has a kill fee"
+verify: "The fee covers the stage reached"
+sources: "example-publishing"

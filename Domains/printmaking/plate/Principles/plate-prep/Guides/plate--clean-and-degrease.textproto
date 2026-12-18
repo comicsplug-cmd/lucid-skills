@@ -1,0 +1,15 @@
+id: "plate--clean-and-degrease"
+title: "Clean and degrease the plate first"
+when: "The ground lifts in patches during etching."
+steps: "Clean the plate"
+steps: "Degrease the surface"
+steps: "Dry before the ground"
+code {
+  language: "rust"
+  body: "pub fn plate_ready(grease: f32) -> bool { grease < 0.05 }"
+}
+pitfalls: "The ground lifts in patches"
+pitfalls: "The ink beads on the plate"
+verify: "The ground holds the whole plate"
+verify: "No patch lifts"
+sources: "example-printmaking"

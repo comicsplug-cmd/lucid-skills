@@ -1,0 +1,15 @@
+id: "heat--match-gather-to-volume"
+title: "Take a gather that matches the final volume"
+when: "The bubble blows thin and bursts."
+steps: "Measure the gather"
+steps: "Compare with final volume"
+steps: "Add or take glass"
+code {
+  language: "rust"
+  body: "pub fn enough(gather: f32, need: f32) -> bool { gather >= need }"
+}
+pitfalls: "The bubble bursts at the last blow"
+pitfalls: "The form has too little glass"
+verify: "The gather matches the volume"
+verify: "The wall stays even"
+sources: "example-glass"

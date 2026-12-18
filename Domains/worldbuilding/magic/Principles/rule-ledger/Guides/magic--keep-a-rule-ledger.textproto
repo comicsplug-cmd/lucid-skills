@@ -1,0 +1,15 @@
+id: "magic--keep-a-rule-ledger"
+title: "Write the magic rules in one ledger"
+when: "The hero uses a power that the rules banned last chapter."
+steps: "List each rule"
+steps: "List each exception"
+steps: "Check each scene"
+code {
+  language: "rust"
+  body: "pub fn in_ledger(rule: &str, ledger: &[&str]) -> bool { ledger.contains(&rule) }"
+}
+pitfalls: "A new power appears with no rule"
+pitfalls: "The climax breaks the ledger"
+verify: "Each rule is in the ledger"
+verify: "Each scene follows the ledger"
+sources: "example-worldbuilding"

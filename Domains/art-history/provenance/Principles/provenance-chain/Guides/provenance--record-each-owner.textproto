@@ -1,0 +1,15 @@
+id: "provenance--record-each-owner"
+title: "Record each owner with a date and a source"
+when: "The owner list jumps twenty years with no note."
+steps: "List each owner with a date"
+steps: "Add a source for each step"
+steps: "Mark each gap"
+code {
+  language: "rust"
+  body: "pub fn chain_ok(steps: u32, sourced: u32) -> bool { steps == sourced }"
+}
+pitfalls: "The ownership jumps with no record"
+pitfalls: "The gap is filled by a guess"
+verify: "Each owner has a date and a source"
+verify: "Each gap is marked"
+sources: "example-art-history"

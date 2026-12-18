@@ -1,0 +1,15 @@
+id: "rights--name-each-granted-right"
+title: "Name each right and the term of the grant"
+when: "The publisher holds film and translation rights for no extra fee."
+steps: "Read the grant clause"
+steps: "List each right and term"
+steps: "Negotiate limits before signing"
+code {
+  language: "rust"
+  body: "pub fn named(right: &str, term: &str) -> bool { !right.is_empty() && !term.is_empty() }"
+}
+pitfalls: "The author cannot sell translation rights"
+pitfalls: "The contract takes all media forever"
+verify: "Each granted right is named"
+verify: "Each grant has a term"
+sources: "example-publishing"

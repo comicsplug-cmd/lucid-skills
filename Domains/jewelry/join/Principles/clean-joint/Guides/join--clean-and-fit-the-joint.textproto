@@ -1,0 +1,15 @@
+id: "join--clean-and-fit-the-joint"
+title: "Clean and fit the joint before soldering"
+when: "The solder balls and will not flow into the seam."
+steps: "Clean the joint"
+steps: "Fit the parts"
+steps: "Check the seam for gap"
+code {
+  language: "rust"
+  body: "pub fn gap_ok(gap: f32) -> bool { gap <= 0.05 }"
+}
+pitfalls: "The solder balls on the surface"
+pitfalls: "The seam breaks under a pull"
+verify: "The joint is clean and fitted"
+verify: "The solder flows into the seam"
+sources: "example-jewelry"

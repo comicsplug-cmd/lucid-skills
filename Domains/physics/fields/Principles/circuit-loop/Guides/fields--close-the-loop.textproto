@@ -1,0 +1,15 @@
+id: "fields--close-the-loop"
+title: "Close the circuit loop before current flows"
+when: "A lamp has voltage and no light."
+steps: "Trace the loop from the source"
+steps: "Find each break"
+steps: "Close the loop"
+code {
+  language: "rust"
+  body: "pub fn closed(breaks: u32) -> bool { breaks == 0 }"
+}
+pitfalls: "The lamp has no current"
+pitfalls: "The switch sits open in the drawing"
+verify: "The loop is closed"
+verify: "The current path is complete"
+sources: "example-physics"

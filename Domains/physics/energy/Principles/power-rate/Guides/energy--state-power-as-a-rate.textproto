@@ -1,0 +1,15 @@
+id: "energy--state-power-as-a-rate"
+title: "State power as energy for each unit of time"
+when: "A battery capacity is compared with a motor power as if they were equal."
+steps: "Write the energy"
+steps: "Write the time"
+steps: "Divide for the power"
+code {
+  language: "rust"
+  body: "pub fn power(joules: f32, seconds: f32) -> f32 { joules / seconds }"
+}
+pitfalls: "The battery size is compared with the motor watts"
+pitfalls: "The time factor is missing"
+verify: "Power has energy and time"
+verify: "The unit is watt"
+sources: "example-physics"

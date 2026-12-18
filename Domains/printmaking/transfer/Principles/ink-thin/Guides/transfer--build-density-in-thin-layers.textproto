@@ -1,0 +1,15 @@
+id: "transfer--build-density-in-thin-layers"
+title: "Build density with thin ink layers"
+when: "Fine lines fill with ink and disappear."
+steps: "Apply a thin ink layer"
+steps: "Print the layer"
+steps: "Add another layer for density"
+code {
+  language: "rust"
+  body: "pub fn density(passes: u32, per_pass: f32) -> f32 { passes as f32 * per_pass }"
+}
+pitfalls: "The fine lines close up"
+pitfalls: "The print looks blotchy"
+verify: "Each ink layer is thin"
+verify: "Fine lines stay open"
+sources: "example-printmaking"

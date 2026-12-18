@@ -1,0 +1,15 @@
+id: "form--anchor-claims-in-details"
+title: "Anchor each claim in a visible detail"
+when: "The review praises the colour with no example."
+steps: "Write the claim"
+steps: "Add the visible detail"
+steps: "Remove the claim if no detail"
+code {
+  language: "rust"
+  body: "pub fn anchored(claim: &str, detail: &str) -> bool { !claim.is_empty() && !detail.is_empty() }"
+}
+pitfalls: "The claim has no example"
+pitfalls: "The reader cannot see what the critic sees"
+verify: "Each claim has a detail"
+verify: "No claim floats without a reference"
+sources: "example-art-criticism"

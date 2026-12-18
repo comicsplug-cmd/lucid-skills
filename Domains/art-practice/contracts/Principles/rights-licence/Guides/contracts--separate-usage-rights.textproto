@@ -1,0 +1,15 @@
+id: "contracts--separate-usage-rights"
+title: "Sell a licence for use, not the work itself"
+when: "The client reprints the work for years with no licence fee."
+steps: "Name the rights that transfer"
+steps: "Name the licence that remains"
+steps: "Put both in the contract"
+code {
+  language: "rust"
+  body: "pub fn licensed(scope: &str, term: &str) -> bool { !scope.is_empty() && !term.is_empty() }"
+}
+pitfalls: "The client claims full copyright"
+pitfalls: "The artist cannot sell prints of the work"
+verify: "The contract names the rights"
+verify: "The licence has a scope and a term"
+sources: "example-art-practice"

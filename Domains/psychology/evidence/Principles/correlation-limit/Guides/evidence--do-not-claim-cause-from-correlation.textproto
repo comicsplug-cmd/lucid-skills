@@ -1,0 +1,15 @@
+id: "evidence--do-not-claim-cause-from-correlation"
+title: "Do not claim cause from correlation alone"
+when: "Ice cream sales correlate with drowning and the text claims cause."
+steps: "Name the correlation"
+steps: "Name a third factor"
+steps: "State the limit"
+code {
+  language: "rust"
+  body: "pub fn cause_ok(design: &str) -> bool { design == \"experiment\" }"
+}
+pitfalls: "The claim says ice cream causes drowning"
+pitfalls: "The third factor is ignored"
+verify: "The correlation is stated as a correlation"
+verify: "Cause claims name the design"
+sources: "example-psychology"

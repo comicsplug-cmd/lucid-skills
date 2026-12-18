@@ -1,0 +1,15 @@
+id: "proportion--extrapolate-from-visible-anchors"
+title: "Extrapolate the hidden body from visible anchors"
+when: "A baggy coat hides the body and the figure looks like a bag."
+steps: "Find the visible anchors"
+steps: "Construct the hidden skeleton"
+steps: "Hang the cloth from the skeleton"
+code {
+  language: "rust"
+  body: "pub fn anchor_scale(head: f32, wrist: f32) -> f32 { head / wrist }"
+}
+pitfalls: "The figure has no body under the coat"
+pitfalls: "The wrist sits at the wrong height"
+verify: "Visible anchors set the scale"
+verify: "The hidden body follows the canon"
+sources: "example-figure-anatomy"

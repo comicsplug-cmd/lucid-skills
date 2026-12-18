@@ -1,0 +1,15 @@
+id: "observation--sight-before-line"
+title: "Look at the subject before each mark"
+when: "A drawing copies a remembered symbol."
+steps: "Look at the subject"
+steps: "Compare the angle and the length"
+steps: "Mark the correction"
+code {
+  language: "rust"
+  body: "pub fn angle_error(a: f32, b: f32) -> f32 { (a - b).abs() }"
+}
+pitfalls: "The drawing shows a symbol eye instead of the observed eye"
+pitfalls: "The angles drift with no check"
+verify: "Each mark follows an observation"
+verify: "Each correction compares subject and drawing"
+sources: "example-drawing"

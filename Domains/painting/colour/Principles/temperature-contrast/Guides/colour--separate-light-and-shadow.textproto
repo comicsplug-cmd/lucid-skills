@@ -1,0 +1,15 @@
+id: "colour--separate-light-and-shadow"
+title: "Separate light and shadow by temperature"
+when: "Light and shadow share one temperature and blend together."
+steps: "Name the light temperature"
+steps: "Name the shadow temperature"
+steps: "Keep the two opposite"
+code {
+  language: "rust"
+  body: "pub fn warm(c: f32) -> bool { c > 0.0 }"
+}
+pitfalls: "Warm light sits on warm shadow"
+pitfalls: "The form loses its light"
+verify: "Light and shadow differ in temperature"
+verify: "The form reads from a distance"
+sources: "example-painting"

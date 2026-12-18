@@ -1,0 +1,15 @@
+id: "staging--give-each-pose-one-line"
+title: "Give each pose one clear line of action"
+when: "The pose bends in two directions with no energy."
+steps: "Find the main line"
+steps: "Align the body to it"
+steps: "Remove the counter line"
+code {
+  language: "rust"
+  body: "pub fn one_line(lines: u32) -> bool { lines == 1 }"
+}
+pitfalls: "The pose looks weak"
+pitfalls: "The energy goes two ways"
+verify: "Each pose has one line of action"
+verify: "The line carries the motion"
+sources: "example-animation"

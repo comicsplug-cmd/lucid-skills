@@ -1,0 +1,15 @@
+id: "stress--anneal-before-cooling"
+title: "Anneal the piece before it cools"
+when: "A bowl cracks on the shelf two days later."
+steps: "Put the piece in the kiln"
+steps: "Hold the anneal point"
+steps: "Cool slowly"
+code {
+  language: "rust"
+  body: "pub fn cooled(rate: f32, limit: f32) -> bool { rate <= limit }"
+}
+pitfalls: "The bowl cracks after two days"
+pitfalls: "The piece shatters in the hand"
+verify: "The piece anneals in the kiln"
+verify: "The cool rate stays under the limit"
+sources: "example-glass"

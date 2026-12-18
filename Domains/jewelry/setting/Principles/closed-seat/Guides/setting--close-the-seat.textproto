@@ -1,0 +1,15 @@
+id: "setting--close-the-seat"
+title: "Close the seat so the stone cannot lift"
+when: "The stone lifts and catches on a sweater."
+steps: "Check the seat edge"
+steps: "Close it over the girdle"
+steps: "Pull the stone lightly"
+code {
+  language: "rust"
+  body: "pub fn closed(gap: f32) -> bool { gap <= 0.02 }"
+}
+pitfalls: "The stone catches on cloth"
+pitfalls: "The stone turns in the seat"
+verify: "The seat closes over the stone"
+verify: "The pull test holds"
+sources: "example-jewelry"

@@ -1,0 +1,15 @@
+id: "space--keep-labels-near-works"
+title: "Keep each label near its work"
+when: "The label sits two metres from the work."
+steps: "Place the label near the work"
+steps: "Set reading height"
+steps: "Check the pair"
+code {
+  language: "rust"
+  body: "pub fn label_ok(distance_m: f32) -> bool { distance_m <= 0.5 }"
+}
+pitfalls: "The label points to the next work"
+pitfalls: "The visitor must guess the pair"
+verify: "Each label sits near its work"
+verify: "Each label is at reading height"
+sources: "example-curation"

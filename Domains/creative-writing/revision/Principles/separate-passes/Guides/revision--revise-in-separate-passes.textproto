@@ -1,0 +1,15 @@
+id: "revision--revise-in-separate-passes"
+title: "Revise structure, scene, and lines in separate passes"
+when: "The prose is polished while a whole chapter is missing."
+steps: "Finish the structure pass"
+steps: "Do the scene pass"
+steps: "Do the line pass"
+code {
+  language: "rust"
+  body: "pub fn pass_order(pass: u32) -> bool { pass <= 3 }"
+}
+pitfalls: "The sentences shine on a broken plot"
+pitfalls: "A cut scene is polished line by line"
+verify: "Each pass has one level"
+verify: "The line pass comes last"
+sources: "example-creative-writing"

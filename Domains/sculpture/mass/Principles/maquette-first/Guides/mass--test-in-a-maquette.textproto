@@ -1,0 +1,15 @@
+id: "mass--test-in-a-maquette"
+title: "Test the form in a small maquette"
+when: "The full size form looks wrong from the side."
+steps: "Build a maquette"
+steps: "Check each side"
+steps: "Correct the mass"
+code {
+  language: "rust"
+  body: "pub fn scale_ok(maquette: f32, final_size: f32) -> bool { maquette < final_size }"
+}
+pitfalls: "The full size form is too thin"
+pitfalls: "The balance fails at scale"
+verify: "A maquette exists before the build"
+verify: "Each side is checked"
+sources: "example-sculpture"

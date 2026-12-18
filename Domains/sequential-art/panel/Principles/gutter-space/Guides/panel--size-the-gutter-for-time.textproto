@@ -1,0 +1,15 @@
+id: "panel--size-the-gutter-for-time"
+title: "Size the gutter for the time between panels"
+when: "A wide gutter breaks a fast fight into slow beats."
+steps: "Decide the time gap"
+steps: "Set the gutter width"
+steps: "Check at reading size"
+code {
+  language: "rust"
+  body: "pub fn gap_px(time: f32) -> f32 { time * 8.0 }"
+}
+pitfalls: "The action stops between every panel"
+pitfalls: "Two moments merge into one"
+verify: "The gutter matches the time gap"
+verify: "The page rhythm reads clear"
+sources: "example-sequential-art"

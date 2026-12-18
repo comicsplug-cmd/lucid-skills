@@ -1,0 +1,15 @@
+id: "compression--cut-what-does-not-carry-the-core"
+title: "Cut scenes that do not carry the core"
+when: "The film cuts the scene that explains the betrayal."
+steps: "List scenes by function"
+steps: "Cut scenes with no core function"
+steps: "Check the cause chain"
+code {
+  language: "rust"
+  body: "pub fn carries(function: &str) -> bool { !function.is_empty() }"
+}
+pitfalls: "The ending has no cause"
+pitfalls: "The cut removes the clue"
+verify: "Each cut has a function reason"
+verify: "The cause chain stays whole"
+sources: "example-adaptation"

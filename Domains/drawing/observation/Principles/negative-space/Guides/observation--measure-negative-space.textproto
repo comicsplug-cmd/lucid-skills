@@ -1,0 +1,15 @@
+id: "observation--measure-negative-space"
+title: "Measure the space around the form"
+when: "A form looks wrong but the outline looks right."
+steps: "Find the gap between two forms"
+steps: "Compare the gap with the drawing"
+steps: "Correct the gap"
+code {
+  language: "rust"
+  body: "pub fn gap_ratio(gap: f32, width: f32) -> f32 { gap / width }"
+}
+pitfalls: "The gap between the arm and the torso is too wide"
+pitfalls: "The form looks wrong with no cause"
+verify: "The drawing matches the measured gap"
+verify: "The gap check finds the error"
+sources: "example-drawing"

@@ -1,0 +1,15 @@
+id: "judgment--separate-taste-from-claim"
+title: "Separate taste from the claim about the work"
+when: "The review calls a work ugly and gives no claim."
+steps: "Name the taste"
+steps: "Name the claim about the work"
+steps: "Keep the two apart"
+code {
+  language: "rust"
+  body: "pub fn separated(taste: &str, claim: &str) -> bool { taste != claim }"
+}
+pitfalls: "The taste hides as a fact"
+pitfalls: "The reader cannot tell what is claimed"
+verify: "Taste and claim are separate"
+verify: "The claim can be checked"
+sources: "example-art-criticism"

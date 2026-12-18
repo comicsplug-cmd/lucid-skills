@@ -1,0 +1,15 @@
+id: "light--start-with-one-source"
+title: "Start with one light source"
+when: "Two shadows cross the face with no control."
+steps: "Place one light"
+steps: "Check the shadow"
+steps: "Add a fill only for a reason"
+code {
+  language: "rust"
+  body: "pub fn one_shadow(shadows: u32) -> bool { shadows <= 1 }"
+}
+pitfalls: "Two shadows point two ways"
+pitfalls: "The face has no shape"
+verify: "One light shapes the face"
+verify: "Each second light has a reason"
+sources: "example-photography"

@@ -1,0 +1,15 @@
+id: "judgment--give-a-reason"
+title: "Give a reason for each judgement"
+when: "The review says the show is bad and stops."
+steps: "Write the judgement"
+steps: "Write the reason from the work"
+steps: "Check the support"
+code {
+  language: "rust"
+  body: "pub fn has_reason(reason: &str) -> bool { !reason.trim().is_empty() }"
+}
+pitfalls: "The review says boring with no cause"
+pitfalls: "The reader cannot check the claim"
+verify: "Each judgement has a reason"
+verify: "The reason points to the work"
+sources: "example-art-criticism"
