@@ -16,10 +16,37 @@ fn io(path: &Path, err: std::io::Error) -> Error {
 }
 
 fn default_domains() -> PathBuf {
-    match std::env::var("LUCID_DOMAINS") {
-        Ok(v) if !v.is_empty() => PathBuf::from(v),
-        _ => PathBuf::from("Domains"),
+    if let Ok(v) = std::env::var("LUCID_DOMAINS") {
+        if !v.is_empty() {
+            return PathBuf::from(v);
+        }
     }
+    let cwd = PathBuf::from("Domains");
+    if cwd.is_dir() {
+        return cwd;
+    }
+    let home = std::env::var_os("HOME")
+        .or_else(|| std::env::var_os("USERPROFILE"))
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("."));
+    let data = match std::env::var_os("XDG_DATA_HOME") {
+        Some(x) if !x.is_empty() => PathBuf::from(x).join("lucid").join("Domains"),
+        _ => home
+            .join(".local")
+            .join("share")
+            .join("lucid")
+            .join("Domains"),
+    };
+    if data.is_dir() {
+        return data;
+    }
+    if let Some(local) = std::env::var_os("LOCALAPPDATA") {
+        let win = PathBuf::from(local).join("lucid").join("Domains");
+        if win.is_dir() {
+            return win;
+        }
+    }
+    cwd
 }
 
 struct Args {
@@ -69,7 +96,13 @@ pub fn run(args: &[String]) -> Result<()> {
         "gate" => cmd_gate(rest),
         "compile" => cmd_compile(rest),
         "list" => cmd_list(rest),
-        "route" | "brief" => cmd_route(rest),
+        "route" | "brief" | "find" => cmd_route(rest),
+        "index" => cmd_index(rest),
+        "show" | "guide" => cmd_show(rest),
+        "--version" | "-V" | "version" => {
+            println!("lucid {}", env!("CARGO_PKG_VERSION"));
+            Ok(())
+        }
         "install" => cmd_install(rest),
         "update" => cmd_update(rest),
         "help" | "--help" | "-h" => {
@@ -88,7 +121,9 @@ fn print_help() {
          \x20 gate    [--domains DIR]              Validate every domain. Fail closed.\n\
          \x20 compile [--domains DIR] [--out DIR]  Compile domains to binary payloads.\n\
          \x20 list    [--domains DIR]              List domains and components.\n\
-         \x20 route   [--domains DIR] <task>       Select the domain, principle, and guide.\n\
+         \x20 index   [--domains DIR]              List domains, capabilities, and components.\n\
+         \x20 find    [--domains DIR] <task>       Find the best domain, principle, and guide.\n\
+         \x20 show    [--domains DIR] <path>       Show principle, guide, code, pitfalls, verify, sources.\n\
          \x20 install [--root DIR | --auto]         Install domain skills, router, and updater.\n\
          \x20 update  [--root DIR | --auto]         Update all installed Lucid skills at once."
     );
@@ -182,16 +217,20 @@ fn cmd_route(args: &[String]) -> Result<()> {
     let domain = router::best_domain(&hits).unwrap_or("");
     println!("domain: {domain}");
     for hit in hits.iter().filter(|h| h.domain == domain).take(5) {
+        let path = format!("{}/{}/{}", hit.domain, hit.component, hit.principle_id);
         match &hit.guide {
             Some(g) => println!(
-                "  {:.2}  {}/{} — {} [guide: {g}]",
-                hit.score, hit.component, hit.principle, hit.domain
+                "  {:.2}  {path} — {} [guide: {g}]",
+                hit.score, hit.principle
             ),
-            None => println!(
-                "  {:.2}  {}/{} — {}",
-                hit.score, hit.component, hit.principle, hit.domain
-            ),
+            None => println!("  {:.2}  {path} — {}", hit.score, hit.principle),
         }
+    }
+    if let Some(top) = hits.iter().find(|h| h.domain == domain) {
+        println!(
+            "show: lucid show {}/{}/{}",
+            top.domain, top.component, top.principle_id
+        );
     }
     Ok(())
 }
@@ -222,6 +261,88 @@ fn target_roots(parsed: &Args) -> Result<Vec<PathBuf>> {
         return Ok(harness_roots());
     }
     Err(Error::Model("install needs --root DIR or --auto".into()))
+}
+
+fn cmd_index(args: &[String]) -> Result<()> {
+    let parsed = parse_args(args, &["--domains"])?;
+    let root = domains_root(&parsed);
+    let skills = load_all(&root)?;
+    println!("domains: {}", skills.len());
+    for skill in &skills {
+        let first = skill
+            .description
+            .split(". ")
+            .next()
+            .unwrap_or(&skill.description);
+        let comps: Vec<String> = skill.components.iter().map(|c| c.id.clone()).collect();
+        println!(
+            "{} | {} | components: {}",
+            skill.domain,
+            first,
+            comps.join(", ")
+        );
+    }
+    println!("next: lucid find \"<task>\" then lucid show <domain>/<component>/<principle>");
+    Ok(())
+}
+
+fn cmd_show(args: &[String]) -> Result<()> {
+    let parsed = parse_args(args, &["--domains"])?;
+    let root = domains_root(&parsed);
+    let path = parsed
+        .positionals
+        .first()
+        .ok_or_else(|| Error::Model("show needs <domain>/<component>/<principle>".into()))?;
+    let parts: Vec<&str> = path.split('/').collect();
+    if parts.len() != 3 {
+        return Err(Error::Model(
+            "show path must be <domain>/<component>/<principle>".into(),
+        ));
+    }
+    let skill = lucid_core::store::load_domain(&root.join(parts[0]))?;
+    let component = skill
+        .component(parts[1])
+        .ok_or_else(|| Error::Model(format!("unknown component '{}'", parts[1])))?;
+    let principle = component
+        .principles
+        .iter()
+        .find(|p| p.id == parts[2])
+        .ok_or_else(|| Error::Model(format!("unknown principle '{}'", parts[2])))?;
+    println!("domain: {}", skill.domain);
+    println!("component: {}", component.id);
+    println!("principle: {} ({})", principle.name, principle.id);
+    println!("law: {}", principle.law);
+    println!("why: {}", principle.why);
+    println!("how: {}", principle.how);
+    println!("break: {}", principle.deliberate_break);
+    for g in &principle.guides {
+        println!();
+        println!("guide: {} — {}", g.id, g.title);
+        println!("when: {}", g.when);
+        for (i, step) in g.steps.iter().enumerate() {
+            println!("step {}: {}", i + 1, step);
+        }
+        for c in &g.code {
+            println!("code ({}):", c.language);
+            println!("{}", c.body);
+        }
+        for p in &g.pitfalls {
+            println!("pitfall: {p}");
+        }
+        for v in &g.verify {
+            println!("verify: {v}");
+        }
+        println!("sources: {}", g.sources.join(", "));
+    }
+    for s in principle
+        .standards
+        .iter()
+        .chain(principle.practitioner_notes.iter())
+    {
+        println!("source {} | {} | {}", s.id, s.title, s.locator);
+        println!("quote: {}", s.quote);
+    }
+    Ok(())
 }
 
 fn load_and_check(root: &Path) -> Result<Vec<lucid_core::Skill>> {

@@ -48,6 +48,7 @@ fn is_stopword(w: &str) -> bool {
 pub struct Hit {
     pub domain: String,
     pub component: String,
+    pub principle_id: String,
     pub principle: String,
     pub guide: Option<String>,
     pub score: f64,
@@ -56,6 +57,7 @@ pub struct Hit {
 struct Doc {
     domain: String,
     component: String,
+    principle_id: String,
     principle: String,
     guide: Option<String>,
     terms: BTreeMap<String, f64>,
@@ -85,6 +87,7 @@ fn docs(skills: &[Skill]) -> Vec<Doc> {
                     out.push(Doc {
                         domain: skill.domain.clone(),
                         component: component.id.clone(),
+                        principle_id: principle.id.clone(),
                         principle: principle.name.clone(),
                         guide: None,
                         terms: base.clone(),
@@ -100,6 +103,7 @@ fn docs(skills: &[Skill]) -> Vec<Doc> {
                     out.push(Doc {
                         domain: skill.domain.clone(),
                         component: component.id.clone(),
+                        principle_id: principle.id.clone(),
                         principle: principle.name.clone(),
                         guide: Some(guide.id.clone()),
                         terms,
@@ -136,6 +140,7 @@ pub fn route(skills: &[Skill], query: &str) -> Vec<Hit> {
             hits.push(Hit {
                 domain: doc.domain.clone(),
                 component: doc.component.clone(),
+                principle_id: doc.principle_id.clone(),
                 principle: doc.principle.clone(),
                 guide: doc.guide.clone(),
                 score,
@@ -149,6 +154,7 @@ pub fn route(skills: &[Skill], query: &str) -> Vec<Hit> {
             .then_with(|| a.domain.cmp(&b.domain))
             .then_with(|| a.component.cmp(&b.component))
             .then_with(|| a.principle.cmp(&b.principle))
+            .then_with(|| a.principle_id.cmp(&b.principle_id))
             .then_with(|| a.guide.cmp(&b.guide))
     });
     hits
