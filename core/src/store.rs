@@ -106,12 +106,6 @@ pub fn load_principle_dir(dir: &Path) -> Result<Principle> {
     for path in sorted_files(&dir.join("Guides"), "textproto")? {
         principle.guides.push(load_guide_file(&path)?);
     }
-    for path in sorted_files(&dir.join("Standards"), "textproto")? {
-        principle.standards.push(load_source_file(&path)?);
-    }
-    for path in sorted_files(&dir.join("Practitioner-Notes"), "textproto")? {
-        principle.practitioner_notes.push(load_source_file(&path)?);
-    }
     Ok(principle)
 }
 
@@ -133,13 +127,35 @@ pub fn load_domain(dir: &Path) -> Result<Skill> {
         if component_dir
             .file_name()
             .and_then(|n| n.to_str())
-            .map(|n| n == "Guides" || n == "Principles" || n == "Standards")
+            .map(|n| {
+                n == "Guides" || n == "Principles" || n == "Standards" || n == "Practitioner-Notes"
+            })
             .unwrap_or(false)
         {
             continue;
         }
         if component_dir.join("COMPONENT.textproto").is_file() {
             skill.components.push(load_component_dir(&component_dir)?);
+        }
+    }
+    for path in sorted_files(&dir.join("Standards"), "textproto")? {
+        skill.standards.push(load_source_file(&path)?);
+    }
+    for path in sorted_files(&dir.join("Practitioner-Notes"), "textproto")? {
+        skill.practitioner_notes.push(load_source_file(&path)?);
+    }
+    for source in skill
+        .standards
+        .iter()
+        .chain(skill.practitioner_notes.iter())
+    {
+        if !source.path.trim().is_empty() && !dir.join(&source.path).is_file() {
+            return Err(Error::Model(format!(
+                "{}: source '{}' path '{}' does not exist",
+                dir.display(),
+                source.id,
+                source.path
+            )));
         }
     }
     Ok(skill)

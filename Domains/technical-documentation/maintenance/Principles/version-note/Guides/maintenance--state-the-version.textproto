@@ -4,10 +4,6 @@ when: "A page applies to one version but names no version."
 steps: "Write the version or the supported range."
 steps: "Put it in the page header or the first line."
 steps: "Update it on each release."
-code {
-  language: "rust"
-  body: "pub fn version_note(version: &str) -> String {\n    format!(\"Applies to: {version}\")\n}"
-}
 pitfalls: "The page says only latest."
 pitfalls: "A reader on an older version follows the wrong steps."
 verify: "Each page names a version or a range."

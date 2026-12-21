@@ -4,12 +4,8 @@ when: "A sentence tells the reader to do two actions."
 steps: "Find the first action."
 steps: "Find the second action."
 steps: "Write each action as its own sentence."
-code {
-  language: "rust"
-  body: "pub fn split_actions(actions: &[&str]) -> Vec<String> {\n    actions.iter().map(|a| format!(\"{a}.\")).collect()\n}"
-}
 pitfalls: "Save the file and then run the test."
 pitfalls: "The reader must split the sentence before the work starts."
 verify: "Each sentence has one instruction."
 verify: "Each step has its own number."
-sources: "wikipedia-ste"
+sources: "wikipedia-ste-2"

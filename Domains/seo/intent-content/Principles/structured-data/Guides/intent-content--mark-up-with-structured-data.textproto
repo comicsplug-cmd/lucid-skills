@@ -4,10 +4,6 @@ when: "A page has no structured data or has false values."
 steps: "Pick the schema type."
 steps: "Fill each value from the visible text."
 steps: "Validate the markup."
-code {
-  language: "rust"
-  body: "pub fn matches_visible(markup: &str, visible: &str) -> bool { !markup.is_empty() && visible.contains(markup) }"
-}
 pitfalls: "The markup names a price that the page does not show."
 pitfalls: "The markup has no matching content."
 verify: "The markup matches the visible text."

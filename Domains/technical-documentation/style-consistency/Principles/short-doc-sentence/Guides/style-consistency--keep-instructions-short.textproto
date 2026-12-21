@@ -4,10 +4,6 @@ when: "An instruction has more than 20 words."
 steps: "Count the words."
 steps: "Find the second action."
 steps: "Split the sentence into two sentences."
-code {
-  language: "rust"
-  body: "pub fn short_enough(sentence: &str) -> bool {\n    sentence.split_whitespace().count() <= 20\n}"
-}
 pitfalls: "A step holds the action and the reason."
 pitfalls: "The reader loses the step in a long sentence."
 verify: "Each instruction has 20 words or fewer."

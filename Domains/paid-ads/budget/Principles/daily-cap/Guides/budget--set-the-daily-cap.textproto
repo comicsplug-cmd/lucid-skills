@@ -4,10 +4,6 @@ when: "A campaign has no daily cap."
 steps: "Set the daily cap."
 steps: "Set the monthly cap."
 steps: "Stop at the cap."
-code {
-  language: "rust"
-  body: "pub fn under_cap(spend: f64, cap: f64) -> bool { spend <= cap }"
-}
 pitfalls: "The campaign spends the month budget in one day."
 pitfalls: "No one watches the spend."
 verify: "Each campaign has a daily cap."

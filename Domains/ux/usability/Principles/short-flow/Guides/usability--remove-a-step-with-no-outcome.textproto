@@ -4,10 +4,6 @@ when: "A flow asks for the same value twice or asks for data it never uses."
 steps: "List each step and its outcome."
 steps: "Find steps with no outcome."
 steps: "Remove each step that changes nothing."
-code {
-  language: "rust"
-  body: "pub fn keep_step(changes_outcome: bool, prevents_costly_error: bool) -> bool {\n    changes_outcome || prevents_costly_error\n}"
-}
 pitfalls: "The flow asks for a value that the system never stores."
 pitfalls: "A confirmation step repeats the same text."
 verify: "Each step changes the outcome or prevents an error."

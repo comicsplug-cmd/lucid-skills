@@ -4,3 +4,5 @@ law: "Contract checks run at the boundary, before downstream models consume the 
 why: "Checks downstream of consumption find violations after they have propagated into every derived table."
 how: "Assert shape and invariants on arrival. Fail the load, not the downstream model."
 deliberate_break: "A cheap structural check may run at the boundary while expensive semantic checks run after staging. Both before consumers. Checks only after consumption are the defect."
+standards: "dbt-data-tests"
+standards: "dbt-sources"

@@ -4,10 +4,6 @@ when: "A list or a page has no content."
 steps: "Write what is empty."
 steps: "Write why it is empty."
 steps: "Add the next action."
-code {
-  language: "rust"
-  body: "pub fn empty_state(reason: &str, action: &str) -> String {\n    format!(\"{reason}. Next: {action}\")\n}"
-}
 pitfalls: "A new account sees a blank screen."
 pitfalls: "The empty state has a message but no action."
 verify: "Each empty state has a message and an action."

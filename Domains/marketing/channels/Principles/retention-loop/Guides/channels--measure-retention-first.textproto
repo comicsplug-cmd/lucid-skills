@@ -4,10 +4,6 @@ when: "A team raises ad spend while customers leave."
 steps: "Measure the return rate."
 steps: "Find the cause of the loss."
 steps: "Fix the loop before more spend."
-code {
-  language: "rust"
-  body: "pub fn retained(returned: u32, first: u32) -> f64 { if first == 0 { 0.0 } else { returned as f64 / first as f64 } }"
-}
 pitfalls: "Spend rises and retention falls."
 pitfalls: "No one owns the retention number."
 verify: "Each channel reports retention."

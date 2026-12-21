@@ -4,3 +4,6 @@ law: "A replication slot retains WAL until its consumer catches up or the slot i
 why: "A replica that never returns leaves its slot holding every write-ahead log segment, so the primary's disk fills with nobody reading."
 how: "Monitor each slot's consumer and drop or bound slots whose consumer is gone."
 deliberate_break: "A slot with a monitored consumer and a drop date may exist. Abandoned slots retaining WAL forever are the defect."
+standards: "pg-replication-monitoring"
+standards: "pg-replication-slots"
+standards: "pg-synchronous-replication"

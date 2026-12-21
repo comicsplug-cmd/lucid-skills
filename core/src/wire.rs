@@ -46,6 +46,15 @@ pub fn encode_skill(skill: &Skill) -> Vec<u8> {
     for component in &skill.components {
         put_msg(&mut out, 4, &encode_component(component));
     }
+    for language in &skill.code_languages {
+        put_str(&mut out, 5, language);
+    }
+    for standard in &skill.standards {
+        put_msg(&mut out, 6, &encode_source(standard));
+    }
+    for note in &skill.practitioner_notes {
+        put_msg(&mut out, 7, &encode_source(note));
+    }
     out
 }
 
@@ -71,10 +80,10 @@ fn encode_principle(p: &Principle) -> Vec<u8> {
         put_msg(&mut out, 7, &encode_guide(guide));
     }
     for standard in &p.standards {
-        put_msg(&mut out, 8, &encode_source(standard));
+        put_str(&mut out, 8, standard);
     }
     for note in &p.practitioner_notes {
-        put_msg(&mut out, 9, &encode_source(note));
+        put_str(&mut out, 9, note);
     }
     out
 }
@@ -236,6 +245,20 @@ pub fn decode_skill(buf: &[u8]) -> Result<Skill> {
                 let body = r.bytes()?;
                 skill.components.push(decode_component(body)?);
             }
+            5 => {
+                expect_bytes(wt, "code language")?;
+                skill.code_languages.push(r.string()?);
+            }
+            6 => {
+                expect_bytes(wt, "standard")?;
+                let body = r.bytes()?;
+                skill.standards.push(decode_source(body)?);
+            }
+            7 => {
+                expect_bytes(wt, "practitioner note")?;
+                let body = r.bytes()?;
+                skill.practitioner_notes.push(decode_source(body)?);
+            }
             _ => r.skip(wt)?,
         }
     }
@@ -303,14 +326,12 @@ fn decode_principle(buf: &[u8]) -> Result<Principle> {
                 p.guides.push(decode_guide(body)?);
             }
             8 => {
-                expect_bytes(wt, "standard")?;
-                let body = r.bytes()?;
-                p.standards.push(decode_source(body)?);
+                expect_bytes(wt, "standard id")?;
+                p.standards.push(r.string()?);
             }
             9 => {
-                expect_bytes(wt, "practitioner_note")?;
-                let body = r.bytes()?;
-                p.practitioner_notes.push(decode_source(body)?);
+                expect_bytes(wt, "practitioner note id")?;
+                p.practitioner_notes.push(r.string()?);
             }
             _ => r.skip(wt)?,
         }

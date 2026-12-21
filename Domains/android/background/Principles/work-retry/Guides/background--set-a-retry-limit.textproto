@@ -4,10 +4,6 @@ when: "A background task retries with no end."
 steps: "Set the retry rule."
 steps: "Set the limit."
 steps: "Report the failure after the limit."
-code {
-  language: "rust"
-  body: "pub fn retry_ok(attempt: u32, limit: u32) -> bool { attempt < limit }"
-}
 pitfalls: "The task retries forever."
 pitfalls: "A failure shows no message."
 verify: "Each task has a retry rule."

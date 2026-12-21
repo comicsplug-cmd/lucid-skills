@@ -7,6 +7,7 @@ const SKILL: &str = r#"
 domain: "cli"
 description: "Command-line interface design."
 preamble: "Name the default answer. Name its opposite. Then name the third answer."
+code_languages: "rust"
 "#;
 
 const COMPONENT: &str = r#"
@@ -21,6 +22,7 @@ law: "A command must not wait for input when no terminal is attached."
 why: "A prompt in a script blocks automation and hides the cause."
 how: "Detect a non-interactive stream. Read flags and environment variables."
 deliberate_break: "Break this law only when the command cannot continue without a secret."
+standards: "clig-guidelines"
 "#;
 
 const GUIDE: &str = r#"
@@ -51,7 +53,7 @@ fn sample_skill() -> Skill {
     let mut component = Component::from_textproto(COMPONENT).unwrap();
     let mut principle = Principle::from_textproto(PRINCIPLE).unwrap();
     principle.guides.push(Guide::from_textproto(GUIDE).unwrap());
-    principle
+    skill
         .standards
         .push(Source::from_textproto(STANDARD).unwrap());
     component.principles.push(principle);
@@ -68,7 +70,9 @@ fn textproto_parses_every_record() {
     assert_eq!(p.name, "Never Prompt in Scripts");
     assert_eq!(p.guides[0].code[0].language, "rust");
     assert!(p.guides[0].code[0].body.contains("is_terminal"));
-    assert_eq!(p.standards[0].id, "clig-guidelines");
+    assert_eq!(p.standards, vec!["clig-guidelines"]);
+    assert_eq!(skill.standards[0].id, "clig-guidelines");
+    assert_eq!(skill.code_languages, vec!["rust"]);
 }
 
 #[test]

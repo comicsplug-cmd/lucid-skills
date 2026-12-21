@@ -4,10 +4,6 @@ when: "A team starts a test with no sample size."
 steps: "Measure the base rate."
 steps: "Compute the sample size for the effect."
 steps: "Fix the sample before the test."
-code {
-  language: "rust"
-  body: "pub fn sample_ok(seen: u32, need: u32) -> bool { seen >= need }"
-}
 pitfalls: "The test stops at ten clicks."
 pitfalls: "The effect size is smaller than the noise."
 verify: "The test states the sample size."

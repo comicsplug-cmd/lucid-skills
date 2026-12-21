@@ -4,10 +4,6 @@ when: "A page has many elements with equal weight."
 steps: "Name the most important element."
 steps: "Give it the strongest weight."
 steps: "Lower the weight of the other elements."
-code {
-  language: "rust"
-  body: "pub fn weight(rank: u8) -> u8 {\n    match rank { 0 => 3, 1 => 2, _ => 1 }\n}"
-}
 pitfalls: "Every action uses the primary style."
 pitfalls: "A user cannot find the main task."
 verify: "One element has the strongest weight."

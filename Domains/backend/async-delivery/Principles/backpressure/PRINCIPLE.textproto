@@ -4,3 +4,7 @@ law: "Producers are paced by consumers: flow control prevents a fast sender over
 why: "An unbounded buffer converts a producer-consumer rate mismatch into memory pressure and then collapse."
 how: "Bound every queue edge, propagate consumer demand and decide the shed policy before the flood."
 deliberate_break: "A bounded, monitored buffer may smooth short bursts. An unbounded queue between a fast producer and a slow consumer is the defect."
+standards: "aws-sqs-delivery"
+standards: "aws-sqs-dlq"
+practitioner_notes: "outbox-pattern"
+practitioner_notes: "wikipedia-flow-control"

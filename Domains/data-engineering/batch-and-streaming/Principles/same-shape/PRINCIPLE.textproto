@@ -4,3 +4,5 @@ law: "Batch and streaming share one pipeline shape. Only the bound on the input 
 why: "Two shapes for one logical pipeline means two implementations drifting apart, and the streaming one is always the untested one."
 how: "Design the pipeline once over its inputs. Switch the bound, not the logic."
 deliberate_break: "A genuinely different processing model (e. G. Windowed aggregation over infinite streams) may justify a separate shape when logic cannot be shared. Duplicating logic for convenience is the defect."
+standards: "beam-batch-streaming"
+practitioner_notes: "beam-programming-guide"

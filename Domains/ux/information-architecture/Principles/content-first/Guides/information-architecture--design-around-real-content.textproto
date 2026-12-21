@@ -4,10 +4,6 @@ when: "A layout uses placeholder text or fake data."
 steps: "Collect a real sample."
 steps: "Put the sample in the layout."
 steps: "Test the longest, shortest, and empty values."
-code {
-  language: "rust"
-  body: "pub fn fits(text: &str, max_chars: usize) -> bool {\n    text.chars().count() <= max_chars\n}"
-}
 pitfalls: "A short fake name hides the overflow case."
 pitfalls: "An empty state has no message."
 verify: "The layout holds real content."

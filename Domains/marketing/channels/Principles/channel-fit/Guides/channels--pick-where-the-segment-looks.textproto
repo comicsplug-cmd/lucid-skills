@@ -4,10 +4,6 @@ when: "A campaign runs on a channel the segment does not use."
 steps: "Name where the segment looks."
 steps: "Pick those channels."
 steps: "Drop the other channels."
-code {
-  language: "rust"
-  body: "pub fn in_channel(used_channels: &[&str], channel: &str) -> bool { used_channels.contains(&channel) }"
-}
 pitfalls: "The segment never uses the channel."
 pitfalls: "The budget is split over five channels."
 verify: "Each channel has a segment reason."

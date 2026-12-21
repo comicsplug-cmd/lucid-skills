@@ -4,10 +4,6 @@ when: "A clickable element has no visible sign."
 steps: "List each clickable element."
 steps: "Add a visible sign of its function."
 steps: "Check the sign without colour."
-code {
-  language: "rust"
-  body: "pub fn needs_sign(tag: &str) -> bool {\n    matches!(tag, \"button\" | \"a\" | \"input\")\n}"
-}
 pitfalls: "A button has no border and no fill."
 pitfalls: "A link looks like body text."
 verify: "Each control has a visible sign."

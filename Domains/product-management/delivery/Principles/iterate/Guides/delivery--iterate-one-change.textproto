@@ -4,10 +4,6 @@ when: "A cycle changes the flow and the copy and the price."
 steps: "Pick one change from the feedback."
 steps: "Ship it."
 steps: "Measure the result and keep or revert."
-code {
-  language: "rust"
-  body: "pub fn one_change(changes: &[&str]) -> bool { changes.len() == 1 }"
-}
 pitfalls: "Five changes land in one cycle."
 pitfalls: "No one knows which change helped."
 verify: "Each cycle has one change."

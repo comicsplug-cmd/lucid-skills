@@ -4,13 +4,18 @@
 
 syntax = "proto3";
 
-package lucid.v5;
+package lucid.v6;
 
 message Skill {
   string domain = 1;
   string description = 2;
   string preamble = 3;
   repeated Component components = 4;
+  // Languages allowed in guide code blocks. Empty means this domain carries no code.
+  repeated string code_languages = 5;
+  // Domain-level store. Principles reference these ids.
+  repeated Source standards = 6;
+  repeated Source practitioner_notes = 7;
 }
 
 message Component {
@@ -27,8 +32,9 @@ message Principle {
   string how = 5;
   string deliberate_break = 6;
   repeated Guide guides = 7;
-  repeated Source standards = 8;
-  repeated Source practitioner_notes = 9;
+  // Ids in the domain-level Standards and Practitioner-Notes store.
+  repeated string standards = 8;
+  repeated string practitioner_notes = 9;
 }
 
 message Guide {

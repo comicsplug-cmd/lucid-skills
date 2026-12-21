@@ -8,7 +8,8 @@ the storage format, or the skill model. This file replaces all earlier explanati
 A skill is a body of craft knowledge. A skill has this shape:
 
 ```
-Domain -> Component -> Principle -> (Guide, Standard, Practitioner's Note)
+Domain -> Component -> Principle -> Guide
+Domain -> Standards store + Practitioner-Notes store (referenced by principle id)
 ```
 
 ### 1.1 Domain
@@ -42,11 +43,12 @@ A principle is not one line of text. A principle is a full record with these par
 4. How it guides. The default move that the practitioner makes.
 5. Breaking it, on purpose. The case where a deliberate break is correct, and the reason
    that justifies the break.
-6. Guides. Links to the guides that apply this principle.
-7. Sources. Links to the standards and practitioner's notes that support this principle.
+6. Guide. Exactly one guide that expands this principle into a procedure.
+7. Sources. IDs of the standards and practitioner's notes that support this principle.
+   The records live in the domain-level stores.
 
-The principle folder is the top-level folder for its guides, its standards, and its
-practitioner's notes.
+The principle folder holds the principle record and its one guide. Standards and
+practitioner's notes live once in the domain-level stores.
 
 ### 1.4 Guide
 
@@ -57,10 +59,13 @@ MWG style:
 WHEN / DO / [CODE] / PITFALLS / VERIFY / SRC
 ```
 
-Each principle has its own guide. A guide cites the principle that it applies. A guide
-gives the exact steps, the failure cases, and the check. Include code only when the craft
-uses code, commands, or markup. Do not add stub code for non-software crafts. A good guide
-stops the model from guessing, from thinking too long, and from making many revisions.
+Each principle has exactly one guide, and a guide id belongs to one principle. The guide is
+the principle expanded into a procedure: `when` states the trigger, `steps` expand `how`,
+`pitfalls` name the failures `why` warns about, `verify` checks the law, and `sources` cite
+sources held by the principle. Include code only when the craft uses code, commands, or
+markup, and declare the allowed languages in the domain `SKILL.textproto` as
+`code_languages`. Do not add stub code for non-software crafts. A good guide stops the
+model from guessing, from thinking too long, and from making many revisions.
 
 ### 1.5 Standard
 
@@ -85,8 +90,10 @@ A note record has a URL or a path, a verbatim quote or a description, and a loca
 
 ### 1.7 Folder ownership
 
-The principle is the top-level folder for the standard and the practitioner's note.
-A standard and a note live inside the principle that they support.
+A standard or a practitioner's note is stored once in the domain that owns it, under
+`Standards/` or `Practitioner-Notes/`. A principle references it by ID in `standards:` or
+`practitioner_notes:`. Do not copy a source into a principle folder. A source that must
+differ for another principle is a new source with a new id and a new quote.
 
 ## 2. Folder Layout
 
@@ -97,19 +104,21 @@ under its domain. Each principle has one folder under its component.
 ```
 repo/
 ├── Domains/
-│   └── <domain>/
-│       ├── SKILL.textproto              # domain skill manifest
-│       └── <Component>/
-│           ├── COMPONENT.textproto      # component record
-│           └── Principles/
-│               └── <Principle>/
-│                   ├── PRINCIPLE.textproto        # principle record
-│                   ├── Guides/
-│                   │   └── <guide-id>.textproto   # MWG-style guide
-│                   ├── Standards/
-│                   │   └── <work>.textproto       # normative source record
-│                   └── Practitioner-Notes/
-│                       └── <work>.textproto       # example in action
+│   ├── <domain>/
+│   │   ├── SKILL.textproto              # domain manifest (+ code_languages)
+│   │   ├── Standards/
+│   │   │   └── <id>.textproto           # normative source record
+│   │   ├── Practitioner-Notes/
+│   │   │   ├── <id>.textproto           # example in action
+│   │   │   └── <id>.html                # optional body
+│   │   └── <Component>/
+│   │       ├── COMPONENT.textproto      # component record
+│   │       └── Principles/
+│   │           └── <Principle>/
+│   │               ├── PRINCIPLE.textproto        # principle record + source ids
+│   │               └── Guides/
+│   │                   └── <guide-id>.textproto   # MWG-style guide
+│   └── draft/                           # parked domains awaiting rebuild; not loaded
 ├── Schema/
 │   └── lucid.proto          # the single schema for all records
 ├── core/                    # Rust crate: model, textproto parser, wire codec, gate, compiler
@@ -121,9 +130,11 @@ Rules:
 
 1. Use the literal name `Domains` for the top-level domain folder.
 2. Use one folder for each component.
-3. Use one folder for each principle. Put its guides, standards, and notes inside it.
-4. Do not put a standard or a note in a shared folder outside the principle.
-5. Do not use a JSON file.
+3. Use one folder for each principle. Put exactly one guide inside it.
+4. Put standards and practitioner's notes once in the domain-level `Standards/` and
+   `Practitioner-Notes/` folders. Reference them by id from the principle.
+5. Do not use a JSON file. The gate rejects JSON and placeholder `example-*` ids.
+6. Domains that are not ready for the gate live in `Domains/draft/<domain>/` until rebuilt.
 
 ## 3. Storage Format
 
@@ -131,8 +142,8 @@ Do not use JSON. JSON is banned for all skill data.
 
 Use Protocol Buffers (proto3) as the single data format:
 
-1. `Schema/lucid.proto` defines every record: `Domain`, `Component`, `Principle`,
-   `Guide`, `Standard`, `PractitionerNote`, `Source`.
+1. `Schema/lucid.proto` defines every record: `Skill`, `Component`, `Principle`,
+   `Guide`, `CodeBlock`, `Source`, and `Corpus`.
 2. Authors write records in protobuf text format (`.textproto`). Text format is typed,
    schema-checked, and has no JSON quoting noise.
 3. The compiler writes canonical binary wire format. Use deterministic serialization:
@@ -140,8 +151,10 @@ Use Protocol Buffers (proto3) as the single data format:
 4. The runtime reads only the binary wire format. The runtime does not parse text.
 5. The binary payload is the embedded skill payload. It is compact, fast, and language
    neutral.
-6. The gate rejects any record that does not match the schema. The gate also rejects
-   non-deterministic output.
+6. The gate rejects any record that does not match the schema. It also rejects a
+   principle with zero or more than one guide, duplicate guide ids or guide bodies,
+   duplicate source ids or source bodies, ids not in the domain `code_languages` list,
+   placeholder ids, and non-deterministic output.
 
 Implementation constraints: pure safe Rust, no `*-sys` crates, no JSON crate. The build
 fails closed.

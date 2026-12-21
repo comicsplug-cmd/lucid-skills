@@ -4,10 +4,6 @@ when: "The first design is rejected and the opposite option looks fresh."
 steps: "Write the most opposing design in one sentence."
 steps: "List the facts of the case that the opposing design ignores."
 steps: "Reject the opposing design unless a fact of the case selects it."
-code {
-  language: "rust"
-  body: "pub fn reject_opposing(obvious: &str, opposing: &str, fact: &str) -> &'static str {\n    if fact.is_empty() {\n        \"reject both defaults\"\n    } else {\n        let _ = (obvious, opposing);\n        \"choose from the facts\"\n    }\n}"
-}
 pitfalls: "The team uses the opposite choice as a shortcut to look original."
 pitfalls: "The choice breaks a user expectation without a reason from the case."
 verify: "The decision record names the opposing design and the reason to reject it."

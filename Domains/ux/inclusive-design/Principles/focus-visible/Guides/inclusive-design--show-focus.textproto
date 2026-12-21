@@ -4,10 +4,6 @@ when: "A keyboard user tabs through the page."
 steps: "Tab through each control."
 steps: "Check that each control shows focus."
 steps: "Replace the default outline with a stronger indicator."
-code {
-  language: "rust"
-  body: "pub fn focus_ring(outline: u32, offset: u32) -> bool {\n    outline > 0 && offset > 0\n}"
-}
 pitfalls: "The stylesheet sets outline none with no replacement."
 pitfalls: "The focus ring has low contrast."
 verify: "Each control shows a visible focus ring."

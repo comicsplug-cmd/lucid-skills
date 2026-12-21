@@ -4,10 +4,6 @@ when: "A finding rests on one disassembler only."
 steps: "Repeat the finding with a second tool."
 steps: "Use a second input."
 steps: "Compare the results."
-code {
-  language: "rust"
-  body: "pub fn agrees(a: &str, b: &str) -> bool { a == b }"
-}
 pitfalls: "Two tools give two answers with no note."
 pitfalls: "The finding has one method."
 verify: "Each finding has two methods."

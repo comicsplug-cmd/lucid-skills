@@ -4,3 +4,5 @@ law: "Dependencies between steps exist as an explicit graph the scheduler can se
 why: "Hidden dependencies. A step that waits for a file to appear. Run in an order nobody declared and fail in ways nobody can replay."
 how: "Declare upstream steps for every step. A step never waits on a side effect."
 deliberate_break: "A sensor or event trigger may start a pipeline outside the graph when the trigger is declared as an input. Waiting on an undeclared file is the defect."
+standards: "dagster-assets"
+practitioner_notes: "prefect-flows"

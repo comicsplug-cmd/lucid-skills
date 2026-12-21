@@ -4,3 +4,6 @@ law: "At any given time there is one mutable reference or any number of immutabl
 why: "The rule outlaws the data race at compile time: writers exclude readers, readers exclude writers, by construction."
 how: "Choose the reference kind the access needs. Never hold both kinds of one value at once."
 deliberate_break: "Interior mutability (Cell, RefCell, Mutex, atomics) deliberately opts out at runtime. Use it when the borrow cannot be expressed statically (shared graph, callback) and pay the runtime check."
+standards: "rust-borrowing"
+standards: "rust-ownership"
+standards: "rust-variables"

@@ -9,9 +9,13 @@ fn domains_root() -> PathBuf {
 }
 
 #[test]
-fn all_59_domains_load_and_pass_gate() {
+fn all_active_domains_load_and_pass_gate() {
     let skills = load_all(&domains_root()).unwrap();
-    assert_eq!(skills.len(), 59, "expected 34 existing + 25 new domains");
+    assert_eq!(
+        skills.len(),
+        35,
+        "expected 35 active domains (24 placeholder domains sit in Domains/draft)"
+    );
     for skill in &skills {
         let issues = validate(skill);
         assert!(
@@ -23,9 +27,38 @@ fn all_59_domains_load_and_pass_gate() {
 }
 
 #[test]
-fn all_new_domains_are_present() {
-    let skills = load_all(&domains_root()).unwrap();
-    let names: Vec<&str> = skills.iter().map(|s| s.domain.as_str()).collect();
+fn active_and_draft_domains_total_59() {
+    let root = domains_root();
+    let active = std::fs::read_dir(&root)
+        .unwrap()
+        .filter_map(|e| e.ok())
+        .filter(|e| e.path().join("SKILL.textproto").is_file())
+        .count();
+    let draft = std::fs::read_dir(root.join("draft"))
+        .unwrap()
+        .filter_map(|e| e.ok())
+        .filter(|e| e.path().join("SKILL.textproto").is_file())
+        .count();
+    assert_eq!(active, 35);
+    assert_eq!(draft, 24);
+    assert_eq!(active + draft, 59);
+}
+
+#[test]
+fn all_new_domains_are_present_active_or_draft() {
+    let root = domains_root();
+    let mut names: Vec<String> = load_all(&root)
+        .unwrap()
+        .iter()
+        .map(|s| s.domain.clone())
+        .collect();
+    for entry in std::fs::read_dir(root.join("draft")).unwrap() {
+        let entry = entry.unwrap();
+        if entry.path().join("SKILL.textproto").is_file() {
+            names.push(entry.file_name().to_string_lossy().into_owned());
+        }
+    }
+    let names: Vec<&str> = names.iter().map(String::as_str).collect();
     let expected = [
         "drawing",
         "painting",
@@ -111,13 +144,33 @@ fn every_component_has_principles_and_every_principle_has_guide_and_source() {
                     component.id,
                     principle.id
                 );
+                let refs: Vec<&str> = principle
+                    .standards
+                    .iter()
+                    .chain(principle.practitioner_notes.iter())
+                    .map(String::as_str)
+                    .collect();
                 assert!(
-                    !principle.standards.is_empty() || !principle.practitioner_notes.is_empty(),
+                    !refs.is_empty(),
                     "{}/{}/{} has no source",
                     skill.domain,
                     component.id,
                     principle.id
                 );
+                for sid in refs {
+                    assert!(
+                        skill
+                            .standards
+                            .iter()
+                            .chain(skill.practitioner_notes.iter())
+                            .any(|s| s.id == sid),
+                        "{}/{}/{} references missing source {}",
+                        skill.domain,
+                        component.id,
+                        principle.id,
+                        sid
+                    );
+                }
                 for guide in &principle.guides {
                     assert!(
                         !guide.steps.is_empty(),

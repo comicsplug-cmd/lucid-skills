@@ -4,10 +4,6 @@ when: "A report credits all conversions to the last click."
 steps: "Name the model in the report."
 steps: "Show the journey under a second model."
 steps: "State the model in each decision."
-code {
-  language: "rust"
-  body: "pub fn credit(model: &str, last_click: bool) -> bool { model == \"last-touch\" && last_click }"
-}
 pitfalls: "The report hides the model."
 pitfalls: "A channel is cut on one model only."
 verify: "Each report names the model."

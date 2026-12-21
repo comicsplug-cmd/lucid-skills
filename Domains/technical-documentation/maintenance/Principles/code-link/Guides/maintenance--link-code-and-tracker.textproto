@@ -4,12 +4,8 @@ when: "A document has no link to the source or the issue tracker."
 steps: "Add the source link."
 steps: "Add the issue tracker link."
 steps: "Check the links on each release."
-code {
-  language: "rust"
-  body: "pub fn has_links(source: &str, issues: &str) -> bool {\n    !source.is_empty() && !issues.is_empty()\n}"
-}
 pitfalls: "The source link points to an old repository."
 pitfalls: "The issue link is missing."
 verify: "Both links resolve."
 verify: "The links are checked on release."
-sources: "writethedocs-guide"
+sources: "writethedocs-guide-6"

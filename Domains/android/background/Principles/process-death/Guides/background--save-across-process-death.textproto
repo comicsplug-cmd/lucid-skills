@@ -4,10 +4,6 @@ when: "The activity restarts with empty fields after a process stop."
 steps: "List the state that must survive."
 steps: "Save that state."
 steps: "Restore the state on create."
-code {
-  language: "rust"
-  body: "pub fn restored(saved: Option<&str>) -> &str { saved.unwrap_or(\"\") }"
-}
 pitfalls: "The screen restarts empty."
 pitfalls: "A large object is saved with no need."
 verify: "The state survives a process stop."

@@ -4,10 +4,6 @@ when: "A static listing is treated as the full code."
 steps: "Compare the file bytes with the memory bytes."
 steps: "Mark each difference."
 steps: "State the limit of the static view."
-code {
-  language: "rust"
-  body: "pub fn same_bytes(file: &[u8], memory: &[u8]) -> bool { file == memory }"
-}
 pitfalls: "The memory code differs from the file."
 pitfalls: "The report hides the static limit."
 verify: "Each difference is marked."

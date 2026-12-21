@@ -4,10 +4,6 @@ when: "An ad uses a word that the page does not show."
 steps: "Use the query words in the ad."
 steps: "Show the same offer on the page."
 steps: "Remove the words that do not match."
-code {
-  language: "rust"
-  body: "pub fn matches(query: &str, ad: &str, page: &str) -> bool { !query.is_empty() && ad.contains(query) && page.contains(query) }"
-}
 pitfalls: "The ad names a feature that the page does not show."
 pitfalls: "The query has no match on the page."
 verify: "The ad repeats the query words."

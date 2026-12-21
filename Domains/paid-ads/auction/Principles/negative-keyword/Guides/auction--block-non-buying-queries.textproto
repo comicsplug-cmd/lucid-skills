@@ -4,10 +4,6 @@ when: "A campaign pays for job-seeker queries."
 steps: "Read the search terms report."
 steps: "Find the terms with no buying intent."
 steps: "Add each term as a negative keyword."
-code {
-  language: "rust"
-  body: "pub fn blocked(term: &str, negatives: &[&str]) -> bool { negatives.contains(&term) }"
-}
 pitfalls: "The budget goes to job-seeker clicks."
 pitfalls: "The search terms report is never read."
 verify: "Each non-buying term is blocked."

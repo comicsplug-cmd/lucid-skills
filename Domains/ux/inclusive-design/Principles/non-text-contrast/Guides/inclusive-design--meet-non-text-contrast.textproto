@@ -4,10 +4,6 @@ when: "A control border or a meaningful icon has low contrast."
 steps: "Find each control border and each meaningful icon."
 steps: "Measure the contrast with its background."
 steps: "Raise the contrast to at least 3:1."
-code {
-  language: "rust"
-  body: "pub fn cue_contrast(ratio: f32) -> bool {\n    ratio >= 3.0\n}"
-}
 pitfalls: "A text field border is light grey on white."
 pitfalls: "An icon that carries meaning is low contrast."
 verify: "Each control boundary meets 3:1."

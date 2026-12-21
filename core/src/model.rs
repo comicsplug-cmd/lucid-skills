@@ -7,6 +7,9 @@ pub struct Skill {
     pub description: String,
     pub preamble: String,
     pub components: Vec<Component>,
+    pub code_languages: Vec<String>,
+    pub standards: Vec<Source>,
+    pub practitioner_notes: Vec<Source>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -25,8 +28,8 @@ pub struct Principle {
     pub how: String,
     pub deliberate_break: String,
     pub guides: Vec<Guide>,
-    pub standards: Vec<Source>,
-    pub practitioner_notes: Vec<Source>,
+    pub standards: Vec<String>,
+    pub practitioner_notes: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -92,8 +95,11 @@ impl Skill {
             description: req(&mut r, "description")?,
             preamble: req(&mut r, "preamble")?,
             components: Vec::new(),
+            code_languages: r.take_repeated_string("code_languages")?,
+            standards: Vec::new(),
+            practitioner_notes: Vec::new(),
         };
-        r.check_unknown(&["domain", "description", "preamble"])?;
+        r.check_unknown(&["domain", "description", "preamble", "code_languages"])?;
         require_ident(&skill.domain, "domain")?;
         Ok(skill)
     }
@@ -124,10 +130,19 @@ impl Principle {
             how: req(&mut r, "how")?,
             deliberate_break: req(&mut r, "deliberate_break")?,
             guides: Vec::new(),
-            standards: Vec::new(),
-            practitioner_notes: Vec::new(),
+            standards: r.take_repeated_string("standards")?,
+            practitioner_notes: r.take_repeated_string("practitioner_notes")?,
         };
-        r.check_unknown(&["id", "name", "law", "why", "how", "deliberate_break"])?;
+        r.check_unknown(&[
+            "id",
+            "name",
+            "law",
+            "why",
+            "how",
+            "deliberate_break",
+            "standards",
+            "practitioner_notes",
+        ])?;
         require_ident(&principle.id, "principle id")?;
         Ok(principle)
     }

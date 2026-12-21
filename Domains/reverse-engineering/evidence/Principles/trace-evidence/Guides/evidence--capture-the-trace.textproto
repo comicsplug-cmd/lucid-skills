@@ -4,10 +4,6 @@ when: "A finding has no trace and no artifact."
 steps: "Capture the trace."
 steps: "Mark where the data changes."
 steps: "Attach the trace to the claim."
-code {
-  language: "rust"
-  body: "pub fn has_trace(trace: &str) -> bool { !trace.trim().is_empty() }"
-}
 pitfalls: "The finding rests on memory."
 pitfalls: "Another person cannot repeat the check."
 verify: "Each finding has a trace."

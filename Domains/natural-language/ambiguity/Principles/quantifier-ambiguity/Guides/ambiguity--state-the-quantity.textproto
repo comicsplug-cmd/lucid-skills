@@ -4,12 +4,8 @@ when: "A text uses a quantity word with more than one reading."
 steps: "Find the quantity word."
 steps: "Write the count or the range that the case needs."
 steps: "Replace the quantity word with the count or the range."
-code {
-  language: "rust"
-  body: "pub fn quantity(value: Option<u32>, unit: &str) -> String {\n    match value {\n        Some(n) => format!(\"{n} {unit}\"),\n        None => format!(\"all {unit}\"),\n    }\n}"
-}
 pitfalls: "Most users see the message."
 pitfalls: "The reader does not know the count or the range."
 verify: "Each quantity has one reading."
 verify: "The count or the range is written in the text."
-sources: "wikipedia-gricean-maxims"
+sources: "wikipedia-gricean-maxims-2"

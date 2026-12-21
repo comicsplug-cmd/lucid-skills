@@ -335,6 +335,9 @@ mod tests {
             domain: domain.into(),
             description: format!("{domain} craft"),
             preamble: "preamble".into(),
+            code_languages: Vec::new(),
+            standards: Vec::new(),
+            practitioner_notes: Vec::new(),
             components: vec![Component {
                 id: "core".into(),
                 summary: "summary".into(),

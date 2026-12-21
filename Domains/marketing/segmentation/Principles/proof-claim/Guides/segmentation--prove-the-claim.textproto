@@ -4,10 +4,6 @@ when: "A campaign makes a claim with no proof."
 steps: "Write the claim."
 steps: "Add the proof that the segment trusts."
 steps: "Remove the claim if no proof exists."
-code {
-  language: "rust"
-  body: "pub fn has_proof(claim: &str, proof: &str) -> bool { !claim.is_empty() && !proof.trim().is_empty() }"
-}
 pitfalls: "The claim says best with no measure."
 pitfalls: "The proof is from a source the segment rejects."
 verify: "Each claim has a proof."

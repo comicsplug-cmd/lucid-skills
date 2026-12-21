@@ -4,3 +4,5 @@ law: "Exit code zero is the only success signal. Every other code names a failur
 why: "Partial work reported as success poisons every automation downstream. The exit code is the one bit of output scripts always read."
 how: "Reserve zero for completed work. Partial work exits non-zero under its documented code."
 deliberate_break: "A command whose job is a check (tool check, grep) may return non-zero for a negative result by convention (1 = answer is no). Document which code means 'ran fine, answer is no'."
+standards: "rust-process-exit"
+practitioner_notes: "clig"

@@ -4,10 +4,6 @@ when: "A bid costs more than the sale it wins."
 steps: "Compute the conversion value."
 steps: "Set the bid below that value."
 steps: "Check the cost for each conversion."
-code {
-  language: "rust"
-  body: "pub fn bid_ok(bid: f64, value: f64) -> bool { bid <= value }"
-}
 pitfalls: "The bid is higher than the order value."
 pitfalls: "The account loses money on each click."
 verify: "Each bid sits below the value."

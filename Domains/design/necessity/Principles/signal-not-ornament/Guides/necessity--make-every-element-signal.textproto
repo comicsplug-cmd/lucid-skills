@@ -4,10 +4,6 @@ when: "A design adds colour, borders, shadows, or icons without a stated purpose
 steps: "For each visual element, write the signal that it carries."
 steps: "Remove the element if the signal is absent."
 steps: "Make sure a clickable element still shows that it is clickable."
-code {
-  language: "rust"
-  body: "pub fn has_signal(element: &str, signal: &str) -> bool {\n    !element.is_empty() && !signal.trim().is_empty()\n}"
-}
 pitfalls: "Flat styling removes the signifier from a button."
 pitfalls: "A colour carries meaning with no text or shape backup."
 verify: "Each visual element has a named signal."

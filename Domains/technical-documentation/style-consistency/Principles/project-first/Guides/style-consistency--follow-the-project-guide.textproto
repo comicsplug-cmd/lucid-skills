@@ -4,12 +4,8 @@ when: "A general style guide conflicts with the project style guide."
 steps: "Find the project style guide."
 steps: "Apply the project rule."
 steps: "Use the general guide for open questions."
-code {
-  language: "rust"
-  body: "pub fn pick_rule(project: Option<&str>, general: &str) -> &str {\n    project.unwrap_or(general)\n}"
-}
 pitfalls: "A general guide overrides a project term."
 pitfalls: "Two terms describe the same object."
 verify: "The project term wins."
 verify: "The general guide covers only open questions."
-sources: "google-style-guide"
+sources: "google-style-guide-2"

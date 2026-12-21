@@ -4,10 +4,6 @@ when: "A report lists every target with no runtime trace."
 steps: "List the dynamic jumps."
 steps: "Mark each target as unknown."
 steps: "Confirm with a runtime trace."
-code {
-  language: "rust"
-  body: "pub fn unknown_target(trace: Option<&str>) -> bool { trace.is_none() }"
-}
 pitfalls: "A dynamic jump has a guessed target."
 pitfalls: "The report claims full coverage."
 verify: "Each dynamic jump is marked."

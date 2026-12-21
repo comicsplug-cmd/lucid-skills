@@ -4,3 +4,5 @@ law: "A warehouse table that overwrites history destroys the record of what was 
 why: "A mutable source overwrites a status in place. The warehouse that copies it loses every earlier state and every decision made from one."
 how: "Model changing attributes as slowly changing dimensions with validity windows, not overwrites."
 deliberate_break: "A high-churn append-only log or a scratch table may overwrite state when history is kept elsewhere and declared. Silently overwriting a status dimension is the defect."
+standards: "mode-sql-data-types"
+practitioner_notes: "dbt-snapshots"

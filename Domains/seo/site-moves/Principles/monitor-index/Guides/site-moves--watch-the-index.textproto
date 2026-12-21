@@ -4,10 +4,6 @@ when: "A site move ends with no index check."
 steps: "Record the baseline."
 steps: "Watch the index count each day."
 steps: "Watch organic traffic each day."
-code {
-  language: "rust"
-  body: "pub fn at_baseline(now: f64, base: f64) -> bool { now >= base * 0.95 }"
-}
 pitfalls: "The index count drops with no alert."
 pitfalls: "The move has no baseline."
 verify: "Each move has a baseline."

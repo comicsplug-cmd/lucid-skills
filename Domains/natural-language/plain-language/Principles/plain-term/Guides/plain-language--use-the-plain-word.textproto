@@ -4,10 +4,6 @@ when: "A text uses a rare word or an indirect phrase."
 steps: "Find the rare word or the indirect phrase."
 steps: "Write the plain word for the same meaning."
 steps: "Check that the meaning does not change."
-code {
-  language: "rust"
-  body: "pub fn prefer_plain(term: &str, plain: &str) -> &str {\n    if plain.is_empty() { term } else { plain }\n}"
-}
 pitfalls: "Use a euphemism for a simple action."
 pitfalls: "A rare word hides the meaning from a new reader."
 verify: "Each term has one plain meaning."

@@ -4,10 +4,6 @@ when: "A site move leaves old URLs with no redirect."
 steps: "List each old URL and new URL."
 steps: "Add one 301 redirect."
 steps: "Test each redirect."
-code {
-  language: "rust"
-  body: "pub fn same_redirect(old: &str, target: &str) -> bool { !old.is_empty() && !target.is_empty() }"
-}
 pitfalls: "Two old URLs point to one new URL with no plan."
 pitfalls: "An old URL returns 404."
 verify: "Each old URL has one redirect."

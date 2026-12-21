@@ -1,7 +1,7 @@
 use crate::error::{Error, Result};
 use crate::model::Skill;
 
-pub const SCHEMA_VERSION: &str = "lucid.v5";
+pub const SCHEMA_VERSION: &str = "lucid.v6";
 
 fn put_varint(out: &mut Vec<u8>, mut v: u64) {
     loop {

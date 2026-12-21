@@ -5,7 +5,7 @@ pub mod router;
 
 use lucid_core::compile::compile_all;
 use lucid_core::error::{Error, Result};
-use lucid_core::gate::validate;
+use lucid_core::gate::{validate, validate_corpus};
 use lucid_core::pack::encode_corpus;
 use lucid_core::store::{find_banned_files, load_all};
 use std::fs;
@@ -149,6 +149,10 @@ fn cmd_gate(args: &[String]) -> Result<()> {
                 println!("FAIL {}: {}: {}", skill.domain, issue.path, issue.message);
             }
         }
+    }
+    for issue in validate_corpus(&skills) {
+        println!("FAIL {}: {}", issue.path, issue.message);
+        failures += 1;
     }
     if failures > 0 {
         return Err(Error::Model(format!(
@@ -338,13 +342,29 @@ fn cmd_show(args: &[String]) -> Result<()> {
         }
         println!("sources: {}", g.sources.join(", "));
     }
-    for s in principle
+    for sid in principle
         .standards
         .iter()
         .chain(principle.practitioner_notes.iter())
     {
-        println!("source {} | {} | {}", s.id, s.title, s.locator);
-        println!("quote: {}", s.quote);
+        let found = skill
+            .standards
+            .iter()
+            .chain(skill.practitioner_notes.iter())
+            .find(|s| &s.id == sid);
+        match found {
+            Some(s) => {
+                println!("source {} | {} | {}", s.id, s.title, s.locator);
+                println!("quote: {}", s.quote);
+                if !s.url.trim().is_empty() {
+                    println!("url: {}", s.url);
+                }
+                if !s.path.trim().is_empty() {
+                    println!("path: {}", s.path);
+                }
+            }
+            None => println!("source {sid} (missing)"),
+        }
     }
     Ok(())
 }
@@ -359,6 +379,13 @@ fn load_and_check(root: &Path) -> Result<Vec<lucid_core::Skill>> {
                 skill.domain
             )));
         }
+    }
+    let corpus_issues = validate_corpus(&skills);
+    if !corpus_issues.is_empty() {
+        return Err(Error::Model(format!(
+            "corpus fails the gate: {}: {}",
+            corpus_issues[0].path, corpus_issues[0].message
+        )));
     }
     Ok(skills)
 }
