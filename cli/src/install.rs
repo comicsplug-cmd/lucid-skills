@@ -48,7 +48,7 @@ fn router_skill() -> String {
         "",
         "1. Run `lucid index` to see each domain skill and its capability.",
         "2. Run `lucid find \"<task>\"` to get the best domain, component, principle, and guide.",
-        "3. Run `lucid show <domain>/<component>/<principle>` to read the principle, guide, code, pitfalls, verify, and sources.",
+        "3. Run `lucid show <domain>/<component>/<principle>` to read the principle, guide, pitfalls, verify, sources, and any code.",
         "4. Load only the domain skill that the user names or that `lucid find` selects.",
         "Do not read `skill.pb` directly. The CLI reads the binary payload for you.",
         "The router does not contain domain knowledge.",

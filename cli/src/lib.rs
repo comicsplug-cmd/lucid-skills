@@ -123,7 +123,7 @@ fn print_help() {
          \x20 list    [--domains DIR]              List domains and components.\n\
          \x20 index   [--domains DIR]              List domains, capabilities, and components.\n\
          \x20 find    [--domains DIR] <task>       Find the best domain, principle, and guide.\n\
-         \x20 show    [--domains DIR] <path>       Show principle, guide, code, pitfalls, verify, sources.\n\
+         \x20 show    [--domains DIR] <path>       Show principle, guide, pitfalls, verify, sources, and any code.\n\
          \x20 install [--root DIR | --auto]         Install domain skills, router, and updater.\n\
          \x20 update  [--root DIR | --auto]         Update all installed Lucid skills at once."
     );
@@ -323,7 +323,11 @@ fn cmd_show(args: &[String]) -> Result<()> {
             println!("step {}: {}", i + 1, step);
         }
         for c in &g.code {
-            println!("code ({}):", c.language);
+            if c.language.trim().is_empty() {
+                println!("code:");
+            } else {
+                println!("code ({}):", c.language);
+            }
             println!("{}", c.body);
         }
         for p in &g.pitfalls {

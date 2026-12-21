@@ -120,13 +120,31 @@ fn every_component_has_principles_and_every_principle_has_guide_and_source() {
                 );
                 for guide in &principle.guides {
                     assert!(
-                        !guide.code.is_empty(),
-                        "{}/{}/{}/{} has no code block",
+                        !guide.steps.is_empty(),
+                        "{}/{}/{}/{} has no steps",
                         skill.domain,
                         component.id,
                         principle.id,
                         guide.id
                     );
+                    assert!(
+                        !guide.verify.is_empty(),
+                        "{}/{}/{}/{} has no verify step",
+                        skill.domain,
+                        component.id,
+                        principle.id,
+                        guide.id
+                    );
+                    for block in &guide.code {
+                        assert!(
+                            !block.body.trim().is_empty(),
+                            "{}/{}/{}/{} has an empty code block body",
+                            skill.domain,
+                            component.id,
+                            principle.id,
+                            guide.id
+                        );
+                    }
                 }
             }
         }

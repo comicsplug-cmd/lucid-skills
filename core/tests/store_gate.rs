@@ -68,14 +68,35 @@ fn gate_rejects_broken_reference_and_empty_fields() {
 }
 
 #[test]
-fn gate_rejects_guide_without_code_or_verify() {
+fn gate_allows_guide_without_code() {
     let mut skill = load_domain(&fixture_root().join("cli")).unwrap();
     let g = &mut skill.components[0].principles[0].guides[0];
     g.code.clear();
+    let issues = validate(&skill);
+    assert!(issues.is_empty(), "unexpected issues: {issues:?}");
+}
+
+#[test]
+fn gate_rejects_guide_without_steps_or_verify() {
+    let mut skill = load_domain(&fixture_root().join("cli")).unwrap();
+    let g = &mut skill.components[0].principles[0].guides[0];
     g.verify.clear();
     g.steps.clear();
     let issues = validate(&skill);
-    assert_eq!(issues.len(), 3, "{issues:?}");
+    assert_eq!(issues.len(), 2, "{issues:?}");
+}
+
+#[test]
+fn gate_rejects_empty_code_block_body() {
+    let mut skill = load_domain(&fixture_root().join("cli")).unwrap();
+    let g = &mut skill.components[0].principles[0].guides[0];
+    g.code.push(lucid_core::CodeBlock {
+        language: "rust".into(),
+        body: "   ".into(),
+    });
+    let issues = validate(&skill);
+    assert_eq!(issues.len(), 1, "{issues:?}");
+    assert!(issues[0].message.contains("code block body is empty"));
 }
 
 #[test]

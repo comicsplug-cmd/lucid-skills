@@ -153,8 +153,10 @@ pub fn validate(skill: &Skill) -> Vec<Issue> {
                 if guide.steps.is_empty() {
                     issues.push(Issue::new(&gpath, "guide has no steps"));
                 }
-                if guide.code.is_empty() {
-                    issues.push(Issue::new(&gpath, "guide has no code block"));
+                for block in &guide.code {
+                    if block.body.trim().is_empty() {
+                        issues.push(Issue::new(&gpath, "code block body is empty"));
+                    }
                 }
                 if guide.pitfalls.is_empty() {
                     issues.push(Issue::new(&gpath, "guide has no pitfalls"));

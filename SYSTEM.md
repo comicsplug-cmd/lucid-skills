@@ -54,12 +54,13 @@ A guide is the procedure for one job. A guide belongs to one principle. A guide 
 MWG style:
 
 ```
-WHEN / DO / CODE / PITFALLS / VERIFY / SRC
+WHEN / DO / [CODE] / PITFALLS / VERIFY / SRC
 ```
 
 Each principle has its own guide. A guide cites the principle that it applies. A guide
-gives the exact steps, the code, the failure cases, and the check. A good guide stops the
-model from guessing, from thinking too long, and from making many revisions.
+gives the exact steps, the failure cases, and the check. Include code only when the craft
+uses code, commands, or markup. Do not add stub code for non-software crafts. A good guide
+stops the model from guessing, from thinking too long, and from making many revisions.
 
 ### 1.5 Standard
 
