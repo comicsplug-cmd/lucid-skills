@@ -1,9 +1,9 @@
 #!/bin/sh
 # Lucid installer for Linux and macOS.
-# Usage: curl -fsSL https://codeberg.org/comicsplug-cmd/lucid-skills-v4/raw/branch/main/install.sh | sh
+# Usage: curl -fsSL https://codeberg.org/comicsplug-cmd/lucid-skills/raw/branch/main/install.sh | sh
 set -eu
 
-REPO="${LUCID_REPO:-https://codeberg.org/comicsplug-cmd/lucid-skills-v4.git}"
+REPO="${LUCID_REPO:-https://codeberg.org/comicsplug-cmd/lucid-skills.git}"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}/lucid"
 BIN="${LUCID_BIN_DIR:-$HOME/.local/bin}"
 

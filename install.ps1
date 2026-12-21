@@ -1,8 +1,8 @@
 # Lucid installer for Windows PowerShell.
-# Usage: irm https://codeberg.org/comicsplug-cmd/lucid-skills-v4/raw/branch/main/install.ps1 | iex
+# Usage: irm https://codeberg.org/comicsplug-cmd/lucid-skills/raw/branch/main/install.ps1 | iex
 $ErrorActionPreference = "Stop"
 
-$Repo = if ($env:LUCID_REPO) { $env:LUCID_REPO } else { "https://codeberg.org/comicsplug-cmd/lucid-skills-v4.git" }
+$Repo = if ($env:LUCID_REPO) { $env:LUCID_REPO } else { "https://codeberg.org/comicsplug-cmd/lucid-skills.git" }
 $Data = Join-Path $env:LOCALAPPDATA "lucid"
 $Bin = if ($env:LUCID_BIN_DIR) { $env:LUCID_BIN_DIR } else { Join-Path $env:LOCALAPPDATA "lucid\bin" }
 

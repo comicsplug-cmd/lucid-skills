@@ -12,13 +12,13 @@ or the skill model.
 Linux and macOS:
 
 ```sh
-curl -fsSL https://codeberg.org/comicsplug-cmd/lucid-skills-v4/raw/branch/main/install.sh | sh
+curl -fsSL https://codeberg.org/comicsplug-cmd/lucid-skills/raw/branch/main/install.sh | sh
 ```
 
 Windows PowerShell:
 
 ```powershell
-irm https://codeberg.org/comicsplug-cmd/lucid-skills-v4/raw/branch/main/install.ps1 | iex
+irm https://codeberg.org/comicsplug-cmd/lucid-skills/raw/branch/main/install.ps1 | iex
 ```
 
 The installer clones the repo, builds the `lucid` binary with cargo, copies the
