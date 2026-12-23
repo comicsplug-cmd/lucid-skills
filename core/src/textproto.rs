@@ -9,6 +9,7 @@ pub struct Record {
 pub enum Value {
     Str(String),
     Ident(String),
+    Int(i64),
     Message(Record),
 }
 
@@ -36,6 +37,7 @@ impl Record {
                 }
                 match v {
                     Value::Str(s) | Value::Ident(s) => found = Some(s),
+                    Value::Int(n) => found = Some(n.to_string()),
                     Value::Message(_) => {
                         return Err(Error::Model(format!("field '{name}' needs a string")));
                     }
@@ -55,6 +57,7 @@ impl Record {
             if n == name {
                 match v {
                     Value::Str(s) | Value::Ident(s) => out.push(s),
+                    Value::Int(n) => out.push(n.to_string()),
                     Value::Message(_) => {
                         return Err(Error::Model(format!("field '{name}' needs a string")));
                     }
@@ -101,6 +104,29 @@ impl Record {
             }
         }
         self.fields = kept;
+        Ok(out)
+    }
+
+    pub fn take_uint32(&mut self, name: &str) -> Result<Option<u32>> {
+        match self.take_string(name)? {
+            None => Ok(None),
+            Some(s) => s.parse::<u32>().map(Some).map_err(|_| {
+                Error::Model(format!(
+                    "field '{name}' needs an unsigned integer, got '{s}'"
+                ))
+            }),
+        }
+    }
+
+    pub fn take_repeated_uint32(&mut self, name: &str) -> Result<Vec<u32>> {
+        let mut out = Vec::new();
+        for s in self.take_repeated_string(name)? {
+            out.push(s.parse::<u32>().map_err(|_| {
+                Error::Model(format!(
+                    "field '{name}' needs an unsigned integer, got '{s}'"
+                ))
+            })?);
+        }
         Ok(out)
     }
 }
@@ -232,6 +258,28 @@ impl Parser {
                 Ok(Value::Str(s))
             }
             Some(c) if c.is_ascii_alphabetic() || c == '_' => Ok(Value::Ident(self.parse_ident()?)),
+            Some(c) if c.is_ascii_digit() || c == '-' => {
+                let start = self.pos;
+                if c == '-' {
+                    self.bump();
+                }
+                let mut digits = 0;
+                while matches!(self.peek(), Some(d) if d.is_ascii_digit()) {
+                    self.bump();
+                    digits += 1;
+                }
+                if digits == 0 {
+                    return self.err("expected digits after '-' in integer value");
+                }
+                if matches!(self.peek(), Some(d) if d.is_alphanumeric() || d == '_' || d == '.') {
+                    return self.err("invalid character in integer value");
+                }
+                let raw: String = self.chars[start..self.pos].iter().collect();
+                match raw.parse::<i64>() {
+                    Ok(n) => Ok(Value::Int(n)),
+                    Err(_) => self.err(format!("integer '{raw}' out of 64-bit range")),
+                }
+            }
             Some(c) => self.err(format!("unexpected character '{c}' in value")),
             None => self.err("missing value"),
         }

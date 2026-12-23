@@ -20,8 +20,8 @@ We build and push in strict dependency order defined in `SYSTEM.md` section 9:
 | Layer | Scope | Status |
 |---|---|---|
 | L0 | Spec reconciliation, locked domain/theme model, canonical URLs | Done |
-| L1 | `lucid.proto` v6 + pure-Rust codegen, generated model/wire/textproto, SHA-256 | In progress |
-| L2 | Canonical store loader, L1/L2 gates, per-domain `skill.pb` compiler, v5→v6 migration | Pending |
+| L1 | `lucid.proto` v6 + pure-Rust codegen, generated model/wire/textproto, SHA-256 | Done |
+| L2 | Canonical store loader, L1/L2 gates, per-domain `skill.pb` compiler, v5→v6 migration | In progress |
 | L3 | Binary-only runtime CLI, L3/L4 gates, domain-first installer, real updater | Pending |
 | L4 | Standalone foundation domains (`natural-language`, `design`, `system-design`, `programming`) | Pending |
 | L5 | Archetype pilots (`system-design`, `ai-engineering`, non-code pilot) | Pending |

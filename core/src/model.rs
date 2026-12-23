@@ -206,7 +206,7 @@ impl Value {
     pub fn as_str(&self) -> Option<&str> {
         match self {
             Value::Str(s) | Value::Ident(s) => Some(s),
-            Value::Message(_) => None,
+            Value::Int(_) | Value::Message(_) => None,
         }
     }
 }

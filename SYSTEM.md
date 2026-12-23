@@ -3,15 +3,15 @@
 Status: authoritative for the v6 build. Read this file before you change the
 taxonomy, folder layout, schema, compiler, gate, router, installer, or updater.
 
-Rollout state: L0 (this specification) complete. The code and `Domains/` tree on
-this commit still run the v5 store (`SKILL.textproto`, domain `Standards/` and
-`Practitioner-Notes/` folders with ID lists on `PRINCIPLE.textproto`), and park
-24 scaffold domains under `Domains/draft/<domain>/`. During L2 migration those
-24 domains move to flat `Domains/<domain>/` with `status: "draft"`. Layers L1,
-L2, and L3 bring schema, store/compiler, and runtime CLI into conformance with
-this document in dependency order. Each layer merges and pushes only when its own
-tests and checks pass. Where a later layer has not merged yet, this `Rollout
-state` line names the gap.
+Rollout state: L0 (specification) and L1 (schema v6, pure-Rust `lucid-codegen`,
+generated v6 structs / deterministic wire codecs / textproto mappings, pure-Rust
+SHA-256, verified `SkillPack` envelope) are merged. On this commit the `lucid`
+binary and `Domains/` tree still run the v5 store (`SKILL.textproto`, domain
+`Standards/` and `Practitioner-Notes/` folders with ID lists on `PRINCIPLE.textproto`,
+and 24 scaffold domains parked under `Domains/draft/`). L2 moves the store loader,
+L1/L2 gates, per-domain `skill.pb` compiler, and corpus migration to v6; L3 moves
+runtime commands and delivery to binary packs. Where a later layer has not merged
+yet, this `Rollout state` block names the gap.
 
 ## 1. Model
 
