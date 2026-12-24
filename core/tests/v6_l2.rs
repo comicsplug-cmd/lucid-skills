@@ -45,7 +45,7 @@ fn write_valid_v6_domain(root: &Path, domain_id: &str) {
     write(
         &format!("{domain_id}/DOMAIN.textproto"),
         &format!(
-            "id: \"{domain_id}\"\ntitle: \"Demo Craft\"\ndescription: \"Demo domain for tests.\"\ntheme: \"software\"\nstatus: DOMAIN_STATUS_ACTIVE\nprecedence: \"safety > law\"\nworkflow: \"Retrieve core guide then act.\"\nschema_version: \"6\"\n"
+            "id: \"{domain_id}\"\ntitle: \"Demo Craft\"\ndescription: \"Demo domain for tests.\"\ntheme: \"software\"\nstatus: DOMAIN_STATUS_DRAFT\nprecedence: \"safety > law\"\nworkflow: \"Retrieve core guide then act.\"\nschema_version: \"6\"\n"
         ),
         root,
     );
@@ -222,7 +222,7 @@ fn l1_rejects_inline_lists_bad_ident_missing_scalars_and_banned_files() {
     let dp = dir.join("DOMAIN.textproto");
     let s = fs::read_to_string(&dp)
         .unwrap()
-        .replace("status: DOMAIN_STATUS_ACTIVE\n", "");
+        .replace("status: DOMAIN_STATUS_DRAFT\n", "");
     fs::write(&dp, s).unwrap();
     let txt = issues_text(&check_domain_dir(&dir, true, false));
     assert!(txt.contains("status"), "{txt}");
@@ -630,8 +630,8 @@ fn in_place_migration_flattens_draft_dir_atomically() {
 
     let summary = migrate_corpus(&root, &root).unwrap();
     assert_eq!(summary.total, 2);
-    assert_eq!(summary.active, 1);
-    assert_eq!(summary.draft, 1);
+    assert_eq!(summary.active, 0);
+    assert_eq!(summary.draft, 2);
     assert!(!root.join("draft").exists(), "draft folder removed");
     assert!(root.join("active-one/DOMAIN.textproto").is_file());
     assert!(root.join("scaffold-one/DOMAIN.textproto").is_file());

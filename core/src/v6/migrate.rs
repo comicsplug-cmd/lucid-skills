@@ -797,11 +797,9 @@ fn migrate_one_domain(
         }
     }
 
-    let status = if forced_draft || has_example_source || components_out.is_empty() {
-        DomainStatus::Draft
-    } else {
-        DomainStatus::Active
-    };
+    // L4.4: migrated domains only become active after L3 and L4 gates pass.
+    let _ = (forced_draft, has_example_source);
+    let status = DomainStatus::Draft;
 
     let code_guides = components_out
         .iter()

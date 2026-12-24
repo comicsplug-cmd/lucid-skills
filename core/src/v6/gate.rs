@@ -12,6 +12,8 @@ use std::path::{Component as PathComponent, Path, PathBuf};
 pub enum GateTier {
     L1,
     L2,
+    L3,
+    L4,
 }
 
 impl GateTier {
@@ -19,7 +21,17 @@ impl GateTier {
         match self {
             Self::L1 => "L1",
             Self::L2 => "L2",
+            Self::L3 => "L3",
+            Self::L4 => "L4",
         }
+    }
+}
+
+/// Required compile/publish tiers by domain status: draft -> L1+L2, active -> L1-L4.
+pub fn required_tiers(status: DomainStatus) -> Vec<GateTier> {
+    match status {
+        DomainStatus::Active => vec![GateTier::L1, GateTier::L2, GateTier::L3, GateTier::L4],
+        _ => vec![GateTier::L1, GateTier::L2],
     }
 }
 
@@ -483,8 +495,14 @@ fn dedup(issues: &mut Vec<GateIssue>) {
     issues.retain(|i| seen.insert((i.tier, i.path.clone(), i.message.clone())));
 }
 
-/// Run L1 and/or L2 gates on one domain folder.
-pub fn check_domain_dir(dir: &Path, l1: bool, l2: bool) -> Vec<GateIssue> {
+/// Run arbitrary tiers on one domain folder. `l3l4_active_only` restricts L3/L4 to
+/// `active` domains (default corpus behavior); set false for explicit `--tier L3/L4`
+/// to inspect `draft` readiness as well.
+pub fn check_domain_tiers(
+    dir: &Path,
+    tiers: &[GateTier],
+    l3l4_active_only: bool,
+) -> Vec<GateIssue> {
     let inspection = inspect_domain_dir(dir);
     let dir_label = dir
         .file_name()
@@ -492,7 +510,7 @@ pub fn check_domain_dir(dir: &Path, l1: bool, l2: bool) -> Vec<GateIssue> {
         .unwrap_or("domain")
         .to_string();
     let mut issues = Vec::new();
-    if l1 {
+    if tiers.contains(&GateTier::L1) {
         issues.extend(
             inspection
                 .issues
@@ -511,8 +529,22 @@ pub fn check_domain_dir(dir: &Path, l1: bool, l2: bool) -> Vec<GateIssue> {
             }
         }
     }
-    if l2 {
+    if tiers.contains(&GateTier::L2) {
         issues.extend(check_l2_model(&inspection.domain, Some(dir)));
+    }
+    if tiers.contains(&GateTier::L3) {
+        issues.extend(super::gates_l3l4::check_l3_model(
+            &inspection.domain,
+            Some(dir),
+            !l3l4_active_only,
+        ));
+    }
+    if tiers.contains(&GateTier::L4) {
+        issues.extend(super::gates_l3l4::check_l4_domain(
+            dir,
+            &inspection.domain,
+            !l3l4_active_only,
+        ));
     }
     dedup(&mut issues);
     issues.sort_by(|a, b| {
@@ -524,9 +556,25 @@ pub fn check_domain_dir(dir: &Path, l1: bool, l2: bool) -> Vec<GateIssue> {
     issues
 }
 
-/// Run L1 and/or L2 gates on a flat `Domains/` corpus directory.
-/// Returns `(checked_domain_count, issues)`.
-pub fn check_corpus(domains_root: &Path, l1: bool, l2: bool) -> (usize, Vec<GateIssue>) {
+/// Run L1 and/or L2 gates on one domain folder (L2 API kept for callers).
+pub fn check_domain_dir(dir: &Path, l1: bool, l2: bool) -> Vec<GateIssue> {
+    let mut tiers = Vec::new();
+    if l1 {
+        tiers.push(GateTier::L1);
+    }
+    if l2 {
+        tiers.push(GateTier::L2);
+    }
+    check_domain_tiers(dir, &tiers, true)
+}
+
+/// Run selected tiers on a flat `Domains/` corpus directory, including repository-level
+/// L3.8 cross-domain verbatim and L4.2 cross-pack checks when requested.
+pub fn check_corpus_tiers(
+    domains_root: &Path,
+    tiers: &[GateTier],
+    l3l4_active_only: bool,
+) -> (usize, Vec<GateIssue>) {
     let mut issues = Vec::new();
     if !domains_root.is_dir() {
         issues.push(GateIssue::new(
@@ -536,7 +584,6 @@ pub fn check_corpus(domains_root: &Path, l1: bool, l2: bool) -> (usize, Vec<Gate
         ));
         return (0, issues);
     }
-    let mut count = 0usize;
     let entries = match std::fs::read_dir(domains_root) {
         Ok(e) => e,
         Err(e) => {
@@ -559,11 +606,33 @@ pub fn check_corpus(domains_root: &Path, l1: bool, l2: bool) -> (usize, Vec<Gate
         }
     }
     dirs.sort();
+    let mut count = 0usize;
+    let l12: Vec<GateTier> = tiers
+        .iter()
+        .copied()
+        .filter(|t| matches!(t, GateTier::L1 | GateTier::L2))
+        .collect();
+    let need_l3 = tiers.contains(&GateTier::L3);
+    let need_l4 = tiers.contains(&GateTier::L4);
+    let mut loaded_pairs: Vec<(PathBuf, Domain)> = Vec::new();
+
     for dir in dirs {
         if dir.join("DOMAIN.textproto").is_file() || dir.join("SKILL.textproto").is_file() {
             count += 1;
-            issues.extend(check_domain_dir(&dir, l1, l2));
-        } else if l1 {
+            if !l12.is_empty() {
+                issues.extend(check_domain_tiers(&dir, &l12, l3l4_active_only));
+            }
+            if need_l3 || need_l4 {
+                match super::store::load_domain(&dir) {
+                    Ok(d) => loaded_pairs.push((dir.clone(), d)),
+                    Err(e) => issues.push(GateIssue::new(
+                        GateTier::L3,
+                        dir.display().to_string(),
+                        format!("cannot load domain for L3/L4 gate: {e}"),
+                    )),
+                }
+            }
+        } else if tiers.contains(&GateTier::L1) {
             issues.push(GateIssue::new(
                 GateTier::L1,
                 dir.display().to_string(),
@@ -571,7 +640,37 @@ pub fn check_corpus(domains_root: &Path, l1: bool, l2: bool) -> (usize, Vec<Gate
             ));
         }
     }
-    if l1 {
+
+    if need_l3 {
+        for (dir, d) in &loaded_pairs {
+            issues.extend(super::gates_l3l4::check_l3_model(
+                d,
+                Some(dir),
+                !l3l4_active_only,
+            ));
+        }
+        let domains: Vec<Domain> = loaded_pairs.iter().map(|(_, d)| d.clone()).collect();
+        issues.extend(super::gates_l3l4::check_l3_cross_domain(
+            &domains,
+            !l3l4_active_only,
+        ));
+    }
+    if need_l4 {
+        for (dir, d) in &loaded_pairs {
+            issues.extend(super::gates_l3l4::check_l4_domain(
+                dir,
+                d,
+                !l3l4_active_only,
+            ));
+        }
+        let domains: Vec<Domain> = loaded_pairs.iter().map(|(_, d)| d.clone()).collect();
+        issues.extend(super::gates_l3l4::check_l4_cross_pack(
+            &domains,
+            !l3l4_active_only,
+        ));
+    }
+
+    if tiers.contains(&GateTier::L1) {
         if let Ok(banned) = find_banned_files(domains_root) {
             for b in banned {
                 issues.push(GateIssue::new(
@@ -590,4 +689,16 @@ pub fn check_corpus(domains_root: &Path, l1: bool, l2: bool) -> (usize, Vec<Gate
             .then(a.message.cmp(&b.message))
     });
     (count, issues)
+}
+
+/// Default L2 helper kept for v5->v6 migration staging verification.
+pub fn check_corpus(domains_root: &Path, l1: bool, l2: bool) -> (usize, Vec<GateIssue>) {
+    let mut tiers = Vec::new();
+    if l1 {
+        tiers.push(GateTier::L1);
+    }
+    if l2 {
+        tiers.push(GateTier::L2);
+    }
+    check_corpus_tiers(domains_root, &tiers, true)
 }

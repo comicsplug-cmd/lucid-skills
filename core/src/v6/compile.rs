@@ -2,10 +2,14 @@
 //!
 //! Each pack is a `SkillPack` envelope containing the compiled `Domain` with
 //! inlined source stores, `magic`, `SCHEMA_HASH`, and `content_sha256` integrity.
+//! Compile gates are status-aware: `draft` requires L1+L2, `active` requires L1-L4.
 
-use super::gate::{check_corpus, check_domain_dir, check_l2_model};
+use super::gate::{
+    check_corpus_tiers, check_domain_tiers, check_l2_model, required_tiers, GateIssue, GateTier,
+};
+use super::gates_l3l4::{check_l3_cross_domain, check_l3_model};
 use super::store::{find_banned_files, load_all, load_domain};
-use super::{encode_pack, Domain};
+use super::{encode_pack, Domain, DomainStatus};
 use crate::error::{Error, Result};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -14,7 +18,7 @@ fn io(path: &Path, err: std::io::Error) -> Error {
     Error::Io(format!("{}: {err}", path.display()))
 }
 
-fn format_issues(issues: &[super::gate::GateIssue]) -> String {
+fn format_issues(issues: &[GateIssue]) -> String {
     issues
         .iter()
         .map(|i| format!("{} {}: {}", i.tier.as_str(), i.path, i.message))
@@ -22,22 +26,35 @@ fn format_issues(issues: &[super::gate::GateIssue]) -> String {
         .join("\n")
 }
 
-/// Compile an in-memory v6 domain after L2 model integrity checks.
+/// Compile an in-memory v6 domain. Runs L2 integrity and (for `active`) L3 model
+/// substance checks. On-disk compile (`compile_domain_dir`) also runs L1 and L4.
 pub fn compile_domain(domain: &Domain, source_commit: &str) -> Result<Vec<u8>> {
-    let issues = check_l2_model(domain, None);
+    let mut issues = check_l2_model(domain, None);
+    if domain.status == DomainStatus::Active {
+        issues.extend(check_l3_model(domain, None, false));
+        issues.extend(check_l3_cross_domain(std::slice::from_ref(domain), false));
+    }
     if !issues.is_empty() {
         return Err(Error::Model(format_issues(&issues)));
     }
     Ok(encode_pack(domain, source_commit))
 }
 
-/// Load one domain from its v6 folder, run L1+L2 gates, and encode its pack.
+/// Load one domain from its v6 folder, run its status-required gates (draft: L1+L2,
+/// active: L1-L4), and encode its `skill.pb` bytes.
 pub fn compile_domain_dir(dir: &Path, source_commit: &str) -> Result<(String, Vec<u8>)> {
-    let issues = check_domain_dir(dir, true, true);
+    let domain = load_domain(dir)?;
+    let tiers = required_tiers(domain.status);
+    let issues = check_domain_tiers(dir, &tiers, true);
     if !issues.is_empty() {
         return Err(Error::Model(format_issues(&issues)));
     }
-    let domain = load_domain(dir)?;
+    if domain.status == DomainStatus::Active {
+        let cross = check_l3_cross_domain(std::slice::from_ref(&domain), false);
+        if !cross.is_empty() {
+            return Err(Error::Model(format_issues(&cross)));
+        }
+    }
     Ok((domain.id.clone(), encode_pack(&domain, source_commit)))
 }
 
@@ -60,8 +77,11 @@ fn write_atomic(path: &Path, bytes: &[u8]) -> Result<()> {
     })
 }
 
-/// Gate the whole corpus first (fail closed: write nothing if any domain fails),
-/// then write `<out>/<domain-id>.skill.pb` for every domain in deterministic order.
+/// Gate the corpus first (L1+L2 on every domain, L3+L4 on `active` domains;
+/// fail closed and write nothing if anything fails), then write
+/// `<out>/<domain-id>.skill.pb` for every domain in deterministic order.
+/// Returns all written packs, including draft packs (explicit opt-in install
+/// filters draft status separately).
 pub fn compile_all(
     domains_root: &Path,
     out_dir: &Path,
@@ -76,7 +96,11 @@ pub fn compile_all(
             .join(", ");
         return Err(Error::Model(format!("banned files in Domains/: {list}")));
     }
-    let (_, issues) = check_corpus(domains_root, true, true);
+    let (_, issues) = check_corpus_tiers(
+        domains_root,
+        &[GateTier::L1, GateTier::L2, GateTier::L3, GateTier::L4],
+        true,
+    );
     if !issues.is_empty() {
         return Err(Error::Model(format_issues(&issues)));
     }

@@ -5,15 +5,15 @@ taxonomy, folder layout, schema, compiler, gate, router, installer, or updater.
 
 Rollout state: L0 (specification), L1 (schema v6, pure-Rust `lucid-codegen`,
 generated v6 structs / deterministic wire codecs / textproto mappings, pure-Rust
-SHA-256, verified `SkillPack` envelope), and L2 (canonical v6 folder loader,
-L1/L2 gates including codegen sync and `.json`/`Default.md` bans, deterministic
-per-domain `skill.pb` compiler, and pure-Rust v5→v6 migration) are merged.
-`Domains/` is flat v6 (`DOMAIN.textproto` per domain; 35 `active` and 24 `draft`
-domains, with `Domains/draft/` flattened away and local source HTML moved to
-`Assets/` with pinned `sha256`). Pre-L3 runtime commands (`route`/`find`/`brief`,
-`show`, `list`, `index`, `install`, `update`) still read the v6 store through a
-legacy projection adapter; L3 replaces them with binary-only `skill.pb` runtime
-commands, L3/L4 gates, `SKILL.md` rendering, and pack delivery.
+SHA-256, verified `SkillPack` envelope), L2 (canonical v6 folder loader, L1/L2
+gates, deterministic per-domain `skill.pb` compiler, v5→v6 migration), and L3
+(binary-only `skill.pb` runtime CLI with BM25/phrase/alias search, L3/L4 gates,
+`SKILL.md` rendering, domain-first installer, fetching updater with atomic
+rollback, pure-Rust `check`, pack-delivery installers and CI) are merged. Legacy
+v5 modules and `route`/`find`/`brief` commands are removed.
+`Domains/` is flat v6 (`DOMAIN.textproto` per domain; 0 `active` and 59 `draft`
+domains per L4.4 until domains pass L3/L4 and record `Evals/` suites; local source
+HTML lives in `Assets/` with pinned `sha256`).
 
 ## 1. Model
 
@@ -256,7 +256,11 @@ inlined by the compiler into `skill.pb`.
 `Evals/routing.textproto` holds one `RoutingSuite` message containing `domain`
 and repeated `RoutingCase` records (`query`, `expect_guides` repeated string,
 `forbid_guides` repeated string, `hard_negative` bool). Golden sets are
-`.textproto`, never JSON.
+`.textproto`, never JSON. Recorded with/without-skill task evaluations live in
+one or more additional `.textproto` files under `Evals/` (convention:
+`Evals/task-eval.textproto`), each holding a `TaskEvalReport` with at least one
+paired `task_id` run both blind (`used_guides: false`) and guided
+(`used_guides: true`), and non-empty `model_label`.
 
 ## 2. Storage format and single-source codegen
 

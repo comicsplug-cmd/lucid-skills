@@ -2,12 +2,16 @@
 //! All types in `generated` are produced from `Schema/lucid.proto` by
 //! `tools/codegen` and verified byte-for-byte by the codegen sync test.
 
+pub mod checks;
 pub mod compile;
+pub mod delivery;
 pub mod gate;
+pub mod gates_l3l4;
 pub mod generated;
-pub mod legacy;
 pub mod migrate;
+pub mod render;
 pub mod runtime;
+pub mod search;
 pub mod store;
 
 pub use generated::{

@@ -22,18 +22,62 @@ We build and push in strict dependency order defined in `SYSTEM.md` section 9:
 | L0 | Spec reconciliation, locked domain/theme model, canonical URLs | Done |
 | L1 | `lucid.proto` v6 + pure-Rust codegen, generated model/wire/textproto, SHA-256 | Done |
 | L2 | Canonical store loader, L1/L2 gates, per-domain `skill.pb` compiler, v5→v6 migration | Done |
-| L3 | Binary-only runtime CLI, L3/L4 gates, domain-first installer, real updater | Pending (next) |
-| L4 | Standalone foundation domains (`natural-language`, `design`, `system-design`, `programming`) | Pending |
+| L3 | Binary-only runtime CLI, L3/L4 gates, domain-first installer, real updater | Done |
+| L4 | Standalone foundation domains (`natural-language`, `design`, `system-design`, `programming`) | Pending (next) |
 | L5 | Archetype pilots (`system-design`, `ai-engineering`, non-code pilot) | Pending |
 | L6 | Remaining domain waves and per-domain binary release packs | Pending |
 
-Note: `Domains/` is now the flat v6 canonical store (59 domains: 35 `active`, 24
-`draft`; `Domains/draft/` is retired). `lucid gate` (L1+L2 + codegen sync),
-`lucid compile` (`<out>/<domain>.skill.pb`), and `lucid migrate` operate on v6.
-Pre-L3 runtime commands (`route`/`find`/`brief`, `show`, `list`, `index`,
-`install`, `update`) project the v6 store into the legacy model (active domains
-only by default) and switch to binary-only pack reading and self-contained
-`SKILL.md` + `skill.pb` delivery in L3. Do not run `install.sh` until L3 merges.
+### Corpus status after L3
+
+`Domains/` is the flat v6 canonical store with **59 `draft` domains and 0 `active`
+domains**. Under L4.4, a domain is only `active` after passing L1–L4 (substance
+gates plus golden `Evals/routing.textproto` and paired `TaskEvalReport` records).
+Migrated domains currently fail L3/L4 on legacy artifacts, missing task evals,
+and global boilerplate, so all 59 stay `draft` until the L4–L6 authoring waves
+promote them. Legacy v5 modules, commands (`route`/`find`/`brief`), and the
+`~/.local/share/lucid/Domains` source-store runtime dependency are removed.
+
+Consequences while the corpus is `draft`:
+
+- `lucid gate` (default) checks L1+L2 on all 59 domains and L3+L4 on `active` ones
+  (0 today). `lucid gate --tier L3,L4` explicitly evaluates every domain's readiness.
+- `lucid install --all`, `lucid install --theme ...`, and default runtime search
+  exclude drafts. Pass `--include-draft` to opt into a draft domain or pack.
+- `--pack FILE` with `search`/`retrieve`/`list`/`show` reads that exact pack.
+
+## Installing
+
+`install.sh` (Linux/macOS) and `install.ps1` (Windows) build the `lucid` binary
+from this repository and install **only** the small `lucid` gateway router skill
+and single `lucid-updater` skill by default. They never copy `Domains/` into a
+global data directory. Set `LUCID_DOMAINS` / `LUCID_THEME` / `LUCID_ALL` (and
+`LUCID_INCLUDE_DRAFT=1` during rollout) to install domain packs at install time.
+
+From an existing checkout, build and deliver explicitly:
+
+```sh
+cargo build --release
+./target/release/lucid install --domains cli --include-draft --router --source Domains --root /path/to/skills
+```
+
+Each installed domain folder contains only `SKILL.md` (index, precedence,
+workflow, law/guide IDs, and exact CLI commands) and `skill.pb` (verified binary
+pack). Foreign skill directories without a Lucid ownership marker are never
+overwritten or deleted. `lucid update --auto` (or `--root DIR`) fetches upstream
+git truth into a temporary checkout, checks schema hash compatibility, gates and
+recompiles with the running binary's own compiler, and swaps atomically with
+rollback.
+
+## Runtime commands (read `skill.pb` only)
+
+```sh
+lucid search "<2-5 word action query>" --pack path/to/domain/skill.pb
+lucid retrieve <guide-id>[,<guide-id>] --pack path/to/domain/skill.pb
+lucid list --pack path/to/domain/skill.pb
+lucid index --root path/to/skills
+lucid show principle <domain>/<component>/<principle> --pack path/to/domain/skill.pb
+lucid check prose <file>     # or: lucid check pack <skill.pb>
+```
 
 ## Development checks (CI-equivalent)
 

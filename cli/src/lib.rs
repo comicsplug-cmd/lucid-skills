@@ -1,59 +1,48 @@
 #![forbid(unsafe_code)]
 
-pub mod install;
-pub mod router;
-
 use lucid_core::error::{Error, Result};
+use lucid_core::v6::checks::run_check;
 use lucid_core::v6::compile::compile_all;
-use lucid_core::v6::gate::{check_corpus, GateTier};
-use lucid_core::v6::legacy::{load_legacy_domain, load_legacy_skills};
+use lucid_core::v6::delivery::{
+    default_harness_skill_roots, install, load_installed_packs, update, InstallOptions,
+    UpdateOptions, DEFAULT_UPDATE_REPO,
+};
+use lucid_core::v6::gate::{check_corpus_tiers, GateTier};
 use lucid_core::v6::migrate::migrate_corpus;
+use lucid_core::v6::render::{render_index, render_list, render_retrieve, render_show_principle};
+use lucid_core::v6::search::{search_grouped, SearchOptions};
+use lucid_core::v6::{decode_pack, Domain};
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
 
-fn default_domains() -> PathBuf {
-    if let Ok(v) = std::env::var("LUCID_DOMAINS") {
-        if !v.is_empty() {
-            return PathBuf::from(v);
-        }
-    }
-    let cwd = PathBuf::from("Domains");
-    if cwd.is_dir() {
-        return cwd;
-    }
-    let home = std::env::var_os("HOME")
-        .or_else(|| std::env::var_os("USERPROFILE"))
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("."));
-    let data = match std::env::var_os("XDG_DATA_HOME") {
-        Some(x) if !x.is_empty() => PathBuf::from(x).join("lucid").join("Domains"),
-        _ => home
-            .join(".local")
-            .join("share")
-            .join("lucid")
-            .join("Domains"),
-    };
-    if data.is_dir() {
-        return data;
-    }
-    if let Some(local) = std::env::var_os("LOCALAPPDATA") {
-        let win = PathBuf::from(local).join("lucid").join("Domains");
-        if win.is_dir() {
-            return win;
-        }
-    }
-    cwd
-}
+static TMP_COUNTER: AtomicUsize = AtomicUsize::new(0);
 
 struct Args {
-    values: std::collections::BTreeMap<String, String>,
+    values: BTreeMap<String, Vec<String>>,
     flags: Vec<String>,
     positionals: Vec<String>,
 }
 
+impl Args {
+    fn flag(&self, name: &str) -> bool {
+        self.flags.iter().any(|f| f == name)
+    }
+    fn last(&self, name: &str) -> Option<&str> {
+        self.values
+            .get(name)
+            .and_then(|v| v.last())
+            .map(String::as_str)
+    }
+    fn many(&self, name: &str) -> Vec<String> {
+        self.values.get(name).cloned().unwrap_or_default()
+    }
+}
+
 fn parse_args(args: &[String], value_flags: &[&str]) -> Result<Args> {
     let mut parsed = Args {
-        values: std::collections::BTreeMap::new(),
+        values: BTreeMap::new(),
         flags: Vec::new(),
         positionals: Vec::new(),
     };
@@ -64,7 +53,11 @@ fn parse_args(args: &[String], value_flags: &[&str]) -> Result<Args> {
             let value = args
                 .get(i + 1)
                 .ok_or_else(|| Error::Model(format!("{arg} needs a value")))?;
-            parsed.values.insert(arg.clone(), value.clone());
+            parsed
+                .values
+                .entry(arg.clone())
+                .or_default()
+                .push(value.clone());
             i += 2;
         } else if arg.starts_with("--") {
             parsed.flags.push(arg.clone());
@@ -77,31 +70,108 @@ fn parse_args(args: &[String], value_flags: &[&str]) -> Result<Args> {
     Ok(parsed)
 }
 
-fn domains_root(parsed: &Args) -> PathBuf {
+/// Source tree path for build-time commands only (`gate`, `compile`, `install`).
+/// Never falls back to `~/.local/share/lucid/Domains` (obsolete per SYSTEM.md 7).
+fn source_domains_root(parsed: &Args) -> PathBuf {
+    if let Some(src) = parsed.last("--source") {
+        return PathBuf::from(src);
+    }
+    if let Ok(v) = std::env::var("LUCID_SOURCE") {
+        if !v.is_empty() {
+            return PathBuf::from(v);
+        }
+    }
+    if let Ok(v) = std::env::var("LUCID_DOMAINS") {
+        if !v.is_empty() {
+            return PathBuf::from(v);
+        }
+    }
+    PathBuf::from("Domains")
+}
+
+fn build_domains_root(parsed: &Args) -> PathBuf {
     parsed
-        .values
-        .get("--domains")
+        .last("--domains")
         .map(PathBuf::from)
-        .unwrap_or_else(default_domains)
+        .unwrap_or_else(|| source_domains_root(parsed))
+}
+
+fn target_roots(parsed: &Args) -> Result<Vec<PathBuf>> {
+    let mut roots: Vec<PathBuf> = parsed
+        .many("--root")
+        .into_iter()
+        .map(PathBuf::from)
+        .collect();
+    if parsed.flag("--auto") {
+        roots.extend(default_harness_skill_roots());
+    }
+    roots.sort();
+    roots.dedup();
+    if roots.is_empty() {
+        return Err(Error::Model(
+            "pass --root DIR (repeatable) or --auto to select target skill roots".into(),
+        ));
+    }
+    Ok(roots)
+}
+
+fn read_pack_file(path: &Path) -> Result<Domain> {
+    let bytes = fs::read(path).map_err(|e| Error::Io(format!("{}: {e}", path.display())))?;
+    decode_pack(&bytes)
+        .map_err(|e| Error::Model(format!("invalid binary pack {}: {e}", path.display())))
+}
+
+/// Load runtime packs from `skill.pb` ONLY (explicit `--pack` files, or
+/// `<root>/<domain>/skill.pb` folders under `--root` / harness skill roots).
+/// Never opens `.textproto` files or `Domains/` source folders.
+fn runtime_packs(parsed: &Args) -> Result<(Vec<Domain>, bool)> {
+    let explicit_packs = parsed.many("--pack");
+    let include_draft_flag = parsed.flag("--include-draft");
+    if !explicit_packs.is_empty() {
+        let mut packs = Vec::new();
+        for p in &explicit_packs {
+            packs.push(read_pack_file(Path::new(p))?);
+        }
+        return Ok((packs, true)); // explicit --pack opts into those exact packs
+    }
+    let roots: Vec<PathBuf> = {
+        let r = parsed.many("--root");
+        if r.is_empty() {
+            default_harness_skill_roots()
+        } else {
+            r.into_iter().map(PathBuf::from).collect()
+        }
+    };
+    let mut packs = load_installed_packs(&roots, include_draft_flag || parsed.flag("--all"))?;
+    let theme_filter = parsed.last("--theme");
+    if let Some(t) = theme_filter {
+        packs.retain(|d| d.theme == t);
+    }
+    if let Some(dom) = parsed.last("--domain") {
+        packs.retain(|d| d.id == dom);
+    }
+    Ok((packs, include_draft_flag))
 }
 
 pub fn run(args: &[String]) -> Result<()> {
     let cmd = args.first().map(|s| s.as_str()).unwrap_or("help");
     let rest = if args.is_empty() { args } else { &args[1..] };
     match cmd {
+        "search" => cmd_search(rest),
+        "retrieve" => cmd_retrieve(rest),
+        "list" => cmd_list(rest),
+        "index" => cmd_index(rest),
+        "show" => cmd_show(rest),
+        "check" => cmd_check(rest),
         "gate" => cmd_gate(rest),
         "compile" => cmd_compile(rest),
+        "install" => cmd_install(rest),
+        "update" => cmd_update(rest),
         "migrate" => cmd_migrate(rest),
-        "list" => cmd_list(rest),
-        "route" | "brief" | "find" => cmd_route(rest),
-        "index" => cmd_index(rest),
-        "show" | "guide" => cmd_show(rest),
         "--version" | "-V" | "version" => {
             println!("lucid {}", env!("CARGO_PKG_VERSION"));
             Ok(())
         }
-        "install" => cmd_install(rest),
-        "update" => cmd_update(rest),
         "help" | "--help" | "-h" => {
             print_help();
             Ok(())
@@ -112,18 +182,25 @@ pub fn run(args: &[String]) -> Result<()> {
 
 fn print_help() {
     println!(
-        "lucid — skill router and tooling\n\
+        "lucid — standalone domain skill runtime and build tooling\n\
          \n\
-         Commands:\n\
-         \x20 gate    [--domains DIR] [--tier L1|L2]  Run v6 L1/L2 gates (default both). Fail closed.\n\
-         \x20 compile [--domains DIR] [--out DIR] [--commit SHA]  Compile each domain to <out>/<domain>.skill.pb.\n\
-         \x20 migrate [--domains DIR | --from SRC] [--to DST]     Migrate v5 layout to v6 canonical store.\n\
-         \x20 list    [--domains DIR]              List domains and components.\n\
-         \x20 index   [--domains DIR]              List domains, capabilities, and components.\n\
-         \x20 find    [--domains DIR] <task>       Find the best domain, principle, and guide.\n\
-         \x20 show    [--domains DIR] <path>       Show principle, guide, pitfalls, verify, sources, and any code.\n\
-         \x20 install [--root DIR | --auto]         Install domain skills, router, and updater.\n\
-         \x20 update  [--root DIR | --auto]         Update all installed Lucid skills at once."
+         Binary-pack runtime (read skill.pb only, never source .textproto or Domains/):\n\
+           search \"<query>\" [--pack FILE ...] [--root DIR] [--domain ID] [--theme TAG] [--include-draft] [--top N]\n\
+           retrieve <guide-id>[,<guide-id>...] [--pack FILE] [--domain ID] [--root DIR]\n\
+           list --pack FILE [--component ID]   (or --root DIR)\n\
+           index [--root DIR] [--theme TAG] [--include-draft]\n\
+           show principle <domain>/<component>/<principle> --pack FILE   (or <component>/<principle>)\n\
+           check <prose|pack> <path>\n\
+         \n\
+         Source-tree build and delivery commands:\n\
+           gate [--tier L1|L2|L3|L4] [--domains DIR]\n\
+               Default: L1+L2 on all domains and L3+L4 on active domains.\n\
+               Explicit --tier L3 or L4 also evaluates draft domains for readiness.\n\
+           compile [--domains DIR] [--out DIR] [--commit SHA]\n\
+           install (--domains a,b | --theme TAG | --all | --router) [--source DIR] (--root DIR | --auto)\n\
+                   [--include-draft] [--router] [--dry-run]\n\
+           update (--root DIR | --auto) [--repo URL] [--ref REF] [--dry-run]\n\
+           migrate [--from SRC] [--to DST]"
     );
 }
 
@@ -159,43 +236,63 @@ fn check_codegen_sync(domains_dir: &Path) -> std::result::Result<(), String> {
     Ok(())
 }
 
-fn cmd_gate(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--domains", "--tier"])?;
-    let root = domains_root(&parsed);
-    let mut run_l1 = true;
-    let mut run_l2 = true;
-    if let Some(tier) = parsed.values.get("--tier") {
-        match tier.to_ascii_uppercase().as_str() {
-            "L1" => {
-                run_l1 = true;
-                run_l2 = false;
-            }
-            "L2" => {
-                run_l1 = false;
-                run_l2 = true;
-            }
+fn parse_gate_tiers(s: &str) -> Result<Vec<GateTier>> {
+    let mut out = Vec::new();
+    for part in s.split(',') {
+        let t = match part.trim().to_ascii_uppercase().as_str() {
+            "L1" => GateTier::L1,
+            "L2" => GateTier::L2,
+            "L3" => GateTier::L3,
+            "L4" => GateTier::L4,
             other => {
                 return Err(Error::Model(format!(
-                    "unsupported --tier '{other}' at rollout L2 (supported: L1, L2; L3/L4 land in rollout L3)"
-                )));
+                    "unsupported gate tier '{other}' (supported: L1, L2, L3, L4)"
+                )))
             }
+        };
+        if !out.contains(&t) {
+            out.push(t);
         }
     }
+    Ok(out)
+}
+
+fn cmd_gate(args: &[String]) -> Result<()> {
+    let parsed = parse_args(args, &["--domains", "--source", "--tier"])?;
+    let root = build_domains_root(&parsed);
+    let explicit_tiers = parsed.many("--tier");
+    let (tiers, active_only) = if explicit_tiers.is_empty() {
+        (
+            vec![GateTier::L1, GateTier::L2, GateTier::L3, GateTier::L4],
+            true,
+        )
+    } else {
+        let mut ts = Vec::new();
+        for raw in explicit_tiers {
+            for t in parse_gate_tiers(&raw)? {
+                if !ts.contains(&t) {
+                    ts.push(t);
+                }
+            }
+        }
+        (ts, false)
+    };
 
     let mut failures = 0usize;
-    if run_l1 {
+    if tiers.contains(&GateTier::L1) {
         if let Err(msg) = check_codegen_sync(&root) {
             println!("FAIL L1 codegen-sync: {msg}");
             failures += 1;
         }
     }
-    let (count, issues) = check_corpus(&root, run_l1, run_l2);
+    let (count, issues) = check_corpus_tiers(&root, &tiers, active_only);
     for issue in &issues {
-        let label = match issue.tier {
-            GateTier::L1 => "L1",
-            GateTier::L2 => "L2",
-        };
-        println!("FAIL {label} {}: {}", issue.path, issue.message);
+        println!(
+            "FAIL {} {}: {}",
+            issue.tier.as_str(),
+            issue.path,
+            issue.message
+        );
         failures += 1;
     }
     if failures > 0 {
@@ -203,26 +300,24 @@ fn cmd_gate(args: &[String]) -> Result<()> {
             "gate failed with {failures} issue(s)"
         )));
     }
-    let mut tiers = Vec::new();
-    if run_l1 {
-        tiers.push("L1");
-    }
-    if run_l2 {
-        tiers.push("L2");
-    }
-    println!("gate ok: {count} domain(s) [{}]", tiers.join("+"));
+    let labels: Vec<&str> = tiers.iter().map(|t| t.as_str()).collect();
+    let mode = if active_only {
+        " (L3/L4 on active only)"
+    } else {
+        ""
+    };
+    println!("gate ok: {count} domain(s) [{}]{mode}", labels.join("+"));
     Ok(())
 }
 
 fn cmd_compile(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--domains", "--out", "--commit"])?;
-    let root = domains_root(&parsed);
+    let parsed = parse_args(args, &["--domains", "--source", "--out", "--commit"])?;
+    let root = build_domains_root(&parsed);
     let out = parsed
-        .values
-        .get("--out")
+        .last("--out")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("out"));
-    let commit = parsed.values.get("--commit").cloned().unwrap_or_default();
+    let commit = parsed.last("--commit").unwrap_or("").to_string();
     if let Err(msg) = check_codegen_sync(&root) {
         return Err(Error::Model(format!("L1 codegen sync failed: {msg}")));
     }
@@ -241,16 +336,14 @@ fn cmd_compile(args: &[String]) -> Result<()> {
 }
 
 fn cmd_migrate(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--domains", "--from", "--to", "--out"])?;
+    let parsed = parse_args(args, &["--domains", "--source", "--from", "--to", "--out"])?;
     let src = parsed
-        .values
-        .get("--from")
+        .last("--from")
         .map(PathBuf::from)
-        .unwrap_or_else(|| domains_root(&parsed));
+        .unwrap_or_else(|| source_domains_root(&parsed));
     let dst = parsed
-        .values
-        .get("--to")
-        .or_else(|| parsed.values.get("--out"))
+        .last("--to")
+        .or_else(|| parsed.last("--out"))
         .map(PathBuf::from)
         .unwrap_or_else(|| src.clone());
     let summary = migrate_corpus(&src, &dst)?;
@@ -264,239 +357,324 @@ fn cmd_migrate(args: &[String]) -> Result<()> {
     Ok(())
 }
 
-fn cmd_list(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--domains"])?;
-    let root = domains_root(&parsed);
-    let include_draft = parsed.flags.iter().any(|f| f == "--include-draft");
-    let skills = load_legacy_skills(&root, include_draft)?;
-    for skill in &skills {
-        println!("{} ({} components)", skill.domain, skill.components.len());
-        for c in &skill.components {
-            println!("  {} ({} principles)", c.id, c.principles.len());
-        }
-    }
-    Ok(())
-}
-
-fn cmd_route(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--domains"])?;
-    let root = domains_root(&parsed);
+fn cmd_search(args: &[String]) -> Result<()> {
+    let parsed = parse_args(
+        args,
+        &[
+            "--pack",
+            "--root",
+            "--domain",
+            "--theme",
+            "--top",
+            "--max-per-component",
+        ],
+    )?;
     let query = parsed.positionals.join(" ");
     if query.trim().is_empty() {
-        return Err(Error::Model("route needs a task text".into()));
+        return Err(Error::Model(
+            "search needs a query string (2-5 action words recommended)".into(),
+        ));
     }
-    let include_draft = parsed.flags.iter().any(|f| f == "--include-draft");
-    let skills = load_legacy_skills(&root, include_draft)?;
-    let hits = router::route(&skills, &query);
-    if hits.is_empty() {
-        println!("no match");
+    let top = match parsed.last("--top") {
+        Some(s) => s
+            .parse::<usize>()
+            .map_err(|_| Error::Model(format!("invalid --top '{s}'")))?,
+        None => 8,
+    };
+    let max_per_component = match parsed.last("--max-per-component") {
+        Some(s) => s
+            .parse::<usize>()
+            .map_err(|_| Error::Model(format!("invalid --max-per-component '{s}'")))?,
+        None => 2,
+    };
+    let (packs, include_draft) = runtime_packs(&parsed)?;
+    let opts = SearchOptions {
+        domain: parsed.last("--domain").map(str::to_string),
+        theme: parsed.last("--theme").map(str::to_string),
+        include_draft,
+        top,
+        max_per_component,
+    };
+    let groups = search_grouped(&packs, &query, &opts);
+    if groups.is_empty() {
+        println!("no matching guides in loaded binary packs");
+        println!("fallback: rephrase with a concrete noun, run `lucid list`, or check installed domains with `lucid index`");
         return Ok(());
     }
-    let domain = router::best_domain(&hits).unwrap_or("");
-    println!("domain: {domain}");
-    for hit in hits.iter().filter(|h| h.domain == domain).take(5) {
-        let path = format!("{}/{}/{}", hit.domain, hit.component, hit.principle_id);
-        match &hit.guide {
-            Some(g) => println!(
-                "  {:.2}  {path} — {} [guide: {g}]",
-                hit.score, hit.principle
-            ),
-            None => println!("  {:.2}  {path} — {}", hit.score, hit.principle),
+    for group in &groups {
+        println!("domain: {} (theme: {})", group.domain, group.theme);
+        for h in &group.hits {
+            println!(
+                "  {:.2}  {}  {}  (component: {}, principle: {})",
+                h.score, h.guide_id, h.title, h.component, h.principle_id
+            );
         }
     }
-    if let Some(top) = hits.iter().find(|h| h.domain == domain) {
-        println!(
-            "show: lucid show {}/{}/{}",
-            top.domain, top.component, top.principle_id
-        );
-    }
+    let best = &groups[0];
+    println!(
+        "next: lucid retrieve {} --pack <domain-pack-path>   (or retrieve {} --domain {})",
+        best.hits[0].guide_id, best.hits[0].guide_id, best.domain
+    );
     Ok(())
 }
 
-fn harness_roots() -> Vec<PathBuf> {
-    let home = std::env::var_os("HOME")
-        .or_else(|| std::env::var_os("USERPROFILE"))
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("."));
-    let mut roots = Vec::new();
-    for name in ["workbuddy", "claude", "codex", "cursor", "gemini"] {
-        let base = home.join(format!(".{name}"));
-        if base.is_dir() {
-            roots.push(base.join("skills"));
+fn cmd_retrieve(args: &[String]) -> Result<()> {
+    let parsed = parse_args(args, &["--pack", "--root", "--domain"])?;
+    let mut ids: Vec<String> = Vec::new();
+    for token in parsed.positionals.iter().flat_map(|p| p.split(',')) {
+        let t = token.trim();
+        if !t.is_empty() && !ids.iter().any(|x| x == t) {
+            ids.push(t.to_string());
         }
     }
-    if roots.is_empty() {
-        roots.push(home.join(".lucid").join("skills"));
+    if ids.is_empty() {
+        return Err(Error::Model(
+            "retrieve needs at least one guide ID (comma-separated or separate args)".into(),
+        ));
     }
-    roots
+
+    // Pick ONE owning pack and render strictly from it — never merge across packs.
+    let pack: Domain = if parsed.many("--pack").len() == 1 && parsed.last("--domain").is_none() {
+        read_pack_file(Path::new(&parsed.many("--pack")[0]))?
+    } else {
+        let (packs, _) = runtime_packs(&parsed)?;
+        let candidates: Vec<&Domain> = packs
+            .iter()
+            .filter(|d| {
+                parsed
+                    .last("--domain")
+                    .map(|dom| d.id == dom)
+                    .unwrap_or(true)
+            })
+            .collect();
+        let found = candidates.iter().find(|d| {
+            d.components
+                .iter()
+                .flat_map(|c| &c.principles)
+                .flat_map(|p| &p.guides)
+                .any(|g| g.id == ids[0])
+        });
+        (*found.ok_or_else(|| {
+            Error::Model(format!(
+                "guide '{}' not found in any selected binary pack (use --pack FILE)",
+                ids[0]
+            ))
+        })?)
+        .clone()
+    };
+    let text = render_retrieve(&pack, &ids)?;
+    if text.len() > 9 * 1024 {
+        let n = TMP_COUNTER.fetch_add(1, Ordering::Relaxed);
+        let tmp = std::env::temp_dir().join(format!(
+            "lucid-retrieve-{}-{n}-{}.txt",
+            std::process::id(),
+            pack.id
+        ));
+        fs::write(&tmp, &text).map_err(|e| Error::Io(format!("{}: {e}", tmp.display())))?;
+        println!(
+            "NOTE: retrieve output is {} bytes (>9 KB). Full output written to {} — read that file with the Read tool for complete text.\n",
+            text.len(),
+            tmp.display()
+        );
+    }
+    print!("{text}");
+    Ok(())
 }
 
-fn target_roots(parsed: &Args) -> Result<Vec<PathBuf>> {
-    if let Some(root) = parsed.values.get("--root") {
-        return Ok(vec![PathBuf::from(root)]);
+fn cmd_list(args: &[String]) -> Result<()> {
+    let parsed = parse_args(args, &["--pack", "--root", "--domain", "--component"])?;
+    let (packs, _) = runtime_packs(&parsed)?;
+    if packs.is_empty() {
+        return Err(Error::Model(
+            "no binary packs found; pass --pack FILE or install domains".into(),
+        ));
     }
-    if parsed.flags.iter().any(|f| f == "--auto") {
-        return Ok(harness_roots());
+    let comp = parsed.last("--component");
+    let mut first = true;
+    for d in &packs {
+        if !first {
+            println!();
+        }
+        first = false;
+        print!("{}", render_list(d, comp)?);
     }
-    Err(Error::Model("install needs --root DIR or --auto".into()))
+    Ok(())
 }
 
 fn cmd_index(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--domains"])?;
-    let root = domains_root(&parsed);
-    let include_draft = parsed.flags.iter().any(|f| f == "--include-draft");
-    let skills = load_legacy_skills(&root, include_draft)?;
-    println!("domains: {}", skills.len());
-    for skill in &skills {
-        let first = skill
-            .description
-            .split(". ")
-            .next()
-            .unwrap_or(&skill.description);
-        let comps: Vec<String> = skill.components.iter().map(|c| c.id.clone()).collect();
-        println!(
-            "{} | {} | components: {}",
-            skill.domain,
-            first,
-            comps.join(", ")
-        );
+    let parsed = parse_args(args, &["--root", "--theme"])?;
+    let roots: Vec<PathBuf> = match parsed.many("--root").len() {
+        0 => default_harness_skill_roots(),
+        _ => parsed
+            .many("--root")
+            .into_iter()
+            .map(PathBuf::from)
+            .collect(),
+    };
+    let mut packs = load_installed_packs(&roots, parsed.flag("--include-draft"))?;
+    if let Some(t) = parsed.last("--theme") {
+        packs.retain(|d| d.theme == t);
     }
-    println!("next: lucid find \"<task>\" then lucid show <domain>/<component>/<principle>");
+    print!("{}", render_index(&packs));
     Ok(())
 }
 
 fn cmd_show(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--domains"])?;
-    let root = domains_root(&parsed);
+    if args.first().map(String::as_str) != Some("principle") {
+        return Err(Error::Model(
+            "usage: lucid show principle <domain>/<component>/<principle> --pack FILE".into(),
+        ));
+    }
+    let parsed = parse_args(&args[1..], &["--pack", "--root", "--domain"])?;
     let path = parsed
         .positionals
         .first()
-        .ok_or_else(|| Error::Model("show needs <domain>/<component>/<principle>".into()))?;
+        .ok_or_else(|| Error::Model("show principle needs a path argument".into()))?;
     let parts: Vec<&str> = path.split('/').collect();
-    if parts.len() != 3 {
-        return Err(Error::Model(
-            "show path must be <domain>/<component>/<principle>".into(),
-        ));
-    }
-    let skill = load_legacy_domain(&root.join(parts[0]))?;
-    let component = skill
-        .component(parts[1])
-        .ok_or_else(|| Error::Model(format!("unknown component '{}'", parts[1])))?;
-    let principle = component
-        .principles
+    let (expected_domain, comp_id, prin_id) = match parts.as_slice() {
+        [d, c, p] => (Some(*d), *c, *p),
+        [c, p] => (None, *c, *p),
+        _ => {
+            return Err(Error::Model(
+                "path must be <domain>/<component>/<principle> or <component>/<principle>".into(),
+            ))
+        }
+    };
+    let (packs, _) = runtime_packs(&parsed)?;
+    let d = packs
         .iter()
-        .find(|p| p.id == parts[2])
-        .ok_or_else(|| Error::Model(format!("unknown principle '{}'", parts[2])))?;
-    println!("domain: {}", skill.domain);
-    println!("component: {}", component.id);
-    println!("principle: {} ({})", principle.name, principle.id);
-    println!("law: {}", principle.law);
-    println!("why: {}", principle.why);
-    println!("how: {}", principle.how);
-    println!("break: {}", principle.deliberate_break);
-    for g in &principle.guides {
-        println!();
-        println!("guide: {} — {}", g.id, g.title);
-        println!("when: {}", g.when);
-        for (i, step) in g.steps.iter().enumerate() {
-            println!("step {}: {}", i + 1, step);
-        }
-        for c in &g.code {
-            if c.language.trim().is_empty() {
-                println!("code:");
-            } else {
-                println!("code ({}):", c.language);
-            }
-            println!("{}", c.body);
-        }
-        for p in &g.pitfalls {
-            println!("pitfall: {p}");
-        }
-        for v in &g.verify {
-            println!("verify: {v}");
-        }
-        println!("sources: {}", g.sources.join(", "));
-    }
-    for sid in principle
-        .standards
-        .iter()
-        .chain(principle.practitioner_notes.iter())
-    {
-        let found = skill
-            .standards
-            .iter()
-            .chain(skill.practitioner_notes.iter())
-            .find(|s| &s.id == sid);
-        match found {
-            Some(s) => {
-                println!("source {} | {} | {}", s.id, s.title, s.locator);
-                println!("quote: {}", s.quote);
-                if !s.url.trim().is_empty() {
-                    println!("url: {}", s.url);
-                }
-                if !s.path.trim().is_empty() {
-                    println!("path: {}", s.path);
-                }
-            }
-            None => println!("source {sid} (missing)"),
+        .find(|d| expected_domain.map(|ed| d.id == ed).unwrap_or(true))
+        .ok_or_else(|| Error::Model("matching binary pack not found".into()))?;
+    if let Some(ed) = expected_domain {
+        if d.id != ed {
+            return Err(Error::Model(format!(
+                "pack is for domain '{}' but path specified domain '{ed}'",
+                d.id
+            )));
         }
     }
+    print!("{}", render_show_principle(d, comp_id, prin_id)?);
     Ok(())
 }
 
-fn load_and_check(root: &Path) -> Result<Vec<lucid_core::Skill>> {
-    let (_, issues) = check_corpus(root, true, true);
-    if !issues.is_empty() {
-        return Err(Error::Model(format!(
-            "corpus fails v6 L1/L2 gate ({} issues); fix it first: {} {}",
-            issues.len(),
-            issues[0].path,
-            issues[0].message
-        )));
+fn cmd_check(args: &[String]) -> Result<()> {
+    let parsed = parse_args(args, &[])?;
+    if parsed.positionals.len() != 2 {
+        return Err(Error::Model(
+            "usage: lucid check <prose|pack> <path>".into(),
+        ));
     }
-    // Default install ships active domains only (draft requires explicit opt-in in L3).
-    load_legacy_skills(root, false)
+    let report = run_check(&parsed.positionals[0], Path::new(&parsed.positionals[1]))?;
+    print!("{}", report.render());
+    if report.findings.is_empty() {
+        Ok(())
+    } else {
+        Err(Error::Model(format!(
+            "check failed with {} finding(s)",
+            report.findings.len()
+        )))
+    }
+}
+
+fn split_csv(values: Vec<String>) -> Vec<String> {
+    values
+        .into_iter()
+        .flat_map(|v| {
+            v.split(',')
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+                .collect::<Vec<_>>()
+        })
+        .collect()
 }
 
 fn cmd_install(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--domains", "--root"])?;
-    let root = domains_root(&parsed);
-    let dry_run = parsed.flags.iter().any(|f| f == "--dry-run");
-    let skills = load_and_check(&root)?;
-    for skills_root in target_roots(&parsed)? {
-        let written = install::install(&skills, &skills_root, dry_run)?;
-        for path in &written {
-            println!(
-                "{} {}",
-                if dry_run { "would write" } else { "wrote" },
-                path.display()
-            );
+    let parsed = parse_args(
+        args,
+        &["--source", "--domains", "--theme", "--root", "--commit"],
+    )?;
+    let source_root = source_domains_root(&parsed);
+    let domains = split_csv(parsed.many("--domains"));
+    let opts = InstallOptions {
+        source_root: source_root.clone(),
+        domains,
+        theme: parsed.last("--theme").map(str::to_string),
+        all: parsed.flag("--all"),
+        include_draft: parsed.flag("--include-draft"),
+        router: parsed.flag("--router"),
+        updater: !parsed.flag("--no-updater"),
+        dry_run: parsed.flag("--dry-run"),
+        source_commit: parsed.last("--commit").unwrap_or("").to_string(),
+    };
+    if parsed.last("--domains").is_some() {
+        // Disambiguate legacy v5 usage `--domains DIR`: path separators always
+        // indicate a path (valid domain IDs are kebab-case). Never test is_dir()
+        // on bare IDs — running from the repo root has folders like `cli/`.
+        let raw = parsed.last("--domains").unwrap_or("");
+        if raw.contains('/') || raw.contains('\\') {
+            return Err(Error::Model(
+                "--domains takes domain IDs (a,b); use --source DIR for the source Domains tree"
+                    .into(),
+            ));
         }
     }
+    if let Err(msg) = check_codegen_sync(&source_root) {
+        return Err(Error::Model(format!("L1 codegen sync failed: {msg}")));
+    }
+    let roots = target_roots(&parsed)?;
+    let report = install(&opts, &roots)?;
+    for path in &report.written {
+        println!(
+            "{} {}",
+            if opts.dry_run { "would write" } else { "wrote" },
+            path.display()
+        );
+    }
+    println!(
+        "install ok: {} domain(s) [{}]",
+        report.domain_ids.len(),
+        report.domain_ids.join(", ")
+    );
     Ok(())
 }
 
 fn cmd_update(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--domains", "--root"])?;
-    let root = domains_root(&parsed);
-    let dry_run = parsed.flags.iter().any(|f| f == "--dry-run");
-    let skills = load_and_check(&root)?;
-    for skills_root in target_roots(&parsed)? {
-        let report = install::update(&skills, &skills_root, dry_run)?;
-        for path in &report.written {
-            println!(
-                "{} {}",
-                if dry_run { "would write" } else { "wrote" },
-                path.display()
-            );
-        }
-        for path in &report.removed {
-            println!(
-                "{} {}",
-                if dry_run { "would remove" } else { "removed" },
-                path.display()
-            );
-        }
+    let parsed = parse_args(args, &["--root", "--repo", "--ref"])?;
+    let roots = target_roots(&parsed)?;
+    let opts = UpdateOptions {
+        repo_url: parsed
+            .last("--repo")
+            .unwrap_or(DEFAULT_UPDATE_REPO)
+            .to_string(),
+        git_ref: parsed.last("--ref").unwrap_or("main").to_string(),
+        dry_run: parsed.flag("--dry-run"),
+    };
+    let report = update(&opts, &roots)?;
+    for path in &report.written {
+        println!(
+            "{} {}",
+            if opts.dry_run { "would write" } else { "wrote" },
+            path.display()
+        );
     }
+    for path in &report.removed {
+        println!(
+            "{} {}",
+            if opts.dry_run {
+                "would remove"
+            } else {
+                "removed"
+            },
+            path.display()
+        );
+    }
+    for path in &report.skipped_foreign {
+        println!("skipped foreign skill: {}", path.display());
+    }
+    println!(
+        "update ok: {} domain(s) updated [{}]",
+        report.domain_ids.len(),
+        report.domain_ids.join(", ")
+    );
     Ok(())
 }

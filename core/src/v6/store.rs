@@ -48,7 +48,7 @@ pub(crate) fn sorted_dirs(dir: &Path) -> Result<Vec<PathBuf>> {
     Ok(out)
 }
 
-pub(crate) fn sorted_files(dir: &Path) -> Result<Vec<PathBuf>> {
+pub fn sorted_files(dir: &Path) -> Result<Vec<PathBuf>> {
     let mut out = Vec::new();
     if !dir.is_dir() {
         return Ok(out);
