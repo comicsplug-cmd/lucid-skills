@@ -3,28 +3,28 @@ name: "End-to-End Eval"
 law: "Evaluation runs the full application path against a versioned test set."
 why: "Traditional metrics do not capture LLM application behaviour. Systematic eval loops replace vibe checks and catch regressions across the whole pipeline."
 how: "Build a versioned dataset, run it through the real retrieval, prompt, and tools path, and track results over time."
-scope: "Situations in Evaluation that involve end-to-end eval."
+scope: "Evaluating an LLM/RAG/agent feature before release or prompt/model change."
 break_allowed: true
 deliberate_break {
-  condition: "A prompt may be spot-checked by hand. Treating vibe checks as evaluation is the defect."
-  justification: "In the stated situation the trade-off for 'End-to-End Eval' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Unit-testing a pure helper (prompt template string renderer, token counter, schema parser) directly at function level is appropriate unit testing, not feature evaluation."
+  justification: "Pure deterministic helpers have no model stochasticity or retrieval pipeline; unit tests verify their exact behavior cheaply."
+  cost_or_risk: "Feature-level evals must still run the full pipeline because prompt/model interactions can break even when helpers pass."
 }
 evidence {
   source_id: "anthropic-evals"
-  relevance: "Source supports principle 'End-to-End Eval' (end-to-end-eval) of Evaluation: Evaluation runs the full application path against a versioned test set."
+  relevance: "Claude Docs: Define Success Criteria and Build Evaluations (Define success criteria and build evaluations, Claude Docs) — supports 'End-to-End Eval': Build a versioned dataset, run it through the real retrieval, prompt, and tools path, and track results over time."
 }
 evidence {
   source_id: "hamel-husain-evals"
-  relevance: "Source supports principle 'End-to-End Eval' (end-to-end-eval) of Evaluation: Evaluation runs the full application path against a versioned test set."
+  relevance: "Hamel Husain: Your AI Product Needs Evals (Your AI Product Needs Evals, Hamel Husain) — supports 'End-to-End Eval': Build a versioned dataset, run it through the real retrieval, prompt, and tools path, and track results over time."
 }
 evidence {
   source_id: "llm-as-judge"
-  relevance: "Source supports principle 'End-to-End Eval' (end-to-end-eval) of Evaluation: Evaluation runs the full application path against a versioned test set."
+  relevance: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, Abstract) — supports 'End-to-End Eval': Build a versioned dataset, run it through the real retrieval, prompt, and tools path, and track results over time."
 }
 evidence {
   source_id: "ragas"
-  relevance: "Source supports principle 'End-to-End Eval' (end-to-end-eval) of Evaluation: Evaluation runs the full application path against a versioned test set."
+  relevance: "Ragas: Evaluation Framework for RAG (Introduction, Ragas Docs) — supports 'End-to-End Eval': Build a versioned dataset, run it through the real retrieval, prompt, and tools path, and track results over time."
 }
 related_guides: "evaluation-eval-loop"
 related_guides: "evaluation-invented-metric-guard"

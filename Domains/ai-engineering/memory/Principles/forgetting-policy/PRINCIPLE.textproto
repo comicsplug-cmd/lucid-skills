@@ -3,28 +3,28 @@ name: "Forgetting Policy"
 law: "Memory has expiry, correction, and deletion rules for stale or wrong entries."
 why: "Unmaintained memory grows costly and stale facts poison answers. Expired or corrected entries must be removable on a schedule and on user request."
 how: "Set TTLs or access-based cleanup, support user correction and deletion, and record when facts expire."
-scope: "Situations in Memory that involve forgetting policy."
+scope: "Managing stale, corrected, or user-deleted entries in long-term agent memory."
 break_allowed: true
 deliberate_break {
-  condition: "Memory may grow forever. Never expiring or deleting stale facts is the defect."
-  justification: "In the stated situation the trade-off for 'Forgetting Policy' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Legally mandated retention (audit logs, financial records) stored in separate compliance archive under explicit retention schedule is governed by law, not product forgetting policy — keep it isolated from agent-accessible memory."
+  justification: "Regulatory retention laws require keeping specific records for fixed periods; those archives must be access-controlled and never injected into prompts as user memory."
+  cost_or_risk: "Legal holds and audit archives need separate access controls and deletion review so they don't conflict with user-facing memory deletion."
 }
 evidence {
   source_id: "anthropic-memory-tool"
-  relevance: "Source supports principle 'Forgetting Policy' (forgetting-policy) of Memory: Memory has expiry, correction, and deletion rules for stale or wrong entries."
+  relevance: "Claude Docs: Memory Tool (Memory tool, Claude Docs) — supports 'Forgetting Policy': Set TTLs or access-based cleanup, support user correction and deletion, and record when facts expire."
 }
 evidence {
   source_id: "langgraph"
-  relevance: "Source supports principle 'Forgetting Policy' (forgetting-policy) of Memory: Memory has expiry, correction, and deletion rules for stale or wrong entries."
+  relevance: "LangGraph (LangGraph README) — supports 'Forgetting Policy': Set TTLs or access-based cleanup, support user correction and deletion, and record when facts expire."
 }
 evidence {
   source_id: "mem0"
-  relevance: "Source supports principle 'Forgetting Policy' (forgetting-policy) of Memory: Memory has expiry, correction, and deletion rules for stale or wrong entries."
+  relevance: "Mem0: Introduction (Mem0 Documentation) — supports 'Forgetting Policy': Set TTLs or access-based cleanup, support user correction and deletion, and record when facts expire."
 }
 evidence {
   source_id: "memgpt"
-  relevance: "Source supports principle 'Forgetting Policy' (forgetting-policy) of Memory: Memory has expiry, correction, and deletion rules for stale or wrong entries."
+  relevance: "MemGPT: Towards LLMs as Operating Systems (MemGPT, Abstract) — supports 'Forgetting Policy': Set TTLs or access-based cleanup, support user correction and deletion, and record when facts expire."
 }
 related_guides: "memory-access-control"
 related_guides: "memory-fact-vs-window"

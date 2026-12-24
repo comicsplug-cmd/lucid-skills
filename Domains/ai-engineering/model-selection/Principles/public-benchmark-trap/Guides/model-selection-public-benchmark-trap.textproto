@@ -1,35 +1,48 @@
 id: "model-selection-public-benchmark-trap"
 principle_id: "public-benchmark-trap"
 title: "Use benchmarks only to shortlist models, then validate finalists on your own."
-when: "When working on model selection and the rule 'Public Benchmark Trap' applies. A public leaderboard rank is not evidence for a deployment decision."
-when_not: "The scope of 'Public Benchmark Trap' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Team justifies model choice with `#1 on Chatbot Arena` while their task is structured JSON extraction from noisy scanned invoices — arena human-preference Elo doesn't measure schema compliance or invoice field accuracy."
+when_not: "An early market scan to shortlist candidate vendors/models for your own eval can use public leaderboards as a coarse filter when no domain eval exists yet. Treat public leaderboards as coarse shortlisting signals only; measure deployment decisions on your own task eval set with real inputs and failure costs."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Use benchmarks only to shortlist models, then validate finalists on your own held-out eval set."
+  instruction: "Identify what public benchmark actually measures (human preference chat pairs, multiple-choice QA, SWE issue resolution) and compare with your task's input/output shape."
   condition: "always"
-  expected: "Observable result after completing 'Use benchmarks only to shortlist models, then validate finalists on your own held-out eval set'"
+  expected: "Benchmark-vs-task gap note written (e.g. 'Arena measures pairwise chat preference, not JSON schema accuracy on invoices')."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a leaderboard rank may stand in for testing."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a leaderboard rank may stand in for testing'"
+  instruction: "Use leaderboard only to shortlist 2–5 candidate models; run your own task eval before choosing."
+  condition: "during shortlist"
+  expected: "Selection memo shows shortlist from leaderboard followed by task eval results."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Check for benchmark contamination/style bias risks (memorized test items, preference for long/markdown answers) when reading scores."
+  condition: "when comparing scores"
+  expected: "Contamination/style caveats documented; task eval includes adversarial/format-focused cases."
 }
-pitfalls: "Crowdsourced pairwise preference is valid for general chat, and even explicitly long-context models degrade in the middle."
-pitfalls: "Neither measures your task."
-pitfalls: "Shipping from public scores alone is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Leaderboard shortlist vs task eval decision"
+  language: "text"
+  body: "Before: 'Model B is #1 on Chatbot Arena with Elo 1410 vs Model A 1350, so we choose B.'\nTask reality: extract 12 structured fields from noisy scanned invoices with strict JSON schema and exact cents amounts.\nAfter shortlist + task eval (200 real invoice cases):\n- Model B (arena #1): schema-valid 91%, exact-amount accuracy 84%, avg verbosity 210 tokens, cost $0.018/invoice.\n- Model A (arena #6): schema-valid 99.5%, exact-amount accuracy 97%, avg 85 tokens, cost $0.006/invoice.\n- Model C (arena #3, small tier): schema-valid 98%, exact-amount 95%, p95 latency 1.1s, cost $0.002/invoice.\nDecision: Model C (small tier) chosen — 95% exact-amount accuracy at 3x lower cost and 4x lower latency than B; B's chat-preference Elo had zero predictive value for constrained extraction.\nnote: Leaderboard narrowed candidates; own-task eval with schema + exact-amount metrics decided deployment."
+}
+fallbacks {
+  condition: "No internal eval set exists and launch deadline is tight"
+  strategy: "Build a minimal 30-case eval from real past requests within 1-2 days before committing to a model; provisional leaderboard pick must pass internal eval before launch."
+}
+pitfalls: "Quoting Arena Elo or MMLU percentage as proof the model is better for your specific task."
+pitfalls: "Comparing vendor benchmark tables where each vendor uses different prompt settings/self-reported scores."
+pitfalls: "Ignoring benchmark contamination when a model scores suspiciously high on public test sets."
+pitfalls: "Over-correction: dismissing all public benchmarks as useless and spending weeks building evals for every minor library/model choice."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a public leaderboard rank is not evidence for a deployment decision."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "selection rationale check"
+  pass_condition: "Model choice memo distinguishes public benchmark signals from own-task eval numbers and cites own-task eval for final decision"
+  limit: "Memo check confirms process; own-task eval quality still depends on dataset representativeness."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: shipping from public scores alone does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "benchmark-task gap note"
+  pass_condition: "Shortlist note names what the public benchmark measures vs what the product task requires"
+  limit: "Gap note is qualitative judgement, not statistical proof of non-correlation."
 }
 sources: "anthropic-model-deprecations"
 sources: "anthropic-models-overview"

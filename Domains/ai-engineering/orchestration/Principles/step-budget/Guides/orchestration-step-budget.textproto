@@ -1,34 +1,49 @@
 id: "orchestration-step-budget"
 principle_id: "step-budget"
 title: "Track steps, tokens, and elapsed time against hard caps and fail or checkpoint."
-when: "When working on orchestration and the rule 'Step Budget' applies. Each run enforces a maximum step, token, and wall-clock budget in code."
-when_not: "The scope of 'Step Budget' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Agent enters loop calling search tool 47 times trying to find an answer that doesn't exist; burns $18 in tokens and 9 minutes before user kills it, with no step/token/wall-time cap."
+when_not: "A deterministic single-turn pipeline (one model call + one parser) has fixed 1-step execution and needs no loop budget beyond a request timeout. Enforce explicit code-level budgets per run (max steps, max total tokens, max wall-clock seconds, max cost) and halt with clear budget-exceeded outcome and partial progress."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Track steps, tokens, and elapsed time against hard caps and fail or checkpoint when a cap is reached."
+  instruction: "Set numeric per-run caps: max_steps (e.g. 8–15), max_total_tokens, max_wall_clock_seconds, max_tool_calls, and max_cost_usd; make them configurable per task type."
   condition: "always"
-  expected: "Observable result after completing 'Track steps, tokens, and elapsed time against hard caps and fail or checkpoint when a cap is reached'"
+  expected: "Budget config values exist per task type and are logged at run start."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a run may continue indefinitely."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a run may continue indefinitely'"
+  instruction: "Check budgets in orchestrator loop BEFORE each model/tool call in code (not prompt); when exceeded, stop immediately with `budget_exceeded` status and partial result summary."
+  condition: "before every iteration"
+  expected: "Budget-exceeded test halts at cap without making extra call and returns structured status."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Emit trace event when approaching (e.g. 80%) and on exceeding budget; review frequent cap-hits to improve prompts/tools rather than silently raising caps."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Metrics show budget_exceeded rate by task type; alerts on spikes."
 }
-pitfalls: "Stopping conditions such as a maximum iteration count keep agent loops controllable and stop runaway cost."
-pitfalls: "Having no enforced step, token or time cap is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Code-enforced agent run budget"
+  language: "python"
+  body: "class BudgetExceeded(Exception):\n    pass\n\nclass RunBudget:\n    def __init__(self, max_steps: int = 10, max_tokens: int = 30_000, max_seconds: float = 60.0) -> None:\n        self.max_steps = max_steps\n        self.max_tokens = max_tokens\n        self.max_seconds = max_seconds\n        self.steps = 0\n        self.tokens = 0\n        self.elapsed = 0.0\n\n    def check_before_step(self) -> None:\n        if self.steps >= self.max_steps:\n            raise BudgetExceeded(f'step budget exceeded: {self.steps}/{self.max_steps}')\n        if self.tokens >= self.max_tokens:\n            raise BudgetExceeded(f'token budget exceeded: {self.tokens}/{self.max_tokens}')\n        if self.elapsed >= self.max_seconds:\n            raise BudgetExceeded(f'time budget exceeded: {self.elapsed:.1f}s/{self.max_seconds:.1f}s')\n\n    def record(self, tokens: int, seconds: float) -> None:\n        self.steps += 1\n        self.tokens += tokens\n        self.elapsed += seconds\n\ndef run() -> None:\n    b = RunBudget(max_steps=3, max_tokens=1000, max_seconds=10.0)\n    b.check_before_step()\n    b.record(300, 2.0)\n    b.record(300, 2.0)\n    b.check_before_step()\n    b.record(300, 2.0)\n    try:\n        b.check_before_step()\n        raise AssertionError('should stop after 3 steps')\n    except BudgetExceeded as e:\n        assert 'step budget' in str(e)\n\nif __name__ == '__main__':\n    run()\n    print('agent run budget verified')"
+}
+fallbacks {
+  condition: "Legitimate long research tasks genuinely need >15 steps"
+  strategy: "Route explicitly to a 'deep research' task type with higher documented caps and user-visible expected duration/cost estimate before starting."
+}
+pitfalls: "Relying on system prompt `Stop after 5 steps` while loop has no code counter enforcing it."
+pitfalls: "Setting only token budget while wall-clock hangs in retry/backoff loop for 20 minutes."
+pitfalls: "Returning generic 'error' on budget exceeded with no partial progress or reason, hiding which budget tripped."
+pitfalls: "Over-correction: setting max_steps=2 on genuinely multi-hop tasks so agent never completes and users get truncated answers constantly."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that each run enforces a maximum step, token, and wall-clock budget in code."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "budget enforcement test"
+  pass_condition: "Orchestrator loop test with tiny max_steps/tokens/seconds stops exactly at cap with budget_exceeded status and zero extra model calls"
+  limit: "Unit tests enforce loop logic; concurrent subagents/background jobs may each hold separate budgets not summed globally."
+  command: "pytest tests/test_run_budget.py"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: having no enforced step, token or time cap does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "budget telemetry check"
+  pass_condition: "Traces record steps, tokens, cost, elapsed, and terminal status; dashboard shows budget_exceeded rate and p95 steps"
+  limit: "Telemetry depends on every model/tool call reporting usage accurately."
 }
 sources: "anthropic-building-effective-agents"
 sources: "langgraph"

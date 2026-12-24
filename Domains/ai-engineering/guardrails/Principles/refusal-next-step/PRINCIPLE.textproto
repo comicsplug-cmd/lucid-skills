@@ -3,20 +3,20 @@ name: "Refusal Next Step"
 law: "A refusal explains the limit and offers a safe next step without leaking policy internals."
 why: "A bare refusal leaves users stuck and invites retries. A clear reason and alternative respects the safety boundary while keeping the product useful."
 how: "State what cannot be done, offer a safe alternative or support path, and avoid exposing internal rules."
-scope: "Situations in Guardrails that involve refusal next step."
+scope: "Writing refusal or block responses when guardrails, safety policies, or capability limits prevent fulfilling a request."
 break_allowed: true
 deliberate_break {
-  condition: "A refusal may only say no. Leaving the user with no reason or next step is the defect."
-  justification: "In the stated situation the trade-off for 'Refusal Next Step' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Security-sensitive refusal for active abuse (malware generation, fraud instructions) must not provide actionable alternatives that aid misuse; offer only reporting/defensive resources."
+  justification: "For active abuse, any detailed next-step hint can become a roadmap for harm; safe refusal names the limit and points only to legitimate help channels."
+  cost_or_risk: "Overly terse refusals for benign-adjacent questions frustrate legitimate users; keep tone respectful while not leaking bypass hints."
 }
 evidence {
   source_id: "nemo-guardrails"
-  relevance: "Source supports principle 'Refusal Next Step' (refusal-next-step) of Guardrails: A refusal explains the limit and offers a safe next step without leaking policy internals."
+  relevance: "NVIDIA NeMo Guardrails (Overview, NVIDIA NeMo Guardrails) — supports 'Refusal Next Step': State what cannot be done, offer a safe alternative or support path, and avoid exposing internal rules."
 }
 evidence {
   source_id: "owasp-prompt-injection"
-  relevance: "Source supports principle 'Refusal Next Step' (refusal-next-step) of Guardrails: A refusal explains the limit and offers a safe next step without leaking policy internals."
+  relevance: "OWASP: LLM01 Prompt Injection (LLM01:2025 Prompt Injection, OWASP Gen AI Security Project) — supports 'Refusal Next Step': State what cannot be done, offer a safe alternative or support path, and avoid exposing internal rules."
 }
 related_guides: "agent-safety-instruction-boundary"
 related_guides: "agent-safety-least-privilege"

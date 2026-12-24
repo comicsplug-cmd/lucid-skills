@@ -3,28 +3,28 @@ name: "Assertion Check"
 law: "Deterministic assertions grade what they can before an LLM judge is used."
 why: "Automated grading is cheaper and repeatable. More questions with slightly lower-signal automated grading beats a few hand-graded cases."
 how: "Use exact, schema, and code-graded assertions first, and reserve LLM judges for subjective criteria."
-scope: "Situations in Evaluation that involve assertion check."
+scope: "Grading LLM feature outputs where deterministic programmatic checks can verify structure, exact fields, and rules."
 break_allowed: true
 deliberate_break {
-  condition: "A judge may grade everything. Skipping deterministic assertions where they apply is the defect."
-  justification: "In the stated situation the trade-off for 'Assertion Check' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Grading open-ended qualities (tone, helpfulness, nuanced summary faithfulness) that have no deterministic oracle uses calibrated rubric judges or human review."
+  justification: "Tone and nuanced faithfulness have no exact-match predicate; rubric-based human or calibrated LLM judge with agreement checks is the valid measurement."
+  cost_or_risk: "Judge scoring introduces position/verbosity bias and must be calibrated against human labels before trusting scores."
 }
 evidence {
   source_id: "anthropic-evals"
-  relevance: "Source supports principle 'Assertion Check' (assertion-check) of Evaluation: Deterministic assertions grade what they can before an LLM judge is used."
+  relevance: "Claude Docs: Define Success Criteria and Build Evaluations (Define success criteria and build evaluations, Claude Docs) — supports 'Assertion Check': Use exact, schema, and code-graded assertions first, and reserve LLM judges for subjective criteria."
 }
 evidence {
   source_id: "hamel-husain-evals"
-  relevance: "Source supports principle 'Assertion Check' (assertion-check) of Evaluation: Deterministic assertions grade what they can before an LLM judge is used."
+  relevance: "Hamel Husain: Your AI Product Needs Evals (Your AI Product Needs Evals, Hamel Husain) — supports 'Assertion Check': Use exact, schema, and code-graded assertions first, and reserve LLM judges for subjective criteria."
 }
 evidence {
   source_id: "llm-as-judge"
-  relevance: "Source supports principle 'Assertion Check' (assertion-check) of Evaluation: Deterministic assertions grade what they can before an LLM judge is used."
+  relevance: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, Abstract) — supports 'Assertion Check': Use exact, schema, and code-graded assertions first, and reserve LLM judges for subjective criteria."
 }
 evidence {
   source_id: "ragas"
-  relevance: "Source supports principle 'Assertion Check' (assertion-check) of Evaluation: Deterministic assertions grade what they can before an LLM judge is used."
+  relevance: "Ragas: Evaluation Framework for RAG (Introduction, Ragas Docs) — supports 'Assertion Check': Use exact, schema, and code-graded assertions first, and reserve LLM judges for subjective criteria."
 }
 related_guides: "evaluation-end-to-end-eval"
 related_guides: "evaluation-invented-metric-guard"

@@ -1,32 +1,24 @@
 id: "orchestration-bounded-run"
 principle_id: "parallel-fan-out"
 title: "Bounded workflow with checkpoints."
-when: "An agent runs multi-step workflows. Steps hand off to subagents or tools. A run can loop, stall, or exceed its budget."
-when_not: "The scope of 'Parallel Fan-Out' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Agent processes 12 independent contract clauses sequentially in a loop, 12 model calls * 3s = 36s wall time, when all 12 can run concurrently in ~4s."
+when_not: "Subtasks depend on each other's outputs (sequential chain where step B needs step A's result), or total independent work is tiny (2 cheap calls) where parallel overhead exceeds latency saved. Detect independent subtasks, fan them out concurrently with bounded concurrency, collect structured results keyed by subtask ID, and aggregate programmatically (not by asking the model to merge blindly)."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Define and validate a structured schema for every handoff between steps."
+  instruction: "Partition workflow into independent subtasks that share no sequential data dependency; write explicit subtask IDs and expected structured output schema per subtask."
   condition: "always"
-  expected: "Observable result after completing 'Define and validate a structured schema for every handoff between steps'"
+  expected: "Subtask list shows no subtask input depending on another subtask's output."
 }
 steps {
-  instruction: "Fan out independent subtasks in parallel and aggregate results deterministically."
-  condition: "always"
-  expected: "Observable result after completing 'Fan out independent subtasks in parallel and aggregate results deterministically'"
+  instruction: "Run independent subtasks concurrently with bounded concurrency/rate limits and per-subtask timeout; collect results as structured objects keyed by subtask ID."
+  condition: "when subtasks independent"
+  expected: "Wall time approximates slowest subtask not sum; trace shows parallel child spans."
 }
 steps {
-  instruction: "Enforce maximum step, token, and wall-clock budgets in the workflow code."
-  condition: "always"
-  expected: "Observable result after completing 'Enforce maximum step, token, and wall-clock budgets in the workflow code'"
-}
-steps {
-  instruction: "Name explicit success, failure, and human-checkpoint terminal states."
-  condition: "always"
-  expected: "Observable result after completing 'Name explicit success, failure, and human-checkpoint terminal states'"
-}
-steps {
-  instruction: "Checkpoint state after each step so a run can resume or await approval safely."
-  condition: "always"
-  expected: "Observable result after completing 'Checkpoint state after each step so a run can resume or await approval safely'"
+  instruction: "Aggregate results programmatically (code dedupe/merge/schema validation) and only then call model if synthesis needed; handle failed subtasks explicitly (retry/mark missing)."
+  condition: "after fan-out completes"
+  expected: "Aggregator output accounts for every subtask ID including failures; no silent omissions."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,29 +26,24 @@ artifacts {
   language: "python"
   body: "import json\n\nCHECKPOINTS = {}\n\ndef checkpoint(run_id, state):\n    CHECKPOINTS[run_id] = json.dumps(state)\n    return CHECKPOINTS[run_id]\n\ndef run_workflow(run_id, steps, budget=3):\n    state = json.loads(CHECKPOINTS.get(run_id, \"{}\"))\n    state.setdefault(\"done\", [])\n    state.setdefault(\"cursor\", 0)\n    while state[\"cursor\"] < len(steps) and len(state[\"done\"]) < budget:\n        step = steps[state[\"cursor\"]]\n        if step[\"needs_human\"] and not state.get(\"approved\"):\n            state[\"status\"] = \"awaiting_human\"\n            checkpoint(run_id, state)\n            return state\n        state[\"done\"].append({\"step\": step[\"name\"], \"result\": step[\"run\"]()})\n        state[\"cursor\"] += 1\n        checkpoint(run_id, state)\n    state[\"status\"] = \"complete\" if state[\"cursor\"] == len(steps) else \"step_budget_exhausted\"\n    return state\n\nsteps = [\n    {\"name\": \"fetch\", \"needs_human\": False, \"run\": lambda: \"docs\"},\n    {\"name\": \"publish\", \"needs_human\": True, \"run\": lambda: \"published\"},\n]\nresult = run_workflow(\"run-1\", steps)\nprint(result[\"status\"], [d[\"step\"] for d in result[\"done\"]])\nresult[\"approved\"] = True\ncheckpoint(\"run-1\", result)\nprint(\"resumed:\", run_workflow(\"run-1\", steps)[\"status\"])"
 }
-pitfalls: "Free-form prose handoffs lose state and hide schema drift between agents."
-pitfalls: "Running independent subtasks serially wastes latency for no gain."
-pitfalls: "A loop with no step or time cap can spend the budget before completing."
-pitfalls: "Letting the model decide when to stop ends runs early or never."
+fallbacks {
+  condition: "Provider rate limit allows only 2 concurrent requests"
+  strategy: "Use bounded worker pool (2 concurrent) plus queue; still faster than sequential for >2 subtasks and avoids 429 retry storms."
+}
+pitfalls: "Firing 50 unbounded parallel calls hitting provider rate limits and causing 429 retry storm."
+pitfalls: "Asking a model to 'merge all outputs' without passing structured results/IDs, so dropped subtasks go unnoticed."
+pitfalls: "Parallelizing dependent steps (step B reads step A's output) and getting empty inputs."
+pitfalls: "Over-correction: wrapping two trivial 50ms calls in a distributed task queue with orchestration overhead larger than sequential time."
 verify {
-  method: "observation"
-  pass_condition: "Every step boundary validates a structured artifact."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "parallel trace check"
+  pass_condition: "Trace shows sibling child spans with overlapping start/end times for independent subtasks"
+  limit: "Overlapping spans prove concurrency attempted, not that results were aggregated correctly."
 }
 verify {
-  method: "observation"
-  pass_condition: "Independent subtasks run concurrently and merge deterministically."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Step, token, and time caps are enforced and tested."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Terminal states and human checkpoints are explicit and resumable."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "aggregation completeness test"
+  pass_condition: "Aggregator unit test with 1 failing subtask confirms every subtask ID present in final structured report with explicit failure status"
+  limit: "Tests cover modeled failure paths; schema validation of subtask outputs needs per-task tests."
+  command: "pytest tests/test_fanout.py"
 }
 sources: "anthropic-building-effective-agents"
 sources: "langgraph"

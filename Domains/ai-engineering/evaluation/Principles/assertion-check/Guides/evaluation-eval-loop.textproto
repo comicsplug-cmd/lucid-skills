@@ -1,32 +1,24 @@
 id: "evaluation-eval-loop"
 principle_id: "assertion-check"
 title: "Assertions, then calibrated judge."
-when: "An LLM feature is being tuned. A prompt or model changes. A judge or score is used to ship a change."
-when_not: "The scope of 'Assertion Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Eval suite uses an LLM judge for everything including checking whether output JSON parses and has required fields, paying judge cost and inheriting judge noise on checks a 5-line assertion could do deterministically."
+when_not: "Grading open-ended qualities (tone, helpfulness, nuanced summary faithfulness) that have no deterministic oracle uses calibrated rubric judges or human review. Run deterministic assertions first (schema validity, required fields, exact values, regex, tool calls made); reserve LLM judges for qualities assertions cannot capture."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Define success criteria and build a versioned end-to-end test set."
+  instruction: "For each eval case, list properties that can be checked deterministically (JSON schema, required keys, enum values, exact numeric fields, tool call sequence, refusal markers)."
   condition: "always"
-  expected: "Observable result after completing 'Define success criteria and build a versioned end-to-end test set'"
+  expected: "Check table lists deterministic assertion per structural/rule property."
 }
 steps {
-  instruction: "Run deterministic schema, exact, and code assertions before LLM judging."
+  instruction: "Implement deterministic assertions as code (JSON schema validate, field equality, regex, AST/tool-call trace check) that return pass/fail with failure detail."
   condition: "always"
-  expected: "Observable result after completing 'Run deterministic schema, exact, and code assertions before LLM judging'"
+  expected: "Assertion tests run locally in milliseconds and report exact mismatched field."
 }
 steps {
-  instruction: "Reserve LLM judges for subjective criteria and randomize option order."
-  condition: "always"
-  expected: "Observable result after completing 'Reserve LLM judges for subjective criteria and randomize option order'"
-}
-steps {
-  instruction: "Calibrate judges on human-labeled samples and report precision and recall separately."
-  condition: "always"
-  expected: "Observable result after completing 'Calibrate judges on human-labeled samples and report precision and recall separately'"
-}
-steps {
-  instruction: "Track results over time and guard against invented or imbalanced raw-agreement metrics."
-  condition: "always"
-  expected: "Observable result after completing 'Track results over time and guard against invented or imbalanced raw-agreement metrics'"
+  instruction: "Send only cases passing deterministic checks (or remaining qualitative criteria) to LLM judge/human rubric; fail fast on deterministic errors."
+  condition: "after deterministic pass"
+  expected: "Judge invocation rate drops; judge scores only evaluate qualitative criteria."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,29 +26,24 @@ artifacts {
   language: "python"
   body: "def grade(rows):\n    n = len(rows)\n    tp = sum(1 for r in rows if r[\"pred\"] == \"pass\" and r[\"label\"] == \"pass\")\n    fp = sum(1 for r in rows if r[\"pred\"] == \"pass\" and r[\"label\"] == \"fail\")\n    fn = sum(1 for r in rows if r[\"pred\"] == \"fail\" and r[\"label\"] == \"pass\")\n    precision = round(tp / (tp + fp), 3) if tp + fp else 0.0\n    recall = round(tp / (tp + fn), 3) if tp + fn else 0.0\n    return {\"n\": n, \"passed\": tp, \"precision\": precision, \"recall\": recall}\n\ncases = [\n    {\"assert\": \"schema\", \"pred\": \"pass\", \"label\": \"pass\"},\n    {\"assert\": \"schema\", \"pred\": \"pass\", \"label\": \"fail\"},\n    {\"assert\": \"contains_citation\", \"pred\": \"fail\", \"label\": \"fail\"},\n]\nprint(grade(cases))\njudge = [\"pass\", \"pass\", \"fail\", \"pass\"]\nhuman = [\"pass\", \"fail\", \"fail\", \"pass\"]\nagreement = sum(a == b for a, b in zip(judge, human)) / len(human)\nprint(\"judge agreement on labeled sample:\", round(agreement, 3))"
 }
-pitfalls: "Spot-checking a few prompts is not evaluation."
-pitfalls: "Using an LLM judge for facts that a deterministic assertion could grade wastes signal."
-pitfalls: "Trusting a judge without a human-labeled calibration sample hides position and verbosity bias."
-pitfalls: "Reporting one vague score hides class imbalance and precision/recall failures."
+fallbacks {
+  condition: "Deterministic assertion too strict on free-form formatting (e.g. exact whitespace/casing)"
+  strategy: "Normalize known harmless formatting (trim, lowercase codes, parse JSON) before assertion; only assert properties that define correctness."
+}
+pitfalls: "Sending every output to an LLM judge including JSON validity and exact field checks that code can assert."
+pitfalls: "Writing assertions that pass on almost anything (`assert len(output) > 0`) and calling it an eval."
+pitfalls: "Asserting exact full-string equality on generated prose, causing every valid paraphrase to fail."
+pitfalls: "Over-correction: refusing LLM judges entirely and trying to regex-match helpfulness and tone, producing brittle misleading scores."
 verify {
-  method: "observation"
-  pass_condition: "A versioned eval set runs through the real end-to-end path."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "assertion coverage check"
+  pass_condition: "Every structured/rule-based eval property has a deterministic assertion with a failing case demonstrating it catches errors"
+  limit: "Assertion coverage doesn't measure whether qualitative properties are well judged."
+  command: "pytest evals/test_assertions.py"
 }
 verify {
-  method: "observation"
-  pass_condition: "Deterministic assertions run before judge calls and results are stored over time."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Judge agreement against human labels is measured with precision and recall."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Every reported metric maps to a written success criterion."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "failure diagnostic check"
+  pass_condition: "Failing assertion output names expected vs actual field/value"
+  limit: "Diagnostic clarity doesn't prove eval set represents production inputs."
 }
 sources: "anthropic-evals"
 sources: "hamel-husain-evals"

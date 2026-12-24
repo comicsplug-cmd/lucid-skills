@@ -1,35 +1,48 @@
 id: "model-selection-task-specific-model"
 principle_id: "task-specific-model"
 title: "Define task tiers and thresholds, route easy work to small models, and escalate."
-when: "When working on model selection and the rule 'Task-Specific Model' applies. Each task routes to the smallest model that meets its eval threshold."
-when_not: "The scope of 'Task-Specific Model' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Every request — simple intent classification, FAQ lookup, and complex multi-step analysis — goes to the largest flagship model, costing 10x more than needed on 70% of simple traffic."
+when_not: "A single uniform task with identical difficulty and latency budget across all requests can use one model tier without routing complexity. Route each task to the smallest model tier that meets its eval threshold; escalate to larger tier only when eval or confidence/routing rule requires it."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Define task tiers and thresholds, route easy work to small models, and escalate only when the threshold is missed."
+  instruction: "Classify request/task types by complexity and required quality threshold; measure each tier's accuracy, latency, and cost per task type on eval set."
   condition: "always"
-  expected: "Observable result after completing 'Define task tiers and thresholds, route easy work to small models, and escalate only when the threshold is missed'"
+  expected: "Routing table maps task type -> chosen model tier -> eval accuracy/cost/latency numbers."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: one largest model may serve every task."
+  instruction: "Implement router by task type/intent or difficulty features (input length, tool steps, schema complexity, classifier confidence) to choose tier per request."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: one largest model may serve every task'"
+  expected: "Router logs chosen tier per request with reason; tier distribution visible in metrics."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Route uncertain or failed-checks to escalation tier with fallback; monitor quality parity on small-tier traffic vs eval threshold."
+  condition: "when small tier fails quality check or low confidence"
+  expected: "Escalated requests meet quality threshold; small-tier traffic stays above its eval floor."
 }
-pitfalls: "Routing bars the right model to each task."
-pitfalls: "Smaller models cut cost and latency where quality is enough."
-pitfalls: "Never routing small tasks to a cheaper enough model is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Task-specific model routing with escalation"
+  language: "python"
+  body: "def choose_model(task_type: str, input_tokens: int, schema_fields: int, previous_failed: bool = False) -> str:\n    if previous_failed:\n        return 'claude-opus-5-6'\n    if task_type == 'classify_intent' and input_tokens < 400:\n        return 'claude-haiku-5-5'\n    if task_type == 'faq_answer' and input_tokens < 2000 and schema_fields == 0:\n        return 'claude-sonnet-5-6'\n    if task_type == 'structured_extract' and schema_fields <= 8 and input_tokens < 3000:\n        return 'claude-sonnet-5-6'\n    return 'claude-opus-5-6'\n\ndef run() -> None:\n    assert choose_model('classify_intent', 120, 0) == 'claude-haiku-5-5'\n    assert choose_model('faq_answer', 900, 0) == 'claude-sonnet-5-6'\n    assert choose_model('structured_extract', 1500, 6) == 'claude-sonnet-5-6'\n    assert choose_model('structured_extract', 1500, 20) == 'claude-opus-5-6'\n    assert choose_model('classify_intent', 120, 0, previous_failed=True) == 'claude-opus-5-6'\n\nif __name__ == '__main__':\n    run()\n    print('task-specific routing verified')"
+}
+fallbacks {
+  condition: "Routing classifier itself misroutes many requests"
+  strategy: "Use conservative routing: ambiguous requests go to higher-quality tier; monitor per-tier quality weekly and retrain/adjust thresholds."
+}
+pitfalls: "Sending simple classification and complex reasoning to the same largest model because routing feels complicated."
+pitfalls: "Routing to cheapest model purely by price without checking it passes eval threshold on that task type."
+pitfalls: "Hardcoding static tier per feature and never re-evaluating as task complexity or model lineup changes."
+pitfalls: "Over-correction: building a complex ML difficulty router before measuring whether simple rule-based task-type routing captures most savings."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that each task routes to the smallest model that meets its eval threshold."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "per-tier quality floor check"
+  pass_condition: "Each routed task type meets its eval accuracy threshold on its assigned tier (tracked weekly)"
+  limit: "Quality floor check requires labeled outcomes; mislabeled production outcomes distort monitoring."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: never routing small tasks to a cheaper enough model does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "routing distribution and cost check"
+  pass_condition: "Dashboard shows request share and cost per tier; savings vs all-flagship baseline computed"
+  limit: "Cost savings don't account for escalation tier failures; pair with quality floor."
 }
 sources: "anthropic-building-effective-agents"
 sources: "anthropic-model-deprecations"

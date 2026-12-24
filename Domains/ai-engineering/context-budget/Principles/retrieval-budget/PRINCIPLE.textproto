@@ -3,24 +3,24 @@ name: "Retrieval Budget"
 law: "Only high-signal retrieved passages enter the prompt, chosen against a token budget."
 why: "Every retrieved token consumes attention and cost. Ranked lists left unbounded crowd out the passages that answer the question."
 how: "Retrieve a candidate set, rerank it, dedupe, and include only passages that fit the per-request budget."
-scope: "Situations in Context Budget that involve retrieval budget."
+scope: "Selecting how many retrieved passages and how many tokens to inject into a RAG prompt."
 break_allowed: true
 deliberate_break {
-  condition: "Every matching passage may be included. Retrieval without a token budget is the defect."
-  justification: "In the stated situation the trade-off for 'Retrieval Budget' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Exploratory search UI showing raw ranked results to a human user can display top 20 items because no LLM context budget is involved."
+  justification: "Human-facing search result lists are browsed interactively; packing everything into an LLM prompt is a separate context-budget decision."
+  cost_or_risk: "Even human search should rank and paginate, but token budget doesn't constrain list length."
 }
 evidence {
   source_id: "anthropic-context-engineering"
-  relevance: "Source supports principle 'Retrieval Budget' (retrieval-budget) of Context Budget: Only high-signal retrieved passages enter the prompt, chosen against a token budget."
+  relevance: "Anthropic: Effective Context Engineering for AI Agents (Effective Context Engineering for AI Agents, Anthropic) — supports 'Retrieval Budget': Retrieve a candidate set, rerank it, dedupe, and include only passages that fit the per-request budget."
 }
 evidence {
   source_id: "anthropic-prompt-caching"
-  relevance: "Source supports principle 'Retrieval Budget' (retrieval-budget) of Context Budget: Only high-signal retrieved passages enter the prompt, chosen against a token budget."
+  relevance: "Claude Docs: Prompt Caching (Prompt caching, Claude Docs) — supports 'Retrieval Budget': Retrieve a candidate set, rerank it, dedupe, and include only passages that fit the per-request budget."
 }
 evidence {
   source_id: "lost-in-the-middle"
-  relevance: "Source supports principle 'Retrieval Budget' (retrieval-budget) of Context Budget: Only high-signal retrieved passages enter the prompt, chosen against a token budget."
+  relevance: "Lost in the Middle: How Language Models Use Long Contexts (Lost in the Middle (Liu et al., 2023), Abstract) — supports 'Retrieval Budget': Retrieve a candidate set, rerank it, dedupe, and include only passages that fit the per-request budget."
 }
 related_guides: "context-budget-context-scope"
 related_guides: "context-budget-lost-in-the-middle"

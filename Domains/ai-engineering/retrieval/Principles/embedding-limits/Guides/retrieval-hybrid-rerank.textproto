@@ -1,32 +1,24 @@
 id: "retrieval-hybrid-rerank"
 principle_id: "embedding-limits"
 title: "Chunk, hybrid search, rerank."
-when: "A RAG pipeline is added or tuned. Queries with exact IDs or SKUs miss. Relevant documents are not in the top results."
-when_not: "The scope of 'Embedding Limits' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "RAG uses dense embeddings only; user asks about error code `ERR_TLS_CERT_ALTNAME_INVALID` or SKU `INV-2026-8841`, embedding search returns semantically similar docs about general TLS/errors instead of exact code match."
+when_not: "A small pure-semantic corpus (e.g. FAQ paragraphs with zero proper nouns/codes) where dense-only retrieval already meets recall target on eval queries can skip lexical/BM25 branch until exact-term queries appear. Run dense semantic retrieval alongside lexical search (BM25/keyword) and fuse results so exact identifiers, codes, and rare terms match while paraphrases still benefit from embeddings."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Chunk documents into a few hundred tokens with title and section context."
-  condition: "always"
-  expected: "Observable result after completing 'Chunk documents into a few hundred tokens with title and section context'"
+  instruction: "Analyze query logs/eval set for exact identifiers, codes, names, and rare tokens; if present, add lexical (BM25/keyword) retrieval alongside dense vector search."
+  condition: "corpus or queries contain codes/IDs/jargon"
+  expected: "Retrieval config includes both dense index and lexical index over same chunk IDs."
 }
 steps {
-  instruction: "Track source timestamps and reindex changed documents on a freshness schedule."
+  instruction: "Fuse ranked lists (RRF or weighted score normalization) and evaluate recall@k on eval queries covering both exact-code and paraphrased queries."
   condition: "always"
-  expected: "Observable result after completing 'Track source timestamps and reindex changed documents on a freshness schedule'"
+  expected: "Recall@k table shows hybrid >= dense-only and >= lexical-only on combined eval query set."
 }
 steps {
-  instruction: "Retrieve a broad candidate set using both dense embeddings and lexical BM25."
-  condition: "always"
-  expected: "Observable result after completing 'Retrieve a broad candidate set using both dense embeddings and lexical BM25'"
-}
-steps {
-  instruction: "Rerank candidates with a stronger model and keep only the final top passages."
-  condition: "always"
-  expected: "Observable result after completing 'Rerank candidates with a stronger model and keep only the final top passages'"
-}
-steps {
-  instruction: "Measure recall on real queries and escalate exact-identifier misses to lexical matches."
-  condition: "always"
-  expected: "Observable result after completing 'Measure recall on real queries and escalate exact-identifier misses to lexical matches'"
+  instruction: "Keep tokenization identifier-aware for lexical branch (preserve underscores/hyphens/digits in analyzer where engine allows)."
+  condition: "when codes contain punctuation"
+  expected: "Test query `ERR_TLS_CERT_ALTNAME_INVALID` returns exact-code chunk at rank 1."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,29 +26,24 @@ artifacts {
   language: "python"
   body: "import re\n\nDOCS = [\n    {\"id\": \"policy-v1\", \"text\": \"Return within 30 days with receipt.\", \"updated\": \"2026-01-10\"},\n    {\"id\": \"policy-v2\", \"text\": \"Return within 45 days with receipt; SKU-8841 excluded.\", \"updated\": \"2026-12-01\"},\n]\nINDEX_VERSION = \"2026-12-02\"\n\ndef terms(text):\n    return set(re.findall(r\"[a-z0-9-]+\", text.lower()))\n\ndef score(query, doc):\n    lexical = len(terms(query) & terms(doc[\"text\"]))\n    exact = 1.0 if \"SKU-8841\" in query and \"SKU-8841\" in doc[\"text\"] else 0.0\n    fresh = 0.2 if doc[\"updated\"] >= \"2026-11-01\" else 0.0\n    return lexical + exact + fresh\n\ndef retrieve(query, k_first=2, k_final=1):\n    first = sorted(DOCS, key=lambda d: score(query, d), reverse=True)[:k_first]\n    return sorted(first, key=lambda d: score(query, d), reverse=True)[:k_final]\n\nprint(\"top passage:\", [d[\"id\"] for d in retrieve(\"is SKU-8841 returnable?\")])\nprint(\"index fresh:\", INDEX_VERSION >= max(d[\"updated\"] for d in DOCS))\nprint(\"chunk size guideline: a few hundred tokens with title context\")"
 }
-pitfalls: "Embedding whole documents as one chunk loses the passage that answers the question."
-pitfalls: "Dense-only search misses exact SKUs, error codes, and identifiers."
-pitfalls: "Serving a stale index returns outdated policies as fact."
-pitfalls: "Optimizing precision in one stage drops relevant documents before reranking."
+fallbacks {
+  condition: "Vector database has no built-in BM25/sparse index"
+  strategy: "Add sparse-vector/BM25 side index (or engine sparse vectors) keyed by same chunk IDs and fuse rankings in application code."
+}
+pitfalls: "Relying on embeddings alone for SKUs, error codes, API names, and ticket IDs — near-miss semantically similar docs outrank exact matches."
+pitfalls: "Fusing dense and lexical scores by adding raw unnormalized numbers (BM25 18.2 + cosine 0.73), letting BM25 dominate arbitrarily."
+pitfalls: "Stripping underscores/hyphens in lexical analyzer so `ERR_TLS_CERT` tokenizes into generic words `err tls cert` matching thousands of docs."
+pitfalls: "Over-correction: lexical-only keyword search for paraphrased natural-language questions where users don't know exact document wording."
 verify {
-  method: "observation"
-  pass_condition: "Passages are a few hundred tokens and include title or section context."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "hybrid recall eval check"
+  pass_condition: "Eval set includes exact-code queries and paraphrased queries; recall@10 measured per subset for hybrid vs dense-only"
+  limit: "Eval query set must reflect real query mix; synthetic queries can overstate lexical benefit."
+  command: "pytest evals/test_hybrid_recall.py"
 }
 verify {
-  method: "observation"
-  pass_condition: "Source and index timestamps are tracked with a reindex contract."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Hybrid dense and lexical retrieval runs before reranking."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "A two-stage retrieve-then-rerank path returns the final top passages."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "identifier query test"
+  pass_condition: "Exact identifier query (`ERR_TLS_CERT_ALTNAME_INVALID`) returns target chunk in top 3 under hybrid retrieval"
+  limit: "Test covers sample identifiers; tokenizer edge cases with new punctuation patterns need additions."
 }
 sources: "anthropic-contextual-retrieval"
 sources: "pinecone-rerankers"

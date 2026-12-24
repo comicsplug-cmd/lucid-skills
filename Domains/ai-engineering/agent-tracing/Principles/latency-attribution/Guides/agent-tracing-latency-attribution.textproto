@@ -1,34 +1,48 @@
 id: "agent-tracing-latency-attribution"
 principle_id: "latency-attribution"
 title: "Time each stage as child spans and inspect the slowest span on every slow trace."
-when: "When working on agent tracing and the rule 'Latency Attribution' applies. Latency is attributed to named stages on the trace timeline."
-when_not: "The scope of 'Latency Attribution' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "User complains agent takes 28 seconds; logs show only one total `duration_ms=28140` line with no per-step timings, so nobody knows whether model, tool, or retry consumed the time."
+when_not: "A single synchronous model call with no tools or retrieval has only total duration and time-to-first-token as meaningful latency breakdown. Emit a parent trace with one timed span per model call, tool call, retrieval, and retry, and inspect the timeline to attribute p95 latency to named stages."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Time each stage as child spans and inspect the slowest span on every slow trace."
+  instruction: "Wrap every model call, tool execution, retrieval, and validation step in a span carrying start/end timestamps and step name."
   condition: "always"
-  expected: "Observable result after completing 'Time each stage as child spans and inspect the slowest span on every slow trace'"
+  expected: "Trace timeline lists every step with duration_ms and parent-child nesting."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: total latency may be one number."
+  instruction: "Record retries, queue wait, and token generation timing (TTFT vs total) as separate attributes on the relevant span."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: total latency may be one number'"
+  expected: "Retry count and TTFT attributes present on model spans."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Compute p50/p95 latency per step type from trace data and compare against per-step budget to find dominant contributor."
+  condition: "during latency investigation"
+  expected: "Ranked table names top latency contributor with its p95 share of end-to-end time."
 }
-pitfalls: "One total duration cannot show whether retrieval, model generation, or a tool call caused the delay."
-pitfalls: "Failing to attribute time to named stages is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_DIAGRAM
+  label: "Agent trace latency waterfall with attribution"
+  language: "text"
+  body: "Trace run_id=run_8f2a (total 28.4s, p95 target 10s) - FAILED budget:\n\n[span] agent.run                           28,400 ms  (100%)\n  [span] llm.plan_call (claude)             1,200 ms  (4.2%)  ttft=420ms retries=0\n  [span] tool.search_invoices               2,100 ms  (7.4%)\n  [span] retrieval.vector_query               350 ms  (1.2%)\n  [span] llm.synthesize_call                1,900 ms  (6.7%)  ttft=510ms retries=0\n  [span] llm.review_call (RETRY x3)        21,800 ms (76.8%)  timeout=7000ms per attempt, retries=3, final error\n  [span] validation.schema_check               50 ms  (0.2%)\n  [span] fallback.template_render           1,000 ms  (3.5%)\n\nAttribution: 76.8% of latency came from 3 retries of review_call hitting 7s timeout each.\nFix candidates: lower review_call timeout to 3s, cache plan result, or drop retry for non-idempotent review call.\nnote: Total duration alone hides that one retried stage caused 76.8% of latency; named child spans expose exact fix target."
+}
+fallbacks {
+  condition: "Third-party APM only supports one span per request"
+  strategy: "Add structured log events with step name + duration_ms + run_id inside request and compute step percentiles from logs."
+}
+pitfalls: "Logging only end-to-end duration_ms per request without per-step spans."
+pitfalls: "Averaging latency across all runs without p95 tail breakdown where retries dominate."
+pitfalls: "Recording durations as unlabeled strings/console prints not joinable by run_id/trace_id."
+pitfalls: "Over-correction: wrapping every trivial helper in a span and drowning traces in 500 micro-spans per run."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that latency is attributed to named stages on the trace timeline."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "span timeline completeness check"
+  pass_condition: "Representative run trace contains spans for every model/tool/retrieval call with start, end, duration, and parent id"
+  limit: "Trace completeness checks structure, not whether timings are accurate under async concurrency."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: failing to attribute time to named stages does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "p95 attribution report"
+  pass_condition: "Dashboard/query reports p95 duration per step name and top contributor share for last 24h"
+  limit: "Aggregated p95 can hide bimodal latency distributions; inspect histogram too."
 }
 sources: "langfuse-docs"
 sources: "otel-genai-semconv"

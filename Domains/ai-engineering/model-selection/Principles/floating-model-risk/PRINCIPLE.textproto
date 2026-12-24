@@ -3,32 +3,32 @@ name: "Floating Model Risk"
 law: "Production pins dated model snapshots and tracks each model's deprecation date."
 why: "Aliases move, snapshots differ in behaviour, and retired models fail requests on schedule."
 how: "Pin production to dated snapshots, track deprecation notices, and test replacements before retirement."
-scope: "Situations in Model Selection that involve floating model risk."
+scope: "Configuring model identifiers in production LLM applications."
 break_allowed: true
 deliberate_break {
-  condition: "Production may call a moving alias. Not pinning a snapshot or tracking retirement is the defect."
-  justification: "In the stated situation the trade-off for 'Floating Model Risk' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "An internal local experiment or throwaway notebook can use floating/latest aliases for quick exploration, provided results are never shipped as production config."
+  justification: "Exploration benefits from trying newest aliases quickly; production reproducibility and behavior stability are not at stake in a throwaway notebook."
+  cost_or_risk: "Experiments promoted to production must pin exact snapshot IDs and re-run eval before deploy."
 }
 evidence {
   source_id: "anthropic-model-deprecations"
-  relevance: "Source supports principle 'Floating Model Risk' (floating-model-risk) of Model Selection: Production pins dated model snapshots and tracks each model's deprecation date."
+  relevance: "Claude Docs: Model Deprecations (Model deprecations, Claude Docs) — supports 'Floating Model Risk': Pin production to dated snapshots, track deprecation notices, and test replacements before retirement."
 }
 evidence {
   source_id: "anthropic-models-overview"
-  relevance: "Source supports principle 'Floating Model Risk' (floating-model-risk) of Model Selection: Production pins dated model snapshots and tracks each model's deprecation date."
+  relevance: "Claude Docs: Models Overview (Models overview, All models) — supports 'Floating Model Risk': Pin production to dated snapshots, track deprecation notices, and test replacements before retirement."
 }
 evidence {
   source_id: "chatbot-arena"
-  relevance: "Source supports principle 'Floating Model Risk' (floating-model-risk) of Model Selection: Production pins dated model snapshots and tracks each model's deprecation date."
+  relevance: "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference (Chatbot Arena, Abstract) — supports 'Floating Model Risk': Pin production to dated snapshots, track deprecation notices, and test replacements before retirement."
 }
 evidence {
   source_id: "lost-in-the-middle"
-  relevance: "Source supports principle 'Floating Model Risk' (floating-model-risk) of Model Selection: Production pins dated model snapshots and tracks each model's deprecation date."
+  relevance: "Lost in the Middle: How Language Models Use Long Contexts (Lost in the Middle (Liu et al., 2023), Abstract) — supports 'Floating Model Risk': Pin production to dated snapshots, track deprecation notices, and test replacements before retirement."
 }
 evidence {
   source_id: "openai-prompt-engineering"
-  relevance: "Source supports principle 'Floating Model Risk' (floating-model-risk) of Model Selection: Production pins dated model snapshots and tracks each model's deprecation date."
+  relevance: "OpenAI API: Prompt Engineering (Prompt engineering, OpenAI API) — supports 'Floating Model Risk': Pin production to dated snapshots, track deprecation notices, and test replacements before retirement."
 }
 related_guides: "context-budget-context-scope"
 related_guides: "context-budget-lost-in-the-middle"

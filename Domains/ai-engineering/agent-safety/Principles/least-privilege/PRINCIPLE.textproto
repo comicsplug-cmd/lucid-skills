@@ -3,24 +3,24 @@ name: "Least Privilege"
 law: "An agent receives only the minimum tool permissions its task requires."
 why: "Least privilege limits what a hijacked or confused agent can do, and scope minimization reduces the blast radius of a compromised token."
 how: "Grant scoped tokens per tool, remove unused scopes, and deny tools the task does not need."
-scope: "Situations in Agent Safety that involve least privilege."
+scope: "Granting an AI agent tool permissions (file read/write, database queries, shell, HTTP, email, payments)."
 break_allowed: true
 deliberate_break {
-  condition: "An agent may hold broad ambient credentials. Granting more access than the task needs is the defect."
-  justification: "In the stated situation the trade-off for 'Least Privilege' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "An explicit user-approved workflow step may use a broader one-time capability (e.g. deploy after confirmation) when scoped to the single approved artifact and short session."
+  justification: "User confirmation on a specific artifact bounds blast radius even when tool capability is broad, while avoiding multi-step approval friction."
+  cost_or_risk: "Broad one-time tools can still misfire on wrong target if the approved artifact ID is not pinned in code."
 }
 evidence {
   source_id: "anthropic-building-effective-agents"
-  relevance: "Source supports principle 'Least Privilege' (least-privilege) of Agent Safety: An agent receives only the minimum tool permissions its task requires."
+  relevance: "Anthropic: Building Effective Agents (Appendix 2: Prompt engineering your tools, Anthropic) — supports 'Least Privilege': Grant scoped tokens per tool, remove unused scopes, and deny tools the task does not need."
 }
 evidence {
   source_id: "mcp-security-best-practices"
-  relevance: "Source supports principle 'Least Privilege' (least-privilege) of Agent Safety: An agent receives only the minimum tool permissions its task requires."
+  relevance: "MCP: Security Best Practices (Security Best Practices, Model Context Protocol) — supports 'Least Privilege': Grant scoped tokens per tool, remove unused scopes, and deny tools the task does not need."
 }
 evidence {
   source_id: "owasp-prompt-injection"
-  relevance: "Source supports principle 'Least Privilege' (least-privilege) of Agent Safety: An agent receives only the minimum tool permissions its task requires."
+  relevance: "OWASP: LLM01 Prompt Injection (LLM01:2025 Prompt Injection, OWASP Gen AI Security Project) — supports 'Least Privilege': Grant scoped tokens per tool, remove unused scopes, and deny tools the task does not need."
 }
 related_guides: "agent-safety-instruction-boundary"
 related_guides: "agent-safety-safety-bounds"

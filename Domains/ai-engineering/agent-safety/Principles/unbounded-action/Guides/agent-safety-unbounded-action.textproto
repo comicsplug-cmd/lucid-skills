@@ -1,35 +1,54 @@
 id: "agent-safety-unbounded-action"
 principle_id: "unbounded-action"
 title: "Cap iterations and spend, and require human approval for payments, deletes, and."
-when: "When working on agent safety and the rule 'Unbounded Action' applies. State-changing agent actions run inside explicit limits and pause before irreversible steps."
-when_not: "The scope of 'Unbounded Action' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Agent loops over 400 customer rows and issues a $50 refund to each without cap, confirmation, or idempotency check — $20,000 sent before anyone notices."
+when_not: "Low-risk, easily reversible actions inside a sandbox (draft file write, staging deployment, dry-run) can proceed without per-action confirmation, guarded by step/rate budgets. Bound state-changing actions with code-enforced limits (count, dollar, rows, rate) and pause for human confirmation before irreversible or high-impact actions."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Cap iterations and spend, and require human approval for payments, deletes, and outbound messages."
+  instruction: "Classify each state-changing tool as reversible or irreversible and assign a numeric impact cap (amount, row count, files, messages per run)."
   condition: "always"
-  expected: "Observable result after completing 'Cap iterations and spend, and require human approval for payments, deletes, and outbound messages'"
+  expected: "Tool policy table lists reversibility class and numeric cap per action type."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: an agent may loop or act without limits."
+  instruction: "Enforce caps in tool-execution middleware in code (not prompt) and stop the run with explicit budget-exceeded status when hit."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an agent may loop or act without limits'"
+  expected: "Exceeding cap returns deterministic error and halts further destructive calls in that run."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Pause for human confirmation before irreversible actions or any action above low-value threshold; display exact target and amount to approver."
+  condition: "before irreversible/high-impact action"
+  expected: "Approval gate blocks execution until explicit approval token recorded in trace."
 }
-pitfalls: "Agents that act autonomously can loop, overspend, or send email and delete data."
-pitfalls: "Stopping conditions and checkpoints keep control."
-pitfalls: "Executing irreversible actions without approval is the defect."
+steps {
+  instruction: "Require idempotency keys on retried side-effecting tool calls so duplicate model attempts do not double-apply."
+  condition: "when agent may retry"
+  expected: "Repeated identical tool call with same idempotency key applies side effect once."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Agent action limits and confirmation gates"
+  language: "yaml"
+  body: "action_policy:\n  max_tool_calls_per_run: 25\n  max_refunds_per_run: 3\n  max_refund_amount_usd_per_run: 150\n  max_rows_mutated_per_run: 100\n  require_confirmation:\n    - effect: irreversible\n    - amount_usd_greater_than: 50\n    - bulk_rows_greater_than: 10\n  idempotency:\n    required_for: [refund, send_email, deploy]\n  on_cap_exceeded: halt_and_report\nnote: Agent hitting 3 refunds or $150 stops with policy_cap_exceeded; 4th refund requires human approval with exact order ID and amount displayed."
+}
+fallbacks {
+  condition: "Legitimate bulk migration needs >100 row updates in one run"
+  strategy: "Require explicit batch approval with generated dry-run diff summary and row count; execute with job token scoped to that batch only."
+}
+pitfalls: "Relying on system prompt instruction `never refund more than $100` without code-enforced cap."
+pitfalls: "Executing payment/refund tool calls without idempotency key so retry on timeout double-charges."
+pitfalls: "Auto-approving irreversible actions because 'user clicked Run once at start'."
+pitfalls: "Over-correction: asking human confirmation for every read-only search call, causing approval fatigue where humans rubber-stamp everything."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that state-changing agent actions run inside explicit limits and pause before irreversible steps."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "cap enforcement test"
+  pass_condition: "Tool middleware blocks 4th refund beyond configured max_refunds_per_run and halts run"
+  limit: "Tests policy enforcement in code; bypass via different tool names or aliases needs registry coverage."
+  command: "pytest tests/test_action_policy.py"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: executing irreversible actions without approval does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "approval gate trace check"
+  pass_condition: "Trace shows irreversible tool call blocked until approval event recorded with matching arguments hash"
+  limit: "Trace verification ensures gate executed; approver identity/role authorization needs separate audit."
 }
 sources: "anthropic-building-effective-agents"
 sources: "mcp-security-best-practices"

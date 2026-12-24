@@ -11,12 +11,13 @@ gates, deterministic per-domain `skill.pb` compiler, v5→v6 migration), and L3
 `SKILL.md` rendering, domain-first installer, fetching updater with atomic
 rollback, pure-Rust `check`, pack-delivery installers and CI) are merged. Legacy
 v5 modules and `route`/`find`/`brief` commands are removed.
-`Domains/` is flat v6 (`DOMAIN.textproto` per domain; 5 `active` domains —
-`design`, `natural-language`, `programming`, `rust` (renamed from the Rust-only
-`programming-languages` per section 8.4), and `system-design` — and 54 `draft`
-domains per L4.4 until domains pass L3/L4 and record `Evals/` suites; local
-source HTML lives in `Assets/` with pinned `sha256`). L4 foundation content is
-complete; next layer is L5 archetype pilots.
+`Domains/` is flat v6 (`DOMAIN.textproto` per domain; 6 `active` domains —
+`ai-engineering`, `design`, `natural-language`, `programming`, `rust` (renamed
+from the Rust-only `programming-languages` per section 8.4), and `system-design`
+— and 53 `draft` domains per L4.4 until domains pass L3/L4 and record `Evals/`
+suites; local source HTML lives in `Assets/` with pinned `sha256`). L4 foundation
+content is complete; L5 archetype pilots are in progress (`ai-engineering` done,
+non-code pilot next).
 
 ## 1. Model
 

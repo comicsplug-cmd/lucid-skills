@@ -1,32 +1,24 @@
 id: "client-ai-local-fallback"
 principle_id: "local-first"
 title: "Local first with fallback."
-when: "An AI feature runs in the browser or on the user's device. A local model must download or load. WebGPU or memory support varies across clients."
-when_not: "The scope of 'Local First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Team sends every keystroke suggestion, including private document text, to a cloud LLM even though a small local model passes the suggestion eval on-device."
+when_not: "Task requires frontier reasoning, long context beyond device RAM, or strict low-latency cloud SLA where on-device model quality/latency is measured inadequate on target devices. Route tasks to on-device inference when the task, hardware capability, and measured quality allow; reserve cloud for tasks that fail local thresholds."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Detect hardware and runtime capability before selecting a local or cloud path."
+  instruction: "Measure candidate on-device model quality and latency on target device classes against task eval set."
   condition: "always"
-  expected: "Observable result after completing 'Detect hardware and runtime capability before selecting a local or cloud path'"
+  expected: "Eval table lists local pass rate, p95 latency, RAM/VRAM usage per device tier."
 }
 steps {
-  instruction: "Measure model weights against device memory, storage, and download time, then quantize if needed."
+  instruction: "Route by capability matrix: local model when quality within threshold and device supports WebGPU/AVX, cloud fallback when local fails thresholds or unsupported."
   condition: "always"
-  expected: "Observable result after completing 'Measure model weights against device memory, storage, and download time, then quantize if needed'"
+  expected: "Router table maps task + device tier -> local or cloud execution path."
 }
 steps {
-  instruction: "Cache weights locally and show downloading, ready, and unavailable states to the user."
-  condition: "always"
-  expected: "Observable result after completing 'Cache weights locally and show downloading, ready, and unavailable states to the user'"
-}
-steps {
-  instruction: "Give a defined fallback or degraded mode when capability is missing or loading fails."
-  condition: "always"
-  expected: "Observable result after completing 'Give a defined fallback or degraded mode when capability is missing or loading fails'"
-}
-steps {
-  instruction: "Send only tasks that need a larger model to the server, with user consent for private data."
-  condition: "always"
-  expected: "Observable result after completing 'Send only tasks that need a larger model to the server, with user consent for private data'"
+  instruction: "Keep private user content local by default; only send cloud requests after disclosure/consent and minimize payload (redact unrelated fields)."
+  condition: "when cloud path selected"
+  expected: "Trace/log shows local path for eligible tasks; cloud requests carry only needed fields."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,29 +26,23 @@ artifacts {
   language: "python"
   body: "def capability(has_webgpu, device_memory_gb, model_size_mb):\n    if not has_webgpu:\n        return {\"state\": \"unavailable\", \"fallback\": \"server\"}\n    if device_memory_gb * 1024 < model_size_mb * 1.5:\n        return {\"state\": \"unavailable\", \"fallback\": \"server\"}\n    return {\"state\": \"ready\", \"fallback\": \"none\"}\n\ndef transition(current, event):\n    table = {\n        (\"idle\", \"download\"): \"downloading\",\n        (\"downloading\", \"done\"): \"ready\",\n        (\"downloading\", \"fail\"): \"unavailable\",\n    }\n    return table.get((current, event), current)\n\nprint(capability(True, 8, 900))\nprint(capability(False, 8, 900))\nstate = transition(\"idle\", \"download\")\nprint(\"notify user:\", state)\nstate = transition(state, \"fail\")\nprint(\"notify user:\", state, \"-> use fallback\")"
 }
-pitfalls: "Assuming a model exists breaks the feature on unsupported hardware and browsers."
-pitfalls: "Shipping uncompressed weights exceeds device memory or stalls the user's download."
-pitfalls: "Silent model loading looks like a frozen interface."
-pitfalls: "Sending private client text to the cloud without consent defeats local-first privacy."
+fallbacks {
+  condition: "On-device model quality misses threshold on low-end devices"
+  strategy: "Use local small model for draft/autocomplete and escalate only low-confidence or complex requests to cloud with explicit 'Cloud assist' badge."
+}
+pitfalls: "Sending all prompts to cloud because it is simpler, even when local model passes eval and task handles private data."
+pitfalls: "Assuming all users have WebGPU and 8GB+ VRAM — shipping local-only feature that fails on low-end laptops/phones."
+pitfalls: "Downloading multi-GB weights on first page load without user consent or progress UI."
+pitfalls: "Over-correction: forcing a local 1B model onto every task where it fails accuracy evals, causing users to distrust the feature."
 verify {
-  method: "observation"
-  pass_condition: "Capability is checked before any local inference attempt."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "routing matrix test"
+  pass_condition: "Router unit tests send each task type + device tier and assert expected local/cloud destination"
+  limit: "Routing tests use mocked device capabilities; real hardware thermal throttling affects latency."
 }
 verify {
-  method: "observation"
-  pass_condition: "Weights fit measured memory and download budgets, with a quantized option tested on evals."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Users see downloading, ready, and unavailable states."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Unavailable or failed loads have a tested fallback or degraded path."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "privacy path check"
+  pass_condition: "For local-eligible tasks, network monitor/test confirms zero prompt data leaves device"
+  limit: "Network check must cover telemetry/logging side channels too, not just model API calls."
 }
 sources: "chrome-built-in-ai"
 sources: "ollama"

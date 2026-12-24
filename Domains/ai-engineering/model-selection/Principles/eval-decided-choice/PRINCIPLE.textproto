@@ -3,32 +3,32 @@ name: "Eval-Decided Choice"
 law: "Model choice is decided by evals on the application's own tasks."
 why: "Providers advise establishing criteria and picking a model for the use case. Public preference data cannot predict performance on your data."
 how: "Run the application eval set across candidate models and choose on quality, latency, and cost together."
-scope: "Situations in Model Selection that involve eval-decided choice."
+scope: "Selecting which foundation model (vendor, tier, size, open vs closed) powers a feature."
 break_allowed: true
 deliberate_break {
-  condition: "A model may be chosen by reputation. Picking without task evals is the defect."
-  justification: "In the stated situation the trade-off for 'Eval-Decided Choice' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Hard regulatory/data-residency constraint eliminates all non-compliant vendors before eval; within compliant set, still choose by eval on own tasks."
+  justification: "Legal constraints (data residency, approved vendor list) are pass/fail gates; eval ranks remaining compliant options."
+  cost_or_risk: "Compliance filtering can leave only one vendor, creating negotiation lock-in risk that should be tracked separately."
 }
 evidence {
   source_id: "anthropic-model-deprecations"
-  relevance: "Source supports principle 'Eval-Decided Choice' (eval-decided-choice) of Model Selection: Model choice is decided by evals on the application's own tasks."
+  relevance: "Claude Docs: Model Deprecations (Model deprecations, Claude Docs) — supports 'Eval-Decided Choice': Run the application eval set across candidate models and choose on quality, latency, and cost together."
 }
 evidence {
   source_id: "anthropic-models-overview"
-  relevance: "Source supports principle 'Eval-Decided Choice' (eval-decided-choice) of Model Selection: Model choice is decided by evals on the application's own tasks."
+  relevance: "Claude Docs: Models Overview (Models overview, All models) — supports 'Eval-Decided Choice': Run the application eval set across candidate models and choose on quality, latency, and cost together."
 }
 evidence {
   source_id: "chatbot-arena"
-  relevance: "Source supports principle 'Eval-Decided Choice' (eval-decided-choice) of Model Selection: Model choice is decided by evals on the application's own tasks."
+  relevance: "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference (Chatbot Arena, Abstract) — supports 'Eval-Decided Choice': Run the application eval set across candidate models and choose on quality, latency, and cost together."
 }
 evidence {
   source_id: "lost-in-the-middle"
-  relevance: "Source supports principle 'Eval-Decided Choice' (eval-decided-choice) of Model Selection: Model choice is decided by evals on the application's own tasks."
+  relevance: "Lost in the Middle: How Language Models Use Long Contexts (Lost in the Middle (Liu et al., 2023), Abstract) — supports 'Eval-Decided Choice': Run the application eval set across candidate models and choose on quality, latency, and cost together."
 }
 evidence {
   source_id: "openai-prompt-engineering"
-  relevance: "Source supports principle 'Eval-Decided Choice' (eval-decided-choice) of Model Selection: Model choice is decided by evals on the application's own tasks."
+  relevance: "OpenAI API: Prompt Engineering (Prompt engineering, OpenAI API) — supports 'Eval-Decided Choice': Run the application eval set across candidate models and choose on quality, latency, and cost together."
 }
 related_guides: "context-budget-context-scope"
 related_guides: "context-budget-lost-in-the-middle"

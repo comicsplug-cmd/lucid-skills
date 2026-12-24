@@ -3,32 +3,32 @@ name: "JSON-Mode Limits"
 law: "Valid JSON is not schema compliance, and JSON mode alone does not enforce fields."
 why: "JSON mode guarantees syntax only. Schema adherence needs structured outputs and validation."
 how: "Prefer structured outputs over JSON mode, and validate parsed objects against the schema."
-scope: "Situations in Structured Output that involve json-mode limits."
+scope: "Relying on JSON mode or 'respond in JSON' prompting to guarantee structured fields for application logic."
 break_allowed: true
 deliberate_break {
-  condition: "Valid JSON may be read as schema compliance. Trusting JSON mode to enforce required fields is the defect."
-  justification: "In the stated situation the trade-off for 'JSON-Mode Limits' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Output is displayed to humans as JSON-like data with no programmatic field dependency — JSON validity alone is sufficient, though schema validation is still cheap defense."
+  justification: "Human-readable JSON display has no downstream parser that breaks on missing field; strict field enforcement adds unnecessary retries."
+  cost_or_risk: "If any programmatic consumer later parses the JSON, upgrade to strict schema enforcement immediately."
 }
 evidence {
   source_id: "anthropic-structured-outputs"
-  relevance: "Source supports principle 'JSON-Mode Limits' (json-mode-limits) of Structured Output: Valid JSON is not schema compliance, and JSON mode alone does not enforce fields."
+  relevance: "Claude Docs: Structured Outputs (Structured outputs, How structured outputs work) — supports 'JSON-Mode Limits': Prefer structured outputs over JSON mode, and validate parsed objects against the schema."
 }
 evidence {
   source_id: "guidance"
-  relevance: "Source supports principle 'JSON-Mode Limits' (json-mode-limits) of Structured Output: Valid JSON is not schema compliance, and JSON mode alone does not enforce fields."
+  relevance: "Guidance: Constrained Generation and Interleaved Control (README, Guidance) — supports 'JSON-Mode Limits': Prefer structured outputs over JSON mode, and validate parsed objects against the schema."
 }
 evidence {
   source_id: "json-schema"
-  relevance: "Source supports principle 'JSON-Mode Limits' (json-mode-limits) of Structured Output: Valid JSON is not schema compliance, and JSON mode alone does not enforce fields."
+  relevance: "JSON Schema (json-schema.org, Why JSON Schema?) — supports 'JSON-Mode Limits': Prefer structured outputs over JSON mode, and validate parsed objects against the schema."
 }
 evidence {
   source_id: "openai-structured-outputs"
-  relevance: "Source supports principle 'JSON-Mode Limits' (json-mode-limits) of Structured Output: Valid JSON is not schema compliance, and JSON mode alone does not enforce fields."
+  relevance: "OpenAI API: Structured Outputs (Structured model outputs, OpenAI API) — supports 'JSON-Mode Limits': Prefer structured outputs over JSON mode, and validate parsed objects against the schema."
 }
 evidence {
   source_id: "outlines"
-  relevance: "Source supports principle 'JSON-Mode Limits' (json-mode-limits) of Structured Output: Valid JSON is not schema compliance, and JSON mode alone does not enforce fields."
+  relevance: "Outlines: Structured Outputs (README, Outlines) — supports 'JSON-Mode Limits': Prefer structured outputs over JSON mode, and validate parsed objects against the schema."
 }
 related_guides: "structured-output-constrained-decoding"
 related_guides: "structured-output-schema-strict"

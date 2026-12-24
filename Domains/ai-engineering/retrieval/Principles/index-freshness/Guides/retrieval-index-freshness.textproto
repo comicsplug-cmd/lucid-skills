@@ -1,35 +1,49 @@
 id: "retrieval-index-freshness"
 principle_id: "index-freshness"
 title: "Record source and index timestamps, reindex changed documents on a schedule, and."
-when: "When working on retrieval and the rule 'Index Freshness' applies. The index follows a freshness contract tied to source timestamps."
-when_not: "The scope of 'Index Freshness' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "HR policy page updated to new leave allowance, but vector index rebuilt manually 'every few months'; assistant answers with old 20-day policy for 6 weeks while intranet shows 25 days."
+when_not: "A static, read-only reference corpus shipped with the application (legal code snapshot, archived docs) has no live updates; versioned index rebuild on release is sufficient. Define a freshness contract per source (max staleness SLA, sync trigger, delete propagation) and enforce incremental upsert/delete on every source change."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Record source and index timestamps, reindex changed documents on a schedule, and alert on stale data."
+  instruction: "Define freshness contract per corpus: max acceptable staleness (e.g. policy docs <=5 min, wikis <=1h), sync mechanism (webhook/CDC/cron), and deletion propagation requirement."
   condition: "always"
-  expected: "Observable result after completing 'Record source and index timestamps, reindex changed documents on a schedule, and alert on stale data'"
+  expected: "Freshness contract table lists source -> SLA -> sync trigger -> owner."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: the index may be built once."
+  instruction: "Implement incremental sync on create/update/delete events keyed by stable document ID and content version hash; skip unchanged docs."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: the index may be built once'"
+  expected: "Sync log shows upsert/delete events with doc IDs and version hashes; unchanged docs skipped."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Display source freshness metadata in retrieval/answer (`updated_at`, source version) and alert when index lag exceeds contract SLA."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Trace/response includes doc updated_at; lag metric dashboard alerts on SLA breach."
 }
-pitfalls: "RAG adds external knowledge but outdated knowledge remains a core risk."
-pitfalls: "Passages drift from their sources unless updates are tracked."
-pitfalls: "Serving outdated passages with no refresh contract is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Incremental index sync with delete propagation"
+  language: "python"
+  body: "import hashlib\n\ndef content_hash(text: str) -> str:\n    return hashlib.sha256(text.encode()).hexdigest()[:12]\n\nclass SyncIndex:\n    def __init__(self) -> None:\n        self.index: dict[str, dict] = {}\n        self.deleted: set[str] = set()\n\n    def sync(self, source_docs: dict[str, str]) -> dict:\n        stats = {'upserted': 0, 'deleted': 0, 'unchanged': 0}\n        source_ids = set(source_docs)\n        for doc_id in list(self.index):\n            if doc_id not in source_ids:\n                del self.index[doc_id]\n                self.deleted.add(doc_id)\n                stats['deleted'] += 1\n        for doc_id, text in source_docs.items():\n            h = content_hash(text)\n            cur = self.index.get(doc_id)\n            if cur and cur['hash'] == h:\n                stats['unchanged'] += 1\n                continue\n            self.index[doc_id] = {'hash': h, 'text': text}\n            stats['upserted'] += 1\n        return stats\n\ndef run() -> None:\n    idx = SyncIndex()\n    assert idx.sync({'hr-1': 'Leave: 20 days', 'hr-2': 'Expenses policy'}) == {'upserted': 2, 'deleted': 0, 'unchanged': 0}\n    assert idx.sync({'hr-1': 'Leave: 20 days', 'hr-2': 'Expenses policy v2'}) == {'upserted': 1, 'deleted': 0, 'unchanged': 1}\n    assert idx.sync({'hr-1': 'Leave: 25 days'}) == {'upserted': 1, 'deleted': 1, 'unchanged': 0}\n    assert 'hr-2' in idx.deleted and 'hr-2' not in idx.index\n    assert idx.index['hr-1']['text'] == 'Leave: 25 days'\n\nif __name__ == '__main__':\n    run()\n    print('index freshness sync verified')"
+}
+fallbacks {
+  condition: "Source system has no webhook/CDC support (shared drive of PDFs)"
+  strategy: "Run scheduled crawler comparing modified timestamps and content hashes, sync changed/deleted docs, and track crawl lag against freshness SLA."
+}
+pitfalls: "Rebuilding index manually once a quarter while source docs change daily."
+pitfalls: "Upserting updated docs but never deleting removed docs, so assistant cites repealed policies."
+pitfalls: "Using random chunk IDs on re-index instead of stable doc ID + chunk index/hash, duplicating all chunks every sync."
+pitfalls: "Over-correction: re-embedding entire million-document corpus every hour when only a handful of docs changed (cost/time waste)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that the index follows a freshness contract tied to source timestamps."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "sync idempotency and delete test"
+  pass_condition: "Running sync twice with same source produces zero upserts second time; deleting source doc removes all its chunks from index"
+  limit: "Tests verify sync logic; real source webhooks can drop events needing periodic reconciliation sweep."
+  command: "pytest tests/test_index_sync.py"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: serving outdated passages with no refresh contract does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "freshness lag metric check"
+  pass_condition: "Dashboard reports index lag (now - latest indexed updated_at per source) and alerts on SLA breach"
+  limit: "Lag metric only measures indexed timestamp, not whether source update events were lost before indexing."
 }
 sources: "anthropic-contextual-retrieval"
 sources: "pinecone-rerankers"

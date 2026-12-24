@@ -1,32 +1,24 @@
 id: "model-selection-pinned-models"
 principle_id: "eval-decided-choice"
 title: "Eval-decided pinned models."
-when: "A new model or snapshot becomes available. A production model is deprecated. Cost or latency needs a smaller model for easy tasks."
-when_not: "The scope of 'Eval-Decided Choice' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Team picks newest flagship model because it tops a public leaderboard and a colleague demoed it; after launch, eval shows 12% worse accuracy on their domain-specific extraction task at 3x the cost."
+when_not: "Hard regulatory/data-residency constraint eliminates all non-compliant vendors before eval; within compliant set, still choose by eval on own tasks. Run the feature's own versioned eval set (real task inputs, expected outputs/rubrics, cost/latency measurements) across candidate models and choose by measured task performance within latency/cost budget."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Use public benchmarks only to shortlist candidate models."
+  instruction: "Assemble held-out eval set (50-200+ representative cases with ground truth/rubrics) and scoring harness covering task accuracy, latency, and cost per case."
   condition: "always"
-  expected: "Observable result after completing 'Use public benchmarks only to shortlist candidate models'"
+  expected: "Eval harness runs any candidate model via config and outputs accuracy/latency/cost table."
 }
 steps {
-  instruction: "Run your application eval set across candidates and compare quality, latency, and cost."
+  instruction: "Evaluate 2-4 candidate models (different tiers/vendors) on identical eval set with pinned model IDs and prompt version."
   condition: "always"
-  expected: "Observable result after completing 'Run your application eval set across candidates and compare quality, latency, and cost'"
+  expected: "Comparison table lists each model's task score, p95 latency, cost per 1k requests, and failure examples."
 }
 steps {
-  instruction: "Route each task tier to the smallest model that meets its eval threshold."
+  instruction: "Select model meeting accuracy threshold at lowest cost/latency among passing candidates; record decision and re-eval on task/prompt changes."
   condition: "always"
-  expected: "Observable result after completing 'Route each task tier to the smallest model that meets its eval threshold'"
-}
-steps {
-  instruction: "Pin production to dated snapshots and record each snapshot's retirement date."
-  condition: "always"
-  expected: "Observable result after completing 'Pin production to dated snapshots and record each snapshot's retirement date'"
-}
-steps {
-  instruction: "Test the recommended replacement before the deprecation date and update evals."
-  condition: "always"
-  expected: "Observable result after completing 'Test the recommended replacement before the deprecation date and update evals'"
+  expected: "Selection memo cites eval table and threshold; periodic re-eval scheduled."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,29 +26,24 @@ artifacts {
   language: "python"
   body: "import datetime\n\nCANDIDATES = {\n    \"small-2026-06-01\": {\"quality\": 0.82, \"cost_per_1k\": 0.001, \"retires\": \"2027-06-01\"},\n    \"large-2026-06-01\": {\"quality\": 0.94, \"cost_per_1k\": 0.012, \"retires\": \"2027-06-01\"},\n}\nTHRESHOLD = 0.80\n\ndef choose(task_threshold=THRESHOLD):\n    eligible = [n for n, m in CANDIDATES.items() if m[\"quality\"] >= task_threshold]\n    return min(eligible, key=lambda n: CANDIDATES[n][\"cost_per_1k\"])\n\ndef retirement(model, today):\n    info = CANDIDATES[model]\n    end = datetime.date.fromisoformat(info[\"retires\"])\n    return {\"model\": model, \"days_left\": (end - today).days}\n\nprint(\"easy task:\", choose(0.80))\nprint(\"hard task:\", choose(0.90))\nprint(retirement(choose(0.80), datetime.date(2026, 12, 17)))"
 }
-pitfalls: "Picking a model by reputation or leaderboard rank skips the task's own evals."
-pitfalls: "Calling a moving alias lets silent provider updates change output behaviour."
-pitfalls: "Ignoring deprecation dates turns a retirement into an outage."
-pitfalls: "Sending every request to the largest model wastes cost and latency on easy tasks."
+fallbacks {
+  condition: "No labeled eval set exists yet for a brand-new feature"
+  strategy: "Create 30–50 seed cases from real user requests or synthetic representative examples, label expected outcomes/rubric, and label results exploratory until set grows."
+}
+pitfalls: "Choosing model by public leaderboard rank, vendor marketing demo, or 'latest model' default."
+pitfalls: "Evaluating candidate models on different prompt versions or different input subsets (unfair comparison)."
+pitfalls: "Comparing accuracy only while ignoring 3x cost or p95 latency regression on user-visible path."
+pitfalls: "Over-correction: choosing cheapest model that passes a weak 10-case eval set, missing edge cases that dominate production failures."
 verify {
-  method: "observation"
-  pass_condition: "Model choice cites eval results on the application's own held-out set."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "comparison table completeness"
+  pass_condition: "Model selection memo contains pinned model IDs, eval dataset version, prompt version, accuracy, latency, and cost columns"
+  limit: "Memo may omit confidence intervals; small eval sets have wide error bars."
 }
 verify {
-  method: "observation"
-  pass_condition: "Production config uses dated snapshot IDs, not floating aliases."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Each snapshot has an owner and a retirement date tracked in alerts."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Task routing sends easy work to smaller models and escalates on missed thresholds."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "fair-comparison check"
+  pass_condition: "All candidate models evaluated on identical inputs and equivalent prompt/schema; diff shows only model ID config changed"
+  limit: "Fairness check covers prompt/input parity, not stochastic variance across runs; run multiple seeds for noisy tasks."
+  command: "pytest evals/test_model_comparison.py"
 }
 sources: "anthropic-model-deprecations"
 sources: "anthropic-models-overview"

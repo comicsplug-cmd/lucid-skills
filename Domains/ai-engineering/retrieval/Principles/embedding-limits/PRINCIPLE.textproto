@@ -3,24 +3,24 @@ name: "Embedding Limits"
 law: "Dense retrieval runs alongside lexical search because embeddings miss exact identifiers."
 why: "Embeddings capture semantic relations but miss exact matches. BM25 finds precise terms, and combining them reduces failed retrieval."
 how: "Use hybrid dense and BM25 retrieval, boost exact identifier matches, and evaluate recall on real queries."
-scope: "Situations in Retrieval that involve embedding limits."
+scope: "Building retrieval/search over documents containing IDs, codes, names, or jargon alongside natural-language text."
 break_allowed: true
 deliberate_break {
-  condition: "Dense vectors may be the only search. Missing exact identifiers in lexical search is the defect."
-  justification: "In the stated situation the trade-off for 'Embedding Limits' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A small pure-semantic corpus (e.g. FAQ paragraphs with zero proper nouns/codes) where dense-only retrieval already meets recall target on eval queries can skip lexical/BM25 branch until exact-term queries appear."
+  justification: "Dense embeddings excel at semantic similarity; when corpus and queries contain no exact identifiers or rare terms, hybrid lexical branch adds complexity without recall gain."
+  cost_or_risk: "Even pure-semantic corpora accumulate product names/SKUs over time; re-check recall eval for exact-term queries quarterly."
 }
 evidence {
   source_id: "anthropic-contextual-retrieval"
-  relevance: "Source supports principle 'Embedding Limits' (embedding-limits) of Retrieval: Dense retrieval runs alongside lexical search because embeddings miss exact identifiers."
+  relevance: "Anthropic: Introducing Contextual Retrieval (Introducing Contextual Retrieval, Anthropic) — supports 'Embedding Limits': Use hybrid dense and BM25 retrieval, boost exact identifier matches, and evaluate recall on real queries."
 }
 evidence {
   source_id: "pinecone-rerankers"
-  relevance: "Source supports principle 'Embedding Limits' (embedding-limits) of Retrieval: Dense retrieval runs alongside lexical search because embeddings miss exact identifiers."
+  relevance: "Pinecone: Rerankers and Two-Stage Retrieval (Rerankers and Two-Stage Retrieval, Pinecone) — supports 'Embedding Limits': Use hybrid dense and BM25 retrieval, boost exact identifier matches, and evaluate recall on real queries."
 }
 evidence {
   source_id: "rag-survey"
-  relevance: "Source supports principle 'Embedding Limits' (embedding-limits) of Retrieval: Dense retrieval runs alongside lexical search because embeddings miss exact identifiers."
+  relevance: "Retrieval-Augmented Generation for Large Language Models: A Survey (RAG Survey, Abstract) — supports 'Embedding Limits': Use hybrid dense and BM25 retrieval, boost exact identifier matches, and evaluate recall on real queries."
 }
 related_guides: "retrieval-index-freshness"
 related_guides: "retrieval-passage-granularity"

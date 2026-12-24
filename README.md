@@ -24,7 +24,7 @@ We build and push in strict dependency order defined in `SYSTEM.md` section 9:
 | L2 | Canonical store loader, L1/L2 gates, per-domain `skill.pb` compiler, v5→v6 migration | Done |
 | L3 | Binary-only runtime CLI, L3/L4 gates, domain-first installer, real updater | Done |
 | L4 | Standalone foundation domains (`natural-language`, `design`, `system-design`, `programming`) + `programming-languages` -> `rust` taxonomy | Done |
-| L5 | Archetype pilots (`ai-engineering`, non-code pilot; `system-design` already active L1–L4) | Pending (next) |
+| L5 | Archetype pilots (`ai-engineering` Done, `system-design` already active; non-code pilot next) | In progress |
 | L6 | Remaining domain waves and per-domain binary release packs | Pending |
 
 ### Corpus status after L3

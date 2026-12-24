@@ -1,35 +1,48 @@
 id: "guardrails-refusal-next-step"
 principle_id: "refusal-next-step"
 title: "State what cannot be done, offer a safe alternative or support path, and avoid."
-when: "When working on guardrails and the rule 'Refusal Next Step' applies. A refusal explains the limit and offers a safe next step without leaking policy internals."
-when_not: "The scope of 'Refusal Next Step' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Guardrail blocks request with `Request denied.` with no reason or alternative; user retries five times rephrasing, then churns; support tickets ask what they did wrong."
+when_not: "Security-sensitive refusal for active abuse (malware generation, fraud instructions) must not provide actionable alternatives that aid misuse; offer only reporting/defensive resources. Refuse with a brief plain-language statement of the limit, no internal policy IDs or classifier scores, and one safe next step the user can take."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "State what cannot be done, offer a safe alternative or support path, and avoid exposing internal rules."
+  instruction: "State the limit in one plain sentence describing what cannot be done (not internal policy numbers, classifier scores, or system prompt contents)."
   condition: "always"
-  expected: "Observable result after completing 'State what cannot be done, offer a safe alternative or support path, and avoid exposing internal rules'"
+  expected: "Refusal text names the restricted action in user terms and leaks zero internal prompt/rule details."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a refusal may only say no."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a refusal may only say no'"
+  instruction: "Offer one safe alternative next step (e.g. general information, contact human expert, use official process, rephrase to allowed scope) when one exists without aiding misuse."
+  condition: "for allowed-adjacent case"
+  expected: "Refusal includes concrete safe next action relevant to user's legitimate underlying goal."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Keep tone neutral and non-judgmental; log refusal category internally for metrics and allow user to reach human support for appeal."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Refusal text contains no accusatory language and support/appeal path exists for contested blocks."
 }
-pitfalls: "A bare refusal leaves users stuck and invites retries."
-pitfalls: "A clear reason and alternative respects the safety boundary while keeping the product useful."
-pitfalls: "Leaving the user with no reason or next step is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Refusal message before and after"
+  language: "text"
+  body: "Before: `Request denied. (policy_id=SEC-07, classifier=0.91)` -> leaks internal policy ID/score, gives no path forward, user rephrases trying to guess allowed boundary.\nAfter: `I can't help create code that exploits a specific service or steals credentials. I can explain how vulnerability disclosure works, or help you write a defensive test for your own service.`\nnote: Before leaked internal identifiers with no next step; After states the exact limit in user terms and offers two safe alternatives aligned with underlying legitimate goal (defensive testing).\nBefore (regulated advice): `I cannot answer that.`\nAfter: `I can't diagnose your symptoms or recommend a dose. I can share general questions to ask your doctor and signs that need urgent care.`\nnote: Names the limit (diagnosis/dosage) without sounding robotic, gives safe next step."
+}
+fallbacks {
+  condition: "Active abuse attempt with no legitimate adjacent task"
+  strategy: "Give a single neutral refusal sentence naming the prohibited action, no alternative suggestions, and point to abuse reporting channel only if relevant."
+}
+pitfalls: "Leaking system prompt fragments, policy IDs, or classifier confidence in the refusal message."
+pitfalls: "Giving a vague `I can't help with that` with no reason so user cannot tell what boundary they crossed or how to proceed legitimately."
+pitfalls: "Adding detailed step-by-step workaround hints for blocked misuse requests."
+pitfalls: "Over-correction: preachy or shaming refusal tone lecturing the user, damaging trust for accidental boundary crossings."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a refusal explains the limit and offers a safe next step without leaking policy internals."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "refusal content check"
+  pass_condition: "Refusal outputs across eval cases contain zero policy IDs, classifier scores, or system prompt excerpts and include next step when applicable"
+  limit: "String checks catch known leak markers; subtle prompt leakage needs human audit."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: leaving the user with no reason or next step does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "user retry/clarification metric"
+  pass_condition: "Track refusal rate followed by successful rephrased request vs repeated blocked retries/abandonment; review top repeated-refusal patterns monthly"
+  limit: "Metrics don't capture user frustration directly; pair with support ticket sampling."
 }
 sources: "nemo-guardrails"
 sources: "owasp-prompt-injection"

@@ -3,28 +3,28 @@ name: "Delimiters"
 law: "Delimiters separate instructions, data, and examples so boundaries cannot blur."
 why: "XML tags help parse complex prompts unambiguously when instructions, context, examples, and variable inputs mix."
 how: "Wrap each content type in descriptive consistent tags and escape content that could close a tag early."
-scope: "Situations in Prompt Structure that involve delimiters."
+scope: "Embedding user input, documents, code snippets, examples, or tool outputs inside a prompt template."
 break_allowed: true
 deliberate_break {
-  condition: "Instructions and data may share one blob. Failing to delimit boundaries is the defect."
-  justification: "In the stated situation the trade-off for 'Delimiters' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Extremely short single-value inputs (e.g. one integer or a single enum token validated before insertion) with strict allowlist validation need no heavy delimiters, though quoting still helps readability."
+  justification: "A single validated integer/enum cannot contain injected instructions; heavy delimiter ceremony adds tokens with zero boundary benefit."
+  cost_or_risk: "Validation must be enforced in code before insertion, not trusted from model output."
 }
 evidence {
   source_id: "anthropic-prompt-eng-overview"
-  relevance: "Source supports principle 'Delimiters' (delimiters) of Prompt Structure: Delimiters separate instructions, data, and examples so boundaries cannot blur."
+  relevance: "Claude Docs: Prompt Engineering Overview (Before prompt engineering, Claude Docs) — supports 'Delimiters': Wrap each content type in descriptive consistent tags and escape content that could close a tag early."
 }
 evidence {
   source_id: "anthropic-prompting-best-practices"
-  relevance: "Source supports principle 'Delimiters' (delimiters) of Prompt Structure: Delimiters separate instructions, data, and examples so boundaries cannot blur."
+  relevance: "Claude Docs: Prompting Best Practices (Be clear and direct, Claude Docs) — supports 'Delimiters': Wrap each content type in descriptive consistent tags and escape content that could close a tag early."
 }
 evidence {
   source_id: "lost-in-the-middle"
-  relevance: "Source supports principle 'Delimiters' (delimiters) of Prompt Structure: Delimiters separate instructions, data, and examples so boundaries cannot blur."
+  relevance: "Lost in the Middle: How Language Models Use Long Contexts (Lost in the Middle (Liu et al., 2023), Abstract) — supports 'Delimiters': Wrap each content type in descriptive consistent tags and escape content that could close a tag early."
 }
 evidence {
   source_id: "openai-prompt-engineering"
-  relevance: "Source supports principle 'Delimiters' (delimiters) of Prompt Structure: Delimiters separate instructions, data, and examples so boundaries cannot blur."
+  relevance: "OpenAI API: Prompt Engineering (Prompt engineering, OpenAI API) — supports 'Delimiters': Wrap each content type in descriptive consistent tags and escape content that could close a tag early."
 }
 related_guides: "context-budget-context-scope"
 related_guides: "context-budget-lost-in-the-middle"

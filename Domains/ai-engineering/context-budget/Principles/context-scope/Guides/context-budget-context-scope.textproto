@@ -1,34 +1,49 @@
 id: "context-budget-context-scope"
 principle_id: "context-scope"
 title: "Scope context per task, summarize older turns, and retrieve details just in time."
-when: "When working on context budget and the rule 'Context Scope' applies. Each request carries only the context needed for its current task."
-when_not: "The scope of 'Context Scope' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Step 4 of an agent task still includes full web pages fetched in step 1 (8,000 tokens) plus unrelated tool JSON, diluting attention and tripling input cost."
+when_not: "A conversation continuity task where user explicitly references earlier turns and window has ample headroom, keeping recent turns verbatim is required for coherent replies. For each step include only instructions, current state summary, artifacts needed now, and recent turns; evict stale tool outputs to external store referenced by ID."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Scope context per task, summarize older turns, and retrieve details just in time when needed."
+  instruction: "Classify context items by purpose: standing instructions, current task state, active artifacts, recent turns, and archived history."
   condition: "always"
-  expected: "Observable result after completing 'Scope context per task, summarize older turns, and retrieve details just in time when needed'"
+  expected: "Context manifest lists each included block with purpose and token cost."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: each request may carry unrelated history."
+  instruction: "At each step, include only blocks needed for the current subgoal; replace bulky stale tool outputs with compact references (ID, summary, fetch tool)."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: each request may carry unrelated history'"
+  expected: "Input token count drops versus full-history baseline while task success holds."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Keep recent turns verbatim up to fixed window; archive older turns into rolling summary state carried separately."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Recent-window policy applied consistently; older detail retrievable by ID when needed."
 }
-pitfalls: "Loading all history or whole documents increases cost and introduces distractors that degrade answer quality."
-pitfalls: "Loading a larger context than the task needs is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Scoped context vs full dump per step"
+  language: "text"
+  body: "Before (step 4 context dump, 14,200 tokens): system prompt 900 + full history 3,100 + web page raw HTML 8,200 + full DB query JSON 1,600 + current task 400 -> cost 4x, model misses updated user correction buried at turn 3.\nAfter (step 4 scoped context, 2,150 tokens):\n- System rules: 900 tokens\n- Task state summary: 350 tokens (goal, constraints, open items)\n- Active artifact: only 2 relevant DB rows for order #42: 120 tokens\n- Recent turns: last 4 messages: 380 tokens\n- Pointer for stale page: `doc_id=page_17 (fetch with read_page if needed)` : 20 tokens\n- Current step instruction: 380 tokens\nTotal: 2,150 tokens (-85% input cost); model sees updated correction clearly.\nnote: Full history stays archived in trace store; agent can call read_page for archived doc if step truly needs it."
+}
+fallbacks {
+  condition: "Agent needs to compare two large documents at once"
+  strategy: "Pass both documents only during comparison step, keep instructions at top, and drop unrelated history for that call."
+}
+pitfalls: "Sending entire conversation + all tool outputs on every step because 'model has 200k window'."
+pitfalls: "Trimming from the middle of messages with blind string slicing that cuts JSON/code mid-object."
+pitfalls: "Dropping the user's latest correction/constraint during history summarization."
+pitfalls: "Over-correction: stripping all examples and schema context so model lacks format information and produces malformed output."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that each request carries only the context needed for its current task."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "per-step token audit"
+  pass_condition: "Trace shows input tokens per step and included section list; stale artifacts absent unless referenced"
+  limit: "Token audit doesn't measure whether omitted context hurt answer quality; pair with task evals."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: loading a larger context than the task needs does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "task success regression check"
+  pass_condition: "Eval set pass rate with scoped context >= full-context baseline - 2% while median input tokens reduced"
+  limit: "Eval set must cover multi-step tasks sensitive to lost context."
+  command: "pytest evals/test_context_scope.py"
 }
 sources: "anthropic-context-engineering"
 sources: "anthropic-prompt-caching"

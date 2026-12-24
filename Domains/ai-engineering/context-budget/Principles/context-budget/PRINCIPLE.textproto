@@ -3,24 +3,24 @@ name: "Context Budget"
 law: "Context is a finite attention budget, not free storage."
 why: "As tokens grow, accurate recall falls and cost rises. Good context engineering finds the smallest set of high-signal tokens."
 how: "Budget tokens per request, measure recall against context size, and prune low-signal content."
-scope: "Situations in Context Budget that involve context budget."
+scope: "Assembling prompts for long sessions, multi-document tasks, or agents that accumulate tool outputs and history."
 break_allowed: true
 deliberate_break {
-  condition: "Everything relevant may be pasted into the window. Treating context as free storage is the defect."
-  justification: "In the stated situation the trade-off for 'Context Budget' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A single short prompt well under 10% of window capacity with no growing history needs no explicit budget accounting beyond token counting."
+  justification: "Tiny one-shot prompts cannot hit context limits or attention dilution; budget bookkeeping adds overhead with no trade-off to manage."
+  cost_or_risk: "Prompts expected to grow across turns still need budget tracking once history exceeds a few thousand tokens."
 }
 evidence {
   source_id: "anthropic-context-engineering"
-  relevance: "Source supports principle 'Context Budget' (context-budget) of Context Budget: Context is a finite attention budget, not free storage."
+  relevance: "Anthropic: Effective Context Engineering for AI Agents (Effective Context Engineering for AI Agents, Anthropic) — supports 'Context Budget': Budget tokens per request, measure recall against context size, and prune low-signal content."
 }
 evidence {
   source_id: "anthropic-prompt-caching"
-  relevance: "Source supports principle 'Context Budget' (context-budget) of Context Budget: Context is a finite attention budget, not free storage."
+  relevance: "Claude Docs: Prompt Caching (Prompt caching, Claude Docs) — supports 'Context Budget': Budget tokens per request, measure recall against context size, and prune low-signal content."
 }
 evidence {
   source_id: "lost-in-the-middle"
-  relevance: "Source supports principle 'Context Budget' (context-budget) of Context Budget: Context is a finite attention budget, not free storage."
+  relevance: "Lost in the Middle: How Language Models Use Long Contexts (Lost in the Middle (Liu et al., 2023), Abstract) — supports 'Context Budget': Budget tokens per request, measure recall against context size, and prune low-signal content."
 }
 related_guides: "context-budget-context-scope"
 related_guides: "context-budget-lost-in-the-middle"

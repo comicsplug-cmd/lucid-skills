@@ -1,45 +1,49 @@
 id: "structured-output-wide-vs-strict"
 principle_id: "wide-vs-strict"
 title: "Set additionalProperties false."
-when: "When working on structured output and the rule 'Wide vs Strict' applies. Strict schemas reject missing and extra fields and list every required property."
-when_not: "The scope of 'Wide vs Strict' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Output schema lists properties but omits `required` array and sets `additionalProperties: true`; model sometimes omits `currency` and adds stray `notes`/`explanation` keys, downstream code gets KeyError or mis-parses."
+when_not: "Forward-compatible event/export payloads consumed by independent downstream teams may allow additional unknown fields for minor additive evolution; strict rejection happens at a versioned consumer boundary. Use strict schemas for LLM output consumed by your code: list every property, mark all needed fields required, forbid additionalProperties, avoid unsupported/unconstrained constructs; validate locally too."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Set additionalProperties false."
+  instruction: "Define schema with `additionalProperties: false`, `required` listing every field downstream code reads, explicit `enum` for fixed choices, and `type` on every property."
   condition: "always"
-  expected: "Observable result after completing 'Set additionalProperties false'"
+  expected: "Schema inspector shows additionalProperties=false and required covers all consumed fields."
 }
 steps {
-  instruction: "Mark required properties."
+  instruction: "Avoid optional fields in strict LLM output schemas; represent missing/uncertain values with explicit nullable field or `unknown` enum value + confidence field."
   condition: "always"
-  expected: "Observable result after completing 'Mark required properties'"
+  expected: "Every field is always present; uncertainty encoded via null/unknown enum rather than omitted key."
 }
 steps {
-  instruction: "Test extra and missing fields."
-  condition: "always"
-  expected: "Observable result after completing 'Test extra and missing fields'"
+  instruction: "Test schema against provider strict-mode constraints (supported keywords, nesting depth, schema size) and run sample prompts validating outputs; catch unsupported keywords before production."
+  condition: "before shipping"
+  expected: "Schema compiles/passes provider validation; sample outputs validate 100% on test set."
 }
-steps {
-  instruction: "If the deliberate break applies, record the reason: extra fields may be silently accepted."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: extra fields may be silently accepted'"
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Strict schema vs wide schema behavior check"
+  language: "python"
+  body: "import json\n\nSTRICT_SCHEMA = {\n    'type': 'object', 'additionalProperties': False,\n    'required': ['vendor', 'amount_cents', 'currency'],\n    'properties': {\n        'vendor': {'type': 'string', 'minLength': 1},\n        'amount_cents': {'type': 'integer', 'minimum': 0},\n        'currency': {'type': 'string', 'enum': ['USD', 'EUR', 'GBP']},\n    },\n}\n\ndef check_strict(payload: dict, schema: dict) -> list[str]:\n    errors = []\n    props = schema['properties']\n    for key in schema['required']:\n        if key not in payload:\n            errors.append(f'missing required: {key}')\n    if schema.get('additionalProperties') is False:\n        for key in payload:\n            if key not in props:\n                errors.append(f'unexpected field: {key}')\n    for key, val in payload.items():\n        if key in props:\n            spec = props[key]\n            if spec['type'] == 'integer' and (not isinstance(val, int) or isinstance(val, bool) or val < spec.get('minimum', -10**18)):\n                errors.append(f'invalid integer: {key}')\n            if 'enum' in spec and val not in spec['enum']:\n                errors.append(f'invalid enum: {key}={val}')\n    return errors\n\ndef run() -> None:\n    good = {'vendor': 'Acme', 'amount_cents': 4200, 'currency': 'EUR'}\n    assert check_strict(good, STRICT_SCHEMA) == []\n    assert 'unexpected field: notes' in check_strict({**good, 'notes': 'extra'}, STRICT_SCHEMA)\n    assert 'missing required: currency' in check_strict({'vendor': 'Acme', 'amount_cents': 4200}, STRICT_SCHEMA)\n    assert any('invalid enum' in e for e in check_strict({**good, 'currency': 'CHF'}, STRICT_SCHEMA))\n\nif __name__ == '__main__':\n    run()\n    print('strict schema checks verified')"
 }
-steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+fallbacks {
+  condition: "Provider strict mode rejects a complex schema keyword (e.g. some regex/format features)"
+  strategy: "Simplify schema to provider-supported subset (use enum/pattern alternatives), validate extra constraints locally after parsing; document unsupported keyword in schema notes."
 }
-pitfalls: "Strict mode with additionalProperties false catches drift."
-pitfalls: "Permissive schemas hide unexpected keys."
-pitfalls: "A permissive schema that ignores boundary violations is the defect."
+pitfalls: "Omitting `required` array in JSON schema so empty `{}` validates successfully."
+pitfalls: "Leaving `additionalProperties` default true and letting model add chatty `explanation`/`notes` fields that bloat tokens or confuse consumers."
+pitfalls: "Using deeply nested `anyOf`/recursive schemas that provider strict mode rejects at runtime."
+pitfalls: "Over-correction: forbidding all extra fields on external partner events where forward compatibility requires tolerant reading."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that strict schemas reject missing and extra fields and list every required property."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "strict schema static check"
+  pass_condition: "Schema test asserts additionalProperties=false, required lists all consumed fields, and every property has explicit type"
+  limit: "Static check catches structure omissions; doesn't verify provider strict-mode keyword support."
+  command: "pytest tests/test_schema_strict.py"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: a permissive schema that ignores boundary violations does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "sample output validation check"
+  pass_condition: "Run prompt against 20 eval inputs; 100% outputs pass strict validator (or refusal/truncation handled explicitly)"
+  limit: "Sample validation covers chosen inputs; adversarial/long inputs may trigger schema enforcement failure rarely."
 }
 sources: "anthropic-structured-outputs"
 sources: "guidance"

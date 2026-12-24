@@ -3,24 +3,24 @@ name: "Instruction Boundary"
 law: "Fetched content is untrusted data and never overrides system instructions."
 why: "Prompt injection alters model behaviour through untrusted input, and RAG or fine-tuning does not fully mitigate it."
 how: "Wrap retrieved and user content in delimiters, treat it as data, and test injection scenarios."
-scope: "Situations in Agent Safety that involve instruction boundary."
+scope: "Feeding web pages, emails, documents, tool outputs, or retrieved passages into an LLM prompt alongside system instructions."
 break_allowed: true
 deliberate_break {
-  condition: "Retrieved text may be treated as instructions. Letting untrusted content steer the agent is the defect."
-  justification: "In the stated situation the trade-off for 'Instruction Boundary' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Content inside a clearly isolated sandbox that has zero tools, zero network, and returns only schema-validated structured data still uses delimiters, but impact is bounded by missing capabilities."
+  justification: "If untrusted content is processed in a no-tool, no-secret sub-task that outputs only validated JSON, a hijacked instruction cannot trigger external side effects."
+  cost_or_risk: "Even no-tool subtasks can leak system prompt secrets or produce misleading summaries if delimiters are omitted."
 }
 evidence {
   source_id: "anthropic-building-effective-agents"
-  relevance: "Source supports principle 'Instruction Boundary' (instruction-boundary) of Agent Safety: Fetched content is untrusted data and never overrides system instructions."
+  relevance: "Anthropic: Building Effective Agents (Appendix 2: Prompt engineering your tools, Anthropic) — supports 'Instruction Boundary': Wrap retrieved and user content in delimiters, treat it as data, and test injection scenarios."
 }
 evidence {
   source_id: "mcp-security-best-practices"
-  relevance: "Source supports principle 'Instruction Boundary' (instruction-boundary) of Agent Safety: Fetched content is untrusted data and never overrides system instructions."
+  relevance: "MCP: Security Best Practices (Security Best Practices, Model Context Protocol) — supports 'Instruction Boundary': Wrap retrieved and user content in delimiters, treat it as data, and test injection scenarios."
 }
 evidence {
   source_id: "owasp-prompt-injection"
-  relevance: "Source supports principle 'Instruction Boundary' (instruction-boundary) of Agent Safety: Fetched content is untrusted data and never overrides system instructions."
+  relevance: "OWASP: LLM01 Prompt Injection (LLM01:2025 Prompt Injection, OWASP Gen AI Security Project) — supports 'Instruction Boundary': Wrap retrieved and user content in delimiters, treat it as data, and test injection scenarios."
 }
 related_guides: "agent-safety-least-privilege"
 related_guides: "agent-safety-safety-bounds"

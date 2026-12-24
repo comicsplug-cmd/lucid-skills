@@ -3,24 +3,24 @@ name: "Availability Contract"
 law: "Users are told when a local model is downloading, ready, or unavailable."
 why: "Silent downloads look like frozen features. A clear state contract lets the interface set expectations and offer alternatives."
 how: "Expose downloading, ready, and unavailable states in the UI and show progress and recovery actions."
-scope: "Situations in Client AI that involve availability contract."
+scope: "Using on-device/browser models (Chrome built-in AI, WebLLM, local Ollama) inside user-facing apps."
 break_allowed: true
 deliberate_break {
-  condition: "Download may stall silently. Not telling users when a model is downloading or ready is the defect."
-  justification: "In the stated situation the trade-off for 'Availability Contract' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A headless backend worker with no interactive user does not need UI status messaging; it logs availability state to operators instead."
+  justification: "Operators consume logs/metrics rather than UI labels; user-facing status contract applies only to interactive surfaces."
+  cost_or_risk: "Background workers still need retry/queue behavior when local model unavailable at startup."
 }
 evidence {
   source_id: "chrome-built-in-ai"
-  relevance: "Source supports principle 'Availability Contract' (availability-contract) of Client AI: Users are told when a local model is downloading, ready, or unavailable."
+  relevance: "Chrome: Built-in AI (Built-in AI, Chrome for Developers) — supports 'Availability Contract': Expose downloading, ready, and unavailable states in the UI and show progress and recovery actions."
 }
 evidence {
   source_id: "ollama"
-  relevance: "Source supports principle 'Availability Contract' (availability-contract) of Client AI: Users are told when a local model is downloading, ready, or unavailable."
+  relevance: "Ollama: Run Large Language Models (ollama/ollama README) — supports 'Availability Contract': Expose downloading, ready, and unavailable states in the UI and show progress and recovery actions."
 }
 evidence {
   source_id: "web-llm"
-  relevance: "Source supports principle 'Availability Contract' (availability-contract) of Client AI: Users are told when a local model is downloading, ready, or unavailable."
+  relevance: "WebLLM: High-Performance In-Browser LLM Inference (Overview, WebLLM) — supports 'Availability Contract': Expose downloading, ready, and unavailable states in the UI and show progress and recovery actions."
 }
 related_guides: "client-ai-local-fallback"
 related_guides: "client-ai-no-model-fallback"

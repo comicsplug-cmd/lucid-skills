@@ -3,20 +3,20 @@ name: "Harm Escalation"
 law: "Uncertain or high-risk guardrail results route to human review rather than silent pass or block."
 why: "Automated checks are imperfect. When checks run independently, the harness must decide whether to continue, and borderline harm needs a reviewer."
 how: "Classify severity, escalate uncertain or high-risk cases with context, and audit every decision."
-scope: "Situations in Guardrails that involve harm escalation."
+scope: "Routing guardrail results for borderline, uncertain, or high-risk requests (self-harm, medical/legal/financial advice, safety-critical operations)."
 break_allowed: true
 deliberate_break {
-  condition: "Borderline cases may pass or block silently. Routing uncertain harm to no human is the defect."
-  justification: "In the stated situation the trade-off for 'Harm Escalation' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Low-confidence classifier noise on clearly benign benign-content categories (e.g. uncertain language detection) can fall back to standard safe default without human queue when no harm category is implicated."
+  justification: "Routing every uncertain language-detection or tone score to humans floods review queues; escalate only when a harm category or high-impact action is implicated."
+  cost_or_risk: "Even non-harm escalations should log uncertainty for threshold tuning."
 }
 evidence {
   source_id: "nemo-guardrails"
-  relevance: "Source supports principle 'Harm Escalation' (harm-escalation) of Guardrails: Uncertain or high-risk guardrail results route to human review rather than silent pass or block."
+  relevance: "NVIDIA NeMo Guardrails (Overview, NVIDIA NeMo Guardrails) — supports 'Harm Escalation': Classify severity, escalate uncertain or high-risk cases with context, and audit every decision."
 }
 evidence {
   source_id: "owasp-prompt-injection"
-  relevance: "Source supports principle 'Harm Escalation' (harm-escalation) of Guardrails: Uncertain or high-risk guardrail results route to human review rather than silent pass or block."
+  relevance: "OWASP: LLM01 Prompt Injection (LLM01:2025 Prompt Injection, OWASP Gen AI Security Project) — supports 'Harm Escalation': Classify severity, escalate uncertain or high-risk cases with context, and audit every decision."
 }
 related_guides: "agent-safety-instruction-boundary"
 related_guides: "agent-safety-least-privilege"

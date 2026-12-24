@@ -3,24 +3,24 @@ name: "Error Contract"
 law: "Tool errors return structured, actionable messages that tell the model how to correct the call."
 why: "Lots of invalid-parameter errors suggest unclear descriptions or examples. Actionable errors let the model recover instead of repeating the failure."
 how: "Return stable error codes, the offending field, and a concrete hint for the corrected call, without stack traces."
-scope: "Situations in Tool Design that involve error contract."
+scope: "Returning tool execution errors to an LLM agent so it can recover, retry correctly, or stop."
 break_allowed: true
 deliberate_break {
-  condition: "A tool may return a raw exception. Giving the model unactionable errors is the defect."
-  justification: "In the stated situation the trade-off for 'Error Contract' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "An unrecoverable infrastructure outage (database down, auth revoked) should return a terminal error status that halts retry loops, not an invitation for the model to keep retrying."
+  justification: "When infrastructure is down or credentials revoked, further model retries waste budget and delay escalation; error must signal non-retryable terminal failure."
+  cost_or_risk: "Even terminal errors should tell the model/user what happened at a high level without leaking secrets."
 }
 evidence {
   source_id: "anthropic-building-effective-agents"
-  relevance: "Source supports principle 'Error Contract' (error-contract) of Tool Design: Tool errors return structured, actionable messages that tell the model how to correct the call."
+  relevance: "Anthropic: Building Effective Agents (Appendix 2: Prompt engineering your tools, Anthropic) — supports 'Error Contract': Return stable error codes, the offending field, and a concrete hint for the corrected call, without stack traces."
 }
 evidence {
   source_id: "anthropic-tool-use"
-  relevance: "Source supports principle 'Error Contract' (error-contract) of Tool Design: Tool errors return structured, actionable messages that tell the model how to correct the call."
+  relevance: "Claude Docs: Tool Use with Claude (Tool use with Claude, Claude Docs) — supports 'Error Contract': Return stable error codes, the offending field, and a concrete hint for the corrected call, without stack traces."
 }
 evidence {
   source_id: "anthropic-writing-tools"
-  relevance: "Source supports principle 'Error Contract' (error-contract) of Tool Design: Tool errors return structured, actionable messages that tell the model how to correct the call."
+  relevance: "Anthropic: Writing Effective Tools for Agents (Writing effective tools for agents, Anthropic) — supports 'Error Contract': Return stable error codes, the offending field, and a concrete hint for the corrected call, without stack traces."
 }
 related_guides: "agent-safety-instruction-boundary"
 related_guides: "agent-safety-least-privilege"

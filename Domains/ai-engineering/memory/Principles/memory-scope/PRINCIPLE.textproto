@@ -3,28 +3,28 @@ name: "Memory Scope"
 law: "Memory is partitioned by user, session, and application scope so contexts never bleed."
 why: "Long-term memory persists across sessions, tools, and runs. An unscoped key can leak one user's facts into another's prompt."
 how: "Namespace memory keys by user and app, pass identity on every operation, and test cross-user isolation."
-scope: "Situations in Memory that involve memory scope."
+scope: "Designing long-term memory stores for assistants/agents serving multiple users, sessions, workspaces, or apps."
 break_allowed: true
 deliberate_break {
-  condition: "Memory keys may omit the user. Sharing namespaces across sessions or tenants is the defect."
-  justification: "In the stated situation the trade-off for 'Memory Scope' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Global immutable domain knowledge (shared product docs, public reference data) belongs in a separate shared knowledge index, not user memory, and requires no user partition."
+  justification: "Shared reference docs are identical for all users and contain no personal data; partitioning them per user would duplicate the corpus and prevent shared updates."
+  cost_or_risk: "Shared knowledge must be read-only to agents and versioned centrally; never mix user-specific facts into it."
 }
 evidence {
   source_id: "anthropic-memory-tool"
-  relevance: "Source supports principle 'Memory Scope' (memory-scope) of Memory: Memory is partitioned by user, session, and application scope so contexts never bleed."
+  relevance: "Claude Docs: Memory Tool (Memory tool, Claude Docs) — supports 'Memory Scope': Namespace memory keys by user and app, pass identity on every operation, and test cross-user isolation."
 }
 evidence {
   source_id: "langgraph"
-  relevance: "Source supports principle 'Memory Scope' (memory-scope) of Memory: Memory is partitioned by user, session, and application scope so contexts never bleed."
+  relevance: "LangGraph (LangGraph README) — supports 'Memory Scope': Namespace memory keys by user and app, pass identity on every operation, and test cross-user isolation."
 }
 evidence {
   source_id: "mem0"
-  relevance: "Source supports principle 'Memory Scope' (memory-scope) of Memory: Memory is partitioned by user, session, and application scope so contexts never bleed."
+  relevance: "Mem0: Introduction (Mem0 Documentation) — supports 'Memory Scope': Namespace memory keys by user and app, pass identity on every operation, and test cross-user isolation."
 }
 evidence {
   source_id: "memgpt"
-  relevance: "Source supports principle 'Memory Scope' (memory-scope) of Memory: Memory is partitioned by user, session, and application scope so contexts never bleed."
+  relevance: "MemGPT: Towards LLMs as Operating Systems (MemGPT, Abstract) — supports 'Memory Scope': Namespace memory keys by user and app, pass identity on every operation, and test cross-user isolation."
 }
 related_guides: "memory-access-control"
 related_guides: "memory-fact-vs-window"

@@ -3,28 +3,28 @@ name: "Cache Reuse"
 law: "Repeated prompt prefixes use caching when reuse outweighs the write premium."
 why: "Cache reads cost a fraction of input and cut latency, but writes carry a premium."
 how: "Cache stable repeated prefixes, keep them unchanged, and verify hit rate and savings."
-scope: "Situations in Cost Latency that involve cache reuse."
+scope: "Deciding whether to enable prompt caching for repeated system prompts, long shared documents, or multi-turn conversations."
 break_allowed: true
 deliberate_break {
-  condition: "The same prefix may be reprocessed every call. Skipping cache when reuse outweighs the write premium is the defect."
-  justification: "In the stated situation the trade-off for 'Cache Reuse' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A prompt prefix is used only once (single one-off request) or prefix is shorter than provider minimum cacheable length, where cache write premium cannot be recovered."
+  justification: "Prompt cache writes often cost more than normal input tokens and require a minimum prefix length; one-shot short prompts never earn back the write premium."
+  cost_or_risk: "Even if caching not used, keep stable-first prompt ordering so future cache enablement is a config toggle."
 }
 evidence {
   source_id: "anthropic-building-effective-agents"
-  relevance: "Source supports principle 'Cache Reuse' (cache-reuse) of Cost Latency: Repeated prompt prefixes use caching when reuse outweighs the write premium."
+  relevance: "Anthropic: Building Effective Agents (Appendix 2: Prompt engineering your tools, Anthropic) — supports 'Cache Reuse': Cache stable repeated prefixes, keep them unchanged, and verify hit rate and savings."
 }
 evidence {
   source_id: "anthropic-pricing"
-  relevance: "Source supports principle 'Cache Reuse' (cache-reuse) of Cost Latency: Repeated prompt prefixes use caching when reuse outweighs the write premium."
+  relevance: "Claude Docs: Pricing (Prompt caching pricing, Claude Docs) — supports 'Cache Reuse': Cache stable repeated prefixes, keep them unchanged, and verify hit rate and savings."
 }
 evidence {
   source_id: "anthropic-prompt-caching"
-  relevance: "Source supports principle 'Cache Reuse' (cache-reuse) of Cost Latency: Repeated prompt prefixes use caching when reuse outweighs the write premium."
+  relevance: "Claude Docs: Prompt Caching (Prompt caching, Claude Docs) — supports 'Cache Reuse': Cache stable repeated prefixes, keep them unchanged, and verify hit rate and savings."
 }
 evidence {
   source_id: "openai-pricing"
-  relevance: "Source supports principle 'Cache Reuse' (cache-reuse) of Cost Latency: Repeated prompt prefixes use caching when reuse outweighs the write premium."
+  relevance: "OpenAI API: Pricing (OpenAI API Pricing, Long context pricing) — supports 'Cache Reuse': Cache stable repeated prefixes, keep them unchanged, and verify hit rate and savings."
 }
 related_guides: "agent-safety-instruction-boundary"
 related_guides: "agent-safety-least-privilege"

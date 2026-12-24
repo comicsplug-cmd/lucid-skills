@@ -3,24 +3,24 @@ name: "Stopping Rule"
 law: "Runs stop on explicit success, failure, or human checkpoints, not model intuition."
 why: "Agents hit blockers or pause for humans. Durable execution resumes saved state, so terminal states belong in code."
 how: "Name terminal states and success checks, checkpoint progress, and pause for approvals."
-scope: "Situations in Orchestration that involve stopping rule."
+scope: "Defining when an autonomous agent loop ends (success, failure, refusal, or human checkpoint)."
 break_allowed: true
 deliberate_break {
-  condition: "A run may end when the model says done. Relying on intuition instead of explicit terminal states is the defect."
-  justification: "In the stated situation the trade-off for 'Stopping Rule' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A genuinely open-ended brainstorming/ideation session where user explicitly asks for continuous idea generation until they stop it can run until external user stop signal."
+  justification: "User-directed open-ended ideation has no internal success oracle; stopping is an explicit user action or external session limit."
+  cost_or_risk: "Even open-ended runs need hard step/time/cost cap and periodic checkpoint summaries to avoid runaway loops."
 }
 evidence {
   source_id: "anthropic-building-effective-agents"
-  relevance: "Source supports principle 'Stopping Rule' (stopping-rule) of Orchestration: Runs stop on explicit success, failure, or human checkpoints, not model intuition."
+  relevance: "Anthropic: Building Effective Agents (Appendix 2: Prompt engineering your tools, Anthropic) — supports 'Stopping Rule': Name terminal states and success checks, checkpoint progress, and pause for approvals."
 }
 evidence {
   source_id: "langgraph"
-  relevance: "Source supports principle 'Stopping Rule' (stopping-rule) of Orchestration: Runs stop on explicit success, failure, or human checkpoints, not model intuition."
+  relevance: "LangGraph (LangGraph README) — supports 'Stopping Rule': Name terminal states and success checks, checkpoint progress, and pause for approvals."
 }
 evidence {
   source_id: "temporal-durable-execution"
-  relevance: "Source supports principle 'Stopping Rule' (stopping-rule) of Orchestration: Runs stop on explicit success, failure, or human checkpoints, not model intuition."
+  relevance: "Temporal Docs: What is Durable Execution? (What is Durable Execution?, Temporal Docs) — supports 'Stopping Rule': Name terminal states and success checks, checkpoint progress, and pause for approvals."
 }
 related_guides: "agent-safety-instruction-boundary"
 related_guides: "agent-safety-least-privilege"

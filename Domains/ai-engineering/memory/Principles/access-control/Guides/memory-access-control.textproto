@@ -1,37 +1,49 @@
 id: "memory-access-control"
 principle_id: "access-control"
 title: "Normalize and validate every path, reject traversal and symlinks, and confine."
-when: "When working on memory and the rule 'Access Control' applies. Memory paths are validated and confined to the owning user before any read or write."
-when_not: "The scope of 'Access Control' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Memory tool accepts arbitrary path from model `../../other_user/profile.json` or `/etc/passwd`; agent for tenant A reads/writes tenant B's stored memories."
+when_not: "System-level global memory storing only non-sensitive operator-approved configuration/policies with no per-user data may use shared read scope without per-user path checks. Validate and confine every memory read/write to an authenticated user/tenant-scoped namespace in code before touching storage; reject path traversal and cross-scope IDs."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Normalize and validate every path, reject traversal and symlinks, and confine storage to the authenticated user's namespace."
+  instruction: "Derive memory namespace from authenticated session identity (user_id, tenant_id), never from model-supplied path/ID strings."
   condition: "always"
-  expected: "Observable result after completing 'Normalize and validate every path, reject traversal and symlinks, and confine storage to the authenticated user's namespace'"
+  expected: "Storage key prefix computed from server-side auth context; model cannot choose another user's root."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: memory paths may be trusted as strings."
+  instruction: "Normalize and validate memory paths against allowed root (reject `..`, absolute paths, symlinks escaping root) before read/write."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: memory paths may be trusted as strings'"
+  expected: "Path traversal test inputs (`../`, `/etc/`, encoded `%2e%2e`) are rejected with access error."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Enforce per-operation authorization (read/write/delete) and log every memory access with actor, tenant, path, and operation."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Audit log captures memory operations; unauthorized cross-tenant read returns empty/denied, never data."
 }
-pitfalls: "Memory handlers map paths to real storage."
-pitfalls: "Directory traversal such as."
-pitfalls: "/secrets."
-pitfalls: "Env can read files outside the memory root."
-pitfalls: "Allowing traversal or cross-user reads is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Tenant-confined memory store with path validation"
+  language: "python"
+  body: "import os\n\nclass MemoryStore:\n    def __init__(self, root: str) -> None:\n        self.root = os.path.realpath(root)\n        self.data: dict[str, str] = {}\n\n    def _key(self, tenant_id: str, user_id: str, rel_path: str) -> str:\n        if not tenant_id or not user_id:\n            raise PermissionError('authenticated tenant and user required')\n        norm = os.path.normpath(rel_path)\n        if os.path.isabs(rel_path) or norm.startswith('..') or norm.split(os.sep)[0] in ('..', ''):\n            raise PermissionError(f'invalid memory path: {rel_path}')\n        full = os.path.join(self.root, tenant_id, user_id, norm)\n        if not os.path.realpath(full).startswith(os.path.join(self.root, tenant_id, user_id)):\n            raise PermissionError('path escapes user namespace')\n        return full\n\n    def write(self, tenant_id: str, user_id: str, rel_path: str, value: str) -> None:\n        self.data[self._key(tenant_id, user_id, rel_path)] = value\n\n    def read(self, tenant_id: str, user_id: str, rel_path: str) -> str | None:\n        return self.data.get(self._key(tenant_id, user_id, rel_path))\n\ndef run() -> None:\n    s = MemoryStore('/mem')\n    s.write('tA', 'u1', 'prefs/theme.txt', 'dark')\n    assert s.read('tA', 'u1', 'prefs/theme.txt') == 'dark'\n    assert s.read('tB', 'u1', 'prefs/theme.txt') is None\n    for bad in ('../../tB/u1/prefs/theme.txt', '/etc/passwd'):\n        try:\n            s.read('tA', 'u1', bad)\n            raise AssertionError('traversal must be blocked')\n        except PermissionError:\n            pass\n    try:\n        s.read('tA', '', 'prefs/theme.txt')\n        raise AssertionError('missing user must fail')\n    except PermissionError:\n        pass\n\nif __name__ == '__main__':\n    run()\n    print('memory access control verified')"
+}
+fallbacks {
+  condition: "Legacy memory stored in flat files without tenant prefix"
+  strategy: "Migrate existing entries into tenant/user namespaces by owner mapping, then enable namespace enforcement and delete legacy shared paths."
+}
+pitfalls: "Trusting model-generated memory paths or user-supplied `user_id` query param instead of server-side session identity."
+pitfalls: "Checking prefix with simple string `startswith(root)` without trailing separator normalization (`/mem/tA` matches `/mem/tA_evil`)."
+pitfalls: "Storing API tokens or full secrets inside long-term memory files readable by future sessions."
+pitfalls: "Over-correction: requiring fresh human approval for every trivial preference read/write, making personalization unusable."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that memory paths are validated and confined to the owning user before any read or write."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "cross-tenant memory test"
+  pass_condition: "Two-tenant test writes under tenant A then attempts read/write as tenant B and via traversal paths -> all denied or empty"
+  limit: "Tests cover enforced code path; direct storage/vector DB admin access needs DB-level namespace checks too."
+  command: "pytest tests/test_memory_access.py"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: allowing traversal or cross-user reads does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "memory audit log check"
+  pass_condition: "Every memory read/write/delete emits audit record with actor, tenant, path, operation, timestamp"
+  limit: "Audit log completeness depends on all memory access going through wrapper; bypassing SDK calls would miss logs."
 }
 sources: "anthropic-memory-tool"
 sources: "langgraph"

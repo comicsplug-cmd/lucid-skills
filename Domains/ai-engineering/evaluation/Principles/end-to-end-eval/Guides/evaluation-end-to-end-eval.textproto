@@ -1,35 +1,48 @@
 id: "evaluation-end-to-end-eval"
 principle_id: "end-to-end-eval"
 title: "Build a versioned dataset, run it through the real retrieval, prompt, and tools."
-when: "When working on evaluation and the rule 'End-to-End Eval' applies. Evaluation runs the full application path against a versioned test set."
-when_not: "The scope of 'End-to-End Eval' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Eval script calls the model directly with a hand-written prompt string and mocked retrieval; production uses RAG retrieval + system prompt wrapper + post-processing, so eval passes 95% while production fails on real user queries."
+when_not: "Unit-testing a pure helper (prompt template string renderer, token counter, schema parser) directly at function level is appropriate unit testing, not feature evaluation. Run evals through the exact production application path (real prompt assembly, retrieval, tools, parsing, guardrails) against a versioned, representative test dataset."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Build a versioned dataset, run it through the real retrieval, prompt, and tools path, and track results over time."
+  instruction: "Build versioned eval dataset of real/synthetic representative inputs with expected outcomes/rubrics, stored under version control with stable case IDs."
   condition: "always"
-  expected: "Observable result after completing 'Build a versioned dataset, run it through the real retrieval, prompt, and tools path, and track results over time'"
+  expected: "Eval dataset has version tag, case IDs, and coverage across task types/edge cases."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a prompt may be spot-checked by hand."
+  instruction: "Invoke the same application entry point/function production uses (including retrieval, prompt builder, guardrails, parsers), swapping only external network side effects for sandbox mocks where needed."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a prompt may be spot-checked by hand'"
+  expected: "Eval trace shows retrieval/prompt/parser stages executed identically to production."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Run eval on every prompt/model/retrieval/guardrail change in CI and compare against baseline; block merge on regression beyond threshold."
+  condition: "on every change"
+  expected: "CI eval report shows metric delta vs baseline and fails on configured regression."
 }
-pitfalls: "Traditional metrics do not capture LLM application behaviour."
-pitfalls: "Systematic eval loops replace vibe checks and catch regressions across the whole pipeline."
-pitfalls: "Treating vibe checks as evaluation is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_DIAGRAM
+  label: "Production path vs eval path parity"
+  language: "text"
+  body: "PRODUCTION PATH:\nuser query -> [auth/rate guard] -> [query rewrite] -> [hybrid retrieval top-k] -> [rerank] -> [prompt template + guardrails] -> [model call] -> [JSON parse + schema validate] -> [citation check] -> response\n\nEVAL HARNESS (same path, mocked external boundaries only):\nfixture query -> SAME auth/rewrite/retrieval(rerank real against pinned index snapshot)/prompt/model(cassette or live)/parse/schema/citation -> assert outcome + record trace\n\nBROKEN EVAL (avoid):\nfixture -> direct `llm.complete('Answer: ' + query)` -> assert contains keyword\nDifference: bypasses retrieval, rerank, template, guardrails, parser -> 95% eval pass, production fails on retrieval gaps and schema errors.\n\nPARITY CHECK: diff trace span names between one production sample and one eval sample -> must match (model/tool names may point to pinned versions).\nnote: Eval must exercise the real pipeline so retrieval, prompt, parsing, and guardrail bugs show up before production."
+}
+fallbacks {
+  condition: "Full live end-to-end eval too expensive to run on every PR"
+  strategy: "Run deterministic + mocked-retrieval fast eval subset on every PR and full live eval nightly/pre-release; track both against baseline."
+}
+pitfalls: "Evaluating a hand-written prompt string separate from production prompt builder, missing template/guardrail regressions."
+pitfalls: "Unversioned ad-hoc list of 5 happy-path questions changed silently whenever tests fail."
+pitfalls: "Eval dataset containing only inputs seen during prompt development (overfitting; no held-out cases)."
+pitfalls: "Over-correction: mocking so much of the pipeline (retrieval + tools + parser) that eval only tests a toy function."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that evaluation runs the full application path against a versioned test set."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "pipeline parity check"
+  pass_condition: "Trace from eval run contains the same span names/stages as production trace for equivalent query"
+  limit: "Span parity checks structure, not identical prompt bytes; also diff rendered prompt hashes on a sample."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: treating vibe checks as evaluation does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "dataset version check"
+  pass_condition: "Eval report records dataset version/hash and case count; dataset changes require separate review"
+  limit: "Version tracking doesn't guarantee dataset representativeness or freedom from leakage."
 }
 sources: "anthropic-evals"
 sources: "hamel-husain-evals"

@@ -3,24 +3,24 @@ name: "Weights Budget"
 law: "Model weights fit the client's memory, storage, and download budget before shipping."
 why: "Large weights exhaust device memory, stall downloads, and cost users bandwidth. Quantized models must still meet eval thresholds."
 how: "Measure model size against device memory and download time, quantize where safe, and cache weights locally."
-scope: "Situations in Client AI that involve weights budget."
+scope: "Shipping client-side AI features that require downloading model weights (tens of MB to several GB)."
 break_allowed: true
 deliberate_break {
-  condition: "A large model may ship without measuring device memory or download cost. Unbudgeted weights are the defect."
-  justification: "In the stated situation the trade-off for 'Weights Budget' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A desktop/enterprise-managed install where storage budget is explicitly provisioned and weights are bundled by IT policy, not downloaded ad hoc over user connections."
+  justification: "IT-managed provisioning pre-approves disk budget and deployment method, removing consumer data-plan and first-run download concerns."
+  cost_or_risk: "Bundled weights still bloat installer size and must match GPU/CPU backend compatibility."
 }
 evidence {
   source_id: "chrome-built-in-ai"
-  relevance: "Source supports principle 'Weights Budget' (weights-budget) of Client AI: Model weights fit the client's memory, storage, and download budget before shipping."
+  relevance: "Chrome: Built-in AI (Built-in AI, Chrome for Developers) — supports 'Weights Budget': Measure model size against device memory and download time, quantize where safe, and cache weights locally."
 }
 evidence {
   source_id: "ollama"
-  relevance: "Source supports principle 'Weights Budget' (weights-budget) of Client AI: Model weights fit the client's memory, storage, and download budget before shipping."
+  relevance: "Ollama: Run Large Language Models (ollama/ollama README) — supports 'Weights Budget': Measure model size against device memory and download time, quantize where safe, and cache weights locally."
 }
 evidence {
   source_id: "web-llm"
-  relevance: "Source supports principle 'Weights Budget' (weights-budget) of Client AI: Model weights fit the client's memory, storage, and download budget before shipping."
+  relevance: "WebLLM: High-Performance In-Browser LLM Inference (Overview, WebLLM) — supports 'Weights Budget': Measure model size against device memory and download time, quantize where safe, and cache weights locally."
 }
 related_guides: "client-ai-availability-contract"
 related_guides: "client-ai-local-fallback"

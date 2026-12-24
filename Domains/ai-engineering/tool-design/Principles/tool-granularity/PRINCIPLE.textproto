@@ -3,24 +3,24 @@ name: "Tool Granularity"
 law: "Related actions are consolidated and return only high-signal results within a token budget."
 why: "Tracking tool calls reveals workflows to consolidate, and returning only high-signal information keeps context efficient."
 how: "Group related actions, paginate or truncate large outputs with key fields, and review call logs for overlaps."
-scope: "Situations in Tool Design that involve tool granularity."
+scope: "Designing individual tool boundaries: how many actions per tool, result size, pagination, and token budget for tool outputs."
 break_allowed: true
 deliberate_break {
-  condition: "Tools may return full payloads. Dumping low-signal output or splitting related actions is the defect."
-  justification: "In the stated situation the trade-off for 'Tool Granularity' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "An agent explicitly performing single-purpose raw action (e.g. `get_exchange_rate(from, to, date)`) where one atomic action returns one small record is already properly granular."
+  justification: "Atomic single-purpose tools with tiny deterministic outputs have no multi-action consolidation or truncation problem."
+  cost_or_risk: "Even atomic tools should bound error/result size and schema strictness."
 }
 evidence {
   source_id: "anthropic-building-effective-agents"
-  relevance: "Source supports principle 'Tool Granularity' (tool-granularity) of Tool Design: Related actions are consolidated and return only high-signal results within a token budget."
+  relevance: "Anthropic: Building Effective Agents (Appendix 2: Prompt engineering your tools, Anthropic) — supports 'Tool Granularity': Group related actions, paginate or truncate large outputs with key fields, and review call logs for overlaps."
 }
 evidence {
   source_id: "anthropic-tool-use"
-  relevance: "Source supports principle 'Tool Granularity' (tool-granularity) of Tool Design: Related actions are consolidated and return only high-signal results within a token budget."
+  relevance: "Claude Docs: Tool Use with Claude (Tool use with Claude, Claude Docs) — supports 'Tool Granularity': Group related actions, paginate or truncate large outputs with key fields, and review call logs for overlaps."
 }
 evidence {
   source_id: "anthropic-writing-tools"
-  relevance: "Source supports principle 'Tool Granularity' (tool-granularity) of Tool Design: Related actions are consolidated and return only high-signal results within a token budget."
+  relevance: "Anthropic: Writing Effective Tools for Agents (Writing effective tools for agents, Anthropic) — supports 'Tool Granularity': Group related actions, paginate or truncate large outputs with key fields, and review call logs for overlaps."
 }
 related_guides: "agent-safety-instruction-boundary"
 related_guides: "agent-safety-least-privilege"

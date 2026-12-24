@@ -3,32 +3,32 @@ name: "Public Benchmark Trap"
 law: "A public leaderboard rank is not evidence for a deployment decision."
 why: "Crowdsourced pairwise preference is valid for general chat, and even explicitly long-context models degrade in the middle. Neither measures your task."
 how: "Use benchmarks only to shortlist models, then validate finalists on your own held-out eval set."
-scope: "Situations in Model Selection that involve public benchmark trap."
+scope: "Interpreting public leaderboards (Chatbot Arena Elo, MMLU, SWE-bench, vendor benchmark tables) when choosing or defending a model."
 break_allowed: true
 deliberate_break {
-  condition: "A leaderboard rank may stand in for testing. Shipping from public scores alone is the defect."
-  justification: "In the stated situation the trade-off for 'Public Benchmark Trap' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "An early market scan to shortlist candidate vendors/models for your own eval can use public leaderboards as a coarse filter when no domain eval exists yet."
+  justification: "Public benchmarks help narrow dozens of models to a few plausible candidates cheaply before investing in task-specific eval construction."
+  cost_or_risk: "Shortlist rankings still reflect benchmark contamination and style biases; never treat leaderboard rank as deployment evidence."
 }
 evidence {
   source_id: "anthropic-model-deprecations"
-  relevance: "Source supports principle 'Public Benchmark Trap' (public-benchmark-trap) of Model Selection: A public leaderboard rank is not evidence for a deployment decision."
+  relevance: "Claude Docs: Model Deprecations (Model deprecations, Claude Docs) — supports 'Public Benchmark Trap': Use benchmarks only to shortlist models, then validate finalists on your own held-out eval set."
 }
 evidence {
   source_id: "anthropic-models-overview"
-  relevance: "Source supports principle 'Public Benchmark Trap' (public-benchmark-trap) of Model Selection: A public leaderboard rank is not evidence for a deployment decision."
+  relevance: "Claude Docs: Models Overview (Models overview, All models) — supports 'Public Benchmark Trap': Use benchmarks only to shortlist models, then validate finalists on your own held-out eval set."
 }
 evidence {
   source_id: "chatbot-arena"
-  relevance: "Source supports principle 'Public Benchmark Trap' (public-benchmark-trap) of Model Selection: A public leaderboard rank is not evidence for a deployment decision."
+  relevance: "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference (Chatbot Arena, Abstract) — supports 'Public Benchmark Trap': Use benchmarks only to shortlist models, then validate finalists on your own held-out eval set."
 }
 evidence {
   source_id: "lost-in-the-middle"
-  relevance: "Source supports principle 'Public Benchmark Trap' (public-benchmark-trap) of Model Selection: A public leaderboard rank is not evidence for a deployment decision."
+  relevance: "Lost in the Middle: How Language Models Use Long Contexts (Lost in the Middle (Liu et al., 2023), Abstract) — supports 'Public Benchmark Trap': Use benchmarks only to shortlist models, then validate finalists on your own held-out eval set."
 }
 evidence {
   source_id: "openai-prompt-engineering"
-  relevance: "Source supports principle 'Public Benchmark Trap' (public-benchmark-trap) of Model Selection: A public leaderboard rank is not evidence for a deployment decision."
+  relevance: "OpenAI API: Prompt Engineering (Prompt engineering, OpenAI API) — supports 'Public Benchmark Trap': Use benchmarks only to shortlist models, then validate finalists on your own held-out eval set."
 }
 related_guides: "context-budget-context-scope"
 related_guides: "context-budget-lost-in-the-middle"

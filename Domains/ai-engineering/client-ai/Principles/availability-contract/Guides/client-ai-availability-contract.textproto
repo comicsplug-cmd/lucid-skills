@@ -1,35 +1,48 @@
 id: "client-ai-availability-contract"
 principle_id: "availability-contract"
 title: "Expose downloading, ready, and unavailable states in the UI and show progress and."
-when: "When working on client ai and the rule 'Availability Contract' applies. Users are told when a local model is downloading, ready, or unavailable."
-when_not: "The scope of 'Availability Contract' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Feature button calls browser AI API; on first visit model is still downloading and API rejects, showing raw exception `NotSupportedError` to user with no explanation."
+when_not: "A headless backend worker with no interactive user does not need UI status messaging; it logs availability state to operators instead. Model an explicit availability state machine (unavailable, downloading, ready, error) and render clear user messaging for every state before enabling AI actions."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Expose downloading, ready, and unavailable states in the UI and show progress and recovery actions."
+  instruction: "Define availability states (unsupported, download_required, downloading with progress, ready, error) and map runtime API capabilities/events into them."
   condition: "always"
-  expected: "Observable result after completing 'Expose downloading, ready, and unavailable states in the UI and show progress and recovery actions'"
+  expected: "State enum and transition table exists covering all runtime responses."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: download may stall silently."
+  instruction: "Render visible status and disable/enable actions per state; show download size/progress and never call generate before ready."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: download may stall silently'"
+  expected: "UI disables generate button outside `ready` state and shows state-specific text."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Re-check availability on every session start and after browser/model updates, caching capability result with expiry."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Feature degrades cleanly after model removed or browser downgraded."
 }
-pitfalls: "Silent downloads look like frozen features."
-pitfalls: "A clear state contract lets the interface set expectations and offer alternatives."
-pitfalls: "Not telling users when a model is downloading or ready is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Local model availability state machine"
+  language: "python"
+  body: "from enum import Enum\n\nclass ModelState(Enum):\n    UNSUPPORTED = 'unsupported'\n    DOWNLOAD_REQUIRED = 'download_required'\n    DOWNLOADING = 'downloading'\n    READY = 'ready'\n    ERROR = 'error'\n\ndef can_generate(state: ModelState) -> bool:\n    return state is ModelState.READY\n\ndef ui_message(state: ModelState, progress: float = 0.0) -> str:\n    return {\n        ModelState.UNSUPPORTED: 'This browser does not support on-device AI. Cloud fallback is available.',\n        ModelState.DOWNLOAD_REQUIRED: 'Download the on-device model (about 1.8 GB) to use offline AI.',\n        ModelState.DOWNLOADING: f'Downloading on-device model: {int(progress * 100)}%',\n        ModelState.READY: 'On-device AI is ready.',\n        ModelState.ERROR: 'On-device model failed to load. Retry or use cloud mode.',\n    }[state]\n\ndef run() -> None:\n    assert can_generate(ModelState.READY) is True\n    assert can_generate(ModelState.DOWNLOADING) is False\n    assert '1.8 GB' in ui_message(ModelState.DOWNLOAD_REQUIRED)\n    assert '42%' in ui_message(ModelState.DOWNLOADING, 0.42)\n\nif __name__ == '__main__':\n    run()\n    print('availability contract verified')"
+}
+fallbacks {
+  condition: "Browser API hides download progress events"
+  strategy: "Show indeterminate 'Preparing on-device model...' status with cancel/fallback button and timeout after 60s."
+}
+pitfalls: "Calling browser `LanguageModel.create()` or session prompt inside click handler without checking availability first."
+pitfalls: "Showing infinite spinner during 1.8GB first-run model download with no size/progress text."
+pitfalls: "Caching `ready` capability forever after browser update removed model support."
+pitfalls: "Over-correction: blocking entire app on model download instead of keeping non-AI features fully usable."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that users are told when a local model is downloading, ready, or unavailable."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "state transition test"
+  pass_condition: "Unit/component tests exercise all 5 availability states and assert generate disabled except READY"
+  limit: "Tests mock state transitions; real browser download failure modes vary."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: not telling users when a model is downloading or ready does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "first-run UX check"
+  pass_condition: "Fresh profile test shows download size/progress message and keeps non-AI features usable"
+  limit: "Manual browser profile test needed per target browser/device."
 }
 sources: "chrome-built-in-ai"
 sources: "ollama"

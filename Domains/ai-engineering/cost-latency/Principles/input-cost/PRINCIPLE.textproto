@@ -3,28 +3,28 @@ name: "Input Cost"
 law: "Every request is metered in input, cached, and output tokens at current per-token rates."
 why: "Providers bill per token with separate input, output, cached, and long-context rates. A single blended estimate hides which workload is expensive."
 how: "Log token counts and cost per request from a price table, and review cost by feature and model."
-scope: "Situations in Cost Latency that involve input cost."
+scope: "Metering and controlling LLM API spend per request, user, tenant, and feature."
 break_allowed: true
 deliberate_break {
-  condition: "A request may be treated as one unit. Ignoring input, output and cached token rates is the defect."
-  justification: "In the stated situation the trade-off for 'Input Cost' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Local on-device inference has zero per-token API bill; track device compute/battery cost instead of per-token pricing."
+  justification: "On-device models have no metered API token charges; cost model is hardware/battery/download bandwidth, not input/output token rates."
+  cost_or_risk: "Even local models consume engineering time and device resources; track latency/battery impact separately."
 }
 evidence {
   source_id: "anthropic-building-effective-agents"
-  relevance: "Source supports principle 'Input Cost' (input-cost) of Cost Latency: Every request is metered in input, cached, and output tokens at current per-token rates."
+  relevance: "Anthropic: Building Effective Agents (Appendix 2: Prompt engineering your tools, Anthropic) — supports 'Input Cost': Log token counts and cost per request from a price table, and review cost by feature and model."
 }
 evidence {
   source_id: "anthropic-pricing"
-  relevance: "Source supports principle 'Input Cost' (input-cost) of Cost Latency: Every request is metered in input, cached, and output tokens at current per-token rates."
+  relevance: "Claude Docs: Pricing (Prompt caching pricing, Claude Docs) — supports 'Input Cost': Log token counts and cost per request from a price table, and review cost by feature and model."
 }
 evidence {
   source_id: "anthropic-prompt-caching"
-  relevance: "Source supports principle 'Input Cost' (input-cost) of Cost Latency: Every request is metered in input, cached, and output tokens at current per-token rates."
+  relevance: "Claude Docs: Prompt Caching (Prompt caching, Claude Docs) — supports 'Input Cost': Log token counts and cost per request from a price table, and review cost by feature and model."
 }
 evidence {
   source_id: "openai-pricing"
-  relevance: "Source supports principle 'Input Cost' (input-cost) of Cost Latency: Every request is metered in input, cached, and output tokens at current per-token rates."
+  relevance: "OpenAI API: Pricing (OpenAI API Pricing, Long context pricing) — supports 'Input Cost': Log token counts and cost per request from a price table, and review cost by feature and model."
 }
 related_guides: "agent-safety-instruction-boundary"
 related_guides: "agent-safety-least-privilege"

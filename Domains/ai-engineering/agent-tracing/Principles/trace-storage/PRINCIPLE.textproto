@@ -3,24 +3,24 @@ name: "Trace Storage"
 law: "Traces retain inputs, outputs, cost, and latency for later diagnosis."
 why: "Traces cover LLM, retrieval, embedding, and API calls. Without stored cost and latency, regressions cannot be attributed."
 how: "Persist trace payloads, token usage, cost, and stage timings. Query them by session and version."
-scope: "Situations in Agent Tracing that involve trace storage."
+scope: "Persisting agent/LLM traces of inputs, outputs, tool arguments, token counts, cost, and latency for debugging and audit."
 break_allowed: true
 deliberate_break {
-  condition: "Traces may be dropped after debugging. Not retaining inputs, outputs, cost and latency is the defect."
-  justification: "In the stated situation the trade-off for 'Trace Storage' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "High-sensitivity regulated inputs (PHI, payment card data) may require redacted or tokenized trace storage with restricted access rather than raw full-fidelity traces."
+  justification: "Storing raw card numbers or health records in a broadly readable trace store creates a compliance breach; redaction preserves debuggability at lower risk."
+  cost_or_risk: "Redaction can remove exact strings needed to reproduce bugs; maintain restricted-access raw vault with audit trail for break-glass debugging."
 }
 evidence {
   source_id: "langfuse-docs"
-  relevance: "Source supports principle 'Trace Storage' (trace-storage) of Agent Tracing: Traces retain inputs, outputs, cost, and latency for later diagnosis."
+  relevance: "Langfuse: Documentation (Overview, Langfuse Docs) — supports 'Trace Storage': Persist trace payloads, token usage, cost, and stage timings. Query them by session and version."
 }
 evidence {
   source_id: "otel-genai-semconv"
-  relevance: "Source supports principle 'Trace Storage' (trace-storage) of Agent Tracing: Traces retain inputs, outputs, cost, and latency for later diagnosis."
+  relevance: "OpenTelemetry: GenAI Semantic Conventions (OpenTelemetry GenAI Semantic Conventions) — supports 'Trace Storage': Persist trace payloads, token usage, cost, and stage timings. Query them by session and version."
 }
 evidence {
   source_id: "otel-semantic-conventions"
-  relevance: "Source supports principle 'Trace Storage' (trace-storage) of Agent Tracing: Traces retain inputs, outputs, cost, and latency for later diagnosis."
+  relevance: "OpenTelemetry: Semantic Conventions (Semantic Conventions, OpenTelemetry) — supports 'Trace Storage': Persist trace payloads, token usage, cost, and stage timings. Query them by session and version."
 }
 related_guides: "agent-tracing-latency-attribution"
 related_guides: "agent-tracing-trace-spans"

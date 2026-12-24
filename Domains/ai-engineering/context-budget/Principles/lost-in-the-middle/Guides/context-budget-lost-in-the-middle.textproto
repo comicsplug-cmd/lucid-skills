@@ -1,34 +1,48 @@
 id: "context-budget-lost-in-the-middle"
 principle_id: "lost-in-the-middle"
 title: "Place critical instructions and decisive evidence at the start or end, never."
-when: "When working on context budget and the rule 'Lost in the Middle' applies. Relevant facts in the middle of a long context are used less reliably than at the edges."
-when_not: "The scope of 'Lost in the Middle' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Agent puts the critical output schema instruction in the middle of a 40k-token document dump; model follows style from examples but ignores schema constraint and returns invalid JSON."
+when_not: "Uniformly short prompt (<2k tokens) where every token is within easy attention range and there is no meaningful middle region. Put critical instructions, question, and output schema at the start and end of long context; place supporting document bodies in between; re-state key constraints near the end."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Place critical instructions and decisive evidence at the start or end, never buried in the middle."
-  condition: "always"
-  expected: "Observable result after completing 'Place critical instructions and decisive evidence at the start or end, never buried in the middle'"
+  instruction: "Measure prompt length; if >2k tokens, place system rules, task question, and output schema at the very beginning and restate critical constraints at the end."
+  condition: "long prompt (>2k tokens)"
+  expected: "Prompt template order shows instructions at top and constraint recap after long documents."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: key evidence may be buried among filler."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: key evidence may be buried among filler'"
+  instruction: "Place long document/passage blocks in the middle, ordered most-relevant passages first (and last) rather than burying key evidence mid-list."
+  condition: "when multiple passages provided"
+  expected: "Top-ranked passages sit at edges of document block; low-ranked ones in middle."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Test answer accuracy with key evidence placed at beginning, middle, and end on eval set; if middle drops significantly, compress or split task."
+  condition: "during prompt eval"
+  expected: "Position sensitivity table shows accuracy delta across positions; mitigation applied when drop >5%."
 }
-pitfalls: "Performance peaks at the beginning or end of input and degrades when models must access middle information, even for long-context models."
-pitfalls: "Placing decisive facts mid-context by accident is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Instruction and evidence placement in long prompt"
+  language: "text"
+  body: "Before (key schema instruction buried at position 52% of 38k-token prompt):\n[documents... 18k tokens] -> [schema: return {decision, confidence, citations} ... 120 tokens at middle] -> [more docs 18k] -> [question]\nResult on eval: schema-valid rate 61%, citations missing 34%.\nAfter (edges carry instructions and key evidence):\n[SYSTEM + OUTPUT SCHEMA: {decision, confidence, citations} + rules] (top)\n[TOP-2 relevant passages]\n[remaining 20 lower-ranked passages]\n[TOP-1 relevant passage again / key quote excerpt]\n[QUESTION + REMINDER: return JSON matching schema above with citations] (bottom)\nResult on eval: schema-valid rate 98%, citations present 95%.\nnote: Same context tokens, reordered so instructions and highest-signal evidence occupy beginning and end instead of middle."
+}
+fallbacks {
+  condition: "Document must stay in original order for legal/audit fidelity"
+  strategy: "Keep document intact in middle, put extraction schema at top, and append a short 'Required output contract' reminder at bottom."
+}
+pitfalls: "Putting the system prompt first and then appending 100k tokens without any end reminder of output format."
+pitfalls: "Assuming long-context benchmark 'needle' scores mean all mid-context facts are equally reliable."
+pitfalls: "Compressing all instructions into one dense paragraph at top without section headers."
+pitfalls: "Over-correction: duplicating entire 5k-token instruction block at both ends and wasting context budget on repetition."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that relevant facts in the middle of a long context are used less reliably than at the edges."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "prompt layout assertion"
+  pass_condition: "Prompt builder unit test confirms instructions/schema appear at start and constraint recap at end for prompts >2k tokens"
+  limit: "Layout check verifies order, not model adherence; run quality eval."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: placing decisive facts mid-context by accident does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "position sensitivity eval"
+  pass_condition: "Eval harness scores same questions with key evidence at start/middle/end and reports accuracy by position"
+  limit: "Eval needs enough samples per position for statistical confidence."
 }
 sources: "anthropic-context-engineering"
 sources: "anthropic-prompt-caching"

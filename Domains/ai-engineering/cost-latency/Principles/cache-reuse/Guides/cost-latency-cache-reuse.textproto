@@ -1,34 +1,48 @@
 id: "cost-latency-cache-reuse"
 principle_id: "cache-reuse"
 title: "Cache stable repeated prefixes, keep them unchanged, and verify hit rate and."
-when: "When working on cost latency and the rule 'Cache Reuse' applies. Repeated prompt prefixes use caching when reuse outweighs the write premium."
-when_not: "The scope of 'Cache Reuse' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Multi-turn agent re-sends the same 5,000-token system prompt and tool schema 20 times per session without enabling caching, paying 20x full input price when cached reads cost a fraction."
+when_not: "A prompt prefix is used only once (single one-off request) or prefix is shorter than provider minimum cacheable length, where cache write premium cannot be recovered. Enable prompt caching when stable prefix is reused multiple times within TTL; order prompt stable-first and verify cache-read tokens in usage."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Cache stable repeated prefixes, keep them unchanged, and verify hit rate and savings."
+  instruction: "Estimate reuse count and prefix size: if stable prefix >= provider minimum and expected calls within TTL >=2, enable caching."
   condition: "always"
-  expected: "Observable result after completing 'Cache stable repeated prefixes, keep them unchanged, and verify hit rate and savings'"
+  expected: "Cost comparison shows savings = (full_price - cached_read_price)*prefix_tokens*reuses > write_premium."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: the same prefix may be reprocessed every call."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: the same prefix may be reprocessed every call'"
+  instruction: "Configure cache breakpoints/automatic caching on stable prefix (system, tools, shared docs) and verify prefix bytes identical across calls."
+  condition: "when caching enabled"
+  expected: "Usage shows cache_creation_input_tokens on first call and cache_read_input_tokens on subsequent calls."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Monitor cache hit rate and eviction: adjust TTL/breakpoint placement if hit rate below expected or cache writes repeatedly miss."
+  condition: "ongoing"
+  expected: "Dashboard tracks cache hit ratio and net cost per request before/after caching."
 }
-pitfalls: "Cache reads cost a fraction of input and cut latency, but writes carry a premium."
-pitfalls: "Skipping cache when reuse outweighs the write premium is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_FORMULA
+  label: "Prompt cache break-even calculation"
+  language: "text"
+  body: "Break-even formula: cache pays when write_premium + reads*cached_rate < calls*full_rate.\nWorked example: prefix = 5,000 tokens. Standard input = $3.00 / 1M tokens ($0.015 per call).\nCache write = $3.75 / 1M tokens (1.25x -> $0.01875 once). Cache read = $0.30 / 1M tokens (0.1x -> $0.0015 per call).\nWithout cache for 10 calls: 10 * $0.015 = $0.150.\nWith cache for 10 calls: write $0.01875 + 9 reads * $0.0015 = $0.01875 + $0.0135 = $0.03225 -> 78.5% saving!\nBreak-even calls n: 0.01875 + (n-1)*0.0015 <= n*0.015 -> 0.01875 - 0.0015 <= n*(0.0135) -> 0.01725 / 0.0135 = 1.28 -> pays from call #2 onward.\nOne-shot call (n=1): $0.01875 > $0.015 -> costs 25% MORE than uncached!\nnote: Cache only when reuse count within TTL >1 (and prefix long enough); verify actual provider pricing/multipliers."
+}
+fallbacks {
+  condition: "Prefix shared across tenants and cache privacy is a concern"
+  strategy: "Use provider cache isolation guarantees/tenant-scoped cache keys; never cache cross-tenant user data in shared prefix."
+}
+pitfalls: "Enabling cache on a prompt whose first 200 tokens change every request (timestamp/user name at top), so every call pays cache write premium with zero hits."
+pitfalls: "Assuming cached reads are free and letting prompts balloon because 'it's cached'."
+pitfalls: "Putting dynamic conversation history inside the cached prefix, so every new turn rewrites cache."
+pitfalls: "Over-correction: avoiding caching entirely because of write premium on one-shot batch prompts, even though batch repeats shared system prompt 1,000 times."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that repeated prompt prefixes use caching when reuse outweighs the write premium."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "cache usage metrics check"
+  pass_condition: "Provider usage logs show cache_read_input_tokens > 0 on repeat calls and net cost/request decreased"
+  limit: "Usage metrics may lag or be omitted by some SDK wrappers; verify raw API response."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: skipping cache when reuse outweighs the write premium does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "break-even cost check"
+  pass_condition: "Cost calculation for actual reuse pattern (calls per TTL window, prefix tokens, provider multipliers) shows net saving >=0"
+  limit: "Pricing multipliers change over time; recalculate when provider updates pricing."
 }
 sources: "anthropic-building-effective-agents"
 sources: "anthropic-pricing"

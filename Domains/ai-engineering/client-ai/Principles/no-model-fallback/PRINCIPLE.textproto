@@ -3,24 +3,24 @@ name: "No-Model Fallback"
 law: "Client AI defines a fallback for when the model is missing, downloading, or unsupported."
 why: "Hardware capability, download state, and browser support vary. A feature that assumes a model is present breaks for many users."
 how: "Detect capability first, then degrade gracefully or route to a cloud fallback with user consent."
-scope: "Situations in Client AI that involve no-model fallback."
+scope: "Calling local/browser AI models that may be missing, still downloading, unsupported by browser/GPU, or crash mid-session."
 break_allowed: true
 deliberate_break {
-  condition: "The feature may assume a model is present. Offering no degraded path when unavailable is the defect."
-  justification: "In the stated situation the trade-off for 'No-Model Fallback' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A hard real-time embedded feature with no network path and no non-AI fallback can only disable the feature with explicit user message; no model fallback exists by design."
+  justification: "Offline embedded devices may lack any network path; showing clear 'feature unavailable' state is the only honest behavior."
+  cost_or_risk: "Feature parity differs between devices; docs and UI must state clearly why feature is disabled rather than silently hiding it."
 }
 evidence {
   source_id: "chrome-built-in-ai"
-  relevance: "Source supports principle 'No-Model Fallback' (no-model-fallback) of Client AI: Client AI defines a fallback for when the model is missing, downloading, or unsupported."
+  relevance: "Chrome: Built-in AI (Built-in AI, Chrome for Developers) — supports 'No-Model Fallback': Detect capability first, then degrade gracefully or route to a cloud fallback with user consent."
 }
 evidence {
   source_id: "ollama"
-  relevance: "Source supports principle 'No-Model Fallback' (no-model-fallback) of Client AI: Client AI defines a fallback for when the model is missing, downloading, or unsupported."
+  relevance: "Ollama: Run Large Language Models (ollama/ollama README) — supports 'No-Model Fallback': Detect capability first, then degrade gracefully or route to a cloud fallback with user consent."
 }
 evidence {
   source_id: "web-llm"
-  relevance: "Source supports principle 'No-Model Fallback' (no-model-fallback) of Client AI: Client AI defines a fallback for when the model is missing, downloading, or unsupported."
+  relevance: "WebLLM: High-Performance In-Browser LLM Inference (Overview, WebLLM) — supports 'No-Model Fallback': Detect capability first, then degrade gracefully or route to a cloud fallback with user consent."
 }
 related_guides: "client-ai-availability-contract"
 related_guides: "client-ai-local-fallback"

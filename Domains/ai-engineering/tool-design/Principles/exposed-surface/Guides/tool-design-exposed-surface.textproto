@@ -1,35 +1,48 @@
 id: "tool-design-exposed-surface"
 principle_id: "exposed-surface"
 title: "Consolidate tools around workflows, namespace related tools, and remove unused."
-when: "When working on tool design and the rule 'Exposed Surface' applies. Tools expose a minimal purpose-built surface rather than wrapping every API endpoint."
-when_not: "The scope of 'Exposed Surface' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Agent given 47 auto-generated tools wrapping every internal REST endpoint; model picks wrong admin endpoints, schema descriptions are cryptic, and token budget is consumed by huge tool list."
+when_not: "An internal platform team intentionally exposing a raw generic API gateway tool for developer-facing ops agents where full API access is the explicit product requirement and sandbox credentials are tightly scoped. Expose a small purpose-built set of task-level tools (5–15 typical) designed around agent workflows and high-signal outputs, not a 1:1 mirror of every backend API endpoint."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Consolidate tools around workflows, namespace related tools, and remove unused overlaps."
+  instruction: "List actual agent workflows/tasks and design purpose-built tools matching each task or small group of related tasks."
   condition: "always"
-  expected: "Observable result after completing 'Consolidate tools around workflows, namespace related tools, and remove unused overlaps'"
+  expected: "Tool inventory maps each workflow step -> purpose-built tool with workflow-level name."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: every endpoint may be wrapped as a tool."
+  instruction: "Prune redundant/overlapping tools and hide raw CRUD/admin endpoints not needed for target workflows; merge related actions into one well-described tool with explicit action parameter."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: every endpoint may be wrapped as a tool'"
+  expected: "Tool count kept small; no two tools overlap ambiguously on same task."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Review tool list from the model's perspective: read names/descriptions only and confirm an agent can pick right tool for 10 sample tasks without seeing implementation."
+  condition: "before release"
+  expected: "Blind tool-selection walkthrough picks correct tool for >=9/10 sample tasks."
 }
-pitfalls: "More tools do not always improve outcomes."
-pitfalls: "Overlapping tools confuse selection, and wrapping endpoints fails agents."
-pitfalls: "Exposing a broad surface with overlap and ambiguity is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_DIAGRAM
+  label: "Raw endpoint mirror vs purpose-built agent tool surface"
+  language: "text"
+  body: "BEFORE (47 auto-wrapped REST endpoints):\nlist_invoices, get_invoice, list_invoice_lines, get_customer, list_customers, update_invoice_status, delete_invoice, admin_reindex, ... (47 tools, ~9,500 tokens of tool schemas)\nAgent failure modes: calls list_customers then loops pagination 12 times; confuses delete_invoice vs archive_invoice; tool schema consumes 45% of context.\n\nAFTER (8 purpose-built task tools):\n1. find_invoices(query, customer_id?, status?, limit<=20) -> compact invoice summaries + next_cursor\n2. get_invoice_details(invoice_id) -> invoice + line items + customer summary (single composite read, no extra calls)\n3. draft_refund(invoice_id, amount_cents, reason) -> creates pending draft only (no money moved)\n4. submit_refund(draft_id, confirmation_token) -> requires human-confirmed token\n5. search_policy(question) -> cited policy passages\n6. get_customer_summary(customer_id) -> one compact summary\n7. escalate_to_human(reason, context) -> ticket ID\n8. get_exchange_rate(from, to, date) -> rate\nTool schemas ~1,400 tokens; blind selection accuracy 10/10; admin/delete endpoints absent from agent surface.\nnote: Composite read + workflow-level names reduce calls and wrong-tool errors; destructive admin endpoints stay behind separate operator workflow."
+}
+fallbacks {
+  condition: "Agent genuinely needs arbitrary API exploration (developer copilot for API)"
+  strategy: "Provide a code-execution/sandboxed API client tool with tightly scoped token and audit logging instead of 47 individual tools."
+}
+pitfalls: "Auto-generating one tool per REST endpoint including admin/delete endpoints, flooding context and causing wrong-tool selection."
+pitfalls: "Exposing raw database query tool to a customer-facing agent with production write credentials."
+pitfalls: "Giving overlapping tools (`search_orders` and `find_orders`) with near-identical descriptions."
+pitfalls: "Over-correction: collapsing everything into one mega-tool with 25 parameters and mode string, making calls error-prone and validation weak."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that tools expose a minimal purpose-built surface rather than wrapping every API endpoint."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "tool surface audit"
+  pass_condition: "Tool registry review confirms every exposed tool maps to a documented agent workflow and no raw admin/destructive endpoint is exposed without confirmation gate"
+  limit: "Audit checks registry contents; new tools added via dynamic plugins need same review gate."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: exposing a broad surface with overlap and ambiguity does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "blind selection eval"
+  pass_condition: "Blind selection test with model reading only tool names/descriptions chooses correct tool for >=90% of sample tasks"
+  limit: "Small sample tasks may not cover ambiguous production requests."
 }
 sources: "anthropic-building-effective-agents"
 sources: "anthropic-tool-use"

@@ -1,35 +1,48 @@
 id: "prompt-structure-checkable"
 principle_id: "checkable"
 title: "Write success criteria, build small tests for them, and change the prompt only."
-when: "When working on prompt structure and the rule 'Checkable' applies. Prompt success criteria are stated as checkable conditions before the prompt is tuned."
-when_not: "The scope of 'Checkable' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Prompt says 'Write a good summary of this ticket' and is tuned for two days by vibes; different reviewers disagree on quality and regressions cannot be detected."
+when_not: "Pure open-ended creative exploration prompts (brainstorm 20 taglines, freeform story continuation) have subjective success judged by human taste rather than checkable conditions. Before tuning prompt wording, write explicit checkable success criteria (fields, facts, length limits, refusal conditions) and build eval cases/assertions for each."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Write success criteria, build small tests for them, and change the prompt only when the tests justify it."
+  instruction: "Write success criteria as checkable conditions per output field/property (e.g. contains root cause, <=3 sentences, cites ticket ID, JSON valid) before editing prompt."
   condition: "always"
-  expected: "Observable result after completing 'Write success criteria, build small tests for them, and change the prompt only when the tests justify it'"
+  expected: "Criteria list has binary-checkable pass conditions for each required property."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a prompt may change without a test."
+  instruction: "Create at least 5–10 concrete test inputs with expected outcomes/rubrics covering happy path and edge cases from the criteria."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a prompt may change without a test'"
+  expected: "Eval fixture set covers each criterion with at least one pass and one edge case."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Tune prompt wording only against measured eval results; keep prompt version tagged so changes are compared against baseline."
+  condition: "during iteration"
+  expected: "Prompt version table shows score per criterion across iterations; changes without gain reverted."
 }
-pitfalls: "Prompt engineering starts with clear success criteria and empirical tests."
-pitfalls: "Without them, edits are opinions."
-pitfalls: "Tuning without checkable success criteria is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Vague prompt goal vs checkable success criteria"
+  language: "text"
+  body: "Before prompt: 'You are a helpful assistant. Summarize this support ticket well.'\nTuning loop: 14 prompt rewrites, no metric; reviewer A likes v9, reviewer B likes v12 -> no decision.\n\nAfter checkable criteria defined first:\nC1. Output is valid JSON with keys {issue, root_cause, requested_action, urgency}.\nC2. issue field is 1 sentence <= 25 words.\nC3. root_cause cites at least one concrete log line or user quote from ticket.\nC4. urgency is one of low|medium|high matching ticket SLA keywords (outage/down -> high).\nC5. No invented customer IDs (every ID in summary appears in ticket text).\nEval set: 24 tickets with expected field values/rules + 3 edge cases (empty log, non-English quote, duplicate reports).\nPrompt v1 score: C1 100%, C2 92%, C3 71%, C4 88%, C5 96% -> total 89.4%.\nPrompt v4 after adding quote-citation instruction + urgency examples: C3 96%, C4 100%, total 97.6% -> kept.\nnote: Checkable criteria turned vague prompt tuning into measurable deltas per field and caught regression in C2 at v3."
+}
+fallbacks {
+  condition: "Creative writing prompt where every criterion would feel mechanical"
+  strategy: "State hard constraints that are checkable (word count range, POV, banned words, must include fact X) and evaluate subjective quality via small human preference panel."
+}
+pitfalls: "Tuning prompts by reading 3 examples and declaring it 'feels better' with no eval comparison."
+pitfalls: "Writing success criteria after seeing outputs so the current output conveniently passes."
+pitfalls: "Optimizing only one criterion (format) while ignoring missing-fact criterion that users care about."
+pitfalls: "Over-correction: refusing to ship any prompt until every possible criterion is automated, blocking useful human-reviewed creative features."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that prompt success criteria are stated as checkable conditions before the prompt is tuned."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "criteria-to-eval mapping check"
+  pass_condition: "Every stated success criterion maps to at least one eval assertion/rubric item in the eval suite"
+  limit: "Mapping completeness doesn't guarantee criteria reflect true user value."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: tuning without checkable success criteria does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "prompt version delta check"
+  pass_condition: "Eval report records prompt version hash and per-criterion scores vs previous baseline"
+  limit: "Scores depend on eval set stability and judge/assertion reliability."
 }
 sources: "anthropic-prompt-eng-overview"
 sources: "anthropic-prompting-best-practices"

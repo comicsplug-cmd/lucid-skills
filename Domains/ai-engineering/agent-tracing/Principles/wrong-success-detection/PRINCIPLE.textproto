@@ -3,24 +3,24 @@ name: "Wrong-Success Detection"
 law: "Traces record task outcome so confident but wrong answers can be found."
 why: "A fluent response can be logged as success while the task failed. Explicit outcome fields make wrong-success visible."
 how: "Attach correctness or user-feedback labels to traces and alert on confident failures."
-scope: "Situations in Agent Tracing that involve wrong-success detection."
+scope: "Monitoring agent/LLM task outcomes where requests return HTTP 200 and fluent answers that may still be factually wrong or fail the task."
 break_allowed: true
 deliberate_break {
-  condition: "A confident answer may be logged as success. Not recording task outcome is the defect."
-  justification: "In the stated situation the trade-off for 'Wrong-Success Detection' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Pure open-ended creative writing tasks without verifiable ground truth use human/LLM-judge rubric sampling rather than binary task-outcome flags."
+  justification: "Creative quality has no deterministic pass/fail oracle; rubric-based sampled review with inter-rater calibration is the available outcome signal."
+  cost_or_risk: "Rubric sampling misses low-frequency failures and needs statistically valid sample sizes."
 }
 evidence {
   source_id: "langfuse-docs"
-  relevance: "Source supports principle 'Wrong-Success Detection' (wrong-success-detection) of Agent Tracing: Traces record task outcome so confident but wrong answers can be found."
+  relevance: "Langfuse: Documentation (Overview, Langfuse Docs) — supports 'Wrong-Success Detection': Attach correctness or user-feedback labels to traces and alert on confident failures."
 }
 evidence {
   source_id: "otel-genai-semconv"
-  relevance: "Source supports principle 'Wrong-Success Detection' (wrong-success-detection) of Agent Tracing: Traces record task outcome so confident but wrong answers can be found."
+  relevance: "OpenTelemetry: GenAI Semantic Conventions (OpenTelemetry GenAI Semantic Conventions) — supports 'Wrong-Success Detection': Attach correctness or user-feedback labels to traces and alert on confident failures."
 }
 evidence {
   source_id: "otel-semantic-conventions"
-  relevance: "Source supports principle 'Wrong-Success Detection' (wrong-success-detection) of Agent Tracing: Traces record task outcome so confident but wrong answers can be found."
+  relevance: "OpenTelemetry: Semantic Conventions (Semantic Conventions, OpenTelemetry) — supports 'Wrong-Success Detection': Attach correctness or user-feedback labels to traces and alert on confident failures."
 }
 related_guides: "agent-tracing-latency-attribution"
 related_guides: "agent-tracing-trace-spans"

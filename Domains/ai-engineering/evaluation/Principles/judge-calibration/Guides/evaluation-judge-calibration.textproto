@@ -1,34 +1,48 @@
 id: "evaluation-judge-calibration"
 principle_id: "judge-calibration"
 title: "Sample human labels, measure precision and recall separately, randomize option."
-when: "When working on evaluation and the rule 'Judge Calibration' applies. An LLM judge is calibrated against human labels and checked for position and verbosity bias."
-when_not: "The scope of 'Judge Calibration' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Eval pipeline uses GPT/Claude judge with prompt 'Rate 1-10 how good the answer is'; judge prefers longer verbose answers and the option listed first, drifting +1.5 points vs human labels."
+when_not: "A human expert directly grades a tiny high-stakes audit sample (e.g. 20 safety-critical cases) where judge model capability or domain stakes make automated judging untrustworthy. Calibrate LLM judges against human-labeled examples, randomize option order, control for verbosity/length bias, use explicit rubrics, and track agreement metrics."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Sample human labels, measure precision and recall separately, randomize option order, and compare judges to humans."
+  instruction: "Write explicit rubric criteria with binary or narrow scale anchors; require judge to output per-criterion verdict + short justification before overall score."
   condition: "always"
-  expected: "Observable result after completing 'Sample human labels, measure precision and recall separately, randomize option order, and compare judges to humans'"
+  expected: "Judge prompt contains rubric anchors and structured per-criterion output schema."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a judge may be trusted unseen."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a judge may be trusted unseen'"
+  instruction: "Randomize/swap candidate order for pairwise comparisons and measure position bias; normalize length or include length-bias check."
+  condition: "for pairwise/ranking judges"
+  expected: "Order-swap test shows score change within tolerance; position bias quantified."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Measure judge-human agreement on >=50 human-labeled cases (Cohen's kappa / percent agreement / correlation) and re-check after judge model/prompt changes."
+  condition: "before trusting judge scores as gate"
+  expected: "Agreement report exists; judge prompt/model version pinned in eval report."
 }
-pitfalls: "Strong judges can exceed 80 percent human agreement, but they exhibit position, verbosity, and self-enhancement biases that can invert decisions."
-pitfalls: "Not checking human agreement and bias is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_FORMULA
+  label: "Judge calibration and bias measurement"
+  language: "text"
+  body: "Agreement metrics on human-labeled calibration set (N >= 50 cases):\n- Raw percent agreement = matching verdicts / N. Example: 44/50 = 88%.\n- Cohen's kappa: kappa = (p_o - p_e) / (1 - p_e), where p_o = observed agreement, p_e = chance agreement from marginal rates.\nWorked: p_o = 0.88; human pass rate 0.70, judge pass rate 0.72 -> p_e = 0.70*0.72 + 0.30*0.28 = 0.504 + 0.084 = 0.588; kappa = (0.88 - 0.588)/(1 - 0.588) = 0.292/0.412 = 0.709 (substantial agreement).\nPosition bias test: evaluate 100 pairs as (A,B) and (B,A). If first-position win rate = 61% when identical/randomized (expected ~50%), position bias = +11 pts -> require order-swap averaging.\nVerbosity bias test: compare human labels vs judge on short-correct vs long-partially-correct answers; if judge prefers long-partially-correct >20% of cases, add rubric clause 'do not reward length; penalize unsupported claims'.\nRe-calibrate when judge model changes: kappa drop >0.10 triggers re-prompt/review.\nnote: A judge without measured agreement and bias checks is an opinion generator, not an eval instrument."
+}
+fallbacks {
+  condition: "No budget for 50 human-labeled calibration cases"
+  strategy: "Start with 20–30 stratified cases spanning easy/medium/hard and known failure modes; report uncertainty and avoid high-stakes gating on low-confidence judge."
+}
+pitfalls: "Using single-pass 1–10 'rate quality' judge prompt without rubric anchors or justifications."
+pitfalls: "Ignoring position bias in pairwise judge comparisons (A/B order decides winner)."
+pitfalls: "Changing judge model or judge prompt silently, making eval history non-comparable."
+pitfalls: "Over-correction: trusting human labels as perfect ground truth without checking inter-annotator agreement on rubric interpretation."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that an LLM judge is calibrated against human labels and checked for position and verbosity bias."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "agreement report check"
+  pass_condition: "Calibration report records N, percent agreement, and kappa (or correlation) between judge and human labels for pinned judge version"
+  limit: "Agreement on calibration set may not generalize to new task distributions."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: not checking human agreement and bias does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "bias tests check"
+  pass_condition: "Order-swap position bias and length/verbosity bias measurements present in judge eval report"
+  limit: "Bias tests measure aggregate effects; specific domains may have additional cultural/style biases."
 }
 sources: "anthropic-evals"
 sources: "hamel-husain-evals"

@@ -1,34 +1,48 @@
 id: "retrieval-passage-granularity"
 principle_id: "passage-granularity"
 title: "Chunk by structure to a few hundred tokens, add title and section context to each."
-when: "When working on retrieval and the rule 'Passage Granularity' applies. Passages are a few hundred tokens and carry enough context to stand alone."
-when_not: "The scope of 'Passage Granularity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Chunker splits documents into fixed 128-token windows cutting mid-sentence and mid-table; retrieved chunk says '...the fee is 3% of the' with no subject, so model cannot answer."
+when_not: "Highly structured short records (FAQ entries, product rows, ticket comments) that are already self-contained and under ~300 tokens should be indexed as whole units without artificial splitting. Chunk passages at a few hundred tokens on natural boundaries (headings/sections) with modest overlap and attach document title/section context so each chunk stands alone."
+prerequisites: "Access to the feature prompt, model config, eval set, trace data, or tool schemas under review"
+prerequisites: "Concrete task examples, measured latency/cost figures, or failing traces for the feature"
 steps {
-  instruction: "Chunk by structure to a few hundred tokens, add title and section context to each passage, and test retrieval by question."
+  instruction: "Choose target chunk size (e.g. 200–500 tokens depending on query type) and split on structural boundaries (headings, paragraphs, table rows, list items), not fixed character windows mid-sentence."
   condition: "always"
-  expected: "Observable result after completing 'Chunk by structure to a few hundred tokens, add title and section context to each passage, and test retrieval by question'"
+  expected: "Chunk inspector sample shows chunks ending at sentence/section boundaries, zero mid-sentence cuts."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: whole documents may be embedded as one chunk."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: whole documents may be embedded as one chunk'"
+  instruction: "Add small overlap (e.g. 10–15%) or section-context header (document title + section path) to each chunk so pronouns/abbreviations remain resolvable."
+  condition: "when splitting long sections"
+  expected: "Sample chunks include doc title/section header and preserve boundary sentence overlap."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Evaluate retrieval on answer-containing-chunk recall: adjust size/overlap if recall@k low (chunks too big/diluted) or context incomplete (too small)."
+  condition: "during retrieval eval"
+  expected: "Recall table across chunk-size candidates shows chosen config meets target on eval queries."
 }
-pitfalls: "Chunking a corpus into smaller chunks and adding context before embedding and BM25 cuts failed retrievals substantially."
-pitfalls: "Passages too large or too small are the defect."
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Chunking before and after with standalone context"
+  language: "text"
+  body: "Before (fixed 128-token windows, no overlap/header):\nchunk_17: '...the fee is 3% of the outstanding balance, calculated monthly. Late payments accrue'\nchunk_18: 'interest at 1.5% per month after the 10-day grace period...'\nQuery 'What late fee applies after grace period?' -> retrieves chunk_17 (mentions fee) which lacks the 1.5% answer; chunk_18 missing subject.\n\nAfter (section-boundary chunks ~350 tokens, 40-token overlap, title+section header):\nchunk_17 header: 'Master Loan Agreement > Section 4.2 Late Payment Fees'\nbody: 'Borrower pays a late fee of 3% of the outstanding balance... Late payments accrue interest at 1.5% per month after the 10-day grace period. Partial payments are applied first to accrued fees...'\nQuery retrieves chunk_17 with complete answer + section citation.\nnote: Chunks now align to section boundaries and carry title/section context, so each passage stands alone and answers the question with citation."
+}
+fallbacks {
+  condition: "Single FAQ entry or product record under 300 tokens"
+  strategy: "Index whole record as one chunk with title/question metadata; do not split artificially."
+}
+pitfalls: "Fixed-size character/token slicing that cuts tables, code blocks, and sentences in half."
+pitfalls: "Chunks so large (2,000+ tokens) they contain 5 unrelated topics and dilute embedding similarity."
+pitfalls: "No document title/section metadata on chunks, so pronouns like 'this agreement' have no referent."
+pitfalls: "Over-correction: tiny 50-token chunks with heavy overlap creating 4x index bloat and fragments missing context."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that passages are a few hundred tokens and carry enough context to stand alone."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "boundary cut audit"
+  pass_condition: "Sample of 20 random chunks shows zero chunks starting/ending mid-sentence or mid-table row"
+  limit: "Sampling audit may miss rare bad boundaries in unusual formats (PDFs with columns)."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: passages too large or too small does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "chunk-size and recall eval"
+  pass_condition: "Chunk token histogram within target range; retrieval recall@k on eval queries meets threshold for chosen config"
+  limit: "Recall depends on both chunking and embedding/reranker; isolate variables in eval."
 }
 sources: "anthropic-contextual-retrieval"
 sources: "pinecone-rerankers"

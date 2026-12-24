@@ -3,32 +3,32 @@ name: "Schema Is the Contract"
 law: "The output schema is versioned and validated, and refusals and truncations are handled."
 why: "Structured outputs can fail on refusals or token limits, and schemas cannot express business rules, so validate."
 how: "Version schemas, validate responses, and branch on refusal and length stops."
-scope: "Situations in Structured Output that involve schema is the contract."
+scope: "Evolving an LLM feature's output schema over time and handling model refusals/truncations in production."
 break_allowed: true
 deliberate_break {
-  condition: "A schema may be treated as a suggestion. Not validating or handling refusal and truncation is the defect."
-  justification: "In the stated situation the trade-off for 'Schema Is the Contract' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A throwaway internal script printing model output to terminal for human reading has no downstream consumer; schema versioning can start when output is stored or consumed programmatically."
+  justification: "Terminal-only output is read by a human and discarded, so no compatibility contract exists until another program or table depends on it."
+  cost_or_risk: "Scripts promoted to pipelines or stored tables must add schema versioning before first persistent write."
 }
 evidence {
   source_id: "anthropic-structured-outputs"
-  relevance: "Source supports principle 'Schema Is the Contract' (schema-is-the-contract) of Structured Output: The output schema is versioned and validated, and refusals and truncations are handled."
+  relevance: "Claude Docs: Structured Outputs (Structured outputs, How structured outputs work) — supports 'Schema Is the Contract': Version schemas, validate responses, and branch on refusal and length stops."
 }
 evidence {
   source_id: "guidance"
-  relevance: "Source supports principle 'Schema Is the Contract' (schema-is-the-contract) of Structured Output: The output schema is versioned and validated, and refusals and truncations are handled."
+  relevance: "Guidance: Constrained Generation and Interleaved Control (README, Guidance) — supports 'Schema Is the Contract': Version schemas, validate responses, and branch on refusal and length stops."
 }
 evidence {
   source_id: "json-schema"
-  relevance: "Source supports principle 'Schema Is the Contract' (schema-is-the-contract) of Structured Output: The output schema is versioned and validated, and refusals and truncations are handled."
+  relevance: "JSON Schema (json-schema.org, Why JSON Schema?) — supports 'Schema Is the Contract': Version schemas, validate responses, and branch on refusal and length stops."
 }
 evidence {
   source_id: "openai-structured-outputs"
-  relevance: "Source supports principle 'Schema Is the Contract' (schema-is-the-contract) of Structured Output: The output schema is versioned and validated, and refusals and truncations are handled."
+  relevance: "OpenAI API: Structured Outputs (Structured model outputs, OpenAI API) — supports 'Schema Is the Contract': Version schemas, validate responses, and branch on refusal and length stops."
 }
 evidence {
   source_id: "outlines"
-  relevance: "Source supports principle 'Schema Is the Contract' (schema-is-the-contract) of Structured Output: The output schema is versioned and validated, and refusals and truncations are handled."
+  relevance: "Outlines: Structured Outputs (README, Outlines) — supports 'Schema Is the Contract': Version schemas, validate responses, and branch on refusal and length stops."
 }
 related_guides: "structured-output-constrained-decoding"
 related_guides: "structured-output-json-mode-limits"
