@@ -1,33 +1,56 @@
 id: "plain-language-put-the-subject-first"
 principle_id: "subject-first"
-title: "Put the subject at the start."
-when: "A sentence starts with a long condition or a phrase before the actor."
-when_not: "The scope of 'Subject First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Put the actor or subject first in declarative sentences"
+when: "Sentence opens with `After X, Y`, `In order to Z, A`, `With regard to B, C`, or a 20-word subordinate phrase before the subject."
+when_not: "Imperative procedure steps where verb comes first intentionally — active imperative verbs already place action first for direct commands."
+prerequisites: "Draft text and target reader profile"
+prerequisites: "Domain facts, exact identifiers, or source data for the content"
 steps {
-  instruction: "Find the actor."
+  instruction: "Find the grammatical subject of the main clause and its active verb."
   condition: "always"
-  expected: "Observable result after completing 'Find the actor'"
+  expected: "Subject and main verb are explicitly labeled in the draft."
 }
 steps {
-  instruction: "Move the actor to the start of the sentence."
+  instruction: "Measure how many words appear before the subject; flag any declarative opener longer than 8 words."
   condition: "always"
-  expected: "Observable result after completing 'Move the actor to the start of the sentence'"
+  expected: "Long introductory phrases are counted and flagged."
 }
 steps {
-  instruction: "Move the condition after the actor, or make it a separate sentence."
-  condition: "always"
-  expected: "Observable result after completing 'Move the condition after the actor, or make it a separate sentence'"
+  instruction: "Move subject and main verb to the front of the sentence and place time or reason phrases after the main verb phrase."
+  condition: "declarative sentence"
+  expected: "Subject appears within the first two words of the sentence."
 }
-pitfalls: "After the build completes, the server starts."
-pitfalls: "The reader waits for the actor."
+steps {
+  instruction: "Keep a pre-action condition at the front only when checking it first is required for safety or correctness, phrased in <=10 words."
+  condition: "conditional safety rule"
+  expected: "Condition stays short and precedes the action only when required."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Put the actor or subject first in declarative sentences before/after specimen"
+  language: "text"
+  body: "Before: After the deployment pipeline finishes all integration checks on the staging cluster, the release manager approves the rollout.\nAfter: The release manager approves the rollout after staging integration checks finish.\nnote: Actor 'release manager' moves from word 14 to word 1.\nBefore: To prevent data loss, back up the volume before resizing it.\nAfter: Back up the volume before resizing it to prevent data loss. (Imperative verb first; reason follows command.)\nnote: Direct command keeps imperative verb first without a long preamble."
+}
+fallbacks {
+  condition: "Condition plus action together exceeds 20 words when condition goes first"
+  strategy: "Write condition as its own short sentence or precondition line (`Check: free disk space > 5 GB.`) followed by the imperative command."
+}
+fallbacks {
+  condition: "Exact verbatim quotes, UI strings, or legal wording must remain unchanged"
+  strategy: "Keep verbatim strings inside code or quote blocks untouched and state the plain-language guidance in surrounding text."
+}
+pitfalls: "Moving an action-safety condition behind the action (`Restart the server before checking disk space` ambiguity — never invert required order)."
+pitfalls: "Distinguishing subject-first declaratives from imperative commands: imperatives should start with the verb, not `You`."
+pitfalls: "Starting multiple sentences in a row with `There is` or `It is`: subject-first law means real actor, not dummy `it`."
+pitfalls: "Over-correction: moving `If` conditions to the end of dangerous instructions so readers act before reading conditions."
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "The actor is the first element of the sentence."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "No long condition comes before the actor."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 sources: "wikipedia-plain-english"

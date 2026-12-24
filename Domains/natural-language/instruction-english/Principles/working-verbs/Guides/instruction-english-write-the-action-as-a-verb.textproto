@@ -1,33 +1,56 @@
 id: "instruction-english-write-the-action-as-a-verb"
 principle_id: "working-verbs"
-title: "Write the action as a verb."
-when: "An instruction uses a noun for an action."
-when_not: "The scope of 'Working Verbs' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Express actions with strong verbs, not hidden nouns"
+when: "Text says `perform an installation`, `conduct a review`, `carry out a migration`, `make an adjustment`, or `do a verification`."
+when_not: "Noun names a concrete file or artifact (`run the backup.sh script`, `open the configuration file`) — those are real objects, not hidden verbs."
+prerequisites: "Draft text and target reader profile"
+prerequisites: "Domain facts, exact identifiers, or source data for the content"
 steps {
-  instruction: "Find the noun that hides the action."
+  instruction: "Find phrases matching `perform / conduct / carry out / make / do` plus a noun ending in `-tion`, `-ment`, or `-al`."
   condition: "always"
-  expected: "Observable result after completing 'Find the noun that hides the action'"
+  expected: "Every nominalized action phrase is highlighted."
 }
 steps {
-  instruction: "Write the action as a verb."
+  instruction: "Recover the base action verb (`install`, `review`, `migrate`, `adjust`, `verify`) that matches the meaning."
   condition: "always"
-  expected: "Observable result after completing 'Write the action as a verb'"
+  expected: "Verb names the exact action in plain English."
 }
 steps {
-  instruction: "Put the verb at the start of the instruction."
+  instruction: "Rewrite the sentence starting with the imperative verb and keep only concrete object nouns."
   condition: "always"
-  expected: "Observable result after completing 'Put the verb at the start of the instruction'"
+  expected: "Sentence starts with the action verb and drops the empty shell verb."
 }
-pitfalls: "Perform an installation of the package."
-pitfalls: "The sentence hides the actor and the action."
+steps {
+  instruction: "Read aloud to confirm no meaning, condition, or object was lost during contraction."
+  condition: "always"
+  expected: "Shortened sentence states the same action and object as before."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Express actions with strong verbs, not hidden nouns before/after specimen"
+  language: "text"
+  body: "Before: Perform an installation of the package before conducting a verification of the checksum.\nAfter: Install the package. Verify its checksum.\nnote: Nominalizations 'installation' and 'verification' become verbs 'Install' and 'Verify'.\nBefore: Make a decision about whether to perform a rollback.\nAfter: Decide whether to roll back.\nnote: Removes two shell verbs ('Make', 'perform') and uses plain verb forms."
+}
+fallbacks {
+  condition: "Action has no single common verb in English"
+  strategy: "Use a two-word verb phrase (`set up`, `back up`, `roll back`) which is an approved plain verb phrase."
+}
+fallbacks {
+  condition: "Exact verbatim quotes, UI strings, or legal wording must remain unchanged"
+  strategy: "Keep verbatim strings inside code or quote blocks untouched and state the plain-language guidance in surrounding text."
+}
+pitfalls: "Replacing jargon nouns with bureaucratic verbs (`operationalize`, `action` as verb): still hides plain meaning."
+pitfalls: "Back-forming awkward verbs from proper nouns when an established plain verb exists."
+pitfalls: "Dropping the object after converting to a verb (`Perform execution` -> `Execute` — execute what is missing!)."
+pitfalls: "Over-correction: banning legitimate domain object nouns like `configuration` or `migration` everywhere even in `open migration.sql`."
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "Each instruction starts with a verb."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "No empty noun replaces an action."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 sources: "wikipedia-ste-4"

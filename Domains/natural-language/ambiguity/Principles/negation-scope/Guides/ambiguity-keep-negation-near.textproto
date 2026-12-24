@@ -1,33 +1,56 @@
 id: "ambiguity-keep-negation-near"
 principle_id: "negation-scope"
-title: "Put the negation next to its target."
-when: "A sentence has a negation that can attach to two parts."
-when_not: "The scope of 'Negation Scope' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Place negation beside the words it changes"
+when: "A sentence containing not, no, never, or only could forbid either the action or only part of its object."
+when_not: "The negation sits directly before a single verb with no competing phrase after it; leave clear simple sentences alone."
+prerequisites: "Draft text and target reader profile"
+prerequisites: "Domain facts, exact identifiers, or source data for the content"
 steps {
-  instruction: "Find the negation."
+  instruction: "Read the sentence aloud and list every phrase the word not or no could logically negate."
   condition: "always"
-  expected: "Observable result after completing 'Find the negation'"
+  expected: "You write down two or more candidate targets before editing."
 }
 steps {
-  instruction: "Find the words that the negation changes."
+  instruction: "Identify the exact verb, object, or condition that the writer intends to negate."
   condition: "always"
-  expected: "Observable result after completing 'Find the words that the negation changes'"
+  expected: "One target phrase is named in plain words."
 }
 steps {
-  instruction: "Move the negation next to those words."
+  instruction: "Move not or never immediately before that verb, or place no directly before the noun phrase."
   condition: "always"
-  expected: "Observable result after completing 'Move the negation next to those words'"
+  expected: "Zero words separate the negation marker from its target phrase."
 }
-pitfalls: "The command does not run the test after the build."
-pitfalls: "The reader cannot tell what the negation changes."
+steps {
+  instruction: "Test the edited sentence with a reader or by paraphrasing it two different ways."
+  condition: "always"
+  expected: "Both paraphrases state the same prohibition and neither allows the forbidden action."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Place negation beside the words it changes before/after specimen"
+  language: "text"
+  body: "Before: The agent must not run the script in production without approval (could allow running if approval is absent or forbid only production? Ambiguous attachment).\nAfter: The agent must not run the production script without an approved change ticket.\nnote: Negation moves next to 'run the production script' and the approval requirement stands as a separate condition.\nBefore: Only run the check on Linux or macOS.\nAfter: Run the check only on Linux or macOS.\nnote: Moving 'only' beside the noun phrase removes doubt that only running (not checking) was restricted."
+}
+fallbacks {
+  condition: "Meaning still feels ambiguous after moving negation"
+  strategy: "Split into one affirmative sentence for what is allowed and a second separate sentence for what is forbidden."
+}
+fallbacks {
+  condition: "Exact verbatim quotes, UI strings, or legal wording must remain unchanged"
+  strategy: "Keep verbatim strings inside code or quote blocks untouched and state the plain-language guidance in surrounding text."
+}
+pitfalls: "Stacking double negations (`not disallow`): readers invert twice and miss the rule."
+pitfalls: "Moving `not` to the very front to shorten the sentence: splits negation from its target condition."
+pitfalls: "Dropping `not` by accident while rewording: flips a safety rule from prohibition to permission."
+pitfalls: "Over-correction: breaking every negated clause into two sentences when one tight clause has a single reading."
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "The negation sits next to the words it changes."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "The sentence has one reading."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 sources: "wikipedia-gricean-maxims"

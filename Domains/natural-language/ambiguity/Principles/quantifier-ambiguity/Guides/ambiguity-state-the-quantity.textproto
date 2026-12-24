@@ -1,33 +1,56 @@
 id: "ambiguity-state-the-quantity"
 principle_id: "quantifier-ambiguity"
-title: "State the count or the range."
-when: "A text uses a quantity word with more than one reading."
-when_not: "The scope of 'Quantifier Ambiguity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Replace vague quantity words with counts or ranges"
+when: "Text says `some retries`, `several minutes`, `most requests`, or `a few workers` where an operator or test must act on the number."
+when_not: "Writing informal background narrative where the exact count is irrelevant to any decision and no threshold or test depends on it."
+prerequisites: "Draft text and target reader profile"
+prerequisites: "Domain facts, exact identifiers, or source data for the content"
 steps {
-  instruction: "Find the quantity word."
+  instruction: "Find every vague quantity modifier in the draft and list the decision that depends on it."
   condition: "always"
-  expected: "Observable result after completing 'Find the quantity word'"
+  expected: "Each flagged modifier is tied to a concrete reader action or test."
 }
 steps {
-  instruction: "Write the count or the range that the case needs."
+  instruction: "Replace modifiers in thresholds and requirements with exact integers, closed ranges, or inequality bounds and units."
   condition: "always"
-  expected: "Observable result after completing 'Write the count or the range that the case needs'"
+  expected: "`3 retries` or `between 10 and 30 seconds` replaces `a few` or `soon`."
 }
 steps {
-  instruction: "Replace the quantity word with the count or the range."
-  condition: "always"
-  expected: "Observable result after completing 'Replace the quantity word with the count or the range'"
+  instruction: "Keep percentages paired with their denominator (`of 1,000 sampled requests`) so rates cannot be misread as absolute counts."
+  condition: "when quantity is a proportion or percentage"
+  expected: "Every percentage has a stated sample or population base."
 }
-pitfalls: "Most users see the message."
-pitfalls: "The reader does not know the count or the range."
+steps {
+  instruction: "Label unmeasured estimates explicitly as estimates and name the source or date of measurement."
+  condition: "when exact measurement is not yet available"
+  expected: "Reader sees estimate status alongside the figure instead of implied certainty."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Replace vague quantity words with counts or ranges before/after specimen"
+  language: "text"
+  body: "Before: Retry several times after a short wait.\nAfter: Retry up to 3 times, waiting 2 seconds before each retry.\nnote: Replaces two vague quantities with a maximum count and an exact delay.\nBefore: Most requests finish quickly.\nAfter: 95% of 2,000 sampled requests finished in under 180 ms on 2026-12-20.\nnote: Adds population size, percentile, unit, threshold, and measurement date."
+}
+fallbacks {
+  condition: "Data to supply the exact number does not exist yet"
+  strategy: "State the decision rule that uses the number (`retry until HTTP 200 or circuit breaker opens`) instead of a guessed count."
+}
+fallbacks {
+  condition: "Exact verbatim quotes, UI strings, or legal wording must remain unchanged"
+  strategy: "Keep verbatim strings inside code or quote blocks untouched and state the plain-language guidance in surrounding text."
+}
+pitfalls: "Replacing one vague word with another (`several` -> `a handful`): leaves the ambiguity intact."
+pitfalls: "Inventing a precise number without source data: false precision misleads operators more than an admitted estimate."
+pitfalls: "Using open-ended `up to many` or `over 3 or so`: ranges with fuzzy endpoints still fail testability."
+pitfalls: "Over-correction: forcing exact counts into literary narrative where numbers interrupt flow without adding meaning."
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "Each quantity has one reading."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "The count or the range is written in the text."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 sources: "wikipedia-gricean-maxims-2"

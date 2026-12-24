@@ -1,32 +1,38 @@
 id: "natural-language"
 title: "Natural Language"
-description: "Natural language craft: write clear sentences, name the actor, remove ambiguity, and structure documents for lookup. MANDATORY: consult before you write instructions, documentation, prompts, or user-facing text. Trigger immediately for: ambiguous sentence, passive voice, plain language, readability, instruction, wording, editing, documentation text. DO NOT trigger for: programming language rules (programming), API contracts (backend), visual design (ui)."
+description: "Clear English sentence and document craft: remove pronoun, negation, and quantity ambiguity, write active-voice plain language, keep instructions to one action and 20 words or fewer, and structure documents for lookup. Use when writing or editing instructions, procedures, runbooks, documentation, user-facing text, or prompts. DO NOT trigger for Rust language rules (rust), screen layout and visual hierarchy (ui), or universal layout/form craft (design)."
 theme: "writing"
-status: DOMAIN_STATUS_DRAFT
-precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
-workflow: "Name the default answer. Name its opposite. Then move to the third answer that comes from a fact of this case. Break a law only on purpose, with a reason from this case. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
-primary_medium: MEDIUM_PROCEDURE
+status: DOMAIN_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user explicit task specification > user standing project rules > domain principle laws > stylistic defaults"
+workflow: "1. State the reader and the task or lookup they perform. 2. Outline searchable headings with one idea each before drafting paragraphs. 3. Write declarative sentences actor-first in active voice with plain words, and imperative steps starting with a working verb at 20 words or fewer. 4. Scope negations and quantities explicitly and edit to the length budget without dropping warnings or facts."
+primary_medium: MEDIUM_TEXT
 triggers: "ambiguous sentence"
 triggers: "passive voice"
+triggers: "pronoun ambiguity"
+triggers: "vague quantifier"
 triggers: "plain language"
-triggers: "readability"
-triggers: "instruction"
-triggers: "wording"
-triggers: "editing"
-triggers: "documentation text"
+triggers: "plain English"
+triggers: "short sentences"
+triggers: "instruction word count"
+triggers: "one instruction per sentence"
+triggers: "active voice"
+triggers: "active actor"
+triggers: "searchable headings"
+triggers: "document outline"
+triggers: "length budget"
+triggers: "working verbs"
+triggers: "nominalization"
+triggers: "ASD-STE100"
 exclusions {
-  topic: "programming language rules"
-  redirect_domain: "programming"
+  topic: "Rust compiler and borrow rules"
+  redirect_domain: "rust"
 }
 exclusions {
-  topic: "API contracts"
-  redirect_domain: "backend"
-}
-exclusions {
-  topic: "visual design"
+  topic: "screen component visual hierarchy"
   redirect_domain: "ui"
 }
 related_domains: "backend"
 related_domains: "programming"
 related_domains: "ui"
+related_domains: "technical-documentation"
 schema_version: "6"

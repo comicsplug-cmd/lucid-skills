@@ -1,33 +1,56 @@
 id: "ambiguity-name-the-noun-not-the-pronoun"
 principle_id: "pronoun-ambiguity"
-title: "Replace an unclear pronoun with its noun."
-when: "A pronoun can point to two nouns in the same text."
-when_not: "The scope of 'Pronoun Ambiguity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Replace ambiguous pronouns with the exact noun"
+when: "Two or more nouns of matching number and kind sit near an `it`, `they`, `this`, or `which` in the same or adjacent sentence."
+when_not: "A single clearly distinct actor was named in the sentence and no intervening noun competes for the same action."
+prerequisites: "Draft text and target reader profile"
+prerequisites: "Domain facts, exact identifiers, or source data for the content"
 steps {
-  instruction: "Find the pronoun."
+  instruction: "Circle every pronoun and list each noun phrase from the sentence and the previous sentence that could replace it."
   condition: "always"
-  expected: "Observable result after completing 'Find the pronoun'"
+  expected: "You see explicitly when two or more nouns fit the slot."
 }
 steps {
-  instruction: "List the nouns that the pronoun can point to."
+  instruction: "Choose the specific noun that performs or receives the action and write its name instead of the pronoun."
   condition: "always"
-  expected: "Observable result after completing 'List the nouns that the pronoun can point to'"
+  expected: "The pronoun disappears and a concrete noun occupies its position."
 }
 steps {
-  instruction: "Write the correct noun in place of the pronoun."
+  instruction: "Repeat the noun consistently with the exact term used elsewhere rather than inventing a synonym for variety."
   condition: "always"
-  expected: "Observable result after completing 'Write the correct noun in place of the pronoun'"
+  expected: "One object maps to one term across the paragraph."
 }
-pitfalls: "The server sends the file to the client. It logs the result."
-pitfalls: "The reader cannot tell what the pronoun points to."
+steps {
+  instruction: "Re-read the paragraph with an added decoy noun to confirm only one antecedent still makes sense."
+  condition: "always"
+  expected: "Only one noun can logically precede the verb after substitution."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Replace ambiguous pronouns with the exact noun before/after specimen"
+  language: "text"
+  body: "Before: Copy config.toml to the server and restart it.\nAfter: Copy config.toml to the server and restart the server.\nnote: Repeating 'server' removes doubt about whether config.toml or the server restarts.\nBefore: The client sends requests to the proxy, which rejects it.\nAfter: The client sends requests to the proxy, and the proxy rejects requests without a token.\nnote: Naming both actor and rejected object eliminates double pronoun ambiguity."
+}
+fallbacks {
+  condition: "Sentence grows clumsy with three repeated full nouns"
+  strategy: "Split into two short sentences, each naming one actor once and its direct object."
+}
+fallbacks {
+  condition: "Exact verbatim quotes, UI strings, or legal wording must remain unchanged"
+  strategy: "Keep verbatim strings inside code or quote blocks untouched and state the plain-language guidance in surrounding text."
+}
+pitfalls: "Replacing `it` with a synonym (`the machine` for `server`) so readers think a third object appeared."
+pitfalls: "Using `this` alone at the start of a sentence (`This causes errors`) without naming what `this` refers to."
+pitfalls: "Repeating a ten-word full noun phrase three times in one sentence — shorten after first definition (`the queue`, not pronoun `it` next to two queues)."
+pitfalls: "Over-correction: eliminating all pronouns even inside single-clause descriptions with one indisputable subject."
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "Each pronoun has one possible noun."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "A reader can point to the noun of each pronoun."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 sources: "wikipedia-plain-english"

@@ -3,16 +3,16 @@ name: "Plain Term"
 law: "Use the plain word for the thing."
 why: "A rare word or a euphemism makes the reader guess the meaning."
 how: "Find the rare word. Replace it with the plain word. Keep a technical term only when it names a real object."
-scope: "Situations in Plain Language that involve plain term."
+scope: "User-facing text, instructions, and cross-team documents read by non-specialists or mixed-expertise audiences."
 break_allowed: true
 deliberate_break {
   condition: "Keep a technical term when the reader is a specialist and the term is the exact name. Define the term on first use."
-  justification: "In the stated situation the trade-off for 'Plain Term' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  justification: "Replacing `mutex` with `thing that stops two threads running together` breaks precision for engineers who know the exact term."
+  cost_or_risk: "Specialist terms still exclude novices unless you give a short inline definition or plain gloss on first use."
 }
 evidence {
   source_id: "wikipedia-plain-english"
-  relevance: "Source supports principle 'Plain Term' (plain-term) of Plain Language: Use the plain word for the thing."
+  relevance: "Wikipedia's Plain English article defines plain language as writing intended to be easy to understand regardless of the reader's familiarity with the topic, directly supporting plain-word choice."
 }
 related_guides: "ambiguity-name-the-noun-not-the-pronoun"
 related_guides: "document-structure-use-searchable-headings"

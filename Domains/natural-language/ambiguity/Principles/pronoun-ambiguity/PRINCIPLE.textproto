@@ -3,16 +3,16 @@ name: "Pronoun Ambiguity"
 law: "Replace a pronoun with the noun when the noun is not clear."
 why: "A pronoun with two possible nouns gives the reader two meanings."
 how: "Find the pronoun. Name the noun that it points to. Write the noun again when two nouns are near."
-scope: "Situations in Ambiguity that involve pronoun ambiguity."
+scope: "Technical prose, instructions, and status messages where `it`, `this`, `that`, `they`, or `which` could refer to two nearby nouns."
 break_allowed: true
 deliberate_break {
   condition: "Keep the pronoun when only one noun can fit the meaning and the noun is in the same sentence."
-  justification: "In the stated situation the trade-off for 'Pronoun Ambiguity' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  justification: "Repeating an obvious noun after every verb makes short instructions clunky without adding clarity when antecedents are unique."
+  cost_or_risk: "If a new noun is edited into the sentence later, the kept pronoun can silently acquire a second candidate referent."
 }
 evidence {
   source_id: "wikipedia-plain-english"
-  relevance: "Source supports principle 'Pronoun Ambiguity' (pronoun-ambiguity) of Ambiguity: Replace a pronoun with the noun when the noun is not clear."
+  relevance: "Plain English guidance emphasizes clear meaning for readers regardless of background; repeating an unambiguous noun removes guesswork about pronoun referents."
 }
 related_guides: "document-structure-use-searchable-headings"
 related_guides: "plain-language-put-the-subject-first"

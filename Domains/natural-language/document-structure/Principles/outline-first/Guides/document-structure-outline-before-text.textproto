@@ -1,33 +1,56 @@
 id: "document-structure-outline-before-text"
 principle_id: "outline-first"
-title: "Write the headings before the body."
-when: "You write a document with more than one section."
-when_not: "The scope of 'Outline First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Draft the heading outline before writing prose"
+when: "Starting a new guide, runbook, specification, or multi-part explanation from a blank page."
+when_not: "Answering a single factual question in 3 sentences or updating one existing bullet in place."
+prerequisites: "Draft text and target reader profile"
+prerequisites: "Domain facts, exact identifiers, or source data for the content"
 steps {
-  instruction: "Write each heading."
+  instruction: "List all section headings as a flat or nested skeleton with zero body sentences."
   condition: "always"
-  expected: "Observable result after completing 'Write each heading'"
+  expected: "Outline contains only headings and bullet topic labels."
 }
 steps {
-  instruction: "Put one idea under each heading."
+  instruction: "Write one line under each heading stating the single idea or task that section delivers."
   condition: "always"
-  expected: "Observable result after completing 'Put one idea under each heading'"
+  expected: "Each heading maps to exactly one stated purpose."
 }
 steps {
-  instruction: "Write the body text for each heading."
+  instruction: "Check for duplicate topics, missing prerequisites, and wrong ordering by reading headings alone."
   condition: "always"
-  expected: "Observable result after completing 'Write the body text for each heading'"
+  expected: "Reordering headings reveals logical sequence before prose is invested."
 }
-pitfalls: "The document has one long section with no heading."
-pitfalls: "Two headings cover the same idea."
+steps {
+  instruction: "Fill in body paragraphs under approved headings and remove any paragraph that serves no heading's purpose."
+  condition: "after outline review"
+  expected: "Final document follows the outline order and every section serves one idea."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Draft the heading outline before writing prose before/after specimen"
+  language: "text"
+  body: "Before: Draft opens with background history of databases, wanders into credentials, mentions restore briefly mid-paragraph, and never explains backup verification.\nAfter outline: 1. Create a database backup / 2. Verify the backup file / 3. Restore to staging / 4. Troubleshoot failed restores.\nnote: One task per heading, sequence matches operator order, verification gets its own step."
+}
+fallbacks {
+  condition: "Topic knowledge is incomplete so exact steps are unknown"
+  strategy: "Mark uncertain sections with `[TODO: verify]` placeholders in the outline only — never leave them in published text — and resolve before drafting."
+}
+fallbacks {
+  condition: "Exact verbatim quotes, UI strings, or legal wording must remain unchanged"
+  strategy: "Keep verbatim strings inside code or quote blocks untouched and state the plain-language guidance in surrounding text."
+}
+pitfalls: "Writing full paragraphs inside the outline and calling it an outline: repeats the same unfocused prose twice."
+pitfalls: "Putting two unrelated tasks in one heading (`Install and configure backup`) so sections split unpredictably later."
+pitfalls: "Sticking to a broken outline after discovery instead of revising headings first."
+pitfalls: "Over-correction: imposing three-level outlines on short emails or two-step procedures."
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "Each heading covers one idea."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "The headings appear before the body text."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 sources: "wikipedia-ste"

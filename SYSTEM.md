@@ -11,10 +11,10 @@ gates, deterministic per-domain `skill.pb` compiler, v5→v6 migration), and L3
 `SKILL.md` rendering, domain-first installer, fetching updater with atomic
 rollback, pure-Rust `check`, pack-delivery installers and CI) are merged. Legacy
 v5 modules and `route`/`find`/`brief` commands are removed.
-`Domains/` is flat v6 (`DOMAIN.textproto` per domain; 1 `active` domain — `rust`,
-renamed from the Rust-only `programming-languages` per section 8.4 — and 58 `draft`
-domains per L4.4 until domains pass L3/L4 and record `Evals/` suites; local source
-HTML lives in `Assets/` with pinned `sha256`).
+`Domains/` is flat v6 (`DOMAIN.textproto` per domain; 2 `active` domains —
+`natural-language` and `rust` (renamed from the Rust-only `programming-languages`
+per section 8.4) — and 57 `draft` domains per L4.4 until domains pass L3/L4 and
+record `Evals/` suites; local source HTML lives in `Assets/` with pinned `sha256`).
 
 ## 1. Model
 
@@ -523,11 +523,11 @@ Layers merge and push in this strict order. Never push a layer that breaks
    install, optional gateway router and single updater, real fetching `update`
    with atomic swap and rollback, L3 content substance lints, L4 golden routing
    harness, pure-Rust `check` subcommands, updated installers and CI. Push.
-5. **L4 Foundation content**: author `natural-language`, `design`,
-   `system-design`, `programming` standalone via mastery pipeline with real
-   evidence and golden routing sets; pass L1–L4. `programming-languages` taxonomy
-   is resolved (renamed to `rust` and promoted to `active` ahead of the L4 content
-   batch). Push per completed domain or small batch.
+5. **L4 Foundation content**: author `natural-language` (Done — active L1–L4),
+   `design`, `system-design`, `programming` standalone via mastery pipeline with
+   real evidence and golden routing sets; pass L1–L4. `programming-languages`
+   taxonomy is resolved (renamed to `rust` and promoted to `active` ahead of the
+   L4 content batch). Push per completed domain or small batch.
 6. **L5 Archetype pilots**: complete standalone `system-design`, `ai-engineering`,
    and one non-code domain (`art-history` or `ceramics`) to full L3/L4 standards
    with medium-native artifacts, real sources, zero placeholder stubs. Run

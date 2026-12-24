@@ -1,33 +1,56 @@
 id: "instruction-english-cut-at-twenty-words"
 principle_id: "short-sentence"
-title: "Cut instructions at 20 words."
-when: "An instruction has more than 20 words."
-when_not: "The scope of 'Short Sentence' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Cut instruction sentences to 20 words or fewer"
+when: "An instruction runs past 20 words, contains nested clauses, or packs background explanation inside a command."
+when_not: "A short 8-word sentence that omits critical conditions — never cut required conditions or warnings just to shorten word count."
+prerequisites: "Draft text and target reader profile"
+prerequisites: "Domain facts, exact identifiers, or source data for the content"
 steps {
-  instruction: "Count the words in the instruction."
+  instruction: "Count words in each sentence and flag every instruction with 21 or more words."
   condition: "always"
-  expected: "Observable result after completing 'Count the words in the instruction'"
+  expected: "Exact word count per flagged sentence is written down."
 }
 steps {
-  instruction: "Find the second idea in the sentence."
-  condition: "always"
-  expected: "Observable result after completing 'Find the second idea in the sentence'"
+  instruction: "Separate background reason or warning from the command by moving the reason into a short preceding note."
+  condition: "when sentence mixes reason and command"
+  expected: "Command sentence drops below 20 words and reason stays intact."
 }
 steps {
-  instruction: "Cut the sentence into two sentences."
-  condition: "always"
-  expected: "Observable result after completing 'Cut the sentence into two sentences'"
+  instruction: "Split compound clauses at conjunctions into two short sentences, supplying explicit noun subjects."
+  condition: "when sentence has two clauses"
+  expected: "Each resulting instruction stands alone and stays within 20 words."
 }
-pitfalls: "One sentence holds the action and the reason."
-pitfalls: "The reader loses the first step before the second step starts."
+steps {
+  instruction: "Re-count words in every instruction to confirm none exceeds 20 and no required condition was lost."
+  condition: "always"
+  expected: "All instruction word counts are <=20 with conditions preserved."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Cut instruction sentences to 20 words or fewer before/after specimen"
+  language: "text"
+  body: "Before: In the event that you encounter a failure when running the migration script because of a locked table, you should stop the worker service and retry the command. (32 words)\nAfter: If the migration fails on a locked table, stop the worker service. Run the migration command again. (11 + 5 words)\nnote: Splits condition plus two actions into three short imperative/condition lines under 20 words each."
+}
+fallbacks {
+  condition: "One command with many required flags exceeds 20 words"
+  strategy: "Put the literal command in a code block line (not prose word count) and precede it with a 12-word instruction explaining what the command runs."
+}
+fallbacks {
+  condition: "Exact verbatim quotes, UI strings, or legal wording must remain unchanged"
+  strategy: "Keep verbatim strings inside code or quote blocks untouched and state the plain-language guidance in surrounding text."
+}
+pitfalls: "Deleting articles (`the`, `a`) and verbs to hit 20 words: produces broken telegraphic prose."
+pitfalls: "Using abbreviations the reader must decode (`inst cfg bkup`) to save three words: readability worsens."
+pitfalls: "Counting hyphenated compounds inconsistently between tools — count whitespace-delimited tokens consistently and check visually."
+pitfalls: "Over-correction: cutting descriptive context entirely so instructions lose necessary rationale."
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "Each instruction has 20 words or fewer."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "Each instruction holds one idea."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 sources: "wikipedia-ste-3"

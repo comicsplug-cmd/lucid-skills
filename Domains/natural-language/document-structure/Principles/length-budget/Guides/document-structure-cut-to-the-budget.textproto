@@ -1,33 +1,56 @@
 id: "document-structure-cut-to-the-budget"
 principle_id: "length-budget"
-title: "Cut the text to the length budget."
-when: "A text is longer than the agreed limit."
-when_not: "The scope of 'Length Budget' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Set a length budget before cutting text"
+when: "A draft exceeds its target word count or section limit and needs editing without losing required facts."
+when_not: "Writing a first discovery draft before requirements are stable — set budgets during editing, not before thinking."
+prerequisites: "Draft text and target reader profile"
+prerequisites: "Domain facts, exact identifiers, or source data for the content"
 steps {
-  instruction: "Set the limit in words or sentences."
+  instruction: "Write the numeric budget at the top of the draft before deleting a single sentence."
   condition: "always"
-  expected: "Observable result after completing 'Set the limit in words or sentences'"
+  expected: "Target number is explicit, e.g. `Budget: 150 words`."
 }
 steps {
-  instruction: "Remove the repeated text first."
+  instruction: "Delete duplicated explanations, filler openers, and adjectives before touching facts or steps."
   condition: "always"
-  expected: "Observable result after completing 'Remove the repeated text first'"
+  expected: "First pass removes repeated ideas and meta-commentary only."
 }
 steps {
-  instruction: "Keep each fact and each step."
-  condition: "always"
-  expected: "Observable result after completing 'Keep each fact and each step'"
+  instruction: "Compress remaining long clauses by applying plain words and active verbs rather than dropping clauses."
+  condition: "still over budget after deduplication"
+  expected: "Word count drops while checklist items remain present."
 }
-pitfalls: "The editor cuts a step to meet the limit."
-pitfalls: "The same fact appears in three sections."
+steps {
+  instruction: "Verify every item on the mandatory checklist against the final text and report final word count."
+  condition: "always"
+  expected: "Final word count is at or below budget and 100% of mandatory items are present."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Set a length budget before cutting text before/after specimen"
+  language: "text"
+  body: "Before: 118 words — It is very important to note that before you begin the process of upgrading the service, you must first make sure that a full backup of the database has been completed. After the backup is finished and verified, stop the service... (repeats backup rule twice and omits health check to save words elsewhere).\nAfter: 52 words — Before upgrading, complete a full database backup and verify it opens. Stop the service with `systemctl stop app`. Run `app migrate --to v2`. Start the service and confirm `/health` returns 200.\nnote: Removed preamble and repetition; added the previously omitted health check."
+}
+fallbacks {
+  condition: "Mandatory facts exceed the hard budget by >20%"
+  strategy: "Split into a short quick-start section within budget plus a linked reference section with full details."
+}
+fallbacks {
+  condition: "Exact verbatim quotes, UI strings, or legal wording must remain unchanged"
+  strategy: "Keep verbatim strings inside code or quote blocks untouched and state the plain-language guidance in surrounding text."
+}
+pitfalls: "Cutting words off the end of the document so final steps disappear: readers fail at the last step."
+pitfalls: "Removing `must` or condition qualifiers to save two words: weakens mandatory safety constraints."
+pitfalls: "Deleting context that makes a pronoun clear (`it` now ambiguous after cutting its noun)."
+pitfalls: "Over-correction: chopping prose into cryptic keyword fragments with omitted verbs and articles to hit word counts."
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "The text meets the limit."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "No step and no fact is missing."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 sources: "wikipedia-ste"

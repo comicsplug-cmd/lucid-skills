@@ -1,33 +1,56 @@
 id: "document-structure-use-searchable-headings"
 principle_id: "lookup-path"
-title: "Use a heading that the reader can search."
-when: "A section has a vague or a clever heading."
-when_not: "The scope of 'Lookup Path' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Write headings readers can search for directly"
+when: "A heading says `Details`, `Notes`, `Next Steps`, or a metaphorical phrase that omits the actual topic keywords."
+when_not: "Single-paragraph answer or short message where a heading adds noise above a four-line reply."
+prerequisites: "Draft text and target reader profile"
+prerequisites: "Domain facts, exact identifiers, or source data for the content"
 steps {
-  instruction: "Name the task of the section."
+  instruction: "Write the exact words a reader types when looking for this section, such as `rollback` or `connection refused`."
   condition: "always"
-  expected: "Observable result after completing 'Name the task of the section'"
+  expected: "You have a concrete query phrase per heading."
 }
 steps {
-  instruction: "Write the word that a reader will search for."
+  instruction: "Replace clever, vague, or purely decorative headings with concise task or error phrases containing that query term."
   condition: "always"
-  expected: "Observable result after completing 'Write the word that a reader will search for'"
+  expected: "Every heading states its subject in plain nouns or verbs."
 }
 steps {
-  instruction: "Use that word in the heading and in the text."
+  instruction: "Reuse the exact same key term in the first sentence under the heading and in cross-references."
   condition: "always"
-  expected: "Observable result after completing 'Use that word in the heading and in the text'"
+  expected: "Search for the heading's main noun finds both heading and body."
 }
-pitfalls: "A heading says Next steps but the section covers rollback."
-pitfalls: "The heading uses a different word from the text."
+steps {
+  instruction: "Check that no two sibling headings share the same label or overlap in topic."
+  condition: "always"
+  expected: "Sibling headings are distinct and mutually exclusive by topic."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Write headings readers can search for directly before/after specimen"
+  language: "text"
+  body: "Before: Next Steps (section actually explains how to roll back a failed deploy)\nAfter: Roll back a failed deployment\nnote: Uses the exact verb 'roll back' the operator searches during an incident.\nBefore: Things to Know\nAfter: Port conflicts and how to change port 8080\nnote: Replaces vague label with concrete error condition and port number."
+}
+fallbacks {
+  condition: "Section covers two distinct reader tasks"
+  strategy: "Split into two sections, each with its own task-specific searchable heading."
+}
+fallbacks {
+  condition: "Exact verbatim quotes, UI strings, or legal wording must remain unchanged"
+  strategy: "Keep verbatim strings inside code or quote blocks untouched and state the plain-language guidance in surrounding text."
+}
+pitfalls: "Putting keywords in hidden metadata only — visible headings still hide the topic from scanners."
+pitfalls: "Using full sentence headings longer than 12 words that wrap and lose scan contrast."
+pitfalls: "Mixing terminology in headings (`terminate`, `kill`, `stop`) for the same command so readers miss matches."
+pitfalls: "Over-correction: repeating the exact document title in every subheading (redundant keyword stuffing)."
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "Each heading holds the word that a reader will search."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "The heading and the text use the same term."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 sources: "wikipedia-plain-english"

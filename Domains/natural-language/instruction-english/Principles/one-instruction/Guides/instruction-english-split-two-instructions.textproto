@@ -1,33 +1,56 @@
 id: "instruction-english-split-two-instructions"
 principle_id: "one-instruction"
-title: "Split a sentence with two instructions."
-when: "A sentence tells the reader to do two actions."
-when_not: "The scope of 'One Instruction' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Put one instruction in each sentence"
+when: "A step sentence contains `and then`, two imperative verbs joined by `and`, or a hidden second action inside a subordinate clause."
+when_not: "Descriptive explanation explaining why a step exists — one instruction law applies to procedure steps, while descriptions follow the 25-word sentence limit."
+prerequisites: "Draft text and target reader profile"
+prerequisites: "Domain facts, exact identifiers, or source data for the content"
 steps {
-  instruction: "Find the first action."
+  instruction: "Underline every verb phrase in each step sentence and count distinct actions the reader performs."
   condition: "always"
-  expected: "Observable result after completing 'Find the first action'"
+  expected: "Each step with more than one action is flagged."
 }
 steps {
-  instruction: "Find the second action."
+  instruction: "Split multi-action sentences into separate numbered steps in exact execution order."
   condition: "always"
-  expected: "Observable result after completing 'Find the second action'"
+  expected: "Number of numbered steps equals number of distinct sequential actions."
 }
 steps {
-  instruction: "Write each action as its own sentence."
-  condition: "always"
-  expected: "Observable result after completing 'Write each action as its own sentence'"
+  instruction: "Move conditions (for example `if the port is busy`) into their own clause or step before the action that uses them."
+  condition: "when a condition governs the action"
+  expected: "Condition precedes action and never gets hidden after `and then`."
 }
-pitfalls: "Save the file and then run the test."
-pitfalls: "The reader must split the sentence before the work starts."
+steps {
+  instruction: "Re-read as an operator: verify no step requires holding or remembering an earlier unfinished action inside a later step."
+  condition: "always"
+  expected: "Each numbered step can be executed and checked to completion on its own."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Put one instruction in each sentence before/after specimen"
+  language: "text"
+  body: "Before: Save the config and restart the service, then check the logs to make sure there are no errors.\nAfter:\n1. Save the config file.\n2. Restart the service.\n3. Check the logs for error entries.\nnote: Three actions become three separate numbered instructions in execution order.\nBefore: Hold the reset button and turn the dial clockwise until it clicks.\nAfter: Hold the reset button while turning the dial clockwise until it clicks. (Parallel single physical operation explicitly marked with 'while'.)"
+}
+fallbacks {
+  condition: "Step has one action plus an essential immediate check of that action's result"
+  strategy: "Keep the action as the imperative step and put the expected result in a `Expected:` label directly below it."
+}
+fallbacks {
+  condition: "Exact verbatim quotes, UI strings, or legal wording must remain unchanged"
+  strategy: "Keep verbatim strings inside code or quote blocks untouched and state the plain-language guidance in surrounding text."
+}
+pitfalls: "Hiding a second action after a semicolon or colon (`Open the panel: disconnect the battery`): still two instructions in one line."
+pitfalls: "Putting verification inside the same step after `then` so failures are discovered two steps late."
+pitfalls: "Over-splitting one continuous verb phrase with direct object (`Open and close` genuinely two steps; `Copy and paste into X` check if atomic)."
+pitfalls: "Over-correction: splitting tool plus object into separate steps (`Pick up the screwdriver.` `Tighten the screw.`) creating artificial micro-steps."
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "Each sentence has one instruction."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 verify {
-  method: "observation"
+  method: "domain law check"
   pass_condition: "Each step has its own number."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  limit: "Checks stated wording rule on reviewed sentences; does not verify domain facts or causal accuracy."
 }
 sources: "wikipedia-ste-2"
