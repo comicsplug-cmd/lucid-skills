@@ -1,35 +1,53 @@
 id: "debugging-state-as-evidence"
 principle_id: "state-as-evidence"
 title: "Inspect frames and variables at the failure before changing any code."
-when: "When working on debugging and the rule 'State as Evidence' applies. State at the failure is evidence. Beliefs about state are not."
-when_not: "The scope of 'State as Evidence' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Developer says 'the cache must contain the user by now' and spends an hour changing code; debugger shows cache lookup key had trailing space and returned None every time."
+when_not: "Pure static analysis or type-checker errors that point directly to a compile-time contradiction with zero runtime execution involved. Stop reasoning from memory; print/dump or breakpoint the exact variable values, types, and call arguments at failure point, then read them."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Inspect frames and variables at the failure before changing any code."
+  instruction: "List the assumptions currently held about variable values, ordering, and types at the failure point."
   condition: "always"
-  expected: "Observable result after completing 'Inspect frames and variables at the failure before changing any code'"
+  expected: "At least 2 explicit assumptions written (e.g. 'cache contains key', 'list non-empty')."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a production incident with no debugger may rely on captured traces and logs."
+  instruction: "Capture actual runtime state at failure via conditional breakpoint/watch expression, structured log, or state dump (variable repr + type + length/keys)."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a production incident with no debugger may rely on captured traces and logs'"
+  expected: "Recorded state includes exact values with types for each listed assumption."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Compare captured state against each assumption and mark which are false; identify first false assumption."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "One or more assumptions proven false with concrete value evidence."
 }
-pitfalls: "The wrong value is somewhere specific."
-pitfalls: "Inspection finds it, reasoning about it does not."
-pitfalls: "Guessing state without inspecting any evidence is the defect."
+steps {
+  instruction: "Follow the false value backward to its producer and add permanent assertion or log at boundary if useful."
+  condition: "always"
+  expected: "Next debugging step targets the producer of the false value, not a guess."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Capturing runtime state as evidence in Python"
+  language: "python"
+  body: "from dataclasses import dataclass\n\n@dataclass\nclass Order:\n    order_id: str\n    items: list[dict]\n\ndef debug_state(order: Order, discount_pct: float) -> str:\n    evidence = {\n        'order_id_repr': repr(order.order_id),\n        'item_count': len(order.items),\n        'first_item_keys': sorted(order.items[0].keys()) if order.items else [],\n        'discount_pct': discount_pct,\n    }\n    return str(evidence)\n\ndef run() -> None:\n    o = Order(order_id='ORD-42 ', items=[{'sku': 'A1', 'price_cents': 1200}])\n    ev = debug_state(o, 10.0)\n    assert \"ORD-42 \" in ev  # trailing space exposed inside repr value\n    assert \"'first_item_keys': ['price_cents', 'sku']\" in ev\n    assert 'item_count' in ev and 'discount_pct' in ev\n\nif __name__ == '__main__':\n    run()\n    print('state evidence capture verified')"
+}
+fallbacks {
+  condition: "Failure occurs only in a debugger-hostile environment (embedded device, GPU kernel)"
+  strategy: "Use ring-buffer/telemetry snapshots with variable values and timestamps written to persistent log, or reproduce in simulator."
+}
+pitfalls: "Saying 'it should work' and rewriting code based on mental simulation without inspecting runtime values."
+pitfalls: "Logging only 'error occurred' without variable values, IDs, or types at the failure point."
+pitfalls: "Printing huge 100MB object dumps without filtering to the 3 fields relevant to the assumption."
+pitfalls: "Over-correction: attaching debugger to every trivial typo instead of using compiler/linter feedback first."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that state at the failure is evidence. Beliefs about state are not."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "assumption evidence log"
+  pass_condition: "Debugging notes record listed assumptions plus captured actual values proving which were false"
+  limit: "Notes quality depends on what variables were inspected; hidden state may be missed."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: guessing state without inspecting any evidence does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "structured log field check"
+  pass_condition: "Failure logs include relevant identifier, value repr, and type for failing request"
+  limit: "Structured logs can leak PII if raw payloads logged; redact sensitive fields."
 }
 sources: "cs50-debugging"
 sources: "python-pdb"

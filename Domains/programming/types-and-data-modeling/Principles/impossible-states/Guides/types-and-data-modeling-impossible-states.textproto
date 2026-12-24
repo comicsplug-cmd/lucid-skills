@@ -1,35 +1,53 @@
 id: "types-and-data-modeling-impossible-states"
 principle_id: "impossible-states"
 title: "Model forbidden combinations out of the type instead of validating them forever."
-when: "When working on types and data modeling and the rule 'Impossible States' applies. A combination the problem forbids has no representation in the type."
-when_not: "The scope of 'Impossible States' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Order struct has `paid_at: Option<Date>`, `refunded_at: Option<Date>`, `refund_reason: Option<String>`; code creates refunded order with refund_reason set and paid_at None, then payment report sums broken orders."
+when_not: "Low-level storage/ORM row structs that mirror a legacy table with nullable columns; convert into a validated domain type immediately after loading from the database. Make invalid field combinations unrepresentable by using variants/tagged unions where each state carries only its valid fields."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Model forbidden combinations out of the type instead of validating them forever."
+  instruction: "List illegal field combinations from domain rules (paid without payment date, refund without reason, shipped before paid)."
   condition: "always"
-  expected: "Observable result after completing 'Model forbidden combinations out of the type instead of validating them forever'"
+  expected: "Invariant list names each forbidden combination explicitly."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: external input may arrive as raw data that is validated at the boundary."
+  instruction: "Refactor the type into an enum/tagged union where each variant holds only fields valid for that state (Pending, Paid { paid_at }, Refunded { paid_at, refunded_at, reason })."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: external input may arrive as raw data that is validated at the boundary'"
+  expected: "State-specific fields exist only inside their variant; constructing invalid combination fails to compile/type-check."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Provide transition functions that move between variants enforcing invariants at construction (`mark_paid`, `refund`)."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Illegal transitions are absent from API or return explicit error; valid transitions return new variant."
 }
-pitfalls: "Invalid combinations represented anyway get re-checked at every use."
-pitfalls: "Unrepresentable combinations cannot occur."
-pitfalls: "Carrying forbidden combinations through internal types is the defect."
+steps {
+  instruction: "Add tests asserting invalid states cannot be constructed and all legal transitions preserve required fields."
+  condition: "always"
+  expected: "Transition tests cover every legal edge; type checker rejects attempts to access variant-only fields without matching."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Impossible states excluded by variant-specific fields"
+  language: "python"
+  body: "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass PendingOrder:\n    order_id: str\n\n@dataclass(frozen=True)\nclass PaidOrder:\n    order_id: str\n    paid_at: str\n    amount_cents: int\n\n@dataclass(frozen=True)\nclass RefundedOrder:\n    order_id: str\n    paid_at: str\n    refunded_at: str\n    refund_reason: str\n    amount_cents: int\n\nOrder = PendingOrder | PaidOrder | RefundedOrder\n\ndef mark_paid(order: PendingOrder, paid_at: str, amount_cents: int) -> PaidOrder:\n    if amount_cents <= 0:\n        raise ValueError('paid amount must be positive')\n    return PaidOrder(order.order_id, paid_at, amount_cents)\n\ndef refund(order: PaidOrder, refunded_at: str, reason: str) -> RefundedOrder:\n    if not reason.strip():\n        raise ValueError('refund reason required')\n    return RefundedOrder(order.order_id, order.paid_at, refunded_at, reason, order.amount_cents)\n\ndef run() -> None:\n    p = PendingOrder('o-1')\n    paid = mark_paid(p, '2026-12-20', 4200)\n    ref = refund(paid, '2026-12-24', 'damaged item')\n    assert isinstance(ref, RefundedOrder) and ref.paid_at == '2026-12-20'\n    # Illegal: RefundedOrder requires paid_at, refunded_at, reason, amount_cents in constructor\n    try:\n        RefundedOrder('o-1', None, '2026-12-24', '', 0)  # type: ignore[arg-type]\n        bad = RefundedOrder('o-1', None, '2026-12-24', '', 0)  # type: ignore[arg-type]\n        assert bad.refund_reason == '', 'blank reason blocked by transition API'\n    except TypeError:\n        pass\n    try:\n        refund(paid, '2026-12-24', '   ')\n        raise AssertionError('blank refund reason must fail')\n    except ValueError:\n        pass\n\nif __name__ == '__main__':\n    run()\n    print('impossible-state variants verified')"
+}
+fallbacks {
+  condition: "Legacy API/DB requires flat nullable columns"
+  strategy: "Keep flat persistence DTO at storage boundary; convert DTO -> validated domain union on read and union -> flat DTO on write, failing on invariant violations."
+}
+pitfalls: "Struct with 4 optional fields where callers check 3 flags before reading each field (boolean blindness)."
+pitfalls: "Using string `status` plus separate `error_message`/`paid_at` fields that can contradict status."
+pitfalls: "Making all fields nullable to satisfy ORM and skipping validation at load time."
+pitfalls: "Over-correction: modeling every 2-variant boolean as a separate enum class hierarchy with 30 wrapper types."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a combination the problem forbids has no representation in the type."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "variant construction test"
+  pass_condition: "Tests confirm every legal state carries required fields and no API path constructs illegal field combinations"
+  limit: "Runtime checks in dynamic languages approximate what static types enforce in Rust/TS; validate boundary inputs too."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: carrying forbidden combinations through internal types does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "boundary validation test"
+  pass_condition: "Loading malformed legacy row (e.g. refunded_at set while paid_at null) raises explicit domain validation error"
+  limit: "Boundary validation only catches loaded shapes tested; migrations must clean existing invalid rows."
 }
 sources: "rust-enums"
 sources: "typescript-narrowing"

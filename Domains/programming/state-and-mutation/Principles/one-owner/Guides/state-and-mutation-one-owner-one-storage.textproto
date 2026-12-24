@@ -1,32 +1,29 @@
 id: "state-and-mutation-one-owner-one-storage"
 principle_id: "one-owner"
 title: "Give each piece of state one owner and store each fact once."
-when: "Two parts of a program update the same value. The same fact is stored in several places. State is nested behind long access paths."
-when_not: "The scope of 'One Owner' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Current user object stored in both `AuthStore.current_user` and `HeaderWidget.user`; logout clears one copy and the header keeps showing stale user."
+when_not: "Read-only configuration or immutable constants shared by all modules need no single mutable owner because nobody mutates them. Give each piece of mutable state exactly one owner; everyone else reads via props/parameters/queries or receives derived values."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Name the single owner of every mutable value and transfer ownership explicitly."
+  instruction: "List every piece of mutable state and all locations that write to it."
   condition: "always"
-  expected: "Observable result after completing 'Name the single owner of every mutable value and transfer ownership explicitly'"
+  expected: "State ownership table maps state field -> single writer/owner."
 }
 steps {
-  instruction: "Store each fact once and derive every other view at read time."
+  instruction: "Choose one owner (store/module/service/component) and move all writes into owner methods."
   condition: "always"
-  expected: "Observable result after completing 'Store each fact once and derive every other view at read time'"
+  expected: "Only owner module writes the field; other modules call owner methods or dispatch actions."
 }
 steps {
-  instruction: "Flatten state whose nesting carries no meaning."
+  instruction: "Pass read-only snapshots or derived values from owner to consumers instead of sharing mutable references."
   condition: "always"
-  expected: "Observable result after completing 'Flatten state whose nesting carries no meaning'"
+  expected: "Consumers receive immutable values or selectors; attempting mutation fails or has no effect."
 }
 steps {
-  instruction: "When a second owner appears, copy or transfer. Never share the write."
+  instruction: "Add a test/assertion where two consumers read state, owner updates it, and both consumers observe consistent new value."
   condition: "always"
-  expected: "Observable result after completing 'When a second owner appears, copy or transfer. Never share the write'"
-}
-steps {
-  instruction: "If sharing is unavoidable, guard it with one synchronisation rule."
-  condition: "always"
-  expected: "Observable result after completing 'If sharing is unavoidable, guard it with one synchronisation rule'"
+  expected: "Consistency test passes after update with no duplicate write path."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,29 +31,23 @@ artifacts {
   language: "python"
   body: "from dataclasses import dataclass, field\n\n@dataclass\nclass Cart:\n    prices: list[int] = field(default_factory=list)\n\n    @property\n    def total(self) -> int:\n        return sum(self.prices)   # derived, never stored twice\n\n    def add(self, price: int) -> None:\n        self.prices.append(price)\n\ncart = Cart()\ncart.add(12)\ncart.add(8)\nprint(cart.total)"
 }
-pitfalls: "Two owners writing → the value is whichever write landed last."
-pitfalls: "The same fact stored twice → copies diverge after the first missed update."
-pitfalls: "Deep pointless nesting → every update journeys through empty containers."
-pitfalls: "Shared writes without a rule → state bugs wait for a schedule."
+fallbacks {
+  condition: "Legacy code has two mutable copies across separate services during migration"
+  strategy: "Make one copy authoritative and turn the other into a read-only projection updated by explicit events; remove local writes immediately."
+}
+pitfalls: "Storing same user/session/cart state in multiple stores and syncing with effects — drift and flicker bugs follow."
+pitfalls: "Passing a mutable object reference to children who mutate fields directly instead of calling owner actions."
+pitfalls: "Global mutable singleton holding request-specific state across concurrent requests (data leak between users!)."
+pitfalls: "Over-correction: lifting all ephemeral local input focus state into a global store, creating boilerplate and re-render storms."
 verify {
-  method: "observation"
-  pass_condition: "Every mutable value has one named owner."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "single-writer search check"
+  pass_condition: "Search for assignments/mutations of each shared state field finds exactly one owner module"
+  limit: "Static search misses indirect mutations via passed references or dynamic dispatch."
 }
 verify {
-  method: "observation"
-  pass_condition: "Derived values are computed from the stored fact, not kept in sync."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Nesting only mirrors real structure in the problem."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "No value has two unguarded writers."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "consistency update test"
+  pass_condition: "Test updates state via owner and asserts every consumer/selector observes the same updated value"
+  limit: "Tests cover modeled consumers; hidden caches may still hold stale copies."
 }
 sources: "react-state-structure"
 sources: "rust-ownership"

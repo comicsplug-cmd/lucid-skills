@@ -1,34 +1,52 @@
 id: "refactoring-small-transformations"
 principle_id: "small-transformations"
 title: "One transformation at a time, verified before the next."
-when: "When working on refactoring and the rule 'Small Transformations' applies. Each transformation is small enough that being wrong stays cheap."
-when_not: "The scope of 'Small Transformations' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Developer spends two days rewriting a 900-line module in one giant commit; subtle bug in one branch is impossible to locate among 2,000 changed lines."
+when_not: "A tiny self-contained module (under ~50 lines) with full tests and one clear responsibility can be replaced in one coherent step rather than ten micro-edits. Apply named small refactorings one at a time, running tests between steps, so each wrong step is cheap to spot and revert."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "One transformation at a time, verified before the next."
+  instruction: "Choose one named mechanical transformation for this step (e.g. 'extract function `validate_order`' or 'rename `x` to `order`')."
   condition: "always"
-  expected: "Observable result after completing 'One transformation at a time, verified before the next'"
+  expected: "Step has one clear verb and target scope of <50 lines changed."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a generated mechanical rewrite may land all at once when each step is trivially reversible."
+  instruction: "Apply transformation without mixing formatting changes or logic edits unrelated to the named step."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a generated mechanical rewrite may land all at once when each step is trivially reversible'"
+  expected: "Diff matches the single named transformation."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Run tests (and type check/linter) immediately; if failing, revert step and redo smaller."
+  condition: "after every step"
+  expected: "Test result green before starting next transformation."
 }
-pitfalls: "Large restructurings fail in large ways."
-pitfalls: "A failed small step is undone in seconds and teaches where the misunderstanding was."
-pitfalls: "An unverified large restructuring is the defect."
+steps {
+  instruction: "Commit green step with the transformation name in message; repeat from list of planned steps."
+  condition: "after green step"
+  expected: "Commit history reads like recipe of small named steps."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Big-bang rewrite vs small named transformation steps"
+  language: "text"
+  body: "Before (one 2-day 2,000-line commit, 14 hidden behavior regressions impossible to locate):\ncommit a1b2c3: 'rewrite order processing module' (2,043 insertions, 1,890 deletions, tests failing 11)\n\nAfter (same module, 6 small named green commits):\n1. extract function `validate_order_lines` (tests green)\n2. inline temporary `flag` variable (tests green)\n3. rename `x` to `order` (tests green)\n4. move `round_money` helper to `money.py` (tests green)\n5. replace conditional with lookup table `SHIPPING_RATES` (tests green)\n6. extract `OrderProcessor` class from two functions (tests green)\nEach step touches <=120 lines; when step 5 introduced a typo in one rate, git bisect/test failure pointed to commit 5 within 1 minute.\nnote: Same end structure, but every wrong step stayed cheap to spot and revert independently."
+}
+fallbacks {
+  condition: "Tooling IDE automated refactor (rename/extract) unavailable or unsafe for dynamic references"
+  strategy: "Search all string/dynamic references and add a focused test that would catch missed rename sites before applying manual edit."
+}
+pitfalls: "Combining rename + extract function + reformat + bug fix in one commit."
+pitfalls: "Doing 15 transformations without running tests until the end — debugging where it broke becomes archaeology."
+pitfalls: "Making a 'small' transformation that silently changes evaluation order or exception timing."
+pitfalls: "Over-correction: splitting one obvious 5-line local variable rename into multiple commits and test runs when tooling guarantees safety."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that each transformation is small enough that being wrong stays cheap."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "commit granularity check"
+  pass_condition: "Each refactor commit changes <=1 named transformation and keeps tests green"
+  limit: "Small commits still can contain subtle semantic drift if tests weak."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: an unverified large restructuring does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "revertability drill"
+  pass_condition: "Reverting the last refactor commit cleanly restores prior green state with zero conflicts"
+  limit: "Revert clean only if no dependent commits landed on top."
 }
 sources: "fowler-refactoring"

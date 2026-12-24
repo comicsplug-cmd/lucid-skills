@@ -3,20 +3,20 @@ name: "Repairable as Values"
 law: "A failure the caller can repair returns as a value to that caller."
 why: "Stopping over a repairable failure trades a local repair for an outage. Returning it puts the decision with the caller."
 how: "Return failure as a value where the caller holds the repair. Stop where nobody does."
-scope: "Situations in Failure Handling that involve repairable as values."
+scope: "Designing functions where callers can recover from expected failures (bad input, missing record, conflict, timeout)."
 break_allowed: true
 deliberate_break {
-  condition: "An unrepairable failure may stop the program. Forcing a repairable one into a crash is the defect."
-  justification: "In the stated situation the trade-off for 'Repairable as Values' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Unrecoverable programmer bugs or corrupted invariants where continuing would leave inconsistent state and no caller repair exists."
+  justification: "A broken internal invariant (e.g. impossible state in a state machine) signals a bug in code; failing fast with panic/error abort stops corrupt data writes."
+  cost_or_risk: "Panicking terminates current thread/process; library code should reserve it for true invariant violations and document that contract."
 }
 evidence {
   source_id: "python-exceptions"
-  relevance: "Source supports principle 'Repairable as Values' (repairable-as-values) of Failure Handling: A failure the caller can repair returns as a value to that caller."
+  relevance: "Python Tutorial: Errors and Exceptions (Handling Exceptions, Python 3 Tutorial) — supports 'Repairable as Values': Return failure as a value where the caller holds the repair. Stop where nobody does."
 }
 evidence {
   source_id: "rust-result"
-  relevance: "Source supports principle 'Repairable as Values' (repairable-as-values) of Failure Handling: A failure the caller can repair returns as a value to that caller."
+  relevance: "The Rust Book: Recoverable Errors with Result (Recoverable Errors with Result, The Rust Book) — supports 'Repairable as Values': Return failure as a value where the caller holds the repair. Stop where nobody does."
 }
 related_guides: "failure-handling-cleanup-guaranteed"
 related_guides: "failure-handling-nothing-swallowed"

@@ -1,39 +1,53 @@
 id: "failure-handling-specific-handling"
 principle_id: "specific-handling"
 title: "Catch the specific exception."
-when: "When working on failure handling and the rule 'Specific Handling' applies. Handled exceptions name the exact failure they absorb."
-when_not: "The scope of 'Specific Handling' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Code catches `Exception` around a 3-step block where step 1 raises ValueError on invalid input and step 3 raises TimeoutError on network; handler treats timeout as invalid input and skips retry."
+when_not: "A deliberate top-level boundary handler (CLI main, HTTP middleware, background job supervisor) catches broad errors once to log, report, and isolate the failing request. Catch only the exact error types the handler knows how to handle; let unknown errors propagate to a boundary that logs full context and reports failure."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Catch the specific exception."
+  instruction: "List exact error classes/codes each operation in the try block can raise for expected failure modes."
   condition: "always"
-  expected: "Observable result after completing 'Catch the specific exception'"
+  expected: "Operation -> expected error class table written from docs/tests."
 }
 steps {
-  instruction: "Let unexpected failures propagate."
+  instruction: "Add one catch clause per specific error class you can actually recover from, handling each with appropriate action."
   condition: "always"
-  expected: "Observable result after completing 'Let unexpected failures propagate'"
+  expected: "Each catch clause names a specific class and performs distinct recovery or reporting."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a cleanup boundary may catch broad errors only to release resources and re-raise."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a cleanup boundary may catch broad errors only to release resources and re-raise'"
+  instruction: "Let unexpected errors propagate (or wrap with `raise NewError from exc`) instead of catching them in inner logic."
+  condition: "for unknown/unexpected errors"
+  expected: "Unhandled errors bubble to top-level boundary with full traceback intact."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "At service/CLI top-level boundary, install one broad handler that logs structured error + trace, returns failure response/exit code, and isolates request."
+  condition: "at outer boundary only"
+  expected: "Top-level handler is the only broad catch; it records full error and returns non-success."
 }
-pitfalls: "A handler wide enough for every exception absorbs failures nobody intended to handle, and they vanish without a trace."
-pitfalls: "Silently absorbing every error is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Specific exception handling vs broad catch"
+  language: "python"
+  body: "def parse_retry_count(raw: str) -> int:\n    try:\n        value = int(raw.strip())\n    except ValueError as exc:\n        raise ValueError(f'retry count must be integer, got {raw!r}') from exc\n    if not 0 <= value <= 10:\n        raise ValueError(f'retry count {value} outside 0..10')\n    return value\n\ndef safe_divide(total: int, parts: int) -> float | None:\n    try:\n        return total / parts\n    except ZeroDivisionError:\n        return None\n\ndef run() -> None:\n    assert parse_retry_count(' 3 ') == 3\n    for bad in ('abc', '11', '-1'):\n        try:\n            parse_retry_count(bad)\n            raise AssertionError('should fail')\n        except ValueError:\n            pass\n    assert safe_divide(10, 2) == 5.0\n    assert safe_divide(10, 0) is None\n\nif __name__ == '__main__':\n    run()\n    print('specific handling verified')"
+}
+fallbacks {
+  condition: "Third-party library raises generic error class for multiple causes"
+  strategy: "Inspect library error code/attribute inside single catch and re-raise or branch on specific cause; wrap into domain error variants."
+}
+pitfalls: "Catching `Exception` around a whole function and returning default value — hides unrelated KeyError/TypeError bugs."
+pitfalls: "Catching `TimeoutError` and `ValueError` in same block when only ValueError is repairable by user input."
+pitfalls: "Retrying on `PermissionError` or `InvalidInput` — deterministic errors that will never succeed on retry."
+pitfalls: "Over-correction: creating an exception class per line of code so callers need 20 catch blocks."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that handled exceptions name the exact failure they absorb."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "catch-specificity review"
+  pass_condition: "Every inner catch names a specific exception class; broad catches appear only at top-level boundaries with logging"
+  limit: "Review checks code style; runtime exception wrapping by frameworks may change concrete classes."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: silently absorbing every error does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "fault-injection per error class"
+  pass_condition: "Tests raise each specific error class and verify matching handler runs while unrelated error propagates"
+  limit: "Tests cover known error classes only; external library changes can add new subclasses."
 }
 sources: "python-exceptions"
 sources: "rust-result"

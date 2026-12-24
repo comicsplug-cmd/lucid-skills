@@ -1,35 +1,53 @@
 id: "debugging-smallest-case"
 principle_id: "smallest-case"
 title: "Remove inputs and lines one at a time, keeping the failure after each removal."
-when: "When working on debugging and the rule 'Smallest Case' applies. The failing case shrinks until removing any part makes it pass."
-when_not: "The scope of 'Smallest Case' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Import of 10,000-row CSV crashes; developer debugs full file for hours instead of binary-searching down to the 3-row subset that reproduces the crash."
+when_not: "Failure requires full system interaction such as race between two concurrent requests where minimal schedule must be forced with synchronization hooks rather than shrinking data alone. Systematically delete or simplify inputs (delta debugging: halve, remove elements, simplify values) while failure persists until minimal case remains."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Remove inputs and lines one at a time, keeping the failure after each removal."
+  instruction: "Confirm current large failing input reproduces reliably; save it as baseline."
   condition: "always"
-  expected: "Observable result after completing 'Remove inputs and lines one at a time, keeping the failure after each removal'"
+  expected: "Baseline failure recorded with command and error output."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a race or integration failure may need its full environment to reproduce."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a race or integration failure may need its full environment to reproduce'"
+  instruction: "Remove half the input elements (or half the steps/config) and rerun; keep reduced version if failure still occurs, otherwise keep removed half and try other half."
+  condition: "repeatedly (binary shrink)"
+  expected: "Input size shrinks rapidly while failure persists each step."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Simplify remaining values (replace long strings/numbers with short equivalents) one at a time while preserving failure."
+  condition: "when element count is small"
+  expected: "Each remaining value is minimal or marked essential to failure."
 }
-pitfalls: "Every element left in the case is a suspect the investigator carries."
-pitfalls: "The smallest case has the fewest suspects."
-pitfalls: "Shrinking away the trigger and losing the failure is the defect."
+steps {
+  instruction: "Turn minimal failing case into a named regression test and verify removing any single remaining element makes it pass."
+  condition: "when shrink complete"
+  expected: "Test fails only with full minimal case; removing any element makes test pass."
+}
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Delta-debugging a large failing CSV to minimal case"
+  language: "text"
+  body: "Before: import fails on 10,000-row CSV `orders_big.csv` with ValueError at row 8,412 (after 3 hours of manual reading).\nAfter delta-debug shrink log:\n- Step 1: keep rows 5,001..10,000 (5,000 rows) -> still fails at row 3,412.\n- Step 2: binary search 12 rounds -> isolate 4-row window that fails.\n- Step 3: simplify values: long note strings -> 'x', prices -> 1 -> still fails.\nMinimal failing case (3 rows, 2 columns):\n  id,amount\n  1,10\n  2, 12.50\n  3,20\nRoot cause exposed immediately: amount column mixes integer '10' and decimal ' 12.50' with leading space, parser expects integer cents.\nRegression test: test_import_mixed_decimal_amount_fails_and_reports_row() with 3-row fixture; removing row 2 or making it integer makes test pass.\nnote: Shrink reduced input 10,000 rows -> 3 rows in 12 automated steps, exposing the mixed-type cause directly."
+}
+fallbacks {
+  condition: "Failing input contains sensitive personal data"
+  strategy: "Shrink using structural positions first and replace values with synthetic equivalents preserving the failing type/format property."
+}
+pitfalls: "Shrinking by guessing likely suspicious lines only — misses interactions between two distant rows."
+pitfalls: "Deleting elements without checking failure still occurs, then debugging a non-reproducing input."
+pitfalls: "Keeping huge minimal test fixtures in repo slowing CI instead of shrinking to 3 lines."
+pitfalls: "Over-correction: shrinking an error message string or stack trace instead of the actual triggering input data."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that the failing case shrinks until removing any part makes it pass."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "minimality check"
+  pass_condition: "Removing any single remaining element/step from reproduction makes the test pass"
+  limit: "Minimality is relative to the test assertion; a different unasserted bug may remain."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: shrinking away the trigger and losing the failure does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "fixture size check"
+  pass_condition: "Committed regression fixture is small enough to read inline in the test file (or compact documented rows)"
+  limit: "Small size doesn't guarantee failure captures full root cause."
 }
 sources: "cs50-debugging"
 sources: "python-pdb"

@@ -3,16 +3,16 @@ name: "Cheaper Next Change"
 law: "A refactoring pays when the next change gets cheaper to make."
 why: "Tidiness nobody builds on is cost without return. The return arrives as the following change that no longer fights the structure."
 how: "Refactor toward the change you can see coming, not toward tidiness in general."
-scope: "Situations in Refactoring that involve cheaper next change."
+scope: "Prioritizing refactoring work among many messy areas so engineering time targets the next real product changes."
 break_allowed: true
 deliberate_break {
-  condition: "A cleanup may be worth doing for its own readability. Refactoring toward imagined future needs with no next change is the defect."
-  justification: "In the stated situation the trade-off for 'Cheaper Next Change' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Refactoring for pure aesthetic preference (renaming private locals, reformatting untouched code) while upcoming roadmap features do not touch that module."
+  justification: "Aesthetic cleanup in cold code yields no change-cost reduction and delays valuable features."
+  cost_or_risk: "Drive-by cleanup in actively modified files during feature work is fine as small scoped improvement."
 }
 evidence {
   source_id: "fowler-refactoring"
-  relevance: "Source supports principle 'Cheaper Next Change' (cheaper-next-change) of Refactoring: A refactoring pays when the next change gets cheaper to make."
+  relevance: "Martin Fowler: Refactoring (Definition, refactoring.com) — supports 'Cheaper Next Change': Refactor toward the change you can see coming, not toward tidiness in general."
 }
 related_guides: "refactoring-behaviour-preserved"
 related_guides: "refactoring-refactor-in-small-preserving-steps"

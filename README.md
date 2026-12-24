@@ -23,20 +23,22 @@ We build and push in strict dependency order defined in `SYSTEM.md` section 9:
 | L1 | `lucid.proto` v6 + pure-Rust codegen, generated model/wire/textproto, SHA-256 | Done |
 | L2 | Canonical store loader, L1/L2 gates, per-domain `skill.pb` compiler, v5→v6 migration | Done |
 | L3 | Binary-only runtime CLI, L3/L4 gates, domain-first installer, real updater | Done |
-| L4 | Standalone foundation domains (`natural-language`, `design`, `system-design` Done; `programming` next) | In progress |
-| L5 | Archetype pilots (`system-design`, `ai-engineering`, non-code pilot) | Pending |
+| L4 | Standalone foundation domains (`natural-language`, `design`, `system-design`, `programming`) + `programming-languages` -> `rust` taxonomy | Done |
+| L5 | Archetype pilots (`ai-engineering`, non-code pilot; `system-design` already active L1–L4) | Pending (next) |
 | L6 | Remaining domain waves and per-domain binary release packs | Pending |
 
 ### Corpus status after L3
 
-`Domains/` is the flat v6 canonical store with **4 `active` domains (`design`,
-`natural-language`, `rust`, and `system-design`) and 55 `draft` domains**.
-`programming-languages` (Rust-only) was renamed back to `rust` per `SYSTEM.md`
-8.4 and upgraded to active L1–L4 with verified citations and tested Rust code
-artifacts. `natural-language`, `design`, and `system-design` are active L1–L4
-with live-verified sources, substantive artifacts (specimens, HTML/CSS, 20
-executed Python/architecture artifacts), 100% Top-5 golden routing on their
-golden sets, and paired deterministic task evals.
+`Domains/` is the flat v6 canonical store with **5 `active` domains (`design`,
+`natural-language`, `programming`, `rust`, and `system-design`) and 54 `draft`
+domains**. L4 foundation content is complete: `programming-languages` (Rust-only)
+was renamed back to `rust` per `SYSTEM.md` 8.4; `natural-language`, `design`,
+`system-design`, `programming`, and `rust` are active L1–L4 with live-verified
+sources, substantive artifacts (specimens, HTML/CSS, 26 executed Python artifacts
+in `programming`, 20 in `system-design`, tested Rust snippets in `rust`), 100%
+Top-5 golden routing on their golden sets, and paired deterministic task evals.
+Next is L5 archetype pilots (`ai-engineering`, non-code pilot; `system-design`
+is already active).
 Under L4.4, remaining migrated domains stay `draft` until the L4–L6 authoring
 waves bring them through L3/L4 with substantive artifacts and `Evals/` records. Legacy
 v5 modules, commands (`route`/`find`/`brief`), and the `~/.local/share/lucid/Domains`

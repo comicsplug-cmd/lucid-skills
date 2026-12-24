@@ -1,32 +1,29 @@
 id: "failure-handling-handle-specific-failures-and-clean-up"
 principle_id: "repairable-as-values"
 title: "Handle the exact failure, return repairable ones, and always clean up."
-when: "Writing a try/except or error return. A caller needs to decide what to do after failure. A resource must be released on success and failure."
-when_not: "The scope of 'Repairable as Values' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Library function calls `sys.exit(1)` or raises generic RuntimeError on invalid user input, forcing every caller to crash or string-match error text."
+when_not: "Unrecoverable programmer bugs or corrupted invariants where continuing would leave inconsistent state and no caller repair exists. Return typed result values (Result, Either, discriminated result object, or explicit error return) for expected failures; reserve exceptions/panics for bugs."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Name the exact failure the handler absorbs. Let unexpected ones propagate."
+  instruction: "Classify each failure site: caller-recoverable (input, missing data, conflict, network timeout) versus invariant bug."
   condition: "always"
-  expected: "Observable result after completing 'Name the exact failure the handler absorbs. Let unexpected ones propagate'"
+  expected: "Each failure site tagged recoverable or bug with rationale."
 }
 steps {
-  instruction: "Return a failure as a value when the caller holds the repair decision."
-  condition: "always"
-  expected: "Observable result after completing 'Return a failure as a value when the caller holds the repair decision'"
+  instruction: "For recoverable failures, return a typed result value carrying a specific error variant (enum/error class) callers can branch on."
+  condition: "when caller can repair or report"
+  expected: "Function signature advertises result/error type; callers switch on specific variants."
 }
 steps {
-  instruction: "Stop the work where nobody downstream can repair the failure."
-  condition: "always"
-  expected: "Observable result after completing 'Stop the work where nobody downstream can repair the failure'"
+  instruction: "Propagate failures upward with explicit context until a layer that can recover (retry, default, prompt, skip) handles them."
+  condition: "when current layer cannot repair"
+  expected: "No layer drops error silently; top-level boundary reports failure clearly."
 }
 steps {
-  instruction: "Log with context and re-raise instead of swallowing."
-  condition: "always"
-  expected: "Observable result after completing 'Log with context and re-raise instead of swallowing'"
-}
-steps {
-  instruction: "Release resources in a finally-style construct on every path."
-  condition: "always"
-  expected: "Observable result after completing 'Release resources in a finally-style construct on every path'"
+  instruction: "Reserve exceptions/panics for broken invariants; document them in function contract and add assertions at internal boundaries."
+  condition: "invariant violation only"
+  expected: "Invariant checks state exact condition; recoverable errors never use panic."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,29 +31,23 @@ artifacts {
   language: "python"
   body: "def load_config(path: str) -> dict[str, str] | None:\n    try:\n        with open(path, encoding=\"utf-8\") as f:\n            return dict(line.strip().split(\"=\", 1) for line in f if \"=\" in line)\n    except FileNotFoundError:\n        return None          # caller can supply a default\n\ndef write_report(path: str, lines: list[str]) -> None:\n    handle = open(path, \"w\", encoding=\"utf-8\")\n    try:\n        handle.write(\"\\n\".join(lines))\n    finally:\n        handle.close()       # runs on success and failure\n\nprint(load_config(\"missing.txt\"))"
 }
-pitfalls: "An empty except block → the caller believes the operation succeeded."
-pitfalls: "Catching Exception everywhere → unintended failures vanish."
-pitfalls: "Crashing on a locally repairable failure → a repair becomes an outage."
-pitfalls: "Releasing resources only on success → they leak when trouble hits."
+fallbacks {
+  condition: "Existing public API throws exceptions for recoverable errors and cannot change signature"
+  strategy: "Keep throwing API for compatibility but add a new `try_*` variant returning result values and migrate callers gradually."
+}
+pitfalls: "Using exceptions as normal control flow for expected not-found lookups in hot loops."
+pitfalls: "Returning `None` for every failure cause so caller cannot distinguish not-found from invalid-input from backend-down."
+pitfalls: "Catching all exceptions at top-level and exiting process with generic code, losing specific repair paths for recoverable errors."
+pitfalls: "Over-correction: wrapping every trivial pure function in Result even when it cannot fail."
 verify {
-  method: "observation"
-  pass_condition: "Every handler names the specific failure it absorbs."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "typed error variant test"
+  pass_condition: "Tests assert distinct error variants for distinct recoverable failure causes (e.g. NotFound vs InvalidInput)"
+  limit: "Tests cover listed causes; future failure modes may collapse into generic error unless reviewed."
 }
 verify {
-  method: "observation"
-  pass_condition: "Repairable failures return to a caller that can act on them."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "No caught failure is left unhandled, logged, or re-raised."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Cleanup runs in a finally-style block on both success and failure."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "caller recovery check"
+  pass_condition: "At least one integration test exercises a caller recovering from returned error value without process crash"
+  limit: "Does not prove all callers handle every variant exhaustively unless compiler enforces it."
 }
 sources: "python-exceptions"
 sources: "rust-result"

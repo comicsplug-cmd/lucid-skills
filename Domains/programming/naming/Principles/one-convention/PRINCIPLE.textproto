@@ -3,20 +3,20 @@ name: "One Convention"
 law: "Names in a codebase follow one convention for case and form."
 why: "Mixed conventions force every reader to re-derive the naming rules at every name. The convention is part of the code's interface."
 how: "Match the case and shape of surrounding names. Change a convention in one pass, never per name."
-scope: "Situations in Naming that involve one convention."
+scope: "Choosing identifier case style and formatting across files, modules, and languages within one codebase."
 break_allowed: true
 deliberate_break {
-  condition: "A new file may follow an explicitly documented local exception in a legacy codebase. Mixing conventions per name in one file is the defect."
-  justification: "In the stated situation the trade-off for 'One Convention' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "External API fields, database columns, JSON wire keys, or generated code owned by another system keep their external naming convention at the boundary."
+  justification: "Wire formats and third-party SDKs define fixed key names (e.g. `user_id` in JSON from external API); renaming them in transport layer breaks serialization."
+  cost_or_risk: "Internal variables should still map external names into local convention via explicit DTO/deserializer, not propagate snake_case everywhere."
 }
 evidence {
   source_id: "google-pyguide-naming"
-  relevance: "Source supports principle 'One Convention' (one-convention) of Naming: Names in a codebase follow one convention for case and form."
+  relevance: "Google Python Style Guide: Naming (3.16 Naming, Google Python Style Guide) — supports 'One Convention': Match the case and shape of surrounding names. Change a convention in one pass, never per name."
 }
 evidence {
   source_id: "pep8-function-names"
-  relevance: "Source supports principle 'One Convention' (one-convention) of Naming: Names in a codebase follow one convention for case and form."
+  relevance: "PEP 8: Function and Variable Names (Function and Variable Names, PEP 8) — supports 'One Convention': Match the case and shape of surrounding names. Change a convention in one pass, never per name."
 }
 related_guides: "naming-no-type-echo"
 related_guides: "naming-readability"

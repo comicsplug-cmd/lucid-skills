@@ -1,34 +1,53 @@
 id: "complexity-serial-fraction"
 principle_id: "serial-fraction"
 title: "Measure the serial fraction before parallelising, and shrink it before adding."
-when: "When working on complexity and the rule 'Serial Fraction' applies. Speedup is capped by the serial fraction: half serial means at most twice as fast."
-when_not: "The scope of 'Serial Fraction' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Team adds 16 worker threads to speed up a data pipeline where 50% of wall time is a single-threaded sequential parsing step, expecting 16x speedup and getting under 2x."
+when_not: "The workload is embarrassingly parallel with zero shared state, coordination, or serial initialization (pure map over independent items with trivial setup). Apply Amdahl's law: measure serial fraction s first; parallelizing serial sections yields no speedup and adds coordination overhead."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Measure the serial fraction before parallelising, and shrink it before adding workers past the cap."
+  instruction: "Profile wall-clock time per pipeline stage and classify stages as serial (must run in order / single thread) versus parallelizable."
   condition: "always"
-  expected: "Observable result after completing 'Measure the serial fraction before parallelising, and shrink it before adding workers past the cap'"
+  expected: "Stage timing table shows serial time and parallelizable time with percentages."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a one-off batch may add workers without shrinking the serial part when its deadline is loose."
+  instruction: "Compute Amdahl upper bound `S(n) = 1 / (s + (1 - s) / n)` for target worker count n before changing code."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a one-off batch may add workers without shrinking the serial part when its deadline is loose'"
+  expected: "Calculated max speedup number written in design note (e.g. s=0.5, n=16 -> max 1.88x)."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Attack the serial fraction first (batch serial I/O, remove global locks, parallelize coordinator step) before adding more workers."
+  condition: "when serial fraction >10%"
+  expected: "Re-profiled serial fraction s drops and theoretical max speedup rises."
 }
-pitfalls: "Amdahl's law caps speedup at the serial residue: if 50% of work is parallel, the best possible speedup is 2x."
-pitfalls: "Ignoring a hard cap on speedup is the defect."
+steps {
+  instruction: "Choose worker count at knee of measured scaling curve where adding workers yields diminishing returns; cap concurrency accordingly."
+  condition: "after parallelizing parallel section"
+  expected: "Measured throughput vs workers curve recorded; worker count set within 20% of knee."
+}
+artifacts {
+  kind: ARTIFACT_KIND_FORMULA
+  label: "Amdahl's law speedup upper bound from serial fraction"
+  language: "text"
+  body: "Amdahl's law: S(n) = 1 / (s + (1 - s) / n), where s = serial fraction of total wall time, n = number of parallel workers.\nWorked case: pipeline stage timing 10s total: 5s single-threaded parsing (s = 0.5), 5s parallelizable hashing.\nWith n=16 workers: S(16) = 1 / (0.5 + 0.5/16) = 1 / 0.53125 = 1.88x max speedup (NOT 16x!). Wall time floor = 10s / 1.88 = 5.3s.\nIf serial parsing is reduced to 1s (s=0.1) and remaining 9s parallelized across 16 workers: S(16) = 1 / (0.1 + 0.9/16) = 1 / 0.15625 = 6.4x -> wall time 1.56s.\nIf s=0.05 (0.5s serial): S(16) = 1 / (0.05 + 0.95/16) = 9.14x; S(64) = 1 / (0.05 + 0.95/64) = 14.0x; even n=1000 caps at 1/0.05 = 20x.\nnote: Adding workers never removes the 1/s ceiling; reducing serial fraction raises the ceiling before scaling worker count."
+}
+fallbacks {
+  condition: "Serial section is external API rate limit you cannot parallelize"
+  strategy: "Parallelize only inside limit via async pipelining/overlap with other stages; don't add workers that merely queue on the rate limiter."
+}
+pitfalls: "Adding worker threads/pods without profiling serial fraction — Amdahl ceiling caps gains at 1/s no matter how many workers."
+pitfalls: "Counting I/O wait time as parallelizable CPU work in estimates — waiting on one serialized database connection is still serial."
+pitfalls: "Ignoring coordination overhead (locks, channel sync, result merge) which effectively increases s as n grows."
+pitfalls: "Over-correction: refusing to parallelize any task containing 2% serial setup that Amdahl predicts caps speedup at 50x, when 20x is already huge value."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that speedup is capped by the serial fraction: half serial means at most twice as fast."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "Amdahl calculation check"
+  pass_condition: "Design note contains measured serial fraction s, target n, and computed S(n) upper bound compared with required speedup"
+  limit: "Amdahl assumes fixed problem size and perfect parallel efficiency; superlinear cache effects or bigger workloads differ."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: ignoring a hard cap on speedup does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "worker scaling benchmark"
+  pass_condition: "Benchmark 1/2/4/8/16 workers and verify throughput follows expected curve up to chosen worker count"
+  limit: "Benchmark hardware thread count differs from production cluster."
 }
 sources: "wikipedia-amdahl"
 sources: "wikipedia-big-o"

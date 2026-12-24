@@ -1,32 +1,29 @@
 id: "structure-and-decomposition-small-units-with-explicit-inputs"
 principle_id: "explicit-inputs"
 title: "Decompose into small units that take explicit inputs and compose."
-when: "A function is growing and its name needs 'and'. A unit depends on globals or hidden state. A large task needs to be built from smaller pieces."
-when_not: "The scope of 'Explicit Inputs' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Function `calculate_invoice()` reads `current_user`, `DB_CONN`, and `datetime.now()` from module globals, so tests cannot run without monkeypatching globals and hidden dependencies cause order-dependent bugs."
+when_not: "A function that intentionally wraps a process-wide OS/platform facility (e.g. `print`, `time.now`, logging) where passing clock/stdout through every call adds noise without test benefit. Pass inputs as explicit arguments and return results; keep functions pure where possible so tests call them directly without environment setup."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Split a unit when its name needs 'and' to describe it."
+  instruction: "List data the unit reads from outside its own parameters (globals, env vars, clock, filesystem, network, singletons)."
   condition: "always"
-  expected: "Observable result after completing 'Split a unit when its name needs 'and' to describe it'"
+  expected: "Hidden dependency list recorded for each function."
 }
 steps {
-  instruction: "Pass state in as arguments and return results out."
+  instruction: "Move business-relevant inputs (user, records, config values, current time) into explicit parameters or a context/config object passed in."
   condition: "always"
-  expected: "Observable result after completing 'Pass state in as arguments and return results out'"
+  expected: "Function signature shows required inputs; tests pass concrete values directly."
 }
 steps {
-  instruction: "Compose large tasks from units small enough to test alone."
+  instruction: "Return results explicitly instead of mutating module globals or out-parameters; use return values or explicit result objects."
   condition: "always"
-  expected: "Observable result after completing 'Compose large tasks from units small enough to test alone'"
+  expected: "Caller receives output via return value; function has zero global mutations."
 }
 steps {
-  instruction: "Reuse a unit only when it carries no hidden caller context."
-  condition: "always"
-  expected: "Observable result after completing 'Reuse a unit only when it carries no hidden caller context'"
-}
-steps {
-  instruction: "Copy a unit into a caller when its context cannot travel with it."
-  condition: "always"
-  expected: "Observable result after completing 'Copy a unit into a caller when its context cannot travel with it'"
+  instruction: "Push unavoidable side effects (clock, file I/O, HTTP) to thin boundary adapters injected into core logic."
+  condition: "for testable core logic"
+  expected: "Core logic tests run with fake clock/IO adapters and zero monkeypatching."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,29 +31,24 @@ artifacts {
   language: "python"
   body: "def load_rows(lines: list[str]) -> list[list[str]]:\n    return [line.split(\",\") for line in lines if line.strip()]\n\ndef keep_positive(rows: list[list[str]]) -> list[list[str]]:\n    return [r for r in rows if int(r[1]) > 0]\n\ndef summarize(lines: list[str]) -> int:\n    rows = keep_positive(load_rows(lines))\n    return sum(int(r[1]) for r in rows)\n\nprint(summarize([\"a,3\", \"b,-1\", \"c,4\"]))"
 }
-pitfalls: "A unit needing 'and' in its name → two units sharing one body."
-pitfalls: "Hidden global inputs → the unit cannot be tested or reused alone."
-pitfalls: "One large monolithic unit → every change couples all its steps."
-pitfalls: "Reusing a unit with hidden context → callers pay its obligations again."
+fallbacks {
+  condition: "Legacy function called in 100 places reads globals"
+  strategy: "Add explicit parameters with defaults reading old globals for backward compatibility, migrate callers incrementally, then remove globals."
+}
+pitfalls: "Reading `os.environ` deep inside business logic functions where tests must mutate environment variables."
+pitfalls: "Mutating module-level lists/dicts as hidden output channel of helper functions."
+pitfalls: "Using current system clock (`datetime.now()`) directly inside date-sensitive business rules, making month-boundary tests flaky."
+pitfalls: "Over-correction: passing 15 configuration arguments through every internal helper function instead of one explicit config object."
 verify {
-  method: "observation"
-  pass_condition: "Each unit's name describes one task without 'and'."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "signature dependency review"
+  pass_condition: "New core functions take all business inputs as parameters and perform no reads of mutable module globals or env vars"
+  limit: "Review checks source; third-party helpers called inside may still read globals implicitly."
 }
 verify {
-  method: "observation"
-  pass_condition: "Unit inputs arrive as arguments and results leave as returns."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The large task composes small units that can be tested alone."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "No reused unit depends on its original caller's context."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "pure unit test check"
+  pass_condition: "Core function tests call function directly with literal inputs and assertions without monkeypatching globals/env/time"
+  limit: "Tests could still depend on machine timezone/locale unless those are explicit inputs."
+  command: "pytest tests/ -q"
 }
 sources: "exercism-functions"
 sources: "python-defining-functions"

@@ -3,20 +3,20 @@ name: "Nothing Swallowed"
 law: "A caught failure is handled, logged, or re-raised. It is never dropped."
 why: "A dropped failure leaves the caller believing an operation succeeded, and the damage surfaces far from its cause."
 how: "Log the failure with context and re-raise it, or handle it completely. An empty handler is a defect."
-scope: "Situations in Failure Handling that involve nothing swallowed."
+scope: "Writing `catch`/`except`/error-ignoring branches around operations that can fail (I/O, parsing, network, validation)."
 break_allowed: true
 deliberate_break {
-  condition: "A top-level boundary may log and stop the request. Returning success after dropping a failure is the defect."
-  justification: "In the stated situation the trade-off for 'Nothing Swallowed' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Explicit, narrowly-scoped best-effort cleanup where failure is provably irrelevant (e.g. closing an already-closed descriptor during teardown) and the ignore is commented."
+  justification: "During teardown, a double-close error has no remaining recovery action and re-raising would mask the original failure."
+  cost_or_risk: "Even intentional ignores should log at debug level or comment why failure cannot affect correctness."
 }
 evidence {
   source_id: "python-exceptions"
-  relevance: "Source supports principle 'Nothing Swallowed' (nothing-swallowed) of Failure Handling: A caught failure is handled, logged, or re-raised. It is never dropped."
+  relevance: "Python Tutorial: Errors and Exceptions (Handling Exceptions, Python 3 Tutorial) — supports 'Nothing Swallowed': Log the failure with context and re-raise it, or handle it completely. An empty handler is a defect."
 }
 evidence {
   source_id: "rust-result"
-  relevance: "Source supports principle 'Nothing Swallowed' (nothing-swallowed) of Failure Handling: A caught failure is handled, logged, or re-raised. It is never dropped."
+  relevance: "The Rust Book: Recoverable Errors with Result (Recoverable Errors with Result, The Rust Book) — supports 'Nothing Swallowed': Log the failure with context and re-raise it, or handle it completely. An empty handler is a defect."
 }
 related_guides: "failure-handling-cleanup-guaranteed"
 related_guides: "failure-handling-handle-specific-failures-and-clean-up"

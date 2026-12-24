@@ -3,20 +3,20 @@ name: "Composition"
 law: "A large task is a composition of small units, never one large unit."
 why: "One large unit couples its steps so a change lands everywhere and no step can be examined alone."
 how: "Compose the large task from units, each small enough to test alone."
-scope: "Situations in Structure And Decomposition that involve composition."
+scope: "Building a larger feature or pipeline out of smaller units instead of one monolithic function or class."
 break_allowed: true
 deliberate_break {
-  condition: "A small task may be a single unit with no parts. A large task written as one monolithic unit is the defect."
-  justification: "In the stated situation the trade-off for 'Composition' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A tiny single-step script or one-off migration (under ~30 lines, run once) does not need decomposition into composable units."
+  justification: "One-off scripts have no reuse or evolution needs; splitting a 20-line one-shot script adds navigation cost without benefit."
+  cost_or_risk: "Scripts that get reused operationally should be promoted into composed functions once a second use appears."
 }
 evidence {
   source_id: "exercism-functions"
-  relevance: "Source supports principle 'Composition' (composition) of Structure And Decomposition: A large task is a composition of small units, never one large unit."
+  relevance: "Exercism Python: Functions (About, Exercism Python Functions concept) — supports 'Composition': Compose the large task from units, each small enough to test alone."
 }
 evidence {
   source_id: "python-defining-functions"
-  relevance: "Source supports principle 'Composition' (composition) of Structure And Decomposition: A large task is a composition of small units, never one large unit."
+  relevance: "Python Tutorial: Defining Functions (Defining Functions, Python 3 Tutorial) — supports 'Composition': Compose the large task from units, each small enough to test alone."
 }
 related_guides: "structure-and-decomposition-one-task"
 related_guides: "structure-and-decomposition-reusable-units"

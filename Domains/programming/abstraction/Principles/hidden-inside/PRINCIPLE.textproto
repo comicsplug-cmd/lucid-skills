@@ -3,20 +3,20 @@ name: "Hidden Inside"
 law: "Callers of an abstraction never depend on its insides."
 why: "Dependence on insides turns every internal change into a breaking change at every caller."
 how: "Change the inside freely. Treat any caller knowledge of it as a leak to seal."
-scope: "Situations in Abstraction that involve hidden inside."
+scope: "Designing module or object boundaries so callers interact through a narrow public interface without importing internal data structures or helpers."
 break_allowed: true
 deliberate_break {
-  condition: "A test may reach inside an abstraction to verify its contract. Production callers depending on internals are the defect."
-  justification: "In the stated situation the trade-off for 'Hidden Inside' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "White-box testing inside the same package or module (same release unit) can access internals directly for targeted unit tests."
+  justification: "Tests compiled and shipped with the module share its release cycle and can verify private helpers without widening public API surface."
+  cost_or_risk: "Internal test access can still tempt callers to import test-only hooks if not marked private by convention or build visibility."
 }
 evidence {
   source_id: "cs50-abstraction"
-  relevance: "Source supports principle 'Hidden Inside' (hidden-inside) of Abstraction: Callers of an abstraction never depend on its insides."
+  relevance: "CS50x Notes: Abstraction (Abstraction, CS50x Lecture 0 notes) — supports 'Hidden Inside': Change the inside freely. Treat any caller knowledge of it as a leak to seal."
 }
 evidence {
   source_id: "metz-wrong-abstraction"
-  relevance: "Source supports principle 'Hidden Inside' (hidden-inside) of Abstraction: Callers of an abstraction never depend on its insides."
+  relevance: "Sandi Metz: The Wrong Abstraction (The Wrong Abstraction, Sandi Metz (asserted in the 2014 talk, republished 2016)) — supports 'Hidden Inside': Change the inside freely. Treat any caller knowledge of it as a leak to seal."
 }
 related_guides: "abstraction-duplication-first"
 related_guides: "abstraction-smaller-problems"

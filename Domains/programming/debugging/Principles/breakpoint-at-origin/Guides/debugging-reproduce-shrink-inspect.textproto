@@ -1,32 +1,29 @@
 id: "debugging-reproduce-shrink-inspect"
 principle_id: "breakpoint-at-origin"
 title: "Reproduce the failure, shrink it, and inspect at the origin."
-when: "A bug report arrives with vague symptoms. A test fails intermittently or a crash resists reasoning. Someone is about to change code to see if it helps."
-when_not: "The scope of 'Breakpoint at Origin' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "API returns wrong total 500; developer puts breakpoint in controller response formatter (symptom site) and misses that discount calculation produced -50 earlier in pricing module."
+when_not: "The first-origin code is inside third-party binary/remote system where breakpoints are impossible; instrument the nearest boundary where value enters your code. Trace the wrong value backward through call stack/data flow to the earliest point it differs from expected; inspect state there first."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Capture a failing input and steps that reproduce the failure on demand."
+  instruction: "Write the expected value and observed wrong value at the symptom point with exact IDs/inputs."
   condition: "always"
-  expected: "Observable result after completing 'Capture a failing input and steps that reproduce the failure on demand'"
+  expected: "Expected vs actual values and reproducing input are recorded."
 }
 steps {
-  instruction: "Remove inputs and lines until any further removal makes it pass."
+  instruction: "Trace the value backward through each assignment/call/transformation to find the first point where observed != expected."
   condition: "always"
-  expected: "Observable result after completing 'Remove inputs and lines until any further removal makes it pass'"
+  expected: "Origin line identified where value first becomes wrong."
 }
 steps {
-  instruction: "Set a breakpoint or inspection where the wrong value first appears."
-  condition: "always"
-  expected: "Observable result after completing 'Set a breakpoint or inspection where the wrong value first appears'"
+  instruction: "Place breakpoint or focused log at that origin with watch/conditional expression for the bad input ID."
+  condition: "at origin"
+  expected: "Debugger stops exactly when bad value is created (not on unrelated valid calls)."
 }
 steps {
-  instruction: "Inspect frames and variables before editing any code."
+  instruction: "Inspect inputs, local state, and branch taken at origin; fix root cause there rather than patching symptom downstream."
   condition: "always"
-  expected: "Observable result after completing 'Inspect frames and variables before editing any code'"
-}
-steps {
-  instruction: "Turn the smallest case into a regression test before fixing."
-  condition: "always"
-  expected: "Observable result after completing 'Turn the smallest case into a regression test before fixing'"
+  expected: "Patch addresses origin transformation; symptom-site test passes without workaround."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,29 +31,23 @@ artifacts {
   language: "python"
   body: "def parse_quantity(text: str) -> int:\n    return int(text.strip())\n\n# Smallest reproduced case: trailing whitespace was the whole trigger.\ncase = \"42 \"\nprint(\"input repr:\", repr(case))\ntry:\n    print(parse_quantity(case))\nexcept ValueError as exc:\n    print(\"reproduced:\", exc)\n\n# Inspect at the origin before changing the parser.\nimport pdb\n# pdb.set_trace()  # uncomment in an interactive session\nassert parse_quantity(\"42\") == 42"
 }
-pitfalls: "Editing before reproducing → every change is a guess tested against nothing."
-pitfalls: "Keeping extra inputs in the repro → each one is a suspect you carry."
-pitfalls: "Breakpoint at the use site → the value already went wrong earlier."
-pitfalls: "Trusting memory of state → the actual value is the evidence."
+fallbacks {
+  condition: "Origin is inside compiled dependency without symbols"
+  strategy: "Enable dependency debug symbols or log inputs/outputs at wrapper boundary; reproduce bug in minimal standalone snippet calling dependency directly."
+}
+pitfalls: "Putting breakpoints only at crash/return site and stepping forward — symptom already happened."
+pitfalls: "Logging `print('here')` everywhere without values/IDs — tells presence, not state."
+pitfalls: "Stepping over calls that might mutate the value, then wondering where it changed."
+pitfalls: "Over-correction: rewriting entire module from suspicion before inspecting the first wrong value with a conditional breakpoint."
 verify {
-  method: "observation"
-  pass_condition: "A failing case reproduces on demand before any edit."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "origin verification test"
+  pass_condition: "A focused test feeds the failing input to the origin function and asserts wrong output before fix, right output after fix"
+  limit: "Unit test proves origin function produced wrong value; integration chain could have additional bugs."
 }
 verify {
-  method: "observation"
-  pass_condition: "Removing any remaining part of the small case makes it pass."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The inspected location is where the wrong value first appears."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The small case exists as an automated regression test."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "debugger watch evidence"
+  pass_condition: "Debugger/log trace shows value transitions from expected to wrong at recorded line for failing ID"
+  limit: "Runtime observation applies to the exact reproduced case, not all unseen variants."
 }
 sources: "cs50-debugging"
 sources: "python-pdb"

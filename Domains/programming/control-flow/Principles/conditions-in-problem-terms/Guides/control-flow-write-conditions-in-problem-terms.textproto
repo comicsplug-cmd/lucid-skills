@@ -1,32 +1,29 @@
 id: "control-flow-write-conditions-in-problem-terms"
 principle_id: "conditions-in-problem-terms"
 title: "Write conditions in problem terms with visible exits."
-when: "A condition needs translation to be understood. A loop's exit is buried in its body. A function has nested branches with distant outcomes."
-when_not: "The scope of 'Conditions in Problem Terms' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Code reads `if (user.flags & 4) != 0 && !(status == 3 || status == 5)` — reader must memorize that flag 4 means verified, status 3/5 mean suspended/deleted."
+when_not: "Low-level bit manipulation, syscall flags, or protocol header checks where the numeric mask IS the domain specification itself. Name the business state or predicate in domain words (`is_verified(user)`, `is_active_subscription(sub)`), then branch on that."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Phrase each condition in the problem's terms and translate only at the boundary."
+  instruction: "Rewrite the raw condition as a plain-English question a domain expert would ask (e.g. `is the invoice overdue?`)."
   condition: "always"
-  expected: "Observable result after completing 'Phrase each condition in the problem's terms and translate only at the boundary'"
+  expected: "One plain-English predicate sentence is written before editing code."
 }
 steps {
-  instruction: "Put the loop's normal exit at its head. Reserve interior exits for exceptions."
+  instruction: "Extract the predicate into a named function or variable matching that question (e.g. `invoice.is_overdue(today)`)."
   condition: "always"
-  expected: "Observable result after completing 'Put the loop's normal exit at its head. Reserve interior exits for exceptions'"
+  expected: "Condition reads as domain phrase at the call site."
 }
 steps {
-  instruction: "Keep each branch short enough that outcome and condition share one view."
-  condition: "always"
-  expected: "Observable result after completing 'Keep each branch short enough that outcome and condition share one view'"
+  instruction: "Replace magic numbers and flag masks with named constants or enum values defined next to their domain meaning."
+  condition: "when constants remain necessary"
+  expected: "Zero unexplained numeric literals appear inside conditional expressions."
 }
 steps {
-  instruction: "Give each branch one real decision. Merge branches deciding the same thing."
+  instruction: "Add boundary tests for each named predicate covering true, false, and edge states."
   condition: "always"
-  expected: "Observable result after completing 'Give each branch one real decision. Merge branches deciding the same thing'"
-}
-steps {
-  instruction: "Rename variables until the condition reads as a sentence."
-  condition: "always"
-  expected: "Observable result after completing 'Rename variables until the condition reads as a sentence'"
+  expected: "Each predicate has tests for true, false, and boundary cases."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,29 +31,23 @@ artifacts {
   language: "python"
   body: "from dataclasses import dataclass\n\n@dataclass\nclass Account:\n    balance: int\n    frozen: bool\n\ndef can_withdraw(account: Account, amount: int) -> bool:\n    sufficient_funds = account.balance >= amount\n    account_active = not account.frozen\n    return sufficient_funds and account_active\n\ndef total(amounts: list[int]) -> int:\n    running = 0\n    for amount in amounts:\n        if amount < 0:\n            break\n        running += amount\n    return running\n\nprint(can_withdraw(Account(100, False), 40), total([5, 10, 20]))"
 }
-pitfalls: "Machine terms in the core condition → every reader translates."
-pitfalls: "Exits hidden mid-body → reading the loop becomes a search for the way out."
-pitfalls: "An outcome far below its condition → the reader holds the test in memory."
-pitfalls: "A branch deciding two things → both hide behind one test."
+fallbacks {
+  condition: "Predicate extraction would require passing 7 parameters and a DB handle"
+  strategy: "Move predicate onto the domain object or value object holding those fields (`invoice.is_overdue(today)`), keeping call site readable."
+}
+pitfalls: "Writing `status == 3` with comment `// 3 means active` while comment goes stale after enum change."
+pitfalls: "Negated compound conditions `if (!(a && (b || c)))` with no parentheses or name explaining intended case."
+pitfalls: "Using truthiness/coercion tricks (`if (x)` where x is count 0 vs missing distinction matters)."
+pitfalls: "Over-correction: wrapping every trivial `if (age >= 18)` in a one-line helper function scattered across files."
 verify {
-  method: "observation"
-  pass_condition: "Each condition reads in the problem's vocabulary."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "magic-number condition scan"
+  pass_condition: "Regex/static check finds no raw numeric comparisons other than 0/1/-1 in domain-layer conditions"
+  limit: "Numeric constants like HTTP 200 or array index 0 can be legitimate; review flagged lines."
 }
 verify {
-  method: "observation"
-  pass_condition: "The normal loop exit is at the loop head."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Each branch is short enough to read beside its condition."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Every branch maps to one distinct decision."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "predicate naming test"
+  pass_condition: "Every extracted predicate function has tests for true, false, and boundary values"
+  limit: "Tests cover written cases only; semantic naming requires reviewer judgement."
 }
 sources: "cs50-conditionals"
 sources: "mdn-conditionals"

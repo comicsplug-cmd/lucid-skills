@@ -3,20 +3,20 @@ name: "Absence as Case"
 law: "Absence of a value is one case of its type, handled like every case."
 why: "Absence smuggled beside the type. Null, a sentinel, an empty value. Is missed by every reader who trusts the type."
 how: "Encode absence in the type and handle it in the same switch as the present cases."
-scope: "Situations in Types And Data Modeling that involve absence as case."
+scope: "Modeling fields, return values, and parameters that may be missing or optional (no value, not found, not yet set)."
 break_allowed: true
 deliberate_break {
-  condition: "A default value may stand for absence at an API boundary when the protocol requires it. Smuggling absence internally is the defect."
-  justification: "In the stated situation the trade-off for 'Absence as Case' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Low-level serialization/binary protocol buffers where sentinel zero/empty is defined by external wire format spec and translated at boundary."
+  justification: "Wire formats like Protobuf scalar fields cannot represent null separately in proto3 without wrapper types; adapter maps absence explicitly to domain Option/enum."
+  cost_or_risk: "Even wire adapters should map absence into explicit domain cases before business logic touches values."
 }
 evidence {
   source_id: "rust-enums"
-  relevance: "Source supports principle 'Absence as Case' (absence-as-case) of Types And Data Modeling: Absence of a value is one case of its type, handled like every case."
+  relevance: "The Rust Book: Defining an Enum (Defining an Enum, The Rust Book) — supports 'Absence as Case': Encode absence in the type and handle it in the same switch as the present cases."
 }
 evidence {
   source_id: "typescript-narrowing"
-  relevance: "Source supports principle 'Absence as Case' (absence-as-case) of Types And Data Modeling: Absence of a value is one case of its type, handled like every case."
+  relevance: "TypeScript Handbook: Narrowing (Exhaustiveness checking, TypeScript Handbook) — supports 'Absence as Case': Encode absence in the type and handle it in the same switch as the present cases."
 }
 related_guides: "types-and-data-modeling-closed-cases"
 related_guides: "types-and-data-modeling-exhaustive-handling"

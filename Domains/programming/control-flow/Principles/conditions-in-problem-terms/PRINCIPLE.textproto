@@ -3,20 +3,20 @@ name: "Conditions in Problem Terms"
 law: "A condition states its case in the problem's terms, not the machine's."
 why: "A test written in storage or encoding terms forces the reader to translate before the decision can be judged."
 how: "Write the condition as the problem phrases it. Translate at the boundary."
-scope: "Situations in Control Flow that involve conditions in problem terms."
+scope: "Writing `if`, `while`, and guard conditions using domain concepts instead of raw indices, bit flags, or implementation artifacts."
 break_allowed: true
 deliberate_break {
-  condition: "A boundary adapter may name the machine's encoding while translating it. Leaking those terms into the core decision is the defect."
-  justification: "In the stated situation the trade-off for 'Conditions in Problem Terms' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Low-level bit manipulation, syscall flags, or protocol header checks where the numeric mask IS the domain specification itself."
+  justification: "At hardware/protocol layers, bit positions and register values are the exact documented interface; renaming every bit adds indirection without new meaning."
+  cost_or_risk: "Even low-level code benefits from named constants for bit masks so magic numbers don't scatter."
 }
 evidence {
   source_id: "cs50-conditionals"
-  relevance: "Source supports principle 'Conditions in Problem Terms' (conditions-in-problem-terms) of Control Flow: A condition states its case in the problem's terms, not the machine's."
+  relevance: "CS50x Notes: Conditionals and Loops (Conditionals and Loops, CS50x Lecture 6 notes) — supports 'Conditions in Problem Terms': Write the condition as the problem phrases it. Translate at the boundary."
 }
 evidence {
   source_id: "mdn-conditionals"
-  relevance: "Source supports principle 'Conditions in Problem Terms' (conditions-in-problem-terms) of Control Flow: A condition states its case in the problem's terms, not the machine's."
+  relevance: "MDN: Conditional Statements (Making decisions in your code: conditionals, MDN) — supports 'Conditions in Problem Terms': Write the condition as the problem phrases it. Translate at the boundary."
 }
 related_guides: "control-flow-decisions-as-branches"
 related_guides: "control-flow-outcomes-beside-conditions"

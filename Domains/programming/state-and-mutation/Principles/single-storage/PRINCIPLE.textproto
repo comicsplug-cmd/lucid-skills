@@ -3,20 +3,20 @@ name: "Single Storage"
 law: "The same fact is stored in one place and derived everywhere else."
 why: "A fact stored twice is two facts after the first update that reaches only one copy."
 how: "Store the fact once. Compute every other copy from it at read time."
-scope: "Situations in State And Mutation that involve single storage."
+scope: "Storing the same business fact (total price, full name, unread count, user email) in multiple state fields, caches, or tables."
 break_allowed: true
 deliberate_break {
-  condition: "A cache may intentionally store a derived copy when measured performance requires it. Two stored truths kept in sync by hand are the defect."
-  justification: "In the stated situation the trade-off for 'Single Storage' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Persisted read-model snapshots with an explicit reconciliation check and stated staleness bound can store derived copies for query performance."
+  justification: "High-volume reporting or search projections need materialized derived copies to meet latency budgets, provided drift is detected and repaired."
+  cost_or_risk: "Materialized copies require reconciliation jobs and monitoring lag; otherwise they become silent second truths."
 }
 evidence {
   source_id: "react-state-structure"
-  relevance: "Source supports principle 'Single Storage' (single-storage) of State And Mutation: The same fact is stored in one place and derived everywhere else."
+  relevance: "React Docs: Choosing the State Structure (Avoid duplication in state, React Docs) — supports 'Single Storage': Store the fact once. Compute every other copy from it at read time."
 }
 evidence {
   source_id: "rust-ownership"
-  relevance: "Source supports principle 'Single Storage' (single-storage) of State And Mutation: The same fact is stored in one place and derived everywhere else."
+  relevance: "The Rust Book: What Is Ownership (What Is Ownership?, The Rust Book) — supports 'Single Storage': Store the fact once. Compute every other copy from it at read time."
 }
 related_guides: "state-and-mutation-flat-state"
 related_guides: "state-and-mutation-one-owner-one-storage"

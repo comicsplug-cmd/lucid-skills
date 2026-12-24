@@ -1,32 +1,29 @@
 id: "complexity-fix-the-growth-class-first"
 principle_id: "constants-lose-eventually"
 title: "Fix the growth class before tuning constants or adding workers."
-when: "Code is too slow on growing inputs. Deciding whether to parallelise a pipeline. Reviewing an algorithm's cost claim."
-when_not: "The scope of 'Constants Lose Eventually' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Two implementations both pass benchmarks on 100 items; team picks O(n^2) version because it ran 2ms faster in a microbenchmark, then production imports 50,000 rows nightly and takes 40 minutes."
+when_not: "Input size is provably bounded by a tiny constant ceiling (for example <=64 items in a UI dropdown) where growth class differences never manifest. Measure scaling across input sizes (100, 1k, 10k, 100k); fix growth class first, then tune constants if still needed."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "State the growth class of each step in big-O terms."
+  instruction: "Identify current and projected input size range N (rows, items, requests) from real data or product limits."
   condition: "always"
-  expected: "Observable result after completing 'State the growth class of each step in big-O terms'"
+  expected: "Input size range documented with today's max and 12-month expected max."
 }
 steps {
-  instruction: "Find the step whose class dominates as input grows."
+  instruction: "Determine asymptotic time and space complexity of candidate algorithms; prefer lower growth class when N is large or unbounded."
   condition: "always"
-  expected: "Observable result after completing 'Find the step whose class dominates as input grows'"
+  expected: "Complexity class stated per candidate (e.g. O(n log n) vs O(n^2))."
 }
 steps {
-  instruction: "Fix the growth class first. Tune constants only inside it."
-  condition: "always"
-  expected: "Observable result after completing 'Fix the growth class first. Tune constants only inside it'"
+  instruction: "Benchmark candidates across representative sizes including worst-case inputs (reverse sorted, all duplicates, max payload)."
+  condition: "when multiple candidates have acceptable complexity"
+  expected: "Timing table shows per-size runtime proving predicted growth curve."
 }
 steps {
-  instruction: "Before parallelising, measure the serial fraction of the work."
-  condition: "always"
-  expected: "Observable result after completing 'Before parallelising, measure the serial fraction of the work'"
-}
-steps {
-  instruction: "Shrink the serial residue before adding more workers."
-  condition: "always"
-  expected: "Observable result after completing 'Shrink the serial residue before adding more workers'"
+  instruction: "Optimize constant factors only after growth class is fixed and profile shows this code is hot."
+  condition: "after complexity is appropriate"
+  expected: "Micro-optimization benchmark shows measurable gain on real hot path."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,29 +31,23 @@ artifacts {
   language: "python"
   body: "from time import perf_counter\n\ndef contains_quadratic(values: list[int], target: int) -> bool:\n    for i, v in enumerate(values):\n        for _ in values[i:]:\n            if v == target:\n                return True\n    return False\n\ndef contains_linear(values: list[int], target: int) -> bool:\n    return any(v == target for v in values)\n\ndata = list(range(10_000))\nfor fn in (contains_quadratic, contains_linear):\n    start = perf_counter()\n    fn(data, 9_999)\n    print(fn.__name__, round(perf_counter() - start, 4))"
 }
-pitfalls: "Tuning constants inside a quadratic → the asymptotics reclaim the gain."
-pitfalls: "Parallelising before measuring the serial part → workers idle behind the bottleneck."
-pitfalls: "Judging complexity from one benchmark → the growth class is hidden by constants."
-pitfalls: "Optimising the non-dominant step → complexity class stays the same."
+fallbacks {
+  condition: "Input bound is guaranteed by external hardware/protocol limit"
+  strategy: "Write the numeric bound in a comment and add an assertion/validation check so future larger inputs fail loudly instead of silently timing out."
+}
+pitfalls: "Benchmarking only on tiny datasets where both algorithms finish under 1ms — hides asymptotic blowup."
+pitfalls: "Ignoring hidden O(n) operations inside loops (`list.pop(0)`, `if x in list`, string concatenation in loop in some languages) that make code accidentally O(n^2)."
+pitfalls: "Choosing an algorithm with better Big-O but huge constant factor for tiny N without measuring real input size."
+pitfalls: "Over-correction: implementing exotic O(log n) data structures for 200-element config lists where plain sorted scan is faster and clearer."
 verify {
-  method: "observation"
-  pass_condition: "The dominant step's growth class is stated explicitly."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "scaling benchmark check"
+  pass_condition: "Benchmark runs at 100, 1k, 10k (and 100k if relevant) elements and observed runtime ratio matches expected growth class"
+  limit: "Benchmark environment noise and caching can distort small sizes; use repeated runs and warm-up."
 }
 verify {
-  method: "observation"
-  pass_condition: "Constants are tuned only after the growth class is right."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The serial fraction is measured before parallel workers are added."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "A benchmark at two input sizes supports the claimed growth class."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "complexity review annotation"
+  pass_condition: "Hot-path function documents expected input size bound and complexity class in docstring/comment"
+  limit: "Documentation can go stale if product limits increase without updating note."
 }
 sources: "wikipedia-amdahl"
 sources: "wikipedia-big-o"

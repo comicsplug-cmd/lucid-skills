@@ -1,32 +1,29 @@
 id: "abstraction-wait-for-the-third-use"
 principle_id: "concrete-first"
 title: "Extract an abstraction only after concrete uses repeat."
-when: "Two pieces of code look similar and someone wants a shared helper. A new abstraction is proposed before any working version exists. A caller depends on an implementation detail."
-when_not: "The scope of 'Concrete First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Developer notices two 5-line loops look similar and immediately creates `AbstractProcessorFactory` and a `Processor` interface before either loop has a second real use case."
+when_not: "A public API boundary owned by another team or a stable specification contract requires an interface before third-party implementors arrive. Wait until the third concrete call site shows the same shape; extract then, using the three real call sites to shape the interface."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Write the concrete version for the first use and keep it readable."
+  instruction: "Write the concrete implementation inline at the call site and name it for the specific task."
   condition: "always"
-  expected: "Observable result after completing 'Write the concrete version for the first use and keep it readable'"
+  expected: "Code compiles and passes tests without any new shared abstraction."
 }
 steps {
-  instruction: "Copy the code for a second use. Let the copies diverge if they need to."
-  condition: "always"
-  expected: "Observable result after completing 'Copy the code for a second use. Let the copies diverge if they need to'"
+  instruction: "Record each distinct call site that repeats the same behavior or data shape with concrete examples."
+  condition: "when a second similar site appears"
+  expected: "List shows two concrete call sites with exact inputs and differences."
 }
 steps {
-  instruction: "Extract the abstraction once the same shape survives a third use."
-  condition: "always"
-  expected: "Observable result after completing 'Extract the abstraction once the same shape survives a third use'"
+  instruction: "Extract the shared abstraction only when the third real call site appears or a second real implementation must vary at runtime."
+  condition: "third use or real second implementation exists"
+  expected: "Extracted helper/interface has >=3 real callers or 2 real implementations immediately."
 }
 steps {
-  instruction: "Name the smaller problem each abstraction owns and hide its internals."
-  condition: "always"
-  expected: "Observable result after completing 'Name the smaller problem each abstraction owns and hide its internals'"
-}
-steps {
-  instruction: "Treat any caller that reaches inside the abstraction as a leak to seal."
-  condition: "always"
-  expected: "Observable result after completing 'Treat any caller that reaches inside the abstraction as a leak to seal'"
+  instruction: "Delete any previously speculative abstraction that still has only one caller and no concrete variation plan."
+  condition: "during cleanup review"
+  expected: "Dead generic layers are removed and direct concrete code is easier to read."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,29 +31,23 @@ artifacts {
   language: "python"
   body: "def area_rectangle(width: float, height: float) -> float:\n    return width * height\n\ndef area_triangle(base: float, height: float) -> float:\n    return base * height / 2\n\n# Only after repeated shapes appear: name the shared boundary.\ndef area_scaled(base: float, height: float, factor: float) -> float:\n    return base * height * factor\n\nprint(area_rectangle(3, 4), area_triangle(6, 4), area_scaled(6, 4, 0.5))"
 }
-pitfalls: "Abstraction before concrete uses → it guesses at a sameness that does not exist."
-pitfalls: "Abstracting on second use → copies that would diverge are forced together."
-pitfalls: "Callers reaching inside → every internal change breaks every caller."
-pitfalls: "An abstraction with no named smaller problem → untestable and hard to replace."
+fallbacks {
+  condition: "Framework convention requires a base class even for one plugin"
+  strategy: "Keep the framework-required interface minimal and put no speculative hooks or optional methods on it until real subclasses need them."
+}
+pitfalls: "Naming a class `Abstract...` or `Base...` with one subclass and two placeholder abstract methods nobody implements."
+pitfalls: "Creating a configurable strategy interface with one strategy that still takes 5 constructor flags."
+pitfalls: "Extracting a generic `Utils` module from two unrelated short functions that happen to both call `len()`."
+pitfalls: "Over-correction: copy-pasting 300-line functions ten times because 'duplication is cheaper' — third repetition is the signal to extract."
 verify {
-  method: "observation"
-  pass_condition: "The abstraction follows at least two working concrete uses."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "caller count check"
+  pass_condition: "Every new shared abstraction has at least 3 concrete call sites or 2 real implementations in the same PR"
+  limit: "Count alone does not prove the abstraction's interface is well-shaped; review naming and parameters."
 }
 verify {
-  method: "observation"
-  pass_condition: "Each boundary names the smaller problem it owns."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "No caller reaches into the abstraction's internals."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Removing the abstraction would leave the copies simpler to read right now."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "speculative generality lint"
+  pass_condition: "No single-implementation interfaces or unused generic type parameters remain in new code"
+  limit: "Static heuristics cannot detect interfaces intended for near-term external consumers."
 }
 sources: "cs50-abstraction"
 sources: "metz-wrong-abstraction"

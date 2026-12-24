@@ -1,40 +1,53 @@
 id: "abstraction-duplication-first"
 principle_id: "duplication-first"
 title: "Copy first."
-when: "When working on abstraction and the rule 'Duplication First' applies. Duplication is cheaper than an abstraction over an unproven sameness."
-when_not: "The scope of 'Duplication First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Two functions both loop through items and build a string, so developer merges them into `process_items(items, mode=\"a\"|\"b\")` with mode branches; a third caller later needs different separator and null handling, turning the shared helper into flag soup."
+when_not: "Two blocks have identical domain meaning, change together for the same business reasons, and already have the same inputs and failure behavior across 3+ sites. Keep duplicated code separate while the two copies represent different domain concepts that evolve independently; extract only proven sameness."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Copy first."
+  instruction: "Label each duplicate block with the domain concept it implements and who owns its future changes."
   condition: "always"
-  expected: "Observable result after completing 'Copy first'"
+  expected: "Each copy maps to a named domain concept, not just syntax shape."
 }
 steps {
-  instruction: "Abstract when the sameness survives its third use."
+  instruction: "Compare change history or requirements: do both copies change for the same reasons at the same time?"
   condition: "always"
-  expected: "Observable result after completing 'Abstract when the sameness survives its third use'"
+  expected: "Co-change or identical rule is confirmed or refuted with concrete examples."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a tiny trivial helper may be extracted on second use when the shared shape is unmistakable."
+  instruction: "If concepts differ, keep copies separate and add a comment pointing to the sibling if needed; if identical rule with 3+ sites, extract a domain-named function."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a tiny trivial helper may be extracted on second use when the shared shape is unmistakable'"
+  expected: "Either distinct copies remain clear or one shared domain helper replaces 3+ sites with zero mode flags."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "After extraction, check new helper has no boolean `mode` parameter that re-selects old behavior branches."
+  condition: "after extraction"
+  expected: "Extracted function has one clear behavior; variant behavior stays in separate functions."
 }
-pitfalls: "Code copied stays independent when the copies diverge."
-pitfalls: "Code abstracted over a wrong sameness breaks at every divergence."
-pitfalls: "Abstractions over unproven sameness are the defect."
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Coincidental duplication vs real duplication"
+  language: "text"
+  body: "Before: `format_invoice_line` and `format_shipping_label` both do `text.strip().upper()` on first line, so developer extracts `clean_text(s)` used in both.\n6 months later: invoice lines must preserve case-sensitive SKU codes (`sku-AB`), while shipping labels must stay uppercase.\nIf shared: `clean_text(s, uppercase: bool)` grows flags and both teams now coordinate edits.\nAfter: keep two tiny domain helpers:\n- `normalize_invoice_field(raw)` -> strips whitespace, preserves SKU case.\n- `normalize_shipping_label(raw)` -> strips whitespace + uppercases for carrier sorting.\nnote: Before they looked syntactically identical; after domain rules diverged, separate copies let each rule evolve without flags. True duplication case: 4 call sites all computing `round_half_even_cents` for money get one shared helper because rule and change reason are identical."
+}
+fallbacks {
+  condition: "Two copies are 150 lines each with 140 identical lines"
+  strategy: "Extract the identical core computation (pure function) while keeping the 10 differing lines at each call site as explicit parameters or wrappers."
+}
+pitfalls: "Extracting a shared helper with a `mode` or `flag` parameter that every caller must set — abstraction failed to find real sameness."
+pitfalls: "Deduplicating test setup by hiding important input differences behind a helper — tests become harder to read and debug."
+pitfalls: "Keeping 5 copies of a security validation rule because 'duplication is cheaper' — critical rule must be single-sourced."
+pitfalls: "Over-correction: treating every accidental two-line syntax match as duplication to eliminate."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that duplication is cheaper than an abstraction over an unproven sameness."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "mode-flag smell check"
+  pass_condition: "Newly extracted helper has no boolean/enum flag that switches between old call sites' distinct behaviors"
+  limit: "Some legitimate helpers take configuration values (precision, separator) that are data, not behavior switches."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: abstractions over unproven sameness does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "third-use evidence check"
+  pass_condition: "Each extracted shared helper names at least 2–3 real call sites and the single domain rule it enforces"
+  limit: "Requires reviewer judgement about whether call sites truly share one rule."
 }
 sources: "cs50-abstraction"
 sources: "metz-wrong-abstraction"

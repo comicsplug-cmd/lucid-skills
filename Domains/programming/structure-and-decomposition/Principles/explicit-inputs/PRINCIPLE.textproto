@@ -3,20 +3,20 @@ name: "Explicit Inputs"
 law: "A function receives its inputs as arguments and returns its result."
 why: "Inputs arriving through globals or hidden state make the unit depend on its caller, so it cannot be reused or tested alone."
 how: "Pass state in and return results out. Make hidden dependencies into arguments."
-scope: "Situations in Structure And Decomposition that involve explicit inputs."
+scope: "Designing function signatures for units that need data from callers, configuration, environment, or other modules."
 break_allowed: true
 deliberate_break {
-  condition: "A framework entry point may read configuration from its context. A reusable unit hiding dependencies in globals is the defect."
-  justification: "In the stated situation the trade-off for 'Explicit Inputs' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A function that intentionally wraps a process-wide OS/platform facility (e.g. `print`, `time.now`, logging) where passing clock/stdout through every call adds noise without test benefit."
+  justification: "Ambient platform primitives like stdout or system clock are globally unique singletons; explicit injection is valuable only when tests need deterministic time/IO control."
+  cost_or_risk: "Even ambient helpers become hard to test when hidden inside business logic; inject clock/IO at business boundary where determinism matters."
 }
 evidence {
   source_id: "exercism-functions"
-  relevance: "Source supports principle 'Explicit Inputs' (explicit-inputs) of Structure And Decomposition: A function receives its inputs as arguments and returns its result."
+  relevance: "Exercism Python: Functions (About, Exercism Python Functions concept) — supports 'Explicit Inputs': Pass state in and return results out. Make hidden dependencies into arguments."
 }
 evidence {
   source_id: "python-defining-functions"
-  relevance: "Source supports principle 'Explicit Inputs' (explicit-inputs) of Structure And Decomposition: A function receives its inputs as arguments and returns its result."
+  relevance: "Python Tutorial: Defining Functions (Defining Functions, Python 3 Tutorial) — supports 'Explicit Inputs': Pass state in and return results out. Make hidden dependencies into arguments."
 }
 related_guides: "structure-and-decomposition-composition"
 related_guides: "structure-and-decomposition-one-task"

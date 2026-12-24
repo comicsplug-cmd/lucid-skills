@@ -3,20 +3,20 @@ name: "Smallest Case"
 law: "The failing case shrinks until removing any part makes it pass."
 why: "Every element left in the case is a suspect the investigator carries. The smallest case has the fewest suspects."
 how: "Remove inputs and lines one at a time, keeping the failure after each removal."
-scope: "Situations in Debugging that involve smallest case."
+scope: "Shrinking a failing input or scenario until every remaining element is necessary for the failure."
 break_allowed: true
 deliberate_break {
-  condition: "A race or integration failure may need its full environment to reproduce. Shrinking away the trigger and losing the failure is the defect."
-  justification: "In the stated situation the trade-off for 'Smallest Case' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Failure requires full system interaction such as race between two concurrent requests where minimal schedule must be forced with synchronization hooks rather than shrinking data alone."
+  justification: "Concurrency bugs depend on interleaving; you shrink timing windows/schedules with barriers instead of deleting one request that triggers the race."
+  cost_or_risk: "Forced schedules can be complex to reproduce without deterministic test hooks."
 }
 evidence {
   source_id: "cs50-debugging"
-  relevance: "Source supports principle 'Smallest Case' (smallest-case) of Debugging: The failing case shrinks until removing any part makes it pass."
+  relevance: "CS50x Notes: Debugging (Debugging, CS50x Lecture 2 notes) — supports 'Smallest Case': Remove inputs and lines one at a time, keeping the failure after each removal."
 }
 evidence {
   source_id: "python-pdb"
-  relevance: "Source supports principle 'Smallest Case' (smallest-case) of Debugging: The failing case shrinks until removing any part makes it pass."
+  relevance: "Python Library: pdb, the Python Debugger (pdb — The Python Debugger, Python Standard Library) — supports 'Smallest Case': Remove inputs and lines one at a time, keeping the failure after each removal."
 }
 related_guides: "debugging-reproduce-first"
 related_guides: "debugging-reproduce-shrink-inspect"

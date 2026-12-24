@@ -1,35 +1,54 @@
 id: "naming-scope-sized"
 principle_id: "scope-sized"
 title: "Size names to their scope: short inside the loop, explicit at module level."
-when: "When working on naming and the rule 'Scope Sized' applies. The wider a name's scope, the more the name must say."
-when_not: "The scope of 'Scope Sized' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Function has 3 loops each using `i`, `data`, and `result`, while a module-level dict is also called `result` — long scope with tiny vague name causes shadowing bugs."
+when_not: "A module-level public constant or widely used class name may be short only if it is a globally recognized domain term (e.g. `HTTPStatus`, `UserId`). Short names (`i`, `n`, `acc`) belong in 3-line scopes; long descriptive names belong on parameters, fields, and module exports."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Size names to their scope: short inside the loop, explicit at module level."
+  instruction: "For every new binding, check its scope span in lines and number of sibling names visible at its use sites."
   condition: "always"
-  expected: "Observable result after completing 'Size names to their scope: short inside the loop, explicit at module level'"
+  expected: "Scope span and sibling count known before choosing name."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a very short scope may use a conventional loop index i."
+  instruction: "Use short names only for scopes under ~5 lines with no nesting/shadowing risk; use full domain names for function parameters, fields, and module-level items."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a very short scope may use a conventional loop index i'"
+  expected: "Wide-scope bindings carry full descriptive domain names."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Rename shadowed or ambiguous short names (`data`, `result`, `value`) that collide with outer bindings."
+  condition: "when shadowing occurs"
+  expected: "No inner binding shadows outer name with different meaning."
 }
-pitfalls: "A loop-local name is read beside its assignment."
-pitfalls: "A module-level name is read alone, far from both."
-pitfalls: "A one-letter module-level name is the defect."
+steps {
+  instruction: "Avoid redundant prefix repetition when scope is tiny (`user` inside `for user in users:` loop), but keep domain words on public APIs."
+  condition: "always"
+  expected: "Names carry enough meaning for their visible lifetime without excess repetition."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Scope-sized naming before and after"
+  language: "text"
+  body: "Before (short vague names at wide scope, shadowing module state):\nresult = {}  # module-level cache\n\ndef process(rows):\n    result = []          # shadows module cache unintentionally!\n    for r in rows:\n        t = 0\n        for c in r:\n            t += c\n        result.append(t)\n    return result\n\nAfter (descriptive names where scope is wide; short names only in tiny inner scope):\nrow_totals_cache = {}\n\ndef row_sum_totals(rows):\n    totals = []\n    for row in rows:\n        running_total = 0\n        for cell in row:\n            running_total += cell\n        totals.append(running_total)\n    return totals\nnote: Module cache renamed to avoid shadowing; 10-line function bindings use full words; inner cell loop is clear without abbreviations."
+}
+fallbacks {
+  condition: "Tight mathematical kernel with documented notation"
+  strategy: "Keep short symbols in the inner 3–5 line kernel and document formula in docstring; keep descriptive names on the outer function boundary."
+}
+pitfalls: "Module-level global named `x` or `tmp` used across 20 functions."
+pitfalls: "Function parameter named `d` used 40 lines later where reader forgets what `d` held."
+pitfalls: "Inner loop `for item in items:` shadowing outer `item` with different type/meaning."
+pitfalls: "Over-correction: 45-character variable names in a 2-line comprehension (`filtered_active_enterprise_customers_with_overdue_invoices = ...` repeated every line)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that the wider a name's scope, the more the name must say."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "shadowing lint check"
+  pass_condition: "Linter reports zero shadowed outer bindings in changed functions"
+  limit: "Shadowing lints miss same-name-but-different-object dynamic scoping in some languages."
+  command: "ruff check --select A001,A002 ."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: a one-letter module-level name does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "wide-scope name length review"
+  pass_condition: "Every parameter, field, and module-level name is at least 2 full domain words unless a documented global acronym"
+  limit: "Mechanical length check cannot judge semantic quality of the chosen words."
 }
 sources: "google-pyguide-naming"
 sources: "pep8-function-names"

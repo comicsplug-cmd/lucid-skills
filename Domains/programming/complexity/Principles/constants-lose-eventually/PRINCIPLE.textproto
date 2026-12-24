@@ -3,20 +3,20 @@ name: "Constants Lose Eventually"
 law: "A worse growth rate eventually beats any constant-factor advantage."
 why: "Big-O discards constants. A fast quadratic still loses to a slow linear once input passes the crossover the constants bought."
 how: "Fix the growth class first whenever inputs can grow. Tune constants only inside the right class."
-scope: "Situations in Complexity that involve constants lose eventually."
+scope: "Choosing between optimizing constant factors of an algorithm versus changing its asymptotic growth class as input size grows."
 break_allowed: true
 deliberate_break {
-  condition: "A bounded small input may favour the lower-constant implementation. Tuning constants inside the wrong growth class is the defect."
-  justification: "In the stated situation the trade-off for 'Constants Lose Eventually' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Input size is provably bounded by a tiny constant ceiling (for example <=64 items in a UI dropdown) where growth class differences never manifest."
+  justification: "For bounded tiny N, an O(n^2) loop over 10 elements is simpler and faster in wall time than building a hash index with allocation overhead."
+  cost_or_risk: "Bounds can change later; document the hard bound and add a test/assertion or revisit note if data can exceed it."
 }
 evidence {
   source_id: "wikipedia-amdahl"
-  relevance: "Source supports principle 'Constants Lose Eventually' (constants-lose-eventually) of Complexity: A worse growth rate eventually beats any constant-factor advantage."
+  relevance: "Wikipedia: Amdahl's Law (Amdahl's law, Wikipedia) — supports 'Constants Lose Eventually': Fix the growth class first whenever inputs can grow. Tune constants only inside the right class."
 }
 evidence {
   source_id: "wikipedia-big-o"
-  relevance: "Source supports principle 'Constants Lose Eventually' (constants-lose-eventually) of Complexity: A worse growth rate eventually beats any constant-factor advantage."
+  relevance: "Wikipedia: Big O Notation (Big O notation, Wikipedia) — supports 'Constants Lose Eventually': Fix the growth class first whenever inputs can grow. Tune constants only inside the right class."
 }
 related_guides: "complexity-growth-rate"
 related_guides: "complexity-serial-fraction"

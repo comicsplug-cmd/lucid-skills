@@ -3,20 +3,20 @@ name: "Concrete First"
 law: "An abstraction follows repeated concrete uses and never precedes them."
 why: "An abstraction designed before its uses exist guesses at a sameness the uses would have corrected."
 how: "Write the concrete version. Extract the abstraction after the uses repeat."
-scope: "Situations in Abstraction that involve concrete first."
+scope: "Introducing a shared interface, base class, generic helper, or utility module while only one or two concrete call sites exist."
 break_allowed: true
 deliberate_break {
-  condition: "A well-known standard abstraction may be used before local uses repeat. Inventing a new abstraction before its uses exist is the defect."
-  justification: "In the stated situation the trade-off for 'Concrete First' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A public API boundary owned by another team or a stable specification contract requires an interface before third-party implementors arrive."
+  justification: "Published contracts need a fixed abstract surface so independent implementors can code against it before all concrete implementations exist."
+  cost_or_risk: "Premature public interfaces freeze names and signatures that are costly to change once external code depends on them."
 }
 evidence {
   source_id: "cs50-abstraction"
-  relevance: "Source supports principle 'Concrete First' (concrete-first) of Abstraction: An abstraction follows repeated concrete uses and never precedes them."
+  relevance: "CS50x Notes: Abstraction (Abstraction, CS50x Lecture 0 notes) — supports 'Concrete First': Write the concrete version. Extract the abstraction after the uses repeat."
 }
 evidence {
   source_id: "metz-wrong-abstraction"
-  relevance: "Source supports principle 'Concrete First' (concrete-first) of Abstraction: An abstraction follows repeated concrete uses and never precedes them."
+  relevance: "Sandi Metz: The Wrong Abstraction (The Wrong Abstraction, Sandi Metz (asserted in the 2014 talk, republished 2016)) — supports 'Concrete First': Write the concrete version. Extract the abstraction after the uses repeat."
 }
 related_guides: "abstraction-duplication-first"
 related_guides: "abstraction-hidden-inside"

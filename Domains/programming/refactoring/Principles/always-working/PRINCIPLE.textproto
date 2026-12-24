@@ -3,16 +3,16 @@ name: "Always Working"
 law: "The system stays fully working between transformations."
 why: "A long broken interval turns the restructuring into a big-bang rewrite with no safe point to return to."
 how: "Keep the system working after each step. Commit the working state."
-scope: "Situations in Refactoring that involve always working."
+scope: "Restructuring existing code that already passes tests and serves production traffic."
 break_allowed: true
 deliberate_break {
-  condition: "A branch being prepared for a merge may temporarily fail its own new tests. Leaving the main line broken across transformations is the defect."
-  justification: "In the stated situation the trade-off for 'Always Working' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A short-lived experimental branch or prototype explicitly not deployed and not shared with other developers can be rewritten wholesale."
+  justification: "Throwaway local prototype has no users or concurrent contributors relying on it staying green during exploration."
+  cost_or_risk: "Prototypes that survive into team review should be brought under tests before further incremental refactoring."
 }
 evidence {
   source_id: "fowler-refactoring"
-  relevance: "Source supports principle 'Always Working' (always-working) of Refactoring: The system stays fully working between transformations."
+  relevance: "Martin Fowler: Refactoring (Definition, refactoring.com) — supports 'Always Working': Keep the system working after each step. Commit the working state."
 }
 related_guides: "refactoring-behaviour-preserved"
 related_guides: "refactoring-cheaper-next-change"

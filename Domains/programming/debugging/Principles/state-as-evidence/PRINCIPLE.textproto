@@ -3,20 +3,20 @@ name: "State as Evidence"
 law: "State at the failure is evidence. Beliefs about state are not."
 why: "The wrong value is somewhere specific. Inspection finds it, reasoning about it does not."
 how: "Inspect frames and variables at the failure before changing any code."
-scope: "Situations in Debugging that involve state as evidence."
+scope: "Inspecting actual runtime values at the failure point with debugger, breakpoints, or structured state dumps instead of reasoning from assumptions."
 break_allowed: true
 deliberate_break {
-  condition: "A production incident with no debugger may rely on captured traces and logs. Guessing state without inspecting any evidence is the defect."
-  justification: "In the stated situation the trade-off for 'State as Evidence' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Pure static analysis or type-checker errors that point directly to a compile-time contradiction with zero runtime execution involved."
+  justification: "Compile-time type errors are proven contradictions in source code; runtime state inspection cannot add evidence where no execution occurs."
+  cost_or_risk: "Compile-time checks cannot reveal dynamic data issues like wrong config values or race conditions."
 }
 evidence {
   source_id: "cs50-debugging"
-  relevance: "Source supports principle 'State as Evidence' (state-as-evidence) of Debugging: State at the failure is evidence. Beliefs about state are not."
+  relevance: "CS50x Notes: Debugging (Debugging, CS50x Lecture 2 notes) — supports 'State as Evidence': Inspect frames and variables at the failure before changing any code."
 }
 evidence {
   source_id: "python-pdb"
-  relevance: "Source supports principle 'State as Evidence' (state-as-evidence) of Debugging: State at the failure is evidence. Beliefs about state are not."
+  relevance: "Python Library: pdb, the Python Debugger (pdb — The Python Debugger, Python Standard Library) — supports 'State as Evidence': Inspect frames and variables at the failure before changing any code."
 }
 related_guides: "debugging-reproduce-first"
 related_guides: "debugging-reproduce-shrink-inspect"

@@ -3,16 +3,16 @@ name: "Behaviour Preserved"
 law: "Refactoring changes internal structure without changing observable behavior."
 why: "A change that also moves behavior is two changes. When it breaks, nobody can tell which half did it."
 how: "Name the behavior that must not move before the first transformation."
-scope: "Situations in Refactoring that involve behaviour preserved."
+scope: "Changing internal structure (names, function boundaries, data layout, algorithms) of code with external callers or users."
 break_allowed: true
 deliberate_break {
-  condition: "A deliberate behaviour change is allowed as a separate commit with its own review. Mixing it into a refactor is the defect."
-  justification: "In the stated situation the trade-off for 'Behaviour Preserved' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "The task explicitly asks for a behavior change or bug fix; that work is a feature/fix, not a refactor, and must be reviewed and tested against new expected behavior."
+  justification: "Fixing a bug intentionally changes observable behavior from wrong to right; calling it refactoring would hide the semantic change from reviewers and tests."
+  cost_or_risk: "Bug fixes still benefit from tests that pin old vs new behavior explicitly and separate commits."
 }
 evidence {
   source_id: "fowler-refactoring"
-  relevance: "Source supports principle 'Behaviour Preserved' (behaviour-preserved) of Refactoring: Refactoring changes internal structure without changing observable behavior."
+  relevance: "Martin Fowler: Refactoring (Definition, refactoring.com) — supports 'Behaviour Preserved': Name the behavior that must not move before the first transformation."
 }
 related_guides: "refactoring-cheaper-next-change"
 related_guides: "refactoring-refactor-in-small-preserving-steps"

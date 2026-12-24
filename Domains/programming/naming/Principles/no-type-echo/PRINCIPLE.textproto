@@ -3,20 +3,20 @@ name: "No Type Echo"
 law: "A name does not repeat the type of the thing it names."
 why: "A type already stated by the declaration adds no information when the name restates it, and the restatement goes stale when the type changes."
 how: "Drop type prefixes and suffixes the declaration already states."
-scope: "Situations in Naming that involve no type echo."
+scope: "Naming variables, parameters, fields, and functions whose type or prefix already states their kind (Hungarian notation, `str_name`, `list_users`)."
 break_allowed: true
 deliberate_break {
-  condition: "A name may echo a unit or domain concept (userName) when the type is not restated. Redundant type prefixes and suffixes are the defect."
-  justification: "In the stated situation the trade-off for 'No Type Echo' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Names must disambiguate two values of the same type (e.g. `billing_address` vs `shipping_address`, `start_date` vs `end_date`) by role rather than type."
+  justification: "When two values share one type, role words are the only way readers tell them apart; the type adds no distinguishing information."
+  cost_or_risk: "Dropping role qualifiers in the name of removing type echoes can confuse two same-typed parameters."
 }
 evidence {
   source_id: "google-pyguide-naming"
-  relevance: "Source supports principle 'No Type Echo' (no-type-echo) of Naming: A name does not repeat the type of the thing it names."
+  relevance: "Google Python Style Guide: Naming (3.16 Naming, Google Python Style Guide) — supports 'No Type Echo': Drop type prefixes and suffixes the declaration already states."
 }
 evidence {
   source_id: "pep8-function-names"
-  relevance: "Source supports principle 'No Type Echo' (no-type-echo) of Naming: A name does not repeat the type of the thing it names."
+  relevance: "PEP 8: Function and Variable Names (Function and Variable Names, PEP 8) — supports 'No Type Echo': Drop type prefixes and suffixes the declaration already states."
 }
 related_guides: "naming-name-for-readers-and-scope"
 related_guides: "naming-readability"

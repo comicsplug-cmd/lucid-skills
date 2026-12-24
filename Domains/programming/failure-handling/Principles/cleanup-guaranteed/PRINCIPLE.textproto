@@ -3,20 +3,20 @@ name: "Cleanup Guaranteed"
 law: "Cleanup runs on every path out of a unit, failure included."
 why: "Resources released only on the success path leak exactly when the program is already in trouble."
 how: "Release resources in a finally-style construct that runs on success and failure alike."
-scope: "Situations in Failure Handling that involve cleanup guaranteed."
+scope: "Managing locks, file handles, temporary directories, DB transactions, and network connections across normal and error exits."
 break_allowed: true
 deliberate_break {
-  condition: "A process may rely on OS cleanup at exit for one-shot scripts. Leaking handles in a long-running unit is the defect."
-  justification: "In the stated situation the trade-off for 'Cleanup Guaranteed' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Process-aborting failures (OOM kill, SIGKILL, power loss) where OS reclaims process resources; cleanup guarantees apply to in-process control flow exits, not killed processes."
+  justification: "The operating system closes file descriptors and sockets and releases process memory when a process dies, so in-language cleanup hooks cannot and need not run on SIGKILL."
+  cost_or_risk: "OS cleanup does not roll back external transactions or remove temporary files on disk unless recovered at next startup."
 }
 evidence {
   source_id: "python-exceptions"
-  relevance: "Source supports principle 'Cleanup Guaranteed' (cleanup-guaranteed) of Failure Handling: Cleanup runs on every path out of a unit, failure included."
+  relevance: "Python Tutorial: Errors and Exceptions (Handling Exceptions, Python 3 Tutorial) — supports 'Cleanup Guaranteed': Release resources in a finally-style construct that runs on success and failure alike."
 }
 evidence {
   source_id: "rust-result"
-  relevance: "Source supports principle 'Cleanup Guaranteed' (cleanup-guaranteed) of Failure Handling: Cleanup runs on every path out of a unit, failure included."
+  relevance: "The Rust Book: Recoverable Errors with Result (Recoverable Errors with Result, The Rust Book) — supports 'Cleanup Guaranteed': Release resources in a finally-style construct that runs on success and failure alike."
 }
 related_guides: "failure-handling-handle-specific-failures-and-clean-up"
 related_guides: "failure-handling-nothing-swallowed"

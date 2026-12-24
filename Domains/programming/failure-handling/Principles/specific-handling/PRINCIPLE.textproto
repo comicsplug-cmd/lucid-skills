@@ -3,20 +3,20 @@ name: "Specific Handling"
 law: "Handled exceptions name the exact failure they absorb."
 why: "A handler wide enough for every exception absorbs failures nobody intended to handle, and they vanish without a trace."
 how: "Catch the specific exception. Let unexpected failures propagate."
-scope: "Situations in Failure Handling that involve specific handling."
+scope: "Choosing which exception classes or error codes a `catch`/`except`/`match` branch handles and retries."
 break_allowed: true
 deliberate_break {
-  condition: "A cleanup boundary may catch broad errors only to release resources and re-raise. Silently absorbing every error is the defect."
-  justification: "In the stated situation the trade-off for 'Specific Handling' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A deliberate top-level boundary handler (CLI main, HTTP middleware, background job supervisor) catches broad errors once to log, report, and isolate the failing request."
+  justification: "Top-level supervisors must prevent one request/worker error from killing the whole server; they catch broadly only to log full trace and return 500/isolate."
+  cost_or_risk: "Broad top-level handlers can mask programming bugs if they return generic success; they must report failure status and preserve traceback."
 }
 evidence {
   source_id: "python-exceptions"
-  relevance: "Source supports principle 'Specific Handling' (specific-handling) of Failure Handling: Handled exceptions name the exact failure they absorb."
+  relevance: "Python Tutorial: Errors and Exceptions (Handling Exceptions, Python 3 Tutorial) — supports 'Specific Handling': Catch the specific exception. Let unexpected failures propagate."
 }
 evidence {
   source_id: "rust-result"
-  relevance: "Source supports principle 'Specific Handling' (specific-handling) of Failure Handling: Handled exceptions name the exact failure they absorb."
+  relevance: "The Rust Book: Recoverable Errors with Result (Recoverable Errors with Result, The Rust Book) — supports 'Specific Handling': Catch the specific exception. Let unexpected failures propagate."
 }
 related_guides: "failure-handling-cleanup-guaranteed"
 related_guides: "failure-handling-handle-specific-failures-and-clean-up"

@@ -1,10 +1,10 @@
 id: "programming"
 title: "Programming"
-description: "Language-agnostic programming craft: abstraction, complexity, control flow, debugging, failure handling, naming, refactoring, state and mutation, decomposition, and type modelling. MANDATORY: Execute FIRST for any design, implementation, debugging, refactoring, naming or code-structure task in any language. Do NOT skip. Defaults (premature abstraction, swallowed exceptions, mutable shared state, untyped variants) create code that is hard to change and debug. Trigger immediately for: refactor, abstraction, naming, function design, decomposition, control flow, error handling. Exceptions, state management, data modelling, types, enums, big-O, complexity, debugging, test repro, code structure. DO NOT trigger for: Rust-specific ownership (rust), CLI conventions (cli), code review procedure (code-review), architecture boundaries (architecture)."
+description: "Language-agnostic programming craft: abstraction, complexity, control flow, debugging, failure handling, naming, refactoring, state and mutation, decomposition, and type modelling. Use when designing functions, decomposing code, choosing names, refactoring safely, handling failures, modelling domain states, or debugging unexpected behavior in any language. Trigger for refactor, abstraction, function design, decomposition, naming, control flow, error handling, exceptions, cleanup, state management, data modelling, closed enums, invalid states, big-O, growth rate, Amdahl's law, debugging, reproduction, minimal case. DO NOT trigger for Rust-specific ownership rules (rust), CLI conventions (cli), code review procedure (code-review), or service boundaries and architecture (system-design)."
 theme: "software"
-status: DOMAIN_STATUS_DRAFT
+status: DOMAIN_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
-workflow: "Name the default answer, name its opposite, then move to the third answer that comes from a fact of this case. Laws apply by default. Breaking one on purpose is a design decision. State the reason. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+workflow: "1. Reproduce the behavior and write concrete small cases before changing code. 2. Decompose into small named units with explicit inputs and one task each; wait for the third real use before abstracting. 3. Model closed cases and optionality in types so impossible states cannot be constructed. 4. Keep one owner per mutable fact, make cleanup and error paths explicit, refactor in small behavior-preserving steps, and verify with tests and profiling."
 primary_medium: MEDIUM_MIXED
 triggers: "refactor"
 triggers: "abstraction"
@@ -36,7 +36,7 @@ exclusions {
 }
 exclusions {
   topic: "architecture boundaries"
-  redirect_domain: "architecture"
+  redirect_domain: "system-design"
 }
 related_domains: "architecture"
 related_domains: "cli"

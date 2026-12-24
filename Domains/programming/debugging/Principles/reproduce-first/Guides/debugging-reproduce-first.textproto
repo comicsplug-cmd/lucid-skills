@@ -1,35 +1,54 @@
 id: "debugging-reproduce-first"
 principle_id: "reproduce-first"
 title: "Capture the failing input and steps before opening the code."
-when: "When working on debugging and the rule 'Reproduce First' applies. Investigation starts from a reproduction, not a suspicion."
-when_not: "The scope of 'Reproduce First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Bug report says 'checkout sometimes fails'; developer immediately edits discount code from memory, deploys guess, bug persists and now two changes are conflated."
+when_not: "Active production outage where immediate mitigation (rollback, feature flag off, failover) is required first to restore service before root-cause reproduction. Before editing code, turn the report into a minimal failing test or script that fails consistently; keep it as regression test."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Capture the failing input and steps before opening the code."
+  instruction: "Capture exact inputs, environment/version, user/session IDs, timestamps, and error trace from the report."
   condition: "always"
-  expected: "Observable result after completing 'Capture the failing input and steps before opening the code'"
+  expected: "Reproduction ticket lists exact steps, input data, and observed vs expected outcome."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a hard crash may be reproduced from a core dump or failing test instead of manual steps."
+  instruction: "Run the scenario locally or in staging to confirm the failure occurs repeatedly; if intermittent, loop/batch or freeze timing to measure failure rate."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a hard crash may be reproduced from a core dump or failing test instead of manual steps'"
+  expected: "Failure observed directly at least once with captured output; intermittent bugs have measured rate or trigger condition."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Shrink reproduction to smallest automated test/script that still fails (one function/endpoint call with minimal payload)."
+  condition: "when reproduction is large"
+  expected: "Small failing test runs in seconds and fails for same reason as reported bug."
 }
-pitfalls: "A suspicion cannot be run."
-pitfalls: "Until the failure repeats on demand, every change is a guess tested against nothing."
-pitfalls: "Changing code before any reproduction is the defect."
+steps {
+  instruction: "Commit the failing test first (marked or on branch) and confirm it fails before making any fix change."
+  condition: "always"
+  expected: "CI/test log shows new test FAILS on current code before fix commit."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Failing reproduction before fix and passing regression test"
+  language: "python"
+  body: "def discount_cents(total_cents: int, code: str) -> int:\n    # BUG: empty/whitespace code returns 500 instead of 0 because '' is treated as valid 'SAVE5'\n    if code.strip().upper() in ('SAVE5', ''):\n        return 500\n    return 0\n\ndef fixed_discount_cents(total_cents: int, code: str) -> int:\n    if code.strip().upper() == 'SAVE5':\n        return min(500, total_cents)\n    return 0\n\ndef run() -> None:\n    # Step 1: reproduce exact failing input captured from bug report\n    reproduced = discount_cents(1200, '') == 500 and fixed_discount_cents(1200, '') == 0\n    assert reproduced, 'reproduction must fail on buggy function and pass on fix'\n    # Step 2: regression assertions for valid and invalid codes\n    assert fixed_discount_cents(1200, 'SAVE5') == 500\n    assert fixed_discount_cents(300, 'SAVE5') == 300\n    assert fixed_discount_cents(1200, '') == 0\n    assert fixed_discount_cents(1200, '   ') == 0\n    assert fixed_discount_cents(1200, 'BOGUS') == 0\n\nif __name__ == '__main__':\n    run()\n    print('reproduction + regression verified')"
+}
+fallbacks {
+  condition: "Bug only occurs in production data volumes or third-party sandbox"
+  strategy: "Capture sanitized production request payload/DB rows into a staging seed fixture or replay tool; never experiment blindly on production."
+}
+pitfalls: "Changing multiple candidate fixes at once without a failing repro — cannot tell which change fixed or broke what."
+pitfalls: "Saying 'cannot reproduce' after trying once on happy-path input different from user's exact payload."
+pitfalls: "Writing a test that passes on current buggy code (asserts wrong behavior or mocks the failing dependency away)."
+pitfalls: "Over-correction: spending days building full production replica before doing obvious rollback mitigation during active outage."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that investigation starts from a reproduction, not a suspicion."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "red-green reproduction check"
+  pass_condition: "New regression test fails with exact reported error/symptom on pre-fix commit and passes on fix commit"
+  limit: "Reproduction may match symptom but not underlying bug if multiple causes produce same error."
+  command: "pytest tests/test_regression_bug_123.py"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: changing code before any reproduction does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "repro determinism check"
+  pass_condition: "Running reproduction 5 times yields same failure before fix (or documents measured intermittent rate)"
+  limit: "Intermittent bugs need statistical confidence (e.g. 100-run loop), not single pass."
 }
 sources: "cs50-debugging"
 sources: "python-pdb"

@@ -1,32 +1,29 @@
 id: "refactoring-refactor-in-small-preserving-steps"
 principle_id: "always-working"
 title: "Refactor in small steps that keep behaviour and the system working."
-when: "Restructuring working code before adding a feature. A change mixes cleanup with behaviour change. A large rewrite is proposed to make future work easier."
-when_not: "The scope of 'Always Working' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Developer rewrites 6 modules across two days without running tests or committing intermediate states; at the end 40 tests fail and the original bug is buried under refactor changes."
+when_not: "A short-lived experimental branch or prototype explicitly not deployed and not shared with other developers can be rewritten wholesale. Keep tests green after every small refactor step; commit/checkpoint working states frequently so regressions stay attributable."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Name the observable behaviour that must not move before starting."
+  instruction: "Confirm the full relevant test suite passes before starting refactor (`green baseline`)."
   condition: "always"
-  expected: "Observable result after completing 'Name the observable behaviour that must not move before starting'"
+  expected: "Baseline test run recorded with zero failures."
 }
 steps {
-  instruction: "Keep the system working after each small transformation and commit it."
-  condition: "always"
-  expected: "Observable result after completing 'Keep the system working after each small transformation and commit it'"
+  instruction: "Make one small behavior-preserving transformation (rename, extract function, inline variable) and run tests immediately."
+  condition: "after each transformation"
+  expected: "Tests pass after each step; if red, revert that single step."
 }
 steps {
-  instruction: "Take one transformation at a time and verify before the next."
-  condition: "always"
-  expected: "Observable result after completing 'Take one transformation at a time and verify before the next'"
+  instruction: "Commit or checkpoint each green step (or batch 2–3 tiny mechanical steps) with descriptive message."
+  condition: "after green checkpoint"
+  expected: "Git history shows small refactor commits each passing tests."
 }
 steps {
-  instruction: "Refactor toward the next change you can see coming, not general tidiness."
+  instruction: "Never mix behavior changes or bug fixes into a pure refactor commit; land refactor first, then separate behavior-change commit."
   condition: "always"
-  expected: "Observable result after completing 'Refactor toward the next change you can see coming, not general tidiness'"
-}
-steps {
-  instruction: "Land any deliberate behaviour change as a separate commit."
-  condition: "always"
-  expected: "Observable result after completing 'Land any deliberate behaviour change as a separate commit'"
+  expected: "Refactor PR/commit diff contains zero behavior/feature changes and passes existing tests unchanged."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,28 +31,22 @@ artifacts {
   language: "python"
   body: "# Before: one branch computes and reports.\ndef invoice_total(items: list[int], taxed: bool) -> int:\n    total = sum(items)\n    if taxed:\n        total = int(total * 1.2)\n    print(\"invoice\", total)\n    return total\n\n# Step 1: preserve behaviour, separate pure calculation from reporting.\ndef calculate_total(items: list[int], taxed: bool) -> int:\n    total = sum(items)\n    return int(total * 1.2) if taxed else total\n\ndef invoice_total(items: list[int], taxed: bool) -> int:\n    total = calculate_total(items, taxed)\n    print(\"invoice\", total)\n    return total\n\nprint(invoice_total([10, 20], True))"
 }
-pitfalls: "Mixing behaviour change with refactor → nobody knows which caused a break."
-pitfalls: "A long broken interval → a big-bang rewrite with no safe return point."
-pitfalls: "Refactoring for imagined future needs → cost with no following change."
-pitfalls: "Large unverified transformations → failure is expensive to diagnose."
+fallbacks {
+  condition: "Legacy code has no test suite to confirm green baseline"
+  strategy: "Write characterization tests capturing current observable behavior for the area before refactoring; mark known-bug behavior explicitly so it can be fixed separately."
+}
+pitfalls: "Big-bang rewrite branch living for weeks while main moves ahead, merging becomes a conflict nightmare."
+pitfalls: "Refactoring and adding new features in the same commit, making regressions impossible to attribute."
+pitfalls: "Skipping test runs 'because change is only renaming' — IDE rename misses strings/dynamic references."
+pitfalls: "Over-correction: refusing to touch any code lacking 100% coverage even for safe mechanical renames covered by integration smoke tests."
 verify {
-  method: "observation"
-  pass_condition: "The preserved behaviour is named before the first transformation."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "step-wise test log"
+  pass_condition: "CI/test run after each commit shows passing suite; refactor commit has no new failing tests"
+  limit: "Test suite gaps can let behavior regressions pass green."
 }
 verify {
-  method: "observation"
-  pass_condition: "Each step leaves the system working and committed."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "A test or manual check verifies each step before the next."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The refactor points at a concrete upcoming change."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "refactor-only diff check"
+  pass_condition: "Refactor commit does not change assertions or add new feature behavior outside mechanical equivalence"
+  limit: "Reviewer judgement needed; large renames can hide subtle logic edits."
 }
 sources: "fowler-refactoring"

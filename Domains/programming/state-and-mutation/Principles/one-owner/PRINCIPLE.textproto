@@ -3,20 +3,20 @@ name: "One Owner"
 law: "Each piece of state has exactly one owner at a time."
 why: "Two owners write at different times and the value becomes whichever write landed last. Readers cannot tell which copy is current."
 how: "Name the owner of every value. Transfer ownership explicitly when it moves."
-scope: "Situations in State And Mutation that involve one owner."
+scope: "Assigning ownership of mutable state among modules, components, objects, or concurrent tasks."
 break_allowed: true
 deliberate_break {
-  condition: "A read-only shared value has many readers and one owner. Two writers sharing mutation without a rule is the defect."
-  justification: "In the stated situation the trade-off for 'One Owner' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Read-only configuration or immutable constants shared by all modules need no single mutable owner because nobody mutates them."
+  justification: "Immutable shared values have no write path, so multiple readers cannot conflict or produce divergent state."
+  cost_or_risk: "Even shared immutable config must have one authoritative source file/loader so copies don't diverge at load time."
 }
 evidence {
   source_id: "react-state-structure"
-  relevance: "Source supports principle 'One Owner' (one-owner) of State And Mutation: Each piece of state has exactly one owner at a time."
+  relevance: "React Docs: Choosing the State Structure (Avoid duplication in state, React Docs) — supports 'One Owner': Name the owner of every value. Transfer ownership explicitly when it moves."
 }
 evidence {
   source_id: "rust-ownership"
-  relevance: "Source supports principle 'One Owner' (one-owner) of State And Mutation: Each piece of state has exactly one owner at a time."
+  relevance: "The Rust Book: What Is Ownership (What Is Ownership?, The Rust Book) — supports 'One Owner': Name the owner of every value. Transfer ownership explicitly when it moves."
 }
 related_guides: "state-and-mutation-flat-state"
 related_guides: "state-and-mutation-ownership-rules"

@@ -1,40 +1,53 @@
 id: "control-flow-decisions-as-branches"
 principle_id: "decisions-as-branches"
 title: "Name the decision each branch makes."
-when: "When working on control flow and the rule 'Decisions as Branches' applies. Each branch in code represents one real decision in the problem."
-when_not: "The scope of 'Decisions as Branches' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Function has 14 nested if/else branches where 6 branches perform identical action and 3 branches check the same flag twice, obscuring the 3 actual business rules."
+when_not: "Defensive input validation for structurally impossible combinations (exhaustiveness guards) where no business decision differs but type-system narrowing needs a guard. Count the distinct outcomes; write one branch per real case, collapse identical outcomes, and flatten early exits."
+prerequisites: "Relevant function or module source and its existing tests"
+prerequisites: "Concrete failing input, example data, or refactoring goal tied to a real upcoming change"
 steps {
-  instruction: "Name the decision each branch makes."
+  instruction: "List each distinct outcome of the logic in a table mapping condition -> action."
   condition: "always"
-  expected: "Observable result after completing 'Name the decision each branch makes'"
+  expected: "Table has one row per unique business outcome."
 }
 steps {
-  instruction: "Merge branches deciding the same thing twice."
-  condition: "always"
-  expected: "Observable result after completing 'Merge branches deciding the same thing twice'"
+  instruction: "Collapse branches that execute the same action into combined conditions or a lookup table."
+  condition: "when multiple branches share identical action"
+  expected: "Branch count drops to match distinct outcome count."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a branch may encode one decision with several guards in sequence."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a branch may encode one decision with several guards in sequence'"
+  instruction: "Flatten nested if/else using guard clauses (early return) for preconditions and invalid states."
+  condition: "when nesting exceeds 2 levels"
+  expected: "Main success path sits at lowest indentation level and reads top-to-bottom."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Replace long enum/type dispatch chains with polymorphic methods or pattern matching if branch count grows with new cases."
+  condition: "when branch list grows for every new type"
+  expected: "Adding a new case touches one dispatch point or type implementation instead of 5 switch blocks."
 }
-pitfalls: "A branch deciding nothing doubles the paths a reader traces."
-pitfalls: "A branch deciding two things hides both behind one test."
-pitfalls: "One branch deciding two things at once is the defect."
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Branches matching distinct business outcomes in Python"
+  language: "python"
+  body: "def shipping_cost_cents(order_total_cents: int, member_tier: str) -> int:\n    if order_total_cents < 0:\n        raise ValueError('order total must be non-negative')\n    if order_total_cents >= 10_000 or member_tier == 'vip':\n        return 0\n    if member_tier == 'plus':\n        return 299\n    return 599\n\ndef run() -> None:\n    # 3 distinct outcomes: free, plus rate, standard rate\n    assert shipping_cost_cents(12_000, 'basic') == 0\n    assert shipping_cost_cents(5_000, 'vip') == 0\n    assert shipping_cost_cents(5_000, 'plus') == 299\n    assert shipping_cost_cents(5_000, 'basic') == 599\n    try:\n        shipping_cost_cents(-1, 'basic')\n        raise AssertionError('negative total must fail')\n    except ValueError:\n        pass\n\nif __name__ == '__main__':\n    run()\n    print('branch table verified')"
+}
+fallbacks {
+  condition: "Branch count is huge because 30 countries each have a tiny rate adjustment"
+  strategy: "Move per-case data into a table/map lookup (`RATES[country]`) and keep code branches for rules, not data rows."
+}
+pitfalls: "Nested `if` pyramid 5 levels deep where each level only checks one guard condition."
+pitfalls: "Duplicate branches checking `if (is_admin)` twice inside one function with different side effects hidden between."
+pitfalls: "Using `else if` chains where a dict/table lookup expresses the same mapping more clearly."
+pitfalls: "Over-correction: forcing every simple 2-branch `if/else` into polymorphic class hierarchies."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that each branch in code represents one real decision in the problem."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "outcome-to-branch count check"
+  pass_condition: "Number of code branches matches number of distinct documented outcomes (no duplicate-action branches)"
+  limit: "Manual review needed to confirm two branches with similar syntax truly have identical outcomes."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: one branch deciding two things at once does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "nesting depth check"
+  pass_condition: "No conditional nesting deeper than 2 levels in target function (enforced by linter threshold)"
+  limit: "Depth limit doesn't catch long flat if/else-if chains."
 }
 sources: "cs50-conditionals"
 sources: "mdn-conditionals"
