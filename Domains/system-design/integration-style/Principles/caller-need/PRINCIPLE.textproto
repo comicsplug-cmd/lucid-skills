@@ -3,24 +3,24 @@ name: "Caller Need"
 law: "The choice follows the caller's need for the answer."
 why: "A caller that cannot continue without a result has a synchronous dependency regardless of what the queue is called."
 how: "Choose sync when the answer is required now and async when work can reconcile later."
-scope: "Situations in Integration Style that involve caller need."
+scope: "Choosing synchronous request/response versus asynchronous event or batch integration between two services based on what the caller does with the answer."
 break_allowed: true
 deliberate_break {
-  condition: "A fire-and-forget event may be right when no answer is needed. Forcing request-response everywhere is the defect."
-  justification: "In the stated situation the trade-off for 'Caller Need' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A pure fire-and-forget audit log or analytics event whose loss or delay does not affect caller's immediate decision can be sent asynchronously even if a generic template suggested sync confirmation."
+  justification: "Audit or telemetry pipelines do not block user flow and tolerate seconds of delay; synchronous acknowledgement adds latency with no decision benefit."
+  cost_or_risk: "Fire-and-forget still needs durable buffering (queue/outbox) so events are not lost on process crash."
 }
 evidence {
   source_id: "fowler-consumer-driven-contracts"
-  relevance: "Source supports principle 'Caller Need' (caller-need) of Integration Style: The choice follows the caller's need for the answer."
+  relevance: "Martin Fowler: Consumer-Driven Contracts (Martin Fowler: Consumer-Driven Contracts) — supports 'Caller Need': Choose sync when the answer is required now and async when work can reconcile later."
 }
 evidence {
   source_id: "fowler-event-driven"
-  relevance: "Source supports principle 'Caller Need' (caller-need) of Integration Style: The choice follows the caller's need for the answer."
+  relevance: "Chris Richardson (microservices.io): Event-driven architecture (Event-driven architecture pattern, Example) — supports 'Caller Need': Choose sync when the answer is required now and async when work can reconcile later."
 }
 evidence {
   source_id: "fowler-microservices"
-  relevance: "Source supports principle 'Caller Need' (caller-need) of Integration Style: The choice follows the caller's need for the answer."
+  relevance: "Martin Fowler: Microservices (Microservices, Microservices and SOA (business capabilities)) — supports 'Caller Need': Choose sync when the answer is required now and async when work can reconcile later."
 }
 related_guides: "contracts-compatibility-rule"
 related_guides: "contracts-contract-test"

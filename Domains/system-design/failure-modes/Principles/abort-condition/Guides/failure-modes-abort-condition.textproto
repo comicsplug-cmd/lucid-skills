@@ -1,34 +1,53 @@
 id: "failure-modes-abort-condition"
 principle_id: "abort-condition"
 title: "Rehearse in staging with an abort trigger and a named owner, and close the."
-when: "When working on failure modes and the rule 'Abort Condition' applies. An experiment without an abort condition is a scheduled outage."
-when_not: "The scope of 'Abort Condition' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Team starts a 5% canary for new checkout pricing engine with 'we will watch dashboards' and no numeric abort threshold or automated rollback trigger."
+when_not: "A read-only, zero-side-effect dark launch that cannot alter user-visible state or cost still needs a rollback switch but does not need automated metric abort logic if a human reviews within minutes. Before enabling any ramp step, define numeric abort metrics and exact rollback command."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Rehearse in staging with an abort trigger and a named owner, and close the postmortem with a system change."
-  condition: "always"
-  expected: "Observable result after completing 'Rehearse in staging with an abort trigger and a named owner, and close the postmortem with a system change'"
+  instruction: "Define 2–4 leading abort metrics with exact thresholds and observation window (e.g. 5xx rate >1% over 5 min, checkout p99 latency >800ms over 5 min, payment mismatch count >0)."
+  condition: "before canary starts"
+  expected: "Abort conditions are written in deployment ticket with metric names, thresholds, and windows."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a tiny reversible config change may not need one."
+  instruction: "Wire automated monitor or progressive-delivery controller that evaluates thresholds every 30–60s and halts/reverts ramp on breach."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a tiny reversible config change may not need one'"
+  expected: "Automated abort job or flag controller exists and is tested in staging."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Document and test the exact rollback command (flag flip, traffic weight to 0, container rollback) in staging before ramping production."
+  condition: "before ramp"
+  expected: "Rollback restores baseline in staging within target RTO."
 }
-pitfalls: "A steady-state hypothesis with no person allowed to stop it has no boundary."
-pitfalls: "An experiment with no abort condition is the defect."
+steps {
+  instruction: "Assign an on-call owner for the observation window with authority to abort without waiting for consensus."
+  condition: "during canary window"
+  expected: "Named owner and backup are recorded in change ticket."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Canary rollout with automated abort metrics"
+  language: "yaml"
+  body: "canary:\n  service: checkout-pricing\n  baseline_weight: 95\n  canary_weight: 5\n  step_duration_minutes: 15\n  observation_window_minutes: 5\n  abort_on:\n    - metric: http_5xx_rate\n      threshold: 0.01\n      comparator: \">\"\n      action: rollback_to_zero_canary\n    - metric: checkout_p99_latency_ms\n      threshold: 800\n      comparator: \">\"\n      action: rollback_to_zero_canary\n    - metric: pricing_mismatch_total\n      threshold: 0\n      comparator: \">\"\n      action: rollback_to_zero_canary\n  rollback_command: \"flagctl set pricing_engine_v2 false --wait\"\n  on_call_owner: \"commerce-oncall\"\nnote: Thresholds evaluated every 30s over rolling 5-minute window; any breach flips feature flag to false and pages owner."
+}
+fallbacks {
+  condition: "Canary changes database schema or side effects not reversible by flag flip"
+  strategy: "Gate canary on reversible read/write paths only; keep dual-write compatibility so rollback to previous version works without schema restore."
+}
+pitfalls: "Setting abort condition as 'if it looks bad' with no metric name, numeric threshold, or window."
+pitfalls: "Monitoring only infrastructure CPU/memory while checkout conversion or error rate silently collapses."
+pitfalls: "Waiting for weekly review meeting to decide rollback while canary runs at 50% traffic for days."
+pitfalls: "Over-correction: aborting on tiny ±2% normal traffic noise because threshold was set without baseline variance."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that an experiment without an abort condition is a scheduled outage."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "abort controller dry-run"
+  pass_condition: "Synthetic metric breach in staging triggers automated rollback within 60 seconds"
+  limit: "Staging metrics pipeline may differ from production scrape interval."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: an experiment with no abort condition does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "threshold baseline comparison"
+  pass_condition: "Abort thresholds exceed normal baseline variance measured over previous 7 days by >=3 standard deviations or agreed SLO margin"
+  limit: "Baseline variance changes seasonally (Black Friday vs normal week)."
 }
 sources: "aws-backoff"
 sources: "aws-queue-backlogs-pool"

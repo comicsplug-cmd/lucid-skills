@@ -3,28 +3,28 @@ name: "Cross-Join Cost"
 law: "A join that must cross services is paid for in latency and availability, not just in code."
 why: "A join the database used to do becomes several network calls plus partial-failure handling, with a tail and a failure mode."
 how: "Move the data, duplicate deliberately, or accept the join's latency and failure cost explicitly."
-scope: "Situations in Data Ownership that involve cross-join cost."
+scope: "Fetching data owned by two separate services/databases for one read request or business decision without direct SQL joins across boundaries."
 break_allowed: true
 deliberate_break {
-  condition: "A small, bounded join may stay in one database. A join made into several network calls is the defect."
-  justification: "In the stated situation the trade-off for 'Cross-Join Cost' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Small, bounded reference lookup over a stable catalog of <10,000 rows replicated read-only to local cache can avoid runtime cross-service joins with known cache TTL."
+  justification: "Small slow-changing reference tables (country codes, currency metadata, product category names) cached locally avoid synchronous network fan-out for stable labels."
+  cost_or_risk: "Local cache must still handle eviction/restart cold-start and refresh invalidation cleanly."
 }
 evidence {
   source_id: "fowler-cqrs"
-  relevance: "Source supports principle 'Cross-Join Cost' (cross-join-cost) of Data Ownership: A join that must cross services is paid for in latency and availability, not just in code."
+  relevance: "Martin Fowler: CQRS (Martin Fowler: Command Query Responsibility Segregation) — supports 'Cross-Join Cost': Move the data, duplicate deliberately, or accept the join's latency and failure cost explicitly."
 }
 evidence {
   source_id: "fowler-event-sourcing"
-  relevance: "Source supports principle 'Cross-Join Cost' (cross-join-cost) of Data Ownership: A join that must cross services is paid for in latency and availability, not just in code."
+  relevance: "Chris Richardson (microservices.io): Event sourcing (Event sourcing pattern, Solution) — supports 'Cross-Join Cost': Move the data, duplicate deliberately, or accept the join's latency and failure cost explicitly."
 }
 evidence {
   source_id: "fowler-microservices"
-  relevance: "Source supports principle 'Cross-Join Cost' (cross-join-cost) of Data Ownership: A join that must cross services is paid for in latency and availability, not just in code."
+  relevance: "Martin Fowler: Microservices (Microservices, Microservices and SOA (business capabilities)) — supports 'Cross-Join Cost': Move the data, duplicate deliberately, or accept the join's latency and failure cost explicitly."
 }
 evidence {
   source_id: "fowler-reporting-database"
-  relevance: "Source supports principle 'Cross-Join Cost' (cross-join-cost) of Data Ownership: A join that must cross services is paid for in latency and availability, not just in code."
+  relevance: "Martin Fowler: Reporting Database (Martin Fowler: Reporting Database) — supports 'Cross-Join Cost': Move the data, duplicate deliberately, or accept the join's latency and failure cost explicitly."
 }
 related_guides: "boundaries-mirroring-cost"
 related_guides: "data-ownership-derived-total"

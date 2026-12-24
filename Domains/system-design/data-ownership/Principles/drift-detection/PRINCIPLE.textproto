@@ -3,24 +3,24 @@ name: "Drift Detection"
 law: "A derived copy needs a check that proves it still matches its source."
 why: "Copies drift silently through missed events and schema changes, and the first person to notice is usually a customer."
 how: "Reconcile the copy against the source on a schedule and alert on divergence."
-scope: "Situations in Data Ownership that involve drift detection."
+scope: "Operating caches, search indexes, read replicas, reporting stores, or event-driven read models that copy data from an authoritative source."
 break_allowed: true
 deliberate_break {
-  condition: "A fully rebuilt-nightly copy may check itself automatically. Drift nobody detects is the defect."
-  justification: "In the stated situation the trade-off for 'Drift Detection' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Ephemeral short-TTL cache (<5s) used purely as speed hint and never consulted for correctness-critical state transitions."
+  justification: "Very short TTL cache expires rapidly on its own and bounds staleness without needing continuous audit infrastructure."
+  cost_or_risk: "Even short-TTL caches must never be used to authorize payments or delete safety checks."
 }
 evidence {
   source_id: "fowler-cqrs"
-  relevance: "Source supports principle 'Drift Detection' (drift-detection) of Data Ownership: A derived copy needs a check that proves it still matches its source."
+  relevance: "Martin Fowler: CQRS (Martin Fowler: Command Query Responsibility Segregation) — supports 'Drift Detection': Reconcile the copy against the source on a schedule and alert on divergence."
 }
 evidence {
   source_id: "fowler-event-sourcing"
-  relevance: "Source supports principle 'Drift Detection' (drift-detection) of Data Ownership: A derived copy needs a check that proves it still matches its source."
+  relevance: "Chris Richardson (microservices.io): Event sourcing (Event sourcing pattern, Solution) — supports 'Drift Detection': Reconcile the copy against the source on a schedule and alert on divergence."
 }
 evidence {
   source_id: "fowler-reporting-database"
-  relevance: "Source supports principle 'Drift Detection' (drift-detection) of Data Ownership: A derived copy needs a check that proves it still matches its source."
+  relevance: "Martin Fowler: Reporting Database (Martin Fowler: Reporting Database) — supports 'Drift Detection': Reconcile the copy against the source on a schedule and alert on divergence."
 }
 related_guides: "boundaries-mirroring-cost"
 related_guides: "data-ownership-cross-join-cost"

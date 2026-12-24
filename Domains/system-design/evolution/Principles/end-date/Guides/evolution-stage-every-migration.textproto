@@ -1,32 +1,29 @@
 id: "evolution-stage-every-migration"
 principle_id: "end-date"
 title: "Stage migrations with independent rollback and an end date."
-when: "A schema or service is replaced. A migration ships with no rollback. A dual path runs for months."
-when_not: "The scope of 'End Date' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Code has `if feature_flag_v2` branch added 14 months ago, dual-writing to old and new tables indefinitely 'until we clean up later'."
+when_not: "Deliberate permanent compatibility adapter for an external third-party integration you do not control has no end date — classify it as permanent adapter, not migration shim. Every temporary dual path must carry owner, expiry date, and removal ticket before merge."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Match analysis depth to reversibility: irreversible choices get the deep analysis."
+  instruction: "Tag migration code, compatibility columns, and feature flags with metadata (ticket ID, owner handle, created date, expiry/end date)."
   condition: "always"
-  expected: "Observable result after completing 'Match analysis depth to reversibility: irreversible choices get the deep analysis'"
+  expected: "Flag or shim registration includes owner and YYYY-MM-DD expiry date."
 }
 steps {
-  instruction: "Keep schema and code changes separately rollback-able."
-  condition: "always"
-  expected: "Observable result after completing 'Keep schema and code changes separately rollback-able'"
+  instruction: "Put end-date milestone on project board and schedule removal ticket sprint 1–2 cycles after migration ramp reaches 100%."
+  condition: "at migration start"
+  expected: "Removal ticket exists in backlog with assigned milestone before dual path ships."
 }
 steps {
-  instruction: "Move traffic in stages, measuring and reverting between them."
-  condition: "always"
-  expected: "Observable result after completing 'Move traffic in stages, measuring and reverting between them'"
+  instruction: "Add automated CI stale-flag check that fails (or warns loudly for review) on flags past expiry date still present in code."
+  condition: "in weekly CI hygiene job"
+  expected: "Report lists flags past end date with owner and age in days."
 }
 steps {
-  instruction: "Put an end date on every dual path."
-  condition: "always"
-  expected: "Observable result after completing 'Put an end date on every dual path'"
-}
-steps {
-  instruction: "Turn architectural properties into executable tests."
-  condition: "always"
-  expected: "Observable result after completing 'Turn architectural properties into executable tests'"
+  instruction: "Execute contract step on schedule: remove old branch, drop old column/table, delete flag config and verify no references remain in code search."
+  condition: "by scheduled end date"
+  expected: "Merged cleanup PR removes code path and `rg` search for old flag name returns zero matches."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,35 +31,23 @@ artifacts {
   language: "python"
   body: "SCHEMA = {'orders': ['id', 'total']}\nCODE_READS = ['id', 'total']\n\ndef stage(cutover_fraction):\n    # Old and new coexist; each stage can be rolled back on its own.\n    print(f'traffic through new path: {cutover_fraction:.0%}')\n    if cutover_fraction < 1.0:\n        print('rollback available: schema and code independently')\n    return True\n\nfor fraction in (0.05, 0.5, 1.0):\n    stage(fraction)\n\nDEBT = {'dual_path': 'orders v1 and v2', 'end_date': '2027-03-31', 'owner': 'orders-team'}\nprint('dual path retired by', DEBT['end_date'], '(no end date = two systems)')\n\ndef fitness_latency(p95_ms, limit=400):\n    return 200 if p95_ms <= limit else 409, f'p95 {p95_ms}ms vs limit {limit}ms'\n\nprint('tested property:', fitness_latency(320))"
 }
-pitfalls: "Deep analysis spent on a reversible choice → speed lost where risk was low."
-pitfalls: "Schema and code changed in one step → no independent rollback."
-pitfalls: "Big-bang cutover → every small mistake becomes a full outage."
-pitfalls: "Dual path without an end date → two systems maintained forever."
-pitfalls: "Architectural property untested → a wish, not a guarantee."
+fallbacks {
+  condition: "Business delays migration completion so shim end date cannot be met"
+  strategy: "Explicitly re-approve extension in architecture review with new dated milestone and update ticket — never let dates slip silently."
+}
+pitfalls: "Writing `TODO remove soon` in code comment without owner or date — `soon` means never."
+pitfalls: "Removing flag from dashboard config while keeping dead `if flag` code branches in repository."
+pitfalls: "Keeping old table column 'just in case' without plan to drop it, forcing all new code to maintain two columns forever."
+pitfalls: "Over-correction: removing rollback path on day 2 before weekly batch or month-end job has run on new path — align end date with business cycle."
 verify {
-  method: "observation"
-  pass_condition: "Analysis depth matches reversibility."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "stale flag age report"
+  pass_condition: "Script lists all registered migration flags with end_date and flags past-due items"
+  limit: "Only scans flags registered in registry/config metadata."
 }
 verify {
-  method: "observation"
-  pass_condition: "Schema and code roll back independently."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Traffic moves in staged, measurable, reversible cutover."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Every dual path has an end date and an owner."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Architectural properties run as tests."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "cleanup PR verification"
+  pass_condition: "After contract merge, codebase grep for retired flag/column name returns zero matches in runtime source"
+  limit: "Generated migration history SQL files naturally retain old column names; exclude `migrations/` history."
 }
 sources: "fowler-parallel-change"
 sources: "fowler-strangler-fig"

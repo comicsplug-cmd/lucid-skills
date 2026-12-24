@@ -3,24 +3,24 @@ name: "CAP Tradeoff"
 law: "A distributed store gives at most two of consistency, availability, and partition tolerance."
 why: "During a partition a store must choose between consistency and availability. The third guarantee is the one that cannot be had."
 how: "Decide which two the store provides and write down what callers lose in a partition."
-scope: "Situations in Consistency Models that involve cap tradeoff."
+scope: "Choosing and documenting consistency vs availability behavior of replicated stores or partitions that can suffer network splits."
 break_allowed: true
 deliberate_break {
-  condition: "A single-node system may claim strong properties trivially. Claiming all three in a distributed system is the defect."
-  justification: "In the stated situation the trade-off for 'CAP Tradeoff' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Single-node embedded databases or strictly non-replicated stores operate without cross-node partitions and make CAP trade-off moot at storage level (still subject to node failure availability)."
+  justification: "Without a network partition between replicas there is no simultaneity choice between consistency and availability across nodes."
+  cost_or_risk: "Claiming single-node means always consistent and always available ignores node crashes or disk failures."
 }
 evidence {
   source_id: "aws-idempotent-apis"
-  relevance: "Source supports principle 'CAP Tradeoff' (cap-tradeoff) of Consistency Models: A distributed store gives at most two of consistency, availability, and partition tolerance."
+  relevance: "AWS Builders' Library: Making retries safe with idempotent APIs (AWS Builders' Library: Making retries safe with idempotent APIs) — supports 'CAP Tradeoff': Decide which two the store provides and write down what callers lose in a partition."
 }
 evidence {
   source_id: "kleppmann-locking"
-  relevance: "Source supports principle 'CAP Tradeoff' (cap-tradeoff) of Consistency Models: A distributed store gives at most two of consistency, availability, and partition tolerance."
+  relevance: "Martin Kleppmann: How to do distributed locking (Martin Kleppmann: How to do distributed locking) — supports 'CAP Tradeoff': Decide which two the store provides and write down what callers lose in a partition."
 }
 evidence {
   source_id: "wikipedia-cap-theorem"
-  relevance: "Source supports principle 'CAP Tradeoff' (cap-tradeoff) of Consistency Models: A distributed store gives at most two of consistency, availability, and partition tolerance."
+  relevance: "Wikipedia: CAP theorem (CAP theorem, Consistency definition) — supports 'CAP Tradeoff': Decide which two the store provides and write down what callers lose in a partition."
 }
 related_guides: "consistency-models-committed-publish"
 related_guides: "consistency-models-consistency-scope"

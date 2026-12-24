@@ -3,24 +3,24 @@ name: "Noisy Tenant"
 law: "One tenant's batch job can starve every other customer."
 why: "A shared queue turns one customer's load into everyone's latency."
 how: "Add per-tenant rate limits and queues and keep global data explicitly outside the tenant scope."
-scope: "Situations in Multi Tenancy that involve noisy tenant."
+scope: "Operating shared multi-tenant infrastructure where one tenant's traffic, batch jobs, or queries can consume disproportionate shared resources."
 break_allowed: true
 deliberate_break {
-  condition: "A tiny, known tenant base may share freely. One tenant able to starve the rest is the defect."
-  justification: "In the stated situation the trade-off for 'Noisy Tenant' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A single-tenant dedicated deployment has no cross-tenant resource contention by definition (noisy neighbor applies only when resources are shared)."
+  justification: "Dedicated silo per tenant removes shared CPU/IO/queue contention across customers (within-tenant self-overload remains)."
+  cost_or_risk: "Dedicated deployment still shares upstream global resources (network, control plane, third-party APIs) unless fully isolated."
 }
 evidence {
   source_id: "azure-multitenant-overview"
-  relevance: "Source supports principle 'Noisy Tenant' (noisy-tenant) of Multi Tenancy: One tenant's batch job can starve every other customer."
+  relevance: "Azure Architecture Center: Multitenant solutions (Multitenant solutions on Azure, Terminology) — supports 'Noisy Tenant': Add per-tenant rate limits and queues and keep global data explicitly outside the tenant scope."
 }
 evidence {
   source_id: "azure-noisy-neighbor"
-  relevance: "Source supports principle 'Noisy Tenant' (noisy-tenant) of Multi Tenancy: One tenant's batch job can starve every other customer."
+  relevance: "Azure Architecture Center: Noisy Neighbor antipattern (Noisy Neighbor antipattern, Context and problem) — supports 'Noisy Tenant': Add per-tenant rate limits and queues and keep global data explicitly outside the tenant scope."
 }
 evidence {
   source_id: "azure-tenancy-models"
-  relevance: "Source supports principle 'Noisy Tenant' (noisy-tenant) of Multi Tenancy: One tenant's batch job can starve every other customer."
+  relevance: "Azure Architecture Center: Tenancy models (Azure Architecture Center: Tenancy models) — supports 'Noisy Tenant': Add per-tenant rate limits and queues and keep global data explicitly outside the tenant scope."
 }
 related_guides: "multi-tenancy-filter-forgotten"
 related_guides: "multi-tenancy-isolation-cost"

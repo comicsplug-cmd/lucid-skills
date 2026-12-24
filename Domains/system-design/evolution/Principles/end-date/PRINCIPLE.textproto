@@ -3,24 +3,24 @@ name: "End Date"
 law: "A dual path with no end date becomes two systems."
 why: "The migration finishes when the old code is deleted, not when traffic reaches 100 percent. ## Also stated in - Backend. Versioning."
 how: "Time-box the migration, name the end state and keep a kill switch until deletion."
-scope: "Situations in Evolution that involve end date."
+scope: "Time-boxing dual-write, compatibility shims, parallel runs, or feature-flag migrations with an explicit removal date and owner."
 break_allowed: true
 deliberate_break {
-  condition: "A dual path with a dated retirement is a migration. A dual path with no end date is the defect."
-  justification: "In the stated situation the trade-off for 'End Date' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Deliberate permanent compatibility adapter for an external third-party integration you do not control has no end date — classify it as permanent adapter, not migration shim."
+  justification: "An external partner's legacy protocol you cannot migrate them off is an ongoing supported boundary, not unfinished internal cleanup."
+  cost_or_risk: "Even permanent adapters need owner and periodic review so nobody mistakes deprecated internal shims for permanent ones."
 }
 evidence {
   source_id: "fowler-parallel-change"
-  relevance: "Source supports principle 'End Date' (end-date) of Evolution: A dual path with no end date becomes two systems."
+  relevance: "Martin Fowler: Parallel Change (Martin Fowler: Parallel Change) — supports 'End Date': Time-box the migration, name the end state and keep a kill switch until deletion."
 }
 evidence {
   source_id: "fowler-strangler-fig"
-  relevance: "Source supports principle 'End Date' (end-date) of Evolution: A dual path with no end date becomes two systems."
+  relevance: "Martin Fowler: Strangler Fig Application (Martin Fowler: Strangler Fig Application) — supports 'End Date': Time-box the migration, name the end state and keep a kill switch until deletion."
 }
 evidence {
   source_id: "fowler-technical-debt"
-  relevance: "Source supports principle 'End Date' (end-date) of Evolution: A dual path with no end date becomes two systems."
+  relevance: "Martin Fowler: Technical Debt (Martin Fowler: Technical Debt) — supports 'End Date': Time-box the migration, name the end state and keep a kill switch until deletion."
 }
 related_guides: "evolution-cutover-plan"
 related_guides: "evolution-independent-rollback"

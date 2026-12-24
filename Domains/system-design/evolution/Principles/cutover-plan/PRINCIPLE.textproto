@@ -3,24 +3,24 @@ name: "Cutover Plan"
 law: "A migration moves traffic in stages, with each stage reversible."
 why: "A single big-bang cutover makes every small mistake a full outage, while staged moves let each one be measured and undone."
 how: "Route a small slice first, measure, then expand or roll back before continuing."
-scope: "Situations in Evolution that involve cutover plan."
+scope: "Migrating traffic, data, or consumers from legacy system/schema to new implementation in reversible stages."
 break_allowed: true
 deliberate_break {
-  condition: "A tiny system may switch in one step. A migration with no staged cutover is the defect."
-  justification: "In the stated situation the trade-off for 'Cutover Plan' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Non-production or brand-new greenfield system with zero existing users can cut over directly at initial launch."
+  justification: "Greenfield has no live users or data to strand, so staged rollback ceremony protects nothing."
+  cost_or_risk: "Greenfield still benefits from feature flags to disable buggy new features after launch."
 }
 evidence {
   source_id: "fowler-parallel-change"
-  relevance: "Source supports principle 'Cutover Plan' (cutover-plan) of Evolution: A migration moves traffic in stages, with each stage reversible."
+  relevance: "Martin Fowler: Parallel Change (Martin Fowler: Parallel Change) — supports 'Cutover Plan': Route a small slice first, measure, then expand or roll back before continuing."
 }
 evidence {
   source_id: "fowler-strangler-fig"
-  relevance: "Source supports principle 'Cutover Plan' (cutover-plan) of Evolution: A migration moves traffic in stages, with each stage reversible."
+  relevance: "Martin Fowler: Strangler Fig Application (Martin Fowler: Strangler Fig Application) — supports 'Cutover Plan': Route a small slice first, measure, then expand or roll back before continuing."
 }
 evidence {
   source_id: "fowler-technical-debt"
-  relevance: "Source supports principle 'Cutover Plan' (cutover-plan) of Evolution: A migration moves traffic in stages, with each stage reversible."
+  relevance: "Martin Fowler: Technical Debt (Martin Fowler: Technical Debt) — supports 'Cutover Plan': Route a small slice first, measure, then expand or roll back before continuing."
 }
 related_guides: "evolution-independent-rollback"
 related_guides: "evolution-reversibility"

@@ -1,37 +1,29 @@
 id: "failure-modes-timeout-degrade-and-open-the-breaker"
 principle_id: "late-breaker"
 title: "Design for unreliable networks and fail fast."
-when: "A dependency is slow rather than down. One pool serves every dependency. An experiment starts with no abort rule."
-when_not: "The scope of 'Late Breaker' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Downstream payment gateway starts timing out at 30s; app has no timeout on client calls, exhausts all 200 worker threads waiting, and entire site returns 502 for 20 minutes."
+when_not: "Operations that must never return fallback data (direct payment capture confirmation, medical device actuator command) skip fallback caching but still use timeout and breaker to fail fast with explicit error. Every remote dependency call must have an explicit timeout, bounded retry, fallback (or fail-fast), and circuit breaker."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Design as if the network is unreliable, latency non-zero and bandwidth finite."
+  instruction: "Set connect timeout and total call deadline well below caller's own latency budget (e.g. dependency p99 80ms -> timeout 250ms, caller budget 500ms)."
   condition: "always"
-  expected: "Observable result after completing 'Design as if the network is unreliable, latency non-zero and bandwidth finite'"
+  expected: "Client timeout config value is numerically <= 50% of caller end-to-end budget."
 }
 steps {
-  instruction: "Bound slow failure with timeouts so resources are not held."
-  condition: "always"
-  expected: "Observable result after completing 'Bound slow failure with timeouts so resources are not held'"
+  instruction: "Configure bounded retry with exponential backoff and full jitter for transient errors only (connect reset, 503) on idempotent operations, max 2–3 attempts."
+  condition: "when operation is retry-safe"
+  expected: "Retry budget caps total added latency below caller deadline."
 }
 steps {
-  instruction: "Separate pools so the slowest dependency cannot set everyone's throughput."
-  condition: "always"
-  expected: "Observable result after completing 'Separate pools so the slowest dependency cannot set everyone's throughput'"
+  instruction: "Wrap dependency behind circuit breaker (open after N failures or >50% failure rate over rolling window, half-open probe after cooldown)."
+  condition: "for dependency with sustained outage risk"
+  expected: "Breaker config exists with failure threshold, rolling window, open duration, and half-open probe count."
 }
 steps {
-  instruction: "Write the abort condition before an experiment starts."
-  condition: "always"
-  expected: "Observable result after completing 'Write the abort condition before an experiment starts'"
-}
-steps {
-  instruction: "Shed less-important work under overload instead of serving everything slower."
-  condition: "always"
-  expected: "Observable result after completing 'Shed less-important work under overload instead of serving everything slower'"
-}
-steps {
-  instruction: "Open the breaker before the queue, not after."
-  condition: "always"
-  expected: "Observable result after completing 'Open the breaker before the queue, not after'"
+  instruction: "Provide explicit fallback response for optional reads (cached/stale value with age header or empty optional section) and fail-fast typed error for mandatory writes."
+  condition: "when breaker is open"
+  expected: "Open breaker calls return fallback/fast error in <5ms instead of waiting for timeout."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -39,36 +31,25 @@ artifacts {
   language: "python"
   body: "import random\n\nPOOLS = {'payments': {'in_use': 0, 'cap': 5}, 'reports': {'in_use': 0, 'cap': 5}}\nBREAKER = {'payments': {'state': 'closed', 'failures': 0}}\n\ndef call(dependency, work):\n    pool = POOLS[dependency]                       # separate pools: one slow path cannot starve another\n    if pool['in_use'] >= pool['cap']:\n        return 503, 'shed: pool exhausted'\n    pool['in_use'] += 1\n    try:\n        result = work(random.uniform(0, 3))       # seconds\n        if result > 2:\n            BREAKER[dependency]['failures'] += 1\n        return 200, f'{dependency} ok'\n    finally:\n        pool['in_use'] -= 1\n\nprint(call('payments', lambda delay: delay))\nprint(call('reports', lambda delay: 0.1))         # unaffected by the slow path\nprint('abort condition: error rate > 5% or p95 > 800ms for 10 minutes')"
 }
-pitfalls: "Network treated as reliable → retries assume the first request never landed."
-pitfalls: "Slow dependency holds resources → threads and connections pile up."
-pitfalls: "One pool for all dependencies → the slowest sets the throughput of all."
-pitfalls: "Experiment without an abort condition → a scheduled outage."
-pitfalls: "Breaker opens late → the queue is already full."
+fallbacks {
+  condition: "Circuit breaker library defaults open only after 100 failures"
+  strategy: "Tune failure threshold to traffic rate: for low-QPS service (1 req/s), open after 5 consecutive failures in 30s; for high-QPS (500 req/s), open at >50% error rate over 10s with minimum 20 requests."
+}
+pitfalls: "Setting timeout equal to 30s default HTTP library setting — slower than user browser timeout, so all callers already gave up."
+pitfalls: "Retrying non-idempotent POST on timeout without idempotency key inside retry loop, multiplying duplicate charges during blip."
+pitfalls: "Opening circuit breaker without fallback: callers get instant 500 instead of degraded cached response on read-only paths."
+pitfalls: "Over-correction: aggressive breaker opening on a single transient error (threshold 1) causing flapping and constant open state under normal jitter."
 verify {
-  method: "observation"
-  pass_condition: "Timeouts bound every remote call."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "timeout and breaker config check"
+  pass_condition: "Every remote dependency client has numeric timeout <= caller budget and breaker thresholds defined"
+  limit: "Config presence does not verify actual runtime behavior under partial hangs (half-open socket)."
 }
 verify {
-  method: "observation"
-  pass_condition: "Dependency pools are separate and bounded."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Every experiment has a written abort condition."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Overload is answered by shedding, not by slowing everything."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The breaker opens before the queue forms."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "fault injection latency test"
+  pass_condition: "Inject 5s delay in downstream dependency -> caller latency stays within timeout+fallback budget and breaker opens after threshold"
+  limit: "Mock fault must simulate hanging socket, not just immediate 500, to test timeouts properly."
 }
 sources: "aws-backoff"
 sources: "aws-queue-backlogs-pool"
+sources: "fowler-circuit-breaker"
 sources: "wikipedia-fallacies-distributed"

@@ -3,20 +3,20 @@ name: "Supersession"
 law: "Reversal is a new decision, not an edit."
 why: "Rewriting the old record destroys the evidence of what the team once believed and why."
 how: "Supersede with a new entry and change only the old record's status."
-scope: "Situations in Adr that involve supersession."
+scope: "Reversing, replacing, or materially changing an accepted architecture decision that production systems already depend on."
 break_allowed: true
 deliberate_break {
-  condition: "A typo or clarification that changes nothing may be edited. Reversing a decision by editing the old record is the defect."
-  justification: "In the stated situation the trade-off for 'Supersession' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Fixing spelling errors, broken formatting, or dead links that change zero decision meaning can be edited in place."
+  justification: "Non-semantic editorial fixes do not alter commitments and keeping an append-only log for typos creates misleading new ADRs."
+  cost_or_risk: "Reviewers must read commit diffs to confirm edits were purely editorial."
 }
 evidence {
   source_id: "adr-home"
-  relevance: "Source supports principle 'Supersession' (supersession) of Adr: Reversal is a new decision, not an edit."
+  relevance: "ADR GitHub: Architecture Decision Records (ADR GitHub: Architecture Decision Records) — supports 'Supersession': Supersede with a new entry and change only the old record's status."
 }
 evidence {
   source_id: "nygard-adrs"
-  relevance: "Source supports principle 'Supersession' (supersession) of Adr: Reversal is a new decision, not an edit."
+  relevance: "Michael Nygard: Documenting Architecture Decisions (Michael Nygard: Documenting Architecture Decisions) — supports 'Supersession': Supersede with a new entry and change only the old record's status."
 }
 related_guides: "adr-dated-decision"
 related_guides: "adr-record-what-was-decided"

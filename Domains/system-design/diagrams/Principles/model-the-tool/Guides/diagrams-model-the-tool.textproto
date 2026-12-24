@@ -1,34 +1,55 @@
 id: "diagrams-model-the-tool"
 principle_id: "model-the-tool"
 title: "Keep the model as code or structured text and generate the diagrams from it."
-when: "When working on diagrams and the rule 'Model the Tool' applies. A living architecture model is expressed so a tool can check and regenerate it."
-when_not: "The scope of 'Model the Tool' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Architecture diagrams live only as PNG images exported from closed desktop GUI with no text source, so they drift from actual deployment config and cannot be diffed in PRs."
+when_not: "One-off whiteboard sketch during live incident triage photo-captured into incident ticket — capture immediately, then codify durable conclusions into text model afterwards. Store diagram source (PlantUML, Mermaid, Structurizr DSL, D2) in git next to code and render images in CI."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Keep the model as code or structured text and generate the diagrams from it."
+  instruction: "Write architecture model in plain-text DSL (for example Structurizr DSL or Mermaid) checked into `docs/architecture/` in the repository."
   condition: "always"
-  expected: "Observable result after completing 'Keep the model as code or structured text and generate the diagrams from it'"
+  expected: "Git repository contains `.dsl` or `.mmd` model source files."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a quick hand sketch for one conversation is fine."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a quick hand sketch for one conversation is fine'"
+  instruction: "Add CI job that compiles/renders DSL to SVG/PNG and fails PR on syntax errors in diagram model."
+  condition: "every PR touching model or CI"
+  expected: "Broken DSL syntax fails CI build rather than rendering blank page."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Generate rendered SVGs or link live rendered viewer in Markdown docs so readers never read stale static images."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "README embeds regenerated diagram artifact or canonical link."
 }
-pitfalls: "A diagram drawn once in a graphics tool cannot be reviewed, diffed or tested, so it quietly stops matching the system."
-pitfalls: "A model no tool can check or regenerate is the defect."
+steps {
+  instruction: "Where tooling supports, check model elements against service catalog/deployment descriptors in CI so undeployed or renamed services get flagged."
+  condition: "for Structurizr or custom model scripts"
+  expected: "Script compares model container names against deployment manifests and reports mismatches."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Diagram-to-manifest consistency checker"
+  language: "python"
+  body: "import json, re\n\ndef model_nodes(mermaid_src: str) -> set[str]:\n    # Match node definitions like svc_order[\"Order API\"] or svc_pay(\"Pay API\")\n    return set(re.findall(r'^\\s*([a-zA-Z][a-zA-Z0-9_]*)\\s*[\\[\\(]', mermaid_src, flags=re.M))\n\ndef undeployed_nodes(mermaid_src: str, manifest_names: set[str]) -> set[str]:\n    defined = model_nodes(mermaid_src)\n    mapped = {n.lower().replace('svc_', '').replace('_', '-') for n in defined}\n    return mapped - manifest_names\n\ndef run() -> None:\n    src = 'flowchart LR\\n  svc_order[Order API] --> svc_pay[Payment API]\\n'\n    manifest = {'order', 'pay'}\n    assert undeployed_nodes(src, manifest) == set()\n    bad_src = src + '  svc_legacy[Legacy Billing] --> svc_order\\n'\n    assert undeployed_nodes(bad_src, manifest) == {'legacy'}\n\nif __name__ == '__main__':\n    run()\n    print('model-to-manifest checker verified')"
+}
+fallbacks {
+  condition: "Non-technical stakeholders prefer drag-and-drop diagrams"
+  strategy: "Keep drag-and-drop for workshop exploration and have architect transcribe agreed final model into text DSL as source of truth."
+}
+pitfalls: "Committing only exported PNG/SVG binary files to git without `.mmd`/`.puml` source so diffs are binary blobs nobody can review."
+pitfalls: "Putting diagram code in separate wiki repo outside CI so model rots alongside software."
+pitfalls: "Generating 'living diagrams' from code annotations that only reflect code structure (classes) and miss runtime network/topology reality."
+pitfalls: "Over-correction: forcing every small comment sequence diagram into heavy enterprise architecture repository licensing."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a living architecture model is expressed so a tool can check and regenerate it."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "CI render check"
+  pass_condition: "Diagram DSL render job exits 0 on valid PR and non-zero on syntactically broken model"
+  limit: "Renderer checks syntax, not whether arrows reflect production network."
+  command: "mmdc -i model.mmd -o /tmp/model.svg"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: a model no tool can check or regenerate does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "manifest drift script"
+  pass_condition: "Model consistency script finds zero undeployed or missing services vs deployment manifest names"
+  limit: "Requires naming convention mapping between model IDs and manifests."
+  command: "python check_model.py"
 }
 sources: "c4model"
 sources: "fowler-continuous-integration"

@@ -3,20 +3,20 @@ name: "Decision Record"
 law: "A significant decision is written down where the next person can find it."
 why: "The people who made the choice leave, and without a record the next team re-litigates it with worse information."
 how: "Record the context, the decision and its consequences in the repository."
-scope: "Situations in Adr that involve decision record."
+scope: "Cross-team or hard-to-reverse choices about service boundaries, data models, protocols, consistency levels, or external dependencies."
 break_allowed: true
 deliberate_break {
-  condition: "A trivial, fully reversible choice may stay unwritten. A decision with no record is the defect."
-  justification: "In the stated situation the trade-off for 'Decision Record' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A purely cosmetic refactor or local one-file variable rename with zero external interface impact stays unrecorded."
+  justification: "Low-blast-radius reversible code changes are already documented by code and pull request diffs, and an ADR for them adds noise that buries real decisions."
+  cost_or_risk: "Borderline medium-sized choices can go either way; skipping a borderline ADR is cheap only if team size is small."
 }
 evidence {
   source_id: "adr-home"
-  relevance: "Source supports principle 'Decision Record' (decision-record) of Adr: A significant decision is written down where the next person can find it."
+  relevance: "ADR GitHub: Architecture Decision Records (ADR GitHub: Architecture Decision Records) — supports 'Decision Record': Record the context, the decision and its consequences in the repository."
 }
 evidence {
   source_id: "nygard-adrs"
-  relevance: "Source supports principle 'Decision Record' (decision-record) of Adr: A significant decision is written down where the next person can find it."
+  relevance: "Michael Nygard: Documenting Architecture Decisions (Michael Nygard: Documenting Architecture Decisions) — supports 'Decision Record': Record the context, the decision and its consequences in the repository."
 }
 related_guides: "adr-dated-decision"
 related_guides: "adr-selection-rationale"

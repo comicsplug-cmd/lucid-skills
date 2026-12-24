@@ -1,34 +1,53 @@
 id: "diagrams-boundary-first"
 principle_id: "boundary-first"
 title: "Draw the system, its users and its external dependencies before any internals."
-when: "When working on diagrams and the rule 'Boundary First' applies. A system diagram starts with the system's boundary and what lies outside it."
-when_not: "The scope of 'Boundary First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "New engineer looks at architecture diagram full of boxes and arrows and cannot tell which boxes belong to your team/system and which belong to payment provider or cloud vendor."
+when_not: "Sketching a quick whiteboard flow inside a single function or algorithm where system boundary is obvious to both participants — add explicit outer box as soon as shared more broadly. Draw and label the system boundary rectangle before adding internal boxes."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Draw the system, its users and its external dependencies before any internals."
+  instruction: "Draw one explicit outer container box labeled with system name and ownership boundary (`Our Checkout Platform — Owned by Commerce Team`)."
   condition: "always"
-  expected: "Observable result after completing 'Draw the system, its users and its external dependencies before any internals'"
+  expected: "Outer rectangle encloses exactly the deployables/databases owned by this system."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a sketch of one function may start inside."
+  instruction: "Place external actors (customer, admin, external SaaS like Stripe, external identity provider) OUTSIDE the boundary box and give each a distinct shape/color with legend."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a sketch of one function may start inside'"
+  expected: "External entities rendered outside outer rectangle and labeled as External."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Place databases or caches shared with external teams visibly on or outside boundary with ownership label."
+  condition: "when shared/external stores exist"
+  expected: "Shared store explicitly marked with external owner so ownership is unambiguous."
 }
-pitfalls: "Starting at classes hides the decisions that actually fail: who calls in, what is called, and which data crosses which boundary."
-pitfalls: "System diagrams starting at classes are the defect."
+steps {
+  instruction: "Check that every cross-boundary arrow visibly crosses the drawn boundary line (no hidden cross-boundary calls disguised as internal)."
+  condition: "always"
+  expected: "Count of boundary crossings on diagram matches known external integration points."
+}
+artifacts {
+  kind: ARTIFACT_KIND_DIAGRAM
+  label: "System context boundary diagram"
+  language: "text"
+  body: "+-----------------------------------------------------------------+\n| SYSTEM BOUNDARY: Checkout Platform (Owned by Commerce Squad)      |\n|                                                                 |\n|   [Checkout Web BFF] --> [Order API Service] --> (Orders Postgres)|\n|                                |                                |\n|                                +----> (Transactional Outbox DB)  |\n+--------------------------------|--------------------------------+\n                                 |\n                 publishes OrderCreated (Kafka)\n                                 v\n                    +---------------------------+   EXTERNAL (outside boundary)\n                    | Kafka cluster (Platform)  |   [Payment Provider API - Stripe]\n                    +---------------------------+   [Tax SaaS API - Avalara]\n\nEXTERNAL ACTORS:\n  (Customer Browser) ---> HTTPS/JSON ---> [Checkout Web BFF]\n  [Order API Service] --HTTPS/TLS--> [Payment Provider API - Stripe] (crosses boundary)\nnote: Stripe and Tax SaaS boxes sit outside system boundary; every external hop crosses the boundary line once and names protocol."
+}
+fallbacks {
+  condition: "System shares monorepo with sibling systems"
+  strategy: "Label boundary by ownership team and deployment unit, not git repository folder, and note shared build tooling outside boundary."
+}
+pitfalls: "Using only nested boxes inside boxes without naming which outer box is ownership boundary vs VPC vs region."
+pitfalls: "Putting external cloud provider service inside boundary because 'we pay its bill' — billing ownership != system ownership."
+pitfalls: "Leaving legend off when two different arrow styles or box fills encode internal vs external."
+pitfalls: "Over-correction: drawing all company context microservices on every single team's component diagram — keep external context zoomed to direct neighbors only."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a system diagram starts with the system's boundary and what lies outside it."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "boundary label check"
+  pass_condition: "Diagram contains labeled system boundary enclosing only owned deployables and explicitly labeled external actors outside"
+  limit: "Visual check by human reviewer needed for dense overlapping boxes."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: system diagrams starting at classes does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "ownership cross-check"
+  pass_condition: "Every box inside boundary maps to a deployable owned by team in service catalog"
+  limit: "Service catalog ownership records must be kept current to be reliable."
 }
 sources: "c4model"
 sources: "fowler-continuous-integration"

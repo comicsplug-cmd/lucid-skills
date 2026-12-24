@@ -3,28 +3,28 @@ name: "Tested Property"
 law: "An architectural property nobody tests is a wish."
 why: "Dependency direction or a latency budget stated in a document decays on the first deadline."
 how: "Write a fitness function that fails the build when the property is violated."
-scope: "Situations in Evolution that involve tested property."
+scope: "Enforcing architectural qualities (security boundaries, latency budgets, coupling limits, dependency hygiene, data isolation) through automated fitness functions in CI."
 break_allowed: true
 deliberate_break {
-  condition: "A property with no test may be accepted as a wish. An architectural property never tested is the defect."
-  justification: "In the stated situation the trade-off for 'Tested Property' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Purely aesthetic or subjective qualities like 'elegant domain naming' rely on human code review and ADR discussion rather than brittle automated metric gates."
+  justification: "Some human-context judgments have no reliable machine proxy; forcing numeric targets on them encourages gaming."
+  cost_or_risk: "Human review fatigue means untested objective qualities will also erode — automate what can be objectively measured."
 }
 evidence {
   source_id: "fowler-parallel-change"
-  relevance: "Source supports principle 'Tested Property' (tested-property) of Evolution: An architectural property nobody tests is a wish."
+  relevance: "Martin Fowler: Parallel Change (Martin Fowler: Parallel Change) — supports 'Tested Property': Write a fitness function that fails the build when the property is violated."
 }
 evidence {
   source_id: "fowler-strangler-fig"
-  relevance: "Source supports principle 'Tested Property' (tested-property) of Evolution: An architectural property nobody tests is a wish."
+  relevance: "Martin Fowler: Strangler Fig Application (Martin Fowler: Strangler Fig Application) — supports 'Tested Property': Write a fitness function that fails the build when the property is violated."
 }
 evidence {
   source_id: "fowler-technical-debt"
-  relevance: "Source supports principle 'Tested Property' (tested-property) of Evolution: An architectural property nobody tests is a wish."
+  relevance: "Martin Fowler: Technical Debt (Martin Fowler: Technical Debt) — supports 'Tested Property': Write a fitness function that fails the build when the property is violated."
 }
 evidence {
   source_id: "thoughtworks-fitness"
-  relevance: "Source supports principle 'Tested Property' (tested-property) of Evolution: An architectural property nobody tests is a wish."
+  relevance: "Thoughtworks: Fitness function driven development (Thoughtworks: Fitness function driven development) — supports 'Tested Property': Write a fitness function that fails the build when the property is violated."
 }
 related_guides: "evolution-cutover-plan"
 related_guides: "evolution-independent-rollback"

@@ -3,24 +3,24 @@ name: "Stated Failure"
 law: "Unstated failure behaviour gets invented by every caller."
 why: "If the contract omits timeouts and retry policy, each consumer guesses differently and the guesses multiply load on a failing provider."
 how: "Put timeout, retry and overload behaviour in the contract itself."
-scope: "Situations in Contracts that involve stated failure."
+scope: "Documenting timeout limits, retryability rules, error codes, rate limiting, and partial-failure behavior in API and event contracts."
 break_allowed: true
 deliberate_break {
-  condition: "A failure mode truly impossible in the domain may be omitted. Failure behaviour left for callers to invent is the defect."
-  justification: "In the stated situation the trade-off for 'Stated Failure' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Failure modes that are genuinely physically impossible inside the bounded function (pure arithmetic addition on two fixed-size integers without overflow) may omit failure spec — state domain bounds if relevant."
+  justification: "Total functions over bounded mathematical domains have no failure branch to specify."
+  cost_or_risk: "Assuming 'impossible in practice' without proof leads to unhandled exceptions in edge cases — prefer explicit exhaustive error enums."
 }
 evidence {
   source_id: "fowler-consumer-driven-contracts"
-  relevance: "Source supports principle 'Stated Failure' (stated-failure) of Contracts: Unstated failure behaviour gets invented by every caller."
+  relevance: "Martin Fowler: Consumer-Driven Contracts (Martin Fowler: Consumer-Driven Contracts) — supports 'Stated Failure': Put timeout, retry and overload behaviour in the contract itself."
 }
 evidence {
   source_id: "json-schema-object"
-  relevance: "Source supports principle 'Stated Failure' (stated-failure) of Contracts: Unstated failure behaviour gets invented by every caller."
+  relevance: "JSON Schema: Object properties and required fields (Understanding JSON Schema: Object, Properties) — supports 'Stated Failure': Put timeout, retry and overload behaviour in the contract itself."
 }
 evidence {
   source_id: "semver"
-  relevance: "Source supports principle 'Stated Failure' (stated-failure) of Contracts: Unstated failure behaviour gets invented by every caller."
+  relevance: "Semantic Versioning 2.0.0 (Semantic Versioning 2.0.0, Summary) — supports 'Stated Failure': Put timeout, retry and overload behaviour in the contract itself."
 }
 related_guides: "contracts-compatibility-rule"
 related_guides: "contracts-contract-test"

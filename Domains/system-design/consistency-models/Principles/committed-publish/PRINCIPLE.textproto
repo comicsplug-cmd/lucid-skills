@@ -3,28 +3,28 @@ name: "Committed Publish"
 law: "Publishing inside a request loses events on rollback."
 why: "The row commits and the message does not, or the message sends and the row rolls back. Either way the two disagree."
 how: "Write the row and the outbox event in one transaction and let a relay publish."
-scope: "Situations in Consistency Models that involve committed publish."
+scope: "Publishing domain events or integration messages whenever a database state change must not diverge from the emitted message."
 break_allowed: true
 deliberate_break {
-  condition: "A relay reading the committed log may publish afterwards. Publishing inside the request transaction is the defect."
-  justification: "In the stated situation the trade-off for 'Committed Publish' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Messages derived from a committed log (CDC) or transactional outbox relay publish AFTER commit safely — ban is on sending to broker mid-transaction before commit."
+  justification: "Outbox relay or log-based CDC publishes only durable committed facts because it reads what the database already committed."
+  cost_or_risk: "Relay adds small delivery latency and requires idempotent consumers for at-least-once publishing."
 }
 evidence {
   source_id: "aws-idempotent-apis"
-  relevance: "Source supports principle 'Committed Publish' (committed-publish) of Consistency Models: Publishing inside a request loses events on rollback."
+  relevance: "AWS Builders' Library: Making retries safe with idempotent APIs (AWS Builders' Library: Making retries safe with idempotent APIs) — supports 'Committed Publish': Write the row and the outbox event in one transaction and let a relay publish."
 }
 evidence {
   source_id: "kleppmann-locking"
-  relevance: "Source supports principle 'Committed Publish' (committed-publish) of Consistency Models: Publishing inside a request loses events on rollback."
+  relevance: "Martin Kleppmann: How to do distributed locking (Martin Kleppmann: How to do distributed locking) — supports 'Committed Publish': Write the row and the outbox event in one transaction and let a relay publish."
 }
 evidence {
   source_id: "outbox-pattern"
-  relevance: "Source supports principle 'Committed Publish' (committed-publish) of Consistency Models: Publishing inside a request loses events on rollback."
+  relevance: "Chris Richardson: Transactional outbox pattern (Pattern: Transactional outbox, microservices.io) — supports 'Committed Publish': Write the row and the outbox event in one transaction and let a relay publish."
 }
 evidence {
   source_id: "wikipedia-cap-theorem"
-  relevance: "Source supports principle 'Committed Publish' (committed-publish) of Consistency Models: Publishing inside a request loses events on rollback."
+  relevance: "Wikipedia: CAP theorem (CAP theorem, Consistency definition) — supports 'Committed Publish': Write the row and the outbox event in one transaction and let a relay publish."
 }
 related_guides: "consistency-models-consistency-scope"
 related_guides: "consistency-models-duplicate-delivery"

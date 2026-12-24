@@ -1,34 +1,53 @@
 id: "data-ownership-derived-total"
 principle_id: "derived-total"
 title: "Keep aggregate maintenance with the owner of its inputs and let readers consume."
-when: "When working on data ownership and the rule 'Derived Total' applies. A derived total recomputed by two writers converges on two answers."
-when_not: "The scope of 'Derived Total' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Two services both recompute `account_balance` — Billing service sums settled charges and Support service subtracts adjustments differently — balance differs depending on screen user views."
+when_not: "Pure read-time SQL aggregation over a single authoritative table (`SELECT SUM(...) FROM ledger WHERE account_id=?`) computed identically by every reader on demand is safe when query cost fits latency budget. Never let multiple independent services maintain the same derived aggregate field."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Keep aggregate maintenance with the owner of its inputs and let readers consume the result."
+  instruction: "Define exact formula and inputs for derived total in one place (for example `balance = sum(credits) - sum(settled_debits)` excluding pending authorizations)."
   condition: "always"
-  expected: "Observable result after completing 'Keep aggregate maintenance with the owner of its inputs and let readers consume the result'"
+  expected: "Formula names exact source tables/events and which states included/excluded."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a total derived once from the owning write side is fine."
+  instruction: "Assign aggregate calculation and persistence solely to the owner of the input facts (ledger service computes balance, writes `balance` column or balance projection)."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a total derived once from the owning write side is fine'"
+  expected: "Only one service writes `balance` field; all others read it via API/event."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Update derived total atomically with its input state change (same DB transaction for ledger insert + balance update, or deterministic stream processor with checkpointed offset)."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Crash mid-update cannot leave ledger row inserted without corresponding balance delta applied."
 }
-pitfalls: "Neither copy is wrong locally, but the business has no single number."
-pitfalls: "Each reader computing its own is the defect."
+steps {
+  instruction: "Add reconciliation job comparing derived total to full recompute from source facts on schedule and emitting drift metric."
+  condition: "periodic reconciliation"
+  expected: "Reconciliation check reports 0 unexplained difference (or alerts and repairs drift automatically)."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Single-writer aggregate maintenance before and after"
+  language: "text"
+  body: "Before: `wallets.balance` updated by: (1) Payment service on charge (`balance += amount`), (2) Refund worker (`balance -= refund.amount` where refund.amount already includes tax while payment added net!). Result after $100 net + $20 tax payment and $120 refund: wallet shows -$20 discrepancy.\nAfter: Only Ledger service owns balance formula:\n- `ledger_entries` rows (double-entry: debit account, credit account, amount_cents, currency) inserted in same DB tx as `wallet_balances` materialized sum updated with conditional `version` increment.\n- Payment service sends `ChargeSettled` command; Refund worker sends `RefundSettled` command — neither touches balance table.\n- Nightly reconciler runs `SELECT sum(credit)-sum(debit) FROM ledger_entries WHERE wallet_id=...` and verifies equality with `wallet_balances.balance_cents`; alert if diff != 0."
+}
+fallbacks {
+  condition: "Read model cache updated by CQRS projector lags behind command write"
+  strategy: "Expose read model version/offset in API response and reconcile against authoritative ledger on cash-out/payout critical paths."
+}
+pitfalls: "Computing balance from mutable current order rows that get edited later instead of immutable ledger entries — historical balance rewrites silently."
+pitfalls: "Rounding differences (float vs integer cents) in two implementations of same formula — use integer minor units (`cents`) and explicit currency rounding rule."
+pitfalls: "Running reconciliation job that logs drift to a file nobody reads — page owner on non-zero unexplained drift beyond rounding epsilon."
+pitfalls: "Over-correction: forbidding read-optimized projections and forcing 2M-row table scans on every profile page view."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a derived total recomputed by two writers converges on two answers."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "reconciliation query test"
+  pass_condition: "Reconciliation script comparing stored aggregate to source recompute returns zero diff on synthetic dataset with concurrent credits/debits/refunds"
+  limit: "Static snapshot recompute must isolate at consistent snapshot to avoid false positives from in-flight writes."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: each reader computing its own does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "rounding unit test"
+  pass_condition: "All money math tested in integer minor units with explicit rounding policy — zero floating-point equality comparisons"
+  limit: "Does not catch business logic inclusion errors in wrong formula inputs."
 }
 sources: "fowler-cqrs"
 sources: "fowler-event-sourcing"

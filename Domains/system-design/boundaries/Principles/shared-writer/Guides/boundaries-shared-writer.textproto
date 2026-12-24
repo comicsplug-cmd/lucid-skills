@@ -1,34 +1,53 @@
 id: "boundaries-shared-writer"
 principle_id: "shared-writer"
 title: "Give each fact one writer and cross to readers through an API or an event."
-when: "When working on boundaries and the rule 'Shared Writer' applies. Two writers to one table are one module."
-when_not: "The scope of 'Shared Writer' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Two microservices both execute SQL UPDATE statements against `subscriptions` table and production sees conflicting state transitions."
+when_not: "A single shared library module owned and versioned by ONE owning team writes its own database and is embedded by multiple processes — still one logical writer codebase. Consolidate write logic into one owning service and expose commands or events to all other services."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Give each fact one writer and cross to readers through an API or an event."
+  instruction: "Query database audit logs or code search to find every service and job executing writes to the shared table."
   condition: "always"
-  expected: "Observable result after completing 'Give each fact one writer and cross to readers through an API or an event'"
+  expected: "Complete list of current writer services and jobs is produced."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a genuinely shared, owned library module may write to its own store."
+  instruction: "Choose one owning service for the table and migrate its write invariants into that service's command handlers."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a genuinely shared, owned library module may write to its own store'"
+  expected: "One service owns schema migrations and all state transition rules."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Redirect other services' writes through synchronous command API (when immediate confirmation needed) or events/queues."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Former writer services call owner API or emit commands and no longer hold write DB credentials."
 }
-pitfalls: "Ownership follows the data, not the diagram, and the shared table is the real boundary."
-pitfalls: "Two services writing one table is the defect."
+steps {
+  instruction: "Revoke non-owner write grants at the database level so regressions fail fast in CI and staging."
+  condition: "always"
+  expected: "Only owner DB role has INSERT/UPDATE/DELETE on the table; others read via API or read-only projections."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Database write grants before and after consolidating writers"
+  language: "text"
+  body: "Before: roles `svc_orders`, `svc_support`, `svc_billing` all have UPDATE on `public.subscriptions`.\nEffect: `svc_support` sets `status='active'` without clearing `past_due_at` while `svc_billing` writes `past_due_at` timestamp -> subscriptions active with overdue balance.\nAfter migration:\n- `svc_orders` renamed/owned as `subscription-owner` with write role `subscription_writer` (only owner).\n- `svc_support` calls `POST /internal/subscriptions/{id}/reinstate` (runs invariant checks).\n- `svc_billing` publishes `InvoicePaid` event consumed by owner.\n- DB grants: REVOKE INSERT, UPDATE, DELETE ON subscriptions FROM svc_support, svc_billing.\nnote: Direct SQL bypass now fails with `ERROR: permission denied for table subscriptions`."
+}
+fallbacks {
+  condition: "Legacy reporting tool needs to write derived annotations on rows"
+  strategy: "Store annotations in a separate table owned by reporting tool with foreign key reference, never update owner columns."
+}
+pitfalls: "Putting two services' code into one 'shared database library' without unifying deployment versions — distributed monolith with version skew."
+pitfalls: "Revoking write grants before migrating jobs still using them, causing midnight batch failures."
+pitfalls: "Using a single writer service but letting multiple instances bypass optimistic locking or version checks."
+pitfalls: "Over-correction: funneling pure read-only queries through heavy ORM endpoints when indexed read-only SQL replicas are cheaper and safer."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that two writers to one table are one module."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "privilege verification SQL"
+  pass_condition: "Query `information_schema.role_table_grants` shows exactly one non-superuser application role with UPDATE/INSERT on the table"
+  limit: "DB superusers or migration jobs bypass role checks; scope audit to application roles."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: two services writing one table does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "concurrent write integration test"
+  pass_condition: "Two concurrent conflicting commands from external callers serialize correctly under row version or optimistic lock checks"
+  limit: "Requires realistic concurrency test harness with actual database, not single-thread mocks."
 }
 sources: "fowler-bounded-context"
 sources: "fowler-integration-database"

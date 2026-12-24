@@ -1,34 +1,53 @@
 id: "failure-modes-shared-pool"
 principle_id: "shared-pool"
 title: "Isolate with bulkheads, a separate pool or queue per dependency."
-when: "When working on failure modes and the rule 'Shared Pool' applies. One pool for every dependency lets the slowest set the throughput of all."
-when_not: "The scope of 'Shared Pool' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "One shared HTTP connection pool (max 100 connections) serves both slow reporting export API (10s responses) and critical payment authorization API (50ms), so export batch consumes all 100 connections and payments time out."
+when_not: "Low-traffic internal tools with single dependency and <5 concurrent requests can share one default pool safely if max connections bounded. Isolate connection/thread pools per dependency (bulkhead pattern) and set per-dependency concurrency caps."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Isolate with bulkheads, a separate pool or queue per dependency."
+  instruction: "List all downstream dependencies called by the service and their p99 latency and peak concurrency needs."
   condition: "always"
-  expected: "Observable result after completing 'Isolate with bulkheads, a separate pool or queue per dependency'"
+  expected: "Dependency table lists p99 latency and expected concurrent in-flight calls per dependency."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a single, uniform dependency may share a pool."
+  instruction: "Create separate bounded connection pool and/or semaphore per dependency (or per criticality group) with explicit max size."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single, uniform dependency may share a pool'"
+  expected: "Each dependency has its own pool max-size config value rather than inheriting global default."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Size pool as `max_concurrency >= peak_qps * p99_latency_seconds * safety_factor(1.5)` and cap it so one dependency cannot exhaust all service resources."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Pool sizing formula computed from measured QPS and p99 latency, written in config comments."
 }
-pitfalls: "Search waiting on threads takes the ones checkout needs."
-pitfalls: "The slowest dependency setting everyone's throughput is the defect."
+steps {
+  instruction: "Add per-dependency timeout and queue limit; reject fast when pool queue full instead of unbounded waiting."
+  condition: "always"
+  expected: "Saturated pool returns 503/fallback quickly and increments `pool_rejected_total{dependency=...}` metric."
+}
+artifacts {
+  kind: ARTIFACT_KIND_FORMULA
+  label: "Connection pool sizing and bulkhead isolation math"
+  language: "text"
+  body: "Little's Law: required concurrent connections L = arrival_rate(lambda) * average_hold_time(W).\nWorked case A (Payment API): peak 120 req/s, p99 latency 80ms (0.08s) -> L = 120 * 0.08 = 9.6 concurrent; with 1.5x headroom -> pool_payment = 16 connections, timeout 300ms.\nWorked case B (Reporting Export API): peak 8 req/s, p99 latency 8s -> L = 8 * 8 = 64 concurrent connections, timeout 10s.\nIf BOTH shared one pool of max 100: export batch uses 64 slow connections, payment traffic spikes beyond remaining 36 -> payment waits in pool queue and times out at 300ms even though payment service itself is healthy!\nAfter isolation: pool_payment max 20 (never touched by export), pool_export max 70; export saturation rejects only export requests with 503 and leaves payment latency untouched.\nnote: Formula gives starting pool size; monitor `pool_in_use / pool_max` and `pool_wait_duration` to tune."
+}
+fallbacks {
+  condition: "Dozens of dynamically configured tenant-specific downstream URLs"
+  strategy: "Group by criticality tier (P0 vs optional) with a shared pool per tier plus per-URL semaphore cap to prevent one tenant URL starving siblings."
+}
+pitfalls: "Using HTTP client library default unlimited pool (`max_connections = unlimited`) under load, causing file descriptor exhaustion."
+pitfalls: "Sizing pool by number of pods without per-pod thread count math, causing thread starvation inside one pod while CPU idle."
+pitfalls: "Pool per request created fresh inside handler — destroys connection reuse and adds handshake latency."
+pitfalls: "Over-correction: giving each of 50 tiny dependencies its own 200-connection pool, exhausting DB/upstream connection limits globally."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that one pool for every dependency lets the slowest set the throughput of all."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "pool isolation config check"
+  pass_condition: "Client setup code constructs separate pool objects per dependency/tier with finite max sizes"
+  limit: "Code check must trace shared static client singleton usage; grep can miss wrapper factories."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: the slowest dependency setting everyone's throughput does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "saturation isolation test"
+  pass_condition: "Hold all export connections busy in test; payment calls continue succeeding with unchanged p99"
+  limit: "Test must saturate export pool using real blocked sockets/endpoints."
 }
 sources: "aws-backoff"
 sources: "aws-queue-backlogs-pool"

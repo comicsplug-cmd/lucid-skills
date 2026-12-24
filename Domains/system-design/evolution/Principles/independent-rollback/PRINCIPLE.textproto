@@ -3,24 +3,24 @@ name: "Independent Rollback"
 law: "Schema and code in one step cannot be rolled back independently."
 why: "A deploy that writes a new shape leaves the old artifact unable to read it."
 how: "Expand the schema, backfill, switch reads, then contract in separate steps."
-scope: "Situations in Evolution that involve independent rollback."
+scope: "Designing database schema and application code changes so either can roll back independently without breaking the other."
 break_allowed: true
 deliberate_break {
-  condition: "A stateless code change may roll back alone. Schema and code forced into one step is the defect."
-  justification: "In the stated situation the trade-off for 'Independent Rollback' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Purely additive, ignored index addition or non-blocking metadata comment change carries no application compatibility coupling with rollback."
+  justification: "Adding an index that old code does not reference cannot break old code when rolled back or kept."
+  cost_or_risk: "Index builds on huge tables still need non-blocking lock strategy regardless of rollback independence."
 }
 evidence {
   source_id: "fowler-parallel-change"
-  relevance: "Source supports principle 'Independent Rollback' (independent-rollback) of Evolution: Schema and code in one step cannot be rolled back independently."
+  relevance: "Martin Fowler: Parallel Change (Martin Fowler: Parallel Change) — supports 'Independent Rollback': Expand the schema, backfill, switch reads, then contract in separate steps."
 }
 evidence {
   source_id: "fowler-strangler-fig"
-  relevance: "Source supports principle 'Independent Rollback' (independent-rollback) of Evolution: Schema and code in one step cannot be rolled back independently."
+  relevance: "Martin Fowler: Strangler Fig Application (Martin Fowler: Strangler Fig Application) — supports 'Independent Rollback': Expand the schema, backfill, switch reads, then contract in separate steps."
 }
 evidence {
   source_id: "fowler-technical-debt"
-  relevance: "Source supports principle 'Independent Rollback' (independent-rollback) of Evolution: Schema and code in one step cannot be rolled back independently."
+  relevance: "Martin Fowler: Technical Debt (Martin Fowler: Technical Debt) — supports 'Independent Rollback': Expand the schema, backfill, switch reads, then contract in separate steps."
 }
 related_guides: "evolution-cutover-plan"
 related_guides: "evolution-reversibility"

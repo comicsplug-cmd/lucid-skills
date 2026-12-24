@@ -1,34 +1,54 @@
 id: "integration-style-unknown-fields"
 principle_id: "unknown-fields"
 title: "Version asynchronous schemas and tolerate added fields."
-when: "When working on integration style and the rule 'Unknown Fields' applies. A consumer that rejects unknown fields turns every producer change into an outage."
-when_not: "The scope of 'Unknown Fields' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Go/Java consumer uses strict struct deserializer that rejects unknown JSON fields; producer adds harmless `currency_code` field in minor release and consumer stops processing all events."
+when_not: "Consumer validates a checksum-pinned frozen archive format where any unknown field signals wrong schema version or corrupted file. Configure consumers to ignore unknown fields (forward compatibility) while validating required known fields strictly."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Version asynchronous schemas and tolerate added fields."
+  instruction: "Enable lenient unknown-field handling on deserializer (Jackson `FAIL_ON_UNKNOWN_PROPERTIES=false`, Go `json.Decoder` default ignoring unknown, serde `#[serde(deny_unknown_fields)]` NOT set)."
   condition: "always"
-  expected: "Observable result after completing 'Version asynchronous schemas and tolerate added fields'"
+  expected: "Unit test feeding payload with extra top-level and nested keys passes deserialization."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a contract that forbids additions explicitly may reject them."
+  instruction: "Validate known required fields, types, and enum domains explicitly after deserialization."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a contract that forbids additions explicitly may reject them'"
+  expected: "Missing required field or wrong type fails with clear validation error, not silent default."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Treat unknown enum values via explicit fallback (`Other(String)` / `UNKNOWN`) so additive enum growth does not crash consumer."
+  condition: "when field is enum"
+  expected: "Test feeding unseen enum string maps to fallback branch and logs warning."
 }
-pitfalls: "Additive schema changes are meant to be safe and strict parsing makes them the opposite."
-pitfalls: "Consumers breaking on unknown fields is the defect."
+steps {
+  instruction: "Round-trip unknown fields unchanged if consumer forwards or stores the payload (preserve extra fields map) instead of dropping them silently."
+  condition: "when consumer re-emits or persists payload"
+  expected: "Forwarding test confirms unknown fields survive consumer hop."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Forward-compatible consumer with unknown-field preservation"
+  language: "python"
+  body: "import json\n\ndef consume_order_event(raw: str) -> dict:\n    data = json.loads(raw)\n    required = ('order_id', 'amount_cents', 'currency')\n    missing = [k for k in required if k not in data]\n    if missing:\n        raise ValueError(f'missing required fields: {missing}')\n    if not isinstance(data['amount_cents'], int) or data['amount_cents'] < 0:\n        raise ValueError('amount_cents must be non-negative int')\n    extras = {k: v for k, v in data.items() if k not in set(required) | {'items'}}\n    return {'order_id': data['order_id'], 'amount_cents': data['amount_cents'], 'currency': data['currency'], 'extras': extras}\n\ndef run() -> None:\n    base = '{\"order_id\": \"o1\", \"amount_cents\": 4200, \"currency\": \"EUR\"}'\n    future = '{\"order_id\": \"o2\", \"amount_cents\": 500, \"currency\": \"USD\", \"loyalty_tier\": \"gold\", \"metadata\": {\"source\": \"web\"}}'\n    assert consume_order_event(base)['extras'] == {}\n    out = consume_order_event(future)\n    assert out['extras'] == {'loyalty_tier': 'gold', 'metadata': {'source': 'web'}}\n    try:\n        consume_order_event('{\"order_id\": \"o3\"}')\n        raise AssertionError('should reject missing required')\n    except ValueError as e:\n        assert 'amount_cents' in str(e)\n\nif __name__ == '__main__':\n    run()\n    print('forward-compatible consumer verified')"
+}
+fallbacks {
+  condition: "Strict generated Avro/Protobuf reader schema cannot be configured lenient"
+  strategy: "Use schema registry compatibility mode (BACKWARD_TRANSITIVE) and ignore unknown fields at generated-message to-domain mapping layer."
+}
+pitfalls: "Disabling unknown-field checks AND silently defaulting missing required fields to zero/empty — hides both additive changes and corruption."
+pitfalls: "Using strict enum deserialization so adding a new enum constant crashes older consumers on rollout day."
+pitfalls: "Re-serializing events without preserving unknown fields, stripping fields newer consumers need downstream."
+pitfalls: "Over-correction: accepting completely unvalidated JSON blobs into domain code with zero required-field checks."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a consumer that rejects unknown fields turns every producer change into an outage."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "extra-field fixture test"
+  pass_condition: "Consumer test feeds payload with 10 unknown keys at top level and nested objects -> deserializes and produces same domain result"
+  limit: "Fixtures only test known unknown shapes; must include unknown enum values too."
+  command: "pytest tests/test_consumer.py"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: consumers breaking on unknown fields does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "missing-required negative test"
+  pass_condition: "Payload missing required key raises explicit validation error naming field"
+  limit: "Only checks explicitly tested required keys."
 }
 sources: "fowler-consumer-driven-contracts"
 sources: "fowler-event-driven"

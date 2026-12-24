@@ -3,24 +3,24 @@ name: "Derived Total"
 law: "A derived total recomputed by two writers converges on two answers."
 why: "Neither copy is wrong locally, but the business has no single number."
 how: "Keep aggregate maintenance with the owner of its inputs and let readers consume the result."
-scope: "Situations in Data Ownership that involve derived total."
+scope: "Maintaining computed aggregates like account balance, cart total, inventory on-hand count, or follower count derived from underlying events/rows."
 break_allowed: true
 deliberate_break {
-  condition: "A total derived once from the owning write side is fine. Each reader computing its own is the defect."
-  justification: "In the stated situation the trade-off for 'Derived Total' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Pure read-time SQL aggregation over a single authoritative table (`SELECT SUM(...) FROM ledger WHERE account_id=?`) computed identically by every reader on demand is safe when query cost fits latency budget."
+  justification: "On-demand aggregation from one immutable source of truth cannot diverge between readers because both compute from identical committed input at same snapshot."
+  cost_or_risk: "On-demand SUM over huge ledgers becomes slow at scale — then move maintenance to owner-side single writer aggregate."
 }
 evidence {
   source_id: "fowler-cqrs"
-  relevance: "Source supports principle 'Derived Total' (derived-total) of Data Ownership: A derived total recomputed by two writers converges on two answers."
+  relevance: "Martin Fowler: CQRS (Martin Fowler: Command Query Responsibility Segregation) — supports 'Derived Total': Keep aggregate maintenance with the owner of its inputs and let readers consume the result."
 }
 evidence {
   source_id: "fowler-event-sourcing"
-  relevance: "Source supports principle 'Derived Total' (derived-total) of Data Ownership: A derived total recomputed by two writers converges on two answers."
+  relevance: "Chris Richardson (microservices.io): Event sourcing (Event sourcing pattern, Solution) — supports 'Derived Total': Keep aggregate maintenance with the owner of its inputs and let readers consume the result."
 }
 evidence {
   source_id: "fowler-reporting-database"
-  relevance: "Source supports principle 'Derived Total' (derived-total) of Data Ownership: A derived total recomputed by two writers converges on two answers."
+  relevance: "Martin Fowler: Reporting Database (Martin Fowler: Reporting Database) — supports 'Derived Total': Keep aggregate maintenance with the owner of its inputs and let readers consume the result."
 }
 related_guides: "boundaries-mirroring-cost"
 related_guides: "data-ownership-cross-join-cost"

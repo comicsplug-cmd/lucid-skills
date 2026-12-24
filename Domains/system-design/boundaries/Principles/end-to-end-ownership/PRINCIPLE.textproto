@@ -3,24 +3,24 @@ name: "End-to-End Ownership"
 law: "Each capability has one owner from its interface to its data."
 why: "When the interface, the logic and the storage belong to different teams. Every change needs a meeting and no one can be responsible for the result."
 how: "Assign the whole flow, including its data, to one owning team."
-scope: "Situations in Boundaries that involve end-to-end ownership."
+scope: "Drawing service or module boundaries around complete business capabilities (interface, domain logic, and data) rather than technical layers."
 break_allowed: true
 deliberate_break {
-  condition: "A shared platform service may own one capability end to end. Ownership split so no one can change a flow alone is the defect."
-  justification: "In the stated situation the trade-off for 'End-to-End Ownership' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A shared platform or infrastructure service (authentication, blob storage, schema registry) legitimately owns one cross-cutting capability end-to-end for many consumers."
+  justification: "Platform services are themselves bounded contexts with one owner — centralizing a cross-cutting primitive does not violate ownership if one team owns its whole stack."
+  cost_or_risk: "Platform service can become a bottleneck if its internal roadmap starves product teams."
 }
 evidence {
   source_id: "fowler-bounded-context"
-  relevance: "Source supports principle 'End-to-End Ownership' (end-to-end-ownership) of Boundaries: Each capability has one owner from its interface to its data."
+  relevance: "Martin Fowler: Bounded Context (Martin Fowler: Bounded Context) — supports 'End-to-End Ownership': Assign the whole flow, including its data, to one owning team."
 }
 evidence {
   source_id: "fowler-integration-database"
-  relevance: "Source supports principle 'End-to-End Ownership' (end-to-end-ownership) of Boundaries: Each capability has one owner from its interface to its data."
+  relevance: "Martin Fowler: Integration Database (Martin Fowler: Integration Database) — supports 'End-to-End Ownership': Assign the whole flow, including its data, to one owning team."
 }
 evidence {
   source_id: "wikipedia-end-to-end"
-  relevance: "Source supports principle 'End-to-End Ownership' (end-to-end-ownership) of Boundaries: Each capability has one owner from its interface to its data."
+  relevance: "Wikipedia: End-to-end principle (End-to-end principle, Meaning and guarantees) — supports 'End-to-End Ownership': Assign the whole flow, including its data, to one owning team."
 }
 related_guides: "boundaries-enforcement"
 related_guides: "boundaries-mirroring-cost"

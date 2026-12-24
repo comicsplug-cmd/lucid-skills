@@ -3,24 +3,24 @@ name: "Duplicate Delivery"
 law: "At-least-once delivery makes every consumer a potential duplicate writer."
 why: "A redelivered message that appends corrupts the table even though nothing failed."
 how: "Deduplicate on event id and write with an upsert."
-scope: "Situations in Consistency Models that involve duplicate delivery."
+scope: "Designing message consumers, webhook handlers, and retrying API clients that may receive or process the same logical operation more than once."
 break_allowed: true
 deliberate_break {
-  condition: "A handler that is naturally idempotent may skip dedupe. Assuming exactly-once from the broker is the defect."
-  justification: "In the stated situation the trade-off for 'Duplicate Delivery' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Truly side-effect-free read-only computations (pure transformations returning same output for same input without external mutation) do not change world state on redelivery."
+  justification: "Pure functions have zero cumulative side effects, so executing them twice yields identical output without corrupting downstream state."
+  cost_or_risk: "Even 'pure' handlers that log, emit metrics, or increment caches still cause duplicate side effects outside the return value."
 }
 evidence {
   source_id: "aws-idempotent-apis"
-  relevance: "Source supports principle 'Duplicate Delivery' (duplicate-delivery) of Consistency Models: At-least-once delivery makes every consumer a potential duplicate writer."
+  relevance: "AWS Builders' Library: Making retries safe with idempotent APIs (AWS Builders' Library: Making retries safe with idempotent APIs) — supports 'Duplicate Delivery': Deduplicate on event id and write with an upsert."
 }
 evidence {
   source_id: "kleppmann-locking"
-  relevance: "Source supports principle 'Duplicate Delivery' (duplicate-delivery) of Consistency Models: At-least-once delivery makes every consumer a potential duplicate writer."
+  relevance: "Martin Kleppmann: How to do distributed locking (Martin Kleppmann: How to do distributed locking) — supports 'Duplicate Delivery': Deduplicate on event id and write with an upsert."
 }
 evidence {
   source_id: "wikipedia-cap-theorem"
-  relevance: "Source supports principle 'Duplicate Delivery' (duplicate-delivery) of Consistency Models: At-least-once delivery makes every consumer a potential duplicate writer."
+  relevance: "Wikipedia: CAP theorem (CAP theorem, Consistency definition) — supports 'Duplicate Delivery': Deduplicate on event id and write with an upsert."
 }
 related_guides: "consistency-models-committed-publish"
 related_guides: "consistency-models-consistency-scope"

@@ -3,24 +3,24 @@ name: "Negative Scaling"
 law: "Some bottlenecks get worse with more instances."
 why: "A shared lock or a single-writer database turns added concurrency into contention."
 how: "Identify stateful tiers and partition or resize them rather than replicating the stateless ones."
-scope: "Situations in Scaling that involve negative scaling."
+scope: "Scaling out stateless instances, workers, or consumers when the system contains shared serialization points or contention."
 break_allowed: true
 deliberate_break {
-  condition: "A single-worker queue may scale by adding workers. Adding instances against a shared bottleneck is the defect."
-  justification: "In the stated situation the trade-off for 'Negative Scaling' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Workload is embarrassingly parallel with no shared locks, single-writer bottleneck, or retry-amplifying downstream; adding instances linearly adds throughput."
+  justification: "Without shared serialization points, added nodes contribute independent capacity and throughput grows near-linearly."
+  cost_or_risk: "Even parallel workloads share network switch or upstream quotas; monitor for secondary saturation."
 }
 evidence {
   source_id: "aws-queue-backlogs-pool"
-  relevance: "Source supports principle 'Negative Scaling' (negative-scaling) of Scaling: Some bottlenecks get worse with more instances."
+  relevance: "AWS Builders' Library: Avoiding insurmountable queue backlogs (Avoiding insurmountable queue backlogs, Sending backpressure upstream) — supports 'Negative Scaling': Identify stateful tiers and partition or resize them rather than replicating the stateless ones."
 }
 evidence {
   source_id: "fowler-serverless"
-  relevance: "Source supports principle 'Negative Scaling' (negative-scaling) of Scaling: Some bottlenecks get worse with more instances."
+  relevance: "Martin Fowler: Serverless (Martin Fowler: Serverless) — supports 'Negative Scaling': Identify stateful tiers and partition or resize them rather than replicating the stateless ones."
 }
 evidence {
   source_id: "wikipedia-scalability"
-  relevance: "Source supports principle 'Negative Scaling' (negative-scaling) of Scaling: Some bottlenecks get worse with more instances."
+  relevance: "Wikipedia: Scalability (Scalability, Software systems definition) — supports 'Negative Scaling': Identify stateful tiers and partition or resize them rather than replicating the stateless ones."
 }
 related_guides: "failure-modes-abort-condition"
 related_guides: "failure-modes-distributed-fallacies"

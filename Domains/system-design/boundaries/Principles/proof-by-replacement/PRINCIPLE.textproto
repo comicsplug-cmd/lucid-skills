@@ -3,24 +3,24 @@ name: "Proof by Replacement"
 law: "A boundary is proven by replacing one side."
 why: "A diagram shows an intention. The edit count after a swap shows whether the seam exists."
 how: "Swap an implementation and count the files edited outside it."
-scope: "Situations in Boundaries that involve proof by replacement."
+scope: "Testing whether a proposed service, module, or interface boundary is real by swapping one side for a stub, test double, or second implementation."
 break_allowed: true
 deliberate_break {
-  condition: "A tiny, stable helper may never need replacing. An untested boundary assumed to be real is the defect."
-  justification: "In the stated situation the trade-off for 'Proof by Replacement' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Internal pure function boundary inside one cohesive module that nobody proposes to evolve independently."
+  justification: "Not every internal function boundary needs replaceability testing — splitting pure math helpers into plugins would be absurd ceremony."
+  cost_or_risk: "Avoid testing trivial internal helpers; reserve proof-by-replacement for boundaries claimed to isolate teams or external dependencies."
 }
 evidence {
   source_id: "fowler-bounded-context"
-  relevance: "Source supports principle 'Proof by Replacement' (proof-by-replacement) of Boundaries: A boundary is proven by replacing one side."
+  relevance: "Martin Fowler: Bounded Context (Martin Fowler: Bounded Context) — supports 'Proof by Replacement': Swap an implementation and count the files edited outside it."
 }
 evidence {
   source_id: "fowler-integration-database"
-  relevance: "Source supports principle 'Proof by Replacement' (proof-by-replacement) of Boundaries: A boundary is proven by replacing one side."
+  relevance: "Martin Fowler: Integration Database (Martin Fowler: Integration Database) — supports 'Proof by Replacement': Swap an implementation and count the files edited outside it."
 }
 evidence {
   source_id: "wikipedia-end-to-end"
-  relevance: "Source supports principle 'Proof by Replacement' (proof-by-replacement) of Boundaries: A boundary is proven by replacing one side."
+  relevance: "Wikipedia: End-to-end principle (End-to-end principle, Meaning and guarantees) — supports 'Proof by Replacement': Swap an implementation and count the files edited outside it."
 }
 related_guides: "boundaries-enforcement"
 related_guides: "boundaries-mirroring-cost"

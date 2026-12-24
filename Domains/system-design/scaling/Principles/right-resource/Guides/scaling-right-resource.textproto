@@ -1,34 +1,53 @@
 id: "scaling-right-resource"
 principle_id: "right-resource"
 title: "Instrument each tier and name the saturated resource before adding capacity."
-when: "When working on scaling and the rule 'Right Resource' applies. Scaling the wrong resource is expensive and changes nothing."
-when_not: "The scope of 'Right Resource' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Service hits 504 timeouts and team adds more app replicas; actual bottleneck is single database max_connections=100 already saturated at 100 by 10 pods * 10 connections each."
+when_not: "Autoscaling triggered by a reliable leading indicator of the actual bottleneck (e.g., queue age for queue workers, active connections for connection-bound services) is correct proxy when directly causally linked. Identify bottleneck resource from profiling/metrics, then scale that exact resource (e.g., DB connection proxy, read replicas, disk IOPS, network egress, queue partitions)."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Instrument each tier and name the saturated resource before adding capacity."
+  instruction: "Collect saturation metrics for all candidate resources during incident/peak: CPU throttling, memory/RSS, DB active connections & wait events, disk IOPS/latency, network bandwidth, thread pools, file descriptors."
   condition: "always"
-  expected: "Observable result after completing 'Instrument each tier and name the saturated resource before adding capacity'"
+  expected: "Resource saturation table shows utilization percentage for each resource at peak."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a system proven CPU-bound may scale compute."
+  instruction: "Identify the saturated resource (>=80–90% utilization or queue buildup correlated with latency) rather than the resource easiest to scale."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a system proven CPU-bound may scale compute'"
+  expected: "One primary saturated resource named with supporting metric graph/time window."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Apply fix targeting that resource: DB connection pooler (PgBouncer) for connection limits, read replicas for read IOPS, vertical memory for cache eviction, more partitions for queue consumers, larger NIC/compression for egress."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Fix directly increases capacity or reduces demand on the saturated resource."
 }
-pitfalls: "A saturated connection pool is unaffected by more application instances."
-pitfalls: "Scaling instances against a non-compute limit is the defect."
+steps {
+  instruction: "Re-measure saturation after change and verify latency/SLO improvement; check next resource in line for new bottleneck."
+  condition: "after scaling change"
+  expected: "Saturated resource utilization drops below 70% and end-to-end p99 improves."
+}
+artifacts {
+  kind: ARTIFACT_KIND_DIAGRAM
+  label: "Bottleneck resource decision map"
+  language: "text"
+  body: "Observed symptom: 504 gateway timeouts at 2,000 req/s (app pods CPU 35%, memory 40%).\nCHECK 1 CPU -> 35% NOT bottleneck (no CPU throttling).\nCHECK 2 DB connections -> active 100/100 max_connections; wait_event = 'ClientRead/connection pool wait' average 1.8s -> BOTTLENECK FOUND: DB connections!\nCHECK 3 Disk IOPS -> 40% NOT bottleneck.\n\nWRONG scaling move: add app pods 10 -> 25 -> requires 250 DB connections > max_connections 100 -> MORE connection failures and timeouts!\n\nRIGHT scaling moves:\n  1. Deploy PgBouncer transaction-mode pooler between app and DB (10 pods * 20 app-side conns -> PgBouncer -> 80 real Postgres conns) reduces connection churn.\n  2. Optimize transaction hold time (remove external HTTP call inside DB transaction reducing hold from 180ms -> 15ms) -> pool wait 1.8s -> 40ms.\n  3. Route read-only reporting queries to read replica -> primary active connections drop to 55/100.\nResult: p99 504s eliminated; app pods stayed at 10.\nnote: Scaling the saturated resource (DB connections) + reducing hold time fixed outage; scaling app pods would worsen it."
+}
+fallbacks {
+  condition: "Multiple resources saturate simultaneously under extreme load test"
+  strategy: "Fix in order of cheapest/highest-impact and re-measure after each change; avoid simultaneous multi-resource changes that obscure causality."
+}
+pitfalls: "Scaling pods when DB connections are maxed — each new pod opens more connections and makes outage worse."
+pitfalls: "Autoscaling purely on average CPU across cluster while a single hot shard/partition maxes out at 100% (average stays 35%)."
+pitfalls: "Upgrading instance size without checking per-core licensing or single-threaded bottleneck — bigger CPU core count doesn't speed single-threaded lock."
+pitfalls: "Over-correction: buying huge read replica fleet for write-heavy workload where writes hit primary CPU/IO bottleneck."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that scaling the wrong resource is expensive and changes nothing."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "saturation metric dashboard"
+  pass_condition: "Peak dashboard shows all resource utilizations side-by-side and identifies saturated resource below 70% after fix"
+  limit: "Metrics like DB CPU can hide per-query lock waits; include wait event breakdown."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: scaling instances against a non-compute limit does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "post-fix latency comparison"
+  pass_condition: "Before/after load test at same arrival rate shows p99 latency improvement and saturated resource relieved"
+  limit: "Production traffic mix differs from synthetic load test; confirm in production canary too."
 }
 sources: "aws-queue-backlogs-pool"
 sources: "fowler-serverless"

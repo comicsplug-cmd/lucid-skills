@@ -1,27 +1,29 @@
 id: "multi-tenancy-tenant-key-filter-and-test"
 principle_id: "tenant-key"
 title: "Carry the tenant key, filter and test every path."
-when: "A cache key or query is written. One tenant's batch job slows everyone. An isolation level is chosen."
-when_not: "The scope of 'Tenant Key' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Cache key is `user:42:profile` without tenant_id; tenant A's user 42 caches profile, then tenant B's user 42 (different tenant, different user IDs per tenant or overlapping IDs) reads tenant A's cached profile!"
+when_not: "Globally shared reference data (currency exchange rates, country list, public documentation) uses shared keys with no tenant prefix because every tenant sees identical values. Include tenant identifier in every tenant-owned cache key, storage prefix, index namespace, and partition key — plus a tenant-aware cache key builder to prevent omissions."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Put the tenant in every cache key and every query filter."
+  instruction: "List every cache key, object storage path, search index key, and queue partition key that stores tenant-owned data."
   condition: "always"
-  expected: "Observable result after completing 'Put the tenant in every cache key and every query filter'"
+  expected: "Key inventory marks each key as tenant-scoped or global reference."
 }
 steps {
-  instruction: "Limit each tenant so one batch job cannot starve the rest."
+  instruction: "Prefix every tenant-scoped key with tenant ID (e.g. `t:{tenant_id}:user:{user_id}:profile`) via centralized key-builder helper, never ad-hoc string concatenation."
   condition: "always"
-  expected: "Observable result after completing 'Limit each tenant so one batch job cannot starve the rest'"
+  expected: "All tenant-owned cache/storage calls use key-builder function with mandatory tenant_id argument."
 }
 steps {
-  instruction: "Choose isolation by measured operational cost and requirement."
-  condition: "always"
-  expected: "Observable result after completing 'Choose isolation by measured operational cost and requirement'"
+  instruction: "Use tenant-aware cache instances or key prefixes so cache flush/eviction for one tenant cannot affect others and memory can be metered per tenant."
+  condition: "for shared cache cluster"
+  expected: "Per-tenant cache stats/memory usage queryable and flush scoped by tenant prefix."
 }
 steps {
-  instruction: "Test with more than one tenant to catch the missing filter."
-  condition: "always"
-  expected: "Observable result after completing 'Test with more than one tenant to catch the missing filter'"
+  instruction: "Test overlapping IDs across two tenants (`tenant A user 1` vs `tenant B user 1`) asserting distinct cached payloads and zero cross-reads."
+  condition: "in integration tests"
+  expected: "Overlapping-ID cache test passes for every tenant-scoped repository/cache."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -29,35 +31,24 @@ artifacts {
   language: "python"
   body: "CACHE = {}\nROWS = [{'tenant': 'a', 'report': 'r1'}, {'tenant': 'b', 'report': 'r2'}]\nQUOTA = {'a': {'batch_rows': 5}, 'b': {'batch_rows': 5}}\n\nCROSS_TENANT = []\nfor row in ROWS:\n    key = (row['tenant'], 'reports')                 # tenant is part of the key\n    CACHE.setdefault(key, []).append(row['report'])\n\nprint(CACHE[('a', 'reports')], CACHE[('b', 'reports')])\n\n# No tenant in the filter: the leak this test exists to catch.\nfor row in ROWS:\n    if row['tenant'] not in ('a',):\n        CROSS_TENANT.append(row)\nprint('without a tenant filter, cross-tenant rows appear:', bool(CROSS_TENANT))\nprint('per-tenant quota:', QUOTA['a']['batch_rows'], 'rows of batch work')"
 }
-pitfalls: "Cache key without tenant → one customer is served another's record."
-pitfalls: "Forgotten WHERE clause → a leak waiting for a support ticket."
-pitfalls: "One tenant's batch job unlimited → every other customer starves."
-pitfalls: "Isolation chosen without measuring cost → operational cost with no requirement."
-pitfalls: "Single-tenant test suite → the missing filter ships unnoticed."
+fallbacks {
+  condition: "Legacy cache keys already shipped without tenant prefix in production"
+  strategy: "Dual-read migration: version key namespace `v2:t:{tenant}:...`, invalidate old keys or flush cache during low-traffic window, monitor cache hit ratio recovery."
+}
+pitfalls: "Hashing only user ID or email without tenant (same email can exist in multiple tenants!)."
+pitfalls: "Using tenant ID only in URL path while cache middleware keys only on path (collisions when paths overlap across hostnames/tenants) — include tenant in cache key itself."
+pitfalls: "Building prefix via naive string concat where tenant_id missing/empty produces `t::user:1` shared key across misconfigured tenants."
+pitfalls: "Over-correction: adding tenant prefix to public static assets/global rate tables, destroying CDN cache hit ratio and duplicating memory 1000x."
 verify {
-  method: "observation"
-  pass_condition: "Every cache key includes the tenant."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "cache key builder unit test"
+  pass_condition: "Key builder rejects empty tenant_id and produces distinct keys for same resource ID across two tenants"
+  limit: "Unit test covers builder; static analysis should confirm no direct raw cache set calls bypass builder."
+  command: "pytest tests/test_cache_keys.py"
 }
 verify {
-  method: "observation"
-  pass_condition: "Every query filters by tenant, with tests proving it."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Per-tenant limits bound noisy neighbours."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Isolation is chosen against measured cost."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Tests run with more than one tenant."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "cross-tenant cache isolation test"
+  pass_condition: "Seed tenant A user 1 payload, read tenant B user 1 -> returns tenant B payload or miss, never tenant A data"
+  limit: "Requires shared real cache instance (Redis) in test environment to catch serialization bugs."
 }
 sources: "azure-multitenant-overview"
 sources: "azure-noisy-neighbor"

@@ -1,34 +1,53 @@
 id: "data-ownership-stated-lag"
 principle_id: "stated-lag"
 title: "Publish the staleness bound beside every replica and projection."
-when: "When working on data ownership and the rule 'Stated Lag' applies. A copy without a stated lag is a second source of truth."
-when_not: "The scope of 'Stated Lag' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Users complain order status page shows old status for unknown time because copy has no documented staleness window and UI shows no timestamp."
+when_not: "Cache with explicit bounded TTL (e.g., `Cache-Control: max-age=30` and 30-second Redis TTL) already carries a stated lag ceiling of <=30s by construction. Never present a derived copy as equally fresh as source without labeling lag bound or last-updated time."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Publish the staleness bound beside every replica and projection."
+  instruction: "State numeric lag expectation (typical/p50 and worst-case/p99 or SLO bound in seconds) for every read path served from a non-primary copy."
   condition: "always"
-  expected: "Observable result after completing 'Publish the staleness bound beside every replica and projection'"
+  expected: "Service SLO table lists lag p50 and p99 numbers per read path."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a synchronous copy has no lag to state."
+  instruction: "Attach machine-readable freshness metadata (`as_of` timestamp or source LSN / version) to responses served from replicas or caches."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a synchronous copy has no lag to state'"
+  expected: "API response JSON includes `as_of` or `X-Data-Age-Ms` header computed from commit/apply timestamp."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Enforce hard maximum staleness cutoff where serving stale data beyond limit is worse than an error (for example fail with 503 if replica lag > 30s on balance page)."
+  condition: "when business defines max tolerable staleness"
+  expected: "Read path checks lag threshold and rejects/switches to primary beyond threshold."
 }
-pitfalls: "Consumers cannot tell whether they are reading current data or an old projection, so every disagreement becomes an argument."
-pitfalls: "A copy presented as current with no stated lag is the defect."
+steps {
+  instruction: "Label user-facing timestamps clearly (`Updated 45s ago`, `Balances as of 14:02 UTC`) on stale-sensitive screens."
+  condition: "always"
+  expected: "UI renders human-readable freshness label beside data."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Stated lag contract before and after"
+  language: "text"
+  body: "Before: `GET /wallet/balance` served from async read replica; docs say 'Reads are fast and cached'. User tops up $500 on mobile, balance screen still shows old amount for 40 seconds, user retries top-up twice -> $1,500 charged.\nAfter contract for `GET /wallet/balance`:\n- Consistency choice: primary read for payment/balance confirmation screens (staleness = 0). Replica allowed only for non-payment history charts with documented bound: typical lag <2s, p99 <15s.\n- Response header and field: `as_of: \"2026-12-24T10:14:03Z\"`, `source: \"read-replica-1\"`, `replica_lag_ms: 840`.\n- Hard guard: if replica reports replication lag >10,000ms on critical read path, route read to primary or return `503` with `Retry-After: 2` — never silently serve 5-minute-old balance.\n- UI: chart card footer renders 'Balance history as of 14:14:02 UTC (approx. 2s delay)'."
+}
+fallbacks {
+  condition: "Clock skew makes lag_ms negative on misconfigured replica"
+  strategy: "Clamp displayed age at 0 and alert on negative clock skew beyond 1s so monitoring stays accurate."
+}
+pitfalls: "Documenting 'usually less than a second' without p99 or maximum bound — tail latency incidents invalidate 'usually' claims."
+pitfalls: "Using response HTTP Date header as data freshness timestamp (Date is response generation time, NOT data commit time!)."
+pitfalls: "Returning 503 on stale lag without documenting client retry guidance so clients retry storm primary DB."
+pitfalls: "Over-correction: showing technical LSN hex strings to end customers instead of human-readable timestamps."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a copy without a stated lag is a second source of truth."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "staleness cutoff test"
+  pass_condition: "Simulate replica lag of 60s on critical read endpoint -> API routes to primary or returns documented 503 rather than stale 200"
+  limit: "Test must mock/control replica lag signal used by application routing logic."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: a copy presented as current with no stated lag does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "freshness metadata presence check"
+  pass_condition: "100% of responses from replica/cache carry machine-readable `as_of` timestamp within expected lag window of primary clock"
+  limit: "Timestamp presence proves reporting only, not accuracy unless cross-checked with source commit time."
 }
 sources: "fowler-cqrs"
 sources: "fowler-event-sourcing"

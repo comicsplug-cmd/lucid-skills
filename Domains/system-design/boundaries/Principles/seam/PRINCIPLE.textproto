@@ -3,24 +3,24 @@ name: "Seam"
 law: "A boundary that changes on both sides is a seam with no load."
 why: "Two components that always move together pay a translation layer for independent deployment they never use."
 how: "Split where rates of change differ and keep things that change together in one module."
-scope: "Situations in Boundaries that involve seam."
+scope: "Locating module or service boundaries where rates of change, scaling profiles, or ownership boundaries naturally diverge."
 break_allowed: true
 deliberate_break {
-  condition: "A seam that carries real, independent change is a boundary. Drawing one over code that always changes together is the defect."
-  justification: "In the stated situation the trade-off for 'Seam' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Keep tightly coupled rules that always change together inside one module even if code volume grows large — size alone is not a seam signal."
+  justification: "Cohesion of change beats line-count heuristics: a cohesive 8,000-line domain module is easier to evolve than five artificially split pieces."
+  cost_or_risk: "Large cohesive modules still need internal file/package structure to stay navigable."
 }
 evidence {
   source_id: "fowler-bounded-context"
-  relevance: "Source supports principle 'Seam' (seam) of Boundaries: A boundary that changes on both sides is a seam with no load."
+  relevance: "Martin Fowler: Bounded Context (Martin Fowler: Bounded Context) — supports 'Seam': Split where rates of change differ and keep things that change together in one module."
 }
 evidence {
   source_id: "fowler-integration-database"
-  relevance: "Source supports principle 'Seam' (seam) of Boundaries: A boundary that changes on both sides is a seam with no load."
+  relevance: "Martin Fowler: Integration Database (Martin Fowler: Integration Database) — supports 'Seam': Split where rates of change differ and keep things that change together in one module."
 }
 evidence {
   source_id: "wikipedia-end-to-end"
-  relevance: "Source supports principle 'Seam' (seam) of Boundaries: A boundary that changes on both sides is a seam with no load."
+  relevance: "Wikipedia: End-to-end principle (End-to-end principle, Meaning and guarantees) — supports 'Seam': Split where rates of change differ and keep things that change together in one module."
 }
 related_guides: "boundaries-enforcement"
 related_guides: "boundaries-mirroring-cost"

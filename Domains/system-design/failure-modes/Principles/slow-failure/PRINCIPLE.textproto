@@ -3,24 +3,24 @@ name: "Slow Failure"
 law: "Slow holds resources while fast fails cleanly."
 why: "A dependency that never answers consumes every thread and turns a partial problem into a full outage."
 how: "Enumerate down, slow, erroring and wrong separately and bound each call with a timeout and concurrency limit."
-scope: "Situations in Failure Modes that involve slow failure."
+scope: "Handling dependencies that hang or respond slowly instead of returning fast connection-refused errors."
 break_allowed: true
 deliberate_break {
-  condition: "A batch job with its own outer deadline may wait. Unbounded waits in a request path are the defect."
-  justification: "In the stated situation the trade-off for 'Slow Failure' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Batch offline reconciliation jobs with no interactive caller waiting can use long per-call timeouts measured in minutes if job-level deadline and cancellation exist."
+  justification: "Offline batch jobs tolerate slow single calls as long as overall job deadline and checkpointing prevent infinite hangs."
+  cost_or_risk: "Long timeouts on batch calls still tie up worker slots and must be bounded by job-level deadline."
 }
 evidence {
   source_id: "aws-backoff"
-  relevance: "Source supports principle 'Slow Failure' (slow-failure) of Failure Modes: Slow holds resources while fast fails cleanly."
+  relevance: "AWS Builders' Library: Timeouts, retries, and backoff with jitter (Timeouts, retries, and backoff with jitter, Retries) — supports 'Slow Failure': Enumerate down, slow, erroring and wrong separately and bound each call with a timeout and concurrency limit."
 }
 evidence {
   source_id: "aws-queue-backlogs-pool"
-  relevance: "Source supports principle 'Slow Failure' (slow-failure) of Failure Modes: Slow holds resources while fast fails cleanly."
+  relevance: "AWS Builders' Library: Avoiding insurmountable queue backlogs (Avoiding insurmountable queue backlogs, Sending backpressure upstream) — supports 'Slow Failure': Enumerate down, slow, erroring and wrong separately and bound each call with a timeout and concurrency limit."
 }
 evidence {
   source_id: "wikipedia-fallacies-distributed"
-  relevance: "Source supports principle 'Slow Failure' (slow-failure) of Failure Modes: Slow holds resources while fast fails cleanly."
+  relevance: "Wikipedia: Fallacies of Distributed Computing (Fallacies of Distributed Computing, Effects of network unreliability) — supports 'Slow Failure': Enumerate down, slow, erroring and wrong separately and bound each call with a timeout and concurrency limit."
 }
 related_guides: "failure-modes-abort-condition"
 related_guides: "failure-modes-distributed-fallacies"

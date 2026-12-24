@@ -1,34 +1,53 @@
 id: "boundaries-mirroring-cost"
 principle_id: "mirroring-cost"
 title: "Measure the copy's lag and rebuild cost before choosing it over a direct read."
-when: "When working on boundaries and the rule 'Mirroring Cost' applies. A mirrored copy costs lag, rebuild time and a second thing to keep correct."
-when_not: "The scope of 'Mirroring Cost' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "A feature team proposes copying the customer table into their database 'for convenience and speed' without measuring sync delay or rebuild cost."
+when_not: "Local read replicas are explicitly budgeted with an SLO on maximum staleness and an automated rebuild procedure tested in drills. Do not mirror by default — prove that direct API read misses the latency budget before paying replica costs."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Measure the copy's lag and rebuild cost before choosing it over a direct read."
+  instruction: "Measure direct read latency (p50/p99) from the owner API and compare with the caller's latency budget."
   condition: "always"
-  expected: "Observable result after completing 'Measure the copy's lag and rebuild cost before choosing it over a direct read'"
+  expected: "Measured p99 latency numbers exist alongside latency budget in ms."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a derived copy whose lag and rebuild cost are accepted may exist."
+  instruction: "Quantify mirror costs: write amplification, storage duplication, replication lag p99, and full rebuild duration from zero."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a derived copy whose lag and rebuild cost are accepted may exist'"
+  expected: "Cost table lists storage GB, bytes/sec change rate, lag SLO, and rebuild hours."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "State how stale data affects correctness for each use case (can caller act on a price that is 30s old? Can user see stale permissions?)."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Business impact of 1x and 10x normal lag is written for each read path."
 }
-pitfalls: "A copy made to avoid a join or a call quietly becomes a second system whose divergence nobody budgeted for."
-pitfalls: "Mirroring without measuring that cost is the defect."
+steps {
+  instruction: "Implement drift detection, reconciliation schedule, and automated catch-up or rebuild runbook before enabling mirror."
+  condition: "before enabling mirror in production"
+  expected: "Runbook and lag alert exist and are tested in staging."
+}
+artifacts {
+  kind: ARTIFACT_KIND_FORMULA
+  label: "Mirror lag and rebuild cost budget calculation"
+  language: "text"
+  body: "Mirror backlog drain formula: catch_up_rate = replication_rate - peak_change_rate (rows/s).\nWorked case: peak source writes = 4,000 rows/s; consumer replica applies at 6,500 rows/s -> catch_up_rate = 2,500 rows/s.\nOutage recovery: 10-minute replication outage at 4,000 rows/s backlog = 2,400,000 rows accumulated.\nDrain time = 2,400,000 rows / 2,500 rows/s = 960 s = 16 minutes of continuing lag after connectivity returns.\nnote: If caller assumes mirror is fresh within 5s, mirror remains out-of-SLO for 16 minutes after network heals; rebuild from full dump is NOT faster unless bulk loader throughput exceeds 2,500 rows/s net after writes."
+}
+fallbacks {
+  condition: "Direct owner API is rate-limited for high-volume analytical reads"
+  strategy: "Use a published read-only reporting replica or event stream projection owned by the data owner rather than ad-hoc private copies."
+}
+pitfalls: "Counting only normal-day lag and ignoring post-outage drain time which can be 10x longer."
+pitfalls: "Duplicating authentication/permission tables locally and serving stale access grants after revocation."
+pitfalls: "Treating cache hit ratio as a substitute for freshness guarantees."
+pitfalls: "Over-correction: forbidding all read replicas even when analytical queries are crushing operational write p99 latency."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a mirrored copy costs lag, rebuild time and a second thing to keep correct."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "lag SLO alert test"
+  pass_condition: "Monitoring alert fires when replication lag exceeds stated SLO (for example >30s) for 2 minutes"
+  limit: "Lag metric only detects replication delay, not logical reconciliation bugs."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: mirroring without measuring that cost does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "rebuild drill timing"
+  pass_condition: "Full rebuild of mirror completes within documented rebuild time RTO in staging drill"
+  limit: "Staging data volume may be smaller than production; scale time accordingly."
 }
 sources: "fowler-bounded-context"
 sources: "fowler-integration-database"

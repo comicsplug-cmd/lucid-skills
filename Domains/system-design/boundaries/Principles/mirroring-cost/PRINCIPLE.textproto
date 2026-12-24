@@ -3,28 +3,28 @@ name: "Mirroring Cost"
 law: "A mirrored copy costs lag, rebuild time and a second thing to keep correct."
 why: "A copy made to avoid a join or a call quietly becomes a second system whose divergence nobody budgeted for."
 how: "Measure the copy's lag and rebuild cost before choosing it over a direct read."
-scope: "Situations in Boundaries that involve mirroring cost."
+scope: "Deciding whether to replicate or cache another service's data locally instead of querying the owning service directly."
 break_allowed: true
 deliberate_break {
-  condition: "A derived copy whose lag and rebuild cost are accepted may exist. Mirroring without measuring that cost is the defect."
-  justification: "In the stated situation the trade-off for 'Mirroring Cost' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Local read replicas are explicitly budgeted with an SLO on maximum staleness and an automated rebuild procedure tested in drills."
+  justification: "Reporting or search projections often justify accepted lag because direct analytical joins on the primary store would hurt write latency."
+  cost_or_risk: "Accepted lag is a liability during incidents if nobody monitors replication delay."
 }
 evidence {
   source_id: "fowler-bounded-context"
-  relevance: "Source supports principle 'Mirroring Cost' (mirroring-cost) of Boundaries: A mirrored copy costs lag, rebuild time and a second thing to keep correct."
+  relevance: "Martin Fowler: Bounded Context (Martin Fowler: Bounded Context) — supports 'Mirroring Cost': Measure the copy's lag and rebuild cost before choosing it over a direct read."
 }
 evidence {
   source_id: "fowler-integration-database"
-  relevance: "Source supports principle 'Mirroring Cost' (mirroring-cost) of Boundaries: A mirrored copy costs lag, rebuild time and a second thing to keep correct."
+  relevance: "Martin Fowler: Integration Database (Martin Fowler: Integration Database) — supports 'Mirroring Cost': Measure the copy's lag and rebuild cost before choosing it over a direct read."
 }
 evidence {
   source_id: "fowler-reporting-database"
-  relevance: "Source supports principle 'Mirroring Cost' (mirroring-cost) of Boundaries: A mirrored copy costs lag, rebuild time and a second thing to keep correct."
+  relevance: "Martin Fowler: Reporting Database (Martin Fowler: Reporting Database) — supports 'Mirroring Cost': Measure the copy's lag and rebuild cost before choosing it over a direct read."
 }
 evidence {
   source_id: "wikipedia-end-to-end"
-  relevance: "Source supports principle 'Mirroring Cost' (mirroring-cost) of Boundaries: A mirrored copy costs lag, rebuild time and a second thing to keep correct."
+  relevance: "Wikipedia: End-to-end principle (End-to-end principle, Meaning and guarantees) — supports 'Mirroring Cost': Measure the copy's lag and rebuild cost before choosing it over a direct read."
 }
 related_guides: "boundaries-enforcement"
 related_guides: "boundaries-own-every-flow-end-to-end"

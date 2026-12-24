@@ -1,0 +1,226 @@
+domain: "system-design"
+cases {
+  query: "dated decision ADR date header era"
+  expect_guides: "adr-dated-decision"
+  hard_negative: false
+}
+cases {
+  query: "record significant architecture decision alternatives consequences"
+  expect_guides: "adr-record-what-was-decided"
+  hard_negative: false
+}
+cases {
+  query: "supersede old accepted ADR new record edit"
+  expect_guides: "adr-supersession"
+  hard_negative: false
+}
+cases {
+  query: "service boundary import lint enforcement CI"
+  expect_guides: "boundaries-enforcement"
+  hard_negative: false
+}
+cases {
+  query: "two services writing same table one owner"
+  expect_guides: "boundaries-shared-writer"
+  hard_negative: false
+}
+cases {
+  query: "prove boundary by replacing implementation fake adapter"
+  expect_guides: "boundaries-proof-by-replacement"
+  hard_negative: false
+}
+cases {
+  query: "duplicate message delivery idempotent consumer event_id"
+  expect_guides: "consistency-models-duplicate-delivery"
+  hard_negative: false
+}
+cases {
+  query: "publish event inside database transaction rollback outbox"
+  expect_guides: "consistency-models-committed-publish"
+  hard_negative: false
+}
+cases {
+  query: "measure eventual consistency convergence lag p99"
+  expect_guides: "consistency-models-measured-convergence"
+  hard_negative: false
+}
+cases {
+  query: "breaking schema change semver major version compatibility"
+  expect_guides: "contracts-compatibility-rule"
+  hard_negative: false
+}
+cases {
+  query: "consumer driven contract test provider CI"
+  expect_guides: "contracts-contract-test"
+  hard_negative: false
+}
+cases {
+  query: "tolerant reader ignore unknown json fields additive"
+  expect_guides: "contracts-tolerant-reader-with-tested-contract"
+  hard_negative: false
+}
+cases {
+  query: "single writer canonical fact customer email two databases"
+  expect_guides: "data-ownership-single-writer"
+  hard_negative: false
+}
+cases {
+  query: "derived total balance computed by two writers aggregate"
+  expect_guides: "data-ownership-derived-total"
+  hard_negative: false
+}
+cases {
+  query: "read replica stated replication lag staleness timestamp"
+  expect_guides: "data-ownership-stated-lag"
+  hard_negative: false
+}
+cases {
+  query: "label every arrow edge protocol on architecture diagram"
+  expect_guides: "diagrams-label-every-edge"
+  hard_negative: false
+}
+cases {
+  query: "system context boundary diagram external actors outside"
+  expect_guides: "diagrams-boundary-first"
+  hard_negative: false
+}
+cases {
+  query: "diagram source as code version control git"
+  expect_guides: "diagrams-versioned-diagram"
+  hard_negative: false
+}
+cases {
+  query: "staged cutover migration traffic rollback plan"
+  expect_guides: "evolution-cutover-plan"
+  hard_negative: false
+}
+cases {
+  query: "expand contract column rename rollback old schema version"
+  expect_guides: "evolution-independent-rollback"
+  hard_negative: false
+}
+cases {
+  query: "migration dual write compatibility shim end date remove"
+  expect_guides: "evolution-stage-every-migration"
+  hard_negative: false
+}
+cases {
+  query: "circuit breaker timeout fallback slow downstream dependency"
+  expect_guides: "failure-modes-timeout-degrade-and-open-the-breaker"
+  hard_negative: false
+}
+cases {
+  query: "overload graceful degradation shed low priority work"
+  expect_guides: "failure-modes-graceful-degradation"
+  hard_negative: false
+}
+cases {
+  query: "shared connection pool slow dependency starves payment bulkhead"
+  expect_guides: "failure-modes-shared-pool"
+  hard_negative: false
+}
+cases {
+  query: "synchronous vs asynchronous caller need answer integration"
+  expect_guides: "integration-style-choose-by-caller-need"
+  hard_negative: false
+}
+cases {
+  query: "synchronous chain latency availability sum links"
+  expect_guides: "integration-style-chain-cost"
+  hard_negative: false
+}
+cases {
+  query: "service query another service database shared database ban"
+  expect_guides: "integration-style-shared-database-ban"
+  hard_negative: false
+}
+cases {
+  query: "forgotten tenant_id WHERE clause row leak filter"
+  expect_guides: "multi-tenancy-filter-forgotten"
+  hard_negative: false
+}
+cases {
+  query: "cache key missing tenant prefix serves wrong tenant"
+  expect_guides: "multi-tenancy-tenant-key-filter-and-test"
+  hard_negative: false
+}
+cases {
+  query: "noisy neighbor tenant consumes shared resources quota"
+  expect_guides: "multi-tenancy-noisy-tenant"
+  hard_negative: false
+}
+cases {
+  query: "capacity model little's law peak qps headroom bottleneck"
+  expect_guides: "scaling-model-capacity-before-buying"
+  hard_negative: false
+}
+cases {
+  query: "cheap levers index cache before scaling pods replicas"
+  expect_guides: "scaling-cheap-levers"
+  hard_negative: false
+}
+cases {
+  query: "more workers slower negative scaling lock contention"
+  expect_guides: "scaling-negative-scaling"
+  hard_negative: false
+}
+cases {
+  query: "rust borrow checker lifetime error cannot move value"
+  forbid_guides: "adr-dated-decision"
+  forbid_guides: "adr-record-what-was-decided"
+  hard_negative: true
+}
+cases {
+  query: "photosynthesis chloroplast electron transport chain"
+  forbid_guides: "adr-record-what-was-decided"
+  forbid_guides: "adr-selection-rationale"
+  hard_negative: true
+}
+cases {
+  query: "wcag text contrast ratio color picker css"
+  forbid_guides: "adr-selection-rationale"
+  forbid_guides: "adr-status-field"
+  hard_negative: true
+}
+cases {
+  query: "pronoun ambiguity replace pronoun with noun sentence"
+  forbid_guides: "boundaries-enforcement"
+  forbid_guides: "boundaries-mirroring-cost"
+  hard_negative: true
+}
+cases {
+  query: "sql query planner b-tree index join order"
+  forbid_guides: "adr-supersession"
+  forbid_guides: "boundaries-enforcement"
+  hard_negative: true
+}
+cases {
+  query: "kubernetes pod deployment yaml container image"
+  forbid_guides: "boundaries-enforcement"
+  forbid_guides: "boundaries-mirroring-cost"
+  hard_negative: true
+}
+cases {
+  query: "stock option black scholes implied volatility"
+  forbid_guides: "boundaries-proof-by-replacement"
+  forbid_guides: "boundaries-seam"
+  hard_negative: true
+}
+cases {
+  query: "tcp three way handshake syn ack sequence"
+  forbid_guides: "boundaries-own-every-flow-end-to-end"
+  forbid_guides: "boundaries-proof-by-replacement"
+  hard_negative: true
+}
+cases {
+  query: "git rebase merge conflict resolution steps"
+  forbid_guides: "boundaries-proof-by-replacement"
+  forbid_guides: "boundaries-seam"
+  hard_negative: true
+}
+cases {
+  query: "audio compression opus bitrate psychoacoustic model"
+  forbid_guides: "boundaries-seam"
+  forbid_guides: "boundaries-shared-writer"
+  hard_negative: true
+}

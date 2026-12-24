@@ -1,34 +1,54 @@
 id: "multi-tenancy-filter-forgotten"
 principle_id: "filter-forgotten"
 title: "Enforce below the application with row-level security or a repository that cannot."
-when: "When working on multi tenancy and the rule 'Filter Forgotten' applies. A forgotten WHERE clause is a leak waiting for a support ticket."
-when_not: "The scope of 'Filter Forgotten' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Developer writes new query `SELECT * FROM invoices WHERE id = ?` and forgets `AND tenant_id = ?`; tenant A opens URL `/invoices/1042` and reads tenant B's invoice."
+when_not: "Separate database per tenant (silo model) enforces isolation at connection level so a WHERE tenant_id clause is structurally unnecessary in shared tables (though tenant routing bugs still possible). Enforce tenant scoping structurally: row-level security policies, tenant-aware repository layer, or separate schema/DB per tenant — never rely on every developer remembering WHERE clause."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Enforce below the application with row-level security or a repository that cannot build a query without a tenant."
-  condition: "always"
-  expected: "Observable result after completing 'Enforce below the application with row-level security or a repository that cannot build a query without a tenant'"
+  instruction: "Enable database row-level security (RLS) policies keyed on session tenant context (`SET app.tenant_id`) so missing WHERE clause returns zero foreign rows."
+  condition: "for shared-schema databases"
+  expected: "Query without tenant filter returns only current tenant rows (or zero if tenant context unset) under integration test."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a global admin view may be unfiltered by design."
+  instruction: "Route all queries through tenant-scoped repository/connection wrapper that automatically injects `tenant_id` predicate and rejects raw SQL without tenant context."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a global admin view may be unfiltered by design'"
+  expected: "Code review/lint test proves raw unscoped query on tenant table fails repository type or test."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Make tenant ID part of primary key/composite key and every foreign key (`(tenant_id, invoice_id)`) so cross-tenant reference cannot join by ID alone."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Schema shows composite keys including tenant_id; foreign key across tenants rejected by DB constraint."
 }
-pitfalls: "Application-level filtering depends on every new query remembering the tenant."
-pitfalls: "Tenant data reachable by one forgotten WHERE is the defect."
+steps {
+  instruction: "Add negative integration test with two seeded tenants asserting tenant A token receives 404/403 for tenant B resource IDs across every resource endpoint."
+  condition: "in CI integration suite"
+  expected: "Cross-tenant access test suite runs for each tenant-scoped resource and passes."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Tenant-scoped repository enforcing tenant predicate"
+  language: "python"
+  body: "class TenantRepo:\n    def __init__(self, rows: list[dict], tenant_id: str) -> None:\n        if not tenant_id:\n            raise ValueError('tenant_id required')\n        self.rows = rows\n        self.tenant_id = tenant_id\n\n    def get_invoice(self, invoice_id: int) -> dict | None:\n        for r in self.rows:\n            if r['tenant_id'] == self.tenant_id and r['id'] == invoice_id:\n                return r\n        return None\n\ndef run() -> None:\n    data = [{'tenant_id': 'tA', 'id': 1, 'cents': 500}, {'tenant_id': 'tB', 'id': 2, 'cents': 900}]\n    a = TenantRepo(data, 'tA')\n    b = TenantRepo(data, 'tB')\n    assert a.get_invoice(1)['cents'] == 500\n    assert a.get_invoice(2) is None, 'tenant A must never read tenant B invoice'\n    assert b.get_invoice(1) is None\n    try:\n        TenantRepo(data, '')\n        raise AssertionError('empty tenant must fail')\n    except ValueError:\n        pass\n\nif __name__ == '__main__':\n    run()\n    print('tenant filter enforcement verified')"
+}
+fallbacks {
+  condition: "Existing raw SQL codebase has hundreds of queries missing tenant predicates"
+  strategy: "Turn on Postgres RLS in shadow/audit mode first, enumerate queries returning zero/foreign rows, fix high-risk endpoints, then enforce RLS blocking mode."
+}
+pitfalls: "Relying only on code review to catch missing `tenant_id` filters — review misses one query out of hundreds during deadline crunch."
+pitfalls: "Filtering by tenant in application memory AFTER fetching all rows from database (`SELECT *` then Python filter) — still leaks data via logs, timing, memory, and misses DB efficiency."
+pitfalls: "Trusting `tenant_id` from request body/query param instead of authenticated session/JWT claim — attacker sends another tenant's ID."
+pitfalls: "Over-correction: requiring every lookup query to pass tenant_id even for global reference tables (currencies, country list) that are intentionally shared."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a forgotten WHERE clause is a leak waiting for a support ticket."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "RLS negative query test"
+  pass_condition: "Connect as tenant A context and run unfiltered `SELECT * FROM invoices` -> returns only tenant A rows or errors"
+  limit: "RLS bypassed by table owner/superuser roles unless FORCE ROW LEVEL SECURITY set."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: tenant data reachable by one forgotten WHERE does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "cross-tenant access test suite"
+  pass_condition: "Two-tenant fixture suite gets 404/403 for every foreign tenant resource ID on all scoped endpoints"
+  limit: "Tests only enumerated endpoints; new endpoints need adding to suite by checklist."
+  command: "pytest tests/test_tenant_isolation.py"
 }
 sources: "azure-multitenant-overview"
 sources: "azure-noisy-neighbor"

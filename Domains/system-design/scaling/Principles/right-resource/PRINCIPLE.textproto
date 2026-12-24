@@ -3,24 +3,24 @@ name: "Right Resource"
 law: "Scaling the wrong resource is expensive and changes nothing."
 why: "A saturated connection pool is unaffected by more application instances."
 how: "Instrument each tier and name the saturated resource before adding capacity."
-scope: "Situations in Scaling that involve right resource."
+scope: "Scaling the specific bottleneck resource (CPU, memory, disk IOPS, network, DB connections, file descriptors, or queue partitions) instead of scaling a proxy metric."
 break_allowed: true
 deliberate_break {
-  condition: "A system proven CPU-bound may scale compute. Scaling instances against a non-compute limit is the defect."
-  justification: "In the stated situation the trade-off for 'Right Resource' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Autoscaling triggered by a reliable leading indicator of the actual bottleneck (e.g., queue age for queue workers, active connections for connection-bound services) is correct proxy when directly causally linked."
+  justification: "Queue age directly measures whether consumers are behind arrivals, making it a valid leading signal for worker scaling when queue is the real constraint."
+  cost_or_risk: "Proxy metrics still need periodic validation against actual bottleneck resource to avoid stale correlation after architecture changes."
 }
 evidence {
   source_id: "aws-queue-backlogs-pool"
-  relevance: "Source supports principle 'Right Resource' (right-resource) of Scaling: Scaling the wrong resource is expensive and changes nothing."
+  relevance: "AWS Builders' Library: Avoiding insurmountable queue backlogs (Avoiding insurmountable queue backlogs, Sending backpressure upstream) — supports 'Right Resource': Instrument each tier and name the saturated resource before adding capacity."
 }
 evidence {
   source_id: "fowler-serverless"
-  relevance: "Source supports principle 'Right Resource' (right-resource) of Scaling: Scaling the wrong resource is expensive and changes nothing."
+  relevance: "Martin Fowler: Serverless (Martin Fowler: Serverless) — supports 'Right Resource': Instrument each tier and name the saturated resource before adding capacity."
 }
 evidence {
   source_id: "wikipedia-scalability"
-  relevance: "Source supports principle 'Right Resource' (right-resource) of Scaling: Scaling the wrong resource is expensive and changes nothing."
+  relevance: "Wikipedia: Scalability (Scalability, Software systems definition) — supports 'Right Resource': Instrument each tier and name the saturated resource before adding capacity."
 }
 related_guides: "failure-modes-abort-condition"
 related_guides: "failure-modes-distributed-fallacies"

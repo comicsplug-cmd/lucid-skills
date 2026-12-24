@@ -3,24 +3,24 @@ name: "Presence Rule"
 law: "A field's presence is part of the contract, declared explicitly."
 why: "A reader that assumes a field always exists crashes on its first absence, and a writer that drops it silently creates that absence."
 how: "Declare which fields are required and which are optional and read accordingly."
-scope: "Situations in Contracts that involve presence rule."
+scope: "Specifying optional vs required fields, nullability, and empty-value semantics on JSON, Protobuf, gRPC, SQL view, or webhook schemas."
 break_allowed: true
 deliberate_break {
-  condition: "An explicitly optional field may be absent. Readers assuming every field exists are the defect."
-  justification: "In the stated situation the trade-off for 'Presence Rule' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Truly event-specific optional metadata (`warning_note`, `debug_trace_id`) can be omitted by default, provided consumers are coded to handle omission."
+  justification: "Sparse telemetry or auxiliary context fields are naturally optional and do not drive core logic decisions."
+  cost_or_risk: "Consumers still must handle missing keys without KeyError/crash; optional does not mean 'sometimes crashes caller'."
 }
 evidence {
   source_id: "fowler-consumer-driven-contracts"
-  relevance: "Source supports principle 'Presence Rule' (presence-rule) of Contracts: A field's presence is part of the contract, declared explicitly."
+  relevance: "Martin Fowler: Consumer-Driven Contracts (Martin Fowler: Consumer-Driven Contracts) — supports 'Presence Rule': Declare which fields are required and which are optional and read accordingly."
 }
 evidence {
   source_id: "json-schema-object"
-  relevance: "Source supports principle 'Presence Rule' (presence-rule) of Contracts: A field's presence is part of the contract, declared explicitly."
+  relevance: "JSON Schema: Object properties and required fields (Understanding JSON Schema: Object, Properties) — supports 'Presence Rule': Declare which fields are required and which are optional and read accordingly."
 }
 evidence {
   source_id: "semver"
-  relevance: "Source supports principle 'Presence Rule' (presence-rule) of Contracts: A field's presence is part of the contract, declared explicitly."
+  relevance: "Semantic Versioning 2.0.0 (Semantic Versioning 2.0.0, Summary) — supports 'Presence Rule': Declare which fields are required and which are optional and read accordingly."
 }
 related_guides: "contracts-compatibility-rule"
 related_guides: "contracts-contract-test"

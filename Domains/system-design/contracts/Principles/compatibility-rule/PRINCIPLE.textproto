@@ -3,24 +3,24 @@ name: "Compatibility Rule"
 law: "A published contract changes only in compatible ways until a new major version."
 why: "Consumers are built against the old contract, so removing or renaming a field breaks them without any deploy of their own."
 how: "Add rather than remove, and reserve breaking changes for a versioned contract with a migration window."
-scope: "Situations in Contracts that involve compatibility rule."
+scope: "Evolving published API schemas, message schemas, SDK signatures, or database views consumed by external or independent teams."
 break_allowed: true
 deliberate_break {
-  condition: "A private contract with one coordinated consumer may break in lockstep. Silent breaking changes are the defect."
-  justification: "In the stated situation the trade-off for 'Compatibility Rule' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Breaking change is permitted only when shipped under a new MAJOR version (SemVer MAJOR bump) with migration guide and deprecation window for the old major."
+  justification: "SemVer 2.0.0 explicitly allows incompatible API changes when MAJOR version increments because version numbers communicate breaking impact to consumers."
+  cost_or_risk: "Even with a MAJOR bump, parallel maintenance of old version costs engineering time until consumers migrate."
 }
 evidence {
   source_id: "fowler-consumer-driven-contracts"
-  relevance: "Source supports principle 'Compatibility Rule' (compatibility-rule) of Contracts: A published contract changes only in compatible ways until a new major version."
+  relevance: "Martin Fowler: Consumer-Driven Contracts (Martin Fowler: Consumer-Driven Contracts) — supports 'Compatibility Rule': Add rather than remove, and reserve breaking changes for a versioned contract with a migration window."
 }
 evidence {
   source_id: "json-schema-object"
-  relevance: "Source supports principle 'Compatibility Rule' (compatibility-rule) of Contracts: A published contract changes only in compatible ways until a new major version."
+  relevance: "JSON Schema: Object properties and required fields (Understanding JSON Schema: Object, Properties) — supports 'Compatibility Rule': Add rather than remove, and reserve breaking changes for a versioned contract with a migration window."
 }
 evidence {
   source_id: "semver"
-  relevance: "Source supports principle 'Compatibility Rule' (compatibility-rule) of Contracts: A published contract changes only in compatible ways until a new major version."
+  relevance: "Semantic Versioning 2.0.0 (Semantic Versioning 2.0.0, Summary) — supports 'Compatibility Rule': Add rather than remove, and reserve breaking changes for a versioned contract with a migration window."
 }
 related_guides: "contracts-contract-test"
 related_guides: "contracts-presence-rule"

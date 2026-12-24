@@ -3,20 +3,20 @@ name: "Dated Decision"
 law: "A decision is dated so its era is visible."
 why: "A choice that was right under last year's traffic or team size may be wrong now. Only the date tells the reader which era it belongs to."
 how: "Put the date on every decision record and review old ones in that light."
-scope: "Situations in Adr that involve dated decision."
+scope: "Recording the calendar date of an architecture decision so later reviewers know which constraints, versions, and team size were in force."
 break_allowed: true
 deliberate_break {
-  condition: "A decision made this week may carry only a year. An undated decision whose era is unknowable is the defect."
-  justification: "In the stated situation the trade-off for 'Dated Decision' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Recording a year-only date is acceptable for an archival retrospective where exact day or month was not preserved in the original minutes."
+  justification: "In rare historical backfills the original month and day are genuinely unrecoverable, so approximate dating preserves honesty rather than inventing precision."
+  cost_or_risk: "Year-only dates reduce precision when comparing two decisions made within the same quarter."
 }
 evidence {
   source_id: "adr-home"
-  relevance: "Source supports principle 'Dated Decision' (dated-decision) of Adr: A decision is dated so its era is visible."
+  relevance: "ADR GitHub: Architecture Decision Records (ADR GitHub: Architecture Decision Records) — supports 'Dated Decision': Put the date on every decision record and review old ones in that light."
 }
 evidence {
   source_id: "nygard-adrs"
-  relevance: "Source supports principle 'Dated Decision' (dated-decision) of Adr: A decision is dated so its era is visible."
+  relevance: "Michael Nygard: Documenting Architecture Decisions (Michael Nygard: Documenting Architecture Decisions) — supports 'Dated Decision': Put the date on every decision record and review old ones in that light."
 }
 related_guides: "adr-record-what-was-decided"
 related_guides: "adr-selection-rationale"

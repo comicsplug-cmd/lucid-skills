@@ -1,34 +1,53 @@
 id: "evolution-tested-property"
 principle_id: "tested-property"
 title: "Write a fitness function that fails the build when the property is violated."
-when: "When working on evolution and the rule 'Tested Property' applies. An architectural property nobody tests is a wish."
-when_not: "The scope of 'Tested Property' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Architecture doc claims 'services never query each other's databases' and 'p99 checkout latency < 300ms' but CI only runs unit tests for code logic."
+when_not: "Purely aesthetic or subjective qualities like 'elegant domain naming' rely on human code review and ADR discussion rather than brittle automated metric gates. Every measurable architectural guarantee needs an automated check that fails build on violation."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Write a fitness function that fails the build when the property is violated."
+  instruction: "Translate each architectural property into measurable test or fitness function with concrete threshold and scope (which modules/services measured)."
   condition: "always"
-  expected: "Observable result after completing 'Write a fitness function that fails the build when the property is violated'"
+  expected: "Property statement names metric, threshold, and target code paths."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a property with no test may be accepted as a wish."
+  instruction: "Implement fitness function in CI: dependency graph tests for boundaries, load test script for latency, schema linter for naming, SQL grant audit for data isolation."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a property with no test may be accepted as a wish'"
+  expected: "Executable test script committed to repo and wired into CI pipeline config."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Calibrate threshold from baseline and intended budget so gate fails on meaningful regression, not noisy ±1ms jitter (use percentile over sufficient sample size)."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Threshold justified against baseline with margin and measured on controlled environment."
 }
-pitfalls: "Dependency direction or a latency budget stated in a document decays on the first deadline."
-pitfalls: "An architectural property never tested is the defect."
+steps {
+  instruction: "Run fitness functions on pull requests (static/structural checks) and scheduled pre-production environments (load/resilience checks) and track trend history."
+  condition: "continuous"
+  expected: "CI status checks list fitness functions by name with pass/fail badges visible on PR."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Architecture fitness function suite"
+  language: "python"
+  body: "import ast\nfrom pathlib import Path\n\ndef layer_dependency_fitness(src_dir: str) -> tuple[bool, list[str]]:\n    # Fitness property: domain layer never imports web/http framework layer.\n    violations = []\n    for p in Path(src_dir).rglob('*.py'):\n        rel = p.relative_to(src_dir).as_posix()\n        if not rel.startswith('domain/'):\n            continue\n        for node in ast.walk(ast.parse(p.read_text(encoding='utf-8'))):\n            mods = [node.module] if isinstance(node, ast.ImportFrom) and node.module else [a.name for a in node.names] if isinstance(node, ast.Import) else []\n            for m in mods:\n                if m.split('.')[0] in ('flask', 'fastapi', 'django', 'web'):\n                    violations.append(f'{rel}: domain imports {m}')\n    return (not violations, violations)\n\ndef run() -> None:\n    import tempfile, os\n    with tempfile.TemporaryDirectory() as d:\n        os.makedirs(f'{d}/domain')\n        open(f'{d}/domain/model.py', 'w').write('from dataclasses import dataclass\\n')\n        ok, errs = layer_dependency_fitness(d)\n        assert ok and errs == []\n        open(f'{d}/domain/model.py', 'w').write('import flask\\n')\n        ok, errs = layer_dependency_fitness(d)\n        assert not ok and len(errs) == 1\n\nif __name__ == '__main__':\n    run()\n    print('fitness functions verified')"
+}
+fallbacks {
+  condition: "Load-dependent properties cannot run on shared free CI runners reliably"
+  strategy: "Run load fitness functions in dedicated benchmark environment with fixed CPU quota and compare against baseline benchmark in same run."
+}
+pitfalls: "Measuring architectural health by lines of code per class alone — leads to mechanical class fragmentation into 20-line trivial classes."
+pitfalls: "Writing fitness function once then disabling it in CI after first flaky failure instead of fixing test flakiness."
+pitfalls: "Testing only happy-path latency while claiming resilience fitness property — must include failure injection for resilience claims."
+pitfalls: "Over-correction: accumulating 200 slow micro-benchmarks on every PR until developers bypass CI — tier fast checks on PR and slow checks nightly."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that an architectural property nobody tests is a wish."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "fitness function negative test"
+  pass_condition: "Each fitness function unit-tested by injecting a known violation and confirming fitness check returns False"
+  limit: "Tests fitness checker itself, not production system directly unless run against real code."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: an architectural property never tested does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "CI wiring check"
+  pass_condition: "Pipeline config references fitness test scripts and marks them required (non-allow-failure)"
+  limit: "CI YAML presence needs branch protection setting to actually block merge."
 }
 sources: "fowler-parallel-change"
 sources: "fowler-strangler-fig"

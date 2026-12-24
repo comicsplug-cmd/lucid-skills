@@ -3,24 +3,24 @@ name: "Unit Economics"
 law: "Technical scale without unit economics is a different failure."
 why: "Cross-zone traffic and per-request calls can raise cost per request while the system stays up."
 how: "Track cost per request, tenant and gigabyte alongside throughput."
-scope: "Situations in Scaling that involve unit economics."
+scope: "Evaluating scaling plans against per-request or per-tenant infrastructure cost, not just technical throughput."
 break_allowed: true
 deliberate_break {
-  condition: "A funded research system may ignore cost. Scaling that ignores unit cost is the defect."
-  justification: "In the stated situation the trade-off for 'Unit Economics' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Pre-revenue prototype exploring product-market fit may run intentionally unoptimized infrastructure until usage patterns stabilize and paying demand exists."
+  justification: "Early prototypes change architecture weekly; premature cost optimization on unknown usage shape wastes engineering on resources that get replaced."
+  cost_or_risk: "Prototype infrastructure still needs hard budget alerts so a bug or crypto-miner doesn't produce a five-figure surprise bill."
 }
 evidence {
   source_id: "aws-queue-backlogs-pool"
-  relevance: "Source supports principle 'Unit Economics' (unit-economics) of Scaling: Technical scale without unit economics is a different failure."
+  relevance: "AWS Builders' Library: Avoiding insurmountable queue backlogs (Avoiding insurmountable queue backlogs, Sending backpressure upstream) — supports 'Unit Economics': Track cost per request, tenant and gigabyte alongside throughput."
 }
 evidence {
   source_id: "fowler-serverless"
-  relevance: "Source supports principle 'Unit Economics' (unit-economics) of Scaling: Technical scale without unit economics is a different failure."
+  relevance: "Martin Fowler: Serverless (Martin Fowler: Serverless) — supports 'Unit Economics': Track cost per request, tenant and gigabyte alongside throughput."
 }
 evidence {
   source_id: "wikipedia-scalability"
-  relevance: "Source supports principle 'Unit Economics' (unit-economics) of Scaling: Technical scale without unit economics is a different failure."
+  relevance: "Wikipedia: Scalability (Scalability, Software systems definition) — supports 'Unit Economics': Track cost per request, tenant and gigabyte alongside throughput."
 }
 related_guides: "failure-modes-abort-condition"
 related_guides: "failure-modes-distributed-fallacies"

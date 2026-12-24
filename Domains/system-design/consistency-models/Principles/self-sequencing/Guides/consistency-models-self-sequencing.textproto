@@ -1,34 +1,53 @@
 id: "consistency-models-self-sequencing"
 principle_id: "self-sequencing"
 title: "Attach a monotonic key and let consumers detect a gap."
-when: "When working on consistency models and the rule 'Self-Sequencing' applies. Ordering survives transport only if the message carries its own sequence."
-when_not: "The scope of 'Self-Sequencing' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Producer sends `OrderPlaced(seq=1)` then `OrderCancelled(seq=2)` quickly, broker partition or consumer parallel workers process cancel before place, dropping cancel on missing order."
+when_not: "Truly commutative operations whose final state is identical regardless of arrival order (for example adding pure deltas with commutative monoid merge or CRDT counters). Never assume broker partition key order survives when scaling consumer threads per partition or publishing from multiple threads without ordering keys."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Attach a monotonic key and let consumers detect a gap."
+  instruction: "Attach monotonically increasing per-aggregate `sequence` number (starting at 1 per entity ID) and producer `aggregate_id` inside message envelope."
   condition: "always"
-  expected: "Observable result after completing 'Attach a monotonic key and let consumers detect a gap'"
+  expected: "Every message envelope carries `aggregate_id` and integer `sequence` fields."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a single-partition log may order for you."
+  instruction: "Route all messages for the same `aggregate_id` to the same partition key or single-threaded per-entity worker queue."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single-partition log may order for you'"
+  expected: "Partition key function hashes `aggregate_id` deterministically."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "In consumer, track `last_applied_seq` per aggregate in database alongside state and apply update only if `incoming_seq == last_applied_seq + 1` (or idempotently ignore `<= last_applied_seq`)."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Duplicate sequence skipped safely; out-of-order future sequence (`> last+1`) not applied prematurely."
 }
-pitfalls: "Queues redeliver and reorder, so arrival time is not evidence of event order."
-pitfalls: "Ordering expected from transport alone is the defect."
+steps {
+  instruction: "Handle sequence gaps explicitly: buffer briefly for missing sequence, then fetch entity snapshot from owner or replay from sequence store on timeout."
+  condition: "when incoming_seq > last_applied_seq + 1"
+  expected: "Gap handler logs metric, fetches missing state or snapshot, and never applies stale gap messages blindly."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Per-aggregate sequence guard in Python"
+  language: "python"
+  body: "class AggregateSequencer:\n    def __init__(self) -> None:\n        self.state: dict[str, tuple[int, str]] = {}\n\n    def apply(self, agg_id: str, seq: int, value: str) -> str:\n        last_seq, _ = self.state.get(agg_id, (0, ''))\n        if seq <= last_seq:\n            return 'stale-or-duplicate'\n        if seq != last_seq + 1:\n            return 'gap-buffer-needed'\n        self.state[agg_id] = (seq, value)\n        return 'applied'\n\ndef run() -> None:\n    s = AggregateSequencer()\n    assert s.apply('order-9', 2, 'cancelled') == 'gap-buffer-needed'\n    assert s.apply('order-9', 1, 'placed') == 'applied'\n    assert s.apply('order-9', 2, 'cancelled') == 'applied'\n    assert s.apply('order-9', 1, 'placed') == 'stale-or-duplicate'\n    assert s.state['order-9'] == (2, 'cancelled')\n\nif __name__ == '__main__':\n    run()\n    print('self-sequencing verified')"
+}
+fallbacks {
+  condition: "Multiple independent producer instances write to one aggregate"
+  strategy: "Sequence numbers must be assigned by a single authority (database atomic increment per aggregate or single writer actor), never local process counters."
+}
+pitfalls: "Using wall-clock timestamps from different machines to order events (`timestamp` ties or clock jumps cause silent overwrite of newer state)."
+pitfalls: "Sequencing globally across all entities instead of per aggregate, destroying parallelism on unrelated aggregates."
+pitfalls: "Dropping out-of-order messages permanently instead of buffering or fetching missing state, creating permanent state holes."
+pitfalls: "Over-correction: enforcing strict global sequence on independent analytics click events where order is irrelevant."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that ordering survives transport only if the message carries its own sequence."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "shuffled delivery unit test"
+  pass_condition: "Deliver events [1,3,2,2] to sequencer -> final state matches sequence 2 and stale 1 skipped"
+  limit: "Unit test uses in-memory dict; verify DB transaction uses `SELECT ... FOR UPDATE` or atomic version check in production."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: ordering expected from transport alone does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "partition key audit"
+  pass_condition: "Broker producer configuration hashes on `aggregate_id` (not random UUID per message) for per-entity topic"
+  limit: "Partition-level FIFO only holds if max.in.flight / consumer threading config doesn't reorder; verify consumer concurrency model."
 }
 sources: "aws-idempotent-apis"
 sources: "kleppmann-locking"

@@ -1,27 +1,29 @@
 id: "adr-record-what-was-decided"
 principle_id: "decision-record"
 title: "Record decisions with status, rationale and dates."
-when: "A significant choice is made. A new team member asks why. An old decision needs reversing."
-when_not: "The scope of 'Decision Record' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "A choice will constrain other teams or future hires (new datastore, sync vs async boundary, multi-tenant isolation model) and people will later ask why."
+when_not: "A purely cosmetic refactor or local one-file variable rename with zero external interface impact stays unrecorded. When a one-line configuration toggle with an instant revert switch changes an operational parameter rather than system structure."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Write a dated record for every significant decision in the repository."
+  instruction: "Create a numbered Markdown file in the repository ADR folder using a fixed template (Context, Options, Decision, Consequences)."
   condition: "always"
-  expected: "Observable result after completing 'Write a dated record for every significant decision in the repository'"
+  expected: "New file `NNNN-short-title.md` exists in `docs/adr/` and follows project naming."
 }
 steps {
-  instruction: "State the context, the alternatives considered and the rationale."
+  instruction: "State the forces and constraints that made the decision necessary in the Context section in 3–8 sentences."
   condition: "always"
-  expected: "Observable result after completing 'State the context, the alternatives considered and the rationale'"
+  expected: "A reader unfamiliar with the meeting understands why a choice was needed."
 }
 steps {
-  instruction: "Mark the status: proposed, accepted, deprecated or superseded."
+  instruction: "List the options actually considered and the concrete consequences (positive, negative, risks) of the chosen option."
   condition: "always"
-  expected: "Observable result after completing 'Mark the status: proposed, accepted, deprecated or superseded'"
+  expected: "At least two alternatives are named with one trade-off consequence each."
 }
 steps {
-  instruction: "Reverse a decision with a new record that supersedes the old one."
+  instruction: "Link the ADR from the relevant README, architecture index, or module docstring so future contributors find it."
   condition: "always"
-  expected: "Observable result after completing 'Reverse a decision with a new record that supersedes the old one'"
+  expected: "ADR directory index and relevant service README both link to the new record."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -29,29 +31,28 @@ artifacts {
   language: "python"
   body: "from datetime import date\n\nRECORDS = []\n\ndef record(title, context, decision, alternatives, rationale):\n    entry = {'id': len(RECORDS) + 1, 'title': title, 'status': 'proposed',\n             'date': date.today().isoformat(), 'context': context,\n             'alternatives': alternatives, 'rationale': rationale, 'decision': decision}\n    RECORDS.append(entry)\n    return entry\n\nentry = record('Use the outbox for event publishing',\n               'Commits and publishes are separate durability domains',\n               'Write the event in the same transaction as the state',\n               alternatives=['publish after commit', 'dual-write with retries'],\n               rationale='rollback cannot silently drop the event')\nprint(entry['id'], entry['status'], entry['date'])\nentry['status'] = 'accepted'\nprint('supersede instead of edit:', {'id': entry['id'], 'status': 'superseded'})"
 }
-pitfalls: "Decision made in chat only → the next team re-litigates it with worse information."
-pitfalls: "Record with no status → accepted decisions and rejected ideas look identical."
-pitfalls: "Old record edited after reversal → the reason for the change disappears."
-pitfalls: "Choice recorded without alternatives → nothing left to re-evaluate when constraints change."
+fallbacks {
+  condition: "Team members work across several repositories"
+  strategy: "Keep ADRs in the primary architecture repository and add pointer ADRs in satellite repos linking to the canonical file."
+}
+fallbacks {
+  condition: "Choice was made informally in a meeting two weeks ago"
+  strategy: "Backfill an ADR immediately using meeting notes, mark Date as original decision date, and label Status: accepted."
+}
+pitfalls: "Writing an ADR only for approved wins and hiding rejected controversial decisions."
+pitfalls: "Making ADR prose so long (10 pages) nobody reads it — keep a single decision per record to 1–2 pages."
+pitfalls: "Storing ADRs only in ephemeral wiki pages or chat threads outside the codebase."
+pitfalls: "Over-correction: requiring an ADR for trivial variable renames, which trains the team to ignore ADRs."
 verify {
-  method: "observation"
-  pass_condition: "Every significant decision has a dated record in the repository."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "file presence and template check"
+  pass_condition: "ADR file exists under version control with Context, Decision, and Consequences sections non-empty"
+  limit: "Template check does not verify rationale honesty."
+  command: "ls docs/adr/*.md"
 }
 verify {
-  method: "observation"
-  pass_condition: "Context, alternatives and rationale are all present."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Status is readable on every record."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Reversals are new records that supersede the old one."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "discoverability link check"
+  pass_condition: "ADR index or service README links to the record file path"
+  limit: "Link presence does not guarantee developers read it before acting."
 }
 sources: "adr-home"
 sources: "nygard-adrs"

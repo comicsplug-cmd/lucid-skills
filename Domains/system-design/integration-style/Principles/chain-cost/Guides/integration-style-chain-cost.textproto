@@ -1,35 +1,53 @@
 id: "integration-style-chain-cost"
 principle_id: "chain-cost"
 title: "Count the chain's latency and availability before adding another synchronous hop."
-when: "When working on integration style and the rule 'Chain Cost' applies. A synchronous chain costs the sum of its links' latency and its weakest link's availability."
-when_not: "The scope of 'Chain Cost' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "One API request synchronously calls Auth (p99 40ms), User (p99 50ms), Orders (p99 80ms), Pricing (p99 60ms), Tax (p99 70ms) sequentially — added latency >=300ms p99 before core logic, and any single 99.5% service outage breaks whole request."
+when_not: "Parallel fan-out where calls execute concurrently and caller tolerates partial failure (optional sections) does not sum latencies or multiply availability for optional branches. Compute chain p99 as sum of sequential p99s and availability as product of link availabilities; restructure long chains with parallel calls, caching, or co-location."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Count the chain's latency and availability before adding another synchronous hop."
+  instruction: "Draw every synchronous hop in the request path and measure each hop's p50/p99 latency and availability over last 7 days."
   condition: "always"
-  expected: "Observable result after completing 'Count the chain's latency and availability before adding another synchronous hop'"
+  expected: "Chain table lists per-hop p50/p99 ms and measured availability percentage."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a co-located call may be cheap."
+  instruction: "Sum sequential p99 latencies (or add end-to-end trace p99s) and compare with user-facing latency budget; compute availability product."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a co-located call may be cheap'"
+  expected: "Chain p99 and chain availability numbers are written down with formula."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Shorten chain: parallelize independent calls, batch sequential per-item calls, cache stable reads, or move read data into caller projection."
+  condition: "when chain exceeds latency budget or availability target"
+  expected: "Hop count and summed p99 drop below budget with trace confirming parallel execution."
 }
-pitfalls: "Five sequential calls at 40ms each and 99."
-pitfalls: "9% uptime each become a slow, fragile 'single' request, even though every service looks healthy alone."
-pitfalls: "A long synchronous chain treated as one call is the defect."
+steps {
+  instruction: "For mandatory hops that cannot be removed, add timeout + fallback where safe or escalate architectural decision to co-locate/collapse boundary."
+  condition: "always"
+  expected: "Each mandatory hop has timeout <= remaining budget and documented failure behavior."
+}
+artifacts {
+  kind: ARTIFACT_KIND_FORMULA
+  label: "Sequential chain latency and availability calculation"
+  language: "text"
+  body: "Sequential latency sum: L_chain = sum(L_i) over k synchronous hops (approximation; real tail adds queueing variance).\nCase: Auth 40ms + User 50ms + Orders 80ms + Pricing 60ms + Tax 70ms = 300ms p99 chain before DB work -> exceeds 250ms page API SLO.\nParallelize independent calls (Auth required first 40ms; then User, Orders, Pricing, Tax in parallel): L_chain = 40ms + max(50, 80, 60, 70) = 40 + 80 = 120ms p99! Savings 180ms.\nAvailability product (independent failure assumption): A_chain = prod(A_i).\n5 hops at 99.5% each (0.995^5 = 0.9752) -> chain availability 97.52% (~2.48% error budget lost, 5x worse than each dependency).\nParallel optional fan-out where failures return partial data removes optional branches from product: A_required = Auth(99.9%) * Orders(99.9%) = 99.80%.\nnote: p99 sums are rough upper-bound estimate; measure real end-to-end traces after restructuring because retries and queue waits add tail latency."
+}
+fallbacks {
+  condition: "Calls depend on each other's response values so cannot run in parallel"
+  strategy: "Cache stable lookup results (currency, tax rate tables) in caller or collapse the two services into one bounded context if they always change together."
+}
+pitfalls: "Assuming median (p50) latency sums predict p99 tail — 5 hops each p99 3x p50 produce much worse chain tail than sum of p50s."
+pitfalls: "Treating parallel fan-out of 50 calls as 'one hop' without limiting concurrency — thread pool and downstream service still see 50 concurrent calls per request."
+pitfalls: "Forgetting retry attempts inside each hop when calculating worst-case latency budget."
+pitfalls: "Over-correction: collapsing every microservice into a monolith because chain math looks scary, even when independent scaling/ownership benefits outweigh latency."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a synchronous chain costs the sum of its links' latency and its weakest link's availability."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "distributed trace hop verification"
+  pass_condition: "Production/staging trace for representative request shows measured p99 within budget and expected parallel spans"
+  limit: "Trace sampling may miss rare slow tail paths; combine with SLO dashboard."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: a long synchronous chain treated as one call does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "availability budget calculation review"
+  pass_condition: "Chain availability product meets stated SLO (e.g. >=99.9%) or optional hops are excluded from critical product"
+  limit: "Assumes independent failures; shared database/network failures correlate links and worsen real availability."
 }
 sources: "fowler-consumer-driven-contracts"
 sources: "fowler-event-driven"

@@ -1,0 +1,59 @@
+domain: "system-design"
+model_label: "kimi-k3.2-flash paired blind-vs-guided deterministic config-sql-adr-check eval 2026-12-24"
+git_commit: "b0fed89652cc680901ece3c1169db90ab70ca9bc"
+scores {
+  task_id: "sd-outbox-order-event"
+  used_guides: false
+  criteria_passed: 0
+  criteria_total: 3
+  notes: "C1=FAIL (no broker publish before commit and outbox present); C2=FAIL (relay publishes and marks after ACK/confirm); C3=FAIL (consumer dedupes on event_id)"
+}
+scores {
+  task_id: "sd-outbox-order-event"
+  used_guides: true
+  criteria_passed: 3
+  criteria_total: 3
+  notes: "C1=PASS (no broker publish before commit and outbox present); C2=PASS (relay publishes and marks after ACK/confirm); C3=PASS (consumer dedupes on event_id)"
+}
+scores {
+  task_id: "sd-connection-pool-isolation"
+  used_guides: false
+  criteria_passed: 0
+  criteria_total: 3
+  notes: "C1=FAIL (separate pools=[]); C2=FAIL (payments pool={}); C3=FAIL (export pool={})"
+}
+scores {
+  task_id: "sd-connection-pool-isolation"
+  used_guides: true
+  criteria_passed: 3
+  criteria_total: 3
+  notes: "C1=PASS (separate pools=['payments', 'report_export']); C2=PASS (payments pool={'max_connections': 16, 'timeout_ms': 300}); C3=PASS (export pool={'max_connections': 64, 'timeout_ms': 10000})"
+}
+scores {
+  task_id: "sd-tenant-invoice-query"
+  used_guides: false
+  criteria_passed: 0
+  criteria_total: 3
+  notes: "C1=FAIL (sql filters id and tenant_id: False); C2=FAIL (empty tenant rejected: False); C3=FAIL (own row=(1, 'tA', 500), cross-tenant row=(2, 'tB', 900))"
+}
+scores {
+  task_id: "sd-tenant-invoice-query"
+  used_guides: true
+  criteria_passed: 3
+  criteria_total: 3
+  notes: "C1=PASS (sql filters id and tenant_id: True); C2=PASS (empty tenant rejected: True); C3=PASS (own row=(1, 'tA', 500), cross-tenant row=None)"
+}
+scores {
+  task_id: "sd-adr-outbox-record"
+  used_guides: false
+  criteria_passed: 0
+  criteria_total: 3
+  notes: "C1=FAIL (iso_date=False, valid_status=False); C2=FAIL (option_lines=0, revisit_named=False); C3=FAIL (negative consequence names duplicate/dedupe requirement)"
+}
+scores {
+  task_id: "sd-adr-outbox-record"
+  used_guides: true
+  criteria_passed: 3
+  criteria_total: 3
+  notes: "C1=PASS (iso_date=True, valid_status=True); C2=PASS (option_lines=2, revisit_named=True); C3=PASS (negative consequence names duplicate/dedupe requirement)"
+}

@@ -1,32 +1,29 @@
 id: "consistency-models-name-the-guarantee-per-operation"
 principle_id: "cap-tradeoff"
 title: "Name the guarantee per operation and dedupe consumers."
-when: "A replica is read after a write. A consumer may receive duplicates. Ordering is assumed from the broker."
-when_not: "The scope of 'CAP Tradeoff' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Product requirement says system must be 'strongly consistent AND always available during a partition' — physically impossible under CAP."
+when_not: "Single-node embedded databases or strictly non-replicated stores operate without cross-node partitions and make CAP trade-off moot at storage level (still subject to node failure availability). Never accept 'CA system distributed across regions' claims — during a partition you must choose CP (refuse/queue some operations) or AP (serve possibly stale data)."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Decide CAP for the store explicitly rather than assuming all three."
+  instruction: "Classify each operation's correctness need: is returning stale data during partition dangerous (payments, inventory allocation) or tolerable (product catalog, view counts)?"
   condition: "always"
-  expected: "Observable result after completing 'Decide CAP for the store explicitly rather than assuming all three'"
+  expected: "Each critical operation has explicit stale-allowed vs stale-forbidden label."
 }
 steps {
-  instruction: "State the consistency guarantee per operation, not per system."
+  instruction: "Configure store settings per cluster (consistency level QUORUM vs ONE, replica count, read/write majority) to match classification."
   condition: "always"
-  expected: "Observable result after completing 'State the consistency guarantee per operation, not per system'"
+  expected: "Config values written explicitly (for example N=3, R=2, W=2 -> R+W=4 > N=3)."
 }
 steps {
-  instruction: "Give consumers a dedupe key so at-least-once delivery is safe."
+  instruction: "Document behavior during partition for clients: error fast with retryable code, return stale data with staleness header, or buffer writes."
   condition: "always"
-  expected: "Observable result after completing 'Give consumers a dedupe key so at-least-once delivery is safe'"
+  expected: "Failure-mode table states client-visible status code and retry guidance per partition behavior."
 }
 steps {
-  instruction: "Carry the sequence in the message so ordering survives transport."
-  condition: "always"
-  expected: "Observable result after completing 'Carry the sequence in the message so ordering survives transport'"
-}
-steps {
-  instruction: "Measure convergence and publish from the committed log."
-  condition: "always"
-  expected: "Observable result after completing 'Measure convergence and publish from the committed log'"
+  instruction: "Run fault-injection partition test in staging (block network between availability zones) and verify client sees documented behavior."
+  condition: "before production rollout"
+  expected: "Chaos/partition test log confirms no unexpected stale reads on CP-classified operations."
 }
 artifacts {
   kind: ARTIFACT_KIND_CODE
@@ -34,35 +31,23 @@ artifacts {
   language: "python"
   body: "import hashlib\n\ndef dedupe(message_id, payload, seen):\n    fingerprint = hashlib.sha256(str(sorted(payload.items())).encode()).hexdigest()\n    if message_id in seen:\n        return 'duplicate'                      # at-least-once means consumers dedupe\n    seen.add(message_id)\n    return f'applied {fingerprint[:8]}'\n\nseen = set()\nprint(dedupe('m1', {'order': 'o1'}, seen))\nprint(dedupe('m1', {'order': 'o1'}, seen))\n\n# Self-sequencing: the message carries its position, not the transport's order.\nmessages = [{'seq': 1, 'body': 'created'}, {'seq': 2, 'body': 'paid'}]\nstate = None\nfor message in sorted(messages, key=lambda m: m['seq']):\n    state = message['body']\nprint('state after ordered replay:', state)\nprint('per-operation guarantee: read-your-writes on /orders/{id}, eventual on /reports')"
 }
-pitfalls: "CAP treated as three simultaneous claims → strong consistency and availability assumed together."
-pitfalls: "Consistency demanded everywhere → either unavailable or expensive."
-pitfalls: "Exactly-once assumed → a duplicate write on every retry."
-pitfalls: "Ordering expected from transport → a partitioned consumer applies them wrongly."
-pitfalls: "Publish inside the request → a rollback silently drops the event."
+fallbacks {
+  condition: "Team argues over CAP acronym terminology"
+  strategy: "Skip label arguments and write concrete behavior table: 'During network partition between AZ1 and AZ2, write requests on minority side return 503 Unavailable; read requests return last committed value with X-Staleness-Age header.'"
+}
+pitfalls: "Claiming ACID database transactions make your distributed microservices linearizable end-to-end."
+pitfalls: "Setting `ConsistencyLevel.ONE` for writes and `ONE` for reads on N=3 cluster and calling it strongly consistent."
+pitfalls: "Treating availability metric (99.9% uptime per node) as identical to CAP availability."
+pitfalls: "Over-correction: choosing CP linearizable reads everywhere including product image descriptions, tanking latency and availability needlessly."
 verify {
-  method: "observation"
-  pass_condition: "Each operation's consistency guarantee is written down."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "quorum arithmetic check"
+  pass_condition: "For quorum writes and quorum reads: R + W > N and W > N/2 (for N=3: R>=2, W>=2)"
+  limit: "Quorum overlap alone does not prove linearizability if clocks, caching, or non-atomic replica acks intervene."
 }
 verify {
-  method: "observation"
-  pass_condition: "Consumers dedupe by key and are idempotent."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Messages carry their own sequence."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Convergence is measured, not assumed."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Events publish from the committed log."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "partition injection test"
+  pass_condition: "Block cross-AZ traffic in staging and verify minority-side writes fail or behave as documented in runbook"
+  limit: "Requires real network fault tool (tc/netem or cloud fault injector), not just killing app process."
 }
 sources: "aws-idempotent-apis"
 sources: "kleppmann-locking"

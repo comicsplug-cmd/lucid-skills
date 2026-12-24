@@ -3,24 +3,24 @@ name: "Tenant Test"
 law: "A single-tenant test suite cannot detect a missing filter."
 why: "With one tenant in the database there is nothing to leak into."
 how: "Run every integration test with two tenants."
-scope: "Situations in Multi Tenancy that involve tenant test."
+scope: "Testing tenant isolation, quotas, and data separation in multi-tenant services before release."
 break_allowed: true
 deliberate_break {
-  condition: "A single-tenant test suite may cover the rest. Shipping tenant features without multi-tenant tests is the defect."
-  justification: "In the stated situation the trade-off for 'Tenant Test' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Single-tenant dedicated deployment (silo) tests only one tenant's isolation from other systems' network boundaries rather than in-app row filtering."
+  justification: "With one tenant per deployment, cross-tenant row filtering bugs cannot occur inside that process/database."
+  cost_or_risk: "Silo deployments still need tests for noisy external shared dependencies and tenant-routing mistakes."
 }
 evidence {
   source_id: "azure-multitenant-overview"
-  relevance: "Source supports principle 'Tenant Test' (tenant-test) of Multi Tenancy: A single-tenant test suite cannot detect a missing filter."
+  relevance: "Azure Architecture Center: Multitenant solutions (Multitenant solutions on Azure, Terminology) — supports 'Tenant Test': Run every integration test with two tenants."
 }
 evidence {
   source_id: "azure-noisy-neighbor"
-  relevance: "Source supports principle 'Tenant Test' (tenant-test) of Multi Tenancy: A single-tenant test suite cannot detect a missing filter."
+  relevance: "Azure Architecture Center: Noisy Neighbor antipattern (Noisy Neighbor antipattern, Context and problem) — supports 'Tenant Test': Run every integration test with two tenants."
 }
 evidence {
   source_id: "azure-tenancy-models"
-  relevance: "Source supports principle 'Tenant Test' (tenant-test) of Multi Tenancy: A single-tenant test suite cannot detect a missing filter."
+  relevance: "Azure Architecture Center: Tenancy models (Azure Architecture Center: Tenancy models) — supports 'Tenant Test': Run every integration test with two tenants."
 }
 related_guides: "multi-tenancy-filter-forgotten"
 related_guides: "multi-tenancy-isolation-cost"

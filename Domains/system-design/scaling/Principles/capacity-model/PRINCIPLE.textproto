@@ -3,24 +3,24 @@ name: "Capacity Model"
 law: "Capacity is computed from measured rate, latency and headroom, not from hope."
 why: "A system sized by intuition looks fine until the week it is not, and the first measurement happens during the incident."
 how: "Model in-flight work from arrival rate and time in system, then keep headroom above it."
-scope: "Situations in Scaling that involve capacity model."
+scope: "Planning compute, database, queue, and storage capacity before launch, migration, or traffic-growth events."
 break_allowed: true
 deliberate_break {
-  condition: "A tiny internal tool may run on one guess. Capacity asserted without a model is the defect."
-  justification: "In the stated situation the trade-off for 'Capacity Model' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Emergency incident mitigation can temporarily add capacity reactively using autoscaling rules already budgeted, then update model post-incident."
+  justification: "During an active outage, restoring service quickly with pre-approved autoscaling/burst headroom takes priority over spreadsheet modeling."
+  cost_or_risk: "Reactive bursts have cost caps and must be followed within days by updated capacity model to avoid recurring surprise bills."
 }
 evidence {
   source_id: "aws-queue-backlogs-pool"
-  relevance: "Source supports principle 'Capacity Model' (capacity-model) of Scaling: Capacity is computed from measured rate, latency and headroom, not from hope."
+  relevance: "AWS Builders' Library: Avoiding insurmountable queue backlogs (Avoiding insurmountable queue backlogs, Sending backpressure upstream) — supports 'Capacity Model': Model in-flight work from arrival rate and time in system, then keep headroom above it."
 }
 evidence {
   source_id: "fowler-serverless"
-  relevance: "Source supports principle 'Capacity Model' (capacity-model) of Scaling: Capacity is computed from measured rate, latency and headroom, not from hope."
+  relevance: "Martin Fowler: Serverless (Martin Fowler: Serverless) — supports 'Capacity Model': Model in-flight work from arrival rate and time in system, then keep headroom above it."
 }
 evidence {
   source_id: "wikipedia-scalability"
-  relevance: "Source supports principle 'Capacity Model' (capacity-model) of Scaling: Capacity is computed from measured rate, latency and headroom, not from hope."
+  relevance: "Wikipedia: Scalability (Scalability, Software systems definition) — supports 'Capacity Model': Model in-flight work from arrival rate and time in system, then keep headroom above it."
 }
 related_guides: "failure-modes-abort-condition"
 related_guides: "failure-modes-distributed-fallacies"

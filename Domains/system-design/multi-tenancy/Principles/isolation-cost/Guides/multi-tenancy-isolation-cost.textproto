@@ -1,34 +1,53 @@
 id: "multi-tenancy-isolation-cost"
 principle_id: "isolation-cost"
 title: "Choose the model per data class and plan the path to the next one."
-when: "When working on multi tenancy and the rule 'Isolation Cost' applies. Isolation is bought with operational cost."
-when_not: "The scope of 'Isolation Cost' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Architecture promises 'dedicated database per tenant for all 500 customers' with a 4-person ops team and no per-tenant automation budget."
+when_not: "Regulated enterprise tier contractually requires dedicated infrastructure and customer pays isolated pricing tier for it — isolation cost is explicitly priced into the contract. Match tenancy model to tenant tier economics and compliance needs: pooled for long-tail SMB, silo/bridge for enterprise compliance tier."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Choose the model per data class and plan the path to the next one."
+  instruction: "Segment tenants into tiers by compliance needs (data residency, encryption keys), scale (QPS/storage), and contract value."
   condition: "always"
-  expected: "Observable result after completing 'Choose the model per data class and plan the path to the next one'"
+  expected: "Tenant segmentation table lists compliance, scale, and price tier per segment."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a low-risk internal tool may share everything."
+  instruction: "Estimate operational cost of candidate models: number of DB instances, migration time across N tenants, per-tenant backup/restore drills, and monitoring overhead."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a low-risk internal tool may share everything'"
+  expected: "Cost table compares pooled vs bridge vs silo across DB count, migration hours, and ops headcount."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Choose tiered model: pooled shared schema with tenant_id + RLS for SMB, silo dedicated DB/cluster for enterprise regulatory tier, bridge schema-per-tenant optional middle ground."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Chosen model documented per tier with rationale and migration path between tiers."
 }
-pitfalls: "Schema-per-tenant and database-per-tenant buy stronger boundaries at the price of multiplied migrations."
-pitfalls: "Isolation bought without measuring its cost is the defect."
+steps {
+  instruction: "Automate provisioning, schema migration fan-out, and per-tenant restore testing for any silo/bridge tier before onboarding first customer."
+  condition: "before first silo tenant goes live"
+  expected: "Automated provisioning and migration scripts tested on disposable tenant; restore drill passes."
+}
+artifacts {
+  kind: ARTIFACT_KIND_FORMULA
+  label: "Silo vs pooled operational cost estimate"
+  language: "text"
+  body: "Silo-per-tenant operational scaling (N tenants, each own DB):\n- Migration cost per release = N * migration_minutes_per_db (sequential) or ceil(N / parallel_workers) * migration_minutes.\nWorked case: N=500 silo DBs, 2-minute migration each, 10 parallel workers -> 500/10 * 2 = 100 minutes per release, every release, with 500 failure/rollback states to monitor.\n- Backup storage = sum(tenant_storage) + snapshot overhead per DB; 500 small 5GB DBs with 20% snapshot overhead -> ~3TB.\nPooled shared schema: 1 migration run (2 min) applies to all 500 tenants atomically; backup count 1 cluster; blast radius shared (noisy neighbor risk).\nHybrid tiered: 20 enterprise silo DBs (2/10 = 2min parallel migration) + pooled cluster for 480 SMB tenants (2 min) = ~4 min release migration work total; enterprise pays dedicated tier price.\nnote: Decision metric is ops cost per tenant per month + compliance risk, not architectural purity."
+}
+fallbacks {
+  condition: "Single enterprise customer demands dedicated DB before product-market fit"
+  strategy: "Offer silo tier as manual concierge deployment for that one contract, automate only once >=3 silo tenants justify tooling."
+}
+pitfalls: "Choosing silo-per-tenant for thousands of free-tier signups, exploding infrastructure cost and migration toil."
+pitfalls: "Choosing shared pooled schema for tenants with legal data-residency or dedicated encryption-key requirements, failing audit."
+pitfalls: "Assuming schema-per-tenant (`bridge`) gives same isolation as separate DB — shared connection pool and DB-level failure blast radius remain."
+pitfalls: "Over-correction: building 3 tenancy models simultaneously before first paying customer instead of starting pooled and adding tiers on contract demand."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that isolation is bought with operational cost."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "tenant unit cost report"
+  pass_condition: "Monthly infrastructure + ops cost per tenant computed per tier and compared to contract price"
+  limit: "Cloud billing tags must accurately attribute shared cluster cost across tenants."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: isolation bought without measuring its cost does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "migration fan-out drill"
+  pass_condition: "Run schema migration across all silo tenants in staging within target window and report failure/rollback per tenant"
+  limit: "Staging tenant count smaller than production; extrapolate with parallel worker limit."
 }
 sources: "azure-multitenant-overview"
 sources: "azure-noisy-neighbor"

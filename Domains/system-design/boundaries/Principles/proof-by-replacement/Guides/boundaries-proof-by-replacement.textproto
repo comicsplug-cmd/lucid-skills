@@ -1,35 +1,54 @@
 id: "boundaries-proof-by-replacement"
 principle_id: "proof-by-replacement"
 title: "Swap an implementation and count the files edited outside it."
-when: "When working on boundaries and the rule 'Proof by Replacement' applies. A boundary is proven by replacing one side."
-when_not: "The scope of 'Proof by Replacement' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Architecture review claims a module is decoupled behind an interface, but you suspect callers reach around the interface into its internals."
+when_not: "Internal pure function boundary inside one cohesive module that nobody proposes to evolve independently. Do not accept interface existence as proof — actually compile or run the system with one implementation replaced."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Swap an implementation and count the files edited outside it."
+  instruction: "Write a minimal fake or second implementation of the boundary interface that satisfies its documented contract."
   condition: "always"
-  expected: "Observable result after completing 'Swap an implementation and count the files edited outside it'"
+  expected: "Test double implements every method of the interface and compiles without importing internal modules."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a tiny, stable helper may never need replacing."
+  instruction: "Swap the real implementation for the test double in a configuration or dependency-injection override and run the consumer's test suite."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a tiny, stable helper may never need replacing'"
+  expected: "Consumer tests run end-to-end against fake with zero edits to consumer business logic."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Count how many files or lines outside the replaced boundary had to change to make the swap work."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Number of changed external call sites is recorded (target: zero for clean boundary)."
 }
-pitfalls: "A diagram shows an intention."
-pitfalls: "The edit count after a swap shows whether the seam exists."
-pitfalls: "An untested boundary assumed to be real is the defect."
+steps {
+  instruction: "Repeat swap with a second real technology (for example local queue vs cloud queue) before major procurement lock-in."
+  condition: "for external vendor or datastore boundary"
+  expected: "Spike branch runs integration tests against both implementations and records adapter effort."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Replacement test result before and after"
+  language: "text"
+  body: "Before: Interface `PaymentGateway` exists in `payments/ports.py`, but caller code also imports `payments.stripe_client.StripeClient` directly to format metadata.\nReplacement test 1: Inject `FakePaymentGateway` in DI container -> `ImportError` and 14 failing tests reference Stripe-specific `payment_intent.secret` fields leaked in return type.\nLeak count: 6 consumer files changed to bypass interface.\nFix: Define domain result type `ChargeResult { external_id, status }` in port module; move Stripe-only fields into adapter mapping.\nReplacement test 2 after fix: Swap `StripePaymentGateway` for `FakePaymentGateway` via config -> all 142 consumer tests pass with 0 files outside `payments/adapters` edited."
+}
+fallbacks {
+  condition: "Third-party vendor SDK is tightly coupled to proprietary response objects"
+  strategy: "Write an anti-corruption adapter returning domain types (not SDK types) and verify consumer tests never import vendor SDK classes."
+}
+pitfalls: "Declaring a boundary proven because an interface type exists in code while return types leak vendor objects."
+pitfalls: "Building mock adapters that ignore real protocol behaviors like idempotency keys, pagination, and rate limits."
+pitfalls: "Skipping replacement tests for 2 years until switching vendor becomes a 9-month rewrite."
+pitfalls: "Over-correction: designing every module behind generic interfaces before two implementations ever exist (YAGNI)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a boundary is proven by replacing one side."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "in-memory fake integration test"
+  pass_condition: "Consumer integration test suite passes 100% with fake adapter wired via production DI config"
+  limit: "Fakes may miss real vendor quirks; pair with contract tests against real sandbox API."
+  command: "pytest tests/integration"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: an untested boundary assumed to be real does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "import boundary check"
+  pass_condition: "Consumer modules import zero symbols from adapter implementation package namespace"
+  limit: "Checks Python/TS imports only; database URLs in config files need separate check."
 }
 sources: "fowler-bounded-context"
 sources: "fowler-integration-database"

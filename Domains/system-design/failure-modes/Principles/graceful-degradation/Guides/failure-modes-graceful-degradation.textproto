@@ -1,34 +1,53 @@
 id: "failure-modes-graceful-degradation"
 principle_id: "graceful-degradation"
 title: "Decide in advance which work is shed first when capacity runs out."
-when: "When working on failure modes and the rule 'Graceful Degradation' applies. Overload is answered by shedding less-important work, not by serving everything slower."
-when_not: "The scope of 'Graceful Degradation' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "During traffic spike, recommendation service slows to 30s timeouts and consumes all API gateway threads, bringing down checkout and login too."
+when_not: "Safety-critical control paths (medical dosing, flight control, payment authorization fraud gate) may refuse all work cleanly rather than serve degraded unsafe behavior. Prioritize and shed load explicitly: reject low-priority or expensive optional calls early while protecting core checkout path."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Decide in advance which work is shed first when capacity runs out."
+  instruction: "Classify endpoints/features by criticality tier (P0 checkout/auth, P1 order history, P2 recommendations/analytics)."
   condition: "always"
-  expected: "Observable result after completing 'Decide in advance which work is shed first when capacity runs out'"
+  expected: "Every feature/route mapped to explicit priority tier in config or routing table."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a system with no overload path yet may simply fail fast."
+  instruction: "Set separate concurrency pools, timeout budgets, and rate limits per dependency and tier so P2 saturation cannot consume P0 thread pool."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a system with no overload path yet may simply fail fast'"
+  expected: "Bulkhead pools and per-tier limits exist in gateway/service config."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Define degradation modes per P2 dependency (serve stale cache, hide section, return empty list with banner) and feature flags to toggle them."
+  condition: "when dependency slow/unavailable"
+  expected: "Each optional dependency has documented fallback response and test."
 }
-pitfalls: "Trying to serve every request under overload turns a partial slowdown into a total outage, while shedding keeps the critical path alive."
-pitfalls: "Shedding everything or nothing by default is the defect."
+steps {
+  instruction: "Reject excess load at edge with fast 429/503 + `Retry-After` before queues build unbounded; monitor queue age and load-shed counters."
+  condition: "when capacity threshold reached"
+  expected: "Load test at 2x capacity shows P0 success rate remains within SLO while P2 sheds early."
+}
+artifacts {
+  kind: ARTIFACT_KIND_DIAGRAM
+  label: "Tiered load shedding and degradation flow"
+  language: "text"
+  body: "Incoming request (edge gateway)\n  |-- tier P0: checkout, auth, payment --> dedicated pool A (60% capacity, timeout 2s) --> NEVER dropped by P2 traffic\n  |-- tier P1: order history ------------> pool B (30% capacity, timeout 1.5s) --> degrade: serve read replica / cached page\n  |-- tier P2: recommendations, badges ---> pool C (10% capacity, timeout 300ms) --> on timeout/overload: return [] + header X-Degraded: recommendations\n\nOverload signal (queue wait > 500ms or arrival > capacity):\n  Edge shed: drop P2 first (429 with Retry-After: 5) -> then sample P1 -> P0 stays admitted.\n  Circuit breaker P2 opens after 10 failures/10s -> fast-fallback [] for 30s half-open probe.\n\nUser-visible degradation:\n  - Product page renders core price/buy button normally (P0).\n  - Recommendation carousel hidden with no broken spinner (P2 degraded).\n  - Checkout remains fully functional and measurable at 99.9% success under 3x load.\nnote: Shedding optional work early protects core revenue path; never let shared thread pool couple P2 latency to P0."
+}
+fallbacks {
+  condition: "Single-team internal tool with no strict latency SLA and tiny traffic"
+  strategy: "Still set finite timeouts and per-dependency bulkheads, but lightweight fail-fast error page is acceptable degradation without multi-tier architecture."
+}
+pitfalls: "Using one shared thread pool for all downstream calls so slow optional ads call blocks checkout payment calls."
+pitfalls: "Serving degraded stale prices or hiding critical safety warnings during overload — only optional tiers may degrade."
+pitfalls: "Returning silent empty lists with no degradation header/log, making debugging invisible."
+pitfalls: "Over-correction: building 6-tier priority queueing for a 5-request-per-second admin dashboard."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that overload is answered by shedding less-important work, not by serving everything slower."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "overload load test"
+  pass_condition: "At 2x–3x peak load, P0 success SLO holds while P2 requests shed fast with 429/fallback response"
+  limit: "Load test traffic mix must mirror real production endpoint proportions."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: shedding everything or nothing by default does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "bulkhead isolation config check"
+  pass_condition: "Separate connection/thread pools exist for P0 vs P2 downstream dependencies"
+  limit: "Static config check cannot prove runtime semaphore isolation if shared global HTTP client is reused implicitly."
 }
 sources: "aws-backoff"
 sources: "aws-queue-backlogs-pool"

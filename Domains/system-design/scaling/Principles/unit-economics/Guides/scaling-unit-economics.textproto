@@ -1,34 +1,53 @@
 id: "scaling-unit-economics"
 principle_id: "unit-economics"
 title: "Track cost per request, tenant and gigabyte alongside throughput."
-when: "When working on scaling and the rule 'Unit Economics' applies. Technical scale without unit economics is a different failure."
-when_not: "The scope of 'Unit Economics' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "System scales to 10,000 req/s technically, but each request fans out 6 Lambda invocations + cross-AZ egress + managed vector DB query costing $0.08/request while customer pays $0.02/request — loses money at every scale increase."
+when_not: "Pre-revenue prototype exploring product-market fit may run intentionally unoptimized infrastructure until usage patterns stabilize and paying demand exists. Track cost per business unit (per request, per active tenant, per order, per GB processed) and ensure price > unit cost with margin before scaling."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Track cost per request, tenant and gigabyte alongside throughput."
+  instruction: "Allocate infrastructure spend to a business unit (per 1,000 requests, per active tenant, per order, per GB stored) using cost tags and billing export."
   condition: "always"
-  expected: "Observable result after completing 'Track cost per request, tenant and gigabyte alongside throughput'"
+  expected: "Cost-per-unit formula uses tagged infrastructure bill / business volume for a fixed month."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a funded research system may ignore cost."
+  instruction: "Break unit cost into components (compute, storage, network egress, managed service queries, observability logs) and identify largest cost driver."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a funded research system may ignore cost'"
+  expected: "Cost breakdown ranks top 3 cost components with percentages."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Compare unit cost against price/margin target; optimize top cost driver (batch requests, cache, reduce egress, compress logs, right-size instances, reserved capacity) and re-measure."
+  condition: "when unit cost exceeds target margin or grows superlinearly with scale"
+  expected: "Optimization change shows measured unit cost reduction in billing/cost model."
 }
-pitfalls: "Cross-zone traffic and per-request calls can raise cost per request while the system stays up."
-pitfalls: "Scaling that ignores unit cost is the defect."
+steps {
+  instruction: "Model cost at 10x scale including nonlinear costs (egress tiers, per-seat SaaS, observability per-GB ingest) before committing growth plan."
+  condition: "before major launch or pricing change"
+  expected: "10x scale cost projection sheet includes all nonlinear line items and margin at projected volume."
+}
+artifacts {
+  kind: ARTIFACT_KIND_FORMULA
+  label: "Unit economics model per request and 10x projection"
+  language: "text"
+  body: "Unit cost per 1,000 requests = (monthly tagged infra cost) / (monthly request count / 1,000).\nWorked case: monthly bill $42,000 for 300,000,000 requests -> $42,000 / 300,000 = $0.14 per 1,000 requests = $0.00014/request.\nCost breakdown: compute $18,000 (43%), cross-AZ data transfer $9,600 (23%), observability log ingest $8,400 (20%), managed DB $6,000 (14%).\nRevenue: $0.00010/request (tier price) -> gross margin = (0.00010 - 0.00014)/0.00010 = -40% LOSS per request! Scaling 10x without fix turns -$24k/month loss into -$240k/month.\nLevers: sample debug logs 90% reduction (log ingest $8,400 -> $1,200), keep RPC payloads in-AZ (transfer $9,600 -> $2,400), batch requests/cache (compute $18,000 -> $11,000).\nNew monthly cost = $11,000 + $2,400 + $1,200 + $6,000 = $20,600 -> $0.0687 per 1,000 = $0.0000687/request -> margin = (0.00010 - 0.0000687)/0.00010 = 31.3% positive!\nnote: Scale decisions must include nonlinear cost line items; technical throughput without unit margin destroys business as traffic grows."
+}
+fallbacks {
+  condition: "Free-tier product with no direct per-user revenue"
+  strategy: "Define surrogate unit cost target (cost per monthly active user or per GB stored) and cap per-user cost through quotas/limits so cost stays predictable."
+}
+pitfalls: "Tracking only total cloud bill instead of per-unit cost — bill grows with traffic even when unit cost improves, hiding whether business is becoming more or less efficient."
+pitfalls: "Ignoring cross-AZ/egress and observability log ingest, which often rival compute costs in distributed systems."
+pitfalls: "Optimizing infrastructure to save $200/month while spending 2 engineer-weeks ($6,000+ opportunity cost) on it."
+pitfalls: "Over-correction: refusing to use reliable managed services on day one and spending months building custom databases to save pennies per request at low volume."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that technical scale without unit economics is a different failure."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "unit cost trend dashboard"
+  pass_condition: "Monthly cost per 1,000 requests (or per order/active tenant) computed from billing tags and plotted alongside traffic"
+  limit: "Requires accurate cost allocation tags; untagged shared resources distort per-unit numbers."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: scaling that ignores unit cost does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "10x projection sensitivity check"
+  pass_condition: "Projection sheet tests best/base/worst traffic mix and nonlinear tier cliffs (egress tiers, SaaS seat tiers)"
+  limit: "Projections depend on vendor pricing which can change with new contracts."
 }
 sources: "aws-queue-backlogs-pool"
 sources: "fowler-serverless"

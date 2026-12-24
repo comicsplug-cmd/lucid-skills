@@ -3,28 +3,28 @@ name: "Abort Condition"
 law: "An experiment without an abort condition is a scheduled outage."
 why: "A steady-state hypothesis with no person allowed to stop it has no boundary."
 how: "Rehearse in staging with an abort trigger and a named owner, and close the postmortem with a system change."
-scope: "Situations in Failure Modes that involve abort condition."
+scope: "Rolling out a canary release, progressive migration, or production experiment that affects live traffic or shared data."
 break_allowed: true
 deliberate_break {
-  condition: "A tiny reversible config change may not need one. An experiment with no abort condition is the defect."
-  justification: "In the stated situation the trade-off for 'Abort Condition' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A read-only, zero-side-effect dark launch that cannot alter user-visible state or cost still needs a rollback switch but does not need automated metric abort logic if a human reviews within minutes."
+  justification: "Dark launches only mirror traffic without mutating user state; manual review can pause the mirror if latency or errors spike."
+  cost_or_risk: "Manual review lags automated detection, so even dark launches should alert on error spikes."
 }
 evidence {
   source_id: "aws-backoff"
-  relevance: "Source supports principle 'Abort Condition' (abort-condition) of Failure Modes: An experiment without an abort condition is a scheduled outage."
+  relevance: "AWS Builders' Library: Timeouts, retries, and backoff with jitter (Timeouts, retries, and backoff with jitter, Retries) — supports 'Abort Condition': Rehearse in staging with an abort trigger and a named owner, and close the postmortem with a system change."
 }
 evidence {
   source_id: "aws-queue-backlogs-pool"
-  relevance: "Source supports principle 'Abort Condition' (abort-condition) of Failure Modes: An experiment without an abort condition is a scheduled outage."
+  relevance: "AWS Builders' Library: Avoiding insurmountable queue backlogs (Avoiding insurmountable queue backlogs, Sending backpressure upstream) — supports 'Abort Condition': Rehearse in staging with an abort trigger and a named owner, and close the postmortem with a system change."
 }
 evidence {
   source_id: "fowler-canary-release"
-  relevance: "Source supports principle 'Abort Condition' (abort-condition) of Failure Modes: An experiment without an abort condition is a scheduled outage."
+  relevance: "Martin Fowler: Canary Release (Martin Fowler: Canary Release) — supports 'Abort Condition': Rehearse in staging with an abort trigger and a named owner, and close the postmortem with a system change."
 }
 evidence {
   source_id: "wikipedia-fallacies-distributed"
-  relevance: "Source supports principle 'Abort Condition' (abort-condition) of Failure Modes: An experiment without an abort condition is a scheduled outage."
+  relevance: "Wikipedia: Fallacies of Distributed Computing (Fallacies of Distributed Computing, Effects of network unreliability) — supports 'Abort Condition': Rehearse in staging with an abort trigger and a named owner, and close the postmortem with a system change."
 }
 related_guides: "failure-modes-distributed-fallacies"
 related_guides: "failure-modes-graceful-degradation"

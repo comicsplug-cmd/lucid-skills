@@ -1,35 +1,58 @@
 id: "adr-dated-decision"
 principle_id: "dated-decision"
 title: "Put the date on every decision record and review old ones in that light."
-when: "When working on adr and the rule 'Dated Decision' applies. A decision is dated so its era is visible."
-when_not: "The scope of 'Dated Decision' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "A team revisits a design rule or old ADR without knowing whether it predates a major traffic increase, regulation change, or database version upgrade."
+when_not: "Recording a year-only date is acceptable for an archival retrospective where exact day or month was not preserved in the original minutes. When the date is already pinned by an immutable git commit timestamp in a system that only consumes commits, still write the date header for non-git readers."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Put the date on every decision record and review old ones in that light."
+  instruction: "Write an ISO YYYY-MM-DD date line in the ADR header block at creation time."
   condition: "always"
-  expected: "Observable result after completing 'Put the date on every decision record and review old ones in that light'"
+  expected: "Every ADR file has a parseable 10-character date directly under its title."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a decision made this week may carry only a year."
+  instruction: "Use the decision acceptance date, not the date someone later edited formatting."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a decision made this week may carry only a year'"
+  expected: "Date field stays unchanged across typo fixes and formatting commits."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Reference the constraint versions in force on that date such as framework, traffic band, or compliance rule."
+  condition: "when external versions shaped the choice"
+  expected: "Context paragraph names concrete version numbers or numeric load bands."
 }
-pitfalls: "A choice that was right under last year's traffic or team size may be wrong now."
-pitfalls: "Only the date tells the reader which era it belongs to."
-pitfalls: "An undated decision whose era is unknowable is the defect."
+steps {
+  instruction: "Filter ADRs by date during annual or post-incident architecture reviews to spot stale assumptions."
+  condition: "during scheduled architecture review"
+  expected: "Review notes list superseded-era ADRs alongside their age in months."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Dated ADR header before and after"
+  language: "text"
+  body: "Before: # ADR: Use PostgreSQL for orders\nStatus: accepted\n(no date field; reader cannot tell if written in 2019 or after 2024 shard split)\nAfter: # ADR-014: Use PostgreSQL for orders\nStatus: accepted\nDate: 2026-12-24\nContext era: 40k orders/day peak, single-region active-active not required, team of 6 engineers.\nnote: ISO date and era constraints placed in header so later reviewers test assumptions against current load."
+}
+fallbacks {
+  condition: "Original decision date was only documented in chat history"
+  strategy: "Use the chat message's ISO date and add a note `Date recovered from decision discussion log`."
+}
+fallbacks {
+  condition: "ADR lives in git with full commit history"
+  strategy: "Still write `Date:` explicitly in the file because readers and models reading raw ADR text do not run git log."
+}
+pitfalls: "Using only git commit date when the file was edited six months after the decision was made."
+pitfalls: "Putting relative dates like `today` or `last Tuesday` that become meaningless once committed."
+pitfalls: "Updating the Date field to today's date when editing typos, erasing the decision's true era."
+pitfalls: "Over-correction: rejecting an otherwise valid ADR solely because its format uses `24 Dec 2026` instead of ISO."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a decision is dated so its era is visible."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "header regex check"
+  pass_condition: "ADR header matches `^Date: \\d{4}-\\d{2}-\\d{2}$` with valid calendar month and day"
+  limit: "Format check cannot verify the date matches the real meeting day."
+  command: "rg -n \"^Date: [0-9]{4}-[0-9]{2}-[0-9]{2}$\" docs/adr"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: an undated decision whose era is unknowable does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "era context review"
+  pass_condition: "Context section names at least one time-varying constraint (traffic, team size, regulation, or software version)"
+  limit: "Reviewer must judge whether named constraints are genuinely era-specific."
 }
 sources: "adr-home"
 sources: "nygard-adrs"

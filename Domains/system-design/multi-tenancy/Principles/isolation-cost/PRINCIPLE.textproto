@@ -3,24 +3,24 @@ name: "Isolation Cost"
 law: "Isolation is bought with operational cost."
 why: "Schema-per-tenant and database-per-tenant buy stronger boundaries at the price of multiplied migrations."
 how: "Choose the model per data class and plan the path to the next one."
-scope: "Situations in Multi Tenancy that involve isolation cost."
+scope: "Choosing a multi-tenancy model (pooled shared schema, bridge/silo-per-tier, or dedicated database/infrastructure per tenant)."
 break_allowed: true
 deliberate_break {
-  condition: "A low-risk internal tool may share everything. Isolation bought without measuring its cost is the defect."
-  justification: "In the stated situation the trade-off for 'Isolation Cost' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Regulated enterprise tier contractually requires dedicated infrastructure and customer pays isolated pricing tier for it — isolation cost is explicitly priced into the contract."
+  justification: "When a tenant's contract funds dedicated infrastructure and compliance requires physical isolation, the trade-off of higher ops cost is intentional and paid for."
+  cost_or_risk: "Per-tenant silo operations multiply migration, patching, and monitoring cost with tenant count unless automated heavily."
 }
 evidence {
   source_id: "azure-multitenant-overview"
-  relevance: "Source supports principle 'Isolation Cost' (isolation-cost) of Multi Tenancy: Isolation is bought with operational cost."
+  relevance: "Azure Architecture Center: Multitenant solutions (Multitenant solutions on Azure, Terminology) — supports 'Isolation Cost': Choose the model per data class and plan the path to the next one."
 }
 evidence {
   source_id: "azure-noisy-neighbor"
-  relevance: "Source supports principle 'Isolation Cost' (isolation-cost) of Multi Tenancy: Isolation is bought with operational cost."
+  relevance: "Azure Architecture Center: Noisy Neighbor antipattern (Noisy Neighbor antipattern, Context and problem) — supports 'Isolation Cost': Choose the model per data class and plan the path to the next one."
 }
 evidence {
   source_id: "azure-tenancy-models"
-  relevance: "Source supports principle 'Isolation Cost' (isolation-cost) of Multi Tenancy: Isolation is bought with operational cost."
+  relevance: "Azure Architecture Center: Tenancy models (Azure Architecture Center: Tenancy models) — supports 'Isolation Cost': Choose the model per data class and plan the path to the next one."
 }
 related_guides: "multi-tenancy-filter-forgotten"
 related_guides: "multi-tenancy-noisy-tenant"

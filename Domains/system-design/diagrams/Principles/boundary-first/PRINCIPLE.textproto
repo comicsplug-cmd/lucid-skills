@@ -3,20 +3,20 @@ name: "Boundary First"
 law: "A system diagram starts with the system's boundary and what lies outside it."
 why: "Starting at classes hides the decisions that actually fail: who calls in, what is called, and which data crosses which boundary."
 how: "Draw the system, its users and its external dependencies before any internals."
-scope: "Situations in Diagrams that involve boundary first."
+scope: "Drawing architecture diagrams (context, container, component, or deployment views) so reader immediately sees what system boundary encloses and external actors/systems lie outside."
 break_allowed: true
 deliberate_break {
-  condition: "A sketch of one function may start inside. System diagrams starting at classes are the defect."
-  justification: "In the stated situation the trade-off for 'Boundary First' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Sketching a quick whiteboard flow inside a single function or algorithm where system boundary is obvious to both participants — add explicit outer box as soon as shared more broadly."
+  justification: "Micro-level internal flowcharts of one class method do not need external system boundary boxes."
+  cost_or_risk: "Even small flowcharts benefit from a title naming which process the flow belongs to."
 }
 evidence {
   source_id: "c4model"
-  relevance: "Source supports principle 'Boundary First' (boundary-first) of Diagrams: A system diagram starts with the system's boundary and what lies outside it."
+  relevance: "C4 model (C4 model, Hierarchical diagrams) — supports 'Boundary First': Draw the system, its users and its external dependencies before any internals."
 }
 evidence {
   source_id: "fowler-continuous-integration"
-  relevance: "Source supports principle 'Boundary First' (boundary-first) of Diagrams: A system diagram starts with the system's boundary and what lies outside it."
+  relevance: "Martin Fowler: Continuous Integration (Martin Fowler: Continuous Integration) — supports 'Boundary First': Draw the system, its users and its external dependencies before any internals."
 }
 related_guides: "diagrams-label-every-edge"
 related_guides: "diagrams-model-the-tool"

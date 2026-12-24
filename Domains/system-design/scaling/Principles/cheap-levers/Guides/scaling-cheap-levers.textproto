@@ -1,35 +1,53 @@
 id: "scaling-cheap-levers"
 principle_id: "cheap-levers"
 title: "Try index, cache, batch and denormalise before a bigger machine or more machines."
-when: "When working on scaling and the rule 'Cheap Levers' applies. Cheap levers precede expensive ones because they change less."
-when_not: "The scope of 'Cheap Levers' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Traffic doubles and team immediately triples Kubernetes replica count while an N+1 query pattern sends 120 SQL queries per page and missing index causes full table scans."
+when_not: "When cheap levers are exhausted (queries indexed, cache hit ratio maxed, payload compressed) and workload remains CPU-bound beyond single-node limits, add more/larger instances. Exhaust low-cost, low-risk levers (fix N+1, add indexes, cache, batch, compress) before buying more hardware."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Try index, cache, batch and denormalise before a bigger machine or more machines."
+  instruction: "Profile real production workload (CPU flamegraph, DB slow query log, query counts per request, cache hit ratio, payload sizes) to find actual hot cost."
   condition: "always"
-  expected: "Observable result after completing 'Try index, cache, batch and denormalise before a bigger machine or more machines'"
+  expected: "Profile identifies top 3 resource consumers with numeric share of total cost."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a measured hot spot may go straight to the expensive fix."
+  instruction: "Apply cheapest high-impact fixes first: remove N+1 queries, add covering indexes, cache stable reads with TTL, batch RPC/DB calls, compress large payloads."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a measured hot spot may go straight to the expensive fix'"
+  expected: "Each fix has before/after latency or query-count measurement proving improvement."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "Re-measure at target load; repeat until top bottleneck shifts or optimization cost exceeds scaling cost per QPS."
+  condition: "when bottleneck remains"
+  expected: "Cost-per-QPS comparison table shows optimization cost vs added instance monthly cost."
 }
-pitfalls: "An index or a cache alters a query path."
-pitfalls: "Sharding alters the data model and every cross-shard operation."
-pitfalls: "Expensive levers tried first are the defect."
+steps {
+  instruction: "Only then scale vertically (bigger node) or horizontally (more stateless instances with load balancer) and re-check connection pool and shared DB limits."
+  condition: "when per-instance efficiency exhausted"
+  expected: "Scaling change paired with updated connection-pool and DB max_connections math."
+}
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Cheap levers before scaling replicas"
+  language: "text"
+  body: "Symptom: p99 latency 2.4s at 400 req/s; CPU per pod 85%. Proposal: scale from 6 pods to 24 pods (+$3,200/month).\nBefore profiling: Page loads 1 user -> 121 SQL queries (N+1: 1 orders + 40 items + 80 product lookups); `orders.customer_id` missing index -> seq scans.\nLever 1 (index + eager load): add index `orders(customer_id)` and batch-load products with `WHERE id = ANY($1)` -> queries per page 121 -> 3; DB time per request 180ms -> 14ms; p99 2.4s -> 420ms at same 6 pods!\nLever 2 (cache product catalog): Redis cache with 60s TTL for hot product lookups -> cache hit 92%, DB reads drop another 60%.\nAfter levers: p99 260ms at 400 req/s with 6 pods (headroom to ~900 req/s). Scale only to 9 pods (+$900/mo) for 1.5x peak headroom instead of 24 pods (+$3,200/mo) -> saves $2,300/mo.\nnote: Profile first; cheapest lever was missing index costing $0 and 15 minutes of engineer time."
+}
+fallbacks {
+  condition: "Stateless service is pure CPU hashing/encryption already optimized in assembly"
+  strategy: "Skip micro-optimizations and scale horizontally with batch API/streaming if clients can batch; avoid premature exotic algorithms unless profiled hot."
+}
+pitfalls: "Adding cache in front of everything without invalidation design, creating stale-data bugs and memory bloat."
+pitfalls: "Micro-optimizing code by rewriting in C/unsafe before checking slow query log or adding missing index."
+pitfalls: "Scaling pods while database connection pool remains the actual bottleneck, making latency worse from lock contention."
+pitfalls: "Over-correction: spending 3 engineer-months squeezing 8% CPU gain when adding one instance costs $50/month and ships today."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that cheap levers precede expensive ones because they change less."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "profile evidence per optimization"
+  pass_condition: "Every optimization PR references before/after flamegraph or latency/query-count measurement"
+  limit: "Measurements may be on small staging data; verify on production-like data volume."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: expensive levers tried first does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "cost-per-QPS comparison"
+  pass_condition: "Scaling decision document compares monthly cost of remaining optimization vs added capacity"
+  limit: "Cost estimate excludes engineer hours unless explicitly added."
 }
 sources: "aws-queue-backlogs-pool"
 sources: "fowler-microservice-premium"

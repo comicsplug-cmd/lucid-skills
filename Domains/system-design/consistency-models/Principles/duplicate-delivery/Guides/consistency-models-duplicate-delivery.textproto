@@ -1,34 +1,54 @@
 id: "consistency-models-duplicate-delivery"
 principle_id: "duplicate-delivery"
 title: "Deduplicate on event id and write with an upsert."
-when: "When working on consistency models and the rule 'Duplicate Delivery' applies. At-least-once delivery makes every consumer a potential duplicate writer."
-when_not: "The scope of 'Duplicate Delivery' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Consumer processes `OrderCreated` by decrementing inventory count (`stock = stock - 1`) without checking if `order_id` was already processed; broker redelivers after ack timeout."
+when_not: "Truly side-effect-free read-only computations (pure transformations returning same output for same input without external mutation) do not change world state on redelivery. Never rely on 'exactly-once delivery' from broker alone — brokers deliver at-least-once under retries and network partitions."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Deduplicate on event id and write with an upsert."
+  instruction: "Identify non-idempotent side effects in handler (INSERT without unique key, stock decrement, email send, payment charge)."
   condition: "always"
-  expected: "Observable result after completing 'Deduplicate on event id and write with an upsert'"
+  expected: "List every external mutation executed per consumed message."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a handler that is naturally idempotent may skip dedupe."
+  instruction: "Assign a stable producer-generated idempotency key or `event_id` that stays identical across retries and redeliveries."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a handler that is naturally idempotent may skip dedupe'"
+  expected: "Retries from producer and broker redeliveries carry identical `event_id` string."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Record processed `event_id` and business mutation in ONE atomic local transaction (unique constraint on dedupe table + insert/update in same tx)."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Concurrent duplicate delivery attempts serialize on unique constraint — second attempt detects duplicate and skips side effect."
 }
-pitfalls: "A redelivered message that appends corrupts the table even though nothing failed."
-pitfalls: "Assuming exactly-once from the broker is the defect."
+steps {
+  instruction: "For external APIs lacking idempotency keys (email/SMS), use provider idempotency headers or an outbox pattern to avoid double send on ambiguous timeout."
+  condition: "always"
+  expected: "External side effect call uses provider idempotency key derived from `event_id`."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Idempotent consumer deduplication in Python"
+  language: "python"
+  body: "import sqlite3\n\ndef process_event(conn: sqlite3.Connection, event_id: str, order_id: str, qty: int) -> str:\n    with conn:\n        try:\n            conn.execute('INSERT INTO processed_events(event_id) VALUES (?)', (event_id,))\n        except sqlite3.IntegrityError:\n            return 'duplicate-skipped'\n        conn.execute('UPDATE stock SET qty = qty - ? WHERE order_id = ?', (qty, order_id))\n    return 'applied'\n\ndef run() -> None:\n    conn = sqlite3.connect(':memory:')\n    conn.execute('CREATE TABLE processed_events(event_id TEXT PRIMARY KEY)')\n    conn.execute('CREATE TABLE stock(order_id TEXT PRIMARY KEY, qty INTEGER)')\n    conn.execute(\"INSERT INTO stock VALUES ('o1', 10)\")\n    assert process_event(conn, 'e1', 'o1', 3) == 'applied'\n    assert process_event(conn, 'e1', 'o1', 3) == 'duplicate-skipped'\n    assert process_event(conn, 'e2', 'o1', 2) == 'applied'\n    got = conn.execute(\"SELECT qty FROM stock WHERE order_id='o1'\").fetchone()[0]\n    assert got == 5, got\n\nif __name__ == '__main__':\n    run()\n    print('idempotent consumer verified')"
+}
+fallbacks {
+  condition: "Consumer writes to external store that cannot join local dedupe DB transaction"
+  strategy: "Use two-phase dedupe token or state machine (`pending` -> `applied` with persisted operation receipt from external API idempotency key)."
+}
+pitfalls: "Deduping in Redis without atomic persistence to DB: cache eviction or Redis failover forgets key and duplicates re-apply."
+pitfalls: "Using message offset as dedupe key: consumer group rebalance or different consumer group offsets differ for same event."
+pitfalls: "Doing side effect BEFORE recording dedupe row inside non-transactional sequence: crash between side effect and dedupe insert re-executes on restart."
+pitfalls: "Over-correction: building complex blockchain-style consensus to avoid duplicates when a UNIQUE constraint in Postgres solves it atomically."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that at-least-once delivery makes every consumer a potential duplicate writer."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "duplicate replay test"
+  pass_condition: "Feed identical `event_id` payload 10 times sequentially and concurrently -> business counter changes exactly once"
+  limit: "Single-process concurrency tests must still run against real transactional DB, not in-memory fake without unique constraint."
+  command: "pytest tests/test_consumer_idempotency.py"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: assuming exactly-once from the broker does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "unique constraint presence check"
+  pass_condition: "Database schema has PRIMARY KEY or UNIQUE constraint on `dedupe(event_id, consumer_name)`"
+  limit: "Global dedupe without consumer_name can wrongly skip events meant for two different consumers!"
 }
 sources: "aws-idempotent-apis"
 sources: "kleppmann-locking"

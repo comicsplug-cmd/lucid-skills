@@ -3,28 +3,28 @@ name: "Cheap Levers"
 law: "Cheap levers precede expensive ones because they change less."
 why: "An index or a cache alters a query path. Sharding alters the data model and every cross-shard operation."
 how: "Try index, cache, batch and denormalise before a bigger machine or more machines."
-scope: "Situations in Scaling that involve cheap levers."
+scope: "Choosing the next scaling intervention when load grows: caching, batching, query optimization, compression, then vertical/horizontal scaling."
 break_allowed: true
 deliberate_break {
-  condition: "A measured hot spot may go straight to the expensive fix. Expensive levers tried first are the defect."
-  justification: "In the stated situation the trade-off for 'Cheap Levers' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "When cheap levers are exhausted (queries indexed, cache hit ratio maxed, payload compressed) and workload remains CPU-bound beyond single-node limits, add more/larger instances."
+  justification: "Algorithmic and single-node optimizations eventually hit hardware ceiling; horizontal/vertical scaling is then the honest remaining lever."
+  cost_or_risk: "Adding instances multiplies cost linearly and introduces distributed coordination complexity (consistency, cache invalidation)."
 }
 evidence {
   source_id: "aws-queue-backlogs-pool"
-  relevance: "Source supports principle 'Cheap Levers' (cheap-levers) of Scaling: Cheap levers precede expensive ones because they change less."
+  relevance: "AWS Builders' Library: Avoiding insurmountable queue backlogs (Avoiding insurmountable queue backlogs, Sending backpressure upstream) — supports 'Cheap Levers': Try index, cache, batch and denormalise before a bigger machine or more machines."
 }
 evidence {
   source_id: "fowler-microservice-premium"
-  relevance: "Source supports principle 'Cheap Levers' (cheap-levers) of Scaling: Cheap levers precede expensive ones because they change less."
+  relevance: "Martin Fowler: Microservice Premium (Martin Fowler: Microservice Premium) — supports 'Cheap Levers': Try index, cache, batch and denormalise before a bigger machine or more machines."
 }
 evidence {
   source_id: "fowler-serverless"
-  relevance: "Source supports principle 'Cheap Levers' (cheap-levers) of Scaling: Cheap levers precede expensive ones because they change less."
+  relevance: "Martin Fowler: Serverless (Martin Fowler: Serverless) — supports 'Cheap Levers': Try index, cache, batch and denormalise before a bigger machine or more machines."
 }
 evidence {
   source_id: "wikipedia-scalability"
-  relevance: "Source supports principle 'Cheap Levers' (cheap-levers) of Scaling: Cheap levers precede expensive ones because they change less."
+  relevance: "Wikipedia: Scalability (Scalability, Software systems definition) — supports 'Cheap Levers': Try index, cache, batch and denormalise before a bigger machine or more machines."
 }
 related_guides: "failure-modes-abort-condition"
 related_guides: "failure-modes-distributed-fallacies"

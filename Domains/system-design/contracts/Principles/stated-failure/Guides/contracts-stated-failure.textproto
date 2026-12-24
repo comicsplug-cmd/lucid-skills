@@ -1,34 +1,53 @@
 id: "contracts-stated-failure"
 principle_id: "stated-failure"
 title: "Put timeout, retry and overload behaviour in the contract itself."
-when: "When working on contracts and the rule 'Stated Failure' applies. Unstated failure behaviour gets invented by every caller."
-when_not: "The scope of 'Stated Failure' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "API docs list HTTP 200 response body only; caller guesses whether HTTP 429/503 should be retried immediately, after 100ms, or never."
+when_not: "Failure modes that are genuinely physically impossible inside the bounded function (pure arithmetic addition on two fixed-size integers without overflow) may omit failure spec — state domain bounds if relevant. Every fallible call contract must state failure codes, retry safety (idempotent or not), and timeout budget."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Put timeout, retry and overload behaviour in the contract itself."
+  instruction: "List all error responses and transport failures (400 validation, 401/403 auth, 404 not found, 409 conflict, 422, 429 rate limit, 500 internal, 503 unavailable, network timeout)."
   condition: "always"
-  expected: "Observable result after completing 'Put timeout, retry and overload behaviour in the contract itself'"
+  expected: "Error table covers client error, rate limit, server error, and network timeout cases."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a failure mode truly impossible in the domain may be omitted."
+  instruction: "For each failure code state whether automatic retry is safe and bounded by what strategy (never retry, retry only with same idempotency key, exponential backoff + full jitter)."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a failure mode truly impossible in the domain may be omitted'"
+  expected: "Retry column names exact policy and max retry count or total retry time budget."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "State server-side and client-side recommended timeout budgets (`connect timeout 200ms, total call deadline 2s, deadline propagates via header`)."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Concrete millisecond/second timeout values published in contract."
 }
-pitfalls: "If the contract omits timeouts and retry policy, each consumer guesses differently and the guesses multiply load on a failing provider."
-pitfalls: "Failure behaviour left for callers to invent is the defect."
+steps {
+  instruction: "Publish machine-readable error schema (`error.code` enum values, `error.retryable` bool, `Retry-After` header rule on 429/503)."
+  condition: "always"
+  expected: "Clients can branch on structured `error.code` rather than parsing human error strings."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "API failure contract table before and after"
+  language: "text"
+  body: "Before API docs: `POST /charge` returns `200 {\"ok\": true}`. Callers treat 500 or timeout as 'charge failed' and retry with a fresh transaction ID -> double charges during 30s provider outage.\nAfter failure contract for `POST /charge`:\n- Timeout/retry budget: connect 300ms, total deadline 3,000ms. Caller must supply `Idempotency-Key` (UUID per logical charge attempt).\n- 400 `INVALID_AMOUNT`: never retry; fix payload.\n- 401/403 `UNAUTHORIZED`: never auto-retry until credentials refreshed.\n- 409 `IDEMPOTENCY_CONFLICT`: same key reused with different body — never retry with changed body; investigate.\n- 429 `RATE_LIMITED`: retryable with same Idempotency-Key after `Retry-After` seconds + jitter (max 4 attempts within 30s budget).\n- 500 `INTERNAL` / 503 `UNAVAILABLE` / client deadline exceeded: outcome UNKNOWN -> retry only with SAME Idempotency-Key using capped exponential backoff (200ms, 400ms, 800ms + full jitter); query `GET /charge/by-key/{key}` to reconcile status before abandoning."
+}
+fallbacks {
+  condition: "Third-party API docs omit failure semantics"
+  strategy: "Wrap third-party client with conservative circuit breaker and idempotency key mapping and document observed failure behavior in internal adapter ADR."
+}
+pitfalls: "Returning HTTP 200 OK with `{\"success\": false}` body — breaks standard HTTP middleware, retry proxies, and client error handling."
+pitfalls: "Retrying non-idempotent `POST` on timeout without idempotency key — classic cause of duplicate orders and payments."
+pitfalls: "Using one generic `500 Internal Server Error` for both retryable downstream outages and permanent business rejections."
+pitfalls: "Over-correction: documenting 50 invented error codes for impossible cases so callers cannot find the 5 real codes that matter."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that unstated failure behaviour gets invented by every caller."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "OpenAPI/schema error coverage"
+  pass_condition: "OpenAPI/AsyncAPI spec declares 4xx and 5xx response schemas and `Retry-After` header on 429/503"
+  limit: "Spec presence does not guarantee server implementation returns matching schema."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: failure behaviour left for callers to invent does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "fault injection conformance"
+  pass_condition: "Integration tests simulate timeout, 429, and 503 responses and assert client retries only according to contract rules"
+  limit: "Mock server faults must reflect real proxy behavior (e.g. 504 from gateway after 60s upstream timeout)."
 }
 sources: "fowler-consumer-driven-contracts"
 sources: "json-schema-object"

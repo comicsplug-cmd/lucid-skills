@@ -1,34 +1,53 @@
 id: "failure-modes-slow-failure"
 principle_id: "slow-failure"
 title: "Enumerate down, slow, erroring and wrong separately and bound each call with a."
-when: "When working on failure modes and the rule 'Slow Failure' applies. Slow holds resources while fast fails cleanly."
-when_not: "The scope of 'Slow Failure' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Downstream service stops responding (packets dropped, SYN hangs or responses trickle) and calls have no timeout — 50 worker threads sit blocked for hours and health checks still return 200 because event loop isn't dead, just starved."
+when_not: "Batch offline reconciliation jobs with no interactive caller waiting can use long per-call timeouts measured in minutes if job-level deadline and cancellation exist. Slow failure consumes resources longer than fast failure — timeouts, deadline propagation, and concurrency caps are mandatory on every network call."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Enumerate down, slow, erroring and wrong separately and bound each call with a timeout and concurrency limit."
+  instruction: "Set aggressive connect timeout (e.g. 200–500ms) and total request deadline on every synchronous downstream client call."
   condition: "always"
-  expected: "Observable result after completing 'Enumerate down, slow, erroring and wrong separately and bound each call with a timeout and concurrency limit'"
+  expected: "Every network client has finite connect and total timeout values."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a batch job with its own outer deadline may wait."
+  instruction: "Propagate remaining deadline via gRPC deadline/HTTP timeout headers so downstream knows caller's remaining budget instead of starting fresh long work."
   condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a batch job with its own outer deadline may wait'"
+  expected: "Outgoing requests include remaining timeout header/deadline derived from caller deadline."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
+  instruction: "Cap in-flight concurrent requests per dependency with semaphore; reject excess fast instead of queuing behind hung calls."
   condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  expected: "Semaphore max concurrency configured; excess returns 503 with Retry-After."
 }
-pitfalls: "A dependency that never answers consumes every thread and turns a partial problem into a full outage."
-pitfalls: "Unbounded waits in a request path are the defect."
+steps {
+  instruction: "Add per-dependency circuit breaker that opens on timeout ratio breach, and ensure server health checks remain responsive while worker threads are busy (separate health listener or async runtime)."
+  condition: "always"
+  expected: "Health endpoint responds within 100ms even when 100% downstream calls hang."
+}
+artifacts {
+  kind: ARTIFACT_KIND_DIAGRAM
+  label: "Slow hang failure vs timeout-capped fast failure"
+  language: "text"
+  body: "SCENARIO: Downstream payment API drops packets (no RST, connection stays open silently).\n\nBEFORE (no timeout):\n  t=0s   Request 1 calls payment API -> worker thread W1 blocks on recv().\n  t=0..60s  Requests 2..200 arrive -> occupy workers W2..W200 blocked on recv().\n  t=5s   Load balancer health check `/health` served by same worker pool -> queued behind blocked workers -> LB marks instance unhealthy -> all instances fail health checks -> total outage even though only payment dependency is slow!\n\nAFTER (timeout 300ms + bulkhead 20 + breaker):\n  t=0.000s  W1 starts call, sets deadline 300ms, acquires payment semaphore slot.\n  t=0.300s  recv times out -> W1 returns typed `UpstreamTimeout` error quickly and frees semaphore.\n  After 10 failures in 10s -> circuit breaker OPEN for 15s -> calls fail fast in <1ms with cached fallback/503.\n  /health on separate lightweight listener responds 200 in <5ms throughout.\n  Result: p99 API latency bounded near 300ms + queue wait; workers stay available for other endpoints.\nnote: Fast failure preserves worker pool and load-balancer health; slow failure cascades into full outage."
+}
+fallbacks {
+  condition: "Event loop / async runtime single-threaded worker blocks on synchronous library call"
+  strategy: "Use async-native client libraries or offload blocking calls to bounded blocking thread pool (`spawn_blocking`) so runtime scheduler is never blocked."
+}
+pitfalls: "Relying on TCP keepalive alone (default hours) to detect dead peers — application-level request timeout detects hangs in milliseconds/seconds."
+pitfalls: "Setting only connect timeout but no read/response timeout — connection succeeds then read blocks forever."
+pitfalls: "Putting health check on same exhausted worker pool as request handlers."
+pitfalls: "Over-correction: 5ms timeouts so tight that normal p99 latency (80ms) causes constant false timeouts and retry storms."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that slow holds resources while fast fails cleanly."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "hang fault test"
+  pass_condition: "Mock server accepts TCP connection and never sends bytes; client returns timeout error within configured deadline + small epsilon"
+  limit: "Unit mock must simulate accepted-but-silent socket, not immediate timeout error."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: unbounded waits in a request path does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "health isolation test"
+  pass_condition: "Under 100% hung downstream calls, `/health` still responds <100ms and returns 200"
+  limit: "Health test must run against real runtime worker pool, not mocked health handler."
 }
 sources: "aws-backoff"
 sources: "aws-queue-backlogs-pool"

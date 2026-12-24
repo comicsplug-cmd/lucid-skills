@@ -3,24 +3,24 @@ name: "Single Writer"
 law: "Two writers to a fact produce two truths."
 why: "Their updates race and the last one silently overwrites the other's contribution."
 how: "Assign one writer per entity and route every other access through its API or events."
-scope: "Situations in Data Ownership that involve single writer."
+scope: "Ownership of authoritative facts (user profile, order state, payment ledger entry, policy flag) in a multi-service architecture."
 break_allowed: true
 deliberate_break {
-  condition: "A single-owner derived view may be read by many. Two writers to one fact are the defect."
-  justification: "In the stated situation the trade-off for 'Single Writer' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "A single database row owned by one service can be read concurrently by any number of consumers — the law restricts writers, never readers."
+  justification: "Read scaling is cheap and non-conflicting; writes carry invariant and ordering semantics that fracture under multi-writer logic."
+  cost_or_risk: "One writer becomes throughput bottleneck if its write path is inefficient — scale writer vertically or partition data by key."
 }
 evidence {
   source_id: "fowler-cqrs"
-  relevance: "Source supports principle 'Single Writer' (single-writer) of Data Ownership: Two writers to a fact produce two truths."
+  relevance: "Martin Fowler: CQRS (Martin Fowler: Command Query Responsibility Segregation) — supports 'Single Writer': Assign one writer per entity and route every other access through its API or events."
 }
 evidence {
   source_id: "fowler-event-sourcing"
-  relevance: "Source supports principle 'Single Writer' (single-writer) of Data Ownership: Two writers to a fact produce two truths."
+  relevance: "Chris Richardson (microservices.io): Event sourcing (Event sourcing pattern, Solution) — supports 'Single Writer': Assign one writer per entity and route every other access through its API or events."
 }
 evidence {
   source_id: "fowler-reporting-database"
-  relevance: "Source supports principle 'Single Writer' (single-writer) of Data Ownership: Two writers to a fact produce two truths."
+  relevance: "Martin Fowler: Reporting Database (Martin Fowler: Reporting Database) — supports 'Single Writer': Assign one writer per entity and route every other access through its API or events."
 }
 related_guides: "boundaries-mirroring-cost"
 related_guides: "data-ownership-cross-join-cost"

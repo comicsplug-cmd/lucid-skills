@@ -1,35 +1,53 @@
 id: "evolution-reversibility"
 principle_id: "reversibility"
 title: "Classify decisions by reversibility and spend the analysis on the irreversible."
-when: "When working on evolution and the rule 'Reversibility' applies. Reversibility decides how much analysis a choice deserves."
-when_not: "The scope of 'Reversibility' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Team spends 2 months debating internal cache serialization format (one-day reversible change) but approves permanent public API shape in one 30-minute meeting."
+when_not: "Irreversible or expensive-to-reverse choices (public API contract promises, data schema destruction, physical datacenter region commitment, regulatory data residency, vendor lock-in) demand deep analysis, ADR, and broad review. Classify choices Type 1 (hard to reverse -> slow, thorough review) vs Type 2 (easy to reverse -> fast reversible experiment)."
+prerequisites: "Case facts: measured load, ownership map, schema/contract versions, and failure assumptions for the system under review"
+prerequisites: "Access to affected repositories, service configs, ADR folder, or monitoring dashboards"
 steps {
-  instruction: "Classify decisions by reversibility and spend the analysis on the irreversible ones."
+  instruction: "Estimate reversal cost before deliberation: engineer days to undo, customer migration impact, data loss risk, contract breach exposure, time to switch back."
   condition: "always"
-  expected: "Observable result after completing 'Classify decisions by reversibility and spend the analysis on the irreversible ones'"
+  expected: "Decision ticket lists numeric or tiered reversal cost estimate (Low <2 days, Medium 1–4 weeks, High >3 months or customer-visible break)."
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: an irreversible choice deserves the deep analysis it gets."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an irreversible choice deserves the deep analysis it gets'"
+  instruction: "For Low reversal cost choices, set timebox (hours to 2 days), run small experiment or prototype, and decide with lightweight record."
+  condition: "when reversal cost tier is Low"
+  expected: "Decision made within timebox and reversible behind config/experiment flag."
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+  instruction: "For High reversal cost choices, write ADR with alternatives, threat/failure analysis, migration/exit strategy, and require domain owners + security/data stakeholders review."
+  condition: "when reversal cost tier is High"
+  expected: "Signed-off ADR names exit/migration strategy or explicit reason exit is impossible."
 }
-pitfalls: "A library can be swapped after a mistake."
-pitfalls: "A public contract or data model cannot."
-pitfalls: "Analysing a reversible one to death is the defect."
+steps {
+  instruction: "Re-evaluate Type classification periodically as system grows — a once-reversible internal API becomes hard to reverse once external developers build on it."
+  condition: "before exposing internal boundary externally"
+  expected: "Interface stability review triggered before publishing internal API outside team."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Reversibility classification matrix"
+  language: "text"
+  body: "Before: one heavyweight review process (full ADR + 3 approvals) applied to every decision regardless of reversal cost — cache key naming takes 2 weeks while public payout webhook schema gets rubber-stamped in 20 minutes.\nAfter: tiered process keyed to reversal cost:\n- Decision A (Internal cache key serialization format, one service): reversal cost LOW (~1 engineer-day to flush cache and deploy new serializer) -> 2-hour prototype benchmark + 1-page note behind config key `cache_serializer` with instant rollback.\n- Decision B (Public partner payout webhook payload and delivery guarantee): reversal cost HIGH (>3 months partner migration; contract liability on payout idempotency) -> ADR + partner sandbox pilot + frozen `/v1` versioning policy + security/compliance review before GA.\n- Decision C (EU customer personal data in US-only database region): reversal cost SEVERE (GDPR transfer violation; relocation across hundreds of TB) -> legal/DPO sign-off mandatory BEFORE any customer data is written; region is not a casual runtime config flag.\nnote: Same engineering team, three review depths matched to measured reversal cost instead of uniform ceremony."
+}
+fallbacks {
+  condition: "Team genuinely unsure whether decision is reversible"
+  strategy: "Classify as Medium/High until reversal path is proven by a concrete tested rollback or export script — uncertainty about reversibility itself is risk."
+}
+pitfalls: "Labeling everything Type 2 'move fast break things' including irreversible data deletion and public API commitments."
+pitfalls: "Labeling every choice Type 1 for personal job safety so engineers need VP sign-off to choose library name."
+pitfalls: "Confusing reversible prototype with irreversible data collection — collecting wrong data under wrong consent cannot be undone easily."
+pitfalls: "Over-correction: building complex multi-vendor abstraction layers for every SaaS tool 'for reversibility' at huge upfront complexity cost."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that reversibility decides how much analysis a choice deserves."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "reversibility field in ADR"
+  pass_condition: "Every ADR records explicit reversal cost tier (Low/Medium/High) and exit/migration strategy or N/A justification"
+  limit: "Self-reported tier can be optimistic; reviewer validates against rollback path."
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: analysing a reversible one to death does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "exit drill for vendor lock-in"
+  pass_condition: "Data export + restore into alternative format tested for High-cost vendor decisions"
+  limit: "Export schema compatibility must be checked, not just raw CSV download."
 }
 sources: "fowler-parallel-change"
 sources: "fowler-strangler-fig"
