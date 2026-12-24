@@ -1,0 +1,35 @@
+id: "sampling-sampling-distribution-of-the-mean"
+principle_id: "sampling-distribution-of-the-mean"
+title: "Judge estimates by the sampling distribution of their statistic, with its."
+when: "When working on sampling and the rule 'Sampling Distribution of the Mean' applies. Repeated samples form a sampling distribution of the mean around the population value."
+when_not: "The scope of 'Sampling Distribution of the Mean' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Judge estimates by the sampling distribution of their statistic, with its standard error attached."
+  condition: "always"
+  expected: "Observable result after completing 'Judge estimates by the sampling distribution of their statistic, with its standard error attached'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: the normal approximation may be skipped when the sample is small and the population is far from normal."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: the normal approximation may be skipped when the sample is small and the population is far from normal'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The Central Limit Theorem governs that distribution as samples grow."
+pitfalls: "Standard error is its standard deviation, the yardstick of estimation."
+pitfalls: "Trusting the CLT where it does not yet hold is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that repeated samples form a sampling distribution of the mean around the population value."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: trusting the CLT where it does not yet hold does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-sampling-distributions"
+sources: "sdw-pseudoreplication"

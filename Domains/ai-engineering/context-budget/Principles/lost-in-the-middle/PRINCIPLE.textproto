@@ -3,7 +3,25 @@ name: "Lost in the Middle"
 law: "Relevant facts in the middle of a long context are used less reliably than at the edges."
 why: "Performance peaks at the beginning or end of input and degrades when models must access middle information, even for long-context models."
 how: "Place critical instructions and decisive evidence at the start or end, never buried in the middle."
-deliberate_break: "Key evidence may be buried among filler. Placing decisive facts mid-context by accident is the defect."
-standards: "anthropic-prompt-caching"
-practitioner_notes: "anthropic-context-engineering"
-practitioner_notes: "lost-in-the-middle"
+scope: "Situations in Context Budget that involve lost in the middle."
+break_allowed: true
+deliberate_break {
+  condition: "Key evidence may be buried among filler. Placing decisive facts mid-context by accident is the defect."
+  justification: "In the stated situation the trade-off for 'Lost in the Middle' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-context-engineering"
+  relevance: "Source supports principle 'Lost in the Middle' (lost-in-the-middle) of Context Budget: Relevant facts in the middle of a long context are used less reliably than at the edges."
+}
+evidence {
+  source_id: "anthropic-prompt-caching"
+  relevance: "Source supports principle 'Lost in the Middle' (lost-in-the-middle) of Context Budget: Relevant facts in the middle of a long context are used less reliably than at the edges."
+}
+evidence {
+  source_id: "lost-in-the-middle"
+  relevance: "Source supports principle 'Lost in the Middle' (lost-in-the-middle) of Context Budget: Relevant facts in the middle of a long context are used less reliably than at the edges."
+}
+related_guides: "context-budget-context-scope"
+related_guides: "context-budget-prefix-reuse"
+related_guides: "context-budget-retrieval-budget"

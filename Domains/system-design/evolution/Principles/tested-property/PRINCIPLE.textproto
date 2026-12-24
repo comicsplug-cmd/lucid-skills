@@ -3,8 +3,29 @@ name: "Tested Property"
 law: "An architectural property nobody tests is a wish."
 why: "Dependency direction or a latency budget stated in a document decays on the first deadline."
 how: "Write a fitness function that fails the build when the property is violated."
-deliberate_break: "A property with no test may be accepted as a wish. An architectural property never tested is the defect."
-practitioner_notes: "fowler-parallel-change"
-practitioner_notes: "fowler-strangler-fig"
-practitioner_notes: "fowler-technical-debt"
-practitioner_notes: "thoughtworks-fitness"
+scope: "Situations in Evolution that involve tested property."
+break_allowed: true
+deliberate_break {
+  condition: "A property with no test may be accepted as a wish. An architectural property never tested is the defect."
+  justification: "In the stated situation the trade-off for 'Tested Property' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-parallel-change"
+  relevance: "Source supports principle 'Tested Property' (tested-property) of Evolution: An architectural property nobody tests is a wish."
+}
+evidence {
+  source_id: "fowler-strangler-fig"
+  relevance: "Source supports principle 'Tested Property' (tested-property) of Evolution: An architectural property nobody tests is a wish."
+}
+evidence {
+  source_id: "fowler-technical-debt"
+  relevance: "Source supports principle 'Tested Property' (tested-property) of Evolution: An architectural property nobody tests is a wish."
+}
+evidence {
+  source_id: "thoughtworks-fitness"
+  relevance: "Source supports principle 'Tested Property' (tested-property) of Evolution: An architectural property nobody tests is a wish."
+}
+related_guides: "evolution-cutover-plan"
+related_guides: "evolution-independent-rollback"
+related_guides: "evolution-reversibility"

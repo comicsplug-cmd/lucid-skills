@@ -1,0 +1,33 @@
+id: "channels-measure-retention-first"
+principle_id: "retention-loop"
+title: "Measure retention before more reach."
+when: "A team raises ad spend while customers leave."
+when_not: "The scope of 'Retention Loop' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the return rate."
+  condition: "always"
+  expected: "Observable result after completing 'Measure the return rate'"
+}
+steps {
+  instruction: "Find the cause of the loss."
+  condition: "always"
+  expected: "Observable result after completing 'Find the cause of the loss'"
+}
+steps {
+  instruction: "Fix the loop before more spend."
+  condition: "always"
+  expected: "Observable result after completing 'Fix the loop before more spend'"
+}
+pitfalls: "Spend rises and retention falls."
+pitfalls: "No one owns the retention number."
+verify {
+  method: "observation"
+  pass_condition: "Each channel reports retention."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Retention is measured before more spend."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mkt-stp"

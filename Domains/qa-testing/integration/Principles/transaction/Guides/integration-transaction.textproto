@@ -1,0 +1,33 @@
+id: "integration-transaction"
+principle_id: "transaction"
+title: "Test the boundary explicitly against a real collaborator."
+when: "When working on integration and the rule 'Transaction' applies. Transaction boundaries are where unit tests cannot reach."
+when_not: "The scope of 'Transaction' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Test the boundary explicitly against a real collaborator."
+  condition: "always"
+  expected: "Observable result after completing 'Test the boundary explicitly against a real collaborator'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a boundary violation may stay hidden at the unit level."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a boundary violation may stay hidden at the unit level'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A constraint violation or a rollback is a property of the database, not of the code calling it."
+pitfalls: "Not testing against a real database is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that transaction boundaries are where unit tests cannot reach."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: not testing against a real database does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "integration-testing"

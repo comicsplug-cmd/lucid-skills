@@ -1,0 +1,35 @@
+id: "context-budget-lost-in-the-middle"
+principle_id: "lost-in-the-middle"
+title: "Place critical instructions and decisive evidence at the start or end, never."
+when: "When working on context budget and the rule 'Lost in the Middle' applies. Relevant facts in the middle of a long context are used less reliably than at the edges."
+when_not: "The scope of 'Lost in the Middle' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Place critical instructions and decisive evidence at the start or end, never buried in the middle."
+  condition: "always"
+  expected: "Observable result after completing 'Place critical instructions and decisive evidence at the start or end, never buried in the middle'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: key evidence may be buried among filler."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: key evidence may be buried among filler'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Performance peaks at the beginning or end of input and degrades when models must access middle information, even for long-context models."
+pitfalls: "Placing decisive facts mid-context by accident is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that relevant facts in the middle of a long context are used less reliably than at the edges."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: placing decisive facts mid-context by accident does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-context-engineering"
+sources: "anthropic-prompt-caching"
+sources: "lost-in-the-middle"

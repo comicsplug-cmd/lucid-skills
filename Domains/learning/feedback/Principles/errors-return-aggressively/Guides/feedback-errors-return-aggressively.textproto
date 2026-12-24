@@ -1,0 +1,35 @@
+id: "feedback-errors-return-aggressively"
+principle_id: "errors-return-aggressively"
+title: "Route every error back into frequent review until it is answered correctly unaided."
+when: "When working on feedback and the rule 'Errors Return Aggressively' applies. Incorrectly answered items return for more aggressive review and repetition."
+when_not: "The scope of 'Errors Return Aggressively' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Route every error back into frequent review until it is answered correctly unaided."
+  condition: "always"
+  expected: "Observable result after completing 'Route every error back into frequent review until it is answered correctly unaided'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a card answered correctly twice in a row may be allowed to jump a box."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a card answered correctly twice in a row may be allowed to jump a box'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Wrong cards return to the first box for more aggressive review."
+pitfalls: "Correct cards advance and appear less."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that incorrectly answered items return for more aggressive review and repetition."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ls-six-strategies-posters"
+sources: "wikipedia-spaced-repetition"
+sources: "wikipedia-testing-effect"

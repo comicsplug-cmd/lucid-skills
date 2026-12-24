@@ -1,0 +1,45 @@
+id: "complexity-growth-rate"
+principle_id: "growth-rate"
+title: "State the growth class."
+when: "When working on complexity and the rule 'Growth Rate' applies. Cost is described by its growth rate, not by its runtime on one machine."
+when_not: "The scope of 'Growth Rate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "State the growth class."
+  condition: "always"
+  expected: "Observable result after completing 'State the growth class'"
+}
+steps {
+  instruction: "Constant, logarithmic, linear, quadratic."
+  condition: "always"
+  expected: "Observable result after completing 'Constant, logarithmic, linear, quadratic'"
+}
+steps {
+  instruction: "Before tuning constants."
+  condition: "always"
+  expected: "Observable result after completing 'Before tuning constants'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a fixed-size input with a proven ceiling may ignore asymptotics."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a fixed-size input with a proven ceiling may ignore asymptotics'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Big-O bounds growth."
+pitfalls: "Today's input size makes every algorithm look acceptable, while the growth class survives tomorrow's data."
+pitfalls: "Claiming a growth class for unbounded input from one benchmark is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that cost is described by its growth rate, not by its runtime on one machine."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: claiming a growth class for unbounded input from one benchmark does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-amdahl"
+sources: "wikipedia-big-o"

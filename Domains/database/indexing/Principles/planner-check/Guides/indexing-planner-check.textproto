@@ -1,0 +1,35 @@
+id: "indexing-planner-check"
+principle_id: "planner-check"
+title: "Run EXPLAIN on each new query and read the plan against real data volume."
+when: "When working on indexing and the rule 'Planner Check' applies. Every shipped query has had its plan read at least once."
+when_not: "The scope of 'Planner Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Run EXPLAIN on each new query and read the plan against real data volume."
+  condition: "always"
+  expected: "Observable result after completing 'Run EXPLAIN on each new query and read the plan against real data volume'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an obviously indexed tiny lookup may skip EXPLAIN."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an obviously indexed tiny lookup may skip EXPLAIN'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The planner, not the SQL text, decides the work, and a query that looks indexed can still scan."
+pitfalls: "Shipping a query whose plan was never read is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that every shipped query has had its plan read at least once."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: shipping a query whose plan was never read does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-explain"
+sources: "pg-expression-indexes"
+sources: "pg-index-only"

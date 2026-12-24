@@ -1,0 +1,33 @@
+id: "document-purpose-state-the-why"
+principle_id: "why-not-how"
+title: "State the reason behind the code."
+when: "A README or guide describes only what the code does."
+when_not: "The scope of 'Why Not How' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the problem that the code solves."
+  condition: "always"
+  expected: "Observable result after completing 'Write the problem that the code solves'"
+}
+steps {
+  instruction: "Write the reason for the design choice."
+  condition: "always"
+  expected: "Observable result after completing 'Write the reason for the design choice'"
+}
+steps {
+  instruction: "Keep the code detail in the code."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the code detail in the code'"
+}
+pitfalls: "The README lists functions with no reason."
+pitfalls: "The reason lives only in a chat message."
+verify {
+  method: "observation"
+  pass_condition: "The document states the problem and the reason."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A new reader can tell why the code exists."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "writethedocs-guide-5"

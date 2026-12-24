@@ -1,0 +1,39 @@
+id: "plate-pull-a-test-proof"
+principle_id: "test-proof"
+title: "Pull a test proof before the edition"
+when: "The edition has a fault that a proof would show."
+when_not: "The scope of 'Test Proof' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pull one proof"
+  condition: "always"
+  expected: "Observable result after completing 'Pull one proof'"
+}
+steps {
+  instruction: "Check line and tone"
+  condition: "always"
+  expected: "Observable result after completing 'Check line and tone'"
+}
+steps {
+  instruction: "Correct the plate"
+  condition: "always"
+  expected: "Observable result after completing 'Correct the plate'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Test Proof code artifact 1"
+  language: "rust"
+  body: "pub fn proof_ok(line: bool, tone: bool) -> bool { line && tone }"
+}
+pitfalls: "The edition shows a scratch on every print"
+pitfalls: "The tone is too light"
+verify {
+  method: "observation"
+  pass_condition: "A proof is checked before the run"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The plate is corrected before the edition"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-printmaking"

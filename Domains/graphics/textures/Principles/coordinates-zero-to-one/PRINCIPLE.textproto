@@ -3,6 +3,21 @@ name: "Coordinates Zero to One"
 law: "Texture coordinates range from (0,0) to (1,1)."
 why: "Coordinates outside that range are the wrapping cases. Inside it, every texel lookup is interpolation between declared endpoints."
 how: "Author UVs inside (0,0) to (1,1) unless wrapping is the intended effect."
-deliberate_break: "Procedural or tiling UVs beyond 0. 1 are legitimate when wrapping is intended. Accidental out-of-range UVs are the defect."
-practitioner_notes: "learnopengl-textures"
-practitioner_notes: "wikipedia-gamma-correction"
+scope: "Situations in Textures that involve coordinates zero to one."
+break_allowed: true
+deliberate_break {
+  condition: "Procedural or tiling UVs beyond 0. 1 are legitimate when wrapping is intended. Accidental out-of-range UVs are the defect."
+  justification: "In the stated situation the trade-off for 'Coordinates Zero to One' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "learnopengl-textures"
+  relevance: "Source supports principle 'Coordinates Zero to One' (coordinates-zero-to-one) of Textures: Texture coordinates range from (0,0) to (1,1)."
+}
+evidence {
+  source_id: "wikipedia-gamma-correction"
+  relevance: "Source supports principle 'Coordinates Zero to One' (coordinates-zero-to-one) of Textures: Texture coordinates range from (0,0) to (1,1)."
+}
+related_guides: "textures-linear-workflow"
+related_guides: "textures-sampling-told"
+related_guides: "textures-wrapping-repeats"

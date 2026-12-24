@@ -3,9 +3,33 @@ name: "Eval-Decided Choice"
 law: "Model choice is decided by evals on the application's own tasks."
 why: "Providers advise establishing criteria and picking a model for the use case. Public preference data cannot predict performance on your data."
 how: "Run the application eval set across candidate models and choose on quality, latency, and cost together."
-deliberate_break: "A model may be chosen by reputation. Picking without task evals is the defect."
-standards: "anthropic-model-deprecations"
-standards: "anthropic-models-overview"
-standards: "openai-prompt-engineering"
-practitioner_notes: "chatbot-arena"
-practitioner_notes: "lost-in-the-middle"
+scope: "Situations in Model Selection that involve eval-decided choice."
+break_allowed: true
+deliberate_break {
+  condition: "A model may be chosen by reputation. Picking without task evals is the defect."
+  justification: "In the stated situation the trade-off for 'Eval-Decided Choice' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-model-deprecations"
+  relevance: "Source supports principle 'Eval-Decided Choice' (eval-decided-choice) of Model Selection: Model choice is decided by evals on the application's own tasks."
+}
+evidence {
+  source_id: "anthropic-models-overview"
+  relevance: "Source supports principle 'Eval-Decided Choice' (eval-decided-choice) of Model Selection: Model choice is decided by evals on the application's own tasks."
+}
+evidence {
+  source_id: "chatbot-arena"
+  relevance: "Source supports principle 'Eval-Decided Choice' (eval-decided-choice) of Model Selection: Model choice is decided by evals on the application's own tasks."
+}
+evidence {
+  source_id: "lost-in-the-middle"
+  relevance: "Source supports principle 'Eval-Decided Choice' (eval-decided-choice) of Model Selection: Model choice is decided by evals on the application's own tasks."
+}
+evidence {
+  source_id: "openai-prompt-engineering"
+  relevance: "Source supports principle 'Eval-Decided Choice' (eval-decided-choice) of Model Selection: Model choice is decided by evals on the application's own tasks."
+}
+related_guides: "context-budget-context-scope"
+related_guides: "context-budget-lost-in-the-middle"
+related_guides: "context-budget-prefix-reuse"

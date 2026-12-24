@@ -1,0 +1,35 @@
+id: "dependency-risk-static-check"
+principle_id: "static-check"
+title: "Treat scanning as one input to triage and keep advisory monitoring after release."
+when: "When working on dependency risk and the rule 'Static Check' applies. A scanner reports what it knows. It cannot prove absence."
+when_not: "The scope of 'Static Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Treat scanning as one input to triage and keep advisory monitoring after release."
+  condition: "always"
+  expected: "Observable result after completing 'Treat scanning as one input to triage and keep advisory monitoring after release'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a clean scan may support a release."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a clean scan may support a release'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "New advisories and unreachable rules arrive after the scan, so a green result is a snapshot, not a verdict."
+pitfalls: "A scan treated as proof there are no vulnerabilities is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a scanner reports what it knows. It cannot prove absence."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a scan treated as proof there are no vulnerabilities does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "github-advisories"
+sources: "npm-scripts"
+sources: "owasp-dependency-management"

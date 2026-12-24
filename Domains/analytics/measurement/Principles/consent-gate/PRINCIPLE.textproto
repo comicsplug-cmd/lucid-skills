@@ -3,5 +3,17 @@ name: "Consent Gate"
 law: "Collect data only after the user consents."
 why: "Data collected before consent has no lawful basis and no version record."
 how: "Ask for consent before the event fires. Store the consent version with the event."
-deliberate_break: "Collect only data that the law does not cover and the user expects. State the rule."
-practitioner_notes: "web-analytics-ab"
+scope: "Situations in Measurement that involve consent gate."
+break_allowed: true
+deliberate_break {
+  condition: "Collect only data that the law does not cover and the user expects. State the rule."
+  justification: "In the stated situation the trade-off for 'Consent Gate' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "web-analytics-ab"
+  relevance: "Source supports principle 'Consent Gate' (consent-gate) of Measurement: Collect data only after the user consents."
+}
+related_guides: "attribution-state-the-window"
+related_guides: "experimentation-change-one-variable"
+related_guides: "experimentation-fix-the-stop-rule"

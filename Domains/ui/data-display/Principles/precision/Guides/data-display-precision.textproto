@@ -1,0 +1,35 @@
+id: "data-display-precision"
+principle_id: "precision"
+title: "Put the exact value beside the chart when the chart is the only access to the data."
+when: "When working on data display and the rule 'Precision' applies. A shape read instantly is rarely read exactly."
+when_not: "The scope of 'Precision' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put the exact value beside the chart when the chart is the only access to the data."
+  condition: "always"
+  expected: "Observable result after completing 'Put the exact value beside the chart when the chart is the only access to the data'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a chart meant to show a rough pattern may trade precision for speed."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a chart meant to show a rough pattern may trade precision for speed'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Area and angle give a quick impression but no reader can recover the number from them."
+pitfalls: "Exact values read off an imprecise encoding are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a shape read instantly is rarely read exactly."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: exact values read off an imprecise encoding does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-empty-states"
+sources: "wikipedia-graphical-perception"
+sources: "wikipedia-misleading-graph"

@@ -3,6 +3,21 @@ name: "Chance Under a Model"
 law: "A probability is computed under an assumed model of chance, stated before the data."
 why: "The p-value is a probability under the assumption of no effect. Unstated models smuggle their assumptions into every conclusion drawn from them."
 how: "State the chance model. Null hypothesis, sampling scheme. Before reading any probability off it."
-deliberate_break: "Model-free language is allowed when reporting observed frequencies, not probabilities. A probability claim must name the model it is computed under. Presenting a model-bound number as an observed fact is the defect."
-standards: "ose-probability"
-practitioner_notes: "sdw-p-value"
+scope: "Situations in Probability that involve chance under a model."
+break_allowed: true
+deliberate_break {
+  condition: "Model-free language is allowed when reporting observed frequencies, not probabilities. A probability claim must name the model it is computed under. Presenting a model-bound number as an observed fact is the defect."
+  justification: "In the stated situation the trade-off for 'Chance Under a Model' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ose-probability"
+  relevance: "Source supports principle 'Chance Under a Model' (chance-under-a-model) of Probability: A probability is computed under an assumed model of chance, stated before the data."
+}
+evidence {
+  source_id: "sdw-p-value"
+  relevance: "Source supports principle 'Chance Under a Model' (chance-under-a-model) of Probability: A probability is computed under an assumed model of chance, stated before the data."
+}
+related_guides: "inference-not-the-chance-of-the-claim"
+related_guides: "inference-p-value-as-defined"
+related_guides: "inference-report-estimate-with-margin"

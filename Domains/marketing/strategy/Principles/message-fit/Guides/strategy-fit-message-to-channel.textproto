@@ -1,0 +1,33 @@
+id: "strategy-fit-message-to-channel"
+principle_id: "message-fit"
+title: "Fit the message to the channel and moment."
+when: "An email message is copied to a search ad."
+when_not: "The scope of 'Message Fit' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the channel and the moment."
+  condition: "always"
+  expected: "Observable result after completing 'Name the channel and the moment'"
+}
+steps {
+  instruction: "Write the message for that moment."
+  condition: "always"
+  expected: "Observable result after completing 'Write the message for that moment'"
+}
+steps {
+  instruction: "Cut what does not fit."
+  condition: "always"
+  expected: "Observable result after completing 'Cut what does not fit'"
+}
+pitfalls: "A long email subject becomes a short ad."
+pitfalls: "The message ignores the moment."
+verify {
+  method: "observation"
+  pass_condition: "Each message names its channel."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each message matches the moment."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mkt-segment"

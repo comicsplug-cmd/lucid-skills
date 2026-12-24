@@ -1,0 +1,33 @@
+id: "experimentation-size-the-sample"
+principle_id: "sample-first"
+title: "Size the sample before the test."
+when: "A team starts a test with no sample size."
+when_not: "The scope of 'Sample First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the base rate."
+  condition: "always"
+  expected: "Observable result after completing 'Measure the base rate'"
+}
+steps {
+  instruction: "Compute the sample size for the effect."
+  condition: "always"
+  expected: "Observable result after completing 'Compute the sample size for the effect'"
+}
+steps {
+  instruction: "Fix the sample before the test."
+  condition: "always"
+  expected: "Observable result after completing 'Fix the sample before the test'"
+}
+pitfalls: "The test stops at ten clicks."
+pitfalls: "The effect size is smaller than the noise."
+verify {
+  method: "observation"
+  pass_condition: "The test states the sample size."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The test ends at the stated size."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "web-analytics-segment"

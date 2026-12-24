@@ -1,0 +1,39 @@
+id: "mass-check-every-side"
+principle_id: "view-all-sides"
+title: "Turn the work and check each side"
+when: "The sculpture looks thin from the side."
+when_not: "The scope of 'View All Sides' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Turn the work"
+  condition: "always"
+  expected: "Observable result after completing 'Turn the work'"
+}
+steps {
+  instruction: "Check each side"
+  condition: "always"
+  expected: "Observable result after completing 'Check each side'"
+}
+steps {
+  instruction: "Fix the weak side"
+  condition: "always"
+  expected: "Observable result after completing 'Fix the weak side'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "View All Sides code artifact 1"
+  language: "rust"
+  body: "pub fn sides_checked(n: u32) -> bool { n >= 4 }"
+}
+pitfalls: "The back is flat and empty"
+pitfalls: "The side view collapses"
+verify {
+  method: "observation"
+  pass_condition: "Each side is checked"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The weak side is fixed"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-sculpture"

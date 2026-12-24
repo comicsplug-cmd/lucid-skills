@@ -1,0 +1,35 @@
+id: "filtering-inherited-ordering"
+principle_id: "inherited-ordering"
+title: "Make the default sort total by adding a unique tiebreaker."
+when: "When working on filtering and the rule 'Inherited Ordering' applies. Pagination inherits the filter's ordering."
+when_not: "The scope of 'Inherited Ordering' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Make the default sort total by adding a unique tiebreaker."
+  condition: "always"
+  expected: "Observable result after completing 'Make the default sort total by adding a unique tiebreaker'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a collection documented as unordered may skip the tiebreaker."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a collection documented as unordered may skip the tiebreaker'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A sort with ties gives the cursor no unique place to resume, so the pages disagree."
+pitfalls: "Paginating a sort with ties is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that pagination inherits the filter's ordering."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: paginating a sort with ties does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "owasp-sqli"
+sources: "pg-explain"
+sources: "stripe-pagination"

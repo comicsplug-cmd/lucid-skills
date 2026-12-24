@@ -3,7 +3,25 @@ name: "Stated Lag"
 law: "A copy without a stated lag is a second source of truth."
 why: "Consumers cannot tell whether they are reading current data or an old projection, so every disagreement becomes an argument."
 how: "Publish the staleness bound beside every replica and projection."
-deliberate_break: "A synchronous copy has no lag to state. A copy presented as current with no stated lag is the defect."
-practitioner_notes: "fowler-cqrs"
-practitioner_notes: "fowler-event-sourcing"
-practitioner_notes: "fowler-reporting-database"
+scope: "Situations in Data Ownership that involve stated lag."
+break_allowed: true
+deliberate_break {
+  condition: "A synchronous copy has no lag to state. A copy presented as current with no stated lag is the defect."
+  justification: "In the stated situation the trade-off for 'Stated Lag' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-cqrs"
+  relevance: "Source supports principle 'Stated Lag' (stated-lag) of Data Ownership: A copy without a stated lag is a second source of truth."
+}
+evidence {
+  source_id: "fowler-event-sourcing"
+  relevance: "Source supports principle 'Stated Lag' (stated-lag) of Data Ownership: A copy without a stated lag is a second source of truth."
+}
+evidence {
+  source_id: "fowler-reporting-database"
+  relevance: "Source supports principle 'Stated Lag' (stated-lag) of Data Ownership: A copy without a stated lag is a second source of truth."
+}
+related_guides: "boundaries-mirroring-cost"
+related_guides: "data-ownership-cross-join-cost"
+related_guides: "data-ownership-derived-total"

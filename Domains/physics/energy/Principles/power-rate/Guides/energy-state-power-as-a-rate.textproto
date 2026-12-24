@@ -1,0 +1,39 @@
+id: "energy-state-power-as-a-rate"
+principle_id: "power-rate"
+title: "State power as energy for each unit of time"
+when: "A battery capacity is compared with a motor power as if they were equal."
+when_not: "The scope of 'Power Rate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the energy"
+  condition: "always"
+  expected: "Observable result after completing 'Write the energy'"
+}
+steps {
+  instruction: "Write the time"
+  condition: "always"
+  expected: "Observable result after completing 'Write the time'"
+}
+steps {
+  instruction: "Divide for the power"
+  condition: "always"
+  expected: "Observable result after completing 'Divide for the power'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Power Rate code artifact 1"
+  language: "rust"
+  body: "pub fn power(joules: f32, seconds: f32) -> f32 { joules / seconds }"
+}
+pitfalls: "The battery size is compared with the motor watts"
+pitfalls: "The time factor is missing"
+verify {
+  method: "observation"
+  pass_condition: "Power has energy and time"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The unit is watt"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-physics"

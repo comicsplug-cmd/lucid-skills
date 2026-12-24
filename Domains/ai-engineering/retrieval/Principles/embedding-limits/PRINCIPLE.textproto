@@ -3,7 +3,25 @@ name: "Embedding Limits"
 law: "Dense retrieval runs alongside lexical search because embeddings miss exact identifiers."
 why: "Embeddings capture semantic relations but miss exact matches. BM25 finds precise terms, and combining them reduces failed retrieval."
 how: "Use hybrid dense and BM25 retrieval, boost exact identifier matches, and evaluate recall on real queries."
-deliberate_break: "Dense vectors may be the only search. Missing exact identifiers in lexical search is the defect."
-practitioner_notes: "anthropic-contextual-retrieval"
-practitioner_notes: "pinecone-rerankers"
-practitioner_notes: "rag-survey"
+scope: "Situations in Retrieval that involve embedding limits."
+break_allowed: true
+deliberate_break {
+  condition: "Dense vectors may be the only search. Missing exact identifiers in lexical search is the defect."
+  justification: "In the stated situation the trade-off for 'Embedding Limits' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-contextual-retrieval"
+  relevance: "Source supports principle 'Embedding Limits' (embedding-limits) of Retrieval: Dense retrieval runs alongside lexical search because embeddings miss exact identifiers."
+}
+evidence {
+  source_id: "pinecone-rerankers"
+  relevance: "Source supports principle 'Embedding Limits' (embedding-limits) of Retrieval: Dense retrieval runs alongside lexical search because embeddings miss exact identifiers."
+}
+evidence {
+  source_id: "rag-survey"
+  relevance: "Source supports principle 'Embedding Limits' (embedding-limits) of Retrieval: Dense retrieval runs alongside lexical search because embeddings miss exact identifiers."
+}
+related_guides: "retrieval-index-freshness"
+related_guides: "retrieval-passage-granularity"
+related_guides: "retrieval-recall-first"

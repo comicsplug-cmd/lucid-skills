@@ -1,0 +1,38 @@
+id: "retrieval-practice-practice-bringing-to-mind"
+principle_id: "practice-bringing-to-mind"
+title: "Hide the answer until the recall attempt is complete."
+when: "When working on retrieval practice and the rule 'Practice Bringing to Mind' applies. Retrieval practice is practising bringing information to mind, not recognising it on the page."
+when_not: "The scope of 'Practice Bringing to Mind' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Hide the answer until the recall attempt is complete."
+  condition: "always"
+  expected: "Observable result after completing 'Hide the answer until the recall attempt is complete'"
+}
+steps {
+  instruction: "Recognition is not retrieval."
+  condition: "always"
+  expected: "Observable result after completing 'Recognition is not retrieval'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: recognition is the right task when the goal is recognition (identifying a face, picking a known formula from a list)."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: recognition is the right task when the goal is recognition (identifying a face, picking a known formula from a list)'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Practice bringing information to mind: recognition when the answer is visible is a different, weaker act than recall when it is not."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that retrieval practice is practising bringing information to mind, not recognising it on the page."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ls-six-strategies-posters"
+sources: "wikipedia-testing-effect"

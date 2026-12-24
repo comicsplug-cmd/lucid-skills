@@ -3,5 +3,17 @@ name: "Last-Touch Bias"
 law: "Last-touch attribution credits only the final touchpoint."
 why: "A channel that starts the journey gets no credit under last-touch."
 how: "Name the model. Show the same journey under two models before you cut a channel."
-deliberate_break: "Use last-touch only when the final click is the action that the case controls. State that rule."
-practitioner_notes: "web-analytics-segment"
+scope: "Situations in Attribution that involve last-touch bias."
+break_allowed: true
+deliberate_break {
+  condition: "Use last-touch only when the final click is the action that the case controls. State that rule."
+  justification: "In the stated situation the trade-off for 'Last-Touch Bias' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "web-analytics-segment"
+  relevance: "Source supports principle 'Last-Touch Bias' (last-touch-bias) of Attribution: Last-touch attribution credits only the final touchpoint."
+}
+related_guides: "attribution-ingest-offline-events"
+related_guides: "experimentation-size-the-sample"
+related_guides: "measurement-split-by-segment"

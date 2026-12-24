@@ -1,0 +1,33 @@
+id: "inclusive-design-show-focus"
+principle_id: "focus-visible"
+title: "Show a visible focus indicator."
+when: "A keyboard user tabs through the page."
+when_not: "The scope of 'Focus Visible' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Tab through each control."
+  condition: "always"
+  expected: "Observable result after completing 'Tab through each control'"
+}
+steps {
+  instruction: "Check that each control shows focus."
+  condition: "always"
+  expected: "Observable result after completing 'Check that each control shows focus'"
+}
+steps {
+  instruction: "Replace the default outline with a stronger indicator."
+  condition: "always"
+  expected: "Observable result after completing 'Replace the default outline with a stronger indicator'"
+}
+pitfalls: "The stylesheet sets outline none with no replacement."
+pitfalls: "The focus ring has low contrast."
+verify {
+  method: "observation"
+  pass_condition: "Each control shows a visible focus ring."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The ring is visible against the background."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wcag-focus-visible"

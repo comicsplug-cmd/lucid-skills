@@ -3,6 +3,21 @@ name: "Declared Schema"
 law: "A dataset crossing a pipeline boundary carries a declared schema at that boundary."
 why: "An undeclared schema is discovered by its consumers breaking. A declared one breaks at the boundary, in the open."
 how: "Declare columns and types where data crosses into your pipeline. Undeclared columns do not exist downstream."
-deliberate_break: "A schema-less landing zone may accept raw JSON before a declared staging model. Letting downstream models read the undeclared landing table is the defect."
-standards: "dbt-data-tests"
-standards: "dbt-sources"
+scope: "Situations in Data Contracts that involve declared schema."
+break_allowed: true
+deliberate_break {
+  condition: "A schema-less landing zone may accept raw JSON before a declared staging model. Letting downstream models read the undeclared landing table is the defect."
+  justification: "In the stated situation the trade-off for 'Declared Schema' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "dbt-data-tests"
+  relevance: "Source supports principle 'Declared Schema' (declared-schema) of Data Contracts: A dataset crossing a pipeline boundary carries a declared schema at that boundary."
+}
+evidence {
+  source_id: "dbt-sources"
+  relevance: "Source supports principle 'Declared Schema' (declared-schema) of Data Contracts: A dataset crossing a pipeline boundary carries a declared schema at that boundary."
+}
+related_guides: "data-contracts-declare-and-assert-at-the-boundary"
+related_guides: "data-contracts-freshness-in-the-contract"
+related_guides: "data-quality-in-pipelines-assert-every-run"

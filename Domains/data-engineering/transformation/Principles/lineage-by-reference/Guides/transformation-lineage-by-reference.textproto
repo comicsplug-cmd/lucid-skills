@@ -1,0 +1,35 @@
+id: "transformation-lineage-by-reference"
+principle_id: "lineage-by-reference"
+title: "Refer to upstream models and sources by reference, never by copied table-name."
+when: "When working on transformation and the rule 'Lineage by Reference' applies. A model reads its inputs by referring to them, so lineage is the code itself."
+when_not: "The scope of 'Lineage by Reference' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Refer to upstream models and sources by reference, never by copied table-name strings."
+  condition: "always"
+  expected: "Observable result after completing 'Refer to upstream models and sources by reference, never by copied table-name strings'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a dynamic table name may be needed for multi-tenant sharding when a declared macro generates the reference."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a dynamic table name may be needed for multi-tenant sharding when a declared macro generates the reference'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Copied table-name strings break silently when an object moves."
+pitfalls: "References fail loudly at build time."
+pitfalls: "Copied literals are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a model reads its inputs by referring to them, so lineage is the code itself."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: copied literals does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "dbt-models"
+sources: "mode-window-functions"

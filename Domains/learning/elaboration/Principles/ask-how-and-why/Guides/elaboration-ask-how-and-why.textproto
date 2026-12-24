@@ -1,0 +1,62 @@
+id: "elaboration-ask-how-and-why"
+principle_id: "ask-how-and-why"
+title: "Elaborate each idea with how, why, a link and a worked detail."
+when: "Studying a concept that has a mechanism or a reason. Notes are a bare list of facts that will not stick. Preparing to teach or explain a topic."
+when_not: "The scope of 'Ask How and Why' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Ask how the idea works and why it is that way, then answer from the material."
+  condition: "always"
+  expected: "Observable result after completing 'Ask how the idea works and why it is that way, then answer from the material'"
+}
+steps {
+  instruction: "Add details that connect the new idea to something already known."
+  condition: "always"
+  expected: "Observable result after completing 'Add details that connect the new idea to something already known'"
+}
+steps {
+  instruction: "Write one worked detail or example that shows the mechanism in action."
+  condition: "always"
+  expected: "Observable result after completing 'Write one worked detail or example that shows the mechanism in action'"
+}
+steps {
+  instruction: "Reject an elaboration note that lacks any of the four parts: how, why, link, example."
+  condition: "always"
+  expected: "Observable result after completing 'Reject an elaboration note that lacks any of the four parts: how, why, link, example'"
+}
+steps {
+  instruction: "Skip elaboration for pure lookups. Dates and names get spaced review instead."
+  condition: "always"
+  expected: "Observable result after completing 'Skip elaboration for pure lookups. Dates and names get spaced review instead'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Ask How and Why code artifact 1"
+  language: "python"
+  body: "PARTS = (\"how\", \"why\", \"link\", \"example\")\n\ndef elaboration_note(idea: str, how: str, why: str, link: str, example: str) -> dict:\n    note = {\"idea\": idea, \"how\": how, \"why\": why, \"link\": link, \"example\": example}\n    missing = [p for p in PARTS if not note[p].strip()]\n    if missing:\n        raise ValueError(f\"{idea}: elaboration missing {missing}\")\n    return note\n\nnote = elaboration_note(\n    \"Supply and demand\",\n    \"Price moves until quantity supplied equals quantity demanded.\",\n    \"Sellers offer more at higher prices; buyers want less.\",\n    \"Like a tug-of-war settling where both pulls balance.\",\n    \"Concert tickets sell out in minutes at face price.\",\n)\nprint(\"parts present:\", [p for p in PARTS if note[p]])"
+}
+pitfalls: "Elaborating a fact that has no mechanism → wasted effort. Use spaced review instead."
+pitfalls: "Copying the textbook sentence → that is restatement, not elaboration."
+pitfalls: "Details that do not link to prior knowledge → isolated trivia."
+pitfalls: "Elaborating instead of practising retrieval → understanding without recall fades."
+verify {
+  method: "observation"
+  pass_condition: "Each note has all four parts: how, why, a link to known material, a worked example."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The how and why answers come from the source material, not from guessing."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The link names something the learner already knew before this session."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Pure facts were routed to review instead of elaboration."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ls-six-strategies-posters"
+sources: "wikipedia-elaborative-encoding"

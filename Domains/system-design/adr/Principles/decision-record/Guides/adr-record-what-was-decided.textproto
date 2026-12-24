@@ -1,0 +1,57 @@
+id: "adr-record-what-was-decided"
+principle_id: "decision-record"
+title: "Record decisions with status, rationale and dates."
+when: "A significant choice is made. A new team member asks why. An old decision needs reversing."
+when_not: "The scope of 'Decision Record' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write a dated record for every significant decision in the repository."
+  condition: "always"
+  expected: "Observable result after completing 'Write a dated record for every significant decision in the repository'"
+}
+steps {
+  instruction: "State the context, the alternatives considered and the rationale."
+  condition: "always"
+  expected: "Observable result after completing 'State the context, the alternatives considered and the rationale'"
+}
+steps {
+  instruction: "Mark the status: proposed, accepted, deprecated or superseded."
+  condition: "always"
+  expected: "Observable result after completing 'Mark the status: proposed, accepted, deprecated or superseded'"
+}
+steps {
+  instruction: "Reverse a decision with a new record that supersedes the old one."
+  condition: "always"
+  expected: "Observable result after completing 'Reverse a decision with a new record that supersedes the old one'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Decision Record code artifact 1"
+  language: "python"
+  body: "from datetime import date\n\nRECORDS = []\n\ndef record(title, context, decision, alternatives, rationale):\n    entry = {'id': len(RECORDS) + 1, 'title': title, 'status': 'proposed',\n             'date': date.today().isoformat(), 'context': context,\n             'alternatives': alternatives, 'rationale': rationale, 'decision': decision}\n    RECORDS.append(entry)\n    return entry\n\nentry = record('Use the outbox for event publishing',\n               'Commits and publishes are separate durability domains',\n               'Write the event in the same transaction as the state',\n               alternatives=['publish after commit', 'dual-write with retries'],\n               rationale='rollback cannot silently drop the event')\nprint(entry['id'], entry['status'], entry['date'])\nentry['status'] = 'accepted'\nprint('supersede instead of edit:', {'id': entry['id'], 'status': 'superseded'})"
+}
+pitfalls: "Decision made in chat only → the next team re-litigates it with worse information."
+pitfalls: "Record with no status → accepted decisions and rejected ideas look identical."
+pitfalls: "Old record edited after reversal → the reason for the change disappears."
+pitfalls: "Choice recorded without alternatives → nothing left to re-evaluate when constraints change."
+verify {
+  method: "observation"
+  pass_condition: "Every significant decision has a dated record in the repository."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Context, alternatives and rationale are all present."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Status is readable on every record."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Reversals are new records that supersede the old one."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "adr-home"
+sources: "nygard-adrs"

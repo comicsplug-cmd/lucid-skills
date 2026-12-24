@@ -1,0 +1,36 @@
+id: "evaluation-judge-calibration"
+principle_id: "judge-calibration"
+title: "Sample human labels, measure precision and recall separately, randomize option."
+when: "When working on evaluation and the rule 'Judge Calibration' applies. An LLM judge is calibrated against human labels and checked for position and verbosity bias."
+when_not: "The scope of 'Judge Calibration' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Sample human labels, measure precision and recall separately, randomize option order, and compare judges to humans."
+  condition: "always"
+  expected: "Observable result after completing 'Sample human labels, measure precision and recall separately, randomize option order, and compare judges to humans'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a judge may be trusted unseen."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a judge may be trusted unseen'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Strong judges can exceed 80 percent human agreement, but they exhibit position, verbosity, and self-enhancement biases that can invert decisions."
+pitfalls: "Not checking human agreement and bias is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an LLM judge is calibrated against human labels and checked for position and verbosity bias."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: not checking human agreement and bias does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-evals"
+sources: "hamel-husain-evals"
+sources: "llm-as-judge"
+sources: "ragas"

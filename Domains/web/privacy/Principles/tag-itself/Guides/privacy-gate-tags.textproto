@@ -1,0 +1,57 @@
+id: "privacy-gate-tags"
+principle_id: "tag-itself"
+title: "Gate tags. Let withdrawal."
+when: "A consent banner is added. Analytics events are suppressed but the vendor still loads. The refused path has never been tested."
+when_not: "The scope of 'Tag Itself' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Load each vendor script element only after consent, not merely its events."
+  condition: "always"
+  expected: "Observable result after completing 'Load each vendor script element only after consent, not merely its events'"
+}
+steps {
+  instruction: "Record the choice with a timestamp and the policy version."
+  condition: "always"
+  expected: "Observable result after completing 'Record the choice with a timestamp and the policy version'"
+}
+steps {
+  instruction: "Render the refused path with no vendors, fonts or analytics loaded."
+  condition: "always"
+  expected: "Observable result after completing 'Render the refused path with no vendors, fonts or analytics loaded'"
+}
+steps {
+  instruction: "Put one-click withdrawal on every page and test that it unloads gated behaviour."
+  condition: "always"
+  expected: "Observable result after completing 'Put one-click withdrawal on every page and test that it unloads gated behaviour'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Tag Itself code artifact 1"
+  language: "javascript"
+  body: "const POLICY_VERSION = '2026-12-01';\n\nfunction recordConsent(choice) {\n  localStorage.setItem('consent', JSON.stringify({\n    choice, at: new Date().toISOString(), policy: POLICY_VERSION,\n  }));\n}\n\nfunction loadVendorIfConsented() {\n  const record = JSON.parse(localStorage.getItem('consent') || 'null');\n  if (record?.choice !== 'granted' || record.policy !== POLICY_VERSION) return;\n  const tag = document.createElement('script');       // the tag itself is what consent gates\n  tag.src = 'https://vendor.example/analytics.js';\n  tag.id = 'vendor-analytics';\n  document.head.append(tag);\n}\n\nfunction withdraw() {\n  recordConsent('refused');                           // one click, reachable on every page\n  document.querySelector('#vendor-analytics')?.remove();\n  location.reload();                                  // the refused path renders with nothing loaded\n}\n\ndocument.querySelector('#accept').addEventListener('click', () => { recordConsent('granted'); loadVendorIfConsented(); });\ndocument.querySelector('#withdraw').addEventListener('click', withdraw);\nloadVendorIfConsented();"
+}
+pitfalls: "Vendor loaded, events suppressed → the request and the IP still leave the browser."
+pitfalls: "Consent without a policy version → old choices are indistinguishable from current consent."
+pitfalls: "Banner that cannot be reopened → withdrawal is harder than giving."
+pitfalls: "Only the granted path tested → refusers get a broken page or silent tracking."
+verify {
+  method: "observation"
+  pass_condition: "No vendor request fires before consent is recorded."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each record carries a timestamp and the policy version."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The refused path renders correctly with nothing third-party loaded."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Withdrawal is one click on every page and takes effect immediately."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "gdpr-art7"
+sources: "gdpr-recital30"

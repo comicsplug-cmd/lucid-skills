@@ -1,0 +1,34 @@
+id: "e2e-copy-test"
+principle_id: "copy-test"
+title: "Record end-to-end journeys from real user paths and keep them in sync."
+when: "When working on e2e and the rule 'Copy Test' applies. A copied end-to-end test is not the same as the real journey."
+when_not: "The scope of 'Copy Test' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Record end-to-end journeys from real user paths and keep them in sync."
+  condition: "always"
+  expected: "Observable result after completing 'Record end-to-end journeys from real user paths and keep them in sync'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a copied end-to-end test may diverge from the real flow."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a copied end-to-end test may diverge from the real flow'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Copies diverge as the application changes, and a copied test can pass while the actual flow is broken."
+pitfalls: "Maintaining copies as canonical is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a copied end-to-end test is not the same as the real journey."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: maintaining copies as canonical does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "martin-fowler-e2e"
+sources: "playwright"

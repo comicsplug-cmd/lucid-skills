@@ -1,0 +1,35 @@
+id: "presentation-graceful-syntax"
+principle_id: "graceful-syntax"
+title: "Ship the fallback first and guard the enhancement with @supports."
+when: "When working on presentation and the rule 'Graceful Syntax' applies. New syntax has to degrade to ignored rules."
+when_not: "The scope of 'Graceful Syntax' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Ship the fallback first and guard the enhancement with @supports."
+  condition: "always"
+  expected: "Observable result after completing 'Ship the fallback first and guard the enhancement with @supports'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a controlled environment with a known modern browser may skip fallbacks."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a controlled environment with a known modern browser may skip fallbacks'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A browser that does not understand a layer or a container query skips the rule, so the usable layout must exist before the enhancement."
+pitfalls: "Enhancements whose absence breaks the base layout are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that new syntax has to degrade to ignored rules."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: enhancements whose absence breaks the base layout does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-container-queries"
+sources: "mdn-layer"
+sources: "mdn-supports"

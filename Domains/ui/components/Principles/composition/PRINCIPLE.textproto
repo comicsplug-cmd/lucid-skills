@@ -3,9 +3,33 @@ name: "Composition"
 law: "A consumer composes states you did not design."
 why: "Placing your component in a new context creates loading, empty and overflow cases belonging to neither of you."
 how: "Define the content rules alongside the state list so the composition has a contract."
-deliberate_break: "A component with a deliberately narrow, documented contract may restrict states. A component that breaks on any consumer composition is the defect."
-standards: "wcag-focus-visible"
-practitioner_notes: "atomic-design"
-practitioner_notes: "nng-design-systems"
-practitioner_notes: "nng-real-content"
-practitioner_notes: "nng-states"
+scope: "Situations in Components that involve composition."
+break_allowed: true
+deliberate_break {
+  condition: "A component with a deliberately narrow, documented contract may restrict states. A component that breaks on any consumer composition is the defect."
+  justification: "In the stated situation the trade-off for 'Composition' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "atomic-design"
+  relevance: "Source supports principle 'Composition' (composition) of Components: A consumer composes states you did not design."
+}
+evidence {
+  source_id: "nng-design-systems"
+  relevance: "Source supports principle 'Composition' (composition) of Components: A consumer composes states you did not design."
+}
+evidence {
+  source_id: "nng-real-content"
+  relevance: "Source supports principle 'Composition' (composition) of Components: A consumer composes states you did not design."
+}
+evidence {
+  source_id: "nng-states"
+  relevance: "Source supports principle 'Composition' (composition) of Components: A consumer composes states you did not design."
+}
+evidence {
+  source_id: "wcag-focus-visible"
+  relevance: "Source supports principle 'Composition' (composition) of Components: A consumer composes states you did not design."
+}
+related_guides: "components-focus"
+related_guides: "components-stable-layout"
+related_guides: "components-states"

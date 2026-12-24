@@ -1,0 +1,58 @@
+id: "versioning-deprecate-with-a-date"
+principle_id: "end-date"
+title: "Change compatibly, deprecate with a date, watch old traffic."
+when: "A field must be removed or renamed. An old API version is scheduled for retirement. Installed clients cannot be force-upgraded."
+when_not: "The scope of 'End Date' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add rather than remove, and reserve breaking changes for a new major version."
+  condition: "always"
+  expected: "Observable result after completing 'Add rather than remove, and reserve breaking changes for a new major version'"
+}
+steps {
+  instruction: "Pair Deprecation with Sunset and a successor-version link."
+  condition: "always"
+  expected: "Observable result after completing 'Pair Deprecation with Sunset and a successor-version link'"
+}
+steps {
+  instruction: "Publish changes where the contract itself is advertised, not only in a blog post."
+  condition: "always"
+  expected: "Observable result after completing 'Publish changes where the contract itself is advertised, not only in a blog post'"
+}
+steps {
+  instruction: "Keep the old contract serving until its measured traffic actually reaches zero."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the old contract serving until its measured traffic actually reaches zero'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "End Date code artifact 1"
+  language: "python"
+  body: "from datetime import date\n\nDEPRECATION = date(2026, 12, 15)\nSUNSET = date(2027, 6, 15)\n\ndef v1_response(payload, traffic_today):\n    headers = {\n        'Deprecation': f'@{int(DEPRECATION.strftime(\"%s\"))}',\n        'Sunset': SUNSET.strftime('%a, %d %b %Y 00:00:00 GMT'),\n        'Link': '</v2/reports>; rel=\"successor-version\"',\n        'X-Change-Log': 'https://api.example.com/changelog#v1-deprecation',\n    }\n    if traffic_today > 0:\n        return 200, headers, payload          # still serving: installed clients cannot be forced\n    return 410, headers, {'title': 'Gone', 'detail': 'v1 sunset; use the successor link'}\n\nstatus, headers, _ = v1_response({'reports': []}, traffic_today=42)\nprint(status, headers['Sunset'], headers['Link'])\nprint(v1_response({}, traffic_today=0)[0])\n# Compatible change: add report.summary. Breaking change (rename report.title) waits for v2."
+}
+pitfalls: "Field renamed in place → binaries compiled against the old contract break silently."
+pitfalls: "Deprecation without Sunset → clients cannot plan a migration."
+pitfalls: "Changelog only in a blog post → the developer debugging a failure never sees it."
+pitfalls: "Retirement by calendar alone → installed clients still calling are abandoned."
+verify {
+  method: "observation"
+  pass_condition: "Changes within a major version are additive only."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every deprecation carries a sunset date and a successor link."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The changelog lives at the contract's own home."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Retirement waits for measured traffic to reach zero."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "rfc8594"
+sources: "rfc9745"
+sources: "semver"

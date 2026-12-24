@@ -1,0 +1,58 @@
+id: "behaviour-listeners-layout"
+principle_id: "layout-read"
+title: "Listeners, observers, batched layout."
+when: "A handler fires more times after each render. A scroll handler reads geometry every frame. A list re-renders and its delegated clicks stop working."
+when_not: "The scope of 'Layout Read' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Delegate on an ancestor that outlives its children. Move the listener into the component lifecycle when the framework owns that DOM."
+  condition: "always"
+  expected: "Observable result after completing 'Delegate on an ancestor that outlives its children. Move the listener into the component lifecycle when the framework owns that DOM'"
+}
+steps {
+  instruction: "Register listeners with an AbortController signal and abort on teardown."
+  condition: "always"
+  expected: "Observable result after completing 'Register listeners with an AbortController signal and abort on teardown'"
+}
+steps {
+  instruction: "Use IntersectionObserver or ResizeObserver to detect change and requestAnimationFrame to draw."
+  condition: "always"
+  expected: "Observable result after completing 'Use IntersectionObserver or ResizeObserver to detect change and requestAnimationFrame to draw'"
+}
+steps {
+  instruction: "Read all layout values in one pass, then write all style changes in the next."
+  condition: "always"
+  expected: "Observable result after completing 'Read all layout values in one pass, then write all style changes in the next'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Layout Read code artifact 1"
+  language: "javascript"
+  body: "const controller = new AbortController();\nconst list = document.querySelector('#results');\n\n// Delegation on an ancestor this component owns, removed with its teardown.\nlist.addEventListener('click', (event) => {\n  const row = event.target.closest('button[data-id]');\n  if (row) selectRow(row.dataset.id);\n}, { signal: controller.signal });\n\n// Observe the change instead of polling offsetTop on scroll.\nconst observer = new IntersectionObserver((entries) => {\n  for (const entry of entries) entry.target.classList.toggle('visible', entry.isIntersecting);\n});\ndocument.querySelectorAll('.card').forEach((el) => observer.observe(el));\n\n// Reads in one pass, writes in the next: no forced reflow per row.\nconst heights = [...list.children].map((el) => el.offsetHeight);\nrequestAnimationFrame(() => {\n  [...list.children].forEach((el, i) => { el.style.minHeight = `${heights[i]}px`; });\n});\n\nfunction teardown() { controller.abort(); observer.disconnect(); }"
+}
+pitfalls: "Listener added per render without teardown → one click logs once per render."
+pitfalls: "Delegation on a container the renderer replaces → handlers silently stop firing."
+pitfalls: "Scroll handler reading offsetHeight → forced synchronous layout every frame."
+pitfalls: "Interleaved read and write in a loop → one reflow per iteration."
+verify {
+  method: "observation"
+  pass_condition: "Teardown aborts every listener the component registered."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Repeated mounts do not multiply handler invocations."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Change detection uses observers. Only drawing uses animation frames."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The performance trace shows no forced reflow inside the loop."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-addeventlistener"
+sources: "mdn-intersectionobserver"
+sources: "webdev-layout-thrashing"

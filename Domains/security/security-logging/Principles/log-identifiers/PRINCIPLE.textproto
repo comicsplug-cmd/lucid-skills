@@ -3,5 +3,17 @@ name: "Log Identifiers"
 law: "A security event is logged with who, what, when, where and the request id."
 why: "An event with no actor or correlation cannot be investigated, so the log proves only that something happened once."
 how: "Record the actor, action, object, outcome and correlation id for every security event."
-deliberate_break: "A health-check endpoint may log minimally. Security events with no actor or request id are the defect."
-practitioner_notes: "owasp-logging"
+scope: "Situations in Security Logging that involve log identifiers."
+break_allowed: true
+deliberate_break {
+  condition: "A health-check endpoint may log minimally. Security events with no actor or request id are the defect."
+  justification: "In the stated situation the trade-off for 'Log Identifiers' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "owasp-logging"
+  relevance: "Source supports principle 'Log Identifiers' (log-identifiers) of Security Logging: A security event is logged with who, what, when, where and the request id."
+}
+related_guides: "security-logging-events-with-actors-not-secrets"
+related_guides: "security-logging-logging-rule"
+related_guides: "security-logging-volume"

@@ -1,0 +1,39 @@
+id: "finish-cut-wet-with-a-shield"
+principle_id: "cut-wet"
+title: "Cut and grind glass wet with a face shield"
+when: "Dry grinding fills the air with glass dust."
+when_not: "The scope of 'Cut Wet' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Wear a face shield"
+  condition: "always"
+  expected: "Observable result after completing 'Wear a face shield'"
+}
+steps {
+  instruction: "Keep the wheel wet"
+  condition: "always"
+  expected: "Observable result after completing 'Keep the wheel wet'"
+}
+steps {
+  instruction: "Clean the work after"
+  condition: "always"
+  expected: "Observable result after completing 'Clean the work after'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Cut Wet code artifact 1"
+  language: "rust"
+  body: "pub fn wet(wet: bool, shield: bool) -> bool { wet && shield }"
+}
+pitfalls: "The air fills with glass dust"
+pitfalls: "The eye takes a chip"
+verify {
+  method: "observation"
+  pass_condition: "The wheel runs wet"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The face shield is on"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-glass"

@@ -3,6 +3,21 @@ name: "Single Storage"
 law: "The same fact is stored in one place and derived everywhere else."
 why: "A fact stored twice is two facts after the first update that reaches only one copy."
 how: "Store the fact once. Compute every other copy from it at read time."
-deliberate_break: "A cache may intentionally store a derived copy when measured performance requires it. Two stored truths kept in sync by hand are the defect."
-standards: "rust-ownership"
-practitioner_notes: "react-state-structure"
+scope: "Situations in State And Mutation that involve single storage."
+break_allowed: true
+deliberate_break {
+  condition: "A cache may intentionally store a derived copy when measured performance requires it. Two stored truths kept in sync by hand are the defect."
+  justification: "In the stated situation the trade-off for 'Single Storage' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "react-state-structure"
+  relevance: "Source supports principle 'Single Storage' (single-storage) of State And Mutation: The same fact is stored in one place and derived everywhere else."
+}
+evidence {
+  source_id: "rust-ownership"
+  relevance: "Source supports principle 'Single Storage' (single-storage) of State And Mutation: The same fact is stored in one place and derived everywhere else."
+}
+related_guides: "state-and-mutation-flat-state"
+related_guides: "state-and-mutation-one-owner-one-storage"
+related_guides: "state-and-mutation-ownership-rules"

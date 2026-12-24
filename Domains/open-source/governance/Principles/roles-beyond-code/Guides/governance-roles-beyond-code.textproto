@@ -1,0 +1,35 @@
+id: "governance-roles-beyond-code"
+principle_id: "roles-beyond-code"
+title: "Grant maintainer roles for the work the project needs done, code included but not."
+when: "When working on governance and the rule 'Roles Beyond Code' applies. A maintainer does not have to be someone who writes code for the project."
+when_not: "The scope of 'Roles Beyond Code' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Grant maintainer roles for the work the project needs done, code included but not only code."
+  condition: "always"
+  expected: "Observable result after completing 'Grant maintainer roles for the work the project needs done, code included but not only code'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a code-only role definition can be deliberate for a project that only needs reviewers."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a code-only role definition can be deliberate for a project that only needs reviewers'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Documentation, triage and evangelism keep a project alive as surely as code does."
+pitfalls: "Restricting the title to coders wastes both."
+pitfalls: "Refusing maintainer status to non-coders who carry the project is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a maintainer does not have to be someone who writes code for the project."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: refusing maintainer status to non-coders who carry the project does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "leadership-governance"
+sources: "wikipedia-dunbar-number"

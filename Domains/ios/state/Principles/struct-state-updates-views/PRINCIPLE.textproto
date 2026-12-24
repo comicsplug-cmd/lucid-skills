@@ -3,6 +3,21 @@ name: "Struct State Updates Views"
 law: "When @State on a struct changes, SwiftUI updates the view automatically."
 why: "Struct state carries its own observation. Manual view refresh duplicates what the framework already does on change."
 how: "Hold view-local state in @State structs and let changes redraw the view."
-deliberate_break: "A shared value may live in an @Observable model instead of a view's @State. Imperatively poking views is the defect."
-standards: "apple-swiftui-state"
-practitioner_notes: "hws-state-observable"
+scope: "Situations in State that involve struct state updates views."
+break_allowed: true
+deliberate_break {
+  condition: "A shared value may live in an @Observable model instead of a view's @State. Imperatively poking views is the defect."
+  justification: "In the stated situation the trade-off for 'Struct State Updates Views' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "apple-swiftui-state"
+  relevance: "Source supports principle 'Struct State Updates Views' (struct-state-updates-views) of State: When @State on a struct changes, SwiftUI updates the view automatically."
+}
+evidence {
+  source_id: "hws-state-observable"
+  relevance: "Source supports principle 'Struct State Updates Views' (struct-state-updates-views) of State: When @State on a struct changes, SwiftUI updates the view automatically."
+}
+related_guides: "navigation-container-owns-the-stack"
+related_guides: "navigation-declare-destinations-at-the-link"
+related_guides: "navigation-title-states-place"

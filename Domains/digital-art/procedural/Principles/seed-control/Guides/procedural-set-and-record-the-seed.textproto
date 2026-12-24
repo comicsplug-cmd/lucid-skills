@@ -1,0 +1,39 @@
+id: "procedural-set-and-record-the-seed"
+principle_id: "seed-control"
+title: "Set and record the random seed"
+when: "The good variant cannot be made again."
+when_not: "The scope of 'Seed Control' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set the seed"
+  condition: "always"
+  expected: "Observable result after completing 'Set the seed'"
+}
+steps {
+  instruction: "Record it with the output"
+  condition: "always"
+  expected: "Observable result after completing 'Record it with the output'"
+}
+steps {
+  instruction: "Re-run with the same seed"
+  condition: "always"
+  expected: "Observable result after completing 'Re-run with the same seed'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Seed Control code artifact 1"
+  language: "rust"
+  body: "pub fn reproducible(seed_a: u64, seed_b: u64) -> bool { seed_a == seed_b }"
+}
+pitfalls: "The output changes each run"
+pitfalls: "No one knows which seed made the art"
+verify {
+  method: "observation"
+  pass_condition: "Each output has a seed"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The same seed gives the same output"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-digital-art"

@@ -3,6 +3,21 @@ name: "Wrapping Repeats"
 law: "Texture coordinates outside 0. 1 wrap by repeating the texture unless another wrap mode is set."
 why: "The default wrap mode repeats the image, so an out-of-range UV tiles the texture instead of clamping it."
 how: "Choose the wrap mode explicitly: repeat for tiling, clamp for single images. Author UVs inside 0. 1 otherwise."
-deliberate_break: "Tiling surfaces (floors, walls) deliberately use UVs beyond 1 to repeat. Clamping everything is the defect there."
-practitioner_notes: "learnopengl-textures"
-practitioner_notes: "wikipedia-gamma-correction"
+scope: "Situations in Textures that involve wrapping repeats."
+break_allowed: true
+deliberate_break {
+  condition: "Tiling surfaces (floors, walls) deliberately use UVs beyond 1 to repeat. Clamping everything is the defect there."
+  justification: "In the stated situation the trade-off for 'Wrapping Repeats' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "learnopengl-textures"
+  relevance: "Source supports principle 'Wrapping Repeats' (wrapping-repeats) of Textures: Texture coordinates outside 0. 1 wrap by repeating the texture unless another wrap mode is set."
+}
+evidence {
+  source_id: "wikipedia-gamma-correction"
+  relevance: "Source supports principle 'Wrapping Repeats' (wrapping-repeats) of Textures: Texture coordinates outside 0. 1 wrap by repeating the texture unless another wrap mode is set."
+}
+related_guides: "textures-linear-workflow"
+related_guides: "textures-sample-texture-with-explicit-state"
+related_guides: "textures-sampling-told"

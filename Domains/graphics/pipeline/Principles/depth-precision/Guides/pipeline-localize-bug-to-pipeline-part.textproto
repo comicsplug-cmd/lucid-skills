@@ -1,0 +1,62 @@
+id: "pipeline-localize-bug-to-pipeline-part"
+principle_id: "depth-precision"
+title: "Localise a visual bug to a pipeline part and keep depth precision near the camera."
+when: "A scene shows z-fighting or flickering surfaces. A visual bug could be geometry, shader or rasterisation. Choosing near and far clip planes for a perspective projection."
+when_not: "The scope of 'Depth Precision' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Decide whether the symptom is in 3D-to-2D geometry or in pixel colouring before editing code."
+  condition: "always"
+  expected: "Observable result after completing 'Decide whether the symptom is in 3D-to-2D geometry or in pixel colouring before editing code'"
+}
+steps {
+  instruction: "Check clipping: geometry outside the view is discarded, not shaded."
+  condition: "always"
+  expected: "Observable result after completing 'Check clipping: geometry outside the view is discarded, not shaded'"
+}
+steps {
+  instruction: "Compute how much depth-buffer range the first slice of the near-far span consumes."
+  condition: "always"
+  expected: "Observable result after completing 'Compute how much depth-buffer range the first slice of the near-far span consumes'"
+}
+steps {
+  instruction: "Push the near plane as far out as the scene allows. Avoid stretching the far plane for unused range."
+  condition: "always"
+  expected: "Observable result after completing 'Push the near plane as far out as the scene allows. Avoid stretching the far plane for unused range'"
+}
+steps {
+  instruction: "Use reversed-Z or a logarithmic depth buffer when the scene genuinely spans near to far."
+  condition: "always"
+  expected: "Observable result after completing 'Use reversed-Z or a logarithmic depth buffer when the scene genuinely spans near to far'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Depth Precision code artifact 1"
+  language: "python"
+  body: "def depth_at_fraction(near: float, far: float, fraction: float = 0.1) -> tuple[float, float]:\n    \"\"\"Depth-buffer value (0..1) at a point `fraction` of the way from near to far.\"\"\"\n    z = near + fraction * (far - near)\n    ndc = (far + near) / (far - near) - (2 * far * near) / ((far - near) * z)\n    return round(z, 2), round((ndc + 1) / 2, 4)\n\nfor near, far in [(0.1, 100.0), (0.1, 1000.0), (1.0, 100.0)]:\n    z, depth = depth_at_fraction(near, far)\n    print(f\"near={near:<4} far={far:<6} -> z={z:<6} uses {depth} of the depth range\")"
+}
+pitfalls: "Stretching the far plane to 10,000 → most depth precision is spent in the first few metres and z-fighting starts."
+pitfalls: "Near plane at 0. 01 'just in case' → depth precision collapses near the camera."
+pitfalls: "Changing shaders for a geometry-assembly bug → editing the wrong pipeline part."
+pitfalls: "Ignoring clipping when profiling → off-screen geometry still costs vertex work."
+verify {
+  method: "observation"
+  pass_condition: "The bug is attributed to a pipeline part before the fix is written."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Depth-buffer usage for the near-far ratio is computed. Moving the near plane out raises it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Z-fighting disappears without raising the far plane beyond scene needs."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Geometry known to be off-screen is confirmed discarded in a frame capture."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-depth-testing"
+sources: "learnopengl-hello-triangle"

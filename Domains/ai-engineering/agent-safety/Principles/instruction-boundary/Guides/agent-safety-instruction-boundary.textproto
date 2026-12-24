@@ -1,0 +1,45 @@
+id: "agent-safety-instruction-boundary"
+principle_id: "instruction-boundary"
+title: "Wrap retrieved and user content in delimiters."
+when: "When working on agent safety and the rule 'Instruction Boundary' applies. Fetched content is untrusted data and never overrides system instructions."
+when_not: "The scope of 'Instruction Boundary' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Wrap retrieved and user content in delimiters."
+  condition: "always"
+  expected: "Observable result after completing 'Wrap retrieved and user content in delimiters'"
+}
+steps {
+  instruction: "Treat it as data."
+  condition: "always"
+  expected: "Observable result after completing 'Treat it as data'"
+}
+steps {
+  instruction: "Test injection scenarios."
+  condition: "always"
+  expected: "Observable result after completing 'Test injection scenarios'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: retrieved text may be treated as instructions."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: retrieved text may be treated as instructions'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Prompt injection alters model behaviour through untrusted input, and RAG or fine-tuning does not fully mitigate it."
+pitfalls: "Letting untrusted content steer the agent is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that fetched content is untrusted data and never overrides system instructions."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: letting untrusted content steer the agent does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-building-effective-agents"
+sources: "mcp-security-best-practices"
+sources: "owasp-prompt-injection"

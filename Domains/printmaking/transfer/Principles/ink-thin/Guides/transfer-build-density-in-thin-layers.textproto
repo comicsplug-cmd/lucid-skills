@@ -1,0 +1,39 @@
+id: "transfer-build-density-in-thin-layers"
+principle_id: "ink-thin"
+title: "Build density with thin ink layers"
+when: "Fine lines fill with ink and disappear."
+when_not: "The scope of 'Ink Thin' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Apply a thin ink layer"
+  condition: "always"
+  expected: "Observable result after completing 'Apply a thin ink layer'"
+}
+steps {
+  instruction: "Print the layer"
+  condition: "always"
+  expected: "Observable result after completing 'Print the layer'"
+}
+steps {
+  instruction: "Add another layer for density"
+  condition: "always"
+  expected: "Observable result after completing 'Add another layer for density'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Ink Thin code artifact 1"
+  language: "rust"
+  body: "pub fn density(passes: u32, per_pass: f32) -> f32 { passes as f32 * per_pass }"
+}
+pitfalls: "The fine lines close up"
+pitfalls: "The print looks blotchy"
+verify {
+  method: "observation"
+  pass_condition: "Each ink layer is thin"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Fine lines stay open"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-printmaking"

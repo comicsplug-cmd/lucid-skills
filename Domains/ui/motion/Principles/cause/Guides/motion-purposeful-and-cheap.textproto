@@ -1,0 +1,69 @@
+id: "motion-purposeful-and-cheap"
+principle_id: "cause"
+title: "Animate with cause, on the compositor, briefly."
+when: "An animation plays on every interaction. A transition stutters. A user asks for less motion."
+when_not: "The scope of 'Cause' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Give each animation a cause it explains, or remove it."
+  condition: "always"
+  expected: "Observable result after completing 'Give each animation a cause it explains, or remove it'"
+}
+steps {
+  instruction: "Animate transform and opacity so frames stay off layout and paint."
+  condition: "always"
+  expected: "Observable result after completing 'Animate transform and opacity so frames stay off layout and paint'"
+}
+steps {
+  instruction: "Scale duration to distance and keep repeated interactions short."
+  condition: "always"
+  expected: "Observable result after completing 'Scale duration to distance and keep repeated interactions short'"
+}
+steps {
+  instruction: "Ease with a physical story: quick acceleration, smooth deceleration."
+  condition: "always"
+  expected: "Observable result after completing 'Ease with a physical story: quick acceleration, smooth deceleration'"
+}
+steps {
+  instruction: "Replace travel with an instant state change under prefers-reduced-motion, keeping the information."
+  condition: "always"
+  expected: "Observable result after completing 'Replace travel with an instant state change under prefers-reduced-motion, keeping the information'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Cause code artifact 1"
+  language: "html"
+  body: "<style>\n  .toast {\n    transition: transform 140ms cubic-bezier(0.2, 0, 0.38, 0.9),\n                opacity 120ms linear;      /* compositor properties only */\n    transform: translateY(0);\n  }\n  .toast--enter { transform: translateY(8px); opacity: 0; }\n  /* The toast enters from where the action happened: motion as cause, not decoration. */\n  @media (prefers-reduced-motion: reduce) {\n    .toast, .toast--enter {\n      transition: none;\n      transform: none;                    /* travel removed, the message still arrives */\n    }\n  }\n</style>\n<div class=\"toast\" role=\"status\">Report saved</div>"
+}
+pitfalls: "Motion for its own sake → attention spent on nothing the user did."
+pitfalls: "Animating width, height or top → layout and paint on every frame."
+pitfalls: "One long duration for everything → the reader pays the wait on every occurrence."
+pitfalls: "Linear easing → movement that reads as mechanical rather than physical."
+pitfalls: "Reduced-motion hiding content → travel removed along with the information."
+verify {
+  method: "observation"
+  pass_condition: "Every animation names the cause it explains."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Only transform and opacity animate."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Durations scale with distance and stay short for repeated actions."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Easing accelerates quickly and decelerates smoothly."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Reduced motion keeps the information and drops the travel."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "carbon-motion"
+sources: "mdn-reduced-motion"
+sources: "webdev-animations"

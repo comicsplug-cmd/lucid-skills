@@ -3,7 +3,25 @@ name: "Trace Storage"
 law: "Traces retain inputs, outputs, cost, and latency for later diagnosis."
 why: "Traces cover LLM, retrieval, embedding, and API calls. Without stored cost and latency, regressions cannot be attributed."
 how: "Persist trace payloads, token usage, cost, and stage timings. Query them by session and version."
-deliberate_break: "Traces may be dropped after debugging. Not retaining inputs, outputs, cost and latency is the defect."
-standards: "langfuse-docs"
-standards: "otel-genai-semconv"
-standards: "otel-semantic-conventions"
+scope: "Situations in Agent Tracing that involve trace storage."
+break_allowed: true
+deliberate_break {
+  condition: "Traces may be dropped after debugging. Not retaining inputs, outputs, cost and latency is the defect."
+  justification: "In the stated situation the trade-off for 'Trace Storage' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "langfuse-docs"
+  relevance: "Source supports principle 'Trace Storage' (trace-storage) of Agent Tracing: Traces retain inputs, outputs, cost, and latency for later diagnosis."
+}
+evidence {
+  source_id: "otel-genai-semconv"
+  relevance: "Source supports principle 'Trace Storage' (trace-storage) of Agent Tracing: Traces retain inputs, outputs, cost, and latency for later diagnosis."
+}
+evidence {
+  source_id: "otel-semantic-conventions"
+  relevance: "Source supports principle 'Trace Storage' (trace-storage) of Agent Tracing: Traces retain inputs, outputs, cost, and latency for later diagnosis."
+}
+related_guides: "agent-tracing-latency-attribution"
+related_guides: "agent-tracing-trace-spans"
+related_guides: "agent-tracing-wrong-success-detection"

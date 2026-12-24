@@ -1,0 +1,34 @@
+id: "failure-handling-cleanup-guaranteed"
+principle_id: "cleanup-guaranteed"
+title: "Release resources in a finally-style construct that runs on success and failure."
+when: "When working on failure handling and the rule 'Cleanup Guaranteed' applies. Cleanup runs on every path out of a unit, failure included."
+when_not: "The scope of 'Cleanup Guaranteed' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Release resources in a finally-style construct that runs on success and failure alike."
+  condition: "always"
+  expected: "Observable result after completing 'Release resources in a finally-style construct that runs on success and failure alike'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a process may rely on OS cleanup at exit for one-shot scripts."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a process may rely on OS cleanup at exit for one-shot scripts'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Resources released only on the success path leak exactly when the program is already in trouble."
+pitfalls: "Leaking handles in a long-running unit is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that cleanup runs on every path out of a unit, failure included."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: leaking handles in a long-running unit does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "python-exceptions"
+sources: "rust-result"

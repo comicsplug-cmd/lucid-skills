@@ -3,8 +3,29 @@ name: "Contrast Transfer"
 law: "Contrast does not transfer between themes."
 why: "A pair that clears 4. 5:1 on white can fail on near-black, and whoever built the light theme is blind to it."
 how: "Measure every foreground and background pair in each theme independently."
-deliberate_break: "A theme pair whose pairs were re-verified may share names. Assuming light-theme contrast survives inversion is the defect."
-standards: "carbon-themes"
-standards: "mdn-custom-props"
-standards: "wcag-contrast-minimum"
-practitioner_notes: "nng-dark-mode"
+scope: "Situations in Theming that involve contrast transfer."
+break_allowed: true
+deliberate_break {
+  condition: "A theme pair whose pairs were re-verified may share names. Assuming light-theme contrast survives inversion is the defect."
+  justification: "In the stated situation the trade-off for 'Contrast Transfer' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "carbon-themes"
+  relevance: "Source supports principle 'Contrast Transfer' (contrast-transfer) of Theming: Contrast does not transfer between themes."
+}
+evidence {
+  source_id: "mdn-custom-props"
+  relevance: "Source supports principle 'Contrast Transfer' (contrast-transfer) of Theming: Contrast does not transfer between themes."
+}
+evidence {
+  source_id: "nng-dark-mode"
+  relevance: "Source supports principle 'Contrast Transfer' (contrast-transfer) of Theming: Contrast does not transfer between themes."
+}
+evidence {
+  source_id: "wcag-contrast-minimum"
+  relevance: "Source supports principle 'Contrast Transfer' (contrast-transfer) of Theming: Contrast does not transfer between themes."
+}
+related_guides: "colour-accessible-palette"
+related_guides: "colour-elevation"
+related_guides: "colour-naming"

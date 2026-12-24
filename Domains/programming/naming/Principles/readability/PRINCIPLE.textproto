@@ -3,6 +3,21 @@ name: "Readability"
 law: "A name carries the meaning its scope needs, not the fewest possible letters."
 why: "A cryptic name is a riddle every reader solves again. The letters saved are repaid at each reading."
 how: "Lengthen a cryptic name when its scope widens or its readers multiply."
-deliberate_break: "A throwaway script or REPL one-liner may use terse local names. Terse names in shared or wide-scope code are the defect."
-standards: "pep8-function-names"
-practitioner_notes: "google-pyguide-naming"
+scope: "Situations in Naming that involve readability."
+break_allowed: true
+deliberate_break {
+  condition: "A throwaway script or REPL one-liner may use terse local names. Terse names in shared or wide-scope code are the defect."
+  justification: "In the stated situation the trade-off for 'Readability' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "google-pyguide-naming"
+  relevance: "Source supports principle 'Readability' (readability) of Naming: A name carries the meaning its scope needs, not the fewest possible letters."
+}
+evidence {
+  source_id: "pep8-function-names"
+  relevance: "Source supports principle 'Readability' (readability) of Naming: A name carries the meaning its scope needs, not the fewest possible letters."
+}
+related_guides: "naming-name-for-readers-and-scope"
+related_guides: "naming-no-type-echo"
+related_guides: "naming-scope-sized"

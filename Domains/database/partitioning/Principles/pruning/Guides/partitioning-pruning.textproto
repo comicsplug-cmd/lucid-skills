@@ -1,0 +1,34 @@
+id: "partitioning-pruning"
+principle_id: "pruning"
+title: "Choose the key from the actual query predicates."
+when: "When working on partitioning and the rule 'Pruning' applies. Partitioning pays off only when queries prune."
+when_not: "The scope of 'Pruning' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Choose the key from the actual query predicates."
+  condition: "always"
+  expected: "Observable result after completing 'Choose the key from the actual query predicates'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a table too small to matter may stay unpartitioned."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a table too small to matter may stay unpartitioned'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The planner skips children based on the predicate on the key, so a query filtering another column visits every one."
+pitfalls: "Partitions whose queries never prune are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that partitioning pays off only when queries prune."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: partitions whose queries never prune does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-partition-pruning"
+sources: "pg-truncate"

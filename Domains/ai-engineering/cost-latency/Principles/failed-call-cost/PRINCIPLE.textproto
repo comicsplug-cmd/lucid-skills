@@ -3,8 +3,29 @@ name: "Failed-Call Cost"
 law: "Retries and failed calls are counted in cost and capped by a retry budget."
 why: "Retried or tool-looping calls multiply spend. Without counting failures, runaway retries appear as unexplained cost."
 how: "Cap attempts, use backoff, and record cost and latency for failed and retried calls."
-deliberate_break: "Retries may spend without limit. Not counting failed calls and retries in cost is the defect."
-standards: "anthropic-pricing"
-standards: "anthropic-prompt-caching"
-standards: "openai-pricing"
-practitioner_notes: "anthropic-building-effective-agents"
+scope: "Situations in Cost Latency that involve failed-call cost."
+break_allowed: true
+deliberate_break {
+  condition: "Retries may spend without limit. Not counting failed calls and retries in cost is the defect."
+  justification: "In the stated situation the trade-off for 'Failed-Call Cost' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-building-effective-agents"
+  relevance: "Source supports principle 'Failed-Call Cost' (failed-call-cost) of Cost Latency: Retries and failed calls are counted in cost and capped by a retry budget."
+}
+evidence {
+  source_id: "anthropic-pricing"
+  relevance: "Source supports principle 'Failed-Call Cost' (failed-call-cost) of Cost Latency: Retries and failed calls are counted in cost and capped by a retry budget."
+}
+evidence {
+  source_id: "anthropic-prompt-caching"
+  relevance: "Source supports principle 'Failed-Call Cost' (failed-call-cost) of Cost Latency: Retries and failed calls are counted in cost and capped by a retry budget."
+}
+evidence {
+  source_id: "openai-pricing"
+  relevance: "Source supports principle 'Failed-Call Cost' (failed-call-cost) of Cost Latency: Retries and failed calls are counted in cost and capped by a retry budget."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

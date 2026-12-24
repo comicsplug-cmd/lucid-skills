@@ -1,0 +1,35 @@
+id: "boundaries-seam"
+principle_id: "seam"
+title: "Split where rates of change differ and keep things that change together in one."
+when: "When working on boundaries and the rule 'Seam' applies. A boundary that changes on both sides is a seam with no load."
+when_not: "The scope of 'Seam' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Split where rates of change differ and keep things that change together in one module."
+  condition: "always"
+  expected: "Observable result after completing 'Split where rates of change differ and keep things that change together in one module'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a seam that carries real, independent change is a boundary."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a seam that carries real, independent change is a boundary'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Two components that always move together pay a translation layer for independent deployment they never use."
+pitfalls: "Drawing one over code that always changes together is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a boundary that changes on both sides is a seam with no load."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: drawing one over code that always changes together does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-bounded-context"
+sources: "fowler-integration-database"
+sources: "wikipedia-end-to-end"

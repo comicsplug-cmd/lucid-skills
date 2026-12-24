@@ -1,0 +1,45 @@
+id: "agent-safety-least-privilege"
+principle_id: "least-privilege"
+title: "Grant scoped tokens per tool."
+when: "When working on agent safety and the rule 'Least Privilege' applies. An agent receives only the minimum tool permissions its task requires."
+when_not: "The scope of 'Least Privilege' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Grant scoped tokens per tool."
+  condition: "always"
+  expected: "Observable result after completing 'Grant scoped tokens per tool'"
+}
+steps {
+  instruction: "Remove unused scopes."
+  condition: "always"
+  expected: "Observable result after completing 'Remove unused scopes'"
+}
+steps {
+  instruction: "Deny tools the task does not need."
+  condition: "always"
+  expected: "Observable result after completing 'Deny tools the task does not need'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an agent may hold broad ambient credentials."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an agent may hold broad ambient credentials'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Least privilege limits what a hijacked or confused agent can do, and scope minimization reduces the blast radius of a compromised token."
+pitfalls: "Granting more access than the task needs is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an agent receives only the minimum tool permissions its task requires."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: granting more access than the task needs does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-building-effective-agents"
+sources: "mcp-security-best-practices"
+sources: "owasp-prompt-injection"

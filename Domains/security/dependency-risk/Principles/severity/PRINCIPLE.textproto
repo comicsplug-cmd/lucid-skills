@@ -3,7 +3,25 @@ name: "Severity"
 law: "Severity is a property of the advisory, risk is a property of the path."
 why: "A high-severity flaw in an uncalled function does not reach the request. A medium one in the hot path does."
 how: "Triage by whether the vulnerable function is called with attacker-controlled input."
-deliberate_break: "A genuinely unreachable vulnerable path may be deprioritised with evidence. Triage by CVSS alone is the defect."
-standards: "github-advisories"
-standards: "npm-scripts"
-practitioner_notes: "owasp-dependency-management"
+scope: "Situations in Dependency Risk that involve severity."
+break_allowed: true
+deliberate_break {
+  condition: "A genuinely unreachable vulnerable path may be deprioritised with evidence. Triage by CVSS alone is the defect."
+  justification: "In the stated situation the trade-off for 'Severity' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "github-advisories"
+  relevance: "Source supports principle 'Severity' (severity) of Dependency Risk: Severity is a property of the advisory, risk is a property of the path."
+}
+evidence {
+  source_id: "npm-scripts"
+  relevance: "Source supports principle 'Severity' (severity) of Dependency Risk: Severity is a property of the advisory, risk is a property of the path."
+}
+evidence {
+  source_id: "owasp-dependency-management"
+  relevance: "Source supports principle 'Severity' (severity) of Dependency Risk: Severity is a property of the advisory, risk is a property of the path."
+}
+related_guides: "dependency-risk-install-time"
+related_guides: "dependency-risk-pin-review-and-monitor"
+related_guides: "dependency-risk-static-check"

@@ -3,5 +3,16 @@ name: "Shared Fixture"
 law: "An expensive fixture may be shared when tests agree on its state."
 why: "Rebuilding a large dataset for every test slows the suite without adding confidence."
 how: "Share read-only fixtures and document which tests may mutate them."
-deliberate_break: "A per-test fixture may be rebuilt for every test. Sharing an expensive fixture is fine when safe."
-practitioner_notes: "fixture-per-test"
+scope: "Situations in Test Data that involve shared fixture."
+break_allowed: true
+deliberate_break {
+  condition: "A per-test fixture may be rebuilt for every test. Sharing an expensive fixture is fine when safe."
+  justification: "In the stated situation the trade-off for 'Shared Fixture' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fixture-per-test"
+  relevance: "Source supports principle 'Shared Fixture' (shared-fixture) of Test Data: An expensive fixture may be shared when tests agree on its state."
+}
+related_guides: "test-data-fixture-ownership"
+related_guides: "test-data-per-test-fixtures-with-ownership"

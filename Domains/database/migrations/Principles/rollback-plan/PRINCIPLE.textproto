@@ -3,6 +3,21 @@ name: "Rollback Plan"
 law: "Every migration has a tested way back before it has a way forward."
 why: "A migration that fails halfway leaves a schema no version of the code understands, and improvising the reverse under pressure is how data is lost."
 how: "Write and rehearse the rollback for each step, including the data written since."
-deliberate_break: "A purely additive change with no consumers of the old shape may skip rollback. A migration with no tested reverse is the defect."
-standards: "pg-alter-table"
-standards: "prisma-expand-contract"
+scope: "Situations in Migrations that involve rollback plan."
+break_allowed: true
+deliberate_break {
+  condition: "A purely additive change with no consumers of the old shape may skip rollback. A migration with no tested reverse is the defect."
+  justification: "In the stated situation the trade-off for 'Rollback Plan' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "pg-alter-table"
+  relevance: "Source supports principle 'Rollback Plan' (rollback-plan) of Migrations: Every migration has a tested way back before it has a way forward."
+}
+evidence {
+  source_id: "prisma-expand-contract"
+  relevance: "Source supports principle 'Rollback Plan' (rollback-plan) of Migrations: Every migration has a tested way back before it has a way forward."
+}
+related_guides: "migrations-batch"
+related_guides: "migrations-both-schemas"
+related_guides: "migrations-expand-migrate-contract"

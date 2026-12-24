@@ -3,15 +3,17 @@
 Status: authoritative for the v6 build. Read this file before you change the
 taxonomy, folder layout, schema, compiler, gate, router, installer, or updater.
 
-Rollout state: L0 (specification) and L1 (schema v6, pure-Rust `lucid-codegen`,
+Rollout state: L0 (specification), L1 (schema v6, pure-Rust `lucid-codegen`,
 generated v6 structs / deterministic wire codecs / textproto mappings, pure-Rust
-SHA-256, verified `SkillPack` envelope) are merged. On this commit the `lucid`
-binary and `Domains/` tree still run the v5 store (`SKILL.textproto`, domain
-`Standards/` and `Practitioner-Notes/` folders with ID lists on `PRINCIPLE.textproto`,
-and 24 scaffold domains parked under `Domains/draft/`). L2 moves the store loader,
-L1/L2 gates, per-domain `skill.pb` compiler, and corpus migration to v6; L3 moves
-runtime commands and delivery to binary packs. Where a later layer has not merged
-yet, this `Rollout state` block names the gap.
+SHA-256, verified `SkillPack` envelope), and L2 (canonical v6 folder loader,
+L1/L2 gates including codegen sync and `.json`/`Default.md` bans, deterministic
+per-domain `skill.pb` compiler, and pure-Rust v5→v6 migration) are merged.
+`Domains/` is flat v6 (`DOMAIN.textproto` per domain; 35 `active` and 24 `draft`
+domains, with `Domains/draft/` flattened away and local source HTML moved to
+`Assets/` with pinned `sha256`). Pre-L3 runtime commands (`route`/`find`/`brief`,
+`show`, `list`, `index`, `install`, `update`) still read the v6 store through a
+legacy projection adapter; L3 replaces them with binary-only `skill.pb` runtime
+commands, L3/L4 gates, `SKILL.md` rendering, and pack delivery.
 
 ## 1. Model
 

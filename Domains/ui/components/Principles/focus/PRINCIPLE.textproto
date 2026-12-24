@@ -3,7 +3,25 @@ name: "Focus"
 law: "Focus is a state the component owns."
 why: "Removing the browser outline without replacing it leaves keyboard users with no indication of where they are."
 how: "Design a visible focus ring as one of the states."
-deliberate_break: "Mouse-only demos may skip focus styling. Removing the focus indicator or never designing it is the defect."
-standards: "wcag-focus-visible"
-practitioner_notes: "nng-real-content"
-practitioner_notes: "nng-states"
+scope: "Situations in Components that involve focus."
+break_allowed: true
+deliberate_break {
+  condition: "Mouse-only demos may skip focus styling. Removing the focus indicator or never designing it is the defect."
+  justification: "In the stated situation the trade-off for 'Focus' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "nng-real-content"
+  relevance: "Source supports principle 'Focus' (focus) of Components: Focus is a state the component owns."
+}
+evidence {
+  source_id: "nng-states"
+  relevance: "Source supports principle 'Focus' (focus) of Components: Focus is a state the component owns."
+}
+evidence {
+  source_id: "wcag-focus-visible"
+  relevance: "Source supports principle 'Focus' (focus) of Components: Focus is a state the component owns."
+}
+related_guides: "components-composition"
+related_guides: "components-stable-layout"
+related_guides: "components-states"

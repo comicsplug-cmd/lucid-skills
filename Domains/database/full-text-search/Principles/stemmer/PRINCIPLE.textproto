@@ -3,7 +3,25 @@ name: "Stemmer"
 law: "A stemmer is a claim about one language."
 why: "One configuration applied to a mixed catalogue stems one set of rows correctly and leaves the rest matching nothing."
 how: "Choose the configuration per row where the corpus is multi-language."
-deliberate_break: "A single-language corpus may use that language's stemmer. One stemmer applied to every language is the defect."
-standards: "pg-fts-controls"
-standards: "pg-fts-dictionaries"
-standards: "pg-trgm"
+scope: "Situations in Full Text Search that involve stemmer."
+break_allowed: true
+deliberate_break {
+  condition: "A single-language corpus may use that language's stemmer. One stemmer applied to every language is the defect."
+  justification: "In the stated situation the trade-off for 'Stemmer' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "pg-fts-controls"
+  relevance: "Source supports principle 'Stemmer' (stemmer) of Full Text Search: A stemmer is a claim about one language."
+}
+evidence {
+  source_id: "pg-fts-dictionaries"
+  relevance: "Source supports principle 'Stemmer' (stemmer) of Full Text Search: A stemmer is a claim about one language."
+}
+evidence {
+  source_id: "pg-trgm"
+  relevance: "Source supports principle 'Stemmer' (stemmer) of Full Text Search: A stemmer is a claim about one language."
+}
+related_guides: "full-text-search-index-for-the-search"
+related_guides: "full-text-search-ranking"
+related_guides: "full-text-search-scan-cost"

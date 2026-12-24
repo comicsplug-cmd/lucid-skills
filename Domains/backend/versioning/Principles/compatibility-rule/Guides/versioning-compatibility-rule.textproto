@@ -1,0 +1,35 @@
+id: "versioning-compatibility-rule"
+principle_id: "compatibility-rule"
+title: "Add rather than remove, and reserve breaking changes for a versioned contract."
+when: "When working on versioning and the rule 'Compatibility Rule' applies. A published contract changes only in compatible ways until a new major version."
+when_not: "The scope of 'Compatibility Rule' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add rather than remove, and reserve breaking changes for a versioned contract with a migration window."
+  condition: "always"
+  expected: "Observable result after completing 'Add rather than remove, and reserve breaking changes for a versioned contract with a migration window'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a private API with one coordinated consumer may break in lockstep."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a private API with one coordinated consumer may break in lockstep'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Clients are compiled against the old contract, so removing or renaming a field breaks binaries that cannot be redeployed with the server."
+pitfalls: "Silent breaking changes to a published contract are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a published contract changes only in compatible ways until a new major version."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: silent breaking changes to a published contract does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "rfc8594"
+sources: "rfc9745"
+sources: "semver"

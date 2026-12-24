@@ -3,6 +3,21 @@ name: "Interpretable Failures"
 law: "A function that fails for an interpretable reason returns that reason to its caller."
 why: "The caller who can respond to a failure needs the failure as data. A panic denies it the chance to interpret anything."
 how: "Propagate failures as values with their reason intact. Reserve panic for the unrecoverable."
-deliberate_break: "Panic. Is the deliberate break for broken invariants and programmer bugs (index out of range, impossible state). Never for input the caller could have fixed. Expect(\"why it cannot happen\") states the invariant."
-standards: "rust-enums"
-standards: "rust-result"
+scope: "Situations in Rust that involve interpretable failures."
+break_allowed: true
+deliberate_break {
+  condition: "Panic. Is the deliberate break for broken invariants and programmer bugs (index out of range, impossible state). Never for input the caller could have fixed. Expect(\"why it cannot happen\") states the invariant."
+  justification: "In the stated situation the trade-off for 'Interpretable Failures' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "rust-enums"
+  relevance: "Source supports principle 'Interpretable Failures' (interpretable-failures) of Rust: A function that fails for an interpretable reason returns that reason to its caller."
+}
+evidence {
+  source_id: "rust-result"
+  relevance: "Source supports principle 'Interpretable Failures' (interpretable-failures) of Rust: A function that fails for an interpretable reason returns that reason to its caller."
+}
+related_guides: "enums-and-matching-make-illegal-states-unrepresentable"
+related_guides: "errors-result-and-question-mark"
+related_guides: "rust-exhaustive-matching"

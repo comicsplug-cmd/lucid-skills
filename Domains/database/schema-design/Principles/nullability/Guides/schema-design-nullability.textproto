@@ -1,0 +1,35 @@
+id: "schema-design-nullability"
+principle_id: "nullability"
+title: "Mark it NOT NULL unless null is a distinct state."
+when: "When working on schema design and the rule 'Nullability' applies. Nullability is a decision about meaning."
+when_not: "The scope of 'Nullability' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Mark it NOT NULL unless null is a distinct state."
+  condition: "always"
+  expected: "Observable result after completing 'Mark it NOT NULL unless null is a distinct state'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a genuinely unknown or absent value may be null."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a genuinely unknown or absent value may be null'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A column that is \"never actually null\" has a rule living in application code."
+pitfalls: "Null used to mean several different things is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that nullability is a decision about meaning."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: null used to mean several different things does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-constraints"
+sources: "pg-domains"
+sources: "pg-exclude-constraints"

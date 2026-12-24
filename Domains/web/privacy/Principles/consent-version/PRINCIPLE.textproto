@@ -3,6 +3,21 @@ name: "Consent Version"
 law: "A consent record without a policy version cannot answer what was agreed."
 why: "The choices people made under an older policy are otherwise indistinguishable from current consent. ## Also stated in - Analytics. Consent."
 how: "Store the choice with a timestamp and the policy version."
-deliberate_break: "A policy that has never changed may record a constant version. Records with no timestamp or policy version are the defect."
-standards: "gdpr-art7"
-standards: "gdpr-recital30"
+scope: "Situations in Privacy that involve consent version."
+break_allowed: true
+deliberate_break {
+  condition: "A policy that has never changed may record a constant version. Records with no timestamp or policy version are the defect."
+  justification: "In the stated situation the trade-off for 'Consent Version' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "gdpr-art7"
+  relevance: "Source supports principle 'Consent Version' (consent-version) of Privacy: A consent record without a policy version cannot answer what was agreed."
+}
+evidence {
+  source_id: "gdpr-recital30"
+  relevance: "Source supports principle 'Consent Version' (consent-version) of Privacy: A consent record without a policy version cannot answer what was agreed."
+}
+related_guides: "privacy-consent-symmetry"
+related_guides: "privacy-gate-tags"
+related_guides: "privacy-refusal"

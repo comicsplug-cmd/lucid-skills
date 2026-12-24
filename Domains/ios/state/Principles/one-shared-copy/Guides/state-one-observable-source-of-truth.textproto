@@ -1,0 +1,62 @@
+id: "state-one-observable-source-of-truth"
+principle_id: "one-shared-copy"
+title: "Keep shared state in one @Observable model and one source of truth."
+when: "Two views need to show and update the same data. A view shows stale values when data changes. Deciding between @State, @Observable and @Environment."
+when_not: "The scope of 'One Shared Copy' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Keep view-local value state in @State structs so changes redraw the view."
+  condition: "always"
+  expected: "Observable result after completing 'Keep view-local value state in @State structs so changes redraw the view'"
+}
+steps {
+  instruction: "Put state shared by many views in one @Observable class."
+  condition: "always"
+  expected: "Observable result after completing 'Put state shared by many views in one @Observable class'"
+}
+steps {
+  instruction: "Create the shared model once with @State or at the app level, then inject it."
+  condition: "always"
+  expected: "Observable result after completing 'Create the shared model once with @State or at the app level, then inject it'"
+}
+steps {
+  instruction: "Let views read and mutate the model. Never keep hand-synced copies."
+  condition: "always"
+  expected: "Observable result after completing 'Let views read and mutate the model. Never keep hand-synced copies'"
+}
+steps {
+  instruction: "Derive computed values instead of storing the same fact twice."
+  condition: "always"
+  expected: "Observable result after completing 'Derive computed values instead of storing the same fact twice'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "One Shared Copy code artifact 1"
+  language: "swift"
+  body: "import Observation\nimport SwiftUI\n\n@Observable\nfinal class CounterModel {\n    var count = 0\n\n    func increment() { count += 1 }\n}\n\nstruct CounterView: View {\n    @State private var model = CounterModel()\n\n    var body: some View {\n        VStack {\n            Text(\"Count: \\(model.count)\")\n            Button(\"Add\") { model.increment() }\n        }\n    }\n}"
+}
+pitfalls: "Shared state copied into each view's @State → copies diverge on the first missed sync."
+pitfalls: "A class used with @State but not @Observable → the view shows stale values."
+pitfalls: "Recreating an @Observable model inside every body evaluation → state resets on redraw."
+pitfalls: "Storing the same fact twice and syncing by hand → two truths after the first update."
+verify {
+  method: "observation"
+  pass_condition: "View-local value state uses @State on a struct."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Shared state lives in one @Observable class owned at a stable scope."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No view holds a synced copy of shared state."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Changing the model redraws every view that reads it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "apple-swiftui-state"
+sources: "hws-state-observable"

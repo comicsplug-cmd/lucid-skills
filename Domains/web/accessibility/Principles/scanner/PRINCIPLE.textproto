@@ -3,7 +3,25 @@ name: "Scanner"
 law: "A scanner measures a fraction of compliance."
 why: "It catches contrast and missing alt but never whether a landmark is meaningful or a focus order makes sense. A clean scan says nothing about meaning."
 how: "Test with keyboard and screen reader before claiming conformance."
-deliberate_break: "A clean scan may gate obvious regressions in CI. Claiming conformance from a scan without keyboard and screen-reader testing is the defect."
-standards: "mdn-aria"
-standards: "mdn-button"
-standards: "w3-wai-tools"
+scope: "Situations in Accessibility that involve scanner."
+break_allowed: true
+deliberate_break {
+  condition: "A clean scan may gate obvious regressions in CI. Claiming conformance from a scan without keyboard and screen-reader testing is the defect."
+  justification: "In the stated situation the trade-off for 'Scanner' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-aria"
+  relevance: "Source supports principle 'Scanner' (scanner) of Accessibility: A scanner measures a fraction of compliance."
+}
+evidence {
+  source_id: "mdn-button"
+  relevance: "Source supports principle 'Scanner' (scanner) of Accessibility: A scanner measures a fraction of compliance."
+}
+evidence {
+  source_id: "w3-wai-tools"
+  relevance: "Source supports principle 'Scanner' (scanner) of Accessibility: A scanner measures a fraction of compliance."
+}
+related_guides: "accessibility-aria"
+related_guides: "accessibility-native-elements"
+related_guides: "accessibility-standard"

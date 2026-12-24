@@ -1,0 +1,41 @@
+id: "rust-one-owner"
+principle_id: "one-owner"
+title: "Name the owner of each value."
+when: "When working on rust and the rule 'One Owner' applies. Each value in Rust has exactly one owner at a time."
+when_not: "The scope of 'One Owner' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the owner of each value."
+  condition: "always"
+  expected: "Observable result after completing 'Name the owner of each value'"
+}
+steps {
+  instruction: "When it moves, the old name stops working by design."
+  condition: "always"
+  expected: "Observable result after completing 'When it moves, the old name stops working by design'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: shared ownership is deliberate when lifetimes are unknowable."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: shared ownership is deliberate when lifetimes are unknowable'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A moved value leaves its previous owner unable to use it."
+pitfalls: "The compiler enforces the single story of who holds the value now."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that each value in Rust has exactly one owner at a time."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "rust-borrowing"
+sources: "rust-drop"
+sources: "rust-ownership"
+sources: "rust-variables"

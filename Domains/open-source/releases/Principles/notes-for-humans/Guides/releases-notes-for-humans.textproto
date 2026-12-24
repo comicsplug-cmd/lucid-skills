@@ -1,0 +1,36 @@
+id: "releases-notes-for-humans"
+principle_id: "notes-for-humans"
+title: "Write release notes per audience: what is new, what broke, what to do about it."
+when: "When working on releases and the rule 'Notes for Humans' applies. Release notes state what changed for users, not what changed in commits."
+when_not: "The scope of 'Notes for Humans' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write release notes per audience: what is new, what broke, what to do about it."
+  condition: "always"
+  expected: "Observable result after completing 'Write release notes per audience: what is new, what broke, what to do about it'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a changelog entry may be auto-generated for a developer-only tool whose users read commits."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a changelog entry may be auto-generated for a developer-only tool whose users read commits'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A commit log is written for committers under time pressure."
+pitfalls: "Users need the change translated into what they can now do or must now redo."
+pitfalls: "Presenting a raw commit log to end users is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that release notes state what changed for users, not what changed in commits."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: presenting a raw commit log to end users does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "best-practices"
+sources: "gh-releases"
+sources: "starting-a-project"

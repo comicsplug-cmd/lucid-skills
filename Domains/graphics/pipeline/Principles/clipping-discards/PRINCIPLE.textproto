@@ -3,6 +3,21 @@ name: "Clipping Discards"
 law: "Clipping discards fragments outside the view, increasing performance."
 why: "Work outside the view is discarded before the expensive fragment stage. Geometry far off-screen costs transform, not shading."
 how: "Keep off-screen geometry cheap. Let clipping earn the performance it promises."
-deliberate_break: "Geometry that must cast shadows or feed a render-to-texture pass is not off-screen work to drop. Assuming clipping removes it is the defect."
-practitioner_notes: "learnopengl-depth-testing"
-practitioner_notes: "learnopengl-hello-triangle"
+scope: "Situations in Pipeline that involve clipping discards."
+break_allowed: true
+deliberate_break {
+  condition: "Geometry that must cast shadows or feed a render-to-texture pass is not off-screen work to drop. Assuming clipping removes it is the defect."
+  justification: "In the stated situation the trade-off for 'Clipping Discards' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "learnopengl-depth-testing"
+  relevance: "Source supports principle 'Clipping Discards' (clipping-discards) of Pipeline: Clipping discards fragments outside the view, increasing performance."
+}
+evidence {
+  source_id: "learnopengl-hello-triangle"
+  relevance: "Source supports principle 'Clipping Discards' (clipping-discards) of Pipeline: Clipping discards fragments outside the view, increasing performance."
+}
+related_guides: "geometry-draw-triangles-from-a-vertex-buffer"
+related_guides: "geometry-organization-specified"
+related_guides: "geometry-primitives-drawn"

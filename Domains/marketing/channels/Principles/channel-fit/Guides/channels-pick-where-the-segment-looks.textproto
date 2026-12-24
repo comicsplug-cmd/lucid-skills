@@ -1,0 +1,33 @@
+id: "channels-pick-where-the-segment-looks"
+principle_id: "channel-fit"
+title: "Pick the channels where the segment looks."
+when: "A campaign runs on a channel the segment does not use."
+when_not: "The scope of 'Channel Fit' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name where the segment looks."
+  condition: "always"
+  expected: "Observable result after completing 'Name where the segment looks'"
+}
+steps {
+  instruction: "Pick those channels."
+  condition: "always"
+  expected: "Observable result after completing 'Pick those channels'"
+}
+steps {
+  instruction: "Drop the other channels."
+  condition: "always"
+  expected: "Observable result after completing 'Drop the other channels'"
+}
+pitfalls: "The segment never uses the channel."
+pitfalls: "The budget is split over five channels."
+verify {
+  method: "observation"
+  pass_condition: "Each channel has a segment reason."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each channel has a budget."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mkt-segment"

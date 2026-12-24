@@ -3,6 +3,21 @@ name: "Transcode by Default"
 law: "Transcoding is the default. Streams are copied only when explicitly told to copy."
 why: "Ffmpeg will transcode all audio, video, and subtitle streams unless you specify -c copy for them. An unexamined pipeline rewrites streams nobody asked to change."
 how: "Decide per stream: transcode, copy, or drop. And write the decision in the command."
-deliberate_break: "A transcode is deliberate when a filter or codec change is the point (normalising sources, cutting, burning subtitles). Transcoding by accident is the defect."
-standards: "ffmpeg-documentation"
-standards: "mdn-webcodecs"
+scope: "Situations in Codecs that involve transcode by default."
+break_allowed: true
+deliberate_break {
+  condition: "A transcode is deliberate when a filter or codec change is the point (normalising sources, cutting, burning subtitles). Transcoding by accident is the defect."
+  justification: "In the stated situation the trade-off for 'Transcode by Default' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ffmpeg-documentation"
+  relevance: "Source supports principle 'Transcode by Default' (transcode-by-default) of Codecs: Transcoding is the default. Streams are copied only when explicitly told to copy."
+}
+evidence {
+  source_id: "mdn-webcodecs"
+  relevance: "Source supports principle 'Transcode by Default' (transcode-by-default) of Codecs: Transcoding is the default. Streams are copied only when explicitly told to copy."
+}
+related_guides: "codecs-chunks-to-frames"
+related_guides: "codecs-transcode-or-copy-per-stream"
+related_guides: "containers-format-choice"

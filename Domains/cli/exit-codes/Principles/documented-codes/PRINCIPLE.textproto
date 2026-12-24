@@ -3,6 +3,21 @@ name: "Documented Codes"
 law: "Every non-zero exit code the tool can return is documented in its help."
 why: "Callers cannot branch on codes they cannot discover. An undocumented code is an unstable interface."
 how: "List the exit-code map in --help (EXIT CODES section) and in the README."
-deliberate_break: "Internal or dev-only commands may leave codes undocumented. User-facing commands may not."
-standards: "rust-process-exit"
-practitioner_notes: "clig"
+scope: "Situations in Exit Codes that involve documented codes."
+break_allowed: true
+deliberate_break {
+  condition: "Internal or dev-only commands may leave codes undocumented. User-facing commands may not."
+  justification: "In the stated situation the trade-off for 'Documented Codes' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "clig"
+  relevance: "Source supports principle 'Documented Codes' (documented-codes) of Exit Codes: Every non-zero exit code the tool can return is documented in its help."
+}
+evidence {
+  source_id: "rust-process-exit"
+  relevance: "Source supports principle 'Documented Codes' (documented-codes) of Exit Codes: Every non-zero exit code the tool can return is documented in its help."
+}
+related_guides: "arguments-flags-over-prompts"
+related_guides: "arguments-never-prompt-in-scripts"
+related_guides: "arguments-required-means-guided"

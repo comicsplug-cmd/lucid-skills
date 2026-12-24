@@ -1,0 +1,33 @@
+id: "evidence-change-one-input"
+principle_id: "one-change"
+title: "Change one input per experiment."
+when: "An experiment changes the input and the build together."
+when_not: "The scope of 'One Change' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Change one input."
+  condition: "always"
+  expected: "Observable result after completing 'Change one input'"
+}
+steps {
+  instruction: "Hold the rest constant."
+  condition: "always"
+  expected: "Observable result after completing 'Hold the rest constant'"
+}
+steps {
+  instruction: "Record the input and the output."
+  condition: "always"
+  expected: "Observable result after completing 'Record the input and the output'"
+}
+pitfalls: "The build and the input change together."
+pitfalls: "The result has no cause."
+verify {
+  method: "observation"
+  pass_condition: "Each experiment changes one input."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each result names that input."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "re-variable"

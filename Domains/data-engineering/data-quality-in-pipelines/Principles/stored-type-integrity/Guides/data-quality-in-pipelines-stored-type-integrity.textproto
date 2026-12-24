@@ -1,0 +1,39 @@
+id: "data-quality-in-pipelines-stored-type-integrity"
+principle_id: "stored-type-integrity"
+title: "Test stored types, not just displayed values."
+when: "When working on data quality in pipelines and the rule 'Stored Type Integrity' applies. Quality checks include whether values are stored in the type their meaning requires."
+when_not: "The scope of 'Stored Type Integrity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Test stored types, not just displayed values."
+  condition: "always"
+  expected: "Observable result after completing 'Test stored types, not just displayed values'"
+}
+steps {
+  instruction: "Numbers stored as text fail the load."
+  condition: "always"
+  expected: "Observable result after completing 'Numbers stored as text fail the load'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a text column that is genuinely an identifier (postal code, phone) stays text."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a text column that is genuinely an identifier (postal code, phone) stays text'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A column that displays as numbers but is stored as text passes eyeball checks and fails every aggregate over it."
+pitfalls: "Storing a numeric quantity as text is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that quality checks include whether values are stored in the type their meaning requires."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: storing a numeric quantity as text does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "dbt-data-tests"
+sources: "mode-sql-data-types"

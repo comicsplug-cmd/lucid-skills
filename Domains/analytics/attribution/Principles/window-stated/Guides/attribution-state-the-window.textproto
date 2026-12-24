@@ -1,0 +1,33 @@
+id: "attribution-state-the-window"
+principle_id: "window-stated"
+title: "State the attribution window."
+when: "A report shows conversions with no window."
+when_not: "The scope of 'Window Stated' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the window in days."
+  condition: "always"
+  expected: "Observable result after completing 'Write the window in days'"
+}
+steps {
+  instruction: "Count the conversions after the window."
+  condition: "always"
+  expected: "Observable result after completing 'Count the conversions after the window'"
+}
+steps {
+  instruction: "Show the window with each number."
+  condition: "always"
+  expected: "Observable result after completing 'Show the window with each number'"
+}
+pitfalls: "The report hides the window."
+pitfalls: "Late conversions are missing."
+verify {
+  method: "observation"
+  pass_condition: "Each number states the window."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The window matches the decision cycle."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "web-analytics-ab"

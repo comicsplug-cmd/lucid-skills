@@ -3,6 +3,21 @@ name: "Personalised Page"
 law: "Personalised HTML in a shared cache is a data leak."
 why: "A cache keyed only by path serves one reader's page to the next. Per-user output must be marked private or assembled outside the shared layer."
 how: "Separate shared HTML from per-user fragments and keep personalised responses out of the cache."
-deliberate_break: "Shared fragments with no per-user data may be cached. Caching personalised HTML under a path-only key is the defect."
-standards: "mdn-cachecontrol"
-standards: "webdev-rendering"
+scope: "Situations in Rendering Strategy that involve personalised page."
+break_allowed: true
+deliberate_break {
+  condition: "Shared fragments with no per-user data may be cached. Caching personalised HTML under a path-only key is the defect."
+  justification: "In the stated situation the trade-off for 'Personalised Page' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-cachecontrol"
+  relevance: "Source supports principle 'Personalised Page' (personalised-page) of Rendering Strategy: Personalised HTML in a shared cache is a data leak."
+}
+evidence {
+  source_id: "webdev-rendering"
+  relevance: "Source supports principle 'Personalised Page' (personalised-page) of Rendering Strategy: Personalised HTML in a shared cache is a data leak."
+}
+related_guides: "rendering-strategy-double-paint"
+related_guides: "rendering-strategy-route-strategy"
+related_guides: "rendering-strategy-strategy-choice"

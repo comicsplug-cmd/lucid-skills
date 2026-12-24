@@ -1,0 +1,35 @@
+id: "community-health-files-present"
+principle_id: "health-files-present"
+title: "Add contributing guidelines and a code of conduct before the first outside."
+when: "When working on community and the rule 'Health Files Present' applies. A public project carries its community health files where newcomers find them first."
+when_not: "The scope of 'Health Files Present' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add contributing guidelines and a code of conduct before the first outside contributor arrives."
+  condition: "always"
+  expected: "Observable result after completing 'Add contributing guidelines and a code of conduct before the first outside contributor arrives'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a tiny personal experiment may publish without health files until it accepts outside contributors."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a tiny personal experiment may publish without health files until it accepts outside contributors'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Defaults applied across a maintainer's repositories mean a newcomer never has to guess whether conduct and contribution rules exist."
+pitfalls: "Inviting contributions without them is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a public project carries its community health files where newcomers find them first."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: inviting contributions without them does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "gh-health-files"
+sources: "gh-healthy-contributions"
+sources: "wikipedia-price-law"

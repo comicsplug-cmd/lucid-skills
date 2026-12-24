@@ -1,0 +1,35 @@
+id: "cloud-identity-untested-advice"
+principle_id: "untested-advice"
+title: "Validate and simulate every policy before trusting it, and review it against."
+when: "When working on cloud identity and the rule 'Untested Advice' applies. A policy copied from a tutorial is a hypothesis until it is validated in your account."
+when_not: "The scope of 'Untested Advice' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Validate and simulate every policy before trusting it, and review it against least privilege."
+  condition: "always"
+  expected: "Observable result after completing 'Validate and simulate every policy before trusting it, and review it against least privilege'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a reference policy may be a starting point."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a reference policy may be a starting point'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Examples optimise for readability and often carry wildcards or stale services, so pasted policy becomes production's biggest hole."
+pitfalls: "Advice deployed without validating it in your account is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a policy copied from a tutorial is a hypothesis until it is validated in your account."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: advice deployed without validating it in your account does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-access-analyzer"
+sources: "aws-iam-least-privilege"
+sources: "aws-iam-trust"

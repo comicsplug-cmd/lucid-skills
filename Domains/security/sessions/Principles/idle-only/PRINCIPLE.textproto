@@ -3,5 +3,17 @@ name: "Idle-only"
 law: "An idle-only session lives forever in a background tab."
 why: "Activity keeps resetting a clock that was meant to bound exposure."
 how: "Expire on both idle and absolute clocks."
-deliberate_break: "A display-only public page needs no timeout. A session that never expires absolutely is the defect."
-practitioner_notes: "owasp-session-management"
+scope: "Situations in Sessions that involve idle-only."
+break_allowed: true
+deliberate_break {
+  condition: "A display-only public page needs no timeout. A session that never expires absolutely is the defect."
+  justification: "In the stated situation the trade-off for 'Idle-only' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "owasp-session-management"
+  relevance: "Source supports principle 'Idle-only' (idle-only) of Sessions: An idle-only session lives forever in a background tab."
+}
+related_guides: "authentication-session"
+related_guides: "sessions-fixation"
+related_guides: "sessions-logout"

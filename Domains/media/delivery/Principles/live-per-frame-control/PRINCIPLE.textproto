@@ -3,6 +3,21 @@ name: "Live Per-Frame Control"
 law: "Live per-frame control requires processing frames individually as they arrive, not after the file is written."
 why: "Live streaming and browser editing must inspect or replace a frame before the next one is due. File-level tools only see the finished stream."
 how: "Use per-frame APIs or filters when frames must be altered in flight. Keep file-level tools for offline work."
-deliberate_break: "Offline batch jobs may deliberately trade per-frame control for throughput and simplicity. Using a batch pipeline where latency is the requirement is the defect."
-standards: "ffmpeg-documentation"
-standards: "mdn-webcodecs"
+scope: "Situations in Delivery that involve live per-frame control."
+break_allowed: true
+deliberate_break {
+  condition: "Offline batch jobs may deliberately trade per-frame control for throughput and simplicity. Using a batch pipeline where latency is the requirement is the defect."
+  justification: "In the stated situation the trade-off for 'Live Per-Frame Control' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ffmpeg-documentation"
+  relevance: "Source supports principle 'Live Per-Frame Control' (live-per-frame-control) of Delivery: Live per-frame control requires processing frames individually as they arrive, not after the file is written."
+}
+evidence {
+  source_id: "mdn-webcodecs"
+  relevance: "Source supports principle 'Live Per-Frame Control' (live-per-frame-control) of Delivery: Live per-frame control requires processing frames individually as they arrive, not after the file is written."
+}
+related_guides: "codecs-chunks-to-frames"
+related_guides: "codecs-transcode-by-default"
+related_guides: "codecs-transcode-or-copy-per-stream"

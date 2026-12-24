@@ -1,0 +1,39 @@
+id: "weight-squash-and-stretch"
+principle_id: "squash-stretch"
+title: "Use squash and stretch to show force"
+when: "The ball hits the floor and stays round."
+when_not: "The scope of 'Squash Stretch' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Squash on impact"
+  condition: "always"
+  expected: "Observable result after completing 'Squash on impact'"
+}
+steps {
+  instruction: "Stretch on the fast move"
+  condition: "always"
+  expected: "Observable result after completing 'Stretch on the fast move'"
+}
+steps {
+  instruction: "Keep volume the same"
+  condition: "always"
+  expected: "Observable result after completing 'Keep volume the same'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Squash Stretch code artifact 1"
+  language: "rust"
+  body: "pub fn volume(w: f32, h: f32) -> f32 { w * h }"
+}
+pitfalls: "The ball looks like a stone"
+pitfalls: "The impact has no force"
+verify {
+  method: "observation"
+  pass_condition: "The form deforms on impact"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The volume stays constant"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-animation"

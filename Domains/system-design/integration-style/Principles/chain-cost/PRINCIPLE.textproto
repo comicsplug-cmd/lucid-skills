@@ -3,7 +3,25 @@ name: "Chain Cost"
 law: "A synchronous chain costs the sum of its links' latency and its weakest link's availability."
 why: "Five sequential calls at 40ms each and 99. 9% uptime each become a slow, fragile 'single' request, even though every service looks healthy alone."
 how: "Count the chain's latency and availability before adding another synchronous hop."
-deliberate_break: "A co-located call may be cheap. A long synchronous chain treated as one call is the defect."
-practitioner_notes: "fowler-consumer-driven-contracts"
-practitioner_notes: "fowler-event-driven"
-practitioner_notes: "fowler-microservices"
+scope: "Situations in Integration Style that involve chain cost."
+break_allowed: true
+deliberate_break {
+  condition: "A co-located call may be cheap. A long synchronous chain treated as one call is the defect."
+  justification: "In the stated situation the trade-off for 'Chain Cost' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-consumer-driven-contracts"
+  relevance: "Source supports principle 'Chain Cost' (chain-cost) of Integration Style: A synchronous chain costs the sum of its links' latency and its weakest link's availability."
+}
+evidence {
+  source_id: "fowler-event-driven"
+  relevance: "Source supports principle 'Chain Cost' (chain-cost) of Integration Style: A synchronous chain costs the sum of its links' latency and its weakest link's availability."
+}
+evidence {
+  source_id: "fowler-microservices"
+  relevance: "Source supports principle 'Chain Cost' (chain-cost) of Integration Style: A synchronous chain costs the sum of its links' latency and its weakest link's availability."
+}
+related_guides: "contracts-compatibility-rule"
+related_guides: "contracts-contract-test"
+related_guides: "contracts-presence-rule"

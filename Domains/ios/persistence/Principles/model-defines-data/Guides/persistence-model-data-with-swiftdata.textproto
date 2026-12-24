@@ -1,0 +1,62 @@
+id: "persistence-model-data-with-swiftdata"
+principle_id: "model-defines-data"
+title: "Model persisted objects with SwiftData @Model and a ModelContainer."
+when: "Adding persistence to a SwiftUI app. Data needs sorting, querying or linking between objects. Deciding between SwiftData, Codable and UserDefaults."
+when_not: "The scope of 'Model Defines Data' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Declare each persisted type once as an @Model class with the properties it stores."
+  condition: "always"
+  expected: "Observable result after completing 'Declare each persisted type once as an @Model class with the properties it stores'"
+}
+steps {
+  instruction: "Attach a ModelContainer to the app's scene."
+  condition: "always"
+  expected: "Observable result after completing 'Attach a ModelContainer to the app's scene'"
+}
+steps {
+  instruction: "Read and write objects through the model context and @Query rather than hand-written files."
+  condition: "always"
+  expected: "Observable result after completing 'Read and write objects through the model context and @Query rather than hand-written files'"
+}
+steps {
+  instruction: "Use SwiftData when data sorts, queries or links. Keep lone settings in UserDefaults."
+  condition: "always"
+  expected: "Observable result after completing 'Use SwiftData when data sorts, queries or links. Keep lone settings in UserDefaults'"
+}
+steps {
+  instruction: "Let the framework save changes. Call save explicitly only at meaningful boundaries."
+  condition: "always"
+  expected: "Observable result after completing 'Let the framework save changes. Call save explicitly only at meaningful boundaries'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Model Defines Data code artifact 1"
+  language: "swift"
+  body: "import SwiftData\nimport SwiftUI\n\n@Model\nfinal class TaskItem {\n    var title: String\n    var isDone: Bool\n\n    init(title: String, isDone: Bool = false) {\n        self.title = title\n        self.isDone = isDone\n    }\n}\n\n@main\nstruct TasksApp: App {\n    var body: some Scene {\n        WindowGroup { ContentView() }\n            .modelContainer(for: TaskItem.self)\n    }\n}"
+}
+pitfalls: "Hand-written serialisation beside @Model → two schemas to keep aligned."
+pitfalls: "Reaching for SwiftData for a single toggle → schema and container for a key-value fact."
+pitfalls: "Flattening linked objects into key-value storage → relations become manual lookups."
+pitfalls: "Saving after every keystroke by hand → needless I/O the framework already manages."
+verify {
+  method: "observation"
+  pass_condition: "Each persisted type is declared once as an @Model class."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A ModelContainer is installed on the app scene and used by its views."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Queries and sorting go through SwiftData. Lone settings stay in UserDefaults."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The schema matches the properties the app reads and writes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "apple-swiftdata-modelcontainer"
+sources: "hws-swiftdata-intro"

@@ -1,0 +1,39 @@
+id: "procedural-name-each-parameter"
+principle_id: "parameter-named"
+title: "Give each procedural parameter a name and range"
+when: "A slider called amount changes the whole image."
+when_not: "The scope of 'Parameter Named' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the parameter for its effect"
+  condition: "always"
+  expected: "Observable result after completing 'Name the parameter for its effect'"
+}
+steps {
+  instruction: "Set the range"
+  condition: "always"
+  expected: "Observable result after completing 'Set the range'"
+}
+steps {
+  instruction: "Clamp the input"
+  condition: "always"
+  expected: "Observable result after completing 'Clamp the input'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Parameter Named code artifact 1"
+  language: "rust"
+  body: "pub fn clamped(x: f32, low: f32, high: f32) -> f32 { x.max(low).min(high) }"
+}
+pitfalls: "No one knows what amount does"
+pitfalls: "The parameter breaks the image"
+verify {
+  method: "observation"
+  pass_condition: "Each parameter has a name and a range"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The input is clamped"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-digital-art"

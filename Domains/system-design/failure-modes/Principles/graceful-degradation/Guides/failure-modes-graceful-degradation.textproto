@@ -1,0 +1,35 @@
+id: "failure-modes-graceful-degradation"
+principle_id: "graceful-degradation"
+title: "Decide in advance which work is shed first when capacity runs out."
+when: "When working on failure modes and the rule 'Graceful Degradation' applies. Overload is answered by shedding less-important work, not by serving everything slower."
+when_not: "The scope of 'Graceful Degradation' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Decide in advance which work is shed first when capacity runs out."
+  condition: "always"
+  expected: "Observable result after completing 'Decide in advance which work is shed first when capacity runs out'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a system with no overload path yet may simply fail fast."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a system with no overload path yet may simply fail fast'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Trying to serve every request under overload turns a partial slowdown into a total outage, while shedding keeps the critical path alive."
+pitfalls: "Shedding everything or nothing by default is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that overload is answered by shedding less-important work, not by serving everything slower."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: shedding everything or nothing by default does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-backoff"
+sources: "aws-queue-backlogs-pool"
+sources: "wikipedia-fallacies-distributed"

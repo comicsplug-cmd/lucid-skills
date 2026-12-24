@@ -1,0 +1,33 @@
+id: "test-review-snapshot-cost"
+principle_id: "snapshot-cost"
+title: "Prefer explicit assertions over snapshots where possible."
+when: "When working on test review and the rule 'Snapshot Cost' applies. Snapshot tests couple to output structure. They break on innocent changes."
+when_not: "The scope of 'Snapshot Cost' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Prefer explicit assertions over snapshots where possible."
+  condition: "always"
+  expected: "Observable result after completing 'Prefer explicit assertions over snapshots where possible'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: snapshot tests couple to output structure."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: snapshot tests couple to output structure'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A snapshot test that breaks on every innocent change trains the team to ignore it."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that snapshot tests couple to output structure. They break on innocent changes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-testpyramid"
+sources: "google-review"

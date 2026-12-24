@@ -3,6 +3,20 @@ name: "Measures"
 law: "Coverage measures execution, not protection."
 why: "A line can be executed by an assertion-free test, so the number rises while the guarantee does not."
 how: "Read coverage as a symptom and delete tests that cannot fail."
-deliberate_break: "Coverage may be treated as protection. Equating execution with safety is the defect."
-practitioner_notes: "coverage"
-practitioner_notes: "risk-based-testing"
+scope: "Situations in Strategy that involve measures."
+break_allowed: true
+deliberate_break {
+  condition: "Coverage may be treated as protection. Equating execution with safety is the defect."
+  justification: "In the stated situation the trade-off for 'Measures' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "coverage"
+  relevance: "Source supports principle 'Measures' (measures) of Strategy: Coverage measures execution, not protection."
+}
+evidence {
+  source_id: "risk-based-testing"
+  relevance: "Source supports principle 'Measures' (measures) of Strategy: Coverage measures execution, not protection."
+}
+related_guides: "strategy-domain"
+related_guides: "strategy-risk-bet"

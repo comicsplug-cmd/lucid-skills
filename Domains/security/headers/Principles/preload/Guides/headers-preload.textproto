@@ -1,0 +1,36 @@
+id: "headers-preload"
+principle_id: "preload"
+title: "Confirm every subdomain serves HTTPS before preloading."
+when: "When working on headers and the rule 'Preload' applies. Preload is effectively irreversible."
+when_not: "The scope of 'Preload' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Confirm every subdomain serves HTTPS before preloading."
+  condition: "always"
+  expected: "Observable result after completing 'Confirm every subdomain serves HTTPS before preloading'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a subdomain with no HTTPS yet may stay off the list."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a subdomain with no HTTPS yet may stay off the list'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Once a domain is on the list, browsers enforce HSTS until a very long max-age expires."
+pitfalls: "Preloading before every subdomain is ready is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that preload is effectively irreversible."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: preloading before every subdomain is ready does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-cors-credentials"
+sources: "mdn-csp"
+sources: "mdn-hsts"
+sources: "owasp-headers"

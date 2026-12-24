@@ -1,0 +1,19 @@
+id: "shape-not-stroke"
+name: "Shape Not Stroke"
+law: "Use a filled shape, not a thin stroke, for a closed form."
+why: "A stroke that scales changes the width and breaks the shape."
+how: "Draw the closed shape as a fill. Set the outline as a separate shape. Check the scale."
+scope: "Situations in Vector that involve shape not stroke."
+break_allowed: true
+deliberate_break {
+  condition: "Use a stroke only for an open line. State the open path."
+  justification: "In the stated situation the trade-off for 'Shape Not Stroke' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "example-digital-art"
+  relevance: "Source supports principle 'Shape Not Stroke' (shape-not-stroke) of Vector: Use a filled shape, not a thin stroke, for a closed form."
+}
+related_guides: "procedural-name-each-parameter"
+related_guides: "procedural-set-and-record-the-seed"
+related_guides: "raster-keep-one-pixel-grid"

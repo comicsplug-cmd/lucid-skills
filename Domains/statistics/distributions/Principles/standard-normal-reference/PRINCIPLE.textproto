@@ -3,6 +3,21 @@ name: "Standard Normal Reference"
 law: "The standard normal is the reference distribution, described in standard units."
 why: "Standardising puts distributions on one comparable scale. Raw-unit comparisons across different scales compare units, not data."
 how: "Convert to standard units before comparing areas, tails or extremes across distributions."
-deliberate_break: "Raw units may be compared directly when both measures share the same scale and unit. Standardising is for comparisons across different scales. Standardising to hide a unit difference is the defect."
-standards: "ose-normal-distribution"
-standards: "ose-sampling-distributions"
+scope: "Situations in Distributions that involve standard normal reference."
+break_allowed: true
+deliberate_break {
+  condition: "Raw units may be compared directly when both measures share the same scale and unit. Standardising is for comparisons across different scales. Standardising to hide a unit difference is the defect."
+  justification: "In the stated situation the trade-off for 'Standard Normal Reference' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ose-normal-distribution"
+  relevance: "Source supports principle 'Standard Normal Reference' (standard-normal-reference) of Distributions: The standard normal is the reference distribution, described in standard units."
+}
+evidence {
+  source_id: "ose-sampling-distributions"
+  relevance: "Source supports principle 'Standard Normal Reference' (standard-normal-reference) of Distributions: The standard normal is the reference distribution, described in standard units."
+}
+related_guides: "distributions-binomial-by-normal"
+related_guides: "distributions-describe-shape-before-mean"
+related_guides: "sampling-count-independent-units"

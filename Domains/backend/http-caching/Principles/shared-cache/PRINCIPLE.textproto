@@ -3,7 +3,25 @@ name: "Shared Cache"
 law: "A shared cache assumes the answer is the same for everyone."
 why: "It stores one representation under one key and hands it to the next caller."
 how: "Mark anything derived from the caller private before it reaches a shared cache."
-deliberate_break: "Truly public, caller-independent content may be shared. Caller-derived content without private is the defect."
-standards: "mdn-if-none-match"
-standards: "mdn-vary"
-standards: "rfc9111"
+scope: "Situations in Http Caching that involve shared cache."
+break_allowed: true
+deliberate_break {
+  condition: "Truly public, caller-independent content may be shared. Caller-derived content without private is the defect."
+  justification: "In the stated situation the trade-off for 'Shared Cache' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-if-none-match"
+  relevance: "Source supports principle 'Shared Cache' (shared-cache) of Http Caching: A shared cache assumes the answer is the same for everyone."
+}
+evidence {
+  source_id: "mdn-vary"
+  relevance: "Source supports principle 'Shared Cache' (shared-cache) of Http Caching: A shared cache assumes the answer is the same for everyone."
+}
+evidence {
+  source_id: "rfc9111"
+  relevance: "Source supports principle 'Shared Cache' (shared-cache) of Http Caching: A shared cache assumes the answer is the same for everyone."
+}
+related_guides: "http-caching-cache-key"
+related_guides: "http-caching-keys-and-validators"
+related_guides: "http-caching-purge-race"

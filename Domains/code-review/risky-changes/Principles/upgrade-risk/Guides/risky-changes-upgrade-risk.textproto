@@ -1,0 +1,32 @@
+id: "risky-changes-upgrade-risk"
+principle_id: "upgrade-risk"
+title: "Review the changelog, diff and migration notes for every dependency upgrade."
+when: "When working on risky changes and the rule 'Upgrade Risk' applies. Dependency upgrades are code changes. Review them like code."
+when_not: "The scope of 'Upgrade Risk' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Review the changelog, diff and migration notes for every dependency upgrade."
+  condition: "always"
+  expected: "Observable result after completing 'Review the changelog, diff and migration notes for every dependency upgrade'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: dependency upgrades carry hidden risk."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: dependency upgrades carry hidden risk'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A dependency upgrade can introduce breaking changes, vulnerabilities or new behaviour."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that dependency upgrades are code changes. Review them like code."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "google-review"

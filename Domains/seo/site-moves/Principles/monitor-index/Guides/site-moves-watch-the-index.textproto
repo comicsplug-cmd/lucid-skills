@@ -1,0 +1,33 @@
+id: "site-moves-watch-the-index"
+principle_id: "monitor-index"
+title: "Check the index and traffic after a move."
+when: "A site move ends with no index check."
+when_not: "The scope of 'Monitor Index' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Record the baseline."
+  condition: "always"
+  expected: "Observable result after completing 'Record the baseline'"
+}
+steps {
+  instruction: "Watch the index count each day."
+  condition: "always"
+  expected: "Observable result after completing 'Watch the index count each day'"
+}
+steps {
+  instruction: "Watch organic traffic each day."
+  condition: "always"
+  expected: "Observable result after completing 'Watch organic traffic each day'"
+}
+pitfalls: "The index count drops with no alert."
+pitfalls: "The move has no baseline."
+verify {
+  method: "observation"
+  pass_condition: "Each move has a baseline."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each drop has an owner."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "seo-mobile"

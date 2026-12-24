@@ -1,0 +1,35 @@
+id: "status-codes-partial-outcomes"
+principle_id: "partial-outcomes"
+title: "Return 200 with a per-item result and let each item carry its own outcome."
+when: "When working on status codes and the rule 'Partial Outcomes' applies. One request can have more than one outcome."
+when_not: "The scope of 'Partial Outcomes' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Return 200 with a per-item result and let each item carry its own outcome."
+  condition: "always"
+  expected: "Observable result after completing 'Return 200 with a per-item result and let each item carry its own outcome'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an all-or-nothing batch may fail with one status."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an all-or-nothing batch may fail with one status'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A batch that half succeeded has no single code that is honest about both halves."
+pitfalls: "Reporting a half-succeeded batch as one clean outcome is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that one request can have more than one outcome."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: reporting a half-succeeded batch as one clean outcome does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-207"
+sources: "mdn-403"
+sources: "rfc9110"

@@ -1,0 +1,39 @@
+id: "light-start-with-one-source"
+principle_id: "one-source"
+title: "Start with one light source"
+when: "Two shadows cross the face with no control."
+when_not: "The scope of 'One Source' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Place one light"
+  condition: "always"
+  expected: "Observable result after completing 'Place one light'"
+}
+steps {
+  instruction: "Check the shadow"
+  condition: "always"
+  expected: "Observable result after completing 'Check the shadow'"
+}
+steps {
+  instruction: "Add a fill only for a reason"
+  condition: "always"
+  expected: "Observable result after completing 'Add a fill only for a reason'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "One Source code artifact 1"
+  language: "rust"
+  body: "pub fn one_shadow(shadows: u32) -> bool { shadows <= 1 }"
+}
+pitfalls: "Two shadows point two ways"
+pitfalls: "The face has no shape"
+verify {
+  method: "observation"
+  pass_condition: "One light shapes the face"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each second light has a reason"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-photography"

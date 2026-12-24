@@ -3,9 +3,33 @@ name: "JSON-Mode Limits"
 law: "Valid JSON is not schema compliance, and JSON mode alone does not enforce fields."
 why: "JSON mode guarantees syntax only. Schema adherence needs structured outputs and validation."
 how: "Prefer structured outputs over JSON mode, and validate parsed objects against the schema."
-deliberate_break: "Valid JSON may be read as schema compliance. Trusting JSON mode to enforce required fields is the defect."
-standards: "anthropic-structured-outputs"
-standards: "json-schema"
-standards: "openai-structured-outputs"
-practitioner_notes: "guidance"
-practitioner_notes: "outlines"
+scope: "Situations in Structured Output that involve json-mode limits."
+break_allowed: true
+deliberate_break {
+  condition: "Valid JSON may be read as schema compliance. Trusting JSON mode to enforce required fields is the defect."
+  justification: "In the stated situation the trade-off for 'JSON-Mode Limits' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-structured-outputs"
+  relevance: "Source supports principle 'JSON-Mode Limits' (json-mode-limits) of Structured Output: Valid JSON is not schema compliance, and JSON mode alone does not enforce fields."
+}
+evidence {
+  source_id: "guidance"
+  relevance: "Source supports principle 'JSON-Mode Limits' (json-mode-limits) of Structured Output: Valid JSON is not schema compliance, and JSON mode alone does not enforce fields."
+}
+evidence {
+  source_id: "json-schema"
+  relevance: "Source supports principle 'JSON-Mode Limits' (json-mode-limits) of Structured Output: Valid JSON is not schema compliance, and JSON mode alone does not enforce fields."
+}
+evidence {
+  source_id: "openai-structured-outputs"
+  relevance: "Source supports principle 'JSON-Mode Limits' (json-mode-limits) of Structured Output: Valid JSON is not schema compliance, and JSON mode alone does not enforce fields."
+}
+evidence {
+  source_id: "outlines"
+  relevance: "Source supports principle 'JSON-Mode Limits' (json-mode-limits) of Structured Output: Valid JSON is not schema compliance, and JSON mode alone does not enforce fields."
+}
+related_guides: "structured-output-constrained-decoding"
+related_guides: "structured-output-schema-strict"
+related_guides: "structured-output-wide-vs-strict"

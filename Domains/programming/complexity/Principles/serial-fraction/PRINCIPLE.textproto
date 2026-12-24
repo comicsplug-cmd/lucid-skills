@@ -3,6 +3,20 @@ name: "Serial Fraction"
 law: "Speedup is capped by the serial fraction: half serial means at most twice as fast."
 why: "Amdahl's law caps speedup at the serial residue: if 50% of work is parallel, the best possible speedup is 2x."
 how: "Measure the serial fraction before parallelising, and shrink it before adding workers past the cap."
-deliberate_break: "A one-off batch may add workers without shrinking the serial part when its deadline is loose. Ignoring a hard cap on speedup is the defect."
-practitioner_notes: "wikipedia-amdahl"
-practitioner_notes: "wikipedia-big-o"
+scope: "Situations in Complexity that involve serial fraction."
+break_allowed: true
+deliberate_break {
+  condition: "A one-off batch may add workers without shrinking the serial part when its deadline is loose. Ignoring a hard cap on speedup is the defect."
+  justification: "In the stated situation the trade-off for 'Serial Fraction' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "wikipedia-amdahl"
+  relevance: "Source supports principle 'Serial Fraction' (serial-fraction) of Complexity: Speedup is capped by the serial fraction: half serial means at most twice as fast."
+}
+evidence {
+  source_id: "wikipedia-big-o"
+  relevance: "Source supports principle 'Serial Fraction' (serial-fraction) of Complexity: Speedup is capped by the serial fraction: half serial means at most twice as fast."
+}
+related_guides: "complexity-fix-the-growth-class-first"
+related_guides: "complexity-growth-rate"

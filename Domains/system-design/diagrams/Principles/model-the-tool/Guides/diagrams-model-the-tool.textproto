@@ -1,0 +1,34 @@
+id: "diagrams-model-the-tool"
+principle_id: "model-the-tool"
+title: "Keep the model as code or structured text and generate the diagrams from it."
+when: "When working on diagrams and the rule 'Model the Tool' applies. A living architecture model is expressed so a tool can check and regenerate it."
+when_not: "The scope of 'Model the Tool' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Keep the model as code or structured text and generate the diagrams from it."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the model as code or structured text and generate the diagrams from it'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a quick hand sketch for one conversation is fine."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a quick hand sketch for one conversation is fine'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A diagram drawn once in a graphics tool cannot be reviewed, diffed or tested, so it quietly stops matching the system."
+pitfalls: "A model no tool can check or regenerate is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a living architecture model is expressed so a tool can check and regenerate it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a model no tool can check or regenerate does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "c4model"
+sources: "fowler-continuous-integration"

@@ -3,8 +3,29 @@ name: "Consistency Scope"
 law: "Consistency is a per-operation requirement, not a system property."
 why: "A transfer and an activity feed in the same product need different guarantees, so one global answer is wrong for at least one of them."
 how: "State the requirement and the staleness window on each operation."
-deliberate_break: "A read-only reporting path may be weak everywhere. Strong consistency demanded everywhere is the defect."
-practitioner_notes: "aws-idempotent-apis"
-practitioner_notes: "kleppmann-locking"
-practitioner_notes: "wikipedia-cap-theorem"
-practitioner_notes: "wikipedia-linearizability"
+scope: "Situations in Consistency Models that involve consistency scope."
+break_allowed: true
+deliberate_break {
+  condition: "A read-only reporting path may be weak everywhere. Strong consistency demanded everywhere is the defect."
+  justification: "In the stated situation the trade-off for 'Consistency Scope' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-idempotent-apis"
+  relevance: "Source supports principle 'Consistency Scope' (consistency-scope) of Consistency Models: Consistency is a per-operation requirement, not a system property."
+}
+evidence {
+  source_id: "kleppmann-locking"
+  relevance: "Source supports principle 'Consistency Scope' (consistency-scope) of Consistency Models: Consistency is a per-operation requirement, not a system property."
+}
+evidence {
+  source_id: "wikipedia-cap-theorem"
+  relevance: "Source supports principle 'Consistency Scope' (consistency-scope) of Consistency Models: Consistency is a per-operation requirement, not a system property."
+}
+evidence {
+  source_id: "wikipedia-linearizability"
+  relevance: "Source supports principle 'Consistency Scope' (consistency-scope) of Consistency Models: Consistency is a per-operation requirement, not a system property."
+}
+related_guides: "consistency-models-committed-publish"
+related_guides: "consistency-models-duplicate-delivery"
+related_guides: "consistency-models-measured-convergence"

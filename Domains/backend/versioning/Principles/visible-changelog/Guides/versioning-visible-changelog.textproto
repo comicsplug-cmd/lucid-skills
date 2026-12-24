@@ -1,0 +1,36 @@
+id: "versioning-visible-changelog"
+principle_id: "visible-changelog"
+title: "Publish the change where the contract is advertised."
+when: "When working on versioning and the rule 'Visible Changelog' applies. A changelog behind a blog post is invisible to the client that needs it."
+when_not: "The scope of 'Visible Changelog' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Publish the change where the contract is advertised."
+  condition: "always"
+  expected: "Observable result after completing 'Publish the change where the contract is advertised'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an internal API with one team may announce changes in chat."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an internal API with one team may announce changes in chat'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The developer debugging a failure looks at the version root."
+pitfalls: "Changes invisible at the contract's own home are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a changelog behind a blog post is invisible to the client that needs it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: changes invisible at the contract's own home does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "keepachangelog"
+sources: "rfc8594"
+sources: "rfc9745"
+sources: "semver"

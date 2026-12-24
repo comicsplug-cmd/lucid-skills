@@ -1,0 +1,62 @@
+id: "control-flow-write-conditions-in-problem-terms"
+principle_id: "conditions-in-problem-terms"
+title: "Write conditions in problem terms with visible exits."
+when: "A condition needs translation to be understood. A loop's exit is buried in its body. A function has nested branches with distant outcomes."
+when_not: "The scope of 'Conditions in Problem Terms' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Phrase each condition in the problem's terms and translate only at the boundary."
+  condition: "always"
+  expected: "Observable result after completing 'Phrase each condition in the problem's terms and translate only at the boundary'"
+}
+steps {
+  instruction: "Put the loop's normal exit at its head. Reserve interior exits for exceptions."
+  condition: "always"
+  expected: "Observable result after completing 'Put the loop's normal exit at its head. Reserve interior exits for exceptions'"
+}
+steps {
+  instruction: "Keep each branch short enough that outcome and condition share one view."
+  condition: "always"
+  expected: "Observable result after completing 'Keep each branch short enough that outcome and condition share one view'"
+}
+steps {
+  instruction: "Give each branch one real decision. Merge branches deciding the same thing."
+  condition: "always"
+  expected: "Observable result after completing 'Give each branch one real decision. Merge branches deciding the same thing'"
+}
+steps {
+  instruction: "Rename variables until the condition reads as a sentence."
+  condition: "always"
+  expected: "Observable result after completing 'Rename variables until the condition reads as a sentence'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Conditions in Problem Terms code artifact 1"
+  language: "python"
+  body: "from dataclasses import dataclass\n\n@dataclass\nclass Account:\n    balance: int\n    frozen: bool\n\ndef can_withdraw(account: Account, amount: int) -> bool:\n    sufficient_funds = account.balance >= amount\n    account_active = not account.frozen\n    return sufficient_funds and account_active\n\ndef total(amounts: list[int]) -> int:\n    running = 0\n    for amount in amounts:\n        if amount < 0:\n            break\n        running += amount\n    return running\n\nprint(can_withdraw(Account(100, False), 40), total([5, 10, 20]))"
+}
+pitfalls: "Machine terms in the core condition → every reader translates."
+pitfalls: "Exits hidden mid-body → reading the loop becomes a search for the way out."
+pitfalls: "An outcome far below its condition → the reader holds the test in memory."
+pitfalls: "A branch deciding two things → both hide behind one test."
+verify {
+  method: "observation"
+  pass_condition: "Each condition reads in the problem's vocabulary."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The normal loop exit is at the loop head."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each branch is short enough to read beside its condition."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every branch maps to one distinct decision."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cs50-conditionals"
+sources: "mdn-conditionals"

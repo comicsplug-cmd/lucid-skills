@@ -3,5 +3,17 @@ name: "Offline Path"
 law: "Give offline events their own ingestion path."
 why: "Offline conversions have no browser event and no cookie."
 how: "Collect offline events from the source system. Join them on a stated key."
-deliberate_break: "Join offline events only when a shared key exists. State the match rate."
-practitioner_notes: "web-analytics-segment"
+scope: "Situations in Attribution that involve offline path."
+break_allowed: true
+deliberate_break {
+  condition: "Join offline events only when a shared key exists. State the match rate."
+  justification: "In the stated situation the trade-off for 'Offline Path' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "web-analytics-segment"
+  relevance: "Source supports principle 'Offline Path' (offline-path) of Attribution: Give offline events their own ingestion path."
+}
+related_guides: "attribution-name-the-model"
+related_guides: "experimentation-size-the-sample"
+related_guides: "measurement-split-by-segment"

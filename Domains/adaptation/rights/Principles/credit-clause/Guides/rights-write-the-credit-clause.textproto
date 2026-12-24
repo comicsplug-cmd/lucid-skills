@@ -1,0 +1,39 @@
+id: "rights-write-the-credit-clause"
+principle_id: "credit-clause"
+title: "Write the credit line and its placement"
+when: "The author name is missing from the poster."
+when_not: "The scope of 'Credit Clause' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the credit text"
+  condition: "always"
+  expected: "Observable result after completing 'Write the credit text'"
+}
+steps {
+  instruction: "Write placement and size"
+  condition: "always"
+  expected: "Observable result after completing 'Write placement and size'"
+}
+steps {
+  instruction: "Put both in the contract"
+  condition: "always"
+  expected: "Observable result after completing 'Put both in the contract'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Credit Clause code artifact 1"
+  language: "rust"
+  body: "pub fn credit_set(text: &str, place: &str) -> bool { !text.is_empty() && !place.is_empty() }"
+}
+pitfalls: "The poster has no author name"
+pitfalls: "The credit is in the end crawl only"
+verify {
+  method: "observation"
+  pass_condition: "The contract states the credit"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The placement is defined"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-adaptation"

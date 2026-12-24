@@ -3,6 +3,21 @@ name: "Container Is Not Codec"
 law: "A container format holds streams. It is not itself the codec that compresses them."
 why: "DVD-Video is not a directly accessible, linear container format in the traditional sense. Naming the container says nothing about the streams inside it."
 how: "Name container and codec separately in every format decision. One without the other is half a specification."
-deliberate_break: "Shorthand ('an MP4 stream') is acceptable in conversation once container and codec are named in the specification. Leaving either unnamed in a format decision is the defect."
-standards: "ffmpeg-documentation"
-standards: "ffmpeg-formats"
+scope: "Situations in Containers that involve container is not codec."
+break_allowed: true
+deliberate_break {
+  condition: "Shorthand ('an MP4 stream') is acceptable in conversation once container and codec are named in the specification. Leaving either unnamed in a format decision is the defect."
+  justification: "In the stated situation the trade-off for 'Container Is Not Codec' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ffmpeg-documentation"
+  relevance: "Source supports principle 'Container Is Not Codec' (container-is-not-codec) of Containers: A container format holds streams. It is not itself the codec that compresses them."
+}
+evidence {
+  source_id: "ffmpeg-formats"
+  relevance: "Source supports principle 'Container Is Not Codec' (container-is-not-codec) of Containers: A container format holds streams. It is not itself the codec that compresses them."
+}
+related_guides: "codecs-chunks-to-frames"
+related_guides: "codecs-transcode-by-default"
+related_guides: "codecs-transcode-or-copy-per-stream"

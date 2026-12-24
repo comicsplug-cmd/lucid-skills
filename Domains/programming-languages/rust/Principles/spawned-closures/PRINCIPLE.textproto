@@ -3,8 +3,29 @@ name: "Spawned Closures"
 law: "A new thread is created by passing a closure to thread::spawn."
 why: "The spawn call is where a unit of independent work crosses into simultaneous execution. What it captures decides what it may touch."
 how: "Pass each thread a closure owning or borrowing exactly what its work needs."
-deliberate_break: "Thread::scope is the deliberate alternative when workers must borrow non-'static data. Scoped threads let the borrow checker prove they join before the data drops."
-standards: "rust-channels"
-standards: "rust-shared-state"
-standards: "rust-threads"
-standards: "rust-variables"
+scope: "Situations in Rust that involve spawned closures."
+break_allowed: true
+deliberate_break {
+  condition: "Thread::scope is the deliberate alternative when workers must borrow non-'static data. Scoped threads let the borrow checker prove they join before the data drops."
+  justification: "In the stated situation the trade-off for 'Spawned Closures' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "rust-channels"
+  relevance: "Source supports principle 'Spawned Closures' (spawned-closures) of Rust: A new thread is created by passing a closure to thread::spawn."
+}
+evidence {
+  source_id: "rust-shared-state"
+  relevance: "Source supports principle 'Spawned Closures' (spawned-closures) of Rust: A new thread is created by passing a closure to thread::spawn."
+}
+evidence {
+  source_id: "rust-threads"
+  relevance: "Source supports principle 'Spawned Closures' (spawned-closures) of Rust: A new thread is created by passing a closure to thread::spawn."
+}
+evidence {
+  source_id: "rust-variables"
+  relevance: "Source supports principle 'Spawned Closures' (spawned-closures) of Rust: A new thread is created by passing a closure to thread::spawn."
+}
+related_guides: "borrowing-resolve-conflicting-borrows"
+related_guides: "concurrency-spawn-independent-work"
+related_guides: "ownership-borrow-or-clone"

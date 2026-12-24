@@ -1,0 +1,35 @@
+id: "iconography-optical-centre"
+principle_id: "optical-centre"
+title: "Align by eye at the delivered size."
+when: "When working on iconography and the rule 'Optical Centre' applies. Optical centre is not geometric centre."
+when_not: "The scope of 'Optical Centre' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Align by eye at the delivered size."
+  condition: "always"
+  expected: "Observable result after completing 'Align by eye at the delivered size'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: geometric centring may suffice for a symmetric icon."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: geometric centring may suffice for a symmetric icon'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A play triangle or a round button appears off-centre when placed by its bounding box."
+pitfalls: "Asymmetric icons centred by bounding box are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that optical centre is not geometric centre."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: asymmetric icons centred by bounding box does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ibm-icons"
+sources: "nng-icon-usability"
+sources: "uswds-icons"

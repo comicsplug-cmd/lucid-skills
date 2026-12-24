@@ -1,0 +1,33 @@
+id: "crawl-index-keep-the-sitemap-true"
+principle_id: "sitemap-truth"
+title: "List only live canonical pages."
+when: "A sitemap contains redirects and dead URLs."
+when_not: "The scope of 'Sitemap Truth' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Generate the sitemap from live pages."
+  condition: "always"
+  expected: "Observable result after completing 'Generate the sitemap from live pages'"
+}
+steps {
+  instruction: "Remove redirects and duplicates."
+  condition: "always"
+  expected: "Observable result after completing 'Remove redirects and duplicates'"
+}
+steps {
+  instruction: "Check each URL status."
+  condition: "always"
+  expected: "Observable result after completing 'Check each URL status'"
+}
+pitfalls: "A dead URL is in the sitemap."
+pitfalls: "A duplicate URL is in the sitemap."
+verify {
+  method: "observation"
+  pass_condition: "Each sitemap URL returns 200."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each sitemap URL is canonical."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "seo-index"

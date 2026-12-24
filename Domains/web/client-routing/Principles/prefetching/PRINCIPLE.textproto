@@ -3,8 +3,29 @@ name: "Prefetching"
 law: "Prefetching everything competes with the first paint."
 why: "Loading all twelve routes on page load spends bandwidth on pages the visitor may never open."
 how: "Prefetch on intent, from pointer entry or intersection."
-deliberate_break: "A tiny app with one likely next route may prefetch eagerly. Prefetching every route on load is the defect."
-standards: "mdn-history"
-standards: "mdn-prefetch"
-standards: "mdn-scrollrestoration"
-standards: "wcag-focus-order"
+scope: "Situations in Client Routing that involve prefetching."
+break_allowed: true
+deliberate_break {
+  condition: "A tiny app with one likely next route may prefetch eagerly. Prefetching every route on load is the defect."
+  justification: "In the stated situation the trade-off for 'Prefetching' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-history"
+  relevance: "Source supports principle 'Prefetching' (prefetching) of Client Routing: Prefetching everything competes with the first paint."
+}
+evidence {
+  source_id: "mdn-prefetch"
+  relevance: "Source supports principle 'Prefetching' (prefetching) of Client Routing: Prefetching everything competes with the first paint."
+}
+evidence {
+  source_id: "mdn-scrollrestoration"
+  relevance: "Source supports principle 'Prefetching' (prefetching) of Client Routing: Prefetching everything competes with the first paint."
+}
+evidence {
+  source_id: "wcag-focus-order"
+  relevance: "Source supports principle 'Prefetching' (prefetching) of Client Routing: Prefetching everything competes with the first paint."
+}
+related_guides: "client-routing-back"
+related_guides: "client-routing-route-change"
+related_guides: "client-routing-url-scroll-focus"

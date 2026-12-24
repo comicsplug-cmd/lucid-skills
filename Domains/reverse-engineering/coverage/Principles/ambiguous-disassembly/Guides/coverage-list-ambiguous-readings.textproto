@@ -1,0 +1,33 @@
+id: "coverage-list-ambiguous-readings"
+principle_id: "ambiguous-disassembly"
+title: "List the valid readings of the disassembly."
+when: "A disassembly is treated as the only reading."
+when_not: "The scope of 'Ambiguous Disassembly' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the architecture."
+  condition: "always"
+  expected: "Observable result after completing 'Name the architecture'"
+}
+steps {
+  instruction: "Check the alignment of each entry point."
+  condition: "always"
+  expected: "Observable result after completing 'Check the alignment of each entry point'"
+}
+steps {
+  instruction: "List the other valid readings."
+  condition: "always"
+  expected: "Observable result after completing 'List the other valid readings'"
+}
+pitfalls: "A CISC binary has one reading only."
+pitfalls: "The alignment is not checked."
+verify {
+  method: "observation"
+  pass_condition: "The report names the architecture."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The report lists the other readings."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "re-variable"

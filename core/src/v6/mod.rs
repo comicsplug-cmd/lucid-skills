@@ -2,8 +2,13 @@
 //! All types in `generated` are produced from `Schema/lucid.proto` by
 //! `tools/codegen` and verified byte-for-byte by the codegen sync test.
 
+pub mod compile;
+pub mod gate;
 pub mod generated;
+pub mod legacy;
+pub mod migrate;
 pub mod runtime;
+pub mod store;
 
 pub use generated::{
     Artifact, ArtifactKind, Check, Component, Domain, DomainStatus, EvidenceRef, ExceptionBranch,

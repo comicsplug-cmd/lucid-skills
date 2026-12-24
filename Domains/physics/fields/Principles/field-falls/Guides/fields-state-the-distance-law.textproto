@@ -1,0 +1,39 @@
+id: "fields-state-the-distance-law"
+principle_id: "field-falls"
+title: "State that field strength falls with distance"
+when: "A magnet pulls as hard across the room as at the surface."
+when_not: "The scope of 'Field Falls' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the source"
+  condition: "always"
+  expected: "Observable result after completing 'Name the source'"
+}
+steps {
+  instruction: "State the distance law"
+  condition: "always"
+  expected: "Observable result after completing 'State the distance law'"
+}
+steps {
+  instruction: "Compute the field at the distance"
+  condition: "always"
+  expected: "Observable result after completing 'Compute the field at the distance'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Field Falls code artifact 1"
+  language: "rust"
+  body: "pub fn inverse_square(r: f32) -> f32 { 1.0 / (r * r) }"
+}
+pitfalls: "The field has no distance term"
+pitfalls: "The force is the same at every distance"
+verify {
+  method: "observation"
+  pass_condition: "The source and distance law are stated"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The field value follows the law"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-physics"

@@ -3,8 +3,29 @@ name: "Key Management"
 law: "Keys have a managed lifecycle: generation, storage, rotation and destruction."
 why: "A strong algorithm with a key in a config file, never rotated and never retired, fails at the lifecycle rather than at the maths."
 how: "Give each key an owner, a store, a rotation schedule and a destruction path."
-deliberate_break: "A local test key may be disposable. Keys with no owner, rotation or destruction plan are the defect."
-practitioner_notes: "owasp-crypto-storage"
-practitioner_notes: "owasp-password-storage"
-practitioner_notes: "wikipedia-kerckhoffs"
-practitioner_notes: "wikipedia-key-management"
+scope: "Situations in Cryptography that involve key management."
+break_allowed: true
+deliberate_break {
+  condition: "A local test key may be disposable. Keys with no owner, rotation or destruction plan are the defect."
+  justification: "In the stated situation the trade-off for 'Key Management' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "owasp-crypto-storage"
+  relevance: "Source supports principle 'Key Management' (key-management) of Cryptography: Keys have a managed lifecycle: generation, storage, rotation and destruction."
+}
+evidence {
+  source_id: "owasp-password-storage"
+  relevance: "Source supports principle 'Key Management' (key-management) of Cryptography: Keys have a managed lifecycle: generation, storage, rotation and destruction."
+}
+evidence {
+  source_id: "wikipedia-kerckhoffs"
+  relevance: "Source supports principle 'Key Management' (key-management) of Cryptography: Keys have a managed lifecycle: generation, storage, rotation and destruction."
+}
+evidence {
+  source_id: "wikipedia-key-management"
+  relevance: "Source supports principle 'Key Management' (key-management) of Cryptography: Keys have a managed lifecycle: generation, storage, rotation and destruction."
+}
+related_guides: "authentication-hashing"
+related_guides: "authentication-lockout"
+related_guides: "authentication-no-enumeration-and-slow-hashes"

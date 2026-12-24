@@ -3,5 +3,17 @@ name: "Recovery Path"
 law: "A recovery path with no named owner is never taken."
 why: "During an incident, no one has time to figure out who is responsible."
 how: "Name an owner for every recovery step in the runbook."
-deliberate_break: "A recovery path with no named owner is never taken."
-practitioner_notes: "sre-book"
+scope: "Situations in Incident Response that involve recovery path."
+break_allowed: true
+deliberate_break {
+  condition: "A recovery path with no named owner is never taken."
+  justification: "In the stated situation the trade-off for 'Recovery Path' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "sre-book"
+  relevance: "Source supports principle 'Recovery Path' (recovery-path) of Incident Response: A recovery path with no named owner is never taken."
+}
+related_guides: "disaster-recovery-failover-half"
+related_guides: "disaster-recovery-path-recovery"
+related_guides: "disaster-recovery-rto"

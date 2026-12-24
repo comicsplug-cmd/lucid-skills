@@ -1,0 +1,36 @@
+id: "prompt-structure-example"
+principle_id: "example"
+title: "Include a handful of diverse, edge-case input and output pairs, and keep them in."
+when: "When working on prompt structure and the rule 'Example' applies. Few-shot examples show diverse inputs and edge cases beside their desired outputs."
+when_not: "The scope of 'Example' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Include a handful of diverse, edge-case input and output pairs, and keep them in the stable cached prefix."
+  condition: "always"
+  expected: "Observable result after completing 'Include a handful of diverse, edge-case input and output pairs, and keep them in the stable cached prefix'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: examples may be absent or all easy cases."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: examples may be absent or all easy cases'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Examples reliably steer format, tone, and structure, while diverse inputs teach the model the range of real requests."
+pitfalls: "Not showing edge cases and desired outputs is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that few-shot examples show diverse inputs and edge cases beside their desired outputs."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: not showing edge cases and desired outputs does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-prompt-eng-overview"
+sources: "anthropic-prompting-best-practices"
+sources: "lost-in-the-middle"
+sources: "openai-prompt-engineering"

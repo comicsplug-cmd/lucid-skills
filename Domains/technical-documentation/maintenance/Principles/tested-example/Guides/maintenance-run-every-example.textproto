@@ -1,0 +1,33 @@
+id: "maintenance-run-every-example"
+principle_id: "tested-example"
+title: "Run every example before release."
+when: "A document has code examples that no one runs."
+when_not: "The scope of 'Tested Example' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Run each example in a clean environment."
+  condition: "always"
+  expected: "Observable result after completing 'Run each example in a clean environment'"
+}
+steps {
+  instruction: "Compare the output with the text."
+  condition: "always"
+  expected: "Observable result after completing 'Compare the output with the text'"
+}
+steps {
+  instruction: "Fix or remove each example that fails."
+  condition: "always"
+  expected: "Observable result after completing 'Fix or remove each example that fails'"
+}
+pitfalls: "The example needs an env var that the text does not name."
+pitfalls: "The output changed in a new release."
+verify {
+  method: "observation"
+  pass_condition: "Each example runs in a clean environment."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each shown output matches the real output."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "writethedocs-guide-4"

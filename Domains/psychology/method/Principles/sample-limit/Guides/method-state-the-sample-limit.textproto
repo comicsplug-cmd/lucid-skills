@@ -1,0 +1,39 @@
+id: "method-state-the-sample-limit"
+principle_id: "sample-limit"
+title: "State the sample and the group it covers"
+when: "A study of twenty students claims all adults."
+when_not: "The scope of 'Sample Limit' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Describe the sample"
+  condition: "always"
+  expected: "Observable result after completing 'Describe the sample'"
+}
+steps {
+  instruction: "State the group"
+  condition: "always"
+  expected: "Observable result after completing 'State the group'"
+}
+steps {
+  instruction: "Limit the claim"
+  condition: "always"
+  expected: "Observable result after completing 'Limit the claim'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Sample Limit code artifact 1"
+  language: "rust"
+  body: "pub fn in_group(sample: &str, claim_group: &str) -> bool { sample == claim_group }"
+}
+pitfalls: "The claim covers all people"
+pitfalls: "The sample is hidden"
+verify {
+  method: "observation"
+  pass_condition: "The sample is described"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The claim stays in the group"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-psychology"

@@ -3,6 +3,21 @@ name: "One Convention"
 law: "Names in a codebase follow one convention for case and form."
 why: "Mixed conventions force every reader to re-derive the naming rules at every name. The convention is part of the code's interface."
 how: "Match the case and shape of surrounding names. Change a convention in one pass, never per name."
-deliberate_break: "A new file may follow an explicitly documented local exception in a legacy codebase. Mixing conventions per name in one file is the defect."
-standards: "pep8-function-names"
-practitioner_notes: "google-pyguide-naming"
+scope: "Situations in Naming that involve one convention."
+break_allowed: true
+deliberate_break {
+  condition: "A new file may follow an explicitly documented local exception in a legacy codebase. Mixing conventions per name in one file is the defect."
+  justification: "In the stated situation the trade-off for 'One Convention' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "google-pyguide-naming"
+  relevance: "Source supports principle 'One Convention' (one-convention) of Naming: Names in a codebase follow one convention for case and form."
+}
+evidence {
+  source_id: "pep8-function-names"
+  relevance: "Source supports principle 'One Convention' (one-convention) of Naming: Names in a codebase follow one convention for case and form."
+}
+related_guides: "naming-no-type-echo"
+related_guides: "naming-readability"
+related_guides: "naming-scope-sized"

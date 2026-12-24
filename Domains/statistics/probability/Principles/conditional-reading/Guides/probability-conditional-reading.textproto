@@ -1,0 +1,35 @@
+id: "probability-conditional-reading"
+principle_id: "conditional-reading"
+title: "Condition probabilities on the group, history and scheme the decision actually."
+when: "When working on probability and the rule 'Conditional Reading' applies. Conditional probability replaces the unconditional reading wherever groups differ."
+when_not: "The scope of 'Conditional Reading' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Condition probabilities on the group, history and scheme the decision actually faces."
+  condition: "always"
+  expected: "Observable result after completing 'Condition probabilities on the group, history and scheme the decision actually faces'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an unconditional rate is the right number when the decision is made for the whole population without subgroup action."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an unconditional rate is the right number when the decision is made for the whole population without subgroup action'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A base rate stated for the whole population misleads about every subgroup."
+pitfalls: "Conditional probabilities are the honest unit."
+pitfalls: "Using it to judge a subgroup is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that conditional probability replaces the unconditional reading wherever groups differ."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: using it to judge a subgroup does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-probability"
+sources: "sdw-p-value"

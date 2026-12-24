@@ -1,0 +1,35 @@
+id: "media-sizes-attribute"
+principle_id: "sizes-attribute"
+title: "Set sizes to the layout's real slot width."
+when: "When working on media and the rule 'Sizes Attribute' applies. Sizes is the browser's instruction for what to download."
+when_not: "The scope of 'Sizes Attribute' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set sizes to the layout's real slot width."
+  condition: "always"
+  expected: "Observable result after completing 'Set sizes to the layout's real slot width'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an image that always fills the viewport width may omit sizes."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an image that always fills the viewport width may omit sizes'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Without it the browser assumes full viewport width and fetches the largest candidate even for a thumbnail."
+pitfalls: "A thumbnail or column image without a real slot width is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that sizes is the browser's instruction for what to download."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a thumbnail or column image without a real slot width does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-img"
+sources: "webdev-lcp"
+sources: "webdev-responsive-images"

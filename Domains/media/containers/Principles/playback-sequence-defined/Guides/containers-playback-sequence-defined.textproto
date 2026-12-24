@@ -1,0 +1,39 @@
+id: "containers-playback-sequence-defined"
+principle_id: "playback-sequence-defined"
+title: "Inspect the container's structure when playback order surprises."
+when: "When working on containers and the rule 'Playback Sequence Defined' applies. Streams are muxed into a container whose logical playback sequence the container defines."
+when_not: "The scope of 'Playback Sequence Defined' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Inspect the container's structure when playback order surprises."
+  condition: "always"
+  expected: "Observable result after completing 'Inspect the container's structure when playback order surprises'"
+}
+steps {
+  instruction: "The streams may be innocent."
+  condition: "always"
+  expected: "Observable result after completing 'The streams may be innocent'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a player may deliberately ignore container order when it sorts by its own playlist or timestamps."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a player may deliberately ignore container order when it sorts by its own playlist or timestamps'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Muxed streams play back in the sequence the container structure defines, which is a property of the container, not of the streams alone."
+pitfalls: "Blaming the streams for an order the container defines is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that streams are muxed into a container whose logical playback sequence the container defines."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: blaming the streams for an order the container defines does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ffmpeg-documentation"
+sources: "ffmpeg-formats"

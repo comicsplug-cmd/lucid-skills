@@ -1,0 +1,35 @@
+id: "authentication-lockout"
+principle_id: "lockout"
+title: "Rate-limit by account and IP with progressive delay and keep reset tokens."
+when: "When working on authentication and the rule 'Lockout' applies. Lockout without rate limiting is a weapon against known users."
+when_not: "The scope of 'Lockout' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Rate-limit by account and IP with progressive delay and keep reset tokens single-use and short-lived."
+  condition: "always"
+  expected: "Observable result after completing 'Rate-limit by account and IP with progressive delay and keep reset tokens single-use and short-lived'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an in-memory per-IP throttle may back a global limit."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an in-memory per-IP throttle may back a global limit'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An attacker can lock out any account by guessing it deliberately."
+pitfalls: "Locking out users while attempts stay unthrottled is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that lockout without rate limiting is a weapon against known users."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: locking out users while attempts stay unthrottled does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nist-800-63b"
+sources: "owasp-authentication"
+sources: "owasp-password-storage"

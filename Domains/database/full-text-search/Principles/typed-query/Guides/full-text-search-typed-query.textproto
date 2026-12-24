@@ -1,0 +1,35 @@
+id: "full-text-search-typed-query"
+principle_id: "typed-query"
+title: "Parse input into the query with a search parser."
+when: "When working on full text search and the rule 'Typed Query' applies. A query the user typed is not a query string."
+when_not: "The scope of 'Typed Query' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Parse input into the query with a search parser."
+  condition: "always"
+  expected: "Observable result after completing 'Parse input into the query with a search parser'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a trusted admin console may accept raw query syntax."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a trusted admin console may accept raw query syntax'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Apostrophes and operators in the input turn a concatenated tsquery into a syntax error or an injection surface."
+pitfalls: "User text concatenated into a query string is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a query the user typed is not a query string."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: user text concatenated into a query string does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-fts-controls"
+sources: "pg-fts-dictionaries"
+sources: "pg-trgm"

@@ -3,7 +3,25 @@ name: "Unknown Fields"
 law: "A consumer that rejects unknown fields turns every producer change into an outage."
 why: "Additive schema changes are meant to be safe and strict parsing makes them the opposite."
 how: "Version asynchronous schemas and tolerate added fields."
-deliberate_break: "A contract that forbids additions explicitly may reject them. Consumers breaking on unknown fields is the defect."
-practitioner_notes: "fowler-consumer-driven-contracts"
-practitioner_notes: "fowler-event-driven"
-practitioner_notes: "fowler-microservices"
+scope: "Situations in Integration Style that involve unknown fields."
+break_allowed: true
+deliberate_break {
+  condition: "A contract that forbids additions explicitly may reject them. Consumers breaking on unknown fields is the defect."
+  justification: "In the stated situation the trade-off for 'Unknown Fields' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-consumer-driven-contracts"
+  relevance: "Source supports principle 'Unknown Fields' (unknown-fields) of Integration Style: A consumer that rejects unknown fields turns every producer change into an outage."
+}
+evidence {
+  source_id: "fowler-event-driven"
+  relevance: "Source supports principle 'Unknown Fields' (unknown-fields) of Integration Style: A consumer that rejects unknown fields turns every producer change into an outage."
+}
+evidence {
+  source_id: "fowler-microservices"
+  relevance: "Source supports principle 'Unknown Fields' (unknown-fields) of Integration Style: A consumer that rejects unknown fields turns every producer change into an outage."
+}
+related_guides: "contracts-compatibility-rule"
+related_guides: "contracts-contract-test"
+related_guides: "contracts-presence-rule"

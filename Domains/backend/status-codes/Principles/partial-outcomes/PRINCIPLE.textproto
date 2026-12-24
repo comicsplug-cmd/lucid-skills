@@ -3,7 +3,25 @@ name: "Partial Outcomes"
 law: "One request can have more than one outcome."
 why: "A batch that half succeeded has no single code that is honest about both halves."
 how: "Return 200 with a per-item result and let each item carry its own outcome."
-deliberate_break: "An all-or-nothing batch may fail with one status. Reporting a half-succeeded batch as one clean outcome is the defect."
-standards: "mdn-207"
-standards: "mdn-403"
-standards: "rfc9110"
+scope: "Situations in Status Codes that involve partial outcomes."
+break_allowed: true
+deliberate_break {
+  condition: "An all-or-nothing batch may fail with one status. Reporting a half-succeeded batch as one clean outcome is the defect."
+  justification: "In the stated situation the trade-off for 'Partial Outcomes' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-207"
+  relevance: "Source supports principle 'Partial Outcomes' (partial-outcomes) of Status Codes: One request can have more than one outcome."
+}
+evidence {
+  source_id: "mdn-403"
+  relevance: "Source supports principle 'Partial Outcomes' (partial-outcomes) of Status Codes: One request can have more than one outcome."
+}
+evidence {
+  source_id: "rfc9110"
+  relevance: "Source supports principle 'Partial Outcomes' (partial-outcomes) of Status Codes: One request can have more than one outcome."
+}
+related_guides: "errors-status-line"
+related_guides: "idempotency-key-reuse"
+related_guides: "idempotency-keys-and-results"

@@ -1,0 +1,38 @@
+id: "security"
+title: "Security"
+description: "Application security: authentication, authorization, sessions, cloud identity, cryptography, secrets, input validation and output encoding, headers, dependency risk, security logging and threat modelling. MANDATORY: consult before designing a trust boundary or reviewing how input and identity are handled. Trigger immediately for: login and lockout, password hashing, session cookies and fixation. IAM roles and trust policies, key management, algorithm choice, dependency pinning and advisories. CSP/HSTS/CORS headers, injection and allowlisting, XSS escaping and Trusted Types, secrets in code or URLs, security logs, STRIDE threat models. DO NOT trigger for: compliance paperwork, network perimeter design (devops), API shape alone (backend), browser implementation details (web)."
+theme: "software"
+status: DOMAIN_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
+workflow: "Name the default answer, name its opposite, then move to the third answer that comes from a fact of this case. Laws apply by default. Breaking one on purpose is a design decision. State the reason. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+primary_medium: MEDIUM_MIXED
+triggers: "login and lockout"
+triggers: "password hashing"
+triggers: "session cookies and fixation. IAM roles and trust policies"
+triggers: "key management"
+triggers: "algorithm choice"
+triggers: "dependency pinning and advisories. CSP/HSTS/CORS headers"
+triggers: "injection and allowlisting"
+triggers: "XSS escaping and Trusted Types"
+triggers: "secrets in code or URLs"
+triggers: "security logs"
+triggers: "STRIDE threat models"
+exclusions {
+  topic: "compliance paperwork"
+}
+exclusions {
+  topic: "network perimeter design"
+  redirect_domain: "devops"
+}
+exclusions {
+  topic: "API shape alone"
+  redirect_domain: "backend"
+}
+exclusions {
+  topic: "browser implementation details"
+  redirect_domain: "web"
+}
+related_domains: "backend"
+related_domains: "devops"
+related_domains: "web"
+schema_version: "6"

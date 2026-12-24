@@ -1,0 +1,61 @@
+id: "backfills-and-idempotency-rerun-safe-load"
+principle_id: "rerun-safe"
+title: "Make every load rerun-safe with a key and an upsert."
+when: "Writing a load that may be retried after a failure. A backfill or rerun produced duplicate rows. Designing an incremental model."
+when_not: "The scope of 'Rerun Safe' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Key every load on a natural key so a rerun can merge or replace its rows."
+  condition: "always"
+  expected: "Observable result after completing 'Key every load on a natural key so a rerun can merge or replace its rows'"
+}
+steps {
+  instruction: "Never append blindly to a production table. Use upsert or partition replace."
+  condition: "always"
+  expected: "Observable result after completing 'Never append blindly to a production table. Use upsert or partition replace'"
+}
+steps {
+  instruction: "Track the processed window per source and resume from it after failure."
+  condition: "always"
+  expected: "Observable result after completing 'Track the processed window per source and resume from it after failure'"
+}
+steps {
+  instruction: "Scope a backfill to an explicit date range and run it in resumable chunks."
+  condition: "always"
+  expected: "Observable result after completing 'Scope a backfill to an explicit date range and run it in resumable chunks'"
+}
+steps {
+  instruction: "Verify a second identical run leaves row counts and totals unchanged."
+  condition: "always"
+  expected: "Observable result after completing 'Verify a second identical run leaves row counts and totals unchanged'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Rerun Safe code artifact 1"
+  language: "python"
+  body: "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE orders (id TEXT PRIMARY KEY, amount REAL, updated_at TEXT)\")\n\ndef load(rows):\n    \"\"\"Rerun-safe: upsert on the natural key, never blind append.\"\"\"\n    db.executemany(\n        \"INSERT INTO orders (id, amount, updated_at) VALUES (?, ?, ?) \"\n        \"ON CONFLICT(id) DO UPDATE SET amount = excluded.amount, updated_at = excluded.updated_at\",\n        rows,\n    )\n    db.commit()\n\nbatch = [(\"o-1\", 10.0, \"2026-12-15\"), (\"o-2\", 7.5, \"2026-12-15\")]\nload(batch)\nfirst = db.execute(\"SELECT COUNT(*), SUM(amount) FROM orders\").fetchone()\nload(batch)   # the retry\nsecond = db.execute(\"SELECT COUNT(*), SUM(amount) FROM orders\").fetchone()\nprint(\"after first run:\", first, \"| after rerun:\", second)"
+}
+pitfalls: "Blind append on retry → every failure doubles the rows it loaded."
+pitfalls: "No processed window → recovery reprocesses everything or skips unnamed data."
+pitfalls: "Unbounded backfill → competes with production and cannot resume halfway."
+pitfalls: "Upsert without a unique key → duplicates still land beside the originals."
+verify {
+  method: "observation"
+  pass_condition: "Running the same load twice leaves COUNT(*) and the totals identical."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The processed window is stored per source and read on the next run."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A backfill command names its start and end dates."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A failed chunk can be re-run without touching earlier chunks."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "dbt-incremental"

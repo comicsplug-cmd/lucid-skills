@@ -1,0 +1,61 @@
+id: "ownership-shadow-to-transform"
+principle_id: "shadowing-transforms"
+title: "Shadow to transform a value, not to mutate it."
+when: "A value moves through several types: &str -> &str -> u32 -> String. A binding would need mut only to change its type or meaning. A block computes the final value of a name."
+when_not: "The scope of 'Shadowing Transforms' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Parse or convert with let name =. The new binding has the new type and is immutable again."
+  condition: "always"
+  expected: "Observable result after completing 'Parse or convert with let name =. The new binding has the new type and is immutable again'"
+}
+steps {
+  instruction: "Shadow in the same scope when the old value is dead. The old binding is inaccessible afterwards."
+  condition: "always"
+  expected: "Observable result after completing 'Shadow in the same scope when the old value is dead. The old binding is inaccessible afterwards'"
+}
+steps {
+  instruction: "Keep the name when the meaning stays the same kind of thing: raw input -> trimmed input -> parsed number."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the name when the meaning stays the same kind of thing: raw input -> trimmed input -> parsed number'"
+}
+steps {
+  instruction: "Rename instead when a reader must still reach the old value or the meaning changes across a long scope."
+  condition: "always"
+  expected: "Observable result after completing 'Rename instead when a reader must still reach the old value or the meaning changes across a long scope'"
+}
+steps {
+  instruction: "Use mut only for a value that keeps its type and changes in place."
+  condition: "always"
+  expected: "Observable result after completing 'Use mut only for a value that keeps its type and changes in place'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Shadowing Transforms code artifact 1"
+  language: "rust"
+  body: "fn main() {\n    // Shadowing changes the type: &str -> usize, then the binding is immutable again.\n    let input = \"  42  \";\n    let input = input.trim();\n    let input: u32 = input.parse().expect(\"number\");\n\n    // Shadowing changes the meaning without mut: the old value is gone by design.\n    let total = input * 2;\n    let total = total.to_string();\n    let total = format!(\"{total} points\");\n\n    println!(\"{total}\");\n\n    // For contrast: mutation is for a value that keeps its type and changes in place.\n    let mut count = 0;\n    for _ in 0..3 {\n        count += 1;\n    }\n    assert_eq!(count, 3);\n}"
+}
+pitfalls: "Shadowing inside an inner block → the outer binding reappears after the block. The transform is lost."
+pitfalls: "Shadowing a value still needed later → the old binding is gone. Keep both names when both are used."
+pitfalls: "Shadowing to dodge mut in a loop → each iteration restarts from the same outer value. Use a mut accumulator."
+pitfalls: "One name reused for unrelated meanings across a long function → readers lose track. Rename instead."
+verify {
+  method: "observation"
+  pass_condition: "Cargo check reports no unused_mut warnings."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each shadowed binding has a different type or a narrowed meaning visible in the annotation."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Rg 'let mut ' src shows mut only on bindings mutated in place."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The final binding is read after the last shadow. No earlier shadow is unused."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "rust-variables"

@@ -1,0 +1,62 @@
+id: "state-and-mutation-one-owner-one-storage"
+principle_id: "one-owner"
+title: "Give each piece of state one owner and store each fact once."
+when: "Two parts of a program update the same value. The same fact is stored in several places. State is nested behind long access paths."
+when_not: "The scope of 'One Owner' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the single owner of every mutable value and transfer ownership explicitly."
+  condition: "always"
+  expected: "Observable result after completing 'Name the single owner of every mutable value and transfer ownership explicitly'"
+}
+steps {
+  instruction: "Store each fact once and derive every other view at read time."
+  condition: "always"
+  expected: "Observable result after completing 'Store each fact once and derive every other view at read time'"
+}
+steps {
+  instruction: "Flatten state whose nesting carries no meaning."
+  condition: "always"
+  expected: "Observable result after completing 'Flatten state whose nesting carries no meaning'"
+}
+steps {
+  instruction: "When a second owner appears, copy or transfer. Never share the write."
+  condition: "always"
+  expected: "Observable result after completing 'When a second owner appears, copy or transfer. Never share the write'"
+}
+steps {
+  instruction: "If sharing is unavoidable, guard it with one synchronisation rule."
+  condition: "always"
+  expected: "Observable result after completing 'If sharing is unavoidable, guard it with one synchronisation rule'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "One Owner code artifact 1"
+  language: "python"
+  body: "from dataclasses import dataclass, field\n\n@dataclass\nclass Cart:\n    prices: list[int] = field(default_factory=list)\n\n    @property\n    def total(self) -> int:\n        return sum(self.prices)   # derived, never stored twice\n\n    def add(self, price: int) -> None:\n        self.prices.append(price)\n\ncart = Cart()\ncart.add(12)\ncart.add(8)\nprint(cart.total)"
+}
+pitfalls: "Two owners writing → the value is whichever write landed last."
+pitfalls: "The same fact stored twice → copies diverge after the first missed update."
+pitfalls: "Deep pointless nesting → every update journeys through empty containers."
+pitfalls: "Shared writes without a rule → state bugs wait for a schedule."
+verify {
+  method: "observation"
+  pass_condition: "Every mutable value has one named owner."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Derived values are computed from the stored fact, not kept in sync."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Nesting only mirrors real structure in the problem."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No value has two unguarded writers."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "react-state-structure"
+sources: "rust-ownership"

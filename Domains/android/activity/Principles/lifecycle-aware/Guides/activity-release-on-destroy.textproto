@@ -1,0 +1,33 @@
+id: "activity-release-on-destroy"
+principle_id: "lifecycle-aware"
+title: "Release resources when the activity stops."
+when: "An activity holds a listener after destroy."
+when_not: "The scope of 'Lifecycle Aware' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Observe the lifecycle."
+  condition: "always"
+  expected: "Observable result after completing 'Observe the lifecycle'"
+}
+steps {
+  instruction: "Release each listener and timer."
+  condition: "always"
+  expected: "Observable result after completing 'Release each listener and timer'"
+}
+steps {
+  instruction: "Check the resource after destroy."
+  condition: "always"
+  expected: "Observable result after completing 'Check the resource after destroy'"
+}
+pitfalls: "A timer runs after destroy."
+pitfalls: "A listener holds the old view."
+verify {
+  method: "observation"
+  pass_condition: "Each resource has a release point."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No resource outlives the activity."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "android-lifecycle"

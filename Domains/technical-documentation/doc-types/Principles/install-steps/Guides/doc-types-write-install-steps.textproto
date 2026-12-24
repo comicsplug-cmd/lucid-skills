@@ -1,0 +1,33 @@
+id: "doc-types-write-install-steps"
+principle_id: "install-steps"
+title: "Write the install steps in order."
+when: "A README has no install section or has steps out of order."
+when_not: "The scope of 'Install Steps' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List each install command in order."
+  condition: "always"
+  expected: "Observable result after completing 'List each install command in order'"
+}
+steps {
+  instruction: "Show the expected output after the command."
+  condition: "always"
+  expected: "Observable result after completing 'Show the expected output after the command'"
+}
+steps {
+  instruction: "Test the steps on a clean machine."
+  condition: "always"
+  expected: "Observable result after completing 'Test the steps on a clean machine'"
+}
+pitfalls: "A step assumes a tool that the reader does not have."
+pitfalls: "The install command fails on a clean machine."
+verify {
+  method: "observation"
+  pass_condition: "Each step has one command."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The steps work on a clean machine."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "writethedocs-guide"

@@ -1,0 +1,35 @@
+id: "warehouse-modeling-history-preserved"
+principle_id: "history-preserved"
+title: "Model changing attributes as slowly changing dimensions with validity windows,."
+when: "When working on warehouse modeling and the rule 'History Preserved' applies. A warehouse table that overwrites history destroys the record of what was believed at the time."
+when_not: "The scope of 'History Preserved' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Model changing attributes as slowly changing dimensions with validity windows, not overwrites."
+  condition: "always"
+  expected: "Observable result after completing 'Model changing attributes as slowly changing dimensions with validity windows, not overwrites'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a high-churn append-only log or a scratch table may overwrite state when history is kept elsewhere and declared."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a high-churn append-only log or a scratch table may overwrite state when history is kept elsewhere and declared'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A mutable source overwrites a status in place."
+pitfalls: "The warehouse that copies it loses every earlier state and every decision made from one."
+pitfalls: "Silently overwriting a status dimension is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a warehouse table that overwrites history destroys the record of what was believed at the time."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: silently overwriting a status dimension does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "dbt-snapshots"
+sources: "mode-sql-data-types"

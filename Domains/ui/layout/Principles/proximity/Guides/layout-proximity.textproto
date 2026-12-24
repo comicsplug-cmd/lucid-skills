@@ -1,0 +1,42 @@
+id: "layout-proximity"
+principle_id: "proximity"
+title: "Make the two jobs different steps on the scale."
+when: "When working on layout and the rule 'Proximity' applies. Proximity is the cheapest grouping cue."
+when_not: "The scope of 'Proximity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Make the two jobs different steps on the scale."
+  condition: "always"
+  expected: "Observable result after completing 'Make the two jobs different steps on the scale'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: deliberate separation may signal a break."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: deliberate separation may signal a break'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A smaller gap inside a group and a larger one between groups says what belongs together without a border."
+pitfalls: "Equal spacing that hides grouping is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that proximity is the cheapest grouping cue."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: equal spacing that hides grouping does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "carbon-spacing"
+sources: "nng-flat-design"
+sources: "nng-visual-hierarchy"
+sources: "smashing-flow"
+sources: "uswds-spacing"
+sources: "uxlaw-common-region"
+sources: "uxlaw-proximity"
+sources: "webtypography-rhythm"
+sources: "wikipedia-gestalt"
+sources: "wikipedia-von-restorff"

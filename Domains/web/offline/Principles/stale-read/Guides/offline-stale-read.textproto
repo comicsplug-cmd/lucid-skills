@@ -1,0 +1,35 @@
+id: "offline-stale-read"
+principle_id: "stale-read"
+title: "Treat freshness-sensitive reads as network-only and show a stale value only with."
+when: "When working on offline and the rule 'Stale Read' applies. A cached read of a current value is a wrong answer, not a slow one."
+when_not: "The scope of 'Stale Read' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Treat freshness-sensitive reads as network-only and show a stale value only with its timestamp."
+  condition: "always"
+  expected: "Observable result after completing 'Treat freshness-sensitive reads as network-only and show a stale value only with its timestamp'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a stale value may be shown with its timestamp and an offline label."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a stale value may be shown with its timestamp and an offline label'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A cached price or balance looks authoritative and drives decisions on false data, so the offline path has to refuse."
+pitfalls: "Presenting yesterday's balance as current is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a cached read of a current value is a wrong answer, not a slow one."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: presenting yesterday's balance as current does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-cachestorage-delete"
+sources: "mdn-skipwaiting"
+sources: "webdev-offline-cookbook"

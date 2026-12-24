@@ -1,0 +1,33 @@
+id: "prioritisation-pick-one-primary-metric"
+principle_id: "one-metric"
+title: "Pick one primary metric for the team."
+when: "A team reports five primary metrics with no target."
+when_not: "The scope of 'One Metric' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the one metric."
+  condition: "always"
+  expected: "Observable result after completing 'Name the one metric'"
+}
+steps {
+  instruction: "Set the target."
+  condition: "always"
+  expected: "Observable result after completing 'Set the target'"
+}
+steps {
+  instruction: "Report it each cycle."
+  condition: "always"
+  expected: "Observable result after completing 'Report it each cycle'"
+}
+pitfalls: "The team picks the metric that looks good."
+pitfalls: "No target exists."
+verify {
+  method: "observation"
+  pass_condition: "Each team has one primary metric."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The metric has a target."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mvp-crit"

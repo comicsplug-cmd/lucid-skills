@@ -1,0 +1,35 @@
+id: "error-analysis-locate-the-drift"
+principle_id: "locate-the-drift"
+title: "Fix a reference window, compare production distributions to it, and localize."
+when: "When working on error analysis and the rule 'Locate the Drift' applies. Drift is located against a reference window before it is acted on."
+when_not: "The scope of 'Locate the Drift' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Fix a reference window, compare production distributions to it, and localize where they diverge."
+  condition: "always"
+  expected: "Observable result after completing 'Fix a reference window, compare production distributions to it, and localize where they diverge'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a brand-new product has no reference window yet."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a brand-new product has no reference window yet'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Comparing production data to nothing produces alarms without addresses."
+pitfalls: "The reference window is the benchmark that makes a shift locatable."
+pitfalls: "Comparing against nothing is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that drift is located against a reference window before it is acted on."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: comparing against nothing does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "madewithml-monitoring"
+sources: "mlcc-monitoring"

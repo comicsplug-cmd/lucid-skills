@@ -1,0 +1,33 @@
+id: "discovery-state-the-problem-first"
+principle_id: "problem-first"
+title: "State the problem before the feature."
+when: "A spec starts with a feature list and no problem."
+when_not: "The scope of 'Problem First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the problem."
+  condition: "always"
+  expected: "Observable result after completing 'Write the problem'"
+}
+steps {
+  instruction: "Name the person who has it."
+  condition: "always"
+  expected: "Observable result after completing 'Name the person who has it'"
+}
+steps {
+  instruction: "Write the feature after the problem."
+  condition: "always"
+  expected: "Observable result after completing 'Write the feature after the problem'"
+}
+pitfalls: "The spec lists features with no problem."
+pitfalls: "No one can say what success means."
+verify {
+  method: "observation"
+  pass_condition: "The spec states the problem."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The spec names the person with the problem."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mvp-def"

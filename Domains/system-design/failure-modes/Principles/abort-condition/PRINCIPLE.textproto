@@ -3,8 +3,29 @@ name: "Abort Condition"
 law: "An experiment without an abort condition is a scheduled outage."
 why: "A steady-state hypothesis with no person allowed to stop it has no boundary."
 how: "Rehearse in staging with an abort trigger and a named owner, and close the postmortem with a system change."
-deliberate_break: "A tiny reversible config change may not need one. An experiment with no abort condition is the defect."
-practitioner_notes: "aws-backoff"
-practitioner_notes: "aws-queue-backlogs-pool"
-practitioner_notes: "fowler-canary-release"
-practitioner_notes: "wikipedia-fallacies-distributed"
+scope: "Situations in Failure Modes that involve abort condition."
+break_allowed: true
+deliberate_break {
+  condition: "A tiny reversible config change may not need one. An experiment with no abort condition is the defect."
+  justification: "In the stated situation the trade-off for 'Abort Condition' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-backoff"
+  relevance: "Source supports principle 'Abort Condition' (abort-condition) of Failure Modes: An experiment without an abort condition is a scheduled outage."
+}
+evidence {
+  source_id: "aws-queue-backlogs-pool"
+  relevance: "Source supports principle 'Abort Condition' (abort-condition) of Failure Modes: An experiment without an abort condition is a scheduled outage."
+}
+evidence {
+  source_id: "fowler-canary-release"
+  relevance: "Source supports principle 'Abort Condition' (abort-condition) of Failure Modes: An experiment without an abort condition is a scheduled outage."
+}
+evidence {
+  source_id: "wikipedia-fallacies-distributed"
+  relevance: "Source supports principle 'Abort Condition' (abort-condition) of Failure Modes: An experiment without an abort condition is a scheduled outage."
+}
+related_guides: "failure-modes-distributed-fallacies"
+related_guides: "failure-modes-graceful-degradation"
+related_guides: "failure-modes-shared-pool"

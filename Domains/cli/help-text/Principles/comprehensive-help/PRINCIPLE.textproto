@@ -3,6 +3,21 @@ name: "Comprehensive Help"
 law: "Help text is comprehensive enough to learn the tool from it alone."
 why: "A tool whose help only lists flags must be learned elsewhere or not at all. Help is the manual most users will ever read."
 how: "Write help as the first manual a new user reads, not as a dump of the parser."
-deliberate_break: "A rarely used expert subcommand may keep a terse help. As long as --help states its purpose and one example."
-standards: "gnu-cli-interfaces"
-practitioner_notes: "clig"
+scope: "Situations in Help Text that involve comprehensive help."
+break_allowed: true
+deliberate_break {
+  condition: "A rarely used expert subcommand may keep a terse help. As long as --help states its purpose and one example."
+  justification: "In the stated situation the trade-off for 'Comprehensive Help' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "clig"
+  relevance: "Source supports principle 'Comprehensive Help' (comprehensive-help) of Help Text: Help text is comprehensive enough to learn the tool from it alone."
+}
+evidence {
+  source_id: "gnu-cli-interfaces"
+  relevance: "Source supports principle 'Comprehensive Help' (comprehensive-help) of Help Text: Help text is comprehensive enough to learn the tool from it alone."
+}
+related_guides: "arguments-flags-over-prompts"
+related_guides: "arguments-never-prompt-in-scripts"
+related_guides: "arguments-required-means-guided"

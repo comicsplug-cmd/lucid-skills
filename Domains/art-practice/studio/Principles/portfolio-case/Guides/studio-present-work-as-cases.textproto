@@ -1,0 +1,39 @@
+id: "studio-present-work-as-cases"
+principle_id: "portfolio-case"
+title: "Present each work as a case, not a gallery dump"
+when: "The portfolio is fifty images with no text."
+when_not: "The scope of 'Portfolio Case' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pick the works"
+  condition: "always"
+  expected: "Observable result after completing 'Pick the works'"
+}
+steps {
+  instruction: "Write problem and choice"
+  condition: "always"
+  expected: "Observable result after completing 'Write problem and choice'"
+}
+steps {
+  instruction: "Show the result"
+  condition: "always"
+  expected: "Observable result after completing 'Show the result'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Portfolio Case code artifact 1"
+  language: "rust"
+  body: "pub fn has_case(problem: &str, choice: &str) -> bool { !problem.is_empty() && !choice.is_empty() }"
+}
+pitfalls: "The viewer cannot tell what the artist solves"
+pitfalls: "The portfolio has no clear focus"
+verify {
+  method: "observation"
+  pass_condition: "Each work has a case"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The case states problem and choice"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-practice"

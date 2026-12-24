@@ -1,0 +1,49 @@
+id: "action-make-one-action-primary"
+principle_id: "one-action"
+title: "Make one action primary."
+when: "A screen has two filled buttons, or a CTA and a competing link at the same weight."
+when_not: "The scope of 'One Action' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the one action the screen exists for."
+  condition: "always"
+  expected: "Observable result after completing 'Name the one action the screen exists for'"
+}
+steps {
+  instruction: "Make that action the only filled button."
+  condition: "always"
+  expected: "Observable result after completing 'Make that action the only filled button'"
+}
+steps {
+  instruction: "Turn every other action into a text link, or remove it."
+  condition: "always"
+  expected: "Observable result after completing 'Turn every other action into a text link, or remove it'"
+}
+steps {
+  instruction: "Check the visual weight on a phone: one filled button should remain."
+  condition: "always"
+  expected: "Observable result after completing 'Check the visual weight on a phone: one filled button should remain'"
+}
+steps {
+  instruction: "Read the screen and ask which action a reader would take first."
+  condition: "always"
+  expected: "Observable result after completing 'Read the screen and ask which action a reader would take first'"
+}
+pitfalls: "The hero has Sign up and Learn more as equal buttons."
+pitfalls: "The CTA and the cookie banner use the same colour and size."
+pitfalls: "A secondary action sits above the primary one."
+verify {
+  method: "observation"
+  pass_condition: "One filled button is the primary action."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every other action is a text link or absent."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The primary action is the first action in reading order."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "case-two-buttons"

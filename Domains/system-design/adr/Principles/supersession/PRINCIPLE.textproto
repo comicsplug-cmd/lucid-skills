@@ -3,6 +3,21 @@ name: "Supersession"
 law: "Reversal is a new decision, not an edit."
 why: "Rewriting the old record destroys the evidence of what the team once believed and why."
 how: "Supersede with a new entry and change only the old record's status."
-deliberate_break: "A typo or clarification that changes nothing may be edited. Reversing a decision by editing the old record is the defect."
-standards: "adr-home"
-practitioner_notes: "nygard-adrs"
+scope: "Situations in Adr that involve supersession."
+break_allowed: true
+deliberate_break {
+  condition: "A typo or clarification that changes nothing may be edited. Reversing a decision by editing the old record is the defect."
+  justification: "In the stated situation the trade-off for 'Supersession' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "adr-home"
+  relevance: "Source supports principle 'Supersession' (supersession) of Adr: Reversal is a new decision, not an edit."
+}
+evidence {
+  source_id: "nygard-adrs"
+  relevance: "Source supports principle 'Supersession' (supersession) of Adr: Reversal is a new decision, not an edit."
+}
+related_guides: "adr-dated-decision"
+related_guides: "adr-record-what-was-decided"
+related_guides: "adr-selection-rationale"

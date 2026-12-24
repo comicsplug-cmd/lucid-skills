@@ -3,7 +3,25 @@ name: "P-Value as Defined"
 law: "A p-value is the probability, under no effect, of a result as or more extreme than observed."
 why: "The definition conditions on the null hypothesis being assumed. Readings that invert the conditional are a different quantity entirely."
 how: "Read p-values exactly as defined: probability of the data given no effect, never the reverse."
-deliberate_break: "A p-value may be reported one-sided when the direction was pre-specified before the data. Choosing the side after seeing the data is the defect."
-standards: "ose-estimation"
-practitioner_notes: "sdw-p-value"
-practitioner_notes: "wikipedia-survivorship"
+scope: "Situations in Inference that involve p-value as defined."
+break_allowed: true
+deliberate_break {
+  condition: "A p-value may be reported one-sided when the direction was pre-specified before the data. Choosing the side after seeing the data is the defect."
+  justification: "In the stated situation the trade-off for 'P-Value as Defined' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ose-estimation"
+  relevance: "Source supports principle 'P-Value as Defined' (p-value-as-defined) of Inference: A p-value is the probability, under no effect, of a result as or more extreme than observed."
+}
+evidence {
+  source_id: "sdw-p-value"
+  relevance: "Source supports principle 'P-Value as Defined' (p-value-as-defined) of Inference: A p-value is the probability, under no effect, of a result as or more extreme than observed."
+}
+evidence {
+  source_id: "wikipedia-survivorship"
+  relevance: "Source supports principle 'P-Value as Defined' (p-value-as-defined) of Inference: A p-value is the probability, under no effect, of a result as or more extreme than observed."
+}
+related_guides: "inference-not-the-chance-of-the-claim"
+related_guides: "inference-report-estimate-with-margin"
+related_guides: "inference-survivorship"

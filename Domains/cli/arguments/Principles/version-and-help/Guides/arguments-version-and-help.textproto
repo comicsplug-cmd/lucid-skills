@@ -1,0 +1,34 @@
+id: "arguments-version-and-help"
+principle_id: "version-and-help"
+title: "Add --help and --version to each CLI with these exact spellings."
+when: "When working on arguments and the rule 'Version and Help' applies. Each program must support --help and --version."
+when_not: "The scope of 'Version and Help' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add --help and --version to each CLI with these exact spellings."
+  condition: "always"
+  expected: "Observable result after completing 'Add --help and --version to each CLI with these exact spellings'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a subcommand can omit --version."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a subcommand can omit --version'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Users already know these two options."
+pitfalls: "They remove the first discovery problem of a new tool."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that each program must support --help and --version."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "clig"
+sources: "gnu-cli-interfaces"

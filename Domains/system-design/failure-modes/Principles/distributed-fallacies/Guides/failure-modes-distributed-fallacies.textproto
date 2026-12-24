@@ -1,0 +1,35 @@
+id: "failure-modes-distributed-fallacies"
+principle_id: "distributed-fallacies"
+title: "Treat every remote call as unreliable and bound its latency, bandwidth and."
+when: "When working on failure modes and the rule 'Distributed Fallacies' applies. The network is not reliable, latency is not zero, and bandwidth is not infinite."
+when_not: "The scope of 'Distributed Fallacies' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Treat every remote call as unreliable and bound its latency, bandwidth and failure cost."
+  condition: "always"
+  expected: "Observable result after completing 'Treat every remote call as unreliable and bound its latency, bandwidth and failure cost'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an in-process call may ignore them."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an in-process call may ignore them'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Reliable networks, zero latency and infinite bandwidth hold in a process and not across the wire, so error handling and timeouts are design."
+pitfalls: "Designing as if the network were reliable is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the network is not reliable, latency is not zero, and bandwidth is not infinite."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: designing as if the network were reliable does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-backoff"
+sources: "aws-queue-backlogs-pool"
+sources: "wikipedia-fallacies-distributed"

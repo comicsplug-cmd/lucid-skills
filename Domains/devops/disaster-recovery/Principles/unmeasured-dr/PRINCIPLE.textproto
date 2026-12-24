@@ -3,6 +3,21 @@ name: "Unmeasured DR"
 law: "A disaster recovery plan never tested is a document, not a plan."
 why: "An untested plan fails in ways no one anticipated during an actual incident."
 how: "Run DR drills on a cadence and record the results."
-deliberate_break: "A disaster recovery plan never tested is a document, not a plan."
-practitioner_notes: "k8s-docs"
-practitioner_notes: "sre-book"
+scope: "Situations in Disaster Recovery that involve unmeasured dr."
+break_allowed: true
+deliberate_break {
+  condition: "A disaster recovery plan never tested is a document, not a plan."
+  justification: "In the stated situation the trade-off for 'Unmeasured DR' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "k8s-docs"
+  relevance: "Source supports principle 'Unmeasured DR' (unmeasured-dr) of Disaster Recovery: A disaster recovery plan never tested is a document, not a plan."
+}
+evidence {
+  source_id: "sre-book"
+  relevance: "Source supports principle 'Unmeasured DR' (unmeasured-dr) of Disaster Recovery: A disaster recovery plan never tested is a document, not a plan."
+}
+related_guides: "cloud-cost-halts"
+related_guides: "cloud-cost-second-largest"
+related_guides: "cloud-cost-tag"

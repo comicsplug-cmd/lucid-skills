@@ -1,0 +1,35 @@
+id: "contributing-reviewable-size"
+principle_id: "reviewable-size"
+title: "Split large changes until each piece can be understood and merged alone."
+when: "When working on contributing and the rule 'Reviewable Size' applies. A contribution is sized so a maintainer can review it in one sitting."
+when_not: "The scope of 'Reviewable Size' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Split large changes until each piece can be understood and merged alone."
+  condition: "always"
+  expected: "Observable result after completing 'Split large changes until each piece can be understood and merged alone'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a mechanical rename or generated lockfile may be large and still reviewable when its diff is uniform."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a mechanical rename or generated lockfile may be large and still reviewable when its diff is uniform'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A change too large to review carefully gets reviewed carelessly or not at all."
+pitfalls: "The review is where the project's quality is spent."
+pitfalls: "A mixed change too large to review is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a contribution is sized so a maintainer can review it in one sitting."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a mixed change too large to review does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "how-to-contribute"
+sources: "starting-a-project"

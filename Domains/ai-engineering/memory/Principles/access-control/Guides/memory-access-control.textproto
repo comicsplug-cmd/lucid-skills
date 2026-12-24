@@ -1,0 +1,39 @@
+id: "memory-access-control"
+principle_id: "access-control"
+title: "Normalize and validate every path, reject traversal and symlinks, and confine."
+when: "When working on memory and the rule 'Access Control' applies. Memory paths are validated and confined to the owning user before any read or write."
+when_not: "The scope of 'Access Control' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Normalize and validate every path, reject traversal and symlinks, and confine storage to the authenticated user's namespace."
+  condition: "always"
+  expected: "Observable result after completing 'Normalize and validate every path, reject traversal and symlinks, and confine storage to the authenticated user's namespace'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: memory paths may be trusted as strings."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: memory paths may be trusted as strings'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Memory handlers map paths to real storage."
+pitfalls: "Directory traversal such as."
+pitfalls: "/secrets."
+pitfalls: "Env can read files outside the memory root."
+pitfalls: "Allowing traversal or cross-user reads is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that memory paths are validated and confined to the owning user before any read or write."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: allowing traversal or cross-user reads does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-memory-tool"
+sources: "langgraph"
+sources: "mem0"
+sources: "memgpt"

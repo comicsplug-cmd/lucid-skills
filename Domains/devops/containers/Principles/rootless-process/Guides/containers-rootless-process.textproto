@@ -1,0 +1,34 @@
+id: "containers-rootless-process"
+principle_id: "rootless-process"
+title: "Run containers as a configured non-root user."
+when: "When working on containers and the rule 'Rootless Process' applies. Containers run as a non-root user."
+when_not: "The scope of 'Rootless Process' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Run containers as a configured non-root user."
+  condition: "always"
+  expected: "Observable result after completing 'Run containers as a configured non-root user'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: containers running as root are a privilege-escalation risk."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: containers running as root are a privilege-escalation risk'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A container running as root is a privilege-escalation risk if the container is escaped."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that containers run as a non-root user."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnk8s"
+sources: "oci-image-spec"
+sources: "terraform-docs"

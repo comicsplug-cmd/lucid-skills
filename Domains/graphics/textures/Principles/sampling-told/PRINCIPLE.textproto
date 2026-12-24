@@ -3,6 +3,21 @@ name: "Sampling Told"
 law: "The shader must be told how to sample a texture. The sampler state is part of the contract."
 why: "Sampling behaviour. Filtering, mipmaps, wrap. Is configured explicitly. Leaving it to chance gives different results per driver and scale."
 how: "Set and state filtering, mipmap and wrap modes for every texture sampler."
-deliberate_break: "A pixel-art game may deliberately use nearest filtering to keep hard edges. Defaulting to whatever the driver chooses is the defect."
-practitioner_notes: "learnopengl-textures"
-practitioner_notes: "wikipedia-gamma-correction"
+scope: "Situations in Textures that involve sampling told."
+break_allowed: true
+deliberate_break {
+  condition: "A pixel-art game may deliberately use nearest filtering to keep hard edges. Defaulting to whatever the driver chooses is the defect."
+  justification: "In the stated situation the trade-off for 'Sampling Told' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "learnopengl-textures"
+  relevance: "Source supports principle 'Sampling Told' (sampling-told) of Textures: The shader must be told how to sample a texture. The sampler state is part of the contract."
+}
+evidence {
+  source_id: "wikipedia-gamma-correction"
+  relevance: "Source supports principle 'Sampling Told' (sampling-told) of Textures: The shader must be told how to sample a texture. The sampler state is part of the contract."
+}
+related_guides: "textures-linear-workflow"
+related_guides: "textures-sample-texture-with-explicit-state"
+related_guides: "textures-wrapping-repeats"

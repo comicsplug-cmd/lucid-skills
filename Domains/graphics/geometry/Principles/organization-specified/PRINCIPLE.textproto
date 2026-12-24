@@ -3,6 +3,21 @@ name: "Organization Specified"
 law: "How vertex data is organized is specified by the shader's input variables."
 why: "To define how the vertex data is organized we specify the input variables. The layout in memory and the declarations in GLSL are one contract in two places."
 how: "Keep buffer layout and attribute declarations describing the same organization, updated together."
-deliberate_break: "Interleaved or separate buffers may be reorganised as long as buffer layout and shader declarations change together. Changing one side alone is the defect."
-practitioner_notes: "learnopengl-hello-triangle"
-practitioner_notes: "learnopengl-shaders"
+scope: "Situations in Geometry that involve organization specified."
+break_allowed: true
+deliberate_break {
+  condition: "Interleaved or separate buffers may be reorganised as long as buffer layout and shader declarations change together. Changing one side alone is the defect."
+  justification: "In the stated situation the trade-off for 'Organization Specified' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "learnopengl-hello-triangle"
+  relevance: "Source supports principle 'Organization Specified' (organization-specified) of Geometry: How vertex data is organized is specified by the shader's input variables."
+}
+evidence {
+  source_id: "learnopengl-shaders"
+  relevance: "Source supports principle 'Organization Specified' (organization-specified) of Geometry: How vertex data is organized is specified by the shader's input variables."
+}
+related_guides: "geometry-draw-triangles-from-a-vertex-buffer"
+related_guides: "geometry-primitives-drawn"
+related_guides: "pipeline-clipping-discards"

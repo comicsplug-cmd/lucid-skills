@@ -1,0 +1,37 @@
+id: "textures-sampling-told"
+principle_id: "sampling-told"
+title: "Set and state filtering, mipmap and wrap modes for every texture sampler."
+when: "When working on textures and the rule 'Sampling Told' applies. The shader must be told how to sample a texture. The sampler state is part of the contract."
+when_not: "The scope of 'Sampling Told' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set and state filtering, mipmap and wrap modes for every texture sampler."
+  condition: "always"
+  expected: "Observable result after completing 'Set and state filtering, mipmap and wrap modes for every texture sampler'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a pixel-art game may deliberately use nearest filtering to keep hard edges."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a pixel-art game may deliberately use nearest filtering to keep hard edges'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Sampling behaviour."
+pitfalls: "Filtering, mipmaps, wrap."
+pitfalls: "Is configured explicitly."
+pitfalls: "Leaving it to chance gives different results per driver and scale."
+pitfalls: "Defaulting to whatever the driver chooses is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the shader must be told how to sample a texture. The sampler state is part of the contract."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: defaulting to whatever the driver chooses does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-textures"
+sources: "wikipedia-gamma-correction"

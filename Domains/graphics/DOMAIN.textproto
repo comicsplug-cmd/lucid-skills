@@ -1,0 +1,46 @@
+id: "graphics"
+title: "Graphics"
+description: "Graphics programming: GPU context setup, geometry, the graphics pipeline, render loop, shaders, textures, WebGL/OpenGL. MANDATORY: Execute FIRST for any rendering, shader, GPU, WebGL/OpenGL, texture, frame-loop or visual-artifact task. Do NOT skip. Defaults (hints before init, wrong primitive topology, gamma-space lighting, z-fighting from a stretched far plane) produce blank screens and wrong colours. Trigger immediately for: OpenGL, WebGL, WebGL2, GLSL, shader, vertex, fragment, VAO, VBO. Texture, UV, sampler, mipmap, depth buffer, z-fighting, render loop, swap buffers, requestAnimationFrame, canvas, GPU, clipping, primitive, triangle. DO NOT trigger for: CSS layout (ui), video codecs (media), browser caching (web)."
+theme: "software"
+status: DOMAIN_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
+workflow: "Name the default answer, name its opposite, then move to the third answer that comes from a fact of this case. Laws apply by default. Breaking one on purpose is a design decision. State the reason. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+primary_medium: MEDIUM_MIXED
+triggers: "OpenGL"
+triggers: "WebGL"
+triggers: "WebGL2"
+triggers: "GLSL"
+triggers: "shader"
+triggers: "vertex"
+triggers: "fragment"
+triggers: "VAO"
+triggers: "VBO. Texture"
+triggers: "UV"
+triggers: "sampler"
+triggers: "mipmap"
+triggers: "depth buffer"
+triggers: "z-fighting"
+triggers: "render loop"
+triggers: "swap buffers"
+triggers: "requestAnimationFrame"
+triggers: "canvas"
+triggers: "GPU"
+triggers: "clipping"
+triggers: "primitive"
+triggers: "triangle"
+exclusions {
+  topic: "CSS layout"
+  redirect_domain: "ui"
+}
+exclusions {
+  topic: "video codecs"
+  redirect_domain: "media"
+}
+exclusions {
+  topic: "browser caching"
+  redirect_domain: "web"
+}
+related_domains: "media"
+related_domains: "ui"
+related_domains: "web"
+schema_version: "6"

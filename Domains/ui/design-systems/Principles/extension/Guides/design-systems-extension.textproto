@@ -1,0 +1,35 @@
+id: "design-systems-extension"
+principle_id: "extension"
+title: "Publish a path to propose, review and adopt components."
+when: "When working on design systems and the rule 'Extension' applies. A system that only its owners can extend gets bypassed."
+when_not: "The scope of 'Extension' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Publish a path to propose, review and adopt components."
+  condition: "always"
+  expected: "Observable result after completing 'Publish a path to propose, review and adopt components'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a deliberately closed brand system may forbid extensions."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a deliberately closed brand system may forbid extensions'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The bypass solves someone's problem today and becomes the de facto system tomorrow."
+pitfalls: "Consumers driven to fork or hack around it is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a system that only its owners can extend gets bypassed."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: consumers driven to fork or hack around it does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "bradfrost-governance"
+sources: "design-tokens-format"
+sources: "nng-design-systems"

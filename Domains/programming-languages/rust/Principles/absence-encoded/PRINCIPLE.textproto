@@ -3,6 +3,21 @@ name: "Absence Encoded"
 law: "Option encodes something-or-nothing as a type-level case, not a sentinel."
 why: "Nothing is a case the type states. A sentinel value is a case the type hides and every reader must rediscover."
 how: "Return Option for absence and handle nothing in the same match as something."
-deliberate_break: "Option may be broken on purpose when absence is a measurable hot-path sentinel (NonZeroU32, Option<NonNull<T>>). The type still encodes it. Never a magic value."
-standards: "rust-enums"
-standards: "rust-result"
+scope: "Situations in Rust that involve absence encoded."
+break_allowed: true
+deliberate_break {
+  condition: "Option may be broken on purpose when absence is a measurable hot-path sentinel (NonZeroU32, Option<NonNull<T>>). The type still encodes it. Never a magic value."
+  justification: "In the stated situation the trade-off for 'Absence Encoded' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "rust-enums"
+  relevance: "Source supports principle 'Absence Encoded' (absence-encoded) of Rust: Option encodes something-or-nothing as a type-level case, not a sentinel."
+}
+evidence {
+  source_id: "rust-result"
+  relevance: "Source supports principle 'Absence Encoded' (absence-encoded) of Rust: Option encodes something-or-nothing as a type-level case, not a sentinel."
+}
+related_guides: "errors-result-and-question-mark"
+related_guides: "rust-exhaustive-matching"
+related_guides: "rust-interpretable-failures"

@@ -1,0 +1,39 @@
+id: "analysis-name-the-formal-element"
+principle_id: "formal-vocabulary"
+title: "Name the formal element that carries the effect"
+when: "The text says the work is powerful and stops."
+when_not: "The scope of 'Formal Vocabulary' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the formal element"
+  condition: "always"
+  expected: "Observable result after completing 'Find the formal element'"
+}
+steps {
+  instruction: "Name its effect"
+  condition: "always"
+  expected: "Observable result after completing 'Name its effect'"
+}
+steps {
+  instruction: "Show the link"
+  condition: "always"
+  expected: "Observable result after completing 'Show the link'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Formal Vocabulary code artifact 1"
+  language: "rust"
+  body: "pub fn names_element(element: &str) -> bool { !element.is_empty() }"
+}
+pitfalls: "The review uses praise with no element"
+pitfalls: "The reader cannot see the cause"
+verify {
+  method: "observation"
+  pass_condition: "Each claim names a formal element"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The effect links to the element"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-history"

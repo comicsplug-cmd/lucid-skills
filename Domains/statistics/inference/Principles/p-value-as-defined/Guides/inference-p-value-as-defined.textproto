@@ -1,0 +1,36 @@
+id: "inference-p-value-as-defined"
+principle_id: "p-value-as-defined"
+title: "Read p-values exactly as defined: probability of the data given no effect, never."
+when: "When working on inference and the rule 'P-Value as Defined' applies. A p-value is the probability, under no effect, of a result as or more extreme than observed."
+when_not: "The scope of 'P-Value as Defined' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Read p-values exactly as defined: probability of the data given no effect, never the reverse."
+  condition: "always"
+  expected: "Observable result after completing 'Read p-values exactly as defined: probability of the data given no effect, never the reverse'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a p-value may be reported one-sided when the direction was pre-specified before the data."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a p-value may be reported one-sided when the direction was pre-specified before the data'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The definition conditions on the null hypothesis being assumed."
+pitfalls: "Readings that invert the conditional are a different quantity entirely."
+pitfalls: "Choosing the side after seeing the data is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a p-value is the probability, under no effect, of a result as or more extreme than observed."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: choosing the side after seeing the data does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-estimation"
+sources: "sdw-p-value"
+sources: "wikipedia-survivorship"

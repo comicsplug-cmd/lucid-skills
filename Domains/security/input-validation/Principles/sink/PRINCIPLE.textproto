@@ -3,6 +3,21 @@ name: "Sink"
 law: "The sink decides the control."
 why: "SQL, shell, HTML, file paths and outbound URLs each have their own failure mode, so one escaping function cannot cover them."
 how: "Match each sink to its mechanism: parameterized queries, argument arrays, context escaping, canonicalized prefixes, host let-lists."
-deliberate_break: "Parameterized queries need no escaping. One sanitiser applied to every sink is the defect."
-practitioner_notes: "owasp-input-validation"
-practitioner_notes: "owasp-sqli"
+scope: "Situations in Input Validation that involve sink."
+break_allowed: true
+deliberate_break {
+  condition: "Parameterized queries need no escaping. One sanitiser applied to every sink is the defect."
+  justification: "In the stated situation the trade-off for 'Sink' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "owasp-input-validation"
+  relevance: "Source supports principle 'Sink' (sink) of Input Validation: The sink decides the control."
+}
+evidence {
+  source_id: "owasp-sqli"
+  relevance: "Source supports principle 'Sink' (sink) of Input Validation: The sink decides the control."
+}
+related_guides: "input-validation-canonicalization"
+related_guides: "input-validation-deny-list"
+related_guides: "input-validation-trusted-boundary"

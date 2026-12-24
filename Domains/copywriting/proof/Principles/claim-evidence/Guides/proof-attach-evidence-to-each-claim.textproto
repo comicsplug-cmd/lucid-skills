@@ -1,0 +1,50 @@
+id: "proof-attach-evidence-to-each-claim"
+principle_id: "claim-evidence"
+title: "Attach evidence to every objective claim."
+when: "A page says fastest, cheapest, best, guaranteed, or number one."
+when_not: "The scope of 'Claim Evidence' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List every claim in the copy, including the ones inside headings and alt text."
+  condition: "always"
+  expected: "Observable result after completing 'List every claim in the copy, including the ones inside headings and alt text'"
+}
+steps {
+  instruction: "Mark each claim objective (a fact someone could test) or opinion (a judgment the brand owns)."
+  condition: "always"
+  expected: "Observable result after completing 'Mark each claim objective (a fact someone could test) or opinion (a judgment the brand owns)'"
+}
+steps {
+  instruction: "For each objective claim, attach the evidence: a benchmark, a test, a named source, or a demo."
+  condition: "always"
+  expected: "Observable result after completing 'For each objective claim, attach the evidence: a benchmark, a test, a named source, or a demo'"
+}
+steps {
+  instruction: "Write the evidence next to the claim in the reader's terms."
+  condition: "always"
+  expected: "Observable result after completing 'Write the evidence next to the claim in the reader's terms'"
+}
+steps {
+  instruction: "Cut the claim if the evidence is missing or stale."
+  condition: "always"
+  expected: "Observable result after completing 'Cut the claim if the evidence is missing or stale'"
+}
+pitfalls: "The fastest CRM has no benchmark, date, or test."
+pitfalls: "A testimonial's result is presented as typical."
+pitfalls: "The evidence is a logo, not a measurement."
+verify {
+  method: "observation"
+  pass_condition: "Every objective claim has evidence next to it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The evidence names its method and date."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No opinion is dressed as a fact."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cap-code-3-7"
+sources: "case-fastest-crm"

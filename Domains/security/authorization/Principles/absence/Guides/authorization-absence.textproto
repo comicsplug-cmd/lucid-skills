@@ -1,0 +1,35 @@
+id: "authorization-absence"
+principle_id: "absence"
+title: "Make denial the default state and test that an unlisted action is refused."
+when: "When working on authorization and the rule 'Absence' applies. Absence of a rule is a grant unless it is defined otherwise."
+when_not: "The scope of 'Absence' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Make denial the default state and test that an unlisted action is refused."
+  condition: "always"
+  expected: "Observable result after completing 'Make denial the default state and test that an unlisted action is refused'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a documented let-by-default public API may exist."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a documented let-by-default public API may exist'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A new endpoint added without a check inherits whatever the framework defaults to."
+pitfalls: "An undefined rule treated as a grant is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that absence of a rule is a grant unless it is defined otherwise."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: an undefined rule treated as a grant does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "owasp-authorization"
+sources: "owasp-idor"
+sources: "wikipedia-least-privilege"

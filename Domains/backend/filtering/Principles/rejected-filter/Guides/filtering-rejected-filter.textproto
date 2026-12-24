@@ -1,0 +1,35 @@
+id: "filtering-rejected-filter"
+principle_id: "rejected-filter"
+title: "Reject unknown fields with a 400 that names the field."
+when: "When working on filtering and the rule 'Rejected Filter' applies. An ignored filter is wronger than a rejected one."
+when_not: "The scope of 'Rejected Filter' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Reject unknown fields with a 400 that names the field."
+  condition: "always"
+  expected: "Observable result after completing 'Reject unknown fields with a 400 that names the field'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a documented ignore-unknown-parameters policy may be kept for compatibility."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a documented ignore-unknown-parameters policy may be kept for compatibility'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A typo that returns the whole collection looks like a valid answer to the caller."
+pitfalls: "Silently returning the unfiltered collection is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an ignored filter is wronger than a rejected one."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: silently returning the unfiltered collection does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-400"
+sources: "owasp-sqli"
+sources: "pg-explain"

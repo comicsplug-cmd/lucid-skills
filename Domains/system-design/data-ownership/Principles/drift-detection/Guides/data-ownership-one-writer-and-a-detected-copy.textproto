@@ -1,0 +1,59 @@
+id: "data-ownership-one-writer-and-a-detected-copy"
+principle_id: "drift-detection"
+title: "One writer per fact and a drift-checked copy."
+when: "Two services update the same table. Readers recompute the same total. A reporting copy is queried."
+when_not: "The scope of 'Drift Detection' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Give every fact one owning writer."
+  condition: "always"
+  expected: "Observable result after completing 'Give every fact one owning writer'"
+}
+steps {
+  instruction: "Recompute derived totals once, from the owning write side."
+  condition: "always"
+  expected: "Observable result after completing 'Recompute derived totals once, from the owning write side'"
+}
+steps {
+  instruction: "Cost cross-service joins as latency and partial failures."
+  condition: "always"
+  expected: "Observable result after completing 'Cost cross-service joins as latency and partial failures'"
+}
+steps {
+  instruction: "State a copy's lag and reconcile it against the source on a schedule."
+  condition: "always"
+  expected: "Observable result after completing 'State a copy's lag and reconcile it against the source on a schedule'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Drift Detection code artifact 1"
+  language: "python"
+  body: "SOURCE = {'orders': [{'id': 'o1', 'total': 20}, {'id': 'o2', 'total': 5}]}\nREPLICA = {'orders': [{'id': 'o1', 'total': 20}], 'lag_seconds': 30, 'checked_at': 0}\n\nSOURCE['orders'].append({'id': 'o3', 'total': 7})      # replica not yet refreshed\nprint('source total:', sum(r['total'] for r in SOURCE['orders']))\nprint('copy total:', sum(r['total'] for r in REPLICA['orders']), f\"(lag {REPLICA['lag_seconds']}s)\")\n\ndef reconcile(replica, source):\n    source_total = sum(r['total'] for r in source['orders'])\n    copy_total = sum(r['total'] for r in replica['orders'])\n    return 200 if source_total == copy_total else 409, {'source': source_total, 'copy': copy_total}\n\nprint('drift check:', reconcile(REPLICA, SOURCE))"
+}
+pitfalls: "Two writers to one fact → two truths that disagree later."
+pitfalls: "Each reader deriving the total → divergent answers to the same question."
+pitfalls: "Join split across services → latency and partial failures where one query used to be."
+pitfalls: "Copy presented as current → a second source of truth with no stated lag."
+pitfalls: "Drift undetected → the first person to notice is a customer."
+verify {
+  method: "observation"
+  pass_condition: "Every fact has one owning writer."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Derived totals are computed once from the write side."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Cross-service joins are costed explicitly."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Copies state their lag and are reconciled on a schedule."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-cqrs"
+sources: "fowler-event-sourcing"
+sources: "fowler-reporting-database"

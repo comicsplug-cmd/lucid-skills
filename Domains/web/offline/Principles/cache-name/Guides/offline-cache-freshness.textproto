@@ -1,0 +1,58 @@
+id: "offline-cache-freshness"
+principle_id: "cache-name"
+title: "Cache versions and freshness rules."
+when: "Old assets accumulate across deploys. A cached price is shown as current. A deploy strands open tabs on mixed assets."
+when_not: "The scope of 'Cache Name' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name caches by build and delete every other name during activate."
+  condition: "always"
+  expected: "Observable result after completing 'Name caches by build and delete every other name during activate'"
+}
+steps {
+  instruction: "Choose the strategy per request type: cache-first for hashed assets, network-first for HTML and current data."
+  condition: "always"
+  expected: "Observable result after completing 'Choose the strategy per request type: cache-first for hashed assets, network-first for HTML and current data'"
+}
+steps {
+  instruction: "Make freshness-sensitive reads network-only, or show the stale value with its timestamp."
+  condition: "always"
+  expected: "Observable result after completing 'Make freshness-sensitive reads network-only, or show the stale value with its timestamp'"
+}
+steps {
+  instruction: "Prompt for reload instead of silently calling skipWaiting on an active tab."
+  condition: "always"
+  expected: "Observable result after completing 'Prompt for reload instead of silently calling skipWaiting on an active tab'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Cache Name code artifact 1"
+  language: "javascript"
+  body: "const BUILD = 'app-2026-12-15';\n\nself.addEventListener('activate', (event) => {\n  event.waitUntil((async () => {\n    for (const name of await caches.keys()) {\n      if (name !== BUILD) await caches.delete(name);   // versioned names make deletion possible\n    }\n    await self.clients.claim();\n  })());\n});\n\nself.addEventListener('fetch', (event) => {\n  const url = new URL(event.request.url);\n  if (url.pathname.startsWith('/assets/')) {\n    // Hashed assets never change: cache-first is their freshness contract.\n    event.respondWith(caches.match(event.request).then((hit) => hit || fetch(event.request)));\n  } else if (url.pathname.startsWith('/api/balance')) {\n    event.respondWith(fetch(event.request));           // a cached balance is a wrong answer\n  } else {\n    event.respondWith(fetch(event.request).catch(async () => {\n      const stale = await caches.match(event.request);\n      return stale || Response.error();                // stale HTML only as a labelled fallback\n    }));\n  }\n});\n\n// Page side: tell the user, then activate on their confirmation.\n// navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());"
+}
+pitfalls: "Unversioned cache name → old chunks survive every deploy and eat the quota."
+pitfalls: "One strategy for everything → either stale HTML or pointless revalidation."
+pitfalls: "Yesterday's balance from cache → a decision made on false data."
+pitfalls: "Silent skipWaiting → new HTML with old JS in the same tab."
+verify {
+  method: "observation"
+  pass_condition: "Activate deletes every cache except the current build's."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each request type has a strategy derived from how stale it may be."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Freshness-sensitive values are network-only or shown with a timestamp."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Worker activation follows a reload prompt, not a silent swap."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-cachestorage-delete"
+sources: "mdn-skipwaiting"
+sources: "webdev-offline-cookbook"

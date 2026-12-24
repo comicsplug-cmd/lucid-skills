@@ -1,0 +1,40 @@
+id: "swift-one-language-many-platforms"
+principle_id: "one-language-many-platforms"
+title: "Share Swift logic across platforms."
+when: "When working on swift and the rule 'One Language Many Platforms' applies. One Swift codebase targets iOS, macOS and other Apple platforms from a shared language."
+when_not: "The scope of 'One Language Many Platforms' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Share Swift logic across platforms."
+  condition: "always"
+  expected: "Observable result after completing 'Share Swift logic across platforms'"
+}
+steps {
+  instruction: "Keep toolkit code per platform."
+  condition: "always"
+  expected: "Observable result after completing 'Keep toolkit code per platform'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a platform-specific gesture may stay in the platform toolkit."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a platform-specific gesture may stay in the platform toolkit'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "One Swift codebase targets iOS, macOS and other Apple platforms."
+pitfalls: "Splitting the language per platform splits shared logic."
+pitfalls: "Duplicating shared logic per platform instead of sharing plain Swift is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that one Swift codebase targets iOS, macOS and other Apple platforms from a shared language."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: duplicating shared logic per platform instead of sharing plain Swift does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "hws-swift-overview"
+sources: "hws-variables-constants"

@@ -1,0 +1,35 @@
+id: "command-design-subcommand-help"
+principle_id: "subcommand-help"
+title: "Give each subcommand a help text with a description and a working example."
+when: "When working on command design and the rule 'Subcommand Help' applies. Every subcommand carries its own help, sized to the task."
+when_not: "The scope of 'Subcommand Help' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Give each subcommand a help text with a description and a working example invocation."
+  condition: "always"
+  expected: "Observable result after completing 'Give each subcommand a help text with a description and a working example invocation'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a subcommand with no options may share the parent's help."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a subcommand with no options may share the parent's help'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Help that stops at the top level leaves the actual work undocumented."
+pitfalls: "Subcommands are where users spend their time."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that every subcommand carries its own help, sized to the task."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "clap-tutorial"
+sources: "clig"
+sources: "gnu-cli-interfaces"

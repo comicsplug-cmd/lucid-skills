@@ -1,0 +1,33 @@
+id: "intent-content-match-the-intent"
+principle_id: "intent-match"
+title: "Match the page to the search intent."
+when: "A page targets a query with the wrong page type."
+when_not: "The scope of 'Intent Match' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Read the top results for the query."
+  condition: "always"
+  expected: "Observable result after completing 'Read the top results for the query'"
+}
+steps {
+  instruction: "Name the intent."
+  condition: "always"
+  expected: "Observable result after completing 'Name the intent'"
+}
+steps {
+  instruction: "Shape the page to that intent."
+  condition: "always"
+  expected: "Observable result after completing 'Shape the page to that intent'"
+}
+pitfalls: "A product page answers an informational query."
+pitfalls: "The page type does not match the intent."
+verify {
+  method: "observation"
+  pass_condition: "The page names its intent."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The page type matches the intent."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "seo-geo"

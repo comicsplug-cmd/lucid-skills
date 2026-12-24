@@ -1,0 +1,35 @@
+id: "semantics-outline-headings"
+principle_id: "outline-headings"
+title: "Set level by nesting and style the level you need."
+when: "When working on semantics and the rule 'Outline Headings' applies. Headings form one outline, not a set of sizes."
+when_not: "The scope of 'Outline Headings' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set level by nesting and style the level you need."
+  condition: "always"
+  expected: "Observable result after completing 'Set level by nesting and style the level you need'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a document with one heading level may stay flat."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a document with one heading level may stay flat'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Screen reader users jump by level, so a level chosen for font size produces an outline describing nothing."
+pitfalls: "Choosing levels for visual size is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that headings form one outline, not a set of sizes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: choosing levels for visual size does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-anchor"
+sources: "mdn-headings"
+sources: "mdn-html-a11y"

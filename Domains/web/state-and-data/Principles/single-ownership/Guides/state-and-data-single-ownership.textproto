@@ -1,0 +1,35 @@
+id: "state-and-data-single-ownership"
+principle_id: "single-ownership"
+title: "Assign ownership by who needs to read it and derive everything else."
+when: "When working on state and data and the rule 'Single Ownership' applies. Every value has one owner, visible from where it is read."
+when_not: "The scope of 'Single Ownership' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Assign ownership by who needs to read it and derive everything else."
+  condition: "always"
+  expected: "Observable result after completing 'Assign ownership by who needs to read it and derive everything else'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: server records and form drafts may be owned separately as different facts."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: server records and form drafts may be owned separately as different facts'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A value copied into two stores will disagree eventually, and the component reading the stale one wins the argument in production."
+pitfalls: "Copying one value into two stores is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that every value has one owner, visible from where it is read."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: copying one value into two stores does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-history"
+sources: "react-state-structure"
+sources: "tanstack-query"

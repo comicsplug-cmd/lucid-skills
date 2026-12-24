@@ -1,0 +1,33 @@
+id: "sessions-signed-session"
+principle_id: "signed-session"
+title: "Sign or encrypt client-carried session state and verify it on every request."
+when: "When working on sessions and the rule 'Signed Session' applies. A session payload the client carries is trusted only when its integrity is verified."
+when_not: "The scope of 'Signed Session' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Sign or encrypt client-carried session state and verify it on every request."
+  condition: "always"
+  expected: "Observable result after completing 'Sign or encrypt client-carried session state and verify it on every request'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a cookie holding only a theme preference may be unsigned."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a cookie holding only a theme preference may be unsigned'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An unsigned cookie is an input like any other, so a user who edits it becomes an admin in the server's eyes."
+pitfalls: "Trusting an unsigned session payload is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a session payload the client carries is trusted only when its integrity is verified."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: trusting an unsigned session payload does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "owasp-session-management"

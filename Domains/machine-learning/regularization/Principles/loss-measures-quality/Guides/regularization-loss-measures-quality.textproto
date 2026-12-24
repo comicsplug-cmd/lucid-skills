@@ -1,0 +1,36 @@
+id: "regularization-loss-measures-quality"
+principle_id: "loss-measures-quality"
+title: "State the loss before training and read it on validation data, not only training."
+when: "When working on regularization and the rule 'Loss Measures Quality' applies. A loss function tells how good the current classifier is on the data given."
+when_not: "The scope of 'Loss Measures Quality' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "State the loss before training and read it on validation data, not only training data."
+  condition: "always"
+  expected: "Observable result after completing 'State the loss before training and read it on validation data, not only training data'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a business metric may be the true target while a surrogate loss is optimised, provided the mapping is stated."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a business metric may be the true target while a surrogate loss is optimised, provided the mapping is stated'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Without a stated loss, 'better' has no measurement."
+pitfalls: "The loss is the quality the training process can actually see."
+pitfalls: "Reading the loss as the business metric is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a loss function tells how good the current classifier is on the data given."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: reading the loss as the business metric does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cs231n-lecture3"
+sources: "mlcc-overfitting-lesson"
+sources: "wikipedia-bias-variance"

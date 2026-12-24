@@ -3,7 +3,25 @@ name: "Index Freshness"
 law: "The index follows a freshness contract tied to source timestamps."
 why: "RAG adds external knowledge but outdated knowledge remains a core risk. Passages drift from their sources unless updates are tracked."
 how: "Record source and index timestamps, reindex changed documents on a schedule, and alert on stale data."
-deliberate_break: "The index may be built once. Serving outdated passages with no refresh contract is the defect."
-practitioner_notes: "anthropic-contextual-retrieval"
-practitioner_notes: "pinecone-rerankers"
-practitioner_notes: "rag-survey"
+scope: "Situations in Retrieval that involve index freshness."
+break_allowed: true
+deliberate_break {
+  condition: "The index may be built once. Serving outdated passages with no refresh contract is the defect."
+  justification: "In the stated situation the trade-off for 'Index Freshness' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-contextual-retrieval"
+  relevance: "Source supports principle 'Index Freshness' (index-freshness) of Retrieval: The index follows a freshness contract tied to source timestamps."
+}
+evidence {
+  source_id: "pinecone-rerankers"
+  relevance: "Source supports principle 'Index Freshness' (index-freshness) of Retrieval: The index follows a freshness contract tied to source timestamps."
+}
+evidence {
+  source_id: "rag-survey"
+  relevance: "Source supports principle 'Index Freshness' (index-freshness) of Retrieval: The index follows a freshness contract tied to source timestamps."
+}
+related_guides: "retrieval-hybrid-rerank"
+related_guides: "retrieval-passage-granularity"
+related_guides: "retrieval-recall-first"

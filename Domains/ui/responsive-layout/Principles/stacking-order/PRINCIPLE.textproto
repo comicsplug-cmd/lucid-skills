@@ -3,8 +3,29 @@ name: "Stacking Order"
 law: "Layering is an explicit z-order owned by the layout, not a race of z-index values."
 why: "Each new stacking context traps its children, so a large z-index in the wrong context still loses."
 how: "Assign layers in one documented scale and create stacking contexts deliberately."
-deliberate_break: "A page with no overlays may ignore z-order. Arbitrary z-index escalation across components is the defect."
-standards: "mdn-clamp"
-standards: "mdn-media-queries"
-standards: "mdn-stacking"
-standards: "uswds-grid"
+scope: "Situations in Responsive Layout that involve stacking order."
+break_allowed: true
+deliberate_break {
+  condition: "A page with no overlays may ignore z-order. Arbitrary z-index escalation across components is the defect."
+  justification: "In the stated situation the trade-off for 'Stacking Order' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-clamp"
+  relevance: "Source supports principle 'Stacking Order' (stacking-order) of Responsive Layout: Layering is an explicit z-order owned by the layout, not a race of z-index values."
+}
+evidence {
+  source_id: "mdn-media-queries"
+  relevance: "Source supports principle 'Stacking Order' (stacking-order) of Responsive Layout: Layering is an explicit z-order owned by the layout, not a race of z-index values."
+}
+evidence {
+  source_id: "mdn-stacking"
+  relevance: "Source supports principle 'Stacking Order' (stacking-order) of Responsive Layout: Layering is an explicit z-order owned by the layout, not a race of z-index values."
+}
+evidence {
+  source_id: "uswds-grid"
+  relevance: "Source supports principle 'Stacking Order' (stacking-order) of Responsive Layout: Layering is an explicit z-order owned by the layout, not a race of z-index values."
+}
+related_guides: "responsive-layout-breakpoints"
+related_guides: "responsive-layout-chrome-budget"
+related_guides: "responsive-layout-one-grid-fluid-scale"

@@ -3,7 +3,25 @@ name: "Exposed Surface"
 law: "Tools expose a minimal purpose-built surface rather than wrapping every API endpoint."
 why: "More tools do not always improve outcomes. Overlapping tools confuse selection, and wrapping endpoints fails agents."
 how: "Consolidate tools around workflows, namespace related tools, and remove unused overlaps."
-deliberate_break: "Every endpoint may be wrapped as a tool. Exposing a broad surface with overlap and ambiguity is the defect."
-standards: "anthropic-tool-use"
-practitioner_notes: "anthropic-building-effective-agents"
-practitioner_notes: "anthropic-writing-tools"
+scope: "Situations in Tool Design that involve exposed surface."
+break_allowed: true
+deliberate_break {
+  condition: "Every endpoint may be wrapped as a tool. Exposing a broad surface with overlap and ambiguity is the defect."
+  justification: "In the stated situation the trade-off for 'Exposed Surface' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-building-effective-agents"
+  relevance: "Source supports principle 'Exposed Surface' (exposed-surface) of Tool Design: Tools expose a minimal purpose-built surface rather than wrapping every API endpoint."
+}
+evidence {
+  source_id: "anthropic-tool-use"
+  relevance: "Source supports principle 'Exposed Surface' (exposed-surface) of Tool Design: Tools expose a minimal purpose-built surface rather than wrapping every API endpoint."
+}
+evidence {
+  source_id: "anthropic-writing-tools"
+  relevance: "Source supports principle 'Exposed Surface' (exposed-surface) of Tool Design: Tools expose a minimal purpose-built surface rather than wrapping every API endpoint."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

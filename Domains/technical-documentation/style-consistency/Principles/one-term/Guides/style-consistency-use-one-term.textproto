@@ -1,0 +1,33 @@
+id: "style-consistency-use-one-term"
+principle_id: "one-term"
+title: "Use one term for one thing."
+when: "The same object has two or more names in the docs."
+when_not: "The scope of 'One Term' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the terms for the object."
+  condition: "always"
+  expected: "Observable result after completing 'List the terms for the object'"
+}
+steps {
+  instruction: "Pick one term."
+  condition: "always"
+  expected: "Observable result after completing 'Pick one term'"
+}
+steps {
+  instruction: "Replace the other terms across the docs."
+  condition: "always"
+  expected: "Observable result after completing 'Replace the other terms across the docs'"
+}
+pitfalls: "A guide calls the same field a key in one section and an id in another."
+pitfalls: "The reader thinks the two terms are two fields."
+verify {
+  method: "observation"
+  pass_condition: "Each object has one term."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A search for the old term finds the new term."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "google-style-guide"

@@ -3,7 +3,25 @@ name: "Deletion Deadline"
 law: "An erasure promise has a deadline, and the deletion path is measured against it."
 why: "A deletion queued behind backups, replicas and exports silently misses the date the promise named, even when the primary row is gone."
 how: "Name the deadline for each store and measure the slowest step of the erasure path."
-deliberate_break: "Data with no erasure obligation may follow the storage schedule only. A promised erasure date with no measured path is the defect."
-standards: "gdpr-art17"
-standards: "pg-drop-partition"
-standards: "pg-vacuum"
+scope: "Situations in Data Retention that involve deletion deadline."
+break_allowed: true
+deliberate_break {
+  condition: "Data with no erasure obligation may follow the storage schedule only. A promised erasure date with no measured path is the defect."
+  justification: "In the stated situation the trade-off for 'Deletion Deadline' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "gdpr-art17"
+  relevance: "Source supports principle 'Deletion Deadline' (deletion-deadline) of Data Retention: An erasure promise has a deadline, and the deletion path is measured against it."
+}
+evidence {
+  source_id: "pg-drop-partition"
+  relevance: "Source supports principle 'Deletion Deadline' (deletion-deadline) of Data Retention: An erasure promise has a deadline, and the deletion path is measured against it."
+}
+evidence {
+  source_id: "pg-vacuum"
+  relevance: "Source supports principle 'Deletion Deadline' (deletion-deadline) of Data Retention: An erasure promise has a deadline, and the deletion path is measured against it."
+}
+related_guides: "data-retention-erasure-with-a-deadline"
+related_guides: "data-retention-implicit-lifetime"
+related_guides: "data-retention-metadata-deletion"

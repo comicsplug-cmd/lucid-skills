@@ -1,0 +1,33 @@
+id: "maintenance-state-the-version"
+principle_id: "version-note"
+title: "State the version on the page."
+when: "A page applies to one version but names no version."
+when_not: "The scope of 'Version Note' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the version or the supported range."
+  condition: "always"
+  expected: "Observable result after completing 'Write the version or the supported range'"
+}
+steps {
+  instruction: "Put it in the page header or the first line."
+  condition: "always"
+  expected: "Observable result after completing 'Put it in the page header or the first line'"
+}
+steps {
+  instruction: "Update it on each release."
+  condition: "always"
+  expected: "Observable result after completing 'Update it on each release'"
+}
+pitfalls: "The page says only latest."
+pitfalls: "A reader on an older version follows the wrong steps."
+verify {
+  method: "observation"
+  pass_condition: "Each page names a version or a range."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The version matches the current release."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "google-style-guide"

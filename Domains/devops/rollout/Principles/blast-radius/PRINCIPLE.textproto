@@ -3,6 +3,21 @@ name: "Blast Radius"
 law: "Contain every change so it cannot touch all customers at once."
 why: "A change with no blast-radius limit turns a bug into a total outage."
 how: "Use canary deployments, feature flags and traffic splitting to limit exposure."
-deliberate_break: "A change that touches every customer at once is a blast radius with no containment."
-practitioner_notes: "k8s-docs"
-practitioner_notes: "sre-book"
+scope: "Situations in Rollout that involve blast radius."
+break_allowed: true
+deliberate_break {
+  condition: "A change that touches every customer at once is a blast radius with no containment."
+  justification: "In the stated situation the trade-off for 'Blast Radius' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "k8s-docs"
+  relevance: "Source supports principle 'Blast Radius' (blast-radius) of Rollout: Contain every change so it cannot touch all customers at once."
+}
+evidence {
+  source_id: "sre-book"
+  relevance: "Source supports principle 'Blast Radius' (blast-radius) of Rollout: Contain every change so it cannot touch all customers at once."
+}
+related_guides: "cloud-cost-halts"
+related_guides: "cloud-cost-second-largest"
+related_guides: "cloud-cost-tag"

@@ -3,6 +3,21 @@ name: "Exhaustive Handling"
 law: "Switching over a closed type names every case."
 why: "An unhandled case does not fail loudly. It falls through silently while the type claimed completeness."
 how: "Let exhaustiveness checking reject a switch with a missing case."
-deliberate_break: "A wildcard may handle a genuinely open type. Falling through a closed case silently is the defect."
-standards: "typescript-narrowing"
-practitioner_notes: "rust-enums"
+scope: "Situations in Types And Data Modeling that involve exhaustive handling."
+break_allowed: true
+deliberate_break {
+  condition: "A wildcard may handle a genuinely open type. Falling through a closed case silently is the defect."
+  justification: "In the stated situation the trade-off for 'Exhaustive Handling' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "rust-enums"
+  relevance: "Source supports principle 'Exhaustive Handling' (exhaustive-handling) of Types And Data Modeling: Switching over a closed type names every case."
+}
+evidence {
+  source_id: "typescript-narrowing"
+  relevance: "Source supports principle 'Exhaustive Handling' (exhaustive-handling) of Types And Data Modeling: Switching over a closed type names every case."
+}
+related_guides: "types-and-data-modeling-closed-cases"
+related_guides: "types-and-data-modeling-impossible-states"
+related_guides: "types-and-data-modeling-make-invalid-states-unrepresentable"

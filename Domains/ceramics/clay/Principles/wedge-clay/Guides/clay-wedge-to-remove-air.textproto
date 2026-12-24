@@ -1,0 +1,39 @@
+id: "clay-wedge-to-remove-air"
+principle_id: "wedge-clay"
+title: "Wedge the clay to remove air"
+when: "A bowl cracks in the kiln from an air pocket."
+when_not: "The scope of 'Wedge Clay' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Wedge the clay"
+  condition: "always"
+  expected: "Observable result after completing 'Wedge the clay'"
+}
+steps {
+  instruction: "Cut and check for holes"
+  condition: "always"
+  expected: "Observable result after completing 'Cut and check for holes'"
+}
+steps {
+  instruction: "Shape after wedging"
+  condition: "always"
+  expected: "Observable result after completing 'Shape after wedging'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Wedge Clay code artifact 1"
+  language: "rust"
+  body: "pub fn no_air(holes: u32) -> bool { holes == 0 }"
+}
+pitfalls: "The piece blows up in the kiln"
+pitfalls: "The wall cracks in the firing"
+verify {
+  method: "observation"
+  pass_condition: "The clay is wedged"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No air hole remains"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-ceramics"

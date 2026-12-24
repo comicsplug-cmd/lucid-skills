@@ -1,0 +1,33 @@
+id: "ambiguity-state-the-quantity"
+principle_id: "quantifier-ambiguity"
+title: "State the count or the range."
+when: "A text uses a quantity word with more than one reading."
+when_not: "The scope of 'Quantifier Ambiguity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the quantity word."
+  condition: "always"
+  expected: "Observable result after completing 'Find the quantity word'"
+}
+steps {
+  instruction: "Write the count or the range that the case needs."
+  condition: "always"
+  expected: "Observable result after completing 'Write the count or the range that the case needs'"
+}
+steps {
+  instruction: "Replace the quantity word with the count or the range."
+  condition: "always"
+  expected: "Observable result after completing 'Replace the quantity word with the count or the range'"
+}
+pitfalls: "Most users see the message."
+pitfalls: "The reader does not know the count or the range."
+verify {
+  method: "observation"
+  pass_condition: "Each quantity has one reading."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The count or the range is written in the text."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-gricean-maxims-2"

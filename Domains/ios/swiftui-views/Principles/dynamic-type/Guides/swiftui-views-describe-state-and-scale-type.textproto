@@ -1,0 +1,63 @@
+id: "swiftui-views-describe-state-and-scale-type"
+principle_id: "dynamic-type"
+title: "Describe the interface from state and let Dynamic Type scale the text."
+when: "Building or reviewing a SwiftUI view. A view stops updating or updates imperatively. Text clips at large Dynamic Type sizes or taps do not look interactive."
+when_not: "The scope of 'Dynamic Type' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Make the body a pure description of the current state. Change state to change the view."
+  condition: "always"
+  expected: "Observable result after completing 'Make the body a pure description of the current state. Change state to change the view'"
+}
+steps {
+  instruction: "Compose views inside containers and declare destinations at their links."
+  condition: "always"
+  expected: "Observable result after completing 'Compose views inside containers and declare destinations at their links'"
+}
+steps {
+  instruction: "Use semantic text styles and avoid fixed heights on text containers."
+  condition: "always"
+  expected: "Observable result after completing 'Use semantic text styles and avoid fixed heights on text containers'"
+}
+steps {
+  instruction: "Let SwiftUI signal interactivity by default. Restyle only where it would mislead."
+  condition: "always"
+  expected: "Observable result after completing 'Let SwiftUI signal interactivity by default. Restyle only where it would mislead'"
+}
+steps {
+  instruction: "Test layouts at the largest accessibility Dynamic Type sizes."
+  condition: "always"
+  expected: "Observable result after completing 'Test layouts at the largest accessibility Dynamic Type sizes'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Dynamic Type code artifact 1"
+  language: "swift"
+  body: "struct MessageRow: View {\n    let message: Message\n    @State private var isExpanded = false\n\n    var body: some View {\n        VStack(alignment: .leading, spacing: 8) {\n            Text(message.title)\n                .font(.headline)\n            if isExpanded {\n                Text(message.body)\n                    .font(.body)\n            }\n            Button(isExpanded ? \"Show less\" : \"Show more\") {\n                isExpanded.toggle()\n            }\n        }\n        .padding()\n    }\n}"
+}
+pitfalls: "Imperatively poking views to match data → views drift from state."
+pitfalls: "Fixed heights or font sizes on text → clipping at accessibility sizes."
+pitfalls: "Removing SwiftUI's interaction styling with no replacement → tappable text looks dead."
+pitfalls: "Destinations wired in callbacks outside containers → the navigation graph disappears."
+verify {
+  method: "observation"
+  pass_condition: "Every view body is a function of its state with no imperative view mutation."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Text uses semantic styles and survives the largest Dynamic Type sizes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Tappable elements keep a visible interaction signal."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Navigation destinations are declared at their links inside a container."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "apple-hig-accessibility"
+sources: "hws-navigationview"
+sources: "hws-state-observable"

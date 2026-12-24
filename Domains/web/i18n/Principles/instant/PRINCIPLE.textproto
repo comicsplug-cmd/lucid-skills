@@ -3,7 +3,25 @@ name: "Instant"
 law: "An instant is not a date."
 why: "One UTC value plus the user's zone determines what the clock says. A bare local datetime is ambiguous the moment the reader travels."
 how: "Store the instant in UTC with the chosen IANA zone and format at the edge."
-deliberate_break: "A date-only concept such as a birthday may be stored without a zone. Storing a moment as a bare local datetime is the defect."
-standards: "icu-messageformat"
-standards: "mdn-date"
-standards: "mdn-datetimeformat"
+scope: "Situations in I18n that involve instant."
+break_allowed: true
+deliberate_break {
+  condition: "A date-only concept such as a birthday may be stored without a zone. Storing a moment as a bare local datetime is the defect."
+  justification: "In the stated situation the trade-off for 'Instant' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "icu-messageformat"
+  relevance: "Source supports principle 'Instant' (instant) of I18n: An instant is not a date."
+}
+evidence {
+  source_id: "mdn-date"
+  relevance: "Source supports principle 'Instant' (instant) of I18n: An instant is not a date."
+}
+evidence {
+  source_id: "mdn-datetimeformat"
+  relevance: "Source supports principle 'Instant' (instant) of I18n: An instant is not a date."
+}
+related_guides: "i18n-calendar-formatting"
+related_guides: "i18n-locale-messages"
+related_guides: "i18n-string-fragment"

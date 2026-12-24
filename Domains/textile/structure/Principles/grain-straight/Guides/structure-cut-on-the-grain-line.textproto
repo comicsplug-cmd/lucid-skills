@@ -1,0 +1,39 @@
+id: "structure-cut-on-the-grain-line"
+principle_id: "grain-straight"
+title: "Cut the pattern on the stated grain line"
+when: "The sleeve twists after sewing."
+when_not: "The scope of 'Grain Straight' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Mark the grain line"
+  condition: "always"
+  expected: "Observable result after completing 'Mark the grain line'"
+}
+steps {
+  instruction: "Lay the pattern on it"
+  condition: "always"
+  expected: "Observable result after completing 'Lay the pattern on it'"
+}
+steps {
+  instruction: "Cut after the check"
+  condition: "always"
+  expected: "Observable result after completing 'Cut after the check'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Grain Straight code artifact 1"
+  language: "rust"
+  body: "pub fn angle_ok(deg: f32) -> bool { deg.abs() <= 2.0 }"
+}
+pitfalls: "The seam twists after washing"
+pitfalls: "The hem hangs uneven"
+verify {
+  method: "observation"
+  pass_condition: "Each piece follows the grain line"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any bias cut has a reason"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-textile"

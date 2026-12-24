@@ -1,0 +1,62 @@
+id: "synchronization-align-streams-on-one-clock"
+principle_id: "shared-timestamp-clock"
+title: "Convert every stream to one clock before mixing or joining."
+when: "Audio and video drift apart or start offset after muxing. Joining two independently produced streams. A player shows frames for the wrong length."
+when_not: "The scope of 'Shared Timestamp Clock' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Read each stream's timestamps in microseconds and pick one shared origin."
+  condition: "always"
+  expected: "Observable result after completing 'Read each stream's timestamps in microseconds and pick one shared origin'"
+}
+steps {
+  instruction: "Convert every stream's timestamps to that clock before mixing or joining."
+  condition: "always"
+  expected: "Observable result after completing 'Convert every stream's timestamps to that clock before mixing or joining'"
+}
+steps {
+  instruction: "Align at every join between independently flowing elements and measure drift there."
+  condition: "always"
+  expected: "Observable result after completing 'Align at every join between independently flowing elements and measure drift there'"
+}
+steps {
+  instruction: "Hold or drop frames by timestamp and duration, never by decode or arrival order."
+  condition: "always"
+  expected: "Observable result after completing 'Hold or drop frames by timestamp and duration, never by decode or arrival order'"
+}
+steps {
+  instruction: "Carry offsets with the media rather than correcting them by eye."
+  condition: "always"
+  expected: "Observable result after completing 'Carry offsets with the media rather than correcting them by eye'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Shared Timestamp Clock code artifact 1"
+  language: "python"
+  body: "def to_clock(us: int, origin_us: int) -> float:\n    return round((us - origin_us) / 1_000_000, 3)\n\nvideo = [(0, 33_333), (33_333, 33_333), (66_666, 33_333)]   # (timestamp_us, duration_us)\naudio = [0, 21_333, 42_666, 64_000]                         # timestamps in microseconds\norigin = min([t for t, _ in video] + audio)\n\nprint(\"video at\", [to_clock(t, origin) for t, _ in video], \"s\")\nprint(\"audio at\", [to_clock(t, origin) for t in audio], \"s\")\n# Each frame holds for its duration, so streams meet at presentation times."
+}
+pitfalls: "Syncing by arrival → network or decode jitter becomes permanent drift."
+pitfalls: "Mixing streams on different clocks → the offset grows with every frame."
+pitfalls: "Aligning only at the start and never at joins → drift appears mid-stream."
+pitfalls: "Holding frames by decode order → late-decoded frames display at the wrong time."
+verify {
+  method: "observation"
+  pass_condition: "Every stream's timestamps are expressed on the same origin before mixing."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A drift measurement at the join stays within one frame duration."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Presentation uses timestamp and duration, not decode order."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Audio and video events that should coincide share a presentation time on the shared clock."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "gstreamer-elements"
+sources: "mdn-videoframe"

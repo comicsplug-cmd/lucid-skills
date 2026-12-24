@@ -1,0 +1,38 @@
+id: "responsive-layout-scale"
+principle_id: "scale"
+title: "Use clamp with a minimum, a fluid preferred value and a maximum for sizes that."
+when: "When working on responsive layout and the rule 'Scale' applies. Type and space scale fluidly between bounds rather than jumping at breakpoints."
+when_not: "The scope of 'Scale' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Use clamp with a minimum, a fluid preferred value and a maximum for sizes that must scale."
+  condition: "always"
+  expected: "Observable result after completing 'Use clamp with a minimum, a fluid preferred value and a maximum for sizes that must scale'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a one-off optical adjustment may leave the scale with a note."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a one-off optical adjustment may leave the scale with a note'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A stepped size is wrong between steps, while a clamped fluid value stays proportionate at every width."
+pitfalls: "Arbitrary pixel values throughout a product are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that type and space scale fluidly between bounds rather than jumping at breakpoints."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: arbitrary pixel values throughout a product does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "carbon-spacing"
+sources: "mdn-clamp"
+sources: "mdn-media-queries"
+sources: "uswds-grid"
+sources: "uswds-spacing"
+sources: "webtypography-rhythm"

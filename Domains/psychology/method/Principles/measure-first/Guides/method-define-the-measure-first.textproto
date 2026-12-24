@@ -1,0 +1,39 @@
+id: "method-define-the-measure-first"
+principle_id: "measure-first"
+title: "Define the measure before data collection"
+when: "The study measures happiness with one vague question."
+when_not: "The scope of 'Measure First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the construct"
+  condition: "always"
+  expected: "Observable result after completing 'Name the construct'"
+}
+steps {
+  instruction: "Pick the measure"
+  condition: "always"
+  expected: "Observable result after completing 'Pick the measure'"
+}
+steps {
+  instruction: "Check the fit"
+  condition: "always"
+  expected: "Observable result after completing 'Check the fit'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Measure First code artifact 1"
+  language: "rust"
+  body: "pub fn fits(construct: &str, measure: &str) -> bool { !construct.is_empty() && !measure.is_empty() }"
+}
+pitfalls: "The result cannot be repeated"
+pitfalls: "The measure tests another construct"
+verify {
+  method: "observation"
+  pass_condition: "Each construct has a measure"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The measure fits the construct"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-psychology"

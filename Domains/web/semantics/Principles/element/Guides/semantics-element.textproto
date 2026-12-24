@@ -1,0 +1,36 @@
+id: "semantics-element"
+principle_id: "element"
+title: "Pick the element before the stylesheet is written."
+when: "When working on semantics and the rule 'Element' applies. The element is chosen by what the content is."
+when_not: "The scope of 'Element' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pick the element before the stylesheet is written."
+  condition: "always"
+  expected: "Observable result after completing 'Pick the element before the stylesheet is written'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a genuinely novel structure with no matching element may use generic containers."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a genuinely novel structure with no matching element may use generic containers'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A paragraph set in forty pixels is still a paragraph and a row of cards is a list."
+pitfalls: "Choosing by appearance empties the accessibility tree."
+pitfalls: "Choosing elements by font size or appearance is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the element is chosen by what the content is."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: choosing elements by font size or appearance does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-anchor"
+sources: "mdn-headings"
+sources: "mdn-html-a11y"

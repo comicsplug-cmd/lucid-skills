@@ -1,0 +1,33 @@
+id: "prioritisation-cut-scope-not-quality"
+principle_id: "cut-scope"
+title: "Cut the scope before the date or the quality."
+when: "A deadline arrives and the team ships with open bugs."
+when_not: "The scope of 'Cut Scope' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the scope by value."
+  condition: "always"
+  expected: "Observable result after completing 'List the scope by value'"
+}
+steps {
+  instruction: "Cut the lowest value item."
+  condition: "always"
+  expected: "Observable result after completing 'Cut the lowest value item'"
+}
+steps {
+  instruction: "Keep the date and the quality."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the date and the quality'"
+}
+pitfalls: "The date holds and the quality drops."
+pitfalls: "The scope grows with no cut."
+verify {
+  method: "observation"
+  pass_condition: "Each deadline has a scope cut."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The quality stays at the agreed level."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mvp-crit"

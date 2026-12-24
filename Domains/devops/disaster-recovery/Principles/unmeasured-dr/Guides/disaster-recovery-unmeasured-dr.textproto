@@ -1,0 +1,33 @@
+id: "disaster-recovery-unmeasured-dr"
+principle_id: "unmeasured-dr"
+title: "Run DR drills on a cadence and record the results."
+when: "When working on disaster recovery and the rule 'Unmeasured DR' applies. A disaster recovery plan never tested is a document, not a plan."
+when_not: "The scope of 'Unmeasured DR' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Run DR drills on a cadence and record the results."
+  condition: "always"
+  expected: "Observable result after completing 'Run DR drills on a cadence and record the results'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a disaster recovery plan never tested is a document, not a plan."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a disaster recovery plan never tested is a document, not a plan'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An untested plan fails in ways no one anticipated during an actual incident."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a disaster recovery plan never tested is a document, not a plan."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "k8s-docs"
+sources: "sre-book"

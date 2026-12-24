@@ -1,0 +1,62 @@
+id: "evaluation-metrics-price-errors-with-a-threshold"
+principle_id: "metric-from-error-costs"
+title: "Choose the metric from error costs and set the threshold deliberately."
+when: "Choosing a metric for a classifier or detector. A model reports 95% accuracy on a skewed dataset. Deciding the probability threshold at which to act."
+when_not: "The scope of 'Metric from Error Costs' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the cost of a false positive and a false negative in the decision's terms."
+  condition: "always"
+  expected: "Observable result after completing 'Name the cost of a false positive and a false negative in the decision's terms'"
+}
+steps {
+  instruction: "Report accuracy beside the class balance. On skewed data judge by precision and recall."
+  condition: "always"
+  expected: "Observable result after completing 'Report accuracy beside the class balance. On skewed data judge by precision and recall'"
+}
+steps {
+  instruction: "Compute the confusion matrix at candidate thresholds and read precision/recall at each."
+  condition: "always"
+  expected: "Observable result after completing 'Compute the confusion matrix at candidate thresholds and read precision/recall at each'"
+}
+steps {
+  instruction: "Set the threshold from the error costs. Treat 0. 5 as a decision someone must make."
+  condition: "always"
+  expected: "Observable result after completing 'Set the threshold from the error costs. Treat 0. 5 as a decision someone must make'"
+}
+steps {
+  instruction: "State any proxy metric as a proxy while true costs are unknown."
+  condition: "always"
+  expected: "Observable result after completing 'State any proxy metric as a proxy while true costs are unknown'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Metric from Error Costs code artifact 1"
+  language: "python"
+  body: "scores = [(0.9, 1), (0.8, 1), (0.7, 0), (0.6, 1), (0.55, 0), (0.4, 0), (0.3, 1), (0.1, 0)]\n\ndef confusion(threshold):\n    tp = fp = tn = fn = 0\n    for score, label in scores:\n        pred = 1 if score >= threshold else 0\n        tp += pred == 1 and label == 1\n        fp += pred == 1 and label == 0\n        tn += pred == 0 and label == 0\n        fn += pred == 0 and label == 1\n    return tp, fp, tn, fn\n\nfor t in (0.3, 0.5, 0.7):\n    tp, fp, tn, fn = confusion(t)\n    precision = tp / (tp + fp) if tp + fp else 0.0\n    recall = tp / (tp + fn) if tp + fn else 0.0\n    print(f\"t={t}: TP={tp} FP={fp} FN={fn} precision={precision:.2f} recall={recall:.2f}\")"
+}
+pitfalls: "Quoting accuracy on a 99:1 dataset → predicting the majority class scores 99%."
+pitfalls: "Using the default 0. 5 threshold without choosing it → the error trade nobody decided."
+pitfalls: "Optimising precision alone → recall collapses and the costly misses disappear from view."
+pitfalls: "A metric picked because it is handy → it certifies the model's strength, not the decision."
+verify {
+  method: "observation"
+  pass_condition: "The costs of false positives and false negatives are written down before the metric is chosen."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Accuracy is reported with the class balance. Precision and recall appear on skewed data."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The threshold is justified by those costs and the confusion matrix is shown at it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any proxy metric is labelled as a proxy with its revisit date."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mlcc-accuracy"
+sources: "mlcc-thresholding"

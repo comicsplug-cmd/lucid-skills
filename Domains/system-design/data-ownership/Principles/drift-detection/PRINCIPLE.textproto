@@ -3,7 +3,25 @@ name: "Drift Detection"
 law: "A derived copy needs a check that proves it still matches its source."
 why: "Copies drift silently through missed events and schema changes, and the first person to notice is usually a customer."
 how: "Reconcile the copy against the source on a schedule and alert on divergence."
-deliberate_break: "A fully rebuilt-nightly copy may check itself automatically. Drift nobody detects is the defect."
-practitioner_notes: "fowler-cqrs"
-practitioner_notes: "fowler-event-sourcing"
-practitioner_notes: "fowler-reporting-database"
+scope: "Situations in Data Ownership that involve drift detection."
+break_allowed: true
+deliberate_break {
+  condition: "A fully rebuilt-nightly copy may check itself automatically. Drift nobody detects is the defect."
+  justification: "In the stated situation the trade-off for 'Drift Detection' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-cqrs"
+  relevance: "Source supports principle 'Drift Detection' (drift-detection) of Data Ownership: A derived copy needs a check that proves it still matches its source."
+}
+evidence {
+  source_id: "fowler-event-sourcing"
+  relevance: "Source supports principle 'Drift Detection' (drift-detection) of Data Ownership: A derived copy needs a check that proves it still matches its source."
+}
+evidence {
+  source_id: "fowler-reporting-database"
+  relevance: "Source supports principle 'Drift Detection' (drift-detection) of Data Ownership: A derived copy needs a check that proves it still matches its source."
+}
+related_guides: "boundaries-mirroring-cost"
+related_guides: "data-ownership-cross-join-cost"
+related_guides: "data-ownership-derived-total"

@@ -1,0 +1,33 @@
+id: "framing-write-the-boundary"
+principle_id: "scope-boundary"
+title: "Write the boundary of the system."
+when: "An investigation spreads to every dependency."
+when_not: "The scope of 'Scope Boundary' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name what is inside."
+  condition: "always"
+  expected: "Observable result after completing 'Name what is inside'"
+}
+steps {
+  instruction: "Name what is outside."
+  condition: "always"
+  expected: "Observable result after completing 'Name what is outside'"
+}
+steps {
+  instruction: "Stop at the edge."
+  condition: "always"
+  expected: "Observable result after completing 'Stop at the edge'"
+}
+pitfalls: "The work grows into every dependency."
+pitfalls: "No one can say when the work ends."
+verify {
+  method: "observation"
+  pass_condition: "The boundary lists what is inside."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The boundary lists what is outside."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "re-dynamic"

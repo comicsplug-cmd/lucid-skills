@@ -1,0 +1,52 @@
+id: "pipelines-dora-keyed-gated"
+principle_id: "green-means-deployable"
+title: "Measure DORA keys. Key pipelines to content. Gate before deployable."
+when: "A pipeline is judged only by green builds. A pipeline is triggered by branch name. Every stage rebuilds on every change."
+when_not: "The scope of 'Green Means Deployable' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure lead time, deployment frequency, failure rate and recovery time."
+  condition: "always"
+  expected: "Observable result after completing 'Measure lead time, deployment frequency, failure rate and recovery time'"
+}
+steps {
+  instruction: "Require the release gate to pass before marking an artifact deployable."
+  condition: "always"
+  expected: "Observable result after completing 'Require the release gate to pass before marking an artifact deployable'"
+}
+steps {
+  instruction: "Key pipelines to content hashes or immutable refs."
+  condition: "always"
+  expected: "Observable result after completing 'Key pipelines to content hashes or immutable refs'"
+}
+steps {
+  instruction: "Cache stages by input hash and rebuild only what changed."
+  condition: "always"
+  expected: "Observable result after completing 'Cache stages by input hash and rebuild only what changed'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Green Means Deployable code artifact 1"
+  language: "python"
+  body: "dora = {'lead_time_days': 2.5, 'deploys_per_day': 12, 'failure_rate': 0.03, 'recovery_hours': 1}\nprint('DORA:', dora)"
+}
+pitfalls: "Delivery performance is four numbers. A pipeline judged only by green builds measures itself."
+pitfalls: "A green build is not deployable unless the artifact has passed the release gate."
+pitfalls: "A pipeline triggered by a branch name can run stale code."
+verify {
+  method: "observation"
+  pass_condition: "All four DORA keys are measured continuously."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The release gate passes before any artifact is deployable."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Pipelines are keyed to content hashes or immutable refs."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "dora-metrics"
+sources: "slsa"
+sources: "sre-book"

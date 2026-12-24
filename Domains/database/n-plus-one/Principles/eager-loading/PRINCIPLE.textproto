@@ -3,6 +3,21 @@ name: "Eager Loading"
 law: "Eager loading can trade a loop for a fan-out."
 why: "A join across a one-to-many relation duplicates the parent for every child and can return ten thousand rows for fifty."
 how: "Fetch children in one query by parent id and assemble in memory when the join duplicates."
-deliberate_break: "A known small related set may be eager-loaded. A join that fans out into millions of rows is the defect."
-standards: "django-select-related"
-practitioner_notes: "use-the-index-luke-nested-loops"
+scope: "Situations in N Plus One that involve eager loading."
+break_allowed: true
+deliberate_break {
+  condition: "A known small related set may be eager-loaded. A join that fans out into millions of rows is the defect."
+  justification: "In the stated situation the trade-off for 'Eager Loading' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "django-select-related"
+  relevance: "Source supports principle 'Eager Loading' (eager-loading) of N Plus One: Eager loading can trade a loop for a fan-out."
+}
+evidence {
+  source_id: "use-the-index-luke-nested-loops"
+  relevance: "Source supports principle 'Eager Loading' (eager-loading) of N Plus One: Eager loading can trade a loop for a fan-out."
+}
+related_guides: "n-plus-one-correct-results"
+related_guides: "n-plus-one-eliminate-the-loop"
+related_guides: "n-plus-one-query-count"

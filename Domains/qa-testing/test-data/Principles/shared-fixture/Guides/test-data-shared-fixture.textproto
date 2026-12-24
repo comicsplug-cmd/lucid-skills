@@ -1,0 +1,32 @@
+id: "test-data-shared-fixture"
+principle_id: "shared-fixture"
+title: "Share read-only fixtures and document which tests may mutate them."
+when: "When working on test data and the rule 'Shared Fixture' applies. An expensive fixture may be shared when tests agree on its state."
+when_not: "The scope of 'Shared Fixture' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Share read-only fixtures and document which tests may mutate them."
+  condition: "always"
+  expected: "Observable result after completing 'Share read-only fixtures and document which tests may mutate them'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a per-test fixture may be rebuilt for every test."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a per-test fixture may be rebuilt for every test'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Rebuilding a large dataset for every test slows the suite without adding confidence."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an expensive fixture may be shared when tests agree on its state."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fixture-per-test"

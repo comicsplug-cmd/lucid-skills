@@ -1,0 +1,35 @@
+id: "i18n-string-fragment"
+principle_id: "string-fragment"
+title: "Keep messages whole with a plural branch the translator can move."
+when: "When working on i18n and the rule 'String Fragment' applies. A translation string that is an English sentence cannot be reordered."
+when_not: "The scope of 'String Fragment' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Keep messages whole with a plural branch the translator can move."
+  condition: "always"
+  expected: "Observable result after completing 'Keep messages whole with a plural branch the translator can move'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a purely numeric or brand string needs no message."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a purely numeric or brand string needs no message'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Concatenating label, count and noun fixes English word order into the code and breaks languages with different plural branches."
+pitfalls: "Concatenating translated fragments into an English-shaped sentence is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a translation string that is an English sentence cannot be reordered."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: concatenating translated fragments into an English-shaped sentence does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "icu-messageformat"
+sources: "mdn-date"
+sources: "mdn-datetimeformat"

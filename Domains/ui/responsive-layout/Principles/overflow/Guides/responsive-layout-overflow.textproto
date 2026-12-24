@@ -1,0 +1,36 @@
+id: "responsive-layout-overflow"
+principle_id: "overflow"
+title: "Choose per component whether overflow clips, scrolls or wraps, and test with long."
+when: "When working on responsive layout and the rule 'Overflow' applies. Overflow is a designed behaviour, not an accident to discover."
+when_not: "The scope of 'Overflow' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Choose per component whether overflow clips, scrolls or wraps, and test with long content."
+  condition: "always"
+  expected: "Observable result after completing 'Choose per component whether overflow clips, scrolls or wraps, and test with long content'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: content that must never scroll may wrap or reflow instead."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: content that must never scroll may wrap or reflow instead'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Content wider than its box either clips silently or forces the whole page to scroll, and both are defaults, not decisions."
+pitfalls: "Clipping or page-wide scrolling by default is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that overflow is a designed behaviour, not an accident to discover."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: clipping or page-wide scrolling by default does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-clamp"
+sources: "mdn-media-queries"
+sources: "mdn-overflow"
+sources: "uswds-grid"

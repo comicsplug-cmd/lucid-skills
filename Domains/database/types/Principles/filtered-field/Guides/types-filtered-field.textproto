@@ -1,0 +1,35 @@
+id: "types-filtered-field"
+principle_id: "filtered-field"
+title: "Give equality-queried attributes their own typed columns."
+when: "When working on types and the rule 'Filtered Field' applies. A field you filter on deserves a column."
+when_not: "The scope of 'Filtered Field' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Give equality-queried attributes their own typed columns."
+  condition: "always"
+  expected: "Observable result after completing 'Give equality-queried attributes their own typed columns'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a rare filter over a small table may scan a computed value."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a rare filter over a small table may scan a computed value'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A forty-key JSON blob hides its values behind path expressions and loses the type system."
+pitfalls: "Hot filters on unindexed expression results are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a field you filter on deserves a column."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: hot filters on unindexed expression results does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-datetime"
+sources: "pg-expression-indexes"
+sources: "pg-numeric-types"

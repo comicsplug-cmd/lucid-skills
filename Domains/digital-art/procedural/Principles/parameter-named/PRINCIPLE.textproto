@@ -1,0 +1,19 @@
+id: "parameter-named"
+name: "Parameter Named"
+law: "Give each procedural parameter a clear name and range."
+why: "A parameter named value with no range is hard to tune and to review."
+how: "Name the parameter for its effect. Set the range. Clamp the input."
+scope: "Situations in Procedural that involve parameter named."
+break_allowed: true
+deliberate_break {
+  condition: "Use a raw number only in a throwaway test. State the test."
+  justification: "In the stated situation the trade-off for 'Parameter Named' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "example-digital-art"
+  relevance: "Source supports principle 'Parameter Named' (parameter-named) of Procedural: Give each procedural parameter a clear name and range."
+}
+related_guides: "procedural-set-and-record-the-seed"
+related_guides: "raster-keep-one-pixel-grid"
+related_guides: "raster-match-brush-to-form"

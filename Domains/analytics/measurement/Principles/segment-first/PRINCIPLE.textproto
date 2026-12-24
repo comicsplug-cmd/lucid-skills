@@ -3,5 +3,17 @@ name: "Segment First"
 law: "Split the data by segment before you conclude."
 why: "An overall average can hide two opposite results in two segments."
 how: "Split the data by the segment that changes the action. Read the result in each segment."
-deliberate_break: "Read only the total only when the segment has no effect on the decision. State that check."
-practitioner_notes: "web-analytics-segment"
+scope: "Situations in Measurement that involve segment first."
+break_allowed: true
+deliberate_break {
+  condition: "Read only the total only when the segment has no effect on the decision. State that check."
+  justification: "In the stated situation the trade-off for 'Segment First' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "web-analytics-segment"
+  relevance: "Source supports principle 'Segment First' (segment-first) of Measurement: Split the data by segment before you conclude."
+}
+related_guides: "attribution-ingest-offline-events"
+related_guides: "attribution-name-the-model"
+related_guides: "experimentation-size-the-sample"

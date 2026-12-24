@@ -1,0 +1,36 @@
+id: "full-text-search-scan-cost"
+principle_id: "scan-cost"
+title: "Give the search its own index type and read the plan before shipping."
+when: "When working on full text search and the rule 'Scan Cost' applies. A search without a supporting index is a scan with a friendly interface."
+when_not: "The scope of 'Scan Cost' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Give the search its own index type and read the plan before shipping."
+  condition: "always"
+  expected: "Observable result after completing 'Give the search its own index type and read the plan before shipping'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a tiny table may be scanned deliberately."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a tiny table may be scanned deliberately'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Text and similarity predicates cannot use a plain btree, so every query reads the whole table as it grows."
+pitfalls: "A search whose plan was never read is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a search without a supporting index is a scan with a friendly interface."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a search whose plan was never read does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-explain"
+sources: "pg-fts-controls"
+sources: "pg-fts-dictionaries"
+sources: "pg-trgm"

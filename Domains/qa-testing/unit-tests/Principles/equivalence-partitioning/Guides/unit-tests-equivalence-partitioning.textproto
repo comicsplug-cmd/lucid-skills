@@ -1,0 +1,33 @@
+id: "unit-tests-equivalence-partitioning"
+principle_id: "equivalence-partitioning"
+title: "Partition inputs into valid and invalid classes first, derive one representative."
+when: "When working on unit tests and the rule 'Equivalence Partitioning' applies. Test cases cover each equivalence partition at least once, with representatives, not every input."
+when_not: "The scope of 'Equivalence Partitioning' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Partition inputs into valid and invalid classes first, derive one representative per class."
+  condition: "always"
+  expected: "Observable result after completing 'Partition inputs into valid and invalid classes first, derive one representative per class'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: testing every input individually is redundant."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: testing every input individually is redundant'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Test cases cover each equivalence partition at least once, with representatives, not every input."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that test cases cover each equivalence partition at least once, with representatives, not every input."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-boundary-value"
+sources: "wikipedia-equivalence-partitioning"

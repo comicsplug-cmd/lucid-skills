@@ -1,0 +1,39 @@
+id: "contracts-separate-usage-rights"
+principle_id: "rights-licence"
+title: "Sell a licence for use, not the work itself"
+when: "The client reprints the work for years with no licence fee."
+when_not: "The scope of 'Rights Licence' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the rights that transfer"
+  condition: "always"
+  expected: "Observable result after completing 'Name the rights that transfer'"
+}
+steps {
+  instruction: "Name the licence that remains"
+  condition: "always"
+  expected: "Observable result after completing 'Name the licence that remains'"
+}
+steps {
+  instruction: "Put both in the contract"
+  condition: "always"
+  expected: "Observable result after completing 'Put both in the contract'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Rights Licence code artifact 1"
+  language: "rust"
+  body: "pub fn licensed(scope: &str, term: &str) -> bool { !scope.is_empty() && !term.is_empty() }"
+}
+pitfalls: "The client claims full copyright"
+pitfalls: "The artist cannot sell prints of the work"
+verify {
+  method: "observation"
+  pass_condition: "The contract names the rights"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The licence has a scope and a term"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-practice"

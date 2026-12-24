@@ -1,0 +1,39 @@
+id: "firing-ramp-slowly-first"
+principle_id: "slow-first-ramp"
+title: "Heat slowly through the first part of the firing"
+when: "The work explodes before the kiln glows."
+when_not: "The scope of 'Slow First Ramp' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set a slow first ramp"
+  condition: "always"
+  expected: "Observable result after completing 'Set a slow first ramp'"
+}
+steps {
+  instruction: "Hold at the water point"
+  condition: "always"
+  expected: "Observable result after completing 'Hold at the water point'"
+}
+steps {
+  instruction: "Raise heat after"
+  condition: "always"
+  expected: "Observable result after completing 'Raise heat after'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Slow First Ramp code artifact 1"
+  language: "rust"
+  body: "pub fn ramp_ok(rate: f32, limit: f32) -> bool { rate <= limit }"
+}
+pitfalls: "The piece cracks in the first hour"
+pitfalls: "The kiln heats too fast for the wall"
+verify {
+  method: "observation"
+  pass_condition: "The first ramp is slow"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The water hold is set"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-ceramics"

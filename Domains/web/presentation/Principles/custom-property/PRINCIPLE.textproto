@@ -3,8 +3,29 @@ name: "Custom Property"
 law: "A custom property is a theming channel a component cannot close."
 why: "Styles from another origin cannot be reached by selector, but a property inherited from :root still crosses the boundary."
 how: "Put theme values in custom properties rather than in rules that must be overridden."
-deliberate_break: "A one-off page with no theming may hard-code values. Theme values delivered as rules other code must override are the defect."
-standards: "mdn-container-queries"
-standards: "mdn-custom-props"
-standards: "mdn-layer"
-standards: "mdn-supports"
+scope: "Situations in Presentation that involve custom property."
+break_allowed: true
+deliberate_break {
+  condition: "A one-off page with no theming may hard-code values. Theme values delivered as rules other code must override are the defect."
+  justification: "In the stated situation the trade-off for 'Custom Property' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-container-queries"
+  relevance: "Source supports principle 'Custom Property' (custom-property) of Presentation: A custom property is a theming channel a component cannot close."
+}
+evidence {
+  source_id: "mdn-custom-props"
+  relevance: "Source supports principle 'Custom Property' (custom-property) of Presentation: A custom property is a theming channel a component cannot close."
+}
+evidence {
+  source_id: "mdn-layer"
+  relevance: "Source supports principle 'Custom Property' (custom-property) of Presentation: A custom property is a theming channel a component cannot close."
+}
+evidence {
+  source_id: "mdn-supports"
+  relevance: "Source supports principle 'Custom Property' (custom-property) of Presentation: A custom property is a theming channel a component cannot close."
+}
+related_guides: "presentation-graceful-syntax"
+related_guides: "presentation-layer-order"
+related_guides: "presentation-layers-containers"

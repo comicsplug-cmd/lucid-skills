@@ -1,0 +1,33 @@
+id: "measurement-define-the-metric"
+principle_id: "defined-metric"
+title: "Define the metric before collection."
+when: "A team asks for a metric with no definition."
+when_not: "The scope of 'Defined Metric' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the event and its properties."
+  condition: "always"
+  expected: "Observable result after completing 'Write the event and its properties'"
+}
+steps {
+  instruction: "Write the numerator and the denominator."
+  condition: "always"
+  expected: "Observable result after completing 'Write the numerator and the denominator'"
+}
+steps {
+  instruction: "Publish the definition with the dashboard."
+  condition: "always"
+  expected: "Observable result after completing 'Publish the definition with the dashboard'"
+}
+pitfalls: "A rate has no denominator."
+pitfalls: "Two dashboards show two numbers for one metric."
+verify {
+  method: "observation"
+  pass_condition: "Each metric has a written definition."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each reader gets the same number from the definition."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "web-analytics-ab"

@@ -3,6 +3,21 @@ name: "Withstand Failure"
 law: "A distributed CDN handles more traffic and withstands hardware failure better than a single origin."
 why: "Distribution buys failure tolerance as well as speed: one fallen origin is an outage, one fallen edge server is a reroute."
 how: "Distribute so that any single failure degrades service instead of ending it."
-deliberate_break: "A single origin can be the design when a cold standby and a tested restore path cover the failure budget. Running with neither is the defect."
-practitioner_notes: "cloudflare-cdn"
-practitioner_notes: "wikipedia-load-balancing"
+scope: "Situations in Load Balancing that involve withstand failure."
+break_allowed: true
+deliberate_break {
+  condition: "A single origin can be the design when a cold standby and a tested restore path cover the failure budget. Running with neither is the defect."
+  justification: "In the stated situation the trade-off for 'Withstand Failure' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "cloudflare-cdn"
+  relevance: "Source supports principle 'Withstand Failure' (withstand-failure) of Load Balancing: A distributed CDN handles more traffic and withstands hardware failure better than a single origin."
+}
+evidence {
+  source_id: "wikipedia-load-balancing"
+  relevance: "Source supports principle 'Withstand Failure' (withstand-failure) of Load Balancing: A distributed CDN handles more traffic and withstands hardware failure better than a single origin."
+}
+related_guides: "load-balancing-avoid-uneven-overload"
+related_guides: "load-balancing-watch-the-busiest-node"
+related_guides: "proxies-and-cdns-distributed-cache"

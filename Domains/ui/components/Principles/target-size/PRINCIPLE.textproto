@@ -3,9 +3,33 @@ name: "Target Size"
 law: "Pointer targets are sized for human movement, not for the layout's convenience."
 why: "Fitts's law makes small, far targets slow and error-prone. WCAG 2. 2 sets the floor at 24 by 24 CSS pixels with a spacing exception."
 how: "Give every target at least 24×24 CSS pixels. 44px where platform guidance applies. Or the required spacing."
-deliberate_break: "Inline sentence links may stay small. Shrinking primary controls to fit the layout is the defect."
-standards: "wcag-focus-visible"
-standards: "wcag-target-size-minimum"
-practitioner_notes: "nng-real-content"
-practitioner_notes: "nng-states"
-practitioner_notes: "wikipedia-fitts-law"
+scope: "Situations in Components that involve target size."
+break_allowed: true
+deliberate_break {
+  condition: "Inline sentence links may stay small. Shrinking primary controls to fit the layout is the defect."
+  justification: "In the stated situation the trade-off for 'Target Size' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "nng-real-content"
+  relevance: "Source supports principle 'Target Size' (target-size) of Components: Pointer targets are sized for human movement, not for the layout's convenience."
+}
+evidence {
+  source_id: "nng-states"
+  relevance: "Source supports principle 'Target Size' (target-size) of Components: Pointer targets are sized for human movement, not for the layout's convenience."
+}
+evidence {
+  source_id: "wcag-focus-visible"
+  relevance: "Source supports principle 'Target Size' (target-size) of Components: Pointer targets are sized for human movement, not for the layout's convenience."
+}
+evidence {
+  source_id: "wcag-target-size-minimum"
+  relevance: "Source supports principle 'Target Size' (target-size) of Components: Pointer targets are sized for human movement, not for the layout's convenience."
+}
+evidence {
+  source_id: "wikipedia-fitts-law"
+  relevance: "Source supports principle 'Target Size' (target-size) of Components: Pointer targets are sized for human movement, not for the layout's convenience."
+}
+related_guides: "components-composition"
+related_guides: "components-focus"
+related_guides: "components-stable-layout"

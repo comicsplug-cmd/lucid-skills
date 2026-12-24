@@ -1,0 +1,33 @@
+id: "inclusive-design-meet-non-text-contrast"
+principle_id: "non-text-contrast"
+title: "Raise non-text contrast to 3:1."
+when: "A control border or a meaningful icon has low contrast."
+when_not: "The scope of 'Non-Text Contrast' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find each control border and each meaningful icon."
+  condition: "always"
+  expected: "Observable result after completing 'Find each control border and each meaningful icon'"
+}
+steps {
+  instruction: "Measure the contrast with its background."
+  condition: "always"
+  expected: "Observable result after completing 'Measure the contrast with its background'"
+}
+steps {
+  instruction: "Raise the contrast to at least 3:1."
+  condition: "always"
+  expected: "Observable result after completing 'Raise the contrast to at least 3:1'"
+}
+pitfalls: "A text field border is light grey on white."
+pitfalls: "An icon that carries meaning is low contrast."
+verify {
+  method: "observation"
+  pass_condition: "Each control boundary meets 3:1."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each meaningful icon meets 3:1."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wcag-non-text-contrast"

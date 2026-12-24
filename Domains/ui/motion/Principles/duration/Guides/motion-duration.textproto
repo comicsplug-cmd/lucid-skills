@@ -1,0 +1,36 @@
+id: "motion-duration"
+principle_id: "duration"
+title: "Keep durations in a few short steps and pick by how often the motion repeats."
+when: "When working on motion and the rule 'Duration' applies. Duration is a budget the reader pays on every occurrence."
+when_not: "The scope of 'Duration' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Keep durations in a few short steps and pick by how often the motion repeats."
+  condition: "always"
+  expected: "Observable result after completing 'Keep durations in a few short steps and pick by how often the motion repeats'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a significant, expressive moment may run longer."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a significant, expressive moment may run longer'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A 600ms transition felt once is charming."
+pitfalls: "The same transition on a control opened twenty times a day is 600ms of waiting each time."
+pitfalls: "Making the reader wait through the same long animation every time is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that duration is a budget the reader pays on every occurrence."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: making the reader wait through the same long animation every time does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "carbon-motion"
+sources: "mdn-reduced-motion"
+sources: "webdev-animations"

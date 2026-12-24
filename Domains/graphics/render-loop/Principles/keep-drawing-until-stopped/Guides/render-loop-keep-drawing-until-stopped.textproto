@@ -1,0 +1,35 @@
+id: "render-loop-keep-drawing-until-stopped"
+principle_id: "keep-drawing-until-stopped"
+title: "Run one continuous loop that draws and handles input until an explicit stop."
+when: "When working on render loop and the rule 'Keep Drawing Until Stopped' applies. An application keeps drawing images and handling user input until told to stop."
+when_not: "The scope of 'Keep Drawing Until Stopped' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Run one continuous loop that draws and handles input until an explicit stop condition."
+  condition: "always"
+  expected: "Observable result after completing 'Run one continuous loop that draws and handles input until an explicit stop condition'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a single-frame capture or screenshot tool legitimately draws once and stops."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single-frame capture or screenshot tool legitimately draws once and stops'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A single drawn image followed by an immediate quit is a screenshot, not an application."
+pitfalls: "The loop exists to keep drawing and handling input."
+pitfalls: "An interactive application that quits after one frame is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an application keeps drawing images and handling user input until told to stop."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: an interactive application that quits after one frame does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-hello-window"
+sources: "mdn-requestanimationframe"

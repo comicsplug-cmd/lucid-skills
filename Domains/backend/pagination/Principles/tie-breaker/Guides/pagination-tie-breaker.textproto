@@ -1,0 +1,34 @@
+id: "pagination-tie-breaker"
+principle_id: "tie-breaker"
+title: "Append the primary key to the sort and encode both values in the cursor."
+when: "When working on pagination and the rule 'Tie Breaker' applies. A cursor requires a total order, so ties end with a unique key."
+when_not: "The scope of 'Tie Breaker' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Append the primary key to the sort and encode both values in the cursor."
+  condition: "always"
+  expected: "Observable result after completing 'Append the primary key to the sort and encode both values in the cursor'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a sort key already unique needs no extra column."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a sort key already unique needs no extra column'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Two rows sharing the sort value give the cursor no stable place between them, and rows jump or vanish between pages."
+pitfalls: "A cursor over a non-unique sort is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a cursor requires a total order, so ties end with a unique key."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a cursor over a non-unique sort does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-explain"
+sources: "stripe-pagination"

@@ -1,0 +1,33 @@
+id: "interaction-design-show-the-affordance"
+principle_id: "visible-affordance"
+title: "Show that an element is a control."
+when: "A clickable element has no visible sign."
+when_not: "The scope of 'Visible Affordance' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List each clickable element."
+  condition: "always"
+  expected: "Observable result after completing 'List each clickable element'"
+}
+steps {
+  instruction: "Add a visible sign of its function."
+  condition: "always"
+  expected: "Observable result after completing 'Add a visible sign of its function'"
+}
+steps {
+  instruction: "Check the sign without colour."
+  condition: "always"
+  expected: "Observable result after completing 'Check the sign without colour'"
+}
+pitfalls: "A button has no border and no fill."
+pitfalls: "A link looks like body text."
+verify {
+  method: "observation"
+  pass_condition: "Each control has a visible sign."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The sign stays visible without colour."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-flat-design"

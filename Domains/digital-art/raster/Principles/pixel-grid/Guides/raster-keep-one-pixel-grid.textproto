@@ -1,0 +1,39 @@
+id: "raster-keep-one-pixel-grid"
+principle_id: "pixel-grid"
+title: "Keep each pixel on the same grid"
+when: "Some edges are sharp and others are soft."
+when_not: "The scope of 'Pixel Grid' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pick the grid size"
+  condition: "always"
+  expected: "Observable result after completing 'Pick the grid size'"
+}
+steps {
+  instruction: "Draw on the grid"
+  condition: "always"
+  expected: "Observable result after completing 'Draw on the grid'"
+}
+steps {
+  instruction: "Scale by whole numbers"
+  condition: "always"
+  expected: "Observable result after completing 'Scale by whole numbers'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Pixel Grid code artifact 1"
+  language: "rust"
+  body: "pub fn aligned(x: u32, grid: u32) -> bool { grid > 0 && x % grid == 0 }"
+}
+pitfalls: "The sprite has mixed pixel sizes"
+pitfalls: "The edge looks blurred"
+verify {
+  method: "observation"
+  pass_condition: "Each pixel sits on the grid"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Scaling uses whole numbers"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-digital-art"

@@ -1,0 +1,34 @@
+id: "partitioning-partition-count"
+principle_id: "partition-count"
+title: "Size partitions in the dozens, not the thousands."
+when: "When working on partitioning and the rule 'Partition Count' applies. Partition count is a planning cost."
+when_not: "The scope of 'Partition Count' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Size partitions in the dozens, not the thousands."
+  condition: "always"
+  expected: "Observable result after completing 'Size partitions in the dozens, not the thousands'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a few well-chosen partitions are the design."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a few well-chosen partitions are the design'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Each child adds work to every plan, so thousands of partitions make planning slower than the scan they avoid."
+pitfalls: "Thousands of partitions added for tidiness are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that partition count is a planning cost."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: thousands of partitions added for tidiness does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-partition-pruning"
+sources: "pg-truncate"

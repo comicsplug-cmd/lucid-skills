@@ -1,0 +1,69 @@
+id: "typography-scale-measure-leading"
+principle_id: "type-scale"
+title: "Set a modular type scale with measure and leading."
+when: "Font sizes are chosen per screen. Body text runs the full width. One line height is used everywhere."
+when_not: "The scope of 'Type Scale' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Generate sizes from one ratio and reuse the steps."
+  condition: "always"
+  expected: "Observable result after completing 'Generate sizes from one ratio and reuse the steps'"
+}
+steps {
+  instruction: "Keep body measure between 45 and 90 characters."
+  condition: "always"
+  expected: "Observable result after completing 'Keep body measure between 45 and 90 characters'"
+}
+steps {
+  instruction: "Set leading as a function of size: tighter for display, looser for body."
+  condition: "always"
+  expected: "Observable result after completing 'Set leading as a function of size: tighter for display, looser for body'"
+}
+steps {
+  instruction: "Rank with weight before enlarging size."
+  condition: "always"
+  expected: "Observable result after completing 'Rank with weight before enlarging size'"
+}
+steps {
+  instruction: "Recalibrate scale and leading for each script rather than reusing Latin metrics."
+  condition: "always"
+  expected: "Observable result after completing 'Recalibrate scale and leading for each script rather than reusing Latin metrics'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Type Scale code artifact 1"
+  language: "python"
+  body: "BASE, RATIO = 16.0, 1.25\n\ndef type_scale(steps):\n    return {step: round(BASE * RATIO ** step, 1) for step in steps}\n\ndef leading(size_px):\n    # Leading is a function of size, not a constant: display tightens, body opens.\n    return round(size_px * (1.2 if size_px >= 32 else 1.45), 1)\n\nfor step, size in type_scale([-1, 0, 1, 2, 3]).items():\n    print(f'step {step:+}: {size}px / {leading(size)}px')\n\nMEASURE_CH = 62\nprint(f'body measure: {MEASURE_CH}ch (45-90 allowed)')\nprint('h3 rank: weight 600 at the same size before reaching for step +1')"
+}
+pitfalls: "Eyeballed sizes → every screen invents its own hierarchy."
+pitfalls: "Full-width paragraphs → lines the reader cannot track back to the start."
+pitfalls: "One line-height constant → display text floats and body text suffocates."
+pitfalls: "Size as the only rank signal → a page of shouting headlines."
+pitfalls: "Latin metrics everywhere → other scripts clip or sprawl."
+verify {
+  method: "observation"
+  pass_condition: "Every size is a step of the shared ratio."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Body measure stays within 45–90 characters."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Leading varies with size and purpose."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Weight ranks before size."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each script has its own calibrated scale and leading."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "butterick-line-length"
+sources: "butterick-line-spacing"
+sources: "carbon-typography"

@@ -1,0 +1,39 @@
+id: "persistence-permanent-storage-shape"
+principle_id: "permanent-storage-shape"
+title: "Model persisted data as SwiftData objects."
+when: "When working on persistence and the rule 'Permanent Storage Shape' applies. Persisted data is modelled as objects whose properties are read from and written to permanent storage."
+when_not: "The scope of 'Permanent Storage Shape' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Model persisted data as SwiftData objects."
+  condition: "always"
+  expected: "Observable result after completing 'Model persisted data as SwiftData objects'"
+}
+steps {
+  instruction: "Read and write them through the framework."
+  condition: "always"
+  expected: "Observable result after completing 'Read and write them through the framework'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a lone setting stays in UserDefaults."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a lone setting stays in UserDefaults'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An object graph models the app's objects as used instead of flattening them into key-value storage by hand."
+pitfalls: "Flattening linked objects into key-value storage is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that persisted data is modelled as objects whose properties are read from and written to permanent storage."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: flattening linked objects into key-value storage does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "apple-swiftdata-modelcontainer"
+sources: "hws-swiftdata-intro"

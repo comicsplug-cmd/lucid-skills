@@ -3,6 +3,21 @@ name: "No Memory in Chance"
 law: "Independent events do not remember previous outcomes."
 why: "The gambler's fallacy prices a debt chance does not owe: after streaks, independent trials remain exactly as likely as before."
 how: "Treat each independent trial as fresh. Streaks change nothing about the next trial's chances."
-deliberate_break: "Chance is not memoryless when the process is sampling without replacement or the trials are physically dependent. Then condition on what has been drawn. Treating independent and dependent draws alike is the defect."
-standards: "ose-probability"
-practitioner_notes: "sdw-p-value"
+scope: "Situations in Probability that involve no memory in chance."
+break_allowed: true
+deliberate_break {
+  condition: "Chance is not memoryless when the process is sampling without replacement or the trials are physically dependent. Then condition on what has been drawn. Treating independent and dependent draws alike is the defect."
+  justification: "In the stated situation the trade-off for 'No Memory in Chance' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ose-probability"
+  relevance: "Source supports principle 'No Memory in Chance' (no-memory-in-chance) of Probability: Independent events do not remember previous outcomes."
+}
+evidence {
+  source_id: "sdw-p-value"
+  relevance: "Source supports principle 'No Memory in Chance' (no-memory-in-chance) of Probability: Independent events do not remember previous outcomes."
+}
+related_guides: "inference-not-the-chance-of-the-claim"
+related_guides: "inference-p-value-as-defined"
+related_guides: "inference-report-estimate-with-margin"

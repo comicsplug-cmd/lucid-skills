@@ -3,6 +3,21 @@ name: "One Language Many Platforms"
 law: "One Swift codebase targets iOS, macOS and other Apple platforms from a shared language."
 why: "One Swift codebase targets iOS, macOS and other Apple platforms. Splitting the language per platform splits shared logic."
 how: "Share Swift logic across platforms. Keep toolkit code per platform."
-deliberate_break: "A platform-specific gesture may stay in the platform toolkit. Duplicating shared logic per platform instead of sharing plain Swift is the defect."
-practitioner_notes: "hws-swift-overview"
-practitioner_notes: "hws-variables-constants"
+scope: "Situations in Swift that involve one language many platforms."
+break_allowed: true
+deliberate_break {
+  condition: "A platform-specific gesture may stay in the platform toolkit. Duplicating shared logic per platform instead of sharing plain Swift is the defect."
+  justification: "In the stated situation the trade-off for 'One Language Many Platforms' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "hws-swift-overview"
+  relevance: "Source supports principle 'One Language Many Platforms' (one-language-many-platforms) of Swift: One Swift codebase targets iOS, macOS and other Apple platforms from a shared language."
+}
+evidence {
+  source_id: "hws-variables-constants"
+  relevance: "Source supports principle 'One Language Many Platforms' (one-language-many-platforms) of Swift: One Swift codebase targets iOS, macOS and other Apple platforms from a shared language."
+}
+related_guides: "api-design-clarity-at-use"
+related_guides: "api-design-declared-once"
+related_guides: "api-design-name-for-the-call-site"

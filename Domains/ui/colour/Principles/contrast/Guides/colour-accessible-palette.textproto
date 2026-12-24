@@ -1,0 +1,58 @@
+id: "colour-accessible-palette"
+principle_id: "contrast"
+title: "Build a palette on contrast, names and redundant cues."
+when: "A new palette or ramp is needed. A status is shown only by colour. Text sits on a tinted surface."
+when_not: "The scope of 'Contrast' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name every colour as a token in a ramp, not as a loose hex value."
+  condition: "always"
+  expected: "Observable result after completing 'Name every colour as a token in a ramp, not as a loose hex value'"
+}
+steps {
+  instruction: "Measure contrast per foreground-background pair and fix the pair, not the hue."
+  condition: "always"
+  expected: "Observable result after completing 'Measure contrast per foreground-background pair and fix the pair, not the hue'"
+}
+steps {
+  instruction: "Add a second channel. Icon, label, shape or position. Wherever colour carries meaning."
+  condition: "always"
+  expected: "Observable result after completing 'Add a second channel. Icon, label, shape or position. Wherever colour carries meaning'"
+}
+steps {
+  instruction: "Carry elevation with lightness steps first and shadow second."
+  condition: "always"
+  expected: "Observable result after completing 'Carry elevation with lightness steps first and shadow second'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Contrast code artifact 1"
+  language: "python"
+  body: "def luminance(hex_rgb):\n    channels = [int(hex_rgb[i:i+2], 16) / 255 for i in (1, 3, 5)]\n    linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]\n    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]\n\ndef contrast(fg, bg):\n    hi, lo = sorted((luminance(fg), luminance(bg)), reverse=True)\n    return (hi + 0.05) / (lo + 0.05)\n\nRAMP = {'blue-10': '#edf5ff', 'blue-60': '#0f62fe', 'blue-90': '#001d6c'}\nfor fg, bg in [('blue-60', 'blue-10'), ('blue-90', 'blue-10'), ('blue-60', 'blue-90')]:\n    ratio = contrast(RAMP[fg], RAMP[bg])\n    print(f'{fg} on {bg}: {ratio:.2f}:1', 'AA text' if ratio >= 4.5 else 'fails AA text')\n\n# The status is never hue alone: the icon and label carry it too.\nSTATUS = {'error': ('#da1e28', '✕', 'Failed'), 'success': ('#24a148', '✓', 'Passed')}\nfor name, (colour, icon, label) in STATUS.items():\n    print(f'{icon} {label} ({colour})')"
+}
+pitfalls: "Hex values without token names → a palette that cannot be re-themed or audited."
+pitfalls: "Contrast judged by eye on one pair → the next pairing fails silently."
+pitfalls: "Red versus green as the only status channel → the distinction disappears for many readers."
+pitfalls: "Depth carried by shadow alone → the layering vanishes on dark surfaces."
+verify {
+  method: "observation"
+  pass_condition: "Every colour used is a named token in an ordered ramp."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Text pairs meet 4. 5:1 and meaningful non-text cues meet 3:1."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every colour-coded meaning has a second, non-colour channel."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Elevation reads from lightness before shadow."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "uswds-color"
+sources: "wcag-contrast-minimum"
+sources: "wcag-use-of-color"

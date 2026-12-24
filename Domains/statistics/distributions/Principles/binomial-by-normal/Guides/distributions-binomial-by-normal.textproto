@@ -1,0 +1,35 @@
+id: "distributions-binomial-by-normal"
+principle_id: "binomial-by-normal"
+title: "Approximate large binomial counts with the normal, and check the count is large."
+when: "When working on distributions and the rule 'Binomial by Normal' applies. The binomial distribution can be approximated by a normal distribution."
+when_not: "The scope of 'Binomial by Normal' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Approximate large binomial counts with the normal, and check the count is large enough before trusting it."
+  condition: "always"
+  expected: "Observable result after completing 'Approximate large binomial counts with the normal, and check the count is large enough before trusting it'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: skip the approximation when the count is small and exact binomial probabilities are computable."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: skip the approximation when the count is small and exact binomial probabilities are computable'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Counting successes in repeated trials approaches normality as trials accumulate."
+pitfalls: "The approximation exists to make those probabilities computable."
+pitfalls: "Using it where it fails is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the binomial distribution can be approximated by a normal distribution."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: using it where it fails does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-normal-distribution"
+sources: "ose-sampling-distributions"

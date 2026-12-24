@@ -1,0 +1,39 @@
+id: "theming-elevation"
+principle_id: "elevation-2"
+title: "Dark mode raises surfaces by lightening them, not by reversing the palette."
+when: "When working on theming and the rule 'Elevation' applies. Elevation in the dark is carried by lightness."
+when_not: "The scope of 'Elevation' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Dark mode raises surfaces by lightening them, not by reversing the palette."
+  condition: "always"
+  expected: "Observable result after completing 'Dark mode raises surfaces by lightening them, not by reversing the palette'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a deliberately flat interface may skip depth cues."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a deliberately flat interface may skip depth cues'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Surfaces that rise get lighter."
+pitfalls: "Inversion destroys the cue and the screen reads as a photo negative."
+pitfalls: "Relying on shadow alone where lightness carries the cue is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that elevation in the dark is carried by lightness."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: relying on shadow alone where lightness carries the cue does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "carbon-themes"
+sources: "mdn-custom-props"
+sources: "nng-dark-mode"
+sources: "uswds-color"
+sources: "wcag-contrast-minimum"
+sources: "wcag-use-of-color"

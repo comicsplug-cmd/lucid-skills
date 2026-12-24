@@ -1,0 +1,36 @@
+id: "visual-hierarchy-no-primary"
+principle_id: "no-primary"
+title: "Let hierarchy come from alignment and column weight instead of inventing a winner."
+when: "When working on visual hierarchy and the rule 'No Primary' applies. Some screens have no primary by design."
+when_not: "The scope of 'No Primary' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Let hierarchy come from alignment and column weight instead of inventing a winner."
+  condition: "always"
+  expected: "Observable result after completing 'Let hierarchy come from alignment and column weight instead of inventing a winner'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a screen with one job may have one primary."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a screen with one job may have one primary'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An alert console or audit log is a set of equally urgent rows."
+pitfalls: "Forcing one to the top hides the very rows the screen exists to show."
+pitfalls: "A primary action invented just to fill the slot is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that some screens have no primary by design."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a primary action invented just to fill the slot does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-flat-design"
+sources: "nng-visual-hierarchy"
+sources: "wikipedia-von-restorff"

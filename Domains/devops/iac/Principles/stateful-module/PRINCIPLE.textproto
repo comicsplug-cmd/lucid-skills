@@ -3,7 +3,25 @@ name: "Stateful Module"
 law: "A stateful module must plan for replacement without data loss."
 why: "Stateful resources need migrations, not patches, when they are replaced."
 how: "Plan stateful module replacement to preserve data."
-deliberate_break: "A Terraform module that manages stateful resources must plan for replacement without data loss."
-practitioner_notes: "fowler-immutable-server"
-practitioner_notes: "lastweekinaws"
-practitioner_notes: "terraform-docs"
+scope: "Situations in Iac that involve stateful module."
+break_allowed: true
+deliberate_break {
+  condition: "A Terraform module that manages stateful resources must plan for replacement without data loss."
+  justification: "In the stated situation the trade-off for 'Stateful Module' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-immutable-server"
+  relevance: "Source supports principle 'Stateful Module' (stateful-module) of Iac: A stateful module must plan for replacement without data loss."
+}
+evidence {
+  source_id: "lastweekinaws"
+  relevance: "Source supports principle 'Stateful Module' (stateful-module) of Iac: A stateful module must plan for replacement without data loss."
+}
+evidence {
+  source_id: "terraform-docs"
+  relevance: "Source supports principle 'Stateful Module' (stateful-module) of Iac: A stateful module must plan for replacement without data loss."
+}
+related_guides: "cloud-cost-halts"
+related_guides: "cloud-cost-second-largest"
+related_guides: "cloud-cost-tag"

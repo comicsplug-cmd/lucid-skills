@@ -1,0 +1,62 @@
+id: "render-loop-swap-poll-and-frame-budget"
+principle_id: "swap-and-poll"
+title: "Swap and poll every frame, and keep each frame inside the display budget."
+when: "Writing or reviewing an animation loop. An animation stutters or drops frames. Deciding whether a frame's work fits the display budget."
+when_not: "The scope of 'Swap and Poll' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Run one loop that draws and handles input until an explicit stop condition."
+  condition: "always"
+  expected: "Observable result after completing 'Run one loop that draws and handles input until an explicit stop condition'"
+}
+steps {
+  instruction: "Swap buffers and poll events every iteration of a windowed loop."
+  condition: "always"
+  expected: "Observable result after completing 'Swap buffers and poll events every iteration of a windowed loop'"
+}
+steps {
+  instruction: "Drive browser animation from requestAnimationFrame so frames align with repaints."
+  condition: "always"
+  expected: "Observable result after completing 'Drive browser animation from requestAnimationFrame so frames align with repaints'"
+}
+steps {
+  instruction: "Measure frame time against the cadence (16. 7 ms at 60 Hz) and log overruns."
+  condition: "always"
+  expected: "Observable result after completing 'Measure frame time against the cadence (16. 7 ms at 60 Hz) and log overruns'"
+}
+steps {
+  instruction: "Cut or defer work that exceeds the budget instead of letting the loop fall behind."
+  condition: "always"
+  expected: "Observable result after completing 'Cut or defer work that exceeds the budget instead of letting the loop fall behind'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Swap and Poll code artifact 1"
+  language: "javascript"
+  body: "let last = performance.now();\nlet worst = 0;\n\nfunction frame(now) {\n  const dt = now - last;\n  last = now;\n  worst = Math.max(worst, dt);\n  if (dt > 16.7) console.warn(`over budget: ${dt.toFixed(1)} ms`);\n  render(dt);                      // draw this frame\n  requestAnimationFrame(frame);    // ask for the next frame before the next repaint\n}\nrequestAnimationFrame(frame);"
+}
+pitfalls: "Drawing without swapping → the window stays blank."
+pitfalls: "A setTimeout or setInterval loop for animation → frames drift against the display refresh."
+pitfalls: "Heavy work inside the frame callback → overruns appear as stutter and dropped frames."
+pitfalls: "Quitting after a single draw → that is a screenshot, not an application."
+verify {
+  method: "observation"
+  pass_condition: "Every loop iteration draws, swaps and polls (or calls requestAnimationFrame)."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Frame times are logged and stay under 16. 7 ms at 60 Hz for the interactive loop."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Over-budget frames are identified with the work that caused them."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The loop ends only on an explicit stop condition (window close, unmount, cancel)."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-hello-window"
+sources: "mdn-requestanimationframe"

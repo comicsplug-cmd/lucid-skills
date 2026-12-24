@@ -3,7 +3,25 @@ name: "Isolation Cost"
 law: "Isolation is bought with operational cost."
 why: "Schema-per-tenant and database-per-tenant buy stronger boundaries at the price of multiplied migrations."
 how: "Choose the model per data class and plan the path to the next one."
-deliberate_break: "A low-risk internal tool may share everything. Isolation bought without measuring its cost is the defect."
-standards: "azure-multitenant-overview"
-standards: "azure-noisy-neighbor"
-standards: "azure-tenancy-models"
+scope: "Situations in Multi Tenancy that involve isolation cost."
+break_allowed: true
+deliberate_break {
+  condition: "A low-risk internal tool may share everything. Isolation bought without measuring its cost is the defect."
+  justification: "In the stated situation the trade-off for 'Isolation Cost' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "azure-multitenant-overview"
+  relevance: "Source supports principle 'Isolation Cost' (isolation-cost) of Multi Tenancy: Isolation is bought with operational cost."
+}
+evidence {
+  source_id: "azure-noisy-neighbor"
+  relevance: "Source supports principle 'Isolation Cost' (isolation-cost) of Multi Tenancy: Isolation is bought with operational cost."
+}
+evidence {
+  source_id: "azure-tenancy-models"
+  relevance: "Source supports principle 'Isolation Cost' (isolation-cost) of Multi Tenancy: Isolation is bought with operational cost."
+}
+related_guides: "multi-tenancy-filter-forgotten"
+related_guides: "multi-tenancy-noisy-tenant"
+related_guides: "multi-tenancy-tenant-key-filter-and-test"

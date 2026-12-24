@@ -1,0 +1,33 @@
+id: "segmentation-split-by-need"
+principle_id: "segment-need"
+title: "Split the market by need."
+when: "A segment groups users by age only."
+when_not: "The scope of 'Segment Need' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the customer needs."
+  condition: "always"
+  expected: "Observable result after completing 'List the customer needs'"
+}
+steps {
+  instruction: "Group customers by need."
+  condition: "always"
+  expected: "Observable result after completing 'Group customers by need'"
+}
+steps {
+  instruction: "Check the group size and value."
+  condition: "always"
+  expected: "Observable result after completing 'Check the group size and value'"
+}
+pitfalls: "The segment has no shared need."
+pitfalls: "The group is too small to serve."
+verify {
+  method: "observation"
+  pass_condition: "Each segment has one need."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each segment has a size and a value."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mkt-segment"

@@ -3,5 +3,15 @@ name: "Tested Example"
 law: "Run each example before you publish it."
 why: "An example that fails costs more trust than no example."
 how: "Run the example in a clean environment. Compare the output with the text."
-deliberate_break: "Skip the run only for an example that needs hardware you do not have. Mark it as untested."
-practitioner_notes: "writethedocs-guide-4"
+scope: "Situations in Maintenance that involve tested example."
+break_allowed: true
+deliberate_break {
+  condition: "Skip the run only for an example that needs hardware you do not have. Mark it as untested."
+  justification: "In the stated situation the trade-off for 'Tested Example' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "writethedocs-guide-4"
+  relevance: "Source supports principle 'Tested Example' (tested-example) of Maintenance: Run each example before you publish it."
+}
+related_guides: "document-purpose-show-a-small-example"

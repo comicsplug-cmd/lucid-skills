@@ -1,0 +1,35 @@
+id: "shaders-fragment-calculates-color"
+principle_id: "fragment-calculates-color"
+title: "Put lighting, shading and effects in the fragment shader, per pixel."
+when: "When working on shaders and the rule 'Fragment Calculates Color' applies. The fragment shader calculates the final color of a pixel, where advanced effects occur."
+when_not: "The scope of 'Fragment Calculates Color' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put lighting, shading and effects in the fragment shader, per pixel."
+  condition: "always"
+  expected: "Observable result after completing 'Put lighting, shading and effects in the fragment shader, per pixel'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: flat or per-vertex colour may be computed in the vertex shader deliberately for a stylised look."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: flat or per-vertex colour may be computed in the vertex shader deliberately for a stylised look'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The stage where all advanced effects occur works per fragment."
+pitfalls: "Effects needing per-pixel data belong here, not in the vertex stage."
+pitfalls: "Per-pixel effects placed in the vertex stage are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the fragment shader calculates the final color of a pixel, where advanced effects occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: per-pixel effects placed in the vertex stage does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-hello-triangle"
+sources: "learnopengl-shaders"

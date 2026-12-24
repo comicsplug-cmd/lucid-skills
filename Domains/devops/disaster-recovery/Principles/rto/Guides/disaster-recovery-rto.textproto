@@ -1,0 +1,33 @@
+id: "disaster-recovery-rto"
+principle_id: "rto"
+title: "Measure restore time in drills and set the RTO from observed results."
+when: "When working on disaster recovery and the rule 'RTO' applies. A recovery time objective must be measured to be a target."
+when_not: "The scope of 'RTO' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure restore time in drills and set the RTO from observed results."
+  condition: "always"
+  expected: "Observable result after completing 'Measure restore time in drills and set the RTO from observed results'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a recovery time objective that is never measured is a hope, not a target."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a recovery time objective that is never measured is a hope, not a target'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An unmeasured RTO is a hope, not a commitment."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a recovery time objective must be measured to be a target."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "k8s-docs"
+sources: "sre-book"

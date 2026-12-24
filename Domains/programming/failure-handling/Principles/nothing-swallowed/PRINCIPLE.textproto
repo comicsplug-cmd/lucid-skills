@@ -3,6 +3,21 @@ name: "Nothing Swallowed"
 law: "A caught failure is handled, logged, or re-raised. It is never dropped."
 why: "A dropped failure leaves the caller believing an operation succeeded, and the damage surfaces far from its cause."
 how: "Log the failure with context and re-raise it, or handle it completely. An empty handler is a defect."
-deliberate_break: "A top-level boundary may log and stop the request. Returning success after dropping a failure is the defect."
-standards: "python-exceptions"
-practitioner_notes: "rust-result"
+scope: "Situations in Failure Handling that involve nothing swallowed."
+break_allowed: true
+deliberate_break {
+  condition: "A top-level boundary may log and stop the request. Returning success after dropping a failure is the defect."
+  justification: "In the stated situation the trade-off for 'Nothing Swallowed' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "python-exceptions"
+  relevance: "Source supports principle 'Nothing Swallowed' (nothing-swallowed) of Failure Handling: A caught failure is handled, logged, or re-raised. It is never dropped."
+}
+evidence {
+  source_id: "rust-result"
+  relevance: "Source supports principle 'Nothing Swallowed' (nothing-swallowed) of Failure Handling: A caught failure is handled, logged, or re-raised. It is never dropped."
+}
+related_guides: "failure-handling-cleanup-guaranteed"
+related_guides: "failure-handling-handle-specific-failures-and-clean-up"
+related_guides: "failure-handling-specific-handling"

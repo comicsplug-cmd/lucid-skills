@@ -1,0 +1,36 @@
+id: "iconography-small-size-detail"
+principle_id: "small-size-detail"
+title: "Redraw simplified icons for small sizes and test recognition at the smallest."
+when: "When working on iconography and the rule 'Small Size Detail' applies. Icon detail is budgeted by display size: at small sizes, silhouette carries the meaning."
+when_not: "The scope of 'Small Size Detail' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Redraw simplified icons for small sizes and test recognition at the smallest render size."
+  condition: "always"
+  expected: "Observable result after completing 'Redraw simplified icons for small sizes and test recognition at the smallest render size'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: large display icons may carry fine detail."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: large display icons may carry fine detail'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Intricate detail is hard to distinguish at small sizes."
+pitfalls: "Focusing on the object's basic characteristics speeds recognition."
+pitfalls: "The same detail expected to read at 16px is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that icon detail is budgeted by display size: at small sizes, silhouette carries the meaning."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: the same detail expected to read at 16px does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ibm-icons"
+sources: "nng-icon-usability"
+sources: "uswds-icons"

@@ -3,6 +3,21 @@ name: "Decision Record"
 law: "A significant decision is written down where the next person can find it."
 why: "The people who made the choice leave, and without a record the next team re-litigates it with worse information."
 how: "Record the context, the decision and its consequences in the repository."
-deliberate_break: "A trivial, fully reversible choice may stay unwritten. A decision with no record is the defect."
-standards: "adr-home"
-practitioner_notes: "nygard-adrs"
+scope: "Situations in Adr that involve decision record."
+break_allowed: true
+deliberate_break {
+  condition: "A trivial, fully reversible choice may stay unwritten. A decision with no record is the defect."
+  justification: "In the stated situation the trade-off for 'Decision Record' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "adr-home"
+  relevance: "Source supports principle 'Decision Record' (decision-record) of Adr: A significant decision is written down where the next person can find it."
+}
+evidence {
+  source_id: "nygard-adrs"
+  relevance: "Source supports principle 'Decision Record' (decision-record) of Adr: A significant decision is written down where the next person can find it."
+}
+related_guides: "adr-dated-decision"
+related_guides: "adr-selection-rationale"
+related_guides: "adr-status-field"

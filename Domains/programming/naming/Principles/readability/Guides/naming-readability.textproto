@@ -1,0 +1,35 @@
+id: "naming-readability"
+principle_id: "readability"
+title: "Lengthen a cryptic name when its scope widens or its readers multiply."
+when: "When working on naming and the rule 'Readability' applies. A name carries the meaning its scope needs, not the fewest possible letters."
+when_not: "The scope of 'Readability' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Lengthen a cryptic name when its scope widens or its readers multiply."
+  condition: "always"
+  expected: "Observable result after completing 'Lengthen a cryptic name when its scope widens or its readers multiply'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a throwaway script or REPL one-liner may use terse local names."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a throwaway script or REPL one-liner may use terse local names'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A cryptic name is a riddle every reader solves again."
+pitfalls: "The letters saved are repaid at each reading."
+pitfalls: "Terse names in shared or wide-scope code are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a name carries the meaning its scope needs, not the fewest possible letters."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: terse names in shared or wide-scope code does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "google-pyguide-naming"
+sources: "pep8-function-names"

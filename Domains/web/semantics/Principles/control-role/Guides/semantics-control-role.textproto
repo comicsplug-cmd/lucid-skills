@@ -1,0 +1,38 @@
+id: "semantics-control-role"
+principle_id: "control-role"
+title: "Decide by the action, then style the choice."
+when: "When working on semantics and the rule 'Control Role' applies. A button and a link differ in what they do to the URL."
+when_not: "The scope of 'Control Role' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Decide by the action, then style the choice."
+  condition: "always"
+  expected: "Observable result after completing 'Decide by the action, then style the choice'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a link-styled button or button-styled link is fine once the action decides."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a link-styled button or button-styled link is fine once the action decides'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A control that changes location is a link."
+pitfalls: "One that runs code in place is a button."
+pitfalls: "Picking by look breaks keyboard and back-button behaviour."
+pitfalls: "Picking the element by look is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a button and a link differ in what they do to the URL."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: picking the element by look does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-anchor"
+sources: "mdn-button"
+sources: "mdn-headings"
+sources: "mdn-html-a11y"

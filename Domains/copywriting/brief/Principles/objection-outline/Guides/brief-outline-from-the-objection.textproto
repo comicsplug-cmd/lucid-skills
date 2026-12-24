@@ -1,0 +1,49 @@
+id: "brief-outline-from-the-objection"
+principle_id: "objection-outline"
+title: "Order the page around the strongest objection."
+when: "A page lists features before it answers why the reader should not buy."
+when_not: "The scope of 'Objection Outline' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Collect the last 20 objections from sales calls, support tickets, and lost-deal notes."
+  condition: "always"
+  expected: "Observable result after completing 'Collect the last 20 objections from sales calls, support tickets, and lost-deal notes'"
+}
+steps {
+  instruction: "Group them and count them. Name the strongest objection in the reader's words."
+  condition: "always"
+  expected: "Observable result after completing 'Group them and count them. Name the strongest objection in the reader's words'"
+}
+steps {
+  instruction: "Write the answer to that objection in one paragraph with its proof."
+  condition: "always"
+  expected: "Observable result after completing 'Write the answer to that objection in one paragraph with its proof'"
+}
+steps {
+  instruction: "Put the objection and answer before the feature list."
+  condition: "always"
+  expected: "Observable result after completing 'Put the objection and answer before the feature list'"
+}
+steps {
+  instruction: "Repeat for the second and third objections, then let the features support the answers."
+  condition: "always"
+  expected: "Observable result after completing 'Repeat for the second and third objections, then let the features support the answers'"
+}
+pitfalls: "The page answers Is it fast? when buyers fear migration."
+pitfalls: "The objection is written in internal language, not the reader's."
+pitfalls: "The answer is a reassurance with no proof."
+verify {
+  method: "observation"
+  pass_condition: "The strongest objection appears in the reader's words."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Its answer and proof come before the feature list."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each feature supports an answer, not a spec sheet."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "case-pricing-objection"

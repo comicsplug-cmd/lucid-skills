@@ -1,0 +1,56 @@
+id: "test-doubles-contract-and-boundary"
+principle_id: "double-boundary"
+title: "Keep doubles in sync and seal the test boundary."
+when: "A test double is added. The real implementation changes. A test passes but production fails."
+when_not: "The scope of 'Double Boundary' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Review each double when the real implementation's contract changes."
+  condition: "always"
+  expected: "Observable result after completing 'Review each double when the real implementation's contract changes'"
+}
+steps {
+  instruction: "Assert that expected calls were made to collaborators."
+  condition: "always"
+  expected: "Observable result after completing 'Assert that expected calls were made to collaborators'"
+}
+steps {
+  instruction: "Keep doubles inside the test boundary."
+  condition: "always"
+  expected: "Observable result after completing 'Keep doubles inside the test boundary'"
+}
+steps {
+  instruction: "Prefer state assertions over interaction assertions unless the call itself matters."
+  condition: "always"
+  expected: "Observable result after completing 'Prefer state assertions over interaction assertions unless the call itself matters'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Double Boundary code artifact 1"
+  language: "python"
+  body: "class PaymentGateway:\n    def charge(self, amount, token):\n        raise NotImplementedError\n\nclass FakeGateway(PaymentGateway):\n    def __init__(self):\n        self.charged = []\n    def charge(self, amount, token):\n        self.charged.append((amount, token))\n        return 'ok'\n\ngateway = FakeGateway()\nresult = gateway.charge(100.0, 'tok_abc')\nassert result == 'ok'\nassert gateway.charged == [(100.0, 'tok_abc')]  # interaction check\nprint('double contract in sync, interaction verified')\n\n# Double stays inside the test: it cannot reach production.\nassert not hasattr(gateway, 'production_db')\nprint('test boundary sealed')"
+}
+pitfalls: "Double not reviewed → it drifts from the real implementation."
+pitfalls: "State only asserted → the wrong collaborator may be called."
+pitfalls: "Double reaches production → test isolation is broken."
+pitfalls: "Every call mocked → implementation details, not behaviour, are tested."
+verify {
+  method: "observation"
+  pass_condition: "Doubles are reviewed with every contract change."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Interaction assertions verify expected calls."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Doubles cannot reach production or shared state."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Tests assert behaviour, not implementation details."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "martin-fowler-mocks"

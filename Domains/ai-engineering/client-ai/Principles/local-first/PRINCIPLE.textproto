@@ -3,7 +3,25 @@ name: "Local First"
 law: "Inference runs on-device when the task and hardware let it."
 why: "In-browser or local inference reduces server cost and keeps private input off the network."
 how: "Default suitable tasks to WebGPU or local runtimes and send only cases needing a larger model to the server."
-deliberate_break: "Every request may go to the cloud. Sending private or frequent tasks to a server by default is the defect."
-standards: "chrome-built-in-ai"
-standards: "ollama"
-practitioner_notes: "web-llm"
+scope: "Situations in Client AI that involve local first."
+break_allowed: true
+deliberate_break {
+  condition: "Every request may go to the cloud. Sending private or frequent tasks to a server by default is the defect."
+  justification: "In the stated situation the trade-off for 'Local First' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "chrome-built-in-ai"
+  relevance: "Source supports principle 'Local First' (local-first) of Client AI: Inference runs on-device when the task and hardware let it."
+}
+evidence {
+  source_id: "ollama"
+  relevance: "Source supports principle 'Local First' (local-first) of Client AI: Inference runs on-device when the task and hardware let it."
+}
+evidence {
+  source_id: "web-llm"
+  relevance: "Source supports principle 'Local First' (local-first) of Client AI: Inference runs on-device when the task and hardware let it."
+}
+related_guides: "client-ai-availability-contract"
+related_guides: "client-ai-no-model-fallback"
+related_guides: "client-ai-weights-budget"

@@ -3,6 +3,21 @@ name: "Building Block Element"
 law: "An element is the basic building block for a media pipeline."
 why: "All higher structures in GStreamer are elements composed. The element is the unit every other concept is built from."
 how: "Design pipelines from elements with one job each. Compose before inventing new abstractions."
-deliberate_break: "A custom all-in-one element is justified when no composition of elements meets the latency or format constraint. Hiding a whole pipeline inside one opaque element is the defect."
-standards: "gstreamer-elements"
-practitioner_notes: "gstreamer-bins"
+scope: "Situations in Pipelines that involve building block element."
+break_allowed: true
+deliberate_break {
+  condition: "A custom all-in-one element is justified when no composition of elements meets the latency or format constraint. Hiding a whole pipeline inside one opaque element is the defect."
+  justification: "In the stated situation the trade-off for 'Building Block Element' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "gstreamer-bins"
+  relevance: "Source supports principle 'Building Block Element' (building-block-element) of Pipelines: An element is the basic building block for a media pipeline."
+}
+evidence {
+  source_id: "gstreamer-elements"
+  relevance: "Source supports principle 'Building Block Element' (building-block-element) of Pipelines: An element is the basic building block for a media pipeline."
+}
+related_guides: "pipelines-bins-make-elements"
+related_guides: "pipelines-group-elements-into-bins"
+related_guides: "streams-draw-source-filter-sink"

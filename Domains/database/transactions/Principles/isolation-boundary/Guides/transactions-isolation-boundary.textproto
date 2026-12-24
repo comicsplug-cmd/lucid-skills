@@ -1,0 +1,35 @@
+id: "transactions-isolation-boundary"
+principle_id: "isolation-boundary"
+title: "Enforce that invariant with a constraint or a single owner, not a setting."
+when: "When working on transactions and the rule 'Isolation Boundary' applies. An isolation level cannot see outside its database."
+when_not: "The scope of 'Isolation Boundary' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Enforce that invariant with a constraint or a single owner, not a setting."
+  condition: "always"
+  expected: "Observable result after completing 'Enforce that invariant with a constraint or a single owner, not a setting'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a single-writer system may ignore anomalies."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single-writer system may ignore anomalies'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A check that spans an HTTP call or two services is invisible to every level, because no snapshot includes it."
+pitfalls: "Assuming isolation covers external systems is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an isolation level cannot see outside its database."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: assuming isolation covers external systems does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-isolation"
+sources: "pg-locking"
+sources: "pg-serializable"

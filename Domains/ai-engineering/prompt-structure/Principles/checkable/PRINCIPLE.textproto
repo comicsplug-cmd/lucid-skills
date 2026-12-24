@@ -3,8 +3,29 @@ name: "Checkable"
 law: "Prompt success criteria are stated as checkable conditions before the prompt is tuned."
 why: "Prompt engineering starts with clear success criteria and empirical tests. Without them, edits are opinions."
 how: "Write success criteria, build small tests for them, and change the prompt only when the tests justify it."
-deliberate_break: "A prompt may change without a test. Tuning without checkable success criteria is the defect."
-standards: "anthropic-prompt-eng-overview"
-standards: "anthropic-prompting-best-practices"
-standards: "openai-prompt-engineering"
-practitioner_notes: "lost-in-the-middle"
+scope: "Situations in Prompt Structure that involve checkable."
+break_allowed: true
+deliberate_break {
+  condition: "A prompt may change without a test. Tuning without checkable success criteria is the defect."
+  justification: "In the stated situation the trade-off for 'Checkable' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-prompt-eng-overview"
+  relevance: "Source supports principle 'Checkable' (checkable) of Prompt Structure: Prompt success criteria are stated as checkable conditions before the prompt is tuned."
+}
+evidence {
+  source_id: "anthropic-prompting-best-practices"
+  relevance: "Source supports principle 'Checkable' (checkable) of Prompt Structure: Prompt success criteria are stated as checkable conditions before the prompt is tuned."
+}
+evidence {
+  source_id: "lost-in-the-middle"
+  relevance: "Source supports principle 'Checkable' (checkable) of Prompt Structure: Prompt success criteria are stated as checkable conditions before the prompt is tuned."
+}
+evidence {
+  source_id: "openai-prompt-engineering"
+  relevance: "Source supports principle 'Checkable' (checkable) of Prompt Structure: Prompt success criteria are stated as checkable conditions before the prompt is tuned."
+}
+related_guides: "context-budget-context-scope"
+related_guides: "context-budget-lost-in-the-middle"
+related_guides: "context-budget-prefix-reuse"

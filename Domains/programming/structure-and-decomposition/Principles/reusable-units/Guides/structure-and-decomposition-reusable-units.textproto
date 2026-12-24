@@ -1,0 +1,35 @@
+id: "structure-and-decomposition-reusable-units"
+principle_id: "reusable-units"
+title: "Reuse a unit across callers, or copy it into the caller that owns its context."
+when: "When working on structure and decomposition and the rule 'Reusable Units' applies. Modularity is units a caller can reuse without importing their context."
+when_not: "The scope of 'Reusable Units' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Reuse a unit across callers, or copy it into the caller that owns its context."
+  condition: "always"
+  expected: "Observable result after completing 'Reuse a unit across callers, or copy it into the caller that owns its context'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a unit tightly coupled to one caller may stay local rather than be exported."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a unit tightly coupled to one caller may stay local rather than be exported'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A unit that only works inside its original caller exports its internals as obligations."
+pitfalls: "Every reuse pays them again."
+pitfalls: "Exporting it as reusable with hidden context is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that modularity is units a caller can reuse without importing their context."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: exporting it as reusable with hidden context does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "exercism-functions"
+sources: "python-defining-functions"

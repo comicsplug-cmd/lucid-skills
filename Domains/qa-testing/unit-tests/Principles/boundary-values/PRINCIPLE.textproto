@@ -3,6 +3,21 @@ name: "Boundary Values"
 law: "Tests include representatives of boundary values in a range, where faults concentrate."
 why: "Tests include representatives of boundary values in a range, where faults concentrate."
 how: "Test the minimum, maximum, just inside and just outside every range and count boundary before sampling any interior."
-deliberate_break: "Only typical values may be tested. Skipping edges at minimum and maximum is the defect."
-practitioner_notes: "wikipedia-boundary-value"
-practitioner_notes: "wikipedia-equivalence-partitioning"
+scope: "Situations in Unit Tests that involve boundary values."
+break_allowed: true
+deliberate_break {
+  condition: "Only typical values may be tested. Skipping edges at minimum and maximum is the defect."
+  justification: "In the stated situation the trade-off for 'Boundary Values' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "wikipedia-boundary-value"
+  relevance: "Source supports principle 'Boundary Values' (boundary-values) of Unit Tests: Tests include representatives of boundary values in a range, where faults concentrate."
+}
+evidence {
+  source_id: "wikipedia-equivalence-partitioning"
+  relevance: "Source supports principle 'Boundary Values' (boundary-values) of Unit Tests: Tests include representatives of boundary values in a range, where faults concentrate."
+}
+related_guides: "unit-tests-assumes"
+related_guides: "unit-tests-equivalence-partitioning"
+related_guides: "unit-tests-partition-boundary-determinism"

@@ -1,0 +1,69 @@
+id: "layout-group-and-align"
+principle_id: "common-region"
+title: "Group with proximity, similarity and regions on one axis."
+when: "A screen reads as unrelated fragments. Borders are added to force grouping. Edges do not line up."
+when_not: "The scope of 'Common Region' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put related items closer together than unrelated ones before drawing any border."
+  condition: "always"
+  expected: "Observable result after completing 'Put related items closer together than unrelated ones before drawing any border'"
+}
+steps {
+  instruction: "Give members of a set one visual treatment and vary only deliberate outliers."
+  condition: "always"
+  expected: "Observable result after completing 'Give members of a set one visual treatment and vary only deliberate outliers'"
+}
+steps {
+  instruction: "Use a common region where the grouping must survive uneven spacing."
+  condition: "always"
+  expected: "Observable result after completing 'Use a common region where the grouping must survive uneven spacing'"
+}
+steps {
+  instruction: "Keep sequences on one continuous axis and let the outline close itself."
+  condition: "always"
+  expected: "Observable result after completing 'Keep sequences on one continuous axis and let the outline close itself'"
+}
+steps {
+  instruction: "Align every edge to the chosen axis and let only deliberate exceptions."
+  condition: "always"
+  expected: "Observable result after completing 'Align every edge to the chosen axis and let only deliberate exceptions'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Common Region code artifact 1"
+  language: "html"
+  body: "<style>\n  .report { max-inline-size: 60ch; }\n  .report section { padding-block: 12px; }\n  .report h2, .report p, .report .actions { margin-inline-start: 24px; } /* one axis */\n  .filters { display: flex; gap: 8px; }        /* proximity groups the controls */\n  .filters .chip { border-radius: 12px; padding: 2px 10px; background: #edf5ff; }\n  .summary { border-block-start: 1px solid #ccc; } /* a suggested boundary, not a box */\n</style>\n\n<main class=\"report\">\n  <section>\n    <h2>Quarterly report</h2>\n    <div class=\"filters\">\n      <span class=\"chip\">Revenue</span><span class=\"chip\">Costs</span><span class=\"chip\">Region</span>\n    </div>\n  </section>\n  <section class=\"summary\">\n    <p>Totals and the primary action share the same left edge as the heading.</p>\n    <div class=\"actions\"><button>Download</button></div>\n  </section>\n</main>"
+}
+pitfalls: "Even spacing everywhere → grouping exists only in the designer's head."
+pitfalls: "Random variation within a set → one group reads as several."
+pitfalls: "Boxes around everything → ink where proximity or a hairline would do."
+pitfalls: "Sequence broken by an unrelated element → the reader loses the path."
+pitfalls: "Almost-aligned edges → the eye searches for structure that is not there."
+verify {
+  method: "observation"
+  pass_condition: "Grouping is readable with all borders removed."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Set members share one treatment. Outliers are deliberate."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Strong sets use a common region. Light sets need none."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Sequences run on one continuous axis."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every edge aligns to the chosen axis or is an intentional outlier."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "smashing-flow"
+sources: "uxlaw-common-region"
+sources: "uxlaw-proximity"

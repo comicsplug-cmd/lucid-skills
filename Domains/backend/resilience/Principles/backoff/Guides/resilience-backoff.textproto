@@ -1,0 +1,39 @@
+id: "resilience-backoff"
+principle_id: "backoff"
+title: "Add a breaker that fails fast and probes."
+when: "When working on resilience and the rule 'Backoff' applies. Backoff assumes the outage ends soon."
+when_not: "The scope of 'Backoff' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add a breaker that fails fast and probes."
+  condition: "always"
+  expected: "Observable result after completing 'Add a breaker that fails fast and probes'"
+}
+steps {
+  instruction: "Separate from the retry policy."
+  condition: "always"
+  expected: "Observable result after completing 'Separate from the retry policy'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a short, bounded retry burst for a blip is the intended case."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a short, bounded retry burst for a blip is the intended case'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A dependency down for an hour turns every retry into amplified load with no prospect of success."
+pitfalls: "Retrying through a long outage without a breaker is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that backoff assumes the outage ends soon."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: retrying through a long outage without a breaker does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-builders-backoff"
+sources: "fowler-circuit-breaker"

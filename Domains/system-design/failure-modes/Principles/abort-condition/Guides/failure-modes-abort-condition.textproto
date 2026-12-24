@@ -1,0 +1,36 @@
+id: "failure-modes-abort-condition"
+principle_id: "abort-condition"
+title: "Rehearse in staging with an abort trigger and a named owner, and close the."
+when: "When working on failure modes and the rule 'Abort Condition' applies. An experiment without an abort condition is a scheduled outage."
+when_not: "The scope of 'Abort Condition' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Rehearse in staging with an abort trigger and a named owner, and close the postmortem with a system change."
+  condition: "always"
+  expected: "Observable result after completing 'Rehearse in staging with an abort trigger and a named owner, and close the postmortem with a system change'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a tiny reversible config change may not need one."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a tiny reversible config change may not need one'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A steady-state hypothesis with no person allowed to stop it has no boundary."
+pitfalls: "An experiment with no abort condition is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an experiment without an abort condition is a scheduled outage."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: an experiment with no abort condition does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-backoff"
+sources: "aws-queue-backlogs-pool"
+sources: "fowler-canary-release"
+sources: "wikipedia-fallacies-distributed"

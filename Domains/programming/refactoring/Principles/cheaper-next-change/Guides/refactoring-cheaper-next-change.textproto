@@ -1,0 +1,34 @@
+id: "refactoring-cheaper-next-change"
+principle_id: "cheaper-next-change"
+title: "Refactor toward the change you can see coming, not toward tidiness in general."
+when: "When working on refactoring and the rule 'Cheaper Next Change' applies. A refactoring pays when the next change gets cheaper to make."
+when_not: "The scope of 'Cheaper Next Change' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Refactor toward the change you can see coming, not toward tidiness in general."
+  condition: "always"
+  expected: "Observable result after completing 'Refactor toward the change you can see coming, not toward tidiness in general'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a cleanup may be worth doing for its own readability."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a cleanup may be worth doing for its own readability'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Tidiness nobody builds on is cost without return."
+pitfalls: "The return arrives as the following change that no longer fights the structure."
+pitfalls: "Refactoring toward imagined future needs with no next change is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a refactoring pays when the next change gets cheaper to make."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: refactoring toward imagined future needs with no next change does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-refactoring"

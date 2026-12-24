@@ -1,0 +1,40 @@
+id: "causation-false-positives-multiply"
+principle_id: "false-positives-multiply"
+title: "Count the searches beside the hits."
+when: "When working on causation and the rule 'False Positives Multiply' applies. Every searched relationship is a lottery ticket for a false positive."
+when_not: "The scope of 'False Positives Multiply' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Count the searches beside the hits."
+  condition: "always"
+  expected: "Observable result after completing 'Count the searches beside the hits'"
+}
+steps {
+  instruction: "Adjust the threshold for the number of tickets bought."
+  condition: "always"
+  expected: "Observable result after completing 'Adjust the threshold for the number of tickets bought'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a single pre-registered test needs no adjustment."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single pre-registered test needs no adjustment'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Testing many effects at the usual criterion manufactures positives at rates the criterion never promised, as the jelly-bean exercise shows in miniature."
+pitfalls: "Calling a screened hit confirmatory is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that every searched relationship is a lottery ticket for a false positive."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: calling a screened hit confirmatory does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-bivariate"
+sources: "sdw-introduction"
+sources: "wikipedia-simpson-paradox"

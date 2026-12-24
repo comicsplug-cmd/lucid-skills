@@ -1,0 +1,35 @@
+id: "textures-linear-workflow"
+principle_id: "linear-workflow"
+title: "Decode textures to linear on sample, light entirely in linear, and gamma-encode."
+when: "When working on textures and the rule 'Linear Workflow' applies. Lighting math happens in linear space. Gamma encoding is for display only."
+when_not: "The scope of 'Linear Workflow' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Decode textures to linear on sample, light entirely in linear, and gamma-encode once at output."
+  condition: "always"
+  expected: "Observable result after completing 'Decode textures to linear on sample, light entirely in linear, and gamma-encode once at output'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a stylised pipeline may deliberately work in gamma space for a retro look when every stage agrees."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a stylised pipeline may deliberately work in gamma space for a retro look when every stage agrees'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Gamma encoding is a nonlinear display encoding."
+pitfalls: "Lighting or blending in encoded values compounds the curve and darkens wrongly."
+pitfalls: "Mixing gamma and linear stages is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that lighting math happens in linear space. Gamma encoding is for display only."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: mixing gamma and linear stages does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-textures"
+sources: "wikipedia-gamma-correction"

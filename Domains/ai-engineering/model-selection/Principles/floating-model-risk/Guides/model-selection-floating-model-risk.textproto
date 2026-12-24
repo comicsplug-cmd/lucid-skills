@@ -1,0 +1,47 @@
+id: "model-selection-floating-model-risk"
+principle_id: "floating-model-risk"
+title: "Pin production to dated snapshots."
+when: "When working on model selection and the rule 'Floating Model Risk' applies. Production pins dated model snapshots and tracks each model's deprecation date."
+when_not: "The scope of 'Floating Model Risk' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pin production to dated snapshots."
+  condition: "always"
+  expected: "Observable result after completing 'Pin production to dated snapshots'"
+}
+steps {
+  instruction: "Track deprecation notices."
+  condition: "always"
+  expected: "Observable result after completing 'Track deprecation notices'"
+}
+steps {
+  instruction: "Test replacements before retirement."
+  condition: "always"
+  expected: "Observable result after completing 'Test replacements before retirement'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: production may call a moving alias."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: production may call a moving alias'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Aliases move, snapshots differ in behaviour, and retired models fail requests on schedule."
+pitfalls: "Not pinning a snapshot or tracking retirement is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that production pins dated model snapshots and tracks each model's deprecation date."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: not pinning a snapshot or tracking retirement does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-model-deprecations"
+sources: "anthropic-models-overview"
+sources: "chatbot-arena"
+sources: "lost-in-the-middle"
+sources: "openai-prompt-engineering"

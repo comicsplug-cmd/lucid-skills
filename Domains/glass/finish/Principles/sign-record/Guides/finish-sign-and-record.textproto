@@ -1,0 +1,39 @@
+id: "finish-sign-and-record"
+principle_id: "sign-record"
+title: "Sign and record each piece with process and date"
+when: "A gallery asks for the process and no one knows."
+when_not: "The scope of 'Sign Record' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Sign the piece"
+  condition: "always"
+  expected: "Observable result after completing 'Sign the piece'"
+}
+steps {
+  instruction: "Write process and date"
+  condition: "always"
+  expected: "Observable result after completing 'Write process and date'"
+}
+steps {
+  instruction: "Store the photo"
+  condition: "always"
+  expected: "Observable result after completing 'Store the photo'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Sign Record code artifact 1"
+  language: "rust"
+  body: "pub fn signed(name: &str, date: &str) -> bool { !name.is_empty() && !date.is_empty() }"
+}
+pitfalls: "The piece has no maker mark"
+pitfalls: "The process is unknown"
+verify {
+  method: "observation"
+  pass_condition: "Each piece has a signature"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each piece has a date and process record"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-glass"

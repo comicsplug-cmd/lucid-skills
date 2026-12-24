@@ -1,0 +1,39 @@
+id: "surface-layer-lean-then-fat"
+principle_id: "fat-over-lean"
+title: "Layer lean paint before fat paint"
+when: "A fat first layer cracks under a lean top layer."
+when_not: "The scope of 'Fat Over Lean' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Start with a lean layer"
+  condition: "always"
+  expected: "Observable result after completing 'Start with a lean layer'"
+}
+steps {
+  instruction: "Add oil in later layers"
+  condition: "always"
+  expected: "Observable result after completing 'Add oil in later layers'"
+}
+steps {
+  instruction: "Let each layer dry"
+  condition: "always"
+  expected: "Observable result after completing 'Let each layer dry'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Fat Over Lean code artifact 1"
+  language: "rust"
+  body: "pub fn oil_ratio(layer: u32) -> f32 { layer as f32 * 0.5 }"
+}
+pitfalls: "The top layer cracks"
+pitfalls: "The paint lifts from the ground"
+verify {
+  method: "observation"
+  pass_condition: "Each layer is leaner than the layer above"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No crack appears after drying"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-painting"

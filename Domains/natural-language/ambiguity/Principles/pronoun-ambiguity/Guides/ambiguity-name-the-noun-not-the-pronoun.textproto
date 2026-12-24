@@ -1,0 +1,33 @@
+id: "ambiguity-name-the-noun-not-the-pronoun"
+principle_id: "pronoun-ambiguity"
+title: "Replace an unclear pronoun with its noun."
+when: "A pronoun can point to two nouns in the same text."
+when_not: "The scope of 'Pronoun Ambiguity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the pronoun."
+  condition: "always"
+  expected: "Observable result after completing 'Find the pronoun'"
+}
+steps {
+  instruction: "List the nouns that the pronoun can point to."
+  condition: "always"
+  expected: "Observable result after completing 'List the nouns that the pronoun can point to'"
+}
+steps {
+  instruction: "Write the correct noun in place of the pronoun."
+  condition: "always"
+  expected: "Observable result after completing 'Write the correct noun in place of the pronoun'"
+}
+pitfalls: "The server sends the file to the client. It logs the result."
+pitfalls: "The reader cannot tell what the pronoun points to."
+verify {
+  method: "observation"
+  pass_condition: "Each pronoun has one possible noun."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A reader can point to the noun of each pronoun."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-plain-english"

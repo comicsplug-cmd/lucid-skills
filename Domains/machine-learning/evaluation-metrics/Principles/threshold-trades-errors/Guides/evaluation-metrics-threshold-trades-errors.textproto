@@ -1,0 +1,40 @@
+id: "evaluation-metrics-threshold-trades-errors"
+principle_id: "threshold-trades-errors"
+title: "Set the threshold from the error costs."
+when: "When working on evaluation metrics and the rule 'Threshold Trades Errors' applies. A classifier's threshold trades false positives against false negatives explicitly."
+when_not: "The scope of 'Threshold Trades Errors' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set the threshold from the error costs."
+  condition: "always"
+  expected: "Observable result after completing 'Set the threshold from the error costs'"
+}
+steps {
+  instruction: "Treat the default threshold as a decision nobody made."
+  condition: "always"
+  expected: "Observable result after completing 'Treat the default threshold as a decision nobody made'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: the default 0."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: the default 0'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Raising the threshold decreases false positives and increases false negatives."
+pitfalls: "The trade is made by the threshold whether or not anyone chose it deliberately."
+pitfalls: "Leaving it unexamined is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a classifier's threshold trades false positives against false negatives explicitly."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: leaving it unexamined does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mlcc-accuracy"
+sources: "mlcc-thresholding"

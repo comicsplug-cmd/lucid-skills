@@ -1,0 +1,36 @@
+id: "types-type-commitment"
+principle_id: "type-commitment"
+title: "Prefer a lookup table when the set changes without a deploy."
+when: "When working on types and the rule 'Type Commitment' applies. A type that is hard to change is a decision made early."
+when_not: "The scope of 'Type Commitment' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Prefer a lookup table when the set changes without a deploy."
+  condition: "always"
+  expected: "Observable result after completing 'Prefer a lookup table when the set changes without a deploy'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a closed, stable enumeration may be committed early."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a closed, stable enumeration may be committed early'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A native enum can gain a value but cannot lose one without a rewrite."
+pitfalls: "A type changed weekly is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a type that is hard to change is a decision made early."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a type changed weekly does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-create-type"
+sources: "pg-datetime"
+sources: "pg-expression-indexes"
+sources: "pg-numeric-types"

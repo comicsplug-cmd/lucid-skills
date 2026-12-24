@@ -1,0 +1,39 @@
+id: "observation-sight-before-line"
+principle_id: "sight-before-line"
+title: "Look at the subject before each mark"
+when: "A drawing copies a remembered symbol."
+when_not: "The scope of 'Sight Before Line' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Look at the subject"
+  condition: "always"
+  expected: "Observable result after completing 'Look at the subject'"
+}
+steps {
+  instruction: "Compare the angle and the length"
+  condition: "always"
+  expected: "Observable result after completing 'Compare the angle and the length'"
+}
+steps {
+  instruction: "Mark the correction"
+  condition: "always"
+  expected: "Observable result after completing 'Mark the correction'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Sight Before Line code artifact 1"
+  language: "rust"
+  body: "pub fn angle_error(a: f32, b: f32) -> f32 { (a - b).abs() }"
+}
+pitfalls: "The drawing shows a symbol eye instead of the observed eye"
+pitfalls: "The angles drift with no check"
+verify {
+  method: "observation"
+  pass_condition: "Each mark follows an observation"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each correction compares subject and drawing"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-drawing"

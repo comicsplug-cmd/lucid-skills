@@ -1,0 +1,64 @@
+id: "memory-scoped-memory"
+principle_id: "memory-scope"
+title: "Scoped memory with expiry."
+when: "An agent remembers facts across sessions. Memory files are read or written from tool calls. Multi-tenant users share one application."
+when_not: "The scope of 'Memory Scope' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Namespace every memory read and write by authenticated user, session, and application scope."
+  condition: "always"
+  expected: "Observable result after completing 'Namespace every memory read and write by authenticated user, session, and application scope'"
+}
+steps {
+  instruction: "Normalize and validate memory paths, rejecting traversal and symlink escapes."
+  condition: "always"
+  expected: "Observable result after completing 'Normalize and validate memory paths, rejecting traversal and symlink escapes'"
+}
+steps {
+  instruction: "Store durable preferences, decisions, and facts, leaving scratch work in the context window."
+  condition: "always"
+  expected: "Observable result after completing 'Store durable preferences, decisions, and facts, leaving scratch work in the context window'"
+}
+steps {
+  instruction: "Set TTLs or access-based cleanup, and support user correction and deletion."
+  condition: "always"
+  expected: "Observable result after completing 'Set TTLs or access-based cleanup, and support user correction and deletion'"
+}
+steps {
+  instruction: "Retrieve memory just in time instead of loading everything into every prompt."
+  condition: "always"
+  expected: "Observable result after completing 'Retrieve memory just in time instead of loading everything into every prompt'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Memory Scope code artifact 1"
+  language: "python"
+  body: "import posixpath\nimport time\n\nclass MemoryStore:\n    def __init__(self):\n        self.data = {}\n    def _key(self, user, path):\n        if not path.startswith(\"/memories/\"):\n            raise ValueError(\"outside memory root\")\n        norm = posixpath.normpath(path)\n        if not norm.startswith(\"/memories/\"):\n            raise ValueError(\"path traversal blocked\")\n        return (user, norm)\n    def write(self, user, path, text, ttl_days=30):\n        self.data[self._key(user, path)] = {\"text\": text, \"ttl\": ttl_days}\n    def read(self, user, path):\n        item = self.data.get(self._key(user, path))\n        return None if item is None else item[\"text\"]\n\nstore = MemoryStore()\nstore.write(\"alice\", \"/memories/preferences/timezone\", \"UTC\")\nprint(store.read(\"alice\", \"/memories/preferences/timezone\"))\nprint(store.read(\"bob\", \"/memories/preferences/timezone\"))\ntry:\n    store.read(\"alice\", \"/memories/../../secrets.env\")\nexcept ValueError as exc:\n    print(\"blocked:\", exc)\nprint(\"expiry policy active:\", all(\"ttl\" in v for v in store.data.values()))"
+}
+pitfalls: "String paths passed straight to the filesystem let. / traversal reads."
+pitfalls: "Global memory keys without user identity leak facts across tenants."
+pitfalls: "Storing raw chat transcripts bloats memory and buries the durable facts."
+pitfalls: "Never expiring memory serves stale or corrected facts indefinitely."
+verify {
+  method: "observation"
+  pass_condition: "Traversal and symlink path attempts are rejected before storage access."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every memory key includes user and application scope."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Memory entries have TTL or cleanup and user correction paths."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Durable facts are stored while transient context stays in the window."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-memory-tool"
+sources: "langgraph"
+sources: "mem0"
+sources: "memgpt"

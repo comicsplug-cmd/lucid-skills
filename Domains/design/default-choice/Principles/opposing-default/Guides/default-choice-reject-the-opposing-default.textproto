@@ -1,0 +1,33 @@
+id: "default-choice-reject-the-opposing-default"
+principle_id: "opposing-default"
+title: "Reject the opposing design too."
+when: "The first design is rejected and the opposite option looks fresh."
+when_not: "The scope of 'Opposing Default' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the most opposing design in one sentence."
+  condition: "always"
+  expected: "Observable result after completing 'Write the most opposing design in one sentence'"
+}
+steps {
+  instruction: "List the facts of the case that the opposing design ignores."
+  condition: "always"
+  expected: "Observable result after completing 'List the facts of the case that the opposing design ignores'"
+}
+steps {
+  instruction: "Reject the opposing design unless a fact of the case selects it."
+  condition: "always"
+  expected: "Observable result after completing 'Reject the opposing design unless a fact of the case selects it'"
+}
+pitfalls: "The team uses the opposite choice as a shortcut to look original."
+pitfalls: "The choice breaks a user expectation without a reason from the case."
+verify {
+  method: "observation"
+  pass_condition: "The decision record names the opposing design and the reason to reject it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No choice rests only on the wish to be different."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-hamburger-menus"

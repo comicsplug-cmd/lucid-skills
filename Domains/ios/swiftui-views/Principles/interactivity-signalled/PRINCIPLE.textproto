@@ -3,7 +3,25 @@ name: "Interactivity Signalled"
 law: "SwiftUI signals interactivity itself, turning a tapped text view blue automatically."
 why: "Users read the blue signal as tappable. Fighting the default styling makes interactive elements look dead and dead ones look alive."
 how: "Let the framework signal interactivity. Restyle only where the signal would mislead."
-deliberate_break: "A custom button may restyle interaction when affordance stays obvious. Stripping the signal from tappable text is the defect."
-standards: "apple-hig-accessibility"
-practitioner_notes: "hws-navigationview"
-practitioner_notes: "hws-state-observable"
+scope: "Situations in Swiftui Views that involve interactivity signalled."
+break_allowed: true
+deliberate_break {
+  condition: "A custom button may restyle interaction when affordance stays obvious. Stripping the signal from tappable text is the defect."
+  justification: "In the stated situation the trade-off for 'Interactivity Signalled' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "apple-hig-accessibility"
+  relevance: "Source supports principle 'Interactivity Signalled' (interactivity-signalled) of Swiftui Views: SwiftUI signals interactivity itself, turning a tapped text view blue automatically."
+}
+evidence {
+  source_id: "hws-navigationview"
+  relevance: "Source supports principle 'Interactivity Signalled' (interactivity-signalled) of Swiftui Views: SwiftUI signals interactivity itself, turning a tapped text view blue automatically."
+}
+evidence {
+  source_id: "hws-state-observable"
+  relevance: "Source supports principle 'Interactivity Signalled' (interactivity-signalled) of Swiftui Views: SwiftUI signals interactivity itself, turning a tapped text view blue automatically."
+}
+related_guides: "navigation-container-owns-the-stack"
+related_guides: "navigation-declare-destinations-at-the-link"
+related_guides: "navigation-title-states-place"

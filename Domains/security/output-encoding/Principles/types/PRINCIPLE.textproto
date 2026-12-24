@@ -3,7 +3,25 @@ name: "Types"
 law: "Trusted Types turn a sink into a type error."
 why: "The browser refuses a raw string where a safe value is required, so a missed escape fails closed."
 how: "Enable them where supported and keep the small set of bypasses reviewable."
-deliberate_break: "A non-DOM API may ignore Trusted Types. Raw strings assigned to HTML sinks is the defect."
-standards: "mdn-trusted-types"
-practitioner_notes: "owasp-dom-xss"
-practitioner_notes: "owasp-xss-prevention"
+scope: "Situations in Output Encoding that involve types."
+break_allowed: true
+deliberate_break {
+  condition: "A non-DOM API may ignore Trusted Types. Raw strings assigned to HTML sinks is the defect."
+  justification: "In the stated situation the trade-off for 'Types' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-trusted-types"
+  relevance: "Source supports principle 'Types' (types) of Output Encoding: Trusted Types turn a sink into a type error."
+}
+evidence {
+  source_id: "owasp-dom-xss"
+  relevance: "Source supports principle 'Types' (types) of Output Encoding: Trusted Types turn a sink into a type error."
+}
+evidence {
+  source_id: "owasp-xss-prevention"
+  relevance: "Source supports principle 'Types' (types) of Output Encoding: Trusted Types turn a sink into a type error."
+}
+related_guides: "output-encoding-engine-determines"
+related_guides: "output-encoding-escape-for-the-context"
+related_guides: "output-encoding-url-encoding"

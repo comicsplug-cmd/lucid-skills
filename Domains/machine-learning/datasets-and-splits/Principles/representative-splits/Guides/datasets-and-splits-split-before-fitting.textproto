@@ -1,0 +1,62 @@
+id: "datasets-and-splits-split-before-fitting"
+principle_id: "representative-splits"
+title: "Split into stratified train, validation and test sets before fitting."
+when: "Starting a new model or experiment. Deciding how to divide a dataset into train, validation and test. A validation score looks too good to be true."
+when_not: "The scope of 'Representative Splits' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Check for duplicate rows or near-duplicates that would leak across any split."
+  condition: "always"
+  expected: "Observable result after completing 'Check for duplicate rows or near-duplicates that would leak across any split'"
+}
+steps {
+  instruction: "Split into training, validation and test sets before fitting anything."
+  condition: "always"
+  expected: "Observable result after completing 'Split into training, validation and test sets before fitting anything'"
+}
+steps {
+  instruction: "Stratify so each subset keeps the class and segment balance of the whole."
+  condition: "always"
+  expected: "Observable result after completing 'Stratify so each subset keeps the class and segment balance of the whole'"
+}
+steps {
+  instruction: "Use validation for every choice. Open the test set once, at the end."
+  condition: "always"
+  expected: "Observable result after completing 'Use validation for every choice. Open the test set once, at the end'"
+}
+steps {
+  instruction: "Freeze the test set. A reused test set is training data with a proud name."
+  condition: "always"
+  expected: "Observable result after completing 'Freeze the test set. A reused test set is training data with a proud name'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Representative Splits code artifact 1"
+  language: "python"
+  body: "import random\nfrom collections import Counter\n\nrows = [{\"id\": i, \"label\": \"spam\" if i % 5 == 0 else \"ham\", \"text\": f\"msg-{i % 40}\"}\n        for i in range(200)]\nrng = random.Random(42)\nrng.shuffle(rows)\n\n# Duplicate texts on both sides of a split leak the answer.\nseen = Counter(r[\"text\"] for r in rows)\nprint(\"duplicated texts:\", sum(1 for v in seen.values() if v > 1))\n\ndef stratified_split(rows, fractions=(0.7, 0.15, 0.15)):\n    by_label = {}\n    for r in rows:\n        by_label.setdefault(r[\"label\"], []).append(r)\n    parts = {\"train\": [], \"val\": [], \"test\": []}\n    for items in by_label.values():\n        cut1 = int(len(items) * fractions[0])\n        cut2 = int(len(items) * (fractions[0] + fractions[1]))\n        parts[\"train\"] += items[:cut1]\n        parts[\"val\"] += items[cut1:cut2]\n        parts[\"test\"] += items[cut2:]\n    return parts\n\nfor name, items in stratified_split(rows).items():\n    share = sum(1 for r in items if r[\"label\"] == \"spam\") / len(items)\n    print(f\"{name:5} n={len(items):3} spam share={share:.2f}\")"
+}
+pitfalls: "Tuning on the test set → it stops measuring anything but the tuning."
+pitfalls: "Random split with duplicates → the same row trains and tests the model."
+pitfalls: "Unstratified split on skewed classes → a rare class vanishes from a subset."
+pitfalls: "No validation set → every choice quietly becomes a test-set choice."
+verify {
+  method: "observation"
+  pass_condition: "No duplicate or near-duplicate rows exist across train, validation and test."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each split's class and segment shares match the full dataset within a stated tolerance."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The test set was not read while any hyperparameter was chosen (git log, notebook order)."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A single final evaluation on the test set is recorded once."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mlcc-dividing"
+sources: "mlcc-overfitting-lesson"

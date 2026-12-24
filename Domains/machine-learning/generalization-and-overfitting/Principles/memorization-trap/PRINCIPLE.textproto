@@ -3,6 +3,21 @@ name: "Memorization Trap"
 law: "Matching the training set too closely is failing on new data by definition."
 why: "A model that memorizes performs in the lab and is worthless in the world. Closeness to training data is not skill at prediction."
 how: "Judge every training gain by its validation result before believing it."
-deliberate_break: "Memorisation is the goal when the task is retrieval or exact lookup, not prediction. Judging a lookup table by generalisation is a category error."
-standards: "mlcc-overfitting-lesson"
-practitioner_notes: "wikipedia-no-free-lunch"
+scope: "Situations in Generalization And Overfitting that involve memorization trap."
+break_allowed: true
+deliberate_break {
+  condition: "Memorisation is the goal when the task is retrieval or exact lookup, not prediction. Judging a lookup table by generalisation is a category error."
+  justification: "In the stated situation the trade-off for 'Memorization Trap' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mlcc-overfitting-lesson"
+  relevance: "Source supports principle 'Memorization Trap' (memorization-trap) of Generalization And Overfitting: Matching the training set too closely is failing on new data by definition."
+}
+evidence {
+  source_id: "wikipedia-no-free-lunch"
+  relevance: "Source supports principle 'Memorization Trap' (memorization-trap) of Generalization And Overfitting: Matching the training set too closely is failing on new data by definition."
+}
+related_guides: "datasets-and-splits-split-before-fitting"
+related_guides: "datasets-and-splits-three-subsets"
+related_guides: "datasets-and-splits-unseen-test"

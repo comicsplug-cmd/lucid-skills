@@ -1,0 +1,40 @@
+id: "data-contracts-freshness-in-the-contract"
+principle_id: "freshness-in-the-contract"
+title: "Put the freshness threshold in the declaration."
+when: "When working on data contracts and the rule 'Freshness in the Contract' applies. A contract states how fresh its data must be, and breaks when the data is older."
+when_not: "The scope of 'Freshness in the Contract' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put the freshness threshold in the declaration."
+  condition: "always"
+  expected: "Observable result after completing 'Put the freshness threshold in the declaration'"
+}
+steps {
+  instruction: "Alert from the declaration, not from memory."
+  condition: "always"
+  expected: "Observable result after completing 'Alert from the declaration, not from memory'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a historical archive or a slowly changing source may carry a long freshness threshold in the declaration."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a historical archive or a slowly changing source may carry a long freshness threshold in the declaration'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Freshness held in prose is forgotten."
+pitfalls: "Freshness in the declaration becomes an alarm with an owner."
+pitfalls: "Leaving freshness to prose is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a contract states how fresh its data must be, and breaks when the data is older."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: leaving freshness to prose does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "dbt-data-tests"
+sources: "dbt-sources"

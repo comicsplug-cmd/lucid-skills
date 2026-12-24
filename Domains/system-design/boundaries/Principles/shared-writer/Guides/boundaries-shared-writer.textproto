@@ -1,0 +1,35 @@
+id: "boundaries-shared-writer"
+principle_id: "shared-writer"
+title: "Give each fact one writer and cross to readers through an API or an event."
+when: "When working on boundaries and the rule 'Shared Writer' applies. Two writers to one table are one module."
+when_not: "The scope of 'Shared Writer' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Give each fact one writer and cross to readers through an API or an event."
+  condition: "always"
+  expected: "Observable result after completing 'Give each fact one writer and cross to readers through an API or an event'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a genuinely shared, owned library module may write to its own store."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a genuinely shared, owned library module may write to its own store'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Ownership follows the data, not the diagram, and the shared table is the real boundary."
+pitfalls: "Two services writing one table is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that two writers to one table are one module."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: two services writing one table does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-bounded-context"
+sources: "fowler-integration-database"
+sources: "wikipedia-end-to-end"

@@ -3,7 +3,25 @@ name: "Stated Failure"
 law: "Unstated failure behaviour gets invented by every caller."
 why: "If the contract omits timeouts and retry policy, each consumer guesses differently and the guesses multiply load on a failing provider."
 how: "Put timeout, retry and overload behaviour in the contract itself."
-deliberate_break: "A failure mode truly impossible in the domain may be omitted. Failure behaviour left for callers to invent is the defect."
-standards: "json-schema-object"
-standards: "semver"
-practitioner_notes: "fowler-consumer-driven-contracts"
+scope: "Situations in Contracts that involve stated failure."
+break_allowed: true
+deliberate_break {
+  condition: "A failure mode truly impossible in the domain may be omitted. Failure behaviour left for callers to invent is the defect."
+  justification: "In the stated situation the trade-off for 'Stated Failure' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-consumer-driven-contracts"
+  relevance: "Source supports principle 'Stated Failure' (stated-failure) of Contracts: Unstated failure behaviour gets invented by every caller."
+}
+evidence {
+  source_id: "json-schema-object"
+  relevance: "Source supports principle 'Stated Failure' (stated-failure) of Contracts: Unstated failure behaviour gets invented by every caller."
+}
+evidence {
+  source_id: "semver"
+  relevance: "Source supports principle 'Stated Failure' (stated-failure) of Contracts: Unstated failure behaviour gets invented by every caller."
+}
+related_guides: "contracts-compatibility-rule"
+related_guides: "contracts-contract-test"
+related_guides: "contracts-presence-rule"

@@ -1,0 +1,33 @@
+id: "coverage-mark-runtime-changes"
+principle_id: "runtime-change"
+title: "Mark the code that changes at runtime."
+when: "A static listing is treated as the full code."
+when_not: "The scope of 'Runtime Change' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Compare the file bytes with the memory bytes."
+  condition: "always"
+  expected: "Observable result after completing 'Compare the file bytes with the memory bytes'"
+}
+steps {
+  instruction: "Mark each difference."
+  condition: "always"
+  expected: "Observable result after completing 'Mark each difference'"
+}
+steps {
+  instruction: "State the limit of the static view."
+  condition: "always"
+  expected: "Observable result after completing 'State the limit of the static view'"
+}
+pitfalls: "The memory code differs from the file."
+pitfalls: "The report hides the static limit."
+verify {
+  method: "observation"
+  pass_condition: "Each difference is marked."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The report states the limit of the static view."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "re-static"

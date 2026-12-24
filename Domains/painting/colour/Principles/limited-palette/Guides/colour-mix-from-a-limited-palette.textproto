@@ -1,0 +1,39 @@
+id: "colour-mix-from-a-limited-palette"
+principle_id: "limited-palette"
+title: "Mix from a limited palette"
+when: "Each area uses a different unrelated colour."
+when_not: "The scope of 'Limited Palette' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pick a small pigment set"
+  condition: "always"
+  expected: "Observable result after completing 'Pick a small pigment set'"
+}
+steps {
+  instruction: "Mix each colour from the set"
+  condition: "always"
+  expected: "Observable result after completing 'Mix each colour from the set'"
+}
+steps {
+  instruction: "Record the mix"
+  condition: "always"
+  expected: "Observable result after completing 'Record the mix'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Limited Palette code artifact 1"
+  language: "rust"
+  body: "pub fn mix_count(base: u32, added: u32) -> u32 { base + added }"
+}
+pitfalls: "Ten unrelated hues sit on one canvas"
+pitfalls: "No mix can be repeated"
+verify {
+  method: "observation"
+  pass_condition: "Each colour comes from the set"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each mix has a record"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-painting"

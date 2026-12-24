@@ -1,0 +1,35 @@
+id: "file-transfers-early-limit"
+principle_id: "early-limit"
+title: "Put size and type constraints in the signed policy so storage refuses the."
+when: "When working on file transfers and the rule 'Early Limit' applies. A limit enforced after transfer has already been paid for."
+when_not: "The scope of 'Early Limit' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put size and type constraints in the signed policy so storage refuses the transfer at the door."
+  condition: "always"
+  expected: "Observable result after completing 'Put size and type constraints in the signed policy so storage refuses the transfer at the door'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a small, authenticated internal upload may enforce limits in application code."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a small, authenticated internal upload may enforce limits in application code'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Bandwidth and memory are spent before application code sees the first byte."
+pitfalls: "Discovering the limit after the bytes arrive is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a limit enforced after transfer has already been paid for."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: discovering the limit after the bytes arrive does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-s3-presign"
+sources: "gcs-policy-document"
+sources: "owasp-file-upload"

@@ -3,6 +3,20 @@ name: "Beyond Key-Value"
 law: "SwiftData goes beyond Codable and UserDefaults with sorting, querying and linking."
 why: "Key-value storage answers 'what is the value'. An object graph answers which objects match, in what order, linked to what."
 how: "Reach for SwiftData where data sorts, queries or links. Keep UserDefaults for lone settings."
-deliberate_break: "Lone settings and flags stay in UserDefaults. Reaching for SwiftData for one preference adds a schema for a key-value fact."
-standards: "apple-swiftdata-modelcontainer"
-practitioner_notes: "hws-swiftdata-intro"
+scope: "Situations in Persistence that involve beyond key-value."
+break_allowed: true
+deliberate_break {
+  condition: "Lone settings and flags stay in UserDefaults. Reaching for SwiftData for one preference adds a schema for a key-value fact."
+  justification: "In the stated situation the trade-off for 'Beyond Key-Value' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "apple-swiftdata-modelcontainer"
+  relevance: "Source supports principle 'Beyond Key-Value' (beyond-key-value) of Persistence: SwiftData goes beyond Codable and UserDefaults with sorting, querying and linking."
+}
+evidence {
+  source_id: "hws-swiftdata-intro"
+  relevance: "Source supports principle 'Beyond Key-Value' (beyond-key-value) of Persistence: SwiftData goes beyond Codable and UserDefaults with sorting, querying and linking."
+}
+related_guides: "persistence-model-data-with-swiftdata"
+related_guides: "persistence-permanent-storage-shape"

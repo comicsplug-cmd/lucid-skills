@@ -1,0 +1,35 @@
+id: "shaders-attributes-are-the-input"
+principle_id: "attributes-are-the-input"
+title: "Declare vertex attributes to match the buffer layout exactly, component for."
+when: "When working on shaders and the rule 'Attributes Are the Input' applies. Each vertex shader input variable is a vertex attribute, received straight from vertex data."
+when_not: "The scope of 'Attributes Are the Input' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Declare vertex attributes to match the buffer layout exactly, component for component."
+  condition: "always"
+  expected: "Observable result after completing 'Declare vertex attributes to match the buffer layout exactly, component for component'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: computed or instanced attributes are still declared as inputs and fed from buffers or constants."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: computed or instanced attributes are still declared as inputs and fed from buffers or constants'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The vertex shader receives its input straight from the vertex data."
+pitfalls: "Attribute declarations are the contract between CPU buffers and GPU stages."
+pitfalls: "Assuming a shader global without declaration is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that each vertex shader input variable is a vertex attribute, received straight from vertex data."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: assuming a shader global without declaration does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-hello-triangle"
+sources: "learnopengl-shaders"

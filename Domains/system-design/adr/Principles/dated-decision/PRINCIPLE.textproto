@@ -3,6 +3,21 @@ name: "Dated Decision"
 law: "A decision is dated so its era is visible."
 why: "A choice that was right under last year's traffic or team size may be wrong now. Only the date tells the reader which era it belongs to."
 how: "Put the date on every decision record and review old ones in that light."
-deliberate_break: "A decision made this week may carry only a year. An undated decision whose era is unknowable is the defect."
-standards: "adr-home"
-practitioner_notes: "nygard-adrs"
+scope: "Situations in Adr that involve dated decision."
+break_allowed: true
+deliberate_break {
+  condition: "A decision made this week may carry only a year. An undated decision whose era is unknowable is the defect."
+  justification: "In the stated situation the trade-off for 'Dated Decision' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "adr-home"
+  relevance: "Source supports principle 'Dated Decision' (dated-decision) of Adr: A decision is dated so its era is visible."
+}
+evidence {
+  source_id: "nygard-adrs"
+  relevance: "Source supports principle 'Dated Decision' (dated-decision) of Adr: A decision is dated so its era is visible."
+}
+related_guides: "adr-record-what-was-decided"
+related_guides: "adr-selection-rationale"
+related_guides: "adr-status-field"

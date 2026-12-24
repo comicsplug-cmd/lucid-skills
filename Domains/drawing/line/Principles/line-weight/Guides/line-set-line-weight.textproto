@@ -1,0 +1,39 @@
+id: "line-set-line-weight"
+principle_id: "line-weight"
+title: "Set line weight from depth"
+when: "A form looks flat with one line weight."
+when_not: "The scope of 'Line Weight' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the near edge"
+  condition: "always"
+  expected: "Observable result after completing 'Find the near edge'"
+}
+steps {
+  instruction: "Make the near edge heavier"
+  condition: "always"
+  expected: "Observable result after completing 'Make the near edge heavier'"
+}
+steps {
+  instruction: "Break the line at the light edge"
+  condition: "always"
+  expected: "Observable result after completing 'Break the line at the light edge'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Line Weight code artifact 1"
+  language: "rust"
+  body: "pub fn near_weight(depth: f32) -> f32 { depth * 2.0 }"
+}
+pitfalls: "Every edge has the same weight"
+pitfalls: "Overlap reads as one flat shape"
+verify {
+  method: "observation"
+  pass_condition: "Near edges are heavier"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Overlap is visible"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-drawing"

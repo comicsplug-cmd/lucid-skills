@@ -3,7 +3,25 @@ name: "Status Line"
 law: "The status line is read by parties that never see the body."
 why: "Proxies, caches and generic clients decide from the code alone."
 how: "Repeat the status in the body for consumers that only see the body, and keep the two in agreement."
-deliberate_break: "An internal RPC with no intermediaries may rely on its own envelope. HTTP bodies that contradict the status are the defect."
-standards: "rfc9110"
-standards: "rfc9457"
-standards: "w3c-trace-context"
+scope: "Situations in Errors that involve status line."
+break_allowed: true
+deliberate_break {
+  condition: "An internal RPC with no intermediaries may rely on its own envelope. HTTP bodies that contradict the status are the defect."
+  justification: "In the stated situation the trade-off for 'Status Line' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "rfc9110"
+  relevance: "Source supports principle 'Status Line' (status-line) of Errors: The status line is read by parties that never see the body."
+}
+evidence {
+  source_id: "rfc9457"
+  relevance: "Source supports principle 'Status Line' (status-line) of Errors: The status line is read by parties that never see the body."
+}
+evidence {
+  source_id: "w3c-trace-context"
+  relevance: "Source supports principle 'Status Line' (status-line) of Errors: The status line is read by parties that never see the body."
+}
+related_guides: "errors-error-contract"
+related_guides: "errors-stable-code"
+related_guides: "errors-ticket-reference"

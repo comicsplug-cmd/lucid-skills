@@ -1,0 +1,37 @@
+id: "theming-persistence"
+principle_id: "persistence"
+title: "Default to the system scheme and persist any explicit choice."
+when: "When working on theming and the rule 'Persistence' applies. A choice that is not remembered is a promise broken."
+when_not: "The scope of 'Persistence' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Default to the system scheme and persist any explicit choice."
+  condition: "always"
+  expected: "Observable result after completing 'Default to the system scheme and persist any explicit choice'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a session-only preview may skip persistence."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a session-only preview may skip persistence'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A toggle that resets on reload tells the user a setting was kept when it was not, which is worse than offering no choice."
+pitfalls: "A user choice lost on every visit is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a choice that is not remembered is a promise broken."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a user choice lost on every visit does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "carbon-themes"
+sources: "mdn-custom-props"
+sources: "mdn-localstorage"
+sources: "mdn-prefers-scheme"
+sources: "nng-dark-mode"

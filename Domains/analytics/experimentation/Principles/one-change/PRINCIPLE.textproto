@@ -3,5 +3,17 @@ name: "One Change"
 law: "Change one variable for each test."
 why: "Two changes in one test hide which change caused the result."
 how: "Pick one variable. Keep all other conditions equal. Write the variable in the test record."
-deliberate_break: "Change two variables only when the test checks a combination that the case needs. State the interaction."
-practitioner_notes: "web-analytics-ab"
+scope: "Situations in Experimentation that involve one change."
+break_allowed: true
+deliberate_break {
+  condition: "Change two variables only when the test checks a combination that the case needs. State the interaction."
+  justification: "In the stated situation the trade-off for 'One Change' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "web-analytics-ab"
+  relevance: "Source supports principle 'One Change' (one-change) of Experimentation: Change one variable for each test."
+}
+related_guides: "attribution-state-the-window"
+related_guides: "experimentation-fix-the-stop-rule"
+related_guides: "measurement-define-the-metric"

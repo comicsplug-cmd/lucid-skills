@@ -3,7 +3,25 @@ name: "Description Is the API"
 law: "A tool's description and parameter schema are its model-facing API and must be unambiguous."
 why: "Models choose tools from the request and description. Good definitions include usage, edge cases, and boundaries."
 how: "Write descriptions with purpose, inputs, examples, edge cases, and boundaries from similar tools."
-deliberate_break: "A tool may expose only a terse name. Relying on the model to guess purpose or parameters is the defect."
-standards: "anthropic-tool-use"
-practitioner_notes: "anthropic-building-effective-agents"
-practitioner_notes: "anthropic-writing-tools"
+scope: "Situations in Tool Design that involve description is the api."
+break_allowed: true
+deliberate_break {
+  condition: "A tool may expose only a terse name. Relying on the model to guess purpose or parameters is the defect."
+  justification: "In the stated situation the trade-off for 'Description Is the API' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-building-effective-agents"
+  relevance: "Source supports principle 'Description Is the API' (description-is-the-api) of Tool Design: A tool's description and parameter schema are its model-facing API and must be unambiguous."
+}
+evidence {
+  source_id: "anthropic-tool-use"
+  relevance: "Source supports principle 'Description Is the API' (description-is-the-api) of Tool Design: A tool's description and parameter schema are its model-facing API and must be unambiguous."
+}
+evidence {
+  source_id: "anthropic-writing-tools"
+  relevance: "Source supports principle 'Description Is the API' (description-is-the-api) of Tool Design: A tool's description and parameter schema are its model-facing API and must be unambiguous."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

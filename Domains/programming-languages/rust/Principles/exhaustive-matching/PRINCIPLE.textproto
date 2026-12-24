@@ -3,6 +3,21 @@ name: "Exhaustive Matching"
 law: "Matching on an enum covers every variant, and the compiler proves the coverage."
 why: "A missing case falls through silently in flag-based code. In enum matching the compiler rejects the match until every variant is handled."
 how: "Match exhaustively and let a new variant break every match site until it is handled."
-deliberate_break: "A _ => arm is a deliberate break for a #[non_exhaustive] or foreign enum you cannot list. Handle the unknown case explicitly. Inside your own crate, do not."
-standards: "rust-enums"
-standards: "rust-result"
+scope: "Situations in Rust that involve exhaustive matching."
+break_allowed: true
+deliberate_break {
+  condition: "A _ => arm is a deliberate break for a #[non_exhaustive] or foreign enum you cannot list. Handle the unknown case explicitly. Inside your own crate, do not."
+  justification: "In the stated situation the trade-off for 'Exhaustive Matching' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "rust-enums"
+  relevance: "Source supports principle 'Exhaustive Matching' (exhaustive-matching) of Rust: Matching on an enum covers every variant, and the compiler proves the coverage."
+}
+evidence {
+  source_id: "rust-result"
+  relevance: "Source supports principle 'Exhaustive Matching' (exhaustive-matching) of Rust: Matching on an enum covers every variant, and the compiler proves the coverage."
+}
+related_guides: "enums-and-matching-make-illegal-states-unrepresentable"
+related_guides: "errors-result-and-question-mark"
+related_guides: "rust-interpretable-failures"

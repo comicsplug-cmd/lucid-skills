@@ -1,0 +1,33 @@
+id: "document-structure-use-searchable-headings"
+principle_id: "lookup-path"
+title: "Use a heading that the reader can search."
+when: "A section has a vague or a clever heading."
+when_not: "The scope of 'Lookup Path' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the task of the section."
+  condition: "always"
+  expected: "Observable result after completing 'Name the task of the section'"
+}
+steps {
+  instruction: "Write the word that a reader will search for."
+  condition: "always"
+  expected: "Observable result after completing 'Write the word that a reader will search for'"
+}
+steps {
+  instruction: "Use that word in the heading and in the text."
+  condition: "always"
+  expected: "Observable result after completing 'Use that word in the heading and in the text'"
+}
+pitfalls: "A heading says Next steps but the section covers rollback."
+pitfalls: "The heading uses a different word from the text."
+verify {
+  method: "observation"
+  pass_condition: "Each heading holds the word that a reader will search."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The heading and the text use the same term."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-plain-english"

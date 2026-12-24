@@ -1,0 +1,36 @@
+id: "accessibility-scanner"
+principle_id: "scanner"
+title: "Test with keyboard and screen reader before claiming conformance."
+when: "When working on accessibility and the rule 'Scanner' applies. A scanner measures a fraction of compliance."
+when_not: "The scope of 'Scanner' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Test with keyboard and screen reader before claiming conformance."
+  condition: "always"
+  expected: "Observable result after completing 'Test with keyboard and screen reader before claiming conformance'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a clean scan may gate obvious regressions in CI."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a clean scan may gate obvious regressions in CI'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "It catches contrast and missing alt but never whether a landmark is meaningful or a focus order makes sense."
+pitfalls: "A clean scan says nothing about meaning."
+pitfalls: "Claiming conformance from a scan without keyboard and screen-reader testing is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a scanner measures a fraction of compliance."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: claiming conformance from a scan without keyboard and screen-reader testing does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-aria"
+sources: "mdn-button"
+sources: "w3-wai-tools"

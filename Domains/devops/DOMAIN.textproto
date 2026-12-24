@@ -1,0 +1,35 @@
+id: "devops"
+title: "Devops"
+description: "DevOps: cloud cost, configuration, containers, disaster recovery, IaC, incident response, monitoring, pipelines and rollout. MANDATORY: consult before changing infrastructure, deployment or rollout procedure. Trigger immediately for: cost budgets, tagging, config drift, container images, RTO/RPO, infrastructure as code, incident commander, postmortems, monitoring pages, DORA metrics, deployment gates. DO NOT trigger for: writing application code (programming), schema design (database), UI layout (ui)."
+theme: "software"
+status: DOMAIN_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
+workflow: "Name the default answer, name its opposite, then move to the third answer that comes from a fact of this case. Laws apply by default. Breaking one on purpose is a design decision. State the reason. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+primary_medium: MEDIUM_MIXED
+triggers: "cost budgets"
+triggers: "tagging"
+triggers: "config drift"
+triggers: "container images"
+triggers: "RTO/RPO"
+triggers: "infrastructure as code"
+triggers: "incident commander"
+triggers: "postmortems"
+triggers: "monitoring pages"
+triggers: "DORA metrics"
+triggers: "deployment gates"
+exclusions {
+  topic: "writing application code"
+  redirect_domain: "programming"
+}
+exclusions {
+  topic: "schema design"
+  redirect_domain: "database"
+}
+exclusions {
+  topic: "UI layout"
+  redirect_domain: "ui"
+}
+related_domains: "database"
+related_domains: "programming"
+related_domains: "ui"
+schema_version: "6"

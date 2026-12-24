@@ -1,0 +1,39 @@
+id: "concept-state-one-question"
+principle_id: "one-question"
+title: "Give the exhibition one question"
+when: "The show has no idea and reads as a list of works."
+when_not: "The scope of 'One Question' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the one question"
+  condition: "always"
+  expected: "Observable result after completing 'Write the one question'"
+}
+steps {
+  instruction: "Test each work"
+  condition: "always"
+  expected: "Observable result after completing 'Test each work'"
+}
+steps {
+  instruction: "Remove works that do not answer"
+  condition: "always"
+  expected: "Observable result after completing 'Remove works that do not answer'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "One Question code artifact 1"
+  language: "rust"
+  body: "pub fn answers(question: &str, work: &str) -> bool { !question.is_empty() && !work.is_empty() }"
+}
+pitfalls: "The show looks like a storage room"
+pitfalls: "No label states the idea"
+verify {
+  method: "observation"
+  pass_condition: "The show states one question"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each work answers the question"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-curation"

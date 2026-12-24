@@ -3,7 +3,25 @@ name: "Stolen Credentials"
 law: "A correct password after a breach is evidence for the attacker, not for the user."
 why: "Passwords are reused, so a valid login from an unexpected place is a signal to verify, not trust."
 how: "Screen for breached credentials, rate-limit attempts and add a second factor for risky logins."
-deliberate_break: "A public demo account may ignore theft. Treating a correct password as identity after a breach is the defect."
-standards: "nist-800-63b"
-practitioner_notes: "owasp-authentication"
-practitioner_notes: "owasp-password-storage"
+scope: "Situations in Authentication that involve stolen credentials."
+break_allowed: true
+deliberate_break {
+  condition: "A public demo account may ignore theft. Treating a correct password as identity after a breach is the defect."
+  justification: "In the stated situation the trade-off for 'Stolen Credentials' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "nist-800-63b"
+  relevance: "Source supports principle 'Stolen Credentials' (stolen-credentials) of Authentication: A correct password after a breach is evidence for the attacker, not for the user."
+}
+evidence {
+  source_id: "owasp-authentication"
+  relevance: "Source supports principle 'Stolen Credentials' (stolen-credentials) of Authentication: A correct password after a breach is evidence for the attacker, not for the user."
+}
+evidence {
+  source_id: "owasp-password-storage"
+  relevance: "Source supports principle 'Stolen Credentials' (stolen-credentials) of Authentication: A correct password after a breach is evidence for the attacker, not for the user."
+}
+related_guides: "authentication-hashing"
+related_guides: "authentication-lockout"
+related_guides: "authentication-no-enumeration-and-slow-hashes"

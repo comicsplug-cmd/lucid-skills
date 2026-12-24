@@ -3,5 +3,17 @@ name: "Fixation"
 law: "Fixation works by keeping an identifier the attacker already knows."
 why: "Login that reuses the pre-authentication id lets the attacker ride the victim's session."
 how: "Rotate on login and every privilege change."
-deliberate_break: "A session started before authentication may be pre-auth only. Keeping the same identifier after login is the defect."
-practitioner_notes: "owasp-session-management"
+scope: "Situations in Sessions that involve fixation."
+break_allowed: true
+deliberate_break {
+  condition: "A session started before authentication may be pre-auth only. Keeping the same identifier after login is the defect."
+  justification: "In the stated situation the trade-off for 'Fixation' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "owasp-session-management"
+  relevance: "Source supports principle 'Fixation' (fixation) of Sessions: Fixation works by keeping an identifier the attacker already knows."
+}
+related_guides: "authentication-session"
+related_guides: "sessions-idle-only"
+related_guides: "sessions-logout"

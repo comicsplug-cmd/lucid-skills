@@ -3,5 +3,17 @@ name: "Never Require a Prompt"
 law: "A CLI never requires a prompt. Stdin that is not a terminal never blocks on one."
 why: "A required prompt hangs every script, scheduler and CI job that reaches it. Non-interactive stdin has no human to answer."
 how: "Skip prompting when stdin is not an interactive terminal and require flags or arguments instead."
-deliberate_break: "A destructive action may refuse without a TTY and without --force (exit non-zero). That is the rule working. Letting a prompt hang non-interactive stdin is never acceptable."
-practitioner_notes: "clig"
+scope: "Situations in Automation that involve never require a prompt."
+break_allowed: true
+deliberate_break {
+  condition: "A destructive action may refuse without a TTY and without --force (exit non-zero). That is the rule working. Letting a prompt hang non-interactive stdin is never acceptable."
+  justification: "In the stated situation the trade-off for 'Never Require a Prompt' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "clig"
+  relevance: "Source supports principle 'Never Require a Prompt' (never-require-a-prompt) of Automation: A CLI never requires a prompt. Stdin that is not a terminal never blocks on one."
+}
+related_guides: "arguments-flags-over-prompts"
+related_guides: "arguments-required-means-guided"
+related_guides: "arguments-version-and-help"

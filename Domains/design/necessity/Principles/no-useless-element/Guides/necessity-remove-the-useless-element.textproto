@@ -1,0 +1,39 @@
+id: "necessity-remove-the-useless-element"
+principle_id: "no-useless-element"
+title: "Remove every element without a use."
+when: "A screen, a page, or a component has elements with no clear job."
+when_not: "The scope of 'No Useless Element' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List every element on the screen."
+  condition: "always"
+  expected: "Observable result after completing 'List every element on the screen'"
+}
+steps {
+  instruction: "Write the job of each element in one sentence."
+  condition: "always"
+  expected: "Observable result after completing 'Write the job of each element in one sentence'"
+}
+steps {
+  instruction: "Remove each element with no job."
+  condition: "always"
+  expected: "Observable result after completing 'Remove each element with no job'"
+}
+steps {
+  instruction: "Check the screen again after each removal."
+  condition: "always"
+  expected: "Observable result after completing 'Check the screen again after each removal'"
+}
+pitfalls: "A status badge shows Live on a static site."
+pitfalls: "An element stays because it looks good in a mockup."
+pitfalls: "A decorative icon repeats a label that is already clear."
+verify {
+  method: "observation"
+  pass_condition: "Each element on the screen has a job written in one sentence."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No element shows a state that the system does not have."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-empty-states"

@@ -1,0 +1,39 @@
+id: "command-design-guessable-patterns"
+principle_id: "guessable-patterns"
+title: "Steal the established pattern for the job."
+when: "When working on command design and the rule 'Guessable Patterns' applies. A CLI follows command patterns that already exist where one exists."
+when_not: "The scope of 'Guessable Patterns' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Steal the established pattern for the job."
+  condition: "always"
+  expected: "Observable result after completing 'Steal the established pattern for the job'"
+}
+steps {
+  instruction: "Invent only where no pattern exists."
+  condition: "always"
+  expected: "Observable result after completing 'Invent only where no pattern exists'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: --json or a machine mode may deviate from human-oriented flags."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: --json or a machine mode may deviate from human-oriented flags'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Patterns that already exist are learned once and reused everywhere."
+pitfalls: "Invented ones tax every user at every invocation."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a CLI follows command patterns that already exist where one exists."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "clap-tutorial"
+sources: "clig"

@@ -1,0 +1,36 @@
+id: "boundaries-proof-by-replacement"
+principle_id: "proof-by-replacement"
+title: "Swap an implementation and count the files edited outside it."
+when: "When working on boundaries and the rule 'Proof by Replacement' applies. A boundary is proven by replacing one side."
+when_not: "The scope of 'Proof by Replacement' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Swap an implementation and count the files edited outside it."
+  condition: "always"
+  expected: "Observable result after completing 'Swap an implementation and count the files edited outside it'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a tiny, stable helper may never need replacing."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a tiny, stable helper may never need replacing'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A diagram shows an intention."
+pitfalls: "The edit count after a swap shows whether the seam exists."
+pitfalls: "An untested boundary assumed to be real is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a boundary is proven by replacing one side."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: an untested boundary assumed to be real does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-bounded-context"
+sources: "fowler-integration-database"
+sources: "wikipedia-end-to-end"

@@ -3,6 +3,21 @@ name: "Hidden Inside"
 law: "Callers of an abstraction never depend on its insides."
 why: "Dependence on insides turns every internal change into a breaking change at every caller."
 how: "Change the inside freely. Treat any caller knowledge of it as a leak to seal."
-deliberate_break: "A test may reach inside an abstraction to verify its contract. Production callers depending on internals are the defect."
-practitioner_notes: "cs50-abstraction"
-practitioner_notes: "metz-wrong-abstraction"
+scope: "Situations in Abstraction that involve hidden inside."
+break_allowed: true
+deliberate_break {
+  condition: "A test may reach inside an abstraction to verify its contract. Production callers depending on internals are the defect."
+  justification: "In the stated situation the trade-off for 'Hidden Inside' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "cs50-abstraction"
+  relevance: "Source supports principle 'Hidden Inside' (hidden-inside) of Abstraction: Callers of an abstraction never depend on its insides."
+}
+evidence {
+  source_id: "metz-wrong-abstraction"
+  relevance: "Source supports principle 'Hidden Inside' (hidden-inside) of Abstraction: Callers of an abstraction never depend on its insides."
+}
+related_guides: "abstraction-duplication-first"
+related_guides: "abstraction-smaller-problems"
+related_guides: "abstraction-wait-for-the-third-use"

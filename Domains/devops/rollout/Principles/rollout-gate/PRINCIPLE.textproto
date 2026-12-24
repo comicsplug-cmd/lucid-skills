@@ -3,6 +3,21 @@ name: "Rollout Gate"
 law: "Every rollout needs a gate that can stop progression on failure."
 why: "Without a gate, a bad change proceeds to all customers before anyone notices."
 how: "Add automated checks and manual approval gates between rollout stages."
-deliberate_break: "A rollout with no gate lets a bad change proceed to all customers."
-practitioner_notes: "k8s-docs"
-practitioner_notes: "sre-book"
+scope: "Situations in Rollout that involve rollout gate."
+break_allowed: true
+deliberate_break {
+  condition: "A rollout with no gate lets a bad change proceed to all customers."
+  justification: "In the stated situation the trade-off for 'Rollout Gate' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "k8s-docs"
+  relevance: "Source supports principle 'Rollout Gate' (rollout-gate) of Rollout: Every rollout needs a gate that can stop progression on failure."
+}
+evidence {
+  source_id: "sre-book"
+  relevance: "Source supports principle 'Rollout Gate' (rollout-gate) of Rollout: Every rollout needs a gate that can stop progression on failure."
+}
+related_guides: "cloud-cost-halts"
+related_guides: "cloud-cost-second-largest"
+related_guides: "cloud-cost-tag"

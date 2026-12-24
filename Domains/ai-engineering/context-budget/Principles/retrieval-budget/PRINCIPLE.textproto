@@ -3,7 +3,25 @@ name: "Retrieval Budget"
 law: "Only high-signal retrieved passages enter the prompt, chosen against a token budget."
 why: "Every retrieved token consumes attention and cost. Ranked lists left unbounded crowd out the passages that answer the question."
 how: "Retrieve a candidate set, rerank it, dedupe, and include only passages that fit the per-request budget."
-deliberate_break: "Every matching passage may be included. Retrieval without a token budget is the defect."
-standards: "anthropic-prompt-caching"
-practitioner_notes: "anthropic-context-engineering"
-practitioner_notes: "lost-in-the-middle"
+scope: "Situations in Context Budget that involve retrieval budget."
+break_allowed: true
+deliberate_break {
+  condition: "Every matching passage may be included. Retrieval without a token budget is the defect."
+  justification: "In the stated situation the trade-off for 'Retrieval Budget' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-context-engineering"
+  relevance: "Source supports principle 'Retrieval Budget' (retrieval-budget) of Context Budget: Only high-signal retrieved passages enter the prompt, chosen against a token budget."
+}
+evidence {
+  source_id: "anthropic-prompt-caching"
+  relevance: "Source supports principle 'Retrieval Budget' (retrieval-budget) of Context Budget: Only high-signal retrieved passages enter the prompt, chosen against a token budget."
+}
+evidence {
+  source_id: "lost-in-the-middle"
+  relevance: "Source supports principle 'Retrieval Budget' (retrieval-budget) of Context Budget: Only high-signal retrieved passages enter the prompt, chosen against a token budget."
+}
+related_guides: "context-budget-context-scope"
+related_guides: "context-budget-lost-in-the-middle"
+related_guides: "context-budget-prefix-reuse"

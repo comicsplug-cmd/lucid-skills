@@ -1,0 +1,39 @@
+id: "value-place-the-core-shadow"
+principle_id: "core-shadow"
+title: "Put the darkest value at the turn of the form"
+when: "The darkest line sits on the outer outline."
+when_not: "The scope of 'Core Shadow' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the turn of the form"
+  condition: "always"
+  expected: "Observable result after completing 'Find the turn of the form'"
+}
+steps {
+  instruction: "Put the dark value there"
+  condition: "always"
+  expected: "Observable result after completing 'Put the dark value there'"
+}
+steps {
+  instruction: "Keep reflected light lighter"
+  condition: "always"
+  expected: "Observable result after completing 'Keep reflected light lighter'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Core Shadow code artifact 1"
+  language: "rust"
+  body: "pub fn darkest_at_turn(turn: f32, outline: f32) -> bool { turn < outline }"
+}
+pitfalls: "The outline is the darkest mark"
+pitfalls: "The form has no turn in light"
+verify {
+  method: "observation"
+  pass_condition: "The darkest value sits at the turn"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Reflected light stays lighter"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-drawing"

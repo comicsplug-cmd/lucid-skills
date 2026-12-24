@@ -3,6 +3,21 @@ name: "Delayed Outcomes"
 law: "Production ground truth arrives late or never. Performance is estimated, not read."
 why: "A model judged only where labels are instant is judged only where the problem is easy. The rest needs proxy signals built deliberately."
 how: "Devise approximate signals for unlabeled production data, and state their lag beside every metric."
-deliberate_break: "Where ground truth arrives instantly (fraud confirmed in minutes), read it directly. Building proxies where labels are immediate is the defect."
-standards: "mlcc-monitoring"
-practitioner_notes: "madewithml-monitoring"
+scope: "Situations in Error Analysis that involve delayed outcomes."
+break_allowed: true
+deliberate_break {
+  condition: "Where ground truth arrives instantly (fraud confirmed in minutes), read it directly. Building proxies where labels are immediate is the defect."
+  justification: "In the stated situation the trade-off for 'Delayed Outcomes' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "madewithml-monitoring"
+  relevance: "Source supports principle 'Delayed Outcomes' (delayed-outcomes) of Error Analysis: Production ground truth arrives late or never. Performance is estimated, not read."
+}
+evidence {
+  source_id: "mlcc-monitoring"
+  relevance: "Source supports principle 'Delayed Outcomes' (delayed-outcomes) of Error Analysis: Production ground truth arrives late or never. Performance is estimated, not read."
+}
+related_guides: "deployment-and-monitoring-leakage-watched"
+related_guides: "deployment-and-monitoring-monitor-skew-and-age"
+related_guides: "deployment-and-monitoring-skew-monitored"

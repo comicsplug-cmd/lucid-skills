@@ -1,0 +1,36 @@
+id: "spacing-density"
+principle_id: "density"
+title: "Set density per surface by choosing different steps of the same tokens."
+when: "When working on spacing and the rule 'Density' applies. Density belongs to a surface, not to a designer."
+when_not: "The scope of 'Density' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set density per surface by choosing different steps of the same tokens."
+  condition: "always"
+  expected: "Observable result after completing 'Set density per surface by choosing different steps of the same tokens'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a single audience-specific product may fix one density."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single audience-specific product may fix one density'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A data table and a marketing section carry different amounts of information per pixel."
+pitfalls: "The same space reads as cramped in one and airy in the other."
+pitfalls: "Dense styling applied everywhere by taste is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that density belongs to a surface, not to a designer."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: dense styling applied everywhere by taste does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "carbon-spacing"
+sources: "uswds-spacing"
+sources: "webtypography-rhythm"

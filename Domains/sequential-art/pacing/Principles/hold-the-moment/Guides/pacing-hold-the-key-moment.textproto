@@ -1,0 +1,39 @@
+id: "pacing-hold-the-key-moment"
+principle_id: "hold-the-moment"
+title: "Hold the key moment with size or silence"
+when: "The confession sits in a tiny panel with dialogue."
+when_not: "The scope of 'Hold The Moment' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the key moment"
+  condition: "always"
+  expected: "Observable result after completing 'Find the key moment'"
+}
+steps {
+  instruction: "Make its panel larger or wordless"
+  condition: "always"
+  expected: "Observable result after completing 'Make its panel larger or wordless'"
+}
+steps {
+  instruction: "Check the page turn"
+  condition: "always"
+  expected: "Observable result after completing 'Check the page turn'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Hold The Moment code artifact 1"
+  language: "rust"
+  body: "pub fn hold(scale: f32) -> bool { scale > 1.0 }"
+}
+pitfalls: "The key moment passes in one glance"
+pitfalls: "The page turn lands on the wrong beat"
+verify {
+  method: "observation"
+  pass_condition: "The key moment holds the page"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The panel size matches the beat"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-sequential-art"

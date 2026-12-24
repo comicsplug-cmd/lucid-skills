@@ -1,0 +1,33 @@
+id: "discovery-scope-the-usable-core"
+principle_id: "mvp-scope"
+title: "Scope the smallest usable product."
+when: "A first release has twenty features and no user."
+when_not: "The scope of 'MVP Scope' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the features that the first customer needs."
+  condition: "always"
+  expected: "Observable result after completing 'List the features that the first customer needs'"
+}
+steps {
+  instruction: "Cut the rest."
+  condition: "always"
+  expected: "Observable result after completing 'Cut the rest'"
+}
+steps {
+  instruction: "Ship the usable core."
+  condition: "always"
+  expected: "Observable result after completing 'Ship the usable core'"
+}
+pitfalls: "The first release waits for a full feature set."
+pitfalls: "No early customer can use the product."
+verify {
+  method: "observation"
+  pass_condition: "The first version has the usable core."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No feature waits for a later release with no reason."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mvp-def"

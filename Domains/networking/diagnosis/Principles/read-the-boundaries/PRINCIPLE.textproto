@@ -3,6 +3,21 @@ name: "Read the Boundaries"
 law: "Diagnosis reads the messages at each boundary a request crosses."
 why: "Clients and servers exchange individual messages. Each intermediary that terminates HTTP rewrites the message it forwards."
 how: "Capture the request and response as received and as sent at every boundary on the path."
-deliberate_break: "On an encrypted hop, boundaries cannot be read without terminating TLS. Decide where to stop deliberately rather than guessing at the middle."
-standards: "mdn-http-overview"
-practitioner_notes: "wikipedia-tcp"
+scope: "Situations in Diagnosis that involve read the boundaries."
+break_allowed: true
+deliberate_break {
+  condition: "On an encrypted hop, boundaries cannot be read without terminating TLS. Decide where to stop deliberately rather than guessing at the middle."
+  justification: "In the stated situation the trade-off for 'Read the Boundaries' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-http-overview"
+  relevance: "Source supports principle 'Read the Boundaries' (read-the-boundaries) of Diagnosis: Diagnosis reads the messages at each boundary a request crosses."
+}
+evidence {
+  source_id: "wikipedia-tcp"
+  relevance: "Source supports principle 'Read the Boundaries' (read-the-boundaries) of Diagnosis: Diagnosis reads the messages at each boundary a request crosses."
+}
+related_guides: "connections-handshake-costs-latency"
+related_guides: "connections-http-over-secure-transport"
+related_guides: "connections-reuse-connections-and-count-handshakes"

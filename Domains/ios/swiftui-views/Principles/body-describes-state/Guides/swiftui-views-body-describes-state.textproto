@@ -1,0 +1,41 @@
+id: "swiftui-views-body-describes-state"
+principle_id: "body-describes-state"
+title: "Change state and let the body redraw."
+when: "When working on swiftui views and the rule 'Body Describes State' applies. A SwiftUI view's body describes the interface for the current state."
+when_not: "The scope of 'Body Describes State' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Change state and let the body redraw."
+  condition: "always"
+  expected: "Observable result after completing 'Change state and let the body redraw'"
+}
+steps {
+  instruction: "Never poke views into agreement by hand."
+  condition: "always"
+  expected: "Observable result after completing 'Never poke views into agreement by hand'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a heavy computation may be cached in the model the body reads."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a heavy computation may be cached in the model the body reads'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Views updated imperatively drift from the state they display."
+pitfalls: "A descriptive body re-renders from state and cannot go stale."
+pitfalls: "Performing it inline in body or mutating views by hand is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a SwiftUI view's body describes the interface for the current state."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: performing it inline in body or mutating views by hand does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "apple-hig-accessibility"
+sources: "hws-navigationview"
+sources: "hws-state-observable"

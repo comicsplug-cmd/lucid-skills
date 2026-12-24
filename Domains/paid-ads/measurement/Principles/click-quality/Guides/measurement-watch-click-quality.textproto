@@ -1,0 +1,33 @@
+id: "measurement-watch-click-quality"
+principle_id: "click-quality"
+title: "Watch the quality of the clicks."
+when: "A placement has many clicks and no sales."
+when_not: "The scope of 'Click Quality' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the bounce rate."
+  condition: "always"
+  expected: "Observable result after completing 'Measure the bounce rate'"
+}
+steps {
+  instruction: "Measure the time on page."
+  condition: "always"
+  expected: "Observable result after completing 'Measure the time on page'"
+}
+steps {
+  instruction: "Block the placements with accidental clicks."
+  condition: "always"
+  expected: "Observable result after completing 'Block the placements with accidental clicks'"
+}
+pitfalls: "Many clicks and no sales."
+pitfalls: "The placement is never checked."
+verify {
+  method: "observation"
+  pass_condition: "Each placement reports quality."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each low-quality placement is blocked."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ads-accidental"

@@ -1,0 +1,61 @@
+id: "refactoring-refactor-in-small-preserving-steps"
+principle_id: "always-working"
+title: "Refactor in small steps that keep behaviour and the system working."
+when: "Restructuring working code before adding a feature. A change mixes cleanup with behaviour change. A large rewrite is proposed to make future work easier."
+when_not: "The scope of 'Always Working' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the observable behaviour that must not move before starting."
+  condition: "always"
+  expected: "Observable result after completing 'Name the observable behaviour that must not move before starting'"
+}
+steps {
+  instruction: "Keep the system working after each small transformation and commit it."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the system working after each small transformation and commit it'"
+}
+steps {
+  instruction: "Take one transformation at a time and verify before the next."
+  condition: "always"
+  expected: "Observable result after completing 'Take one transformation at a time and verify before the next'"
+}
+steps {
+  instruction: "Refactor toward the next change you can see coming, not general tidiness."
+  condition: "always"
+  expected: "Observable result after completing 'Refactor toward the next change you can see coming, not general tidiness'"
+}
+steps {
+  instruction: "Land any deliberate behaviour change as a separate commit."
+  condition: "always"
+  expected: "Observable result after completing 'Land any deliberate behaviour change as a separate commit'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Always Working code artifact 1"
+  language: "python"
+  body: "# Before: one branch computes and reports.\ndef invoice_total(items: list[int], taxed: bool) -> int:\n    total = sum(items)\n    if taxed:\n        total = int(total * 1.2)\n    print(\"invoice\", total)\n    return total\n\n# Step 1: preserve behaviour, separate pure calculation from reporting.\ndef calculate_total(items: list[int], taxed: bool) -> int:\n    total = sum(items)\n    return int(total * 1.2) if taxed else total\n\ndef invoice_total(items: list[int], taxed: bool) -> int:\n    total = calculate_total(items, taxed)\n    print(\"invoice\", total)\n    return total\n\nprint(invoice_total([10, 20], True))"
+}
+pitfalls: "Mixing behaviour change with refactor → nobody knows which caused a break."
+pitfalls: "A long broken interval → a big-bang rewrite with no safe return point."
+pitfalls: "Refactoring for imagined future needs → cost with no following change."
+pitfalls: "Large unverified transformations → failure is expensive to diagnose."
+verify {
+  method: "observation"
+  pass_condition: "The preserved behaviour is named before the first transformation."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each step leaves the system working and committed."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A test or manual check verifies each step before the next."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The refactor points at a concrete upcoming change."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-refactoring"

@@ -3,5 +3,17 @@ name: "Defined Metric"
 law: "A metric needs a definition before you collect data."
 why: "A metric with no definition gives each reader a different number."
 how: "Write the event, the numerator, and the denominator. Publish the definition with the dashboard."
-deliberate_break: "Use an undefined metric only for an exploratory question. Label it as exploratory."
-practitioner_notes: "web-analytics-ab"
+scope: "Situations in Measurement that involve defined metric."
+break_allowed: true
+deliberate_break {
+  condition: "Use an undefined metric only for an exploratory question. Label it as exploratory."
+  justification: "In the stated situation the trade-off for 'Defined Metric' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "web-analytics-ab"
+  relevance: "Source supports principle 'Defined Metric' (defined-metric) of Measurement: A metric needs a definition before you collect data."
+}
+related_guides: "attribution-state-the-window"
+related_guides: "experimentation-change-one-variable"
+related_guides: "experimentation-fix-the-stop-rule"

@@ -3,7 +3,25 @@ name: "Container Width"
 law: "A component's layout question is about its own width."
 why: "A card in a narrow sidebar and the same card in a wide column need different shapes. A media query only knows how wide the window is."
 how: "Use container queries for anything appearing in more than one slot."
-deliberate_break: "A full-width page section may still use media queries. A reusable component shaped only by viewport width is the defect."
-standards: "mdn-container-queries"
-standards: "mdn-layer"
-standards: "mdn-supports"
+scope: "Situations in Presentation that involve container width."
+break_allowed: true
+deliberate_break {
+  condition: "A full-width page section may still use media queries. A reusable component shaped only by viewport width is the defect."
+  justification: "In the stated situation the trade-off for 'Container Width' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-container-queries"
+  relevance: "Source supports principle 'Container Width' (container-width) of Presentation: A component's layout question is about its own width."
+}
+evidence {
+  source_id: "mdn-layer"
+  relevance: "Source supports principle 'Container Width' (container-width) of Presentation: A component's layout question is about its own width."
+}
+evidence {
+  source_id: "mdn-supports"
+  relevance: "Source supports principle 'Container Width' (container-width) of Presentation: A component's layout question is about its own width."
+}
+related_guides: "presentation-custom-property"
+related_guides: "presentation-graceful-syntax"
+related_guides: "presentation-layer-order"

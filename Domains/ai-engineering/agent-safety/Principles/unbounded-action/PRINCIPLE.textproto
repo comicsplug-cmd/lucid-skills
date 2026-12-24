@@ -3,7 +3,25 @@ name: "Unbounded Action"
 law: "State-changing agent actions run inside explicit limits and pause before irreversible steps."
 why: "Agents that act autonomously can loop, overspend, or send email and delete data. Stopping conditions and checkpoints keep control."
 how: "Cap iterations and spend, and require human approval for payments, deletes, and outbound messages."
-deliberate_break: "An agent may loop or act without limits. Executing irreversible actions without approval is the defect."
-standards: "mcp-security-best-practices"
-standards: "owasp-prompt-injection"
-practitioner_notes: "anthropic-building-effective-agents"
+scope: "Situations in Agent Safety that involve unbounded action."
+break_allowed: true
+deliberate_break {
+  condition: "An agent may loop or act without limits. Executing irreversible actions without approval is the defect."
+  justification: "In the stated situation the trade-off for 'Unbounded Action' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-building-effective-agents"
+  relevance: "Source supports principle 'Unbounded Action' (unbounded-action) of Agent Safety: State-changing agent actions run inside explicit limits and pause before irreversible steps."
+}
+evidence {
+  source_id: "mcp-security-best-practices"
+  relevance: "Source supports principle 'Unbounded Action' (unbounded-action) of Agent Safety: State-changing agent actions run inside explicit limits and pause before irreversible steps."
+}
+evidence {
+  source_id: "owasp-prompt-injection"
+  relevance: "Source supports principle 'Unbounded Action' (unbounded-action) of Agent Safety: State-changing agent actions run inside explicit limits and pause before irreversible steps."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

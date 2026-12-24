@@ -3,8 +3,29 @@ name: "Next Question"
 law: "The status line answers the client's next question."
 why: "A code describing the server's internal state leaves the caller guessing whether to retry, fix or sign in."
 how: "Choose the code that answers what the client does next."
-deliberate_break: "A code may carry extra diagnostic headers for operators. Leaving the client unable to tell retry from fix is the defect."
-standards: "mdn-207"
-standards: "mdn-403"
-standards: "mdn-503"
-standards: "rfc9110"
+scope: "Situations in Status Codes that involve next question."
+break_allowed: true
+deliberate_break {
+  condition: "A code may carry extra diagnostic headers for operators. Leaving the client unable to tell retry from fix is the defect."
+  justification: "In the stated situation the trade-off for 'Next Question' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-207"
+  relevance: "Source supports principle 'Next Question' (next-question) of Status Codes: The status line answers the client's next question."
+}
+evidence {
+  source_id: "mdn-403"
+  relevance: "Source supports principle 'Next Question' (next-question) of Status Codes: The status line answers the client's next question."
+}
+evidence {
+  source_id: "mdn-503"
+  relevance: "Source supports principle 'Next Question' (next-question) of Status Codes: The status line answers the client's next question."
+}
+evidence {
+  source_id: "rfc9110"
+  relevance: "Source supports principle 'Next Question' (next-question) of Status Codes: The status line answers the client's next question."
+}
+related_guides: "errors-status-line"
+related_guides: "idempotency-key-reuse"
+related_guides: "idempotency-keys-and-results"

@@ -1,0 +1,39 @@
+id: "form-anchor-claims-in-details"
+principle_id: "description-anchor"
+title: "Anchor each claim in a visible detail"
+when: "The review praises the colour with no example."
+when_not: "The scope of 'Description Anchor' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the claim"
+  condition: "always"
+  expected: "Observable result after completing 'Write the claim'"
+}
+steps {
+  instruction: "Add the visible detail"
+  condition: "always"
+  expected: "Observable result after completing 'Add the visible detail'"
+}
+steps {
+  instruction: "Remove the claim if no detail"
+  condition: "always"
+  expected: "Observable result after completing 'Remove the claim if no detail'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Description Anchor code artifact 1"
+  language: "rust"
+  body: "pub fn anchored(claim: &str, detail: &str) -> bool { !claim.is_empty() && !detail.is_empty() }"
+}
+pitfalls: "The claim has no example"
+pitfalls: "The reader cannot see what the critic sees"
+verify {
+  method: "observation"
+  pass_condition: "Each claim has a detail"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No claim floats without a reference"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-criticism"

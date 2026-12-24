@@ -1,0 +1,39 @@
+id: "frame-check-each-edge"
+principle_id: "edge-check"
+title: "Check each edge before the shutter"
+when: "A pole grows from the subject head at the edge."
+when_not: "The scope of 'Edge Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Look at each edge"
+  condition: "always"
+  expected: "Observable result after completing 'Look at each edge'"
+}
+steps {
+  instruction: "Move the camera"
+  condition: "always"
+  expected: "Observable result after completing 'Move the camera'"
+}
+steps {
+  instruction: "Release the shutter"
+  condition: "always"
+  expected: "Observable result after completing 'Release the shutter'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Edge Check code artifact 1"
+  language: "rust"
+  body: "pub fn edge_clean(intruders: u32) -> bool { intruders == 0 }"
+}
+pitfalls: "A pole grows from the head"
+pitfalls: "A cropped hand sits at the edge"
+verify {
+  method: "observation"
+  pass_condition: "Each edge is checked"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No edge intruder enters the frame"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-photography"

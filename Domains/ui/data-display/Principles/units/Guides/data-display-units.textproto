@@ -1,0 +1,36 @@
+id: "data-display-units"
+principle_id: "units"
+title: "Put the unit on the axis."
+when: "When working on data display and the rule 'Units' applies. A number without a unit is a riddle."
+when_not: "The scope of 'Units' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put the unit on the axis."
+  condition: "always"
+  expected: "Observable result after completing 'Put the unit on the axis'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a purely relative, unitless index may omit units if labelled as such."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a purely relative, unitless index may omit units if labelled as such'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The reader supplies the unit from memory, which is how milliseconds become seconds."
+pitfalls: "Bare numbers whose unit the reader must guess are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a number without a unit is a riddle."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: bare numbers whose unit the reader must guess does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "gov-analysis-charts"
+sources: "nng-empty-states"
+sources: "wikipedia-graphical-perception"
+sources: "wikipedia-misleading-graph"

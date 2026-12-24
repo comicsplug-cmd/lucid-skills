@@ -1,0 +1,34 @@
+id: "reading-risk-order"
+principle_id: "risk-order"
+title: "Prioritise security, data and money changes in your review queue."
+when: "When working on reading and the rule 'Risk Order' applies. Review risky changes before safe ones."
+when_not: "The scope of 'Risk Order' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Prioritise security, data and money changes in your review queue."
+  condition: "always"
+  expected: "Observable result after completing 'Prioritise security, data and money changes in your review queue'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: review risky changes first."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: review risky changes first'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Risky changes can cause outages."
+pitfalls: "Safe changes cannot."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that review risky changes before safe ones."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "google-review"
+sources: "google-reviewer"

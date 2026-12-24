@@ -3,7 +3,25 @@ name: "Dynamic Type"
 law: "Text scales with the user's Dynamic Type setting. Layout must survive the largest sizes."
 why: "A layout designed only at the default size serves some users. Fixed-height text containers clip readers who need larger text most."
 how: "Use semantic text styles, avoid fixed text heights, and test at accessibility sizes."
-deliberate_break: "A fixed-size icon may stay fixed. Fixed-height text containers clipping accessibility sizes are the defect."
-standards: "apple-hig-accessibility"
-practitioner_notes: "hws-navigationview"
-practitioner_notes: "hws-state-observable"
+scope: "Situations in Swiftui Views that involve dynamic type."
+break_allowed: true
+deliberate_break {
+  condition: "A fixed-size icon may stay fixed. Fixed-height text containers clipping accessibility sizes are the defect."
+  justification: "In the stated situation the trade-off for 'Dynamic Type' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "apple-hig-accessibility"
+  relevance: "Source supports principle 'Dynamic Type' (dynamic-type) of Swiftui Views: Text scales with the user's Dynamic Type setting. Layout must survive the largest sizes."
+}
+evidence {
+  source_id: "hws-navigationview"
+  relevance: "Source supports principle 'Dynamic Type' (dynamic-type) of Swiftui Views: Text scales with the user's Dynamic Type setting. Layout must survive the largest sizes."
+}
+evidence {
+  source_id: "hws-state-observable"
+  relevance: "Source supports principle 'Dynamic Type' (dynamic-type) of Swiftui Views: Text scales with the user's Dynamic Type setting. Layout must survive the largest sizes."
+}
+related_guides: "navigation-container-owns-the-stack"
+related_guides: "navigation-declare-destinations-at-the-link"
+related_guides: "navigation-title-states-place"

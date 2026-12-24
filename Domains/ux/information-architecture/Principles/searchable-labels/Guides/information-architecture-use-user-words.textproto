@@ -1,0 +1,33 @@
+id: "information-architecture-use-user-words"
+principle_id: "searchable-labels"
+title: "Use the words that users say."
+when: "A navigation label or a page title uses an internal term."
+when_not: "The scope of 'Searchable Labels' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the words that users say for the task."
+  condition: "always"
+  expected: "Observable result after completing 'List the words that users say for the task'"
+}
+steps {
+  instruction: "Pick the most common word."
+  condition: "always"
+  expected: "Observable result after completing 'Pick the most common word'"
+}
+steps {
+  instruction: "Use that word in the label and in the text."
+  condition: "always"
+  expected: "Observable result after completing 'Use that word in the label and in the text'"
+}
+pitfalls: "A menu label uses an internal project name."
+pitfalls: "The page text uses a different word from the label."
+verify {
+  method: "observation"
+  pass_condition: "Each label uses a user word."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The label and the page text use the same term."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-visual-hierarchy"

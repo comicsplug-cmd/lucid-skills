@@ -1,0 +1,38 @@
+id: "machine-readable-output-line-text-pipes"
+principle_id: "line-text-pipes"
+title: "Default to plain line-based text."
+when: "When working on machine readable output and the rule 'Line Text Pipes' applies. Plain line-based text pipes between commands. Structured formats integrate with the web."
+when_not: "The scope of 'Line Text Pipes' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Default to plain line-based text."
+  condition: "always"
+  expected: "Observable result after completing 'Default to plain line-based text'"
+}
+steps {
+  instruction: "Offer structured output where a consumer needs the structure."
+  condition: "always"
+  expected: "Observable result after completing 'Offer structured output where a consumer needs the structure'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: structured output (--json) is the deliberate break for consumers that need structure."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: structured output (--json) is the deliberate break for consumers that need structure'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Line text composes with forty years of Unix tools."
+pitfalls: "Structured formats trade that composability for richer data when the consumer needs it."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that plain line-based text pipes between commands. Structured formats integrate with the web."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "clig"

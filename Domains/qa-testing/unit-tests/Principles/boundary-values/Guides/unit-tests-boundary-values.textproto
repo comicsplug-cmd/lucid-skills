@@ -1,0 +1,34 @@
+id: "unit-tests-boundary-values"
+principle_id: "boundary-values"
+title: "Test the minimum, maximum, just inside and just outside every range and count."
+when: "When working on unit tests and the rule 'Boundary Values' applies. Tests include representatives of boundary values in a range, where faults concentrate."
+when_not: "The scope of 'Boundary Values' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Test the minimum, maximum, just inside and just outside every range and count boundary before sampling any interior."
+  condition: "always"
+  expected: "Observable result after completing 'Test the minimum, maximum, just inside and just outside every range and count boundary before sampling any interior'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: only typical values may be tested."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: only typical values may be tested'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Tests include representatives of boundary values in a range, where faults concentrate."
+pitfalls: "Skipping edges at minimum and maximum is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that tests include representatives of boundary values in a range, where faults concentrate."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: skipping edges at minimum and maximum does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-boundary-value"
+sources: "wikipedia-equivalence-partitioning"

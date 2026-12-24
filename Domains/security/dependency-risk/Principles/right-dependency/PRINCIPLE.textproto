@@ -3,7 +3,25 @@ name: "Right Dependency"
 law: "A dependency is code you choose to run, not a feature you get for free."
 why: "Each package adds an author, a release process and an install path to your attack surface, which may exceed writing the function."
 how: "Weigh the dependency's trust and maintenance cost against owning the small amount of code."
-deliberate_break: "A tiny, well-understood utility may be vendored instead. A dependency adopted for one function without review is the defect."
-standards: "github-advisories"
-standards: "npm-scripts"
-practitioner_notes: "owasp-dependency-management"
+scope: "Situations in Dependency Risk that involve right dependency."
+break_allowed: true
+deliberate_break {
+  condition: "A tiny, well-understood utility may be vendored instead. A dependency adopted for one function without review is the defect."
+  justification: "In the stated situation the trade-off for 'Right Dependency' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "github-advisories"
+  relevance: "Source supports principle 'Right Dependency' (right-dependency) of Dependency Risk: A dependency is code you choose to run, not a feature you get for free."
+}
+evidence {
+  source_id: "npm-scripts"
+  relevance: "Source supports principle 'Right Dependency' (right-dependency) of Dependency Risk: A dependency is code you choose to run, not a feature you get for free."
+}
+evidence {
+  source_id: "owasp-dependency-management"
+  relevance: "Source supports principle 'Right Dependency' (right-dependency) of Dependency Risk: A dependency is code you choose to run, not a feature you get for free."
+}
+related_guides: "dependency-risk-install-time"
+related_guides: "dependency-risk-severity"
+related_guides: "dependency-risk-static-check"

@@ -1,0 +1,42 @@
+id: "colour-ramp"
+principle_id: "ramp"
+title: "Build the ramp first, then choose from it."
+when: "When working on colour and the rule 'Ramp' applies. A ramp is a system. A pile is a set."
+when_not: "The scope of 'Ramp' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Build the ramp first, then choose from it."
+  condition: "always"
+  expected: "Observable result after completing 'Build the ramp first, then choose from it'"
+}
+steps {
+  instruction: "The neutral ramp and semantic accents are part of the same system."
+  condition: "always"
+  expected: "Observable result after completing 'The neutral ramp and semantic accents are part of the same system'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a single accent colour needs no ramp."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single accent colour needs no ramp'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Eight steps of one hue give every step a neighbour and a direction."
+pitfalls: "One-off colours give neither, so each new shade becomes another decision."
+pitfalls: "Shipping an unordered pile of swatches as a system is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a ramp is a system. A pile is a set."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: shipping an unordered pile of swatches as a system does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-oklch"
+sources: "uswds-color"
+sources: "wcag-contrast-minimum"
+sources: "wcag-use-of-color"

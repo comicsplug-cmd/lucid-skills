@@ -1,0 +1,35 @@
+id: "multi-tenancy-filter-forgotten"
+principle_id: "filter-forgotten"
+title: "Enforce below the application with row-level security or a repository that cannot."
+when: "When working on multi tenancy and the rule 'Filter Forgotten' applies. A forgotten WHERE clause is a leak waiting for a support ticket."
+when_not: "The scope of 'Filter Forgotten' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Enforce below the application with row-level security or a repository that cannot build a query without a tenant."
+  condition: "always"
+  expected: "Observable result after completing 'Enforce below the application with row-level security or a repository that cannot build a query without a tenant'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a global admin view may be unfiltered by design."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a global admin view may be unfiltered by design'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Application-level filtering depends on every new query remembering the tenant."
+pitfalls: "Tenant data reachable by one forgotten WHERE is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a forgotten WHERE clause is a leak waiting for a support ticket."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: tenant data reachable by one forgotten WHERE does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "azure-multitenant-overview"
+sources: "azure-noisy-neighbor"
+sources: "azure-tenancy-models"

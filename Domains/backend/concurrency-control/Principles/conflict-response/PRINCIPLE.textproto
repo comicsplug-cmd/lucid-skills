@@ -3,8 +3,29 @@ name: "Conflict Response"
 law: "A conflict response without current state is a conflict that loses the edit."
 why: "Telling a client to refetch discards the unsaved change it was holding."
 how: "Return the current representation with 409 or 412 so the merge can happen at the client."
-deliberate_break: "A 409 whose client is documented to refetch may omit the body when the edit is reproducible. Discarding the client's unsaved change by default is the defect."
-standards: "mdn-409"
-standards: "mdn-412"
-standards: "mdn-if-match"
-practitioner_notes: "kleppmann-locking"
+scope: "Situations in Concurrency Control that involve conflict response."
+break_allowed: true
+deliberate_break {
+  condition: "A 409 whose client is documented to refetch may omit the body when the edit is reproducible. Discarding the client's unsaved change by default is the defect."
+  justification: "In the stated situation the trade-off for 'Conflict Response' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "kleppmann-locking"
+  relevance: "Source supports principle 'Conflict Response' (conflict-response) of Concurrency Control: A conflict response without current state is a conflict that loses the edit."
+}
+evidence {
+  source_id: "mdn-409"
+  relevance: "Source supports principle 'Conflict Response' (conflict-response) of Concurrency Control: A conflict response without current state is a conflict that loses the edit."
+}
+evidence {
+  source_id: "mdn-412"
+  relevance: "Source supports principle 'Conflict Response' (conflict-response) of Concurrency Control: A conflict response without current state is a conflict that loses the edit."
+}
+evidence {
+  source_id: "mdn-if-match"
+  relevance: "Source supports principle 'Conflict Response' (conflict-response) of Concurrency Control: A conflict response without current state is a conflict that loses the edit."
+}
+related_guides: "concurrency-control-little-s-law"
+related_guides: "concurrency-control-lost-update"
+related_guides: "concurrency-control-request-shape"

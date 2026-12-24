@@ -1,0 +1,33 @@
+id: "activity-declare-in-manifest"
+principle_id: "manifest-declare"
+title: "Declare each activity in the manifest."
+when: "An activity starts with no manifest entry."
+when_not: "The scope of 'Manifest Declare' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add the activity element."
+  condition: "always"
+  expected: "Observable result after completing 'Add the activity element'"
+}
+steps {
+  instruction: "Set the exported value."
+  condition: "always"
+  expected: "Observable result after completing 'Set the exported value'"
+}
+steps {
+  instruction: "Add the intent filter only when needed."
+  condition: "always"
+  expected: "Observable result after completing 'Add the intent filter only when needed'"
+}
+pitfalls: "The activity is missing from the manifest."
+pitfalls: "The exported value is true with no caller."
+verify {
+  method: "observation"
+  pass_condition: "Each activity has a manifest entry."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each exported activity names its caller."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "android-manifest"

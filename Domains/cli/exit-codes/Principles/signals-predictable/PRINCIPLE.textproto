@@ -3,6 +3,21 @@ name: "Signals Predictable"
 law: "Interruption by signal exits with behaviour callers can predict."
 why: "Signals are how schedulers and users stop tools. Unpredictable exits on signal break cleanup, logging and retry logic around them."
 how: "Handle termination signals so state is left consistent and the exit is attributable."
-deliberate_break: "A tool may install a handler that exits 130 on SIGINT or 143 on SIGTERM (128+signal convention). Predictable conventions are the point."
-standards: "rust-process-exit"
-practitioner_notes: "clig"
+scope: "Situations in Exit Codes that involve signals predictable."
+break_allowed: true
+deliberate_break {
+  condition: "A tool may install a handler that exits 130 on SIGINT or 143 on SIGTERM (128+signal convention). Predictable conventions are the point."
+  justification: "In the stated situation the trade-off for 'Signals Predictable' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "clig"
+  relevance: "Source supports principle 'Signals Predictable' (signals-predictable) of Exit Codes: Interruption by signal exits with behaviour callers can predict."
+}
+evidence {
+  source_id: "rust-process-exit"
+  relevance: "Source supports principle 'Signals Predictable' (signals-predictable) of Exit Codes: Interruption by signal exits with behaviour callers can predict."
+}
+related_guides: "arguments-flags-over-prompts"
+related_guides: "arguments-never-prompt-in-scripts"
+related_guides: "arguments-required-means-guided"

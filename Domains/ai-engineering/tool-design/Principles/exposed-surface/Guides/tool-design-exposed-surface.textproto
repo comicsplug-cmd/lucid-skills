@@ -1,0 +1,36 @@
+id: "tool-design-exposed-surface"
+principle_id: "exposed-surface"
+title: "Consolidate tools around workflows, namespace related tools, and remove unused."
+when: "When working on tool design and the rule 'Exposed Surface' applies. Tools expose a minimal purpose-built surface rather than wrapping every API endpoint."
+when_not: "The scope of 'Exposed Surface' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Consolidate tools around workflows, namespace related tools, and remove unused overlaps."
+  condition: "always"
+  expected: "Observable result after completing 'Consolidate tools around workflows, namespace related tools, and remove unused overlaps'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: every endpoint may be wrapped as a tool."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: every endpoint may be wrapped as a tool'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "More tools do not always improve outcomes."
+pitfalls: "Overlapping tools confuse selection, and wrapping endpoints fails agents."
+pitfalls: "Exposing a broad surface with overlap and ambiguity is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that tools expose a minimal purpose-built surface rather than wrapping every API endpoint."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: exposing a broad surface with overlap and ambiguity does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-building-effective-agents"
+sources: "anthropic-tool-use"
+sources: "anthropic-writing-tools"

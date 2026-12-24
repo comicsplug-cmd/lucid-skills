@@ -1,0 +1,41 @@
+id: "regularization-complexity-budget"
+principle_id: "complexity-budget"
+title: "Spend complexity only where validation pays it back."
+when: "When working on regularization and the rule 'Complexity Budget' applies. Model complexity is a budget spent against generalization."
+when_not: "The scope of 'Complexity Budget' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Spend complexity only where validation pays it back."
+  condition: "always"
+  expected: "Observable result after completing 'Spend complexity only where validation pays it back'"
+}
+steps {
+  instruction: "Shrink before penalizing."
+  condition: "always"
+  expected: "Observable result after completing 'Shrink before penalizing'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a complexity increase that buys no validation gain may still be kept for latency or interpretability."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a complexity increase that buys no validation gain may still be kept for latency or interpretability'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Every added parameter spends from the same budget the validation set measures."
+pitfalls: "Complexity bought without validation gain is debt."
+pitfalls: "Keeping it for prestige is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that model complexity is a budget spent against generalization."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: keeping it for prestige does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cs231n-lecture3"
+sources: "mlcc-overfitting-lesson"
+sources: "wikipedia-bias-variance"

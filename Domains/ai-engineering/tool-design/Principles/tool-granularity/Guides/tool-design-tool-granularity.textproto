@@ -1,0 +1,35 @@
+id: "tool-design-tool-granularity"
+principle_id: "tool-granularity"
+title: "Group related actions, paginate or truncate large outputs with key fields, and."
+when: "When working on tool design and the rule 'Tool Granularity' applies. Related actions are consolidated and return only high-signal results within a token budget."
+when_not: "The scope of 'Tool Granularity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Group related actions, paginate or truncate large outputs with key fields, and review call logs for overlaps."
+  condition: "always"
+  expected: "Observable result after completing 'Group related actions, paginate or truncate large outputs with key fields, and review call logs for overlaps'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: tools may return full payloads."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: tools may return full payloads'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Tracking tool calls reveals workflows to consolidate, and returning only high-signal information keeps context efficient."
+pitfalls: "Dumping low-signal output or splitting related actions is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that related actions are consolidated and return only high-signal results within a token budget."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: dumping low-signal output or splitting related actions does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-building-effective-agents"
+sources: "anthropic-tool-use"
+sources: "anthropic-writing-tools"

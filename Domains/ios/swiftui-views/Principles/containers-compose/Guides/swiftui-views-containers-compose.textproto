@@ -1,0 +1,36 @@
+id: "swiftui-views-containers-compose"
+principle_id: "containers-compose"
+title: "Declare each destination at its link, inside the container that owns the stack."
+when: "When working on swiftui views and the rule 'Containers Compose' applies. Views compose inside navigation containers, with links pushing destination views."
+when_not: "The scope of 'Containers Compose' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Declare each destination at its link, inside the container that owns the stack."
+  condition: "always"
+  expected: "Observable result after completing 'Declare each destination at its link, inside the container that owns the stack'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a custom container may compose views without NavigationStack when no navigation exists."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a custom container may compose views without NavigationStack when no navigation exists'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A destination declared at the tap point keeps the graph visible."
+pitfalls: "Wiring transitions elsewhere hides it in callbacks."
+pitfalls: "Wiring transitions in callbacks is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that views compose inside navigation containers, with links pushing destination views."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: wiring transitions in callbacks does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "apple-hig-accessibility"
+sources: "hws-navigationview"
+sources: "hws-state-observable"

@@ -1,0 +1,36 @@
+id: "client-ai-weights-budget"
+principle_id: "weights-budget"
+title: "Measure model size against device memory and download time, quantize where safe,."
+when: "When working on client ai and the rule 'Weights Budget' applies. Model weights fit the client's memory, storage, and download budget before shipping."
+when_not: "The scope of 'Weights Budget' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure model size against device memory and download time, quantize where safe, and cache weights locally."
+  condition: "always"
+  expected: "Observable result after completing 'Measure model size against device memory and download time, quantize where safe, and cache weights locally'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a large model may ship without measuring device memory or download cost."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a large model may ship without measuring device memory or download cost'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Large weights exhaust device memory, stall downloads, and cost users bandwidth."
+pitfalls: "Quantized models must still meet eval thresholds."
+pitfalls: "Unbudgeted weights are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that model weights fit the client's memory, storage, and download budget before shipping."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: unbudgeted weights does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "chrome-built-in-ai"
+sources: "ollama"
+sources: "web-llm"

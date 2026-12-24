@@ -3,6 +3,21 @@ name: "Attributes Are the Input"
 law: "Each vertex shader input variable is a vertex attribute, received straight from vertex data."
 why: "The vertex shader receives its input straight from the vertex data. Attribute declarations are the contract between CPU buffers and GPU stages."
 how: "Declare vertex attributes to match the buffer layout exactly, component for component."
-deliberate_break: "Computed or instanced attributes are still declared as inputs and fed from buffers or constants. Assuming a shader global without declaration is the defect."
-practitioner_notes: "learnopengl-hello-triangle"
-practitioner_notes: "learnopengl-shaders"
+scope: "Situations in Shaders that involve attributes are the input."
+break_allowed: true
+deliberate_break {
+  condition: "Computed or instanced attributes are still declared as inputs and fed from buffers or constants. Assuming a shader global without declaration is the defect."
+  justification: "In the stated situation the trade-off for 'Attributes Are the Input' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "learnopengl-hello-triangle"
+  relevance: "Source supports principle 'Attributes Are the Input' (attributes-are-the-input) of Shaders: Each vertex shader input variable is a vertex attribute, received straight from vertex data."
+}
+evidence {
+  source_id: "learnopengl-shaders"
+  relevance: "Source supports principle 'Attributes Are the Input' (attributes-are-the-input) of Shaders: Each vertex shader input variable is a vertex attribute, received straight from vertex data."
+}
+related_guides: "geometry-draw-triangles-from-a-vertex-buffer"
+related_guides: "geometry-organization-specified"
+related_guides: "geometry-primitives-drawn"

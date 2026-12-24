@@ -1,0 +1,35 @@
+id: "rate-limiting-local-counter"
+principle_id: "local-counter"
+title: "Keep the counter in shared state with an atomic increment."
+when: "When working on rate limiting and the rule 'Local Counter' applies. A counter in a process is a limit multiplied by the instance count."
+when_not: "The scope of 'Local Counter' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Keep the counter in shared state with an atomic increment."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the counter in shared state with an atomic increment'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a single-process deployment may count locally with the caveat documented."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single-process deployment may count locally with the caveat documented'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Each instance sees only its own traffic, so ten instances let ten times the configured rate."
+pitfalls: "Per-process counters behind replicas are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a counter in a process is a limit multiplied by the instance count."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: per-process counters behind replicas does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-retry-after"
+sources: "ratelimit-headers"
+sources: "rfc6585"

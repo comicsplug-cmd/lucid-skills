@@ -1,0 +1,35 @@
+id: "triage-stale-closed"
+principle_id: "stale-closed"
+title: "Sweep stale issues on a cadence, with reopening one comment away."
+when: "When working on triage and the rule 'Stale Closed' applies. Old issues are closed deliberately so the open pile means work that is live."
+when_not: "The scope of 'Stale Closed' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Sweep stale issues on a cadence, with reopening one comment away."
+  condition: "always"
+  expected: "Observable result after completing 'Sweep stale issues on a cadence, with reopening one comment away'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an issue kept open as a roadmap reminder may be pinned instead of closed."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an issue kept open as a roadmap reminder may be pinned instead of closed'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A pile of zombies teaches contributors that reporting is pointless and teaches maintainers to ignore the count."
+pitfalls: "A zombie pile with no sweep is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that old issues are closed deliberately so the open pile means work that is live."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a zombie pile with no sweep does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "best-practices"
+sources: "gh-healthy-contributions"
+sources: "how-to-contribute"

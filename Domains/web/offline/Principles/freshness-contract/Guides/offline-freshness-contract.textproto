@@ -1,0 +1,37 @@
+id: "offline-freshness-contract"
+principle_id: "freshness-contract"
+title: "Choose the caching strategy per request type from how stale the answer may be."
+when: "When working on offline and the rule 'Freshness Contract' applies. Each request type has its own freshness contract."
+when_not: "The scope of 'Freshness Contract' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Choose the caching strategy per request type from how stale the answer may be."
+  condition: "always"
+  expected: "Observable result after completing 'Choose the caching strategy per request type from how stale the answer may be'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: hashed static assets may share one cache-first rule."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: hashed static assets may share one cache-first rule'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Hashed assets never change and can be cache-first."
+pitfalls: "HTML and current data cannot, so one strategy for all of them is wrong for at least one."
+pitfalls: "Applying that rule to HTML or current data is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that each request type has its own freshness contract."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: applying that rule to HTML or current data does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-cache"
+sources: "mdn-cachestorage-delete"
+sources: "mdn-skipwaiting"
+sources: "webdev-offline-cookbook"

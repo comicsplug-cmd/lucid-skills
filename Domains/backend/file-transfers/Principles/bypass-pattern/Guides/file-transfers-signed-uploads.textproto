@@ -1,0 +1,58 @@
+id: "file-transfers-signed-uploads"
+principle_id: "bypass-pattern"
+title: "Sign uploads. Verify bytes on confirmation."
+when: "Uploads are proxied through the API and saturate it. A signed URL is issued for a public bucket. The declared content type is trusted."
+when_not: "The scope of 'Bypass Pattern' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Keep the bucket private before treating any signed URL as authorisation."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the bucket private before treating any signed URL as authorisation'"
+}
+steps {
+  instruction: "Put size and type constraints in the signed policy so storage refuses at the door."
+  condition: "always"
+  expected: "Observable result after completing 'Put size and type constraints in the signed policy so storage refuses at the door'"
+}
+steps {
+  instruction: "Let the API issue the constrained signature while the bytes go straight to storage."
+  condition: "always"
+  expected: "Observable result after completing 'Let the API issue the constrained signature while the bytes go straight to storage'"
+}
+steps {
+  instruction: "Verify magic bytes and checksum at confirmation, when the bytes exist."
+  condition: "always"
+  expected: "Observable result after completing 'Verify magic bytes and checksum at confirmation, when the bytes exist'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Bypass Pattern code artifact 1"
+  language: "python"
+  body: "import hashlib\n\nMAGICS = {b'\\x89PNG\\r\\n\\x1a\\n': 'image/png', b'%PDF': 'application/pdf',\n          b'\\xff\\xd8\\xff': 'image/jpeg'}\n\ndef issue_policy(key, max_bytes):\n    # The API keeps authorisation; only the bytes bypass it.\n    return {'key': key, 'bucket': 'private-uploads',\n            'conditions': [['content-length-range', 1, max_bytes],\n                           ['starts-with', '$Content-Type', 'image/']]}\n\ndef confirm(key, declared_type, data, expected_checksum):\n    real_type = next((v for magic, v in MAGICS.items() if data.startswith(magic)), None)\n    if real_type is None:\n        return 422, 'unrecognised file signature'       # the header was only a claim\n    if real_type != declared_type:\n        return 422, f'declared {declared_type} but bytes are {real_type}'\n    if hashlib.sha256(data).hexdigest() != expected_checksum:\n        return 422, 'checksum mismatch'\n    return 200, {'key': key, 'type': real_type}\n\npolicy = issue_policy('avatars/u1.png', 2_000_000)\nprint(policy['conditions'][0])\npng = b'\\x89PNG\\r\\n\\x1a\\n' + b'payload'\nprint(confirm('avatars/u1.png', 'image/png', png, hashlib.sha256(png).hexdigest()))\nprint(confirm('avatars/u2.png', 'image/png', b'%PDF-1.7', 'x')[0])"
+}
+pitfalls: "Public bucket with signed URLs → the object is reachable by key regardless of signature."
+pitfalls: "Limit checked in application code → bandwidth and memory are already spent."
+pitfalls: "Declared Content-Type trusted → the header describes what the client claims, not the bytes."
+pitfalls: "Bytes bypass the API and so does authorisation → anyone can upload anything."
+verify {
+  method: "observation"
+  pass_condition: "The store is private before signatures are treated as access control."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Size and type limits live in the signed policy."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The API signs. Storage receives the bytes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Confirmation verifies magic bytes and checksum before the object is used."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-s3-presign"
+sources: "gcs-policy-document"
+sources: "owasp-file-upload"

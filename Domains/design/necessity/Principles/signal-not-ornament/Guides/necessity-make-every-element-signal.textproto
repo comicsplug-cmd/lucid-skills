@@ -1,0 +1,33 @@
+id: "necessity-make-every-element-signal"
+principle_id: "signal-not-ornament"
+title: "Give every visual element a signal."
+when: "A design adds colour, borders, shadows, or icons without a stated purpose."
+when_not: "The scope of 'Signal Not Ornament' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "For each visual element, write the signal that it carries."
+  condition: "always"
+  expected: "Observable result after completing 'For each visual element, write the signal that it carries'"
+}
+steps {
+  instruction: "Remove the element if the signal is absent."
+  condition: "always"
+  expected: "Observable result after completing 'Remove the element if the signal is absent'"
+}
+steps {
+  instruction: "Make sure a clickable element still shows that it is clickable."
+  condition: "always"
+  expected: "Observable result after completing 'Make sure a clickable element still shows that it is clickable'"
+}
+pitfalls: "Flat styling removes the signifier from a button."
+pitfalls: "A colour carries meaning with no text or shape backup."
+verify {
+  method: "observation"
+  pass_condition: "Each visual element has a named signal."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each control shows that it is a control."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-flat-design"

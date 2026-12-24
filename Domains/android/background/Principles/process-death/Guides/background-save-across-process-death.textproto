@@ -1,0 +1,33 @@
+id: "background-save-across-process-death"
+principle_id: "process-death"
+title: "Save the state that survives process death."
+when: "The activity restarts with empty fields after a process stop."
+when_not: "The scope of 'Process Death' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the state that must survive."
+  condition: "always"
+  expected: "Observable result after completing 'List the state that must survive'"
+}
+steps {
+  instruction: "Save that state."
+  condition: "always"
+  expected: "Observable result after completing 'Save that state'"
+}
+steps {
+  instruction: "Restore the state on create."
+  condition: "always"
+  expected: "Observable result after completing 'Restore the state on create'"
+}
+pitfalls: "The screen restarts empty."
+pitfalls: "A large object is saved with no need."
+verify {
+  method: "observation"
+  pass_condition: "The state survives a process stop."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Only the needed state is saved."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "android-lifecycle"

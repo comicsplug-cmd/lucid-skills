@@ -3,6 +3,21 @@ name: "Pseudoreplication Refused"
 law: "Repeatedly testing the same units while claiming a large sample is pseudoreplication."
 why: "A claimed large sample built on repeated measures manufactures significance and power the data never contained."
 how: "Name the independent unit in every design. A claim of size beyond it is pseudoreplication."
-deliberate_break: "Subsample measurements are valid replicates when the treatment is randomised at the subsample level. Using them as replicates of a unit-level treatment is the defect."
-standards: "ose-sampling-distributions"
-practitioner_notes: "sdw-pseudoreplication"
+scope: "Situations in Sampling that involve pseudoreplication refused."
+break_allowed: true
+deliberate_break {
+  condition: "Subsample measurements are valid replicates when the treatment is randomised at the subsample level. Using them as replicates of a unit-level treatment is the defect."
+  justification: "In the stated situation the trade-off for 'Pseudoreplication Refused' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ose-sampling-distributions"
+  relevance: "Source supports principle 'Pseudoreplication Refused' (pseudoreplication-refused) of Sampling: Repeatedly testing the same units while claiming a large sample is pseudoreplication."
+}
+evidence {
+  source_id: "sdw-pseudoreplication"
+  relevance: "Source supports principle 'Pseudoreplication Refused' (pseudoreplication-refused) of Sampling: Repeatedly testing the same units while claiming a large sample is pseudoreplication."
+}
+related_guides: "distributions-binomial-by-normal"
+related_guides: "distributions-describe-shape-before-mean"
+related_guides: "distributions-standard-normal-reference"

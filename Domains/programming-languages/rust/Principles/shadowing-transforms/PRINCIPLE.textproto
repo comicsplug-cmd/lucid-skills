@@ -3,5 +3,17 @@ name: "Shadowing Transforms"
 law: "Shadowing declares a new variable of the same name, transforming its type and meaning."
 why: "The compiler sees the second variable. Shadowing converts a value in the open instead of mutating it under a stale type."
 how: "Shadow to transform a value's type or meaning instead of mutating it in place."
-deliberate_break: "Shadowing is the wrong tool when the reader must still reach the old value or when one name changes meaning across a long scope. Rename instead."
-standards: "rust-variables"
+scope: "Situations in Rust that involve shadowing transforms."
+break_allowed: true
+deliberate_break {
+  condition: "Shadowing is the wrong tool when the reader must still reach the old value or when one name changes meaning across a long scope. Rename instead."
+  justification: "In the stated situation the trade-off for 'Shadowing Transforms' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "rust-variables"
+  relevance: "Source supports principle 'Shadowing Transforms' (shadowing-transforms) of Rust: Shadowing declares a new variable of the same name, transforming its type and meaning."
+}
+related_guides: "borrowing-resolve-conflicting-borrows"
+related_guides: "concurrency-spawn-independent-work"
+related_guides: "ownership-borrow-or-clone"

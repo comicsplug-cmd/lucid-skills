@@ -3,7 +3,25 @@ name: "URL Encoding"
 law: "Data placed in a URL is encoded for the URL's rules, not for HTML's."
 why: "Ampersands, fragments and schemes change meaning in a URL, so HTML-escaped input can still redirect, inject parameters or produce javascript: links."
 how: "Percent-encode user data in URLs and validate schemes and redirect targets."
-deliberate_break: "A fixed, hard-coded URL needs no encoding. User data concatenated into URLs or redirects is the defect."
-standards: "mdn-trusted-types"
-practitioner_notes: "owasp-dom-xss"
-practitioner_notes: "owasp-xss-prevention"
+scope: "Situations in Output Encoding that involve url encoding."
+break_allowed: true
+deliberate_break {
+  condition: "A fixed, hard-coded URL needs no encoding. User data concatenated into URLs or redirects is the defect."
+  justification: "In the stated situation the trade-off for 'URL Encoding' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-trusted-types"
+  relevance: "Source supports principle 'URL Encoding' (url-encoding) of Output Encoding: Data placed in a URL is encoded for the URL's rules, not for HTML's."
+}
+evidence {
+  source_id: "owasp-dom-xss"
+  relevance: "Source supports principle 'URL Encoding' (url-encoding) of Output Encoding: Data placed in a URL is encoded for the URL's rules, not for HTML's."
+}
+evidence {
+  source_id: "owasp-xss-prevention"
+  relevance: "Source supports principle 'URL Encoding' (url-encoding) of Output Encoding: Data placed in a URL is encoded for the URL's rules, not for HTML's."
+}
+related_guides: "output-encoding-engine-determines"
+related_guides: "output-encoding-escape-for-the-context"
+related_guides: "output-encoding-types"

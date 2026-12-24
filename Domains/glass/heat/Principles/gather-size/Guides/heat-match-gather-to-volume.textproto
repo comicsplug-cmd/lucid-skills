@@ -1,0 +1,39 @@
+id: "heat-match-gather-to-volume"
+principle_id: "gather-size"
+title: "Take a gather that matches the final volume"
+when: "The bubble blows thin and bursts."
+when_not: "The scope of 'Gather Size' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the gather"
+  condition: "always"
+  expected: "Observable result after completing 'Measure the gather'"
+}
+steps {
+  instruction: "Compare with final volume"
+  condition: "always"
+  expected: "Observable result after completing 'Compare with final volume'"
+}
+steps {
+  instruction: "Add or take glass"
+  condition: "always"
+  expected: "Observable result after completing 'Add or take glass'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Gather Size code artifact 1"
+  language: "rust"
+  body: "pub fn enough(gather: f32, need: f32) -> bool { gather >= need }"
+}
+pitfalls: "The bubble bursts at the last blow"
+pitfalls: "The form has too little glass"
+verify {
+  method: "observation"
+  pass_condition: "The gather matches the volume"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The wall stays even"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-glass"

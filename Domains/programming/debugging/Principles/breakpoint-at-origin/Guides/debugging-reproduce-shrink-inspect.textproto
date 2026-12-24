@@ -1,0 +1,62 @@
+id: "debugging-reproduce-shrink-inspect"
+principle_id: "breakpoint-at-origin"
+title: "Reproduce the failure, shrink it, and inspect at the origin."
+when: "A bug report arrives with vague symptoms. A test fails intermittently or a crash resists reasoning. Someone is about to change code to see if it helps."
+when_not: "The scope of 'Breakpoint at Origin' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Capture a failing input and steps that reproduce the failure on demand."
+  condition: "always"
+  expected: "Observable result after completing 'Capture a failing input and steps that reproduce the failure on demand'"
+}
+steps {
+  instruction: "Remove inputs and lines until any further removal makes it pass."
+  condition: "always"
+  expected: "Observable result after completing 'Remove inputs and lines until any further removal makes it pass'"
+}
+steps {
+  instruction: "Set a breakpoint or inspection where the wrong value first appears."
+  condition: "always"
+  expected: "Observable result after completing 'Set a breakpoint or inspection where the wrong value first appears'"
+}
+steps {
+  instruction: "Inspect frames and variables before editing any code."
+  condition: "always"
+  expected: "Observable result after completing 'Inspect frames and variables before editing any code'"
+}
+steps {
+  instruction: "Turn the smallest case into a regression test before fixing."
+  condition: "always"
+  expected: "Observable result after completing 'Turn the smallest case into a regression test before fixing'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Breakpoint at Origin code artifact 1"
+  language: "python"
+  body: "def parse_quantity(text: str) -> int:\n    return int(text.strip())\n\n# Smallest reproduced case: trailing whitespace was the whole trigger.\ncase = \"42 \"\nprint(\"input repr:\", repr(case))\ntry:\n    print(parse_quantity(case))\nexcept ValueError as exc:\n    print(\"reproduced:\", exc)\n\n# Inspect at the origin before changing the parser.\nimport pdb\n# pdb.set_trace()  # uncomment in an interactive session\nassert parse_quantity(\"42\") == 42"
+}
+pitfalls: "Editing before reproducing → every change is a guess tested against nothing."
+pitfalls: "Keeping extra inputs in the repro → each one is a suspect you carry."
+pitfalls: "Breakpoint at the use site → the value already went wrong earlier."
+pitfalls: "Trusting memory of state → the actual value is the evidence."
+verify {
+  method: "observation"
+  pass_condition: "A failing case reproduces on demand before any edit."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Removing any remaining part of the small case makes it pass."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The inspected location is where the wrong value first appears."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The small case exists as an automated regression test."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cs50-debugging"
+sources: "python-pdb"

@@ -3,7 +3,25 @@ name: "Constraint Rule"
 law: "A constraint is the only rule that survives every writer."
 why: "Application code, migration scripts and console sessions all bypass a rule kept in one application."
 how: "Put the invariant in the table where it can be enforced."
-deliberate_break: "A rule that only one trusted writer touches may live in the application. Rules every writer must obey are the defect."
-standards: "pg-constraints"
-standards: "pg-domains"
-standards: "pg-exclude-constraints"
+scope: "Situations in Schema Design that involve constraint rule."
+break_allowed: true
+deliberate_break {
+  condition: "A rule that only one trusted writer touches may live in the application. Rules every writer must obey are the defect."
+  justification: "In the stated situation the trade-off for 'Constraint Rule' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "pg-constraints"
+  relevance: "Source supports principle 'Constraint Rule' (constraint-rule) of Schema Design: A constraint is the only rule that survives every writer."
+}
+evidence {
+  source_id: "pg-domains"
+  relevance: "Source supports principle 'Constraint Rule' (constraint-rule) of Schema Design: A constraint is the only rule that survives every writer."
+}
+evidence {
+  source_id: "pg-exclude-constraints"
+  relevance: "Source supports principle 'Constraint Rule' (constraint-rule) of Schema Design: A constraint is the only rule that survives every writer."
+}
+related_guides: "schema-design-admitted-value"
+related_guides: "schema-design-foreign-key"
+related_guides: "schema-design-normalization"

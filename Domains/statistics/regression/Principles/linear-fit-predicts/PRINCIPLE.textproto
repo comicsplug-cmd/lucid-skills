@@ -3,7 +3,25 @@ name: "Linear Fit Predicts"
 law: "Simple linear regression fits a straight line summarising the relationship for prediction."
 why: "The linear fit is a model of the relationship, useful exactly where its linearity describes the data it was fitted on."
 how: "Fit the line, state its range, and predict inside that range only."
-deliberate_break: "A linear fit may be extrapolated a short distance past the observed range when the local relationship is checked. Extrapolating far outside the data is the defect."
-standards: "ose-bivariate"
-standards: "ose-regression"
-practitioner_notes: "sdw-stopping-rules"
+scope: "Situations in Regression that involve linear fit predicts."
+break_allowed: true
+deliberate_break {
+  condition: "A linear fit may be extrapolated a short distance past the observed range when the local relationship is checked. Extrapolating far outside the data is the defect."
+  justification: "In the stated situation the trade-off for 'Linear Fit Predicts' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ose-bivariate"
+  relevance: "Source supports principle 'Linear Fit Predicts' (linear-fit-predicts) of Regression: Simple linear regression fits a straight line summarising the relationship for prediction."
+}
+evidence {
+  source_id: "ose-regression"
+  relevance: "Source supports principle 'Linear Fit Predicts' (linear-fit-predicts) of Regression: Simple linear regression fits a straight line summarising the relationship for prediction."
+}
+evidence {
+  source_id: "sdw-stopping-rules"
+  relevance: "Source supports principle 'Linear Fit Predicts' (linear-fit-predicts) of Regression: Simple linear regression fits a straight line summarising the relationship for prediction."
+}
+related_guides: "causation-correlation-found-by-searching"
+related_guides: "causation-false-positives-multiply"
+related_guides: "causation-relationship-is-not-mechanism"

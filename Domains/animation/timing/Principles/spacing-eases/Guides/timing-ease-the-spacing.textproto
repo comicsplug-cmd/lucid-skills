@@ -1,0 +1,39 @@
+id: "timing-ease-the-spacing"
+principle_id: "spacing-eases"
+title: "Space frames close at the ends of a move"
+when: "The ball moves at one speed like a lift."
+when_not: "The scope of 'Spacing Eases' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set the key poses"
+  condition: "always"
+  expected: "Observable result after completing 'Set the key poses'"
+}
+steps {
+  instruction: "Space frames close at the ends"
+  condition: "always"
+  expected: "Observable result after completing 'Space frames close at the ends'"
+}
+steps {
+  instruction: "Space frames far in the middle"
+  condition: "always"
+  expected: "Observable result after completing 'Space frames far in the middle'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Spacing Eases code artifact 1"
+  language: "rust"
+  body: "pub fn ease(t: f32) -> f32 { t * t * (3.0 - 2.0 * t) }"
+}
+pitfalls: "The ball moves like a robot"
+pitfalls: "The move starts with a jerk"
+verify {
+  method: "observation"
+  pass_condition: "The move eases at both ends"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The spacing curve is smooth"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-animation"

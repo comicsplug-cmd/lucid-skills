@@ -3,5 +3,17 @@ name: "Lifecycle Aware"
 law: "Register lifecycle observers and release each resource."
 why: "A resource that outlives the activity leaks memory and holds a dead view."
 how: "Observe the lifecycle. Release each observer, timer, and listener on stop or destroy."
-deliberate_break: "Keep a resource for the whole process only when the process needs it. State the owner."
-practitioner_notes: "android-lifecycle"
+scope: "Situations in Activity that involve lifecycle aware."
+break_allowed: true
+deliberate_break {
+  condition: "Keep a resource for the whole process only when the process needs it. State the owner."
+  justification: "In the stated situation the trade-off for 'Lifecycle Aware' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "android-lifecycle"
+  relevance: "Source supports principle 'Lifecycle Aware' (lifecycle-aware) of Activity: Register lifecycle observers and release each resource."
+}
+related_guides: "background-save-across-process-death"
+related_guides: "state-hoist-to-common-owner"
+related_guides: "state-keep-one-owner"

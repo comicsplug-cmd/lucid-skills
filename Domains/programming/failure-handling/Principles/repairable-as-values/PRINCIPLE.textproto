@@ -3,6 +3,21 @@ name: "Repairable as Values"
 law: "A failure the caller can repair returns as a value to that caller."
 why: "Stopping over a repairable failure trades a local repair for an outage. Returning it puts the decision with the caller."
 how: "Return failure as a value where the caller holds the repair. Stop where nobody does."
-deliberate_break: "An unrepairable failure may stop the program. Forcing a repairable one into a crash is the defect."
-standards: "python-exceptions"
-practitioner_notes: "rust-result"
+scope: "Situations in Failure Handling that involve repairable as values."
+break_allowed: true
+deliberate_break {
+  condition: "An unrepairable failure may stop the program. Forcing a repairable one into a crash is the defect."
+  justification: "In the stated situation the trade-off for 'Repairable as Values' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "python-exceptions"
+  relevance: "Source supports principle 'Repairable as Values' (repairable-as-values) of Failure Handling: A failure the caller can repair returns as a value to that caller."
+}
+evidence {
+  source_id: "rust-result"
+  relevance: "Source supports principle 'Repairable as Values' (repairable-as-values) of Failure Handling: A failure the caller can repair returns as a value to that caller."
+}
+related_guides: "failure-handling-cleanup-guaranteed"
+related_guides: "failure-handling-nothing-swallowed"
+related_guides: "failure-handling-specific-handling"

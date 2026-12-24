@@ -1,0 +1,58 @@
+id: "client-resilience-deadlines"
+principle_id: "failure-boundary"
+title: "Deadlines and failure boundaries."
+when: "A spinner never resolves when the network drops. One widget crash blanks the whole page. A retried submit created duplicate records."
+when_not: "The scope of 'Failure Boundary' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Bound each request with AbortSignal. Timeout and degrade in a stated order."
+  condition: "always"
+  expected: "Observable result after completing 'Bound each request with AbortSignal. Timeout and degrade in a stated order'"
+}
+steps {
+  instruction: "Retry only idempotent requests, or writes carrying an idempotency key, with a cap and jitter."
+  condition: "always"
+  expected: "Observable result after completing 'Retry only idempotent requests, or writes carrying an idempotency key, with a cap and jitter'"
+}
+steps {
+  instruction: "Draw an error boundary around each region that can fail alone."
+  condition: "always"
+  expected: "Observable result after completing 'Draw an error boundary around each region that can fail alone'"
+}
+steps {
+  instruction: "Validate response shapes before rendering. A boundary cannot catch malformed data."
+  condition: "always"
+  expected: "Observable result after completing 'Validate response shapes before rendering. A boundary cannot catch malformed data'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Failure Boundary code artifact 1"
+  language: "javascript"
+  body: "async function loadReport(id, attempt = 0) {\n  try {\n    const response = await fetch(`/api/reports/${id}`, {\n      signal: AbortSignal.timeout(8000),\n    });\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n    const data = await response.json();\n    if (typeof data.total !== 'number') throw new Error('malformed report');\n    return data;\n  } catch (error) {\n    // GET is idempotent: a capped, jittered retry is safe here.\n    if (attempt < 2) {\n      const delay = 2 ** attempt * 250 + Math.random() * 200;\n      await new Promise((resolve) => setTimeout(resolve, delay));\n      return loadReport(id, attempt + 1);\n    }\n    showOfflineFallback();          // the stated degradation, not an endless spinner\n    throw error;\n  }\n}\n\n// JSX: the failing region gets the boundary; the rest of the page survives.\n// <ErrorBoundary fallback={<ReportUnavailable />}><Report id={id} /></ErrorBoundary>"
+}
+pitfalls: "No timeout → the UI cannot distinguish slow from gone."
+pitfalls: "One root boundary → every failure becomes the same blank screen."
+pitfalls: "Retrying a POST without an idempotency key → duplicate writes."
+pitfalls: "Expecting the boundary to fix a malformed payload → broken region renders as success."
+verify {
+  method: "observation"
+  pass_condition: "Every request has a deadline and a stated degradation order."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Only idempotent requests, or keyed writes, are retried, with cap and jitter."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Killing one widget's request leaves the rest of the page working."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A malformed but successful response reaches the validation fallback."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-abortsignal-timeout"
+sources: "react-error-boundary"
+sources: "rfc9110"

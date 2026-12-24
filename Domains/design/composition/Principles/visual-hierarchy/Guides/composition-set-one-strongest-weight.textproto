@@ -1,0 +1,33 @@
+id: "composition-set-one-strongest-weight"
+principle_id: "visual-hierarchy"
+title: "Give the most important element the strongest weight."
+when: "A screen has many elements with equal visual weight."
+when_not: "The scope of 'Visual Hierarchy' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the one element that matters most."
+  condition: "always"
+  expected: "Observable result after completing 'Name the one element that matters most'"
+}
+steps {
+  instruction: "Give that element the strongest size, weight, or position."
+  condition: "always"
+  expected: "Observable result after completing 'Give that element the strongest size, weight, or position'"
+}
+steps {
+  instruction: "Lower the weight of elements that matter less."
+  condition: "always"
+  expected: "Observable result after completing 'Lower the weight of elements that matter less'"
+}
+pitfalls: "Three elements compete at the same size and weight."
+pitfalls: "Every action uses the primary style."
+verify {
+  method: "observation"
+  pass_condition: "A reader can name the most important element in one look."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Only one element has the strongest weight."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-visual-hierarchy"

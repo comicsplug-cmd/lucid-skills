@@ -1,0 +1,33 @@
+id: "budget-set-the-cpa-target"
+principle_id: "cpa-target"
+title: "Set the target cost per action."
+when: "A campaign optimizes with no target cost."
+when_not: "The scope of 'CPA Target' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Compute the target cost per action."
+  condition: "always"
+  expected: "Observable result after completing 'Compute the target cost per action'"
+}
+steps {
+  instruction: "Set the target in the platform."
+  condition: "always"
+  expected: "Observable result after completing 'Set the target in the platform'"
+}
+steps {
+  instruction: "Check the target each week."
+  condition: "always"
+  expected: "Observable result after completing 'Check the target each week'"
+}
+pitfalls: "The target cost is missing."
+pitfalls: "The campaign buys clicks with no payback."
+verify {
+  method: "observation"
+  pass_condition: "Each campaign has a target cost."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The target is checked each week."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ppc-model"

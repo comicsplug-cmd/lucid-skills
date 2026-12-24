@@ -1,0 +1,62 @@
+id: "sustainability-automate-the-repetition"
+principle_id: "burnout-is-a-risk"
+title: "Give repetitive maintainer chores to a bot and track maintainer load."
+when: "Maintainer time is spent on repetitive issue chores. Issue queues are growing and responses are slowing. Only one person can respond to incidents."
+when_not: "The scope of 'Burnout Is a Risk' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List repetitive chores (stale sweeps, welcomes, label routing) and hand them to automation."
+  condition: "always"
+  expected: "Observable result after completing 'List repetitive chores (stale sweeps, welcomes, label routing) and hand them to automation'"
+}
+steps {
+  instruction: "Keep judgement calls. Security reports, conduct cases. With people."
+  condition: "always"
+  expected: "Observable result after completing 'Keep judgement calls. Security reports, conduct cases. With people'"
+}
+steps {
+  instruction: "Track maintainer load and queue age as project metrics."
+  condition: "always"
+  expected: "Observable result after completing 'Track maintainer load and queue age as project metrics'"
+}
+steps {
+  instruction: "Reduce bus factor by distributing ownership across at least two people."
+  condition: "always"
+  expected: "Observable result after completing 'Reduce bus factor by distributing ownership across at least two people'"
+}
+steps {
+  instruction: "Make pausing explicit: say no early and schedule deliberate breaks."
+  condition: "always"
+  expected: "Observable result after completing 'Make pausing explicit: say no early and schedule deliberate breaks'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Burnout Is a Risk code artifact 1"
+  language: "yaml"
+  body: "# .github/workflows/stale.yml — a robot does the sweeping; people do the judging.\nname: stale\non:\n  schedule:\n    - cron: \"0 6 * * 1\"\npermissions:\n  issues: write\n  pull-requests: write\njobs:\n  stale:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/stale@v9\n        with:\n          days-before-stale: 60\n          days-before-close: 14\n          stale-issue-label: stale\n          close-issue-message: \"Closed as stale — comment to reopen.\""
+}
+pitfalls: "Automating judgement calls → a bot closes a security report or conduct case."
+pitfalls: "Ignoring queue age → burnout shows in the issue list before it shows in the maintainer."
+pitfalls: "Bus factor of one → the project stops without warning when one person stops."
+pitfalls: "Treating rest as collapse → the project pauses only when it breaks."
+verify {
+  method: "observation"
+  pass_condition: "A scheduled automation handles at least one repetitive chore (e. G. Stale sweep)."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Judgement-call queues are assigned to people, not bots."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Queue age and maintainer load are visible on a dashboard or weekly review."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "At least two people can perform every critical maintainer task."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "best-practices"
+sources: "starting-a-project"

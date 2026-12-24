@@ -3,7 +3,25 @@ name: "Regression Toward the Mean"
 law: "Extreme observations regress toward the mean on remeasurement."
 why: "An extreme first measurement selected for its extremeness is followed by less extreme ones without any intervention doing anything."
 how: "Expect extremes to soften on remeasurement. Credit interventions only beyond that softening."
-deliberate_break: "An extreme group may be compared over time when a control group is measured in parallel. Crediting the treated group's softening without a control is the defect."
-standards: "ose-bivariate"
-standards: "ose-regression"
-practitioner_notes: "sdw-stopping-rules"
+scope: "Situations in Regression that involve regression toward the mean."
+break_allowed: true
+deliberate_break {
+  condition: "An extreme group may be compared over time when a control group is measured in parallel. Crediting the treated group's softening without a control is the defect."
+  justification: "In the stated situation the trade-off for 'Regression Toward the Mean' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ose-bivariate"
+  relevance: "Source supports principle 'Regression Toward the Mean' (regression-toward-the-mean) of Regression: Extreme observations regress toward the mean on remeasurement."
+}
+evidence {
+  source_id: "ose-regression"
+  relevance: "Source supports principle 'Regression Toward the Mean' (regression-toward-the-mean) of Regression: Extreme observations regress toward the mean on remeasurement."
+}
+evidence {
+  source_id: "sdw-stopping-rules"
+  relevance: "Source supports principle 'Regression Toward the Mean' (regression-toward-the-mean) of Regression: Extreme observations regress toward the mean on remeasurement."
+}
+related_guides: "causation-correlation-found-by-searching"
+related_guides: "causation-false-positives-multiply"
+related_guides: "causation-relationship-is-not-mechanism"

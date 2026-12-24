@@ -1,0 +1,36 @@
+id: "data-ownership-cross-join-cost"
+principle_id: "cross-join-cost"
+title: "Move the data, duplicate deliberately, or accept the join's latency and failure."
+when: "When working on data ownership and the rule 'Cross-Join Cost' applies. A join that must cross services is paid for in latency and availability, not just in code."
+when_not: "The scope of 'Cross-Join Cost' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Move the data, duplicate deliberately, or accept the join's latency and failure cost explicitly."
+  condition: "always"
+  expected: "Observable result after completing 'Move the data, duplicate deliberately, or accept the join's latency and failure cost explicitly'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a small, bounded join may stay in one database."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a small, bounded join may stay in one database'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A join the database used to do becomes several network calls plus partial-failure handling, with a tail and a failure mode."
+pitfalls: "A join made into several network calls is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a join that must cross services is paid for in latency and availability, not just in code."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a join made into several network calls does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-cqrs"
+sources: "fowler-event-sourcing"
+sources: "fowler-microservices"
+sources: "fowler-reporting-database"

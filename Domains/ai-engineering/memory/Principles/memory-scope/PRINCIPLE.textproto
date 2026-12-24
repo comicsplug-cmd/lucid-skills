@@ -3,8 +3,29 @@ name: "Memory Scope"
 law: "Memory is partitioned by user, session, and application scope so contexts never bleed."
 why: "Long-term memory persists across sessions, tools, and runs. An unscoped key can leak one user's facts into another's prompt."
 how: "Namespace memory keys by user and app, pass identity on every operation, and test cross-user isolation."
-deliberate_break: "Memory keys may omit the user. Sharing namespaces across sessions or tenants is the defect."
-standards: "anthropic-memory-tool"
-practitioner_notes: "langgraph"
-practitioner_notes: "mem0"
-practitioner_notes: "memgpt"
+scope: "Situations in Memory that involve memory scope."
+break_allowed: true
+deliberate_break {
+  condition: "Memory keys may omit the user. Sharing namespaces across sessions or tenants is the defect."
+  justification: "In the stated situation the trade-off for 'Memory Scope' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-memory-tool"
+  relevance: "Source supports principle 'Memory Scope' (memory-scope) of Memory: Memory is partitioned by user, session, and application scope so contexts never bleed."
+}
+evidence {
+  source_id: "langgraph"
+  relevance: "Source supports principle 'Memory Scope' (memory-scope) of Memory: Memory is partitioned by user, session, and application scope so contexts never bleed."
+}
+evidence {
+  source_id: "mem0"
+  relevance: "Source supports principle 'Memory Scope' (memory-scope) of Memory: Memory is partitioned by user, session, and application scope so contexts never bleed."
+}
+evidence {
+  source_id: "memgpt"
+  relevance: "Source supports principle 'Memory Scope' (memory-scope) of Memory: Memory is partitioned by user, session, and application scope so contexts never bleed."
+}
+related_guides: "memory-access-control"
+related_guides: "memory-fact-vs-window"
+related_guides: "memory-forgetting-policy"

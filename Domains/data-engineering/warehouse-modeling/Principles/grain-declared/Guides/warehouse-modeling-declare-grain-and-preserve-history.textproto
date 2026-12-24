@@ -1,0 +1,62 @@
+id: "warehouse-modeling-declare-grain-and-preserve-history"
+principle_id: "grain-declared"
+title: "Declare each table's grain and keep history as versions, not overwrites."
+when: "Creating a warehouse table or mart model. A join double-counts rows. A status or plan column is overwritten in place."
+when_not: "The scope of 'Grain Declared' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the grain of every table in its declaration: what one row represents."
+  condition: "always"
+  expected: "Observable result after completing 'Write the grain of every table in its declaration: what one row represents'"
+}
+steps {
+  instruction: "Join only tables whose grains are stated and compatible. Check for fan-out."
+  condition: "always"
+  expected: "Observable result after completing 'Join only tables whose grains are stated and compatible. Check for fan-out'"
+}
+steps {
+  instruction: "Track changing attributes with valid-from and valid-to versions instead of overwrites."
+  condition: "always"
+  expected: "Observable result after completing 'Track changing attributes with valid-from and valid-to versions instead of overwrites'"
+}
+steps {
+  instruction: "Store numbers as numbers and genuine identifiers as text."
+  condition: "always"
+  expected: "Observable result after completing 'Store numbers as numbers and genuine identifiers as text'"
+}
+steps {
+  instruction: "Test the grain (uniqueness on the key) on every run."
+  condition: "always"
+  expected: "Observable result after completing 'Test the grain (uniqueness on the key) on every run'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Grain Declared code artifact 1"
+  language: "python"
+  body: "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"\"\"CREATE TABLE dim_customer (\n    customer_id TEXT, plan TEXT, valid_from TEXT, valid_to TEXT, is_current INTEGER)\"\"\")\n\ndef upsert_scd2(customer_id, plan, day):\n    cur = db.execute(\"SELECT plan FROM dim_customer WHERE customer_id=? AND is_current=1\", (customer_id,)).fetchone()\n    if cur and cur[0] == plan:\n        return \"unchanged\"\n    if cur:\n        db.execute(\"UPDATE dim_customer SET valid_to=?, is_current=0 WHERE customer_id=? AND is_current=1\", (day, customer_id))\n    db.execute(\"INSERT INTO dim_customer VALUES (?, ?, ?, NULL, 1)\", (customer_id, plan, day))\n    return \"new version\"\n\nupsert_scd2(\"c1\", \"free\", \"2026-12-01\")\nupsert_scd2(\"c1\", \"free\", \"2026-12-10\")\nupsert_scd2(\"c1\", \"pro\", \"2026-12-15\")\nfor row in db.execute(\"SELECT * FROM dim_customer ORDER BY valid_from\"):\n    print(row)   # one row per version, never an overwrite"
+}
+pitfalls: "Joining tables of unstated grain → silent double-counting."
+pitfalls: "Overwriting a status column → every earlier state and the decisions made from it are lost."
+pitfalls: "Numbers stored as text → display correctly and aggregate wrongly."
+pitfalls: "No uniqueness test on the declared key → duplicates accumulate unnoticed."
+verify {
+  method: "observation"
+  pass_condition: "Every table declares its grain and the key passes a uniqueness test."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Joins are checked for fan-out against the declared grains."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A changing attribute shows multiple rows with valid-from/valid-to, one current."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Stored types match the meaning (numbers numeric, identifiers text)."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "dbt-snapshots"
+sources: "mode-sql-data-types"

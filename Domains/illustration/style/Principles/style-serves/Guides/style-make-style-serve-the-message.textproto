@@ -1,0 +1,39 @@
+id: "style-make-style-serve-the-message"
+principle_id: "style-serves"
+title: "Make the style serve the message"
+when: "A playful style illustrates a serious safety warning."
+when_not: "The scope of 'Style Serves' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the message"
+  condition: "always"
+  expected: "Observable result after completing 'Name the message'"
+}
+steps {
+  instruction: "Name the style effect"
+  condition: "always"
+  expected: "Observable result after completing 'Name the style effect'"
+}
+steps {
+  instruction: "Change the style if it fights"
+  condition: "always"
+  expected: "Observable result after completing 'Change the style if it fights'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Style Serves code artifact 1"
+  language: "rust"
+  body: "pub fn aligned(message: &str, effect: &str) -> bool { !message.is_empty() && !effect.is_empty() }"
+}
+pitfalls: "The style makes the warning look like a joke"
+pitfalls: "The decoration hides the point"
+verify {
+  method: "observation"
+  pass_condition: "The style supports the message"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The effect matches the tone"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-illustration"

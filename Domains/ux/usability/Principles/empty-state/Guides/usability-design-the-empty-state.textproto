@@ -1,0 +1,33 @@
+id: "usability-design-the-empty-state"
+principle_id: "empty-state"
+title: "Give the empty state a message and a next step."
+when: "A list or a page has no content."
+when_not: "The scope of 'Empty State' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write what is empty."
+  condition: "always"
+  expected: "Observable result after completing 'Write what is empty'"
+}
+steps {
+  instruction: "Write why it is empty."
+  condition: "always"
+  expected: "Observable result after completing 'Write why it is empty'"
+}
+steps {
+  instruction: "Add the next action."
+  condition: "always"
+  expected: "Observable result after completing 'Add the next action'"
+}
+pitfalls: "A new account sees a blank screen."
+pitfalls: "The empty state has a message but no action."
+verify {
+  method: "observation"
+  pass_condition: "Each empty state has a message and an action."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A user can tell if the system works."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-empty-states"

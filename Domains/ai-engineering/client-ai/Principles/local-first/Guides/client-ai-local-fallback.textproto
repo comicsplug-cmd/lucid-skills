@@ -1,0 +1,63 @@
+id: "client-ai-local-fallback"
+principle_id: "local-first"
+title: "Local first with fallback."
+when: "An AI feature runs in the browser or on the user's device. A local model must download or load. WebGPU or memory support varies across clients."
+when_not: "The scope of 'Local First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Detect hardware and runtime capability before selecting a local or cloud path."
+  condition: "always"
+  expected: "Observable result after completing 'Detect hardware and runtime capability before selecting a local or cloud path'"
+}
+steps {
+  instruction: "Measure model weights against device memory, storage, and download time, then quantize if needed."
+  condition: "always"
+  expected: "Observable result after completing 'Measure model weights against device memory, storage, and download time, then quantize if needed'"
+}
+steps {
+  instruction: "Cache weights locally and show downloading, ready, and unavailable states to the user."
+  condition: "always"
+  expected: "Observable result after completing 'Cache weights locally and show downloading, ready, and unavailable states to the user'"
+}
+steps {
+  instruction: "Give a defined fallback or degraded mode when capability is missing or loading fails."
+  condition: "always"
+  expected: "Observable result after completing 'Give a defined fallback or degraded mode when capability is missing or loading fails'"
+}
+steps {
+  instruction: "Send only tasks that need a larger model to the server, with user consent for private data."
+  condition: "always"
+  expected: "Observable result after completing 'Send only tasks that need a larger model to the server, with user consent for private data'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Local First code artifact 1"
+  language: "python"
+  body: "def capability(has_webgpu, device_memory_gb, model_size_mb):\n    if not has_webgpu:\n        return {\"state\": \"unavailable\", \"fallback\": \"server\"}\n    if device_memory_gb * 1024 < model_size_mb * 1.5:\n        return {\"state\": \"unavailable\", \"fallback\": \"server\"}\n    return {\"state\": \"ready\", \"fallback\": \"none\"}\n\ndef transition(current, event):\n    table = {\n        (\"idle\", \"download\"): \"downloading\",\n        (\"downloading\", \"done\"): \"ready\",\n        (\"downloading\", \"fail\"): \"unavailable\",\n    }\n    return table.get((current, event), current)\n\nprint(capability(True, 8, 900))\nprint(capability(False, 8, 900))\nstate = transition(\"idle\", \"download\")\nprint(\"notify user:\", state)\nstate = transition(state, \"fail\")\nprint(\"notify user:\", state, \"-> use fallback\")"
+}
+pitfalls: "Assuming a model exists breaks the feature on unsupported hardware and browsers."
+pitfalls: "Shipping uncompressed weights exceeds device memory or stalls the user's download."
+pitfalls: "Silent model loading looks like a frozen interface."
+pitfalls: "Sending private client text to the cloud without consent defeats local-first privacy."
+verify {
+  method: "observation"
+  pass_condition: "Capability is checked before any local inference attempt."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Weights fit measured memory and download budgets, with a quantized option tested on evals."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Users see downloading, ready, and unavailable states."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Unavailable or failed loads have a tested fallback or degraded path."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "chrome-built-in-ai"
+sources: "ollama"
+sources: "web-llm"

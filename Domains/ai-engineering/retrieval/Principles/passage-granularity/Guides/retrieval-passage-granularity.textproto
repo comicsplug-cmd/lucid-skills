@@ -1,0 +1,35 @@
+id: "retrieval-passage-granularity"
+principle_id: "passage-granularity"
+title: "Chunk by structure to a few hundred tokens, add title and section context to each."
+when: "When working on retrieval and the rule 'Passage Granularity' applies. Passages are a few hundred tokens and carry enough context to stand alone."
+when_not: "The scope of 'Passage Granularity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Chunk by structure to a few hundred tokens, add title and section context to each passage, and test retrieval by question."
+  condition: "always"
+  expected: "Observable result after completing 'Chunk by structure to a few hundred tokens, add title and section context to each passage, and test retrieval by question'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: whole documents may be embedded as one chunk."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: whole documents may be embedded as one chunk'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Chunking a corpus into smaller chunks and adding context before embedding and BM25 cuts failed retrievals substantially."
+pitfalls: "Passages too large or too small are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that passages are a few hundred tokens and carry enough context to stand alone."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: passages too large or too small does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-contextual-retrieval"
+sources: "pinecone-rerankers"
+sources: "rag-survey"

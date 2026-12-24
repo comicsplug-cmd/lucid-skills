@@ -3,8 +3,29 @@ name: "Late Breaker"
 law: "A circuit breaker that opens late has already queued the outage."
 why: "Waiting for certainty about health means requests piled up while the dependency was clearly unhealthy."
 how: "Fail fast once the signal is clear and shed low-priority load to protect the core."
-deliberate_break: "A breaker tuned by measurement may open when it should. One that opens after the queue forms is the defect."
-practitioner_notes: "aws-backoff"
-practitioner_notes: "aws-queue-backlogs-pool"
-practitioner_notes: "fowler-circuit-breaker"
-practitioner_notes: "wikipedia-fallacies-distributed"
+scope: "Situations in Failure Modes that involve late breaker."
+break_allowed: true
+deliberate_break {
+  condition: "A breaker tuned by measurement may open when it should. One that opens after the queue forms is the defect."
+  justification: "In the stated situation the trade-off for 'Late Breaker' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-backoff"
+  relevance: "Source supports principle 'Late Breaker' (late-breaker) of Failure Modes: A circuit breaker that opens late has already queued the outage."
+}
+evidence {
+  source_id: "aws-queue-backlogs-pool"
+  relevance: "Source supports principle 'Late Breaker' (late-breaker) of Failure Modes: A circuit breaker that opens late has already queued the outage."
+}
+evidence {
+  source_id: "fowler-circuit-breaker"
+  relevance: "Source supports principle 'Late Breaker' (late-breaker) of Failure Modes: A circuit breaker that opens late has already queued the outage."
+}
+evidence {
+  source_id: "wikipedia-fallacies-distributed"
+  relevance: "Source supports principle 'Late Breaker' (late-breaker) of Failure Modes: A circuit breaker that opens late has already queued the outage."
+}
+related_guides: "failure-modes-abort-condition"
+related_guides: "failure-modes-distributed-fallacies"
+related_guides: "failure-modes-graceful-degradation"

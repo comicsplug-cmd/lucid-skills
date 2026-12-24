@@ -3,6 +3,21 @@ name: "Destination at the Link"
 law: "A navigation link declares its destination view where it is tapped."
 why: "Destinations declared at the tap point make the navigation graph readable in one pass. Destinations wired elsewhere hide it."
 how: "Put the destination view inside the navigation link that pushes it."
-deliberate_break: "A deep link or state-restoration destination is declared on the programmatic path beside links. Hiding destinations in callbacks is the defect."
-practitioner_notes: "hws-navigationview"
-practitioner_notes: "hws-state-observable"
+scope: "Situations in Navigation that involve destination at the link."
+break_allowed: true
+deliberate_break {
+  condition: "A deep link or state-restoration destination is declared on the programmatic path beside links. Hiding destinations in callbacks is the defect."
+  justification: "In the stated situation the trade-off for 'Destination at the Link' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "hws-navigationview"
+  relevance: "Source supports principle 'Destination at the Link' (destination-at-the-link) of Navigation: A navigation link declares its destination view where it is tapped."
+}
+evidence {
+  source_id: "hws-state-observable"
+  relevance: "Source supports principle 'Destination at the Link' (destination-at-the-link) of Navigation: A navigation link declares its destination view where it is tapped."
+}
+related_guides: "navigation-container-owns-the-stack"
+related_guides: "navigation-title-states-place"
+related_guides: "state-observable-classes"

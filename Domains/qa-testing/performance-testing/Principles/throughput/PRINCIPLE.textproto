@@ -3,5 +3,16 @@ name: "Throughput"
 law: "A throughput number describes the test's traffic, not the system."
 why: "Request mix, arrival shape, and data volume decide which bottleneck appears."
 how: "Build the load model from production traffic."
-deliberate_break: "A throughput number may be mistaken for system capacity. Confusing test traffic with system limit is the defect."
-standards: "k6"
+scope: "Situations in Performance Testing that involve throughput."
+break_allowed: true
+deliberate_break {
+  condition: "A throughput number may be mistaken for system capacity. Confusing test traffic with system limit is the defect."
+  justification: "In the stated situation the trade-off for 'Throughput' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "k6"
+  relevance: "Source supports principle 'Throughput' (throughput) of Performance Testing: A throughput number describes the test's traffic, not the system."
+}
+related_guides: "performance-testing-load-model"
+related_guides: "performance-testing-model-traffic-and-set-thresholds"

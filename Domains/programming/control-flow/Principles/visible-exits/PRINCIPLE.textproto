@@ -3,6 +3,21 @@ name: "Visible Exits"
 law: "A loop's exit condition can be found without tracing its body."
 why: "An exit buried mid-body turns every reading of the loop into a search for the way out."
 how: "Put the exit test at the loop's head. Reserve interior exits for the exceptional path."
-deliberate_break: "An exceptional path may exit from the loop interior. Hiding the normal exit there turns every reading into a search."
-standards: "mdn-conditionals"
-practitioner_notes: "cs50-conditionals"
+scope: "Situations in Control Flow that involve visible exits."
+break_allowed: true
+deliberate_break {
+  condition: "An exceptional path may exit from the loop interior. Hiding the normal exit there turns every reading into a search."
+  justification: "In the stated situation the trade-off for 'Visible Exits' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "cs50-conditionals"
+  relevance: "Source supports principle 'Visible Exits' (visible-exits) of Control Flow: A loop's exit condition can be found without tracing its body."
+}
+evidence {
+  source_id: "mdn-conditionals"
+  relevance: "Source supports principle 'Visible Exits' (visible-exits) of Control Flow: A loop's exit condition can be found without tracing its body."
+}
+related_guides: "control-flow-decisions-as-branches"
+related_guides: "control-flow-outcomes-beside-conditions"
+related_guides: "control-flow-write-conditions-in-problem-terms"

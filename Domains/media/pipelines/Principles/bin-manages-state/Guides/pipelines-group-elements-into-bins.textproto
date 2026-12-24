@@ -1,0 +1,62 @@
+id: "pipelines-group-elements-into-bins"
+principle_id: "bin-manages-state"
+title: "Group elements that change state together into a bin."
+when: "A pipeline has several elements that always change state together. Pipeline state handling has become a list of set_state calls per element. Reusing a sub-pipeline in more than one place."
+when_not: "The scope of 'Bin Manages State' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Identify elements that always change state together and belong to one job."
+  condition: "always"
+  expected: "Observable result after completing 'Identify elements that always change state together and belong to one job'"
+}
+steps {
+  instruction: "Wrap them in a bin and treat the bin as a single element in the pipeline."
+  condition: "always"
+  expected: "Observable result after completing 'Wrap them in a bin and treat the bin as a single element in the pipeline'"
+}
+steps {
+  instruction: "Call set_state on the bin. Let it propagate to its children."
+  condition: "always"
+  expected: "Observable result after completing 'Call set_state on the bin. Let it propagate to its children'"
+}
+steps {
+  instruction: "Let the bin forward its children's bus messages instead of subscribing to each."
+  condition: "always"
+  expected: "Observable result after completing 'Let the bin forward its children's bus messages instead of subscribing to each'"
+}
+steps {
+  instruction: "Keep a flat pipeline when it has only two or three elements."
+  condition: "always"
+  expected: "Observable result after completing 'Keep a flat pipeline when it has only two or three elements'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Bin Manages State code artifact 1"
+  language: "python"
+  body: "class Element:\n    def __init__(self, name):\n        self.name, self.state = name, \"NULL\"\n\n    def set_state(self, state):\n        self.state = state\n        return f\"{self.name}:{state}\"\n\nclass Bin(Element):\n    def __init__(self, name, children):\n        super().__init__(name)\n        self.children = children\n\n    def set_state(self, state):\n        return [super().set_state(state)] + [c.set_state(state) for c in self.children]\n\nsource, decode, sink = Element(\"filesrc\"), Element(\"decodebin\"), Element(\"autovideosink\")\nplayback = Bin(\"playback-bin\", [source, decode, sink])\nprint(playback.set_state(\"PLAYING\"))  # one call drives every child"
+}
+pitfalls: "Calling set_state on each child separately → one is forgotten and the pipeline half-starts."
+pitfalls: "Subscribing to every element's bus → duplicated or missed messages."
+pitfalls: "Wrapping two elements in a bin → indirection with no shared state to manage."
+pitfalls: "Hiding a whole pipeline in one opaque custom element → it cannot be reused or debugged."
+verify {
+  method: "observation"
+  pass_condition: "The bin's set_state call changes every child's state in the log."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Bus messages appear once, forwarded through the bin."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Elements that always change together are inside one bin."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A two-element pipeline is left flat."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "gstreamer-bins"
+sources: "gstreamer-elements"

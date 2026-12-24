@@ -1,0 +1,37 @@
+id: "prompt-structure-checkable"
+principle_id: "checkable"
+title: "Write success criteria, build small tests for them, and change the prompt only."
+when: "When working on prompt structure and the rule 'Checkable' applies. Prompt success criteria are stated as checkable conditions before the prompt is tuned."
+when_not: "The scope of 'Checkable' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write success criteria, build small tests for them, and change the prompt only when the tests justify it."
+  condition: "always"
+  expected: "Observable result after completing 'Write success criteria, build small tests for them, and change the prompt only when the tests justify it'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a prompt may change without a test."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a prompt may change without a test'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Prompt engineering starts with clear success criteria and empirical tests."
+pitfalls: "Without them, edits are opinions."
+pitfalls: "Tuning without checkable success criteria is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that prompt success criteria are stated as checkable conditions before the prompt is tuned."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: tuning without checkable success criteria does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-prompt-eng-overview"
+sources: "anthropic-prompting-best-practices"
+sources: "lost-in-the-middle"
+sources: "openai-prompt-engineering"

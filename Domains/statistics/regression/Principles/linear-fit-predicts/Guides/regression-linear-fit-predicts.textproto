@@ -1,0 +1,35 @@
+id: "regression-linear-fit-predicts"
+principle_id: "linear-fit-predicts"
+title: "Fit the line, state its range, and predict inside that range only."
+when: "When working on regression and the rule 'Linear Fit Predicts' applies. Simple linear regression fits a straight line summarising the relationship for prediction."
+when_not: "The scope of 'Linear Fit Predicts' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Fit the line, state its range, and predict inside that range only."
+  condition: "always"
+  expected: "Observable result after completing 'Fit the line, state its range, and predict inside that range only'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a linear fit may be extrapolated a short distance past the observed range when the local relationship is checked."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a linear fit may be extrapolated a short distance past the observed range when the local relationship is checked'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The linear fit is a model of the relationship, useful exactly where its linearity describes the data it was fitted on."
+pitfalls: "Extrapolating far outside the data is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that simple linear regression fits a straight line summarising the relationship for prediction."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: extrapolating far outside the data does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-bivariate"
+sources: "ose-regression"
+sources: "sdw-stopping-rules"

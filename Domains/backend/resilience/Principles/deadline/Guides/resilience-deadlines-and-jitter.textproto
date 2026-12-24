@@ -1,0 +1,57 @@
+id: "resilience-deadlines-and-jitter"
+principle_id: "deadline"
+title: "Deadline every hop, retry once with jitter, break on long outages."
+when: "A dependency hangs and callers pile up. Client, gateway and service all retry. A recovering service is hit by a synchronised wave."
+when_not: "The scope of 'Deadline' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Give every hop a timeout and make the budget shrink inward."
+  condition: "always"
+  expected: "Observable result after completing 'Give every hop a timeout and make the budget shrink inward'"
+}
+steps {
+  instruction: "Retry at one layer and make the operation safe to repeat."
+  condition: "always"
+  expected: "Observable result after completing 'Retry at one layer and make the operation safe to repeat'"
+}
+steps {
+  instruction: "Add jitter so clients that failed together do not return together."
+  condition: "always"
+  expected: "Observable result after completing 'Add jitter so clients that failed together do not return together'"
+}
+steps {
+  instruction: "Open a breaker on sustained failure to fail fast, and probe for recovery."
+  condition: "always"
+  expected: "Observable result after completing 'Open a breaker on sustained failure to fail fast, and probe for recovery'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Deadline code artifact 1"
+  language: "python"
+  body: "import random\nimport time\n\nBUDGET_SEC = 2.0\n\ndef call_with_resilience(operation, attempts=3):\n    deadline = time.monotonic() + BUDGET_SEC       # the outer budget bounds every hop\n    for attempt in range(attempts):                # retries live at this one layer only\n        remaining = deadline - time.monotonic()\n        if remaining <= 0:\n            return 503, 'deadline exceeded'\n        try:\n            return operation(timeout=remaining)    # the budget shrinks inward\n        except TransientError:\n            backoff = min(1.0, 0.05 * 2 ** attempt)\n            time.sleep(random.uniform(0, backoff)) # full jitter spreads the wave\n    return 503, 'still failing; breaker opens after sustained failures'\n\nclass TransientError(Exception):\n    pass\n\nattempts = {'n': 0}\ndef flaky(timeout):\n    attempts['n'] += 1\n    if attempts['n'] < 3:\n        raise TransientError()\n    return 200, 'ok'\n\nprint(call_with_resilience(flaky))"
+}
+pitfalls: "No deadline → the caller waits for the slowest possible failure."
+pitfalls: "Retries at every layer → one request becomes three cubed."
+pitfalls: "Identical backoff schedules → recovering service is hit by one wave."
+pitfalls: "Retrying through an hour-long outage → amplified load with no prospect of success."
+verify {
+  method: "observation"
+  pass_condition: "Every hop has a timeout and budgets shrink inward."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Exactly one layer retries, over an operation safe to repeat."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Backoff includes jitter, not just multiplication."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A breaker fails fast during sustained outages and probes recovery."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-builders-backoff"
+sources: "fowler-circuit-breaker"

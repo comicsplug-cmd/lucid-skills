@@ -3,6 +3,21 @@ name: "Fragment Calculates Color"
 law: "The fragment shader calculates the final color of a pixel, where advanced effects occur."
 why: "The stage where all advanced effects occur works per fragment. Effects needing per-pixel data belong here, not in the vertex stage."
 how: "Put lighting, shading and effects in the fragment shader, per pixel."
-deliberate_break: "Flat or per-vertex colour may be computed in the vertex shader deliberately for a stylised look. Per-pixel effects placed in the vertex stage are the defect."
-practitioner_notes: "learnopengl-hello-triangle"
-practitioner_notes: "learnopengl-shaders"
+scope: "Situations in Shaders that involve fragment calculates color."
+break_allowed: true
+deliberate_break {
+  condition: "Flat or per-vertex colour may be computed in the vertex shader deliberately for a stylised look. Per-pixel effects placed in the vertex stage are the defect."
+  justification: "In the stated situation the trade-off for 'Fragment Calculates Color' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "learnopengl-hello-triangle"
+  relevance: "Source supports principle 'Fragment Calculates Color' (fragment-calculates-color) of Shaders: The fragment shader calculates the final color of a pixel, where advanced effects occur."
+}
+evidence {
+  source_id: "learnopengl-shaders"
+  relevance: "Source supports principle 'Fragment Calculates Color' (fragment-calculates-color) of Shaders: The fragment shader calculates the final color of a pixel, where advanced effects occur."
+}
+related_guides: "geometry-draw-triangles-from-a-vertex-buffer"
+related_guides: "geometry-organization-specified"
+related_guides: "geometry-primitives-drawn"

@@ -1,0 +1,62 @@
+id: "retrieval-practice-recall-then-check"
+principle_id: "recall-then-check"
+title: "Brain-dump everything first, then check the source."
+when: "Finishing a chapter or lecture and deciding what to do next. Building a self-test or flashcard session. Re-reading notes feels smooth but nothing sticks."
+when_not: "The scope of 'Recall Then Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put the materials away and write or sketch everything you can recall."
+  condition: "always"
+  expected: "Observable result after completing 'Put the materials away and write or sketch everything you can recall'"
+}
+steps {
+  instruction: "Attempt full recall before opening anything. No peeking at the answer."
+  condition: "always"
+  expected: "Observable result after completing 'Attempt full recall before opening anything. No peeking at the answer'"
+}
+steps {
+  instruction: "Open the source only to check accuracy and find missed points."
+  condition: "always"
+  expected: "Observable result after completing 'Open the source only to check accuracy and find missed points'"
+}
+steps {
+  instruction: "Mark what was missed and make it the first item of the next session."
+  condition: "always"
+  expected: "Observable result after completing 'Mark what was missed and make it the first item of the next session'"
+}
+steps {
+  instruction: "Devote part of every study period to recall, not only to input."
+  condition: "always"
+  expected: "Observable result after completing 'Devote part of every study period to recall, not only to input'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Recall Then Check code artifact 1"
+  language: "python"
+  body: "def brain_dump(questions: list[str], key: list[str]) -> tuple[str, str]:\n    \"\"\"Question sheet first, answer key on a separate page so recall happens unaided.\"\"\"\n    sheet = \"\\n\".join(f\"{i}. {q}\" for i, q in enumerate(questions, 1))\n    answers = \"\\n\".join(f\"{i}. {a}\" for i, a in enumerate(key, 1))\n    return (\n        f\"BRAIN DUMP (materials closed)\\n{sheet}\",\n        f\"CHECK YOUR RECALL\\n{answers}\",\n    )\n\nquestions = [\"What does the testing effect say?\", \"Why does spacing help?\"]\nkey = [\"Retrieval itself strengthens long-term memory.\", \"Forgetting forces effortful retrieval.\"]\ndump, check = brain_dump(questions, key)\nprint(dump)\nprint(\"--- fold here ---\")\nprint(check)"
+}
+pitfalls: "Re-reading instead of recalling → fluency feels like learning and is not."
+pitfalls: "Checking the answer mid-attempt → recognition replaces retrieval."
+pitfalls: "Skipping the accuracy check → wrong recall is rehearsed and strengthened."
+pitfalls: "Stopping at the first blank → the missed point is exactly what needs review next."
+verify {
+  method: "observation"
+  pass_condition: "The question sheet and the answer key are on separate pages or screens."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The recall attempt is written or sketched before the source is opened."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Missed points are listed and scheduled first in the next session."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Study time includes a recall block, not only reading or watching."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ls-six-strategies-posters"
+sources: "wikipedia-testing-effect"

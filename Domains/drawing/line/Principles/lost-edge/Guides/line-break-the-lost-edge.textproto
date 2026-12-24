@@ -1,0 +1,39 @@
+id: "line-break-the-lost-edge"
+principle_id: "lost-edge"
+title: "Break the line at a turning form"
+when: "A hard outline circles the whole form."
+when_not: "The scope of 'Lost Edge' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the edge in shadow"
+  condition: "always"
+  expected: "Observable result after completing 'Find the edge in shadow'"
+}
+steps {
+  instruction: "Break the line there"
+  condition: "always"
+  expected: "Observable result after completing 'Break the line there'"
+}
+steps {
+  instruction: "Let the value show the form"
+  condition: "always"
+  expected: "Observable result after completing 'Let the value show the form'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Lost Edge code artifact 1"
+  language: "rust"
+  body: "pub fn keep_edge(light: f32, threshold: f32) -> bool { light >= threshold }"
+}
+pitfalls: "The outline is hard on every edge"
+pitfalls: "The form looks cut out"
+verify {
+  method: "observation"
+  pass_condition: "Shadow edges are broken"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Light edges stay clear"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-drawing"

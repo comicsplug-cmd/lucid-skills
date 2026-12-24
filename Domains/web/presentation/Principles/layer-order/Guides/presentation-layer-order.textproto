@@ -1,0 +1,36 @@
+id: "presentation-layer-order"
+principle_id: "layer-order"
+title: "Declare the layer order up front and keep third-party CSS inside a layer."
+when: "When working on presentation and the rule 'Layer Order' applies. Layer order is decided before specificity."
+when_not: "The scope of 'Layer Order' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Declare the layer order up front and keep third-party CSS inside a layer."
+  condition: "always"
+  expected: "Observable result after completing 'Declare the layer order up front and keep third-party CSS inside a layer'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a single-stylesheet microsite may skip layers."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single-stylesheet microsite may skip layers'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An unlayered rule beats every layer regardless of how specific the layered selector is."
+pitfalls: "Is why one stray unlayered stylesheet makes a layering scheme unreliable."
+pitfalls: "Mixing unlayered rules into a layered scheme is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that layer order is decided before specificity."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: mixing unlayered rules into a layered scheme does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-container-queries"
+sources: "mdn-layer"
+sources: "mdn-supports"

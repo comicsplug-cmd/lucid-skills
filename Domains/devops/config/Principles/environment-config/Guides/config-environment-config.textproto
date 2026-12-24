@@ -1,0 +1,34 @@
+id: "config-environment-config"
+principle_id: "environment-config"
+title: "Validate all required config on startup and fail fast if any is missing."
+when: "When working on config and the rule 'Environment Config' applies. Runtime config must be validated at startup. Missing required values fail fast."
+when_not: "The scope of 'Environment Config' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Validate all required config on startup and fail fast if any is missing."
+  condition: "always"
+  expected: "Observable result after completing 'Validate all required config on startup and fail fast if any is missing'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: config read from environment at runtime must be validated."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: config read from environment at runtime must be validated'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An absent config value discovered mid-request is harder to debug than one caught at startup."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that runtime config must be validated at startup. Missing required values fail fast."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "12factor"
+sources: "k8s-docs"
+sources: "terraformweekly"

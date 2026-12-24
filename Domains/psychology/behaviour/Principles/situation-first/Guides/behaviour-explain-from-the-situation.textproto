@@ -1,0 +1,39 @@
+id: "behaviour-explain-from-the-situation"
+principle_id: "situation-first"
+title: "Explain behaviour from the situation before the trait"
+when: "A crowd failure is blamed on the character of each person."
+when_not: "The scope of 'Situation First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Describe the situation"
+  condition: "always"
+  expected: "Observable result after completing 'Describe the situation'"
+}
+steps {
+  instruction: "Check the behaviour under pressure"
+  condition: "always"
+  expected: "Observable result after completing 'Check the behaviour under pressure'"
+}
+steps {
+  instruction: "Add a trait after"
+  condition: "always"
+  expected: "Observable result after completing 'Add a trait after'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Situation First code artifact 1"
+  language: "rust"
+  body: "pub fn pressure(situation: &str) -> bool { !situation.is_empty() }"
+}
+pitfalls: "The trait is blamed with no context"
+pitfalls: "The situation is ignored"
+verify {
+  method: "observation"
+  pass_condition: "The situation is described"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Traits follow the situation"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-psychology"

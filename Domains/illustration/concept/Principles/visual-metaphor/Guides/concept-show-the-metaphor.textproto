@@ -1,0 +1,39 @@
+id: "concept-show-the-metaphor"
+principle_id: "visual-metaphor"
+title: "Show the idea with a visual metaphor"
+when: "The image writes the idea as a caption and adds no scene."
+when_not: "The scope of 'Visual Metaphor' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find an object for the idea"
+  condition: "always"
+  expected: "Observable result after completing 'Find an object for the idea'"
+}
+steps {
+  instruction: "Draw the scene"
+  condition: "always"
+  expected: "Observable result after completing 'Draw the scene'"
+}
+steps {
+  instruction: "Remove the label"
+  condition: "always"
+  expected: "Observable result after completing 'Remove the label'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Visual Metaphor code artifact 1"
+  language: "rust"
+  body: "pub fn has_metaphor(object: &str) -> bool { !object.is_empty() }"
+}
+pitfalls: "The image is a text label with no scene"
+pitfalls: "The metaphor needs a caption to read"
+verify {
+  method: "observation"
+  pass_condition: "The object carries the idea"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No label explains the image"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-illustration"

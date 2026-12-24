@@ -3,7 +3,25 @@ name: "Reserved Space"
 law: "Space reserved before the bytes arrive is what prevents layout shift."
 why: "The browser derives the aspect ratio from width and height attributes, so an image without them moves the page when it loads."
 how: "Set intrinsic dimensions on every image."
-deliberate_break: "An image held in a fixed CSS aspect-ratio box may omit the attributes. Images with no reserved space are the defect."
-standards: "mdn-img"
-standards: "webdev-lcp"
-standards: "webdev-responsive-images"
+scope: "Situations in Media that involve reserved space."
+break_allowed: true
+deliberate_break {
+  condition: "An image held in a fixed CSS aspect-ratio box may omit the attributes. Images with no reserved space are the defect."
+  justification: "In the stated situation the trade-off for 'Reserved Space' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-img"
+  relevance: "Source supports principle 'Reserved Space' (reserved-space) of Media: Space reserved before the bytes arrive is what prevents layout shift."
+}
+evidence {
+  source_id: "webdev-lcp"
+  relevance: "Source supports principle 'Reserved Space' (reserved-space) of Media: Space reserved before the bytes arrive is what prevents layout shift."
+}
+evidence {
+  source_id: "webdev-responsive-images"
+  relevance: "Source supports principle 'Reserved Space' (reserved-space) of Media: Space reserved before the bytes arrive is what prevents layout shift."
+}
+related_guides: "media-largest-element"
+related_guides: "media-sizes-attribute"
+related_guides: "media-sizing"

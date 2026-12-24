@@ -1,0 +1,32 @@
+id: "natural-language"
+title: "Natural Language"
+description: "Natural language craft: write clear sentences, name the actor, remove ambiguity, and structure documents for lookup. MANDATORY: consult before you write instructions, documentation, prompts, or user-facing text. Trigger immediately for: ambiguous sentence, passive voice, plain language, readability, instruction, wording, editing, documentation text. DO NOT trigger for: programming language rules (programming), API contracts (backend), visual design (ui)."
+theme: "writing"
+status: DOMAIN_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
+workflow: "Name the default answer. Name its opposite. Then move to the third answer that comes from a fact of this case. Break a law only on purpose, with a reason from this case. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+primary_medium: MEDIUM_PROCEDURE
+triggers: "ambiguous sentence"
+triggers: "passive voice"
+triggers: "plain language"
+triggers: "readability"
+triggers: "instruction"
+triggers: "wording"
+triggers: "editing"
+triggers: "documentation text"
+exclusions {
+  topic: "programming language rules"
+  redirect_domain: "programming"
+}
+exclusions {
+  topic: "API contracts"
+  redirect_domain: "backend"
+}
+exclusions {
+  topic: "visual design"
+  redirect_domain: "ui"
+}
+related_domains: "backend"
+related_domains: "programming"
+related_domains: "ui"
+schema_version: "6"

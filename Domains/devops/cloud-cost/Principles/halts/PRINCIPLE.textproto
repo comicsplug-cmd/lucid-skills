@@ -3,6 +3,21 @@ name: "Halts"
 law: "A budget that halts production is an outage with a finance label."
 why: "A hard stop converts a cost signal into customer impact."
 how: "Set budgets as alerts with an owner and review the top lines monthly."
-deliberate_break: "A budget that halts production is an outage with a finance label."
-practitioner_notes: "k8s-docs"
-practitioner_notes: "lastweekinaws"
+scope: "Situations in Cloud Cost that involve halts."
+break_allowed: true
+deliberate_break {
+  condition: "A budget that halts production is an outage with a finance label."
+  justification: "In the stated situation the trade-off for 'Halts' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "k8s-docs"
+  relevance: "Source supports principle 'Halts' (halts) of Cloud Cost: A budget that halts production is an outage with a finance label."
+}
+evidence {
+  source_id: "lastweekinaws"
+  relevance: "Source supports principle 'Halts' (halts) of Cloud Cost: A budget that halts production is an outage with a finance label."
+}
+related_guides: "cloud-cost-second-largest"
+related_guides: "cloud-cost-tag"
+related_guides: "cloud-cost-tag-total-reserved"

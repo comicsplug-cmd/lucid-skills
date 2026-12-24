@@ -1,0 +1,33 @@
+id: "document-structure-cut-to-the-budget"
+principle_id: "length-budget"
+title: "Cut the text to the length budget."
+when: "A text is longer than the agreed limit."
+when_not: "The scope of 'Length Budget' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set the limit in words or sentences."
+  condition: "always"
+  expected: "Observable result after completing 'Set the limit in words or sentences'"
+}
+steps {
+  instruction: "Remove the repeated text first."
+  condition: "always"
+  expected: "Observable result after completing 'Remove the repeated text first'"
+}
+steps {
+  instruction: "Keep each fact and each step."
+  condition: "always"
+  expected: "Observable result after completing 'Keep each fact and each step'"
+}
+pitfalls: "The editor cuts a step to meet the limit."
+pitfalls: "The same fact appears in three sections."
+verify {
+  method: "observation"
+  pass_condition: "The text meets the limit."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No step and no fact is missing."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-ste"

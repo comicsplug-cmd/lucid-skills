@@ -3,6 +3,21 @@ name: "Freshness in the Contract"
 law: "A contract states how fresh its data must be, and breaks when the data is older."
 why: "Freshness held in prose is forgotten. Freshness in the declaration becomes an alarm with an owner."
 how: "Put the freshness threshold in the declaration. Alert from the declaration, not from memory."
-deliberate_break: "A historical archive or a slowly changing source may carry a long freshness threshold in the declaration. Leaving freshness to prose is the defect."
-standards: "dbt-data-tests"
-standards: "dbt-sources"
+scope: "Situations in Data Contracts that involve freshness in the contract."
+break_allowed: true
+deliberate_break {
+  condition: "A historical archive or a slowly changing source may carry a long freshness threshold in the declaration. Leaving freshness to prose is the defect."
+  justification: "In the stated situation the trade-off for 'Freshness in the Contract' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "dbt-data-tests"
+  relevance: "Source supports principle 'Freshness in the Contract' (freshness-in-the-contract) of Data Contracts: A contract states how fresh its data must be, and breaks when the data is older."
+}
+evidence {
+  source_id: "dbt-sources"
+  relevance: "Source supports principle 'Freshness in the Contract' (freshness-in-the-contract) of Data Contracts: A contract states how fresh its data must be, and breaks when the data is older."
+}
+related_guides: "data-contracts-declare-and-assert-at-the-boundary"
+related_guides: "data-contracts-declared-schema"
+related_guides: "data-quality-in-pipelines-assert-every-run"

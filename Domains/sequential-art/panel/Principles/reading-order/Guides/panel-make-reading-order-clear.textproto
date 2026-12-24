@@ -1,0 +1,39 @@
+id: "panel-make-reading-order-clear"
+principle_id: "reading-order"
+title: "Make the reading order clear"
+when: "The reader jumps to the wrong panel."
+when_not: "The scope of 'Reading Order' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Place panels in reading order"
+  condition: "always"
+  expected: "Observable result after completing 'Place panels in reading order'"
+}
+steps {
+  instruction: "Make the entry panel clear"
+  condition: "always"
+  expected: "Observable result after completing 'Make the entry panel clear'"
+}
+steps {
+  instruction: "Check with text hidden"
+  condition: "always"
+  expected: "Observable result after completing 'Check with text hidden'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Reading Order code artifact 1"
+  language: "rust"
+  body: "pub fn order_ok(prev: u32, next: u32) -> bool { next > prev }"
+}
+pitfalls: "The eye jumps to the bottom right"
+pitfalls: "The story reads out of order"
+verify {
+  method: "observation"
+  pass_condition: "The reading order is clear"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The text-free page reads the same way"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-sequential-art"

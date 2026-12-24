@@ -1,0 +1,62 @@
+id: "shaders-vertex-transforms-fragment-colours"
+principle_id: "vertex-transforms"
+title: "Transform coordinates in the vertex shader and decide colour in the fragment shader."
+when: "Writing or debugging a GLSL shader pair. Lighting or colour looks flat or wrong on a mesh. An attribute does not reach the shader as expected."
+when_not: "The scope of 'Vertex Transforms' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Declare each vertex shader input as a named attribute matching the buffer layout."
+  condition: "always"
+  expected: "Observable result after completing 'Declare each vertex shader input as a named attribute matching the buffer layout'"
+}
+steps {
+  instruction: "Transform coordinates in the vertex shader and pass results as out varyings."
+  condition: "always"
+  expected: "Observable result after completing 'Transform coordinates in the vertex shader and pass results as out varyings'"
+}
+steps {
+  instruction: "Receive the varyings in the fragment shader and compute the final per-pixel colour there."
+  condition: "always"
+  expected: "Observable result after completing 'Receive the varyings in the fragment shader and compute the final per-pixel colour there'"
+}
+steps {
+  instruction: "Keep lighting, shading and texture effects in the fragment stage."
+  condition: "always"
+  expected: "Observable result after completing 'Keep lighting, shading and texture effects in the fragment stage'"
+}
+steps {
+  instruction: "Stay within the hardware's attribute limit by packing data into vec4 inputs."
+  condition: "always"
+  expected: "Observable result after completing 'Stay within the hardware's attribute limit by packing data into vec4 inputs'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Vertex Transforms code artifact 1"
+  language: "glsl"
+  body: "// vertex shader: runs once per vertex\n#version 330 core\nlayout (location = 0) in vec3 aPos;\nuniform mat4 model, view, projection;\nout vec3 vColor;\nvoid main() {\n    gl_Position = projection * view * model * vec4(aPos, 1.0);\n    vColor = aPos * 0.5 + 0.5;      // pass data to the fragment stage\n}\n\n// fragment shader: runs once per fragment (pixel candidate)\n#version 330 core\nin vec3 vColor;\nout vec4 FragColor;\nvoid main() {\n    FragColor = vec4(vColor, 1.0);  // per-pixel colour is decided here\n}"
+}
+pitfalls: "Lighting computed per vertex passed off as smooth → faceted highlights on low-poly meshes."
+pitfalls: "Attribute name or location mismatch → the input silently reads zero."
+pitfalls: "More attributes than the hardware allows → shader link failure on some GPUs."
+pitfalls: "Declaring a uniform that is never set → black output with no error."
+verify {
+  method: "observation"
+  pass_condition: "Each in attribute has a matching location and buffer layout entry."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The vertex shader sets gl_Position. The fragment shader sets its out colour."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Per-pixel effects live only in the fragment shader."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The shader links without attribute-limit warnings on the target hardware."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-hello-triangle"
+sources: "learnopengl-shaders"

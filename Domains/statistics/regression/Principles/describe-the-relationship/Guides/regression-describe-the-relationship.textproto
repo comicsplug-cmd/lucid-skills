@@ -1,0 +1,41 @@
+id: "regression-describe-the-relationship"
+principle_id: "describe-the-relationship"
+title: "Describe the bivariate relationship first."
+when: "When working on regression and the rule 'Describe the Relationship' applies. Bivariate data describe the relationship between two variables."
+when_not: "The scope of 'Describe the Relationship' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Describe the bivariate relationship first."
+  condition: "always"
+  expected: "Observable result after completing 'Describe the bivariate relationship first'"
+}
+steps {
+  instruction: "Fit lines to a relationship already understood."
+  condition: "always"
+  expected: "Observable result after completing 'Fit lines to a relationship already understood'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a regression may be read as predictive when the goal is forecasting and the fit is validated out of sample."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a regression may be read as predictive when the goal is forecasting and the fit is validated out of sample'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Regression begins as description of how two variables move together."
+pitfalls: "Prediction claims arrive only after that description is honest."
+pitfalls: "Presenting a prediction as a mechanism is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that bivariate data describe the relationship between two variables."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: presenting a prediction as a mechanism does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-bivariate"
+sources: "ose-regression"
+sources: "sdw-stopping-rules"

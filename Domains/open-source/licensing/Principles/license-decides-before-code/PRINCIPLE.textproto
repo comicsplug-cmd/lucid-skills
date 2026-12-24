@@ -3,7 +3,25 @@ name: "License Decides Before Code"
 law: "The license is chosen before the first public commit, because permissions attach to what is already published."
 why: "Code published without a license defaults to all-rights-reserved in law. Adding permissions later requires consent from every contributor already inside."
 how: "Pick the license at publication, for the users the project wants."
-deliberate_break: "A private repository may choose its license just before its first public push. Publishing publicly first and choosing later is the defect."
-standards: "gnu-gpl3"
-standards: "mit-license"
-practitioner_notes: "starting-a-project"
+scope: "Situations in Licensing that involve license decides before code."
+break_allowed: true
+deliberate_break {
+  condition: "A private repository may choose its license just before its first public push. Publishing publicly first and choosing later is the defect."
+  justification: "In the stated situation the trade-off for 'License Decides Before Code' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "gnu-gpl3"
+  relevance: "Source supports principle 'License Decides Before Code' (license-decides-before-code) of Licensing: The license is chosen before the first public commit, because permissions attach to what is already published."
+}
+evidence {
+  source_id: "mit-license"
+  relevance: "Source supports principle 'License Decides Before Code' (license-decides-before-code) of Licensing: The license is chosen before the first public commit, because permissions attach to what is already published."
+}
+evidence {
+  source_id: "starting-a-project"
+  relevance: "Source supports principle 'License Decides Before Code' (license-decides-before-code) of Licensing: The license is chosen before the first public commit, because permissions attach to what is already published."
+}
+related_guides: "contributing-guidelines-exist"
+related_guides: "contributing-reviewable-size"
+related_guides: "contributing-scan-before-you-patch"

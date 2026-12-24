@@ -3,5 +3,17 @@ name: "Indexable Page"
 law: "Let search crawlers read and index each page that should rank."
 why: "A page that a crawler cannot index cannot rank."
 how: "Check the robots rules and the meta robots tag. Confirm that the page is in the index."
-deliberate_break: "Block a page only when the page must stay out of search. State the reason."
-practitioner_notes: "seo-index"
+scope: "Situations in Crawl Index that involve indexable page."
+break_allowed: true
+deliberate_break {
+  condition: "Block a page only when the page must stay out of search. State the reason."
+  justification: "In the stated situation the trade-off for 'Indexable Page' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "seo-index"
+  relevance: "Source supports principle 'Indexable Page' (indexable-page) of Crawl Index: Let search crawlers read and index each page that should rank."
+}
+related_guides: "crawl-index-keep-the-sitemap-true"
+related_guides: "crawl-index-shorten-the-path"
+related_guides: "site-moves-set-the-canonical"

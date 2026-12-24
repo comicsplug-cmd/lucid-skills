@@ -3,8 +3,29 @@ name: "Latency Budget"
 law: "Each user-visible operation has a latency budget that guides model and caching choices."
 why: "Agentic systems trade latency and cost for task performance. Without a target, teams cannot tell whether a slower model is worth it."
 how: "Set a p95 target per operation, measure stages, and choose smaller models, caching, or streaming to stay inside it."
-deliberate_break: "Model choice may ignore latency. Shipping a path with no latency target is the defect."
-standards: "anthropic-pricing"
-standards: "anthropic-prompt-caching"
-standards: "openai-pricing"
-practitioner_notes: "anthropic-building-effective-agents"
+scope: "Situations in Cost Latency that involve latency budget."
+break_allowed: true
+deliberate_break {
+  condition: "Model choice may ignore latency. Shipping a path with no latency target is the defect."
+  justification: "In the stated situation the trade-off for 'Latency Budget' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-building-effective-agents"
+  relevance: "Source supports principle 'Latency Budget' (latency-budget) of Cost Latency: Each user-visible operation has a latency budget that guides model and caching choices."
+}
+evidence {
+  source_id: "anthropic-pricing"
+  relevance: "Source supports principle 'Latency Budget' (latency-budget) of Cost Latency: Each user-visible operation has a latency budget that guides model and caching choices."
+}
+evidence {
+  source_id: "anthropic-prompt-caching"
+  relevance: "Source supports principle 'Latency Budget' (latency-budget) of Cost Latency: Each user-visible operation has a latency budget that guides model and caching choices."
+}
+evidence {
+  source_id: "openai-pricing"
+  relevance: "Source supports principle 'Latency Budget' (latency-budget) of Cost Latency: Each user-visible operation has a latency budget that guides model and caching choices."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

@@ -1,0 +1,47 @@
+id: "cost-latency-failed-call-cost"
+principle_id: "failed-call-cost"
+title: "Cap attempts, use backoff."
+when: "When working on cost latency and the rule 'Failed-Call Cost' applies. Retries and failed calls are counted in cost and capped by a retry budget."
+when_not: "The scope of 'Failed-Call Cost' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Cap attempts."
+  condition: "always"
+  expected: "Observable result after completing 'Cap attempts'"
+}
+steps {
+  instruction: "Use backoff."
+  condition: "always"
+  expected: "Observable result after completing 'Use backoff'"
+}
+steps {
+  instruction: "Record cost and latency for failed and retried calls."
+  condition: "always"
+  expected: "Observable result after completing 'Record cost and latency for failed and retried calls'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: retries may spend without limit."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: retries may spend without limit'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Retried or tool-looping calls multiply spend."
+pitfalls: "Without counting failures, runaway retries appear as unexplained cost."
+pitfalls: "Not counting failed calls and retries in cost is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that retries and failed calls are counted in cost and capped by a retry budget."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: not counting failed calls and retries in cost does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-building-effective-agents"
+sources: "anthropic-pricing"
+sources: "anthropic-prompt-caching"
+sources: "openai-pricing"

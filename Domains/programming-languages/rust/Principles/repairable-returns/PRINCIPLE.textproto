@@ -3,6 +3,21 @@ name: "Repairable Returns"
 law: "Most errors are not serious enough to require the program to stop entirely."
 why: "A missing file is a reason to create it, not to stop. Stopping over repairable failures trades local repairs for total outages."
 how: "Return recoverable failures as Result values to the caller holding the repair."
-deliberate_break: "Abort the process only when the caller has no repair path and continuing would corrupt data (a failed migration in main). Exit non-zero with a message. Never abort on input errors."
-standards: "rust-enums"
-standards: "rust-result"
+scope: "Situations in Rust that involve repairable returns."
+break_allowed: true
+deliberate_break {
+  condition: "Abort the process only when the caller has no repair path and continuing would corrupt data (a failed migration in main). Exit non-zero with a message. Never abort on input errors."
+  justification: "In the stated situation the trade-off for 'Repairable Returns' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "rust-enums"
+  relevance: "Source supports principle 'Repairable Returns' (repairable-returns) of Rust: Most errors are not serious enough to require the program to stop entirely."
+}
+evidence {
+  source_id: "rust-result"
+  relevance: "Source supports principle 'Repairable Returns' (repairable-returns) of Rust: Most errors are not serious enough to require the program to stop entirely."
+}
+related_guides: "enums-and-matching-make-illegal-states-unrepresentable"
+related_guides: "rust-exhaustive-matching"
+related_guides: "rust-interpretable-failures"

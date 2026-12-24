@@ -1,0 +1,58 @@
+id: "colour-theory-perceptual-ramps"
+principle_id: "perceptual-ramp"
+title: "Step ramps perceptually and spend chroma on emphasis."
+when: "A colour ramp looks uneven despite even steps. Every element is saturated. A palette mixes unrelated hues."
+when_not: "The scope of 'Perceptual Ramp' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Step lightness in a perceptually uniform space such as Oklch, not in HSL."
+  condition: "always"
+  expected: "Observable result after completing 'Step lightness in a perceptually uniform space such as Oklch, not in HSL'"
+}
+steps {
+  instruction: "Build the palette from one hue relationship and document the convention for the audience."
+  condition: "always"
+  expected: "Observable result after completing 'Build the palette from one hue relationship and document the convention for the audience'"
+}
+steps {
+  instruction: "Reserve high chroma for the elements that must advance and grey the rest."
+  condition: "always"
+  expected: "Observable result after completing 'Reserve high chroma for the elements that must advance and grey the rest'"
+}
+steps {
+  instruction: "Verify every red-green distinction survives a colour-blindness check with a second channel."
+  condition: "always"
+  expected: "Observable result after completing 'Verify every red-green distinction survives a colour-blindness check with a second channel'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Perceptual Ramp code artifact 1"
+  language: "python"
+  body: "# Even lightness steps in Oklch: L is perceptual, so equal steps look equal.\ndef ramp(hue, chroma, steps=6):\n    start, end = 0.97, 0.35\n    return [f'oklch({start - i * (start - end) / (steps - 1):.3f} {chroma:.3f} {hue})'\n            for i in range(steps)]\n\nfor css in ramp(hue=250, chroma=0.12):\n    print(css)\n\n# Emphasis budget: one saturated accent, everything else greyed.\nACCENT = 'oklch(0.62 0.19 250)'\nMUTED = 'oklch(0.65 0.02 250)'\nprint('primary action:', ACCENT, '| secondary text:', MUTED)\n\n# A hue relationship, not favourites: analogous neighbours of 250.\nprint('analogous palette hues:', [230, 250, 270])"
+}
+pitfalls: "HSL lightness steps → some steps invisible, others huge, because the space is not perceptual."
+pitfalls: "Saturated everything → nothing advances and the accent budget is spent."
+pitfalls: "Unrelated hues per section → a palette with no relationship holding it together."
+pitfalls: "Red-green as the only signal → a distinction that vanishes for colour-blind readers."
+verify {
+  method: "observation"
+  pass_condition: "Ramp steps are computed in a perceptually uniform space."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The palette follows one documented hue relationship."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Only the elements that must advance carry high chroma."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every red-green distinction has a non-hue channel."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-oklch"
+sources: "webaim-colorblind"
+sources: "wikipedia-color-theory"

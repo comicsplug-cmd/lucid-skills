@@ -1,0 +1,39 @@
+id: "context-compare-like-with-like"
+principle_id: "compare-like"
+title: "Compare the work with works of the same kind"
+when: "A fresco is compared with an oil painting with no note."
+when_not: "The scope of 'Compare Like' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pick works of the same kind"
+  condition: "always"
+  expected: "Observable result after completing 'Pick works of the same kind'"
+}
+steps {
+  instruction: "Compare one element at a time"
+  condition: "always"
+  expected: "Observable result after completing 'Compare one element at a time'"
+}
+steps {
+  instruction: "State the basis"
+  condition: "always"
+  expected: "Observable result after completing 'State the basis'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Compare Like code artifact 1"
+  language: "rust"
+  body: "pub fn same_kind(a: &str, b: &str) -> bool { a == b }"
+}
+pitfalls: "The comparison mixes media"
+pitfalls: "The difference comes from the material"
+verify {
+  method: "observation"
+  pass_condition: "The compared works share a kind"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each comparison states its basis"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-history"

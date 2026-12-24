@@ -1,0 +1,36 @@
+id: "client-routing-route-change"
+principle_id: "route-change"
+title: "Move focus to the new heading and announce the title once."
+when: "When working on client routing and the rule 'Route Change' applies. A route change is a page load for assistive technology."
+when_not: "The scope of 'Route Change' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Move focus to the new heading and announce the title once."
+  condition: "always"
+  expected: "Observable result after completing 'Move focus to the new heading and announce the title once'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an in-place update with no navigation, such as sorting a table, need not move focus."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an in-place update with no navigation, such as sorting a table, need not move focus'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Without moving focus, a keyboard user stays at the old link and tabbing restarts from the wrong place."
+pitfalls: "Without an announcement, a screen reader sees a silent swap."
+pitfalls: "Swapping route content silently is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a route change is a page load for assistive technology."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: swapping route content silently does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-history"
+sources: "mdn-scrollrestoration"
+sources: "wcag-focus-order"

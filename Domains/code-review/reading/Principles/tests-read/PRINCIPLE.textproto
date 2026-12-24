@@ -3,6 +3,21 @@ name: "Tests Read"
 law: "Read the tests as part of the change."
 why: "Tests define expected behaviour. Skipping them means reviewing half the change."
 how: "Read test files with the same care as production files."
-deliberate_break: "Tests are part of the change. Read them like any other file."
-practitioner_notes: "google-review"
-practitioner_notes: "google-reviewer"
+scope: "Situations in Reading that involve tests read."
+break_allowed: true
+deliberate_break {
+  condition: "Tests are part of the change. Read them like any other file."
+  justification: "In the stated situation the trade-off for 'Tests Read' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "google-review"
+  relevance: "Source supports principle 'Tests Read' (tests-read) of Reading: Read the tests as part of the change."
+}
+evidence {
+  source_id: "google-reviewer"
+  relevance: "Source supports principle 'Tests Read' (tests-read) of Reading: Read the tests as part of the change."
+}
+related_guides: "author-attention-budget"
+related_guides: "author-diff-scope"
+related_guides: "author-self-review-first"

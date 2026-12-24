@@ -3,6 +3,21 @@ name: "Mechanical Changes"
 law: "Mechanical changes are still changes. Review them."
 why: "Renames, moves and formatting can hide logic changes."
 how: "Review mechanical changes with the same care as functional ones."
-deliberate_break: "Mechanical changes are still changes. Review them."
-practitioner_notes: "google-review"
-practitioner_notes: "google-reviewer"
+scope: "Situations in Scope that involve mechanical changes."
+break_allowed: true
+deliberate_break {
+  condition: "Mechanical changes are still changes. Review them."
+  justification: "In the stated situation the trade-off for 'Mechanical Changes' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "google-review"
+  relevance: "Source supports principle 'Mechanical Changes' (mechanical-changes) of Scope: Mechanical changes are still changes. Review them."
+}
+evidence {
+  source_id: "google-reviewer"
+  relevance: "Source supports principle 'Mechanical Changes' (mechanical-changes) of Scope: Mechanical changes are still changes. Review them."
+}
+related_guides: "author-attention-budget"
+related_guides: "author-diff-scope"
+related_guides: "author-self-review-first"

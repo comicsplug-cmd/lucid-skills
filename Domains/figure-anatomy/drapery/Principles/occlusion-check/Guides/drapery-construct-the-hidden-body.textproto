@@ -1,0 +1,39 @@
+id: "drapery-construct-the-hidden-body"
+principle_id: "occlusion-check"
+title: "Show the hidden body with a light construction"
+when: "The baggy trousers hide legs that do not connect to the hips."
+when_not: "The scope of 'Occlusion Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Construct the body under the cloth"
+  condition: "always"
+  expected: "Observable result after completing 'Construct the body under the cloth'"
+}
+steps {
+  instruction: "Draw the folds over it"
+  condition: "always"
+  expected: "Observable result after completing 'Draw the folds over it'"
+}
+steps {
+  instruction: "Erase the construction"
+  condition: "always"
+  expected: "Observable result after completing 'Erase the construction'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Occlusion Check code artifact 1"
+  language: "rust"
+  body: "pub fn hidden_ok(constructed: bool) -> bool { constructed }"
+}
+pitfalls: "The legs do not connect to the hips"
+pitfalls: "The folds point to no body part"
+verify {
+  method: "observation"
+  pass_condition: "The hidden body is constructed"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The folds follow the body under the cloth"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-figure-anatomy"

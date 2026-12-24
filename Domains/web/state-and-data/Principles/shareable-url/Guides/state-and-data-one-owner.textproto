@@ -1,0 +1,58 @@
+id: "state-and-data-one-owner"
+principle_id: "shareable-url"
+title: "One owner per value. URL state."
+when: "A server response is copied into a global store. A filtered view cannot be shared. A form draft and the server record disagree."
+when_not: "The scope of 'Shareable URL' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Read server data from the cache and refetch on invalidation instead of mirroring it."
+  condition: "always"
+  expected: "Observable result after completing 'Read server data from the cache and refetch on invalidation instead of mirroring it'"
+}
+steps {
+  instruction: "Put filters, pagination and selected tabs in the URL."
+  condition: "always"
+  expected: "Observable result after completing 'Put filters, pagination and selected tabs in the URL'"
+}
+steps {
+  instruction: "Assign each value one owner visible from where it is read and derive everything else."
+  condition: "always"
+  expected: "Observable result after completing 'Assign each value one owner visible from where it is read and derive everything else'"
+}
+steps {
+  instruction: "Name the fact each owner holds and define the moment one supersedes the other."
+  condition: "always"
+  expected: "Observable result after completing 'Name the fact each owner holds and define the moment one supersedes the other'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Shareable URL code artifact 1"
+  language: "javascript"
+  body: "// URL owns the shareable view; the server cache owns the confirmed record.\nconst url = new URL(location.href);\nconst filters = { region: url.searchParams.get('region') || 'all', page: Number(url.searchParams.get('page') || 1) };\n\nfunction setFilter(region) {\n  url.searchParams.set('region', region);\n  url.searchParams.set('page', '1');\n  history.pushState({}, '', url);            // refresh and share reproduce the view\n}\n\n// One owner per fact: total is derived, never stored twice.\nfunction Totals({ rows }) {\n  const total = rows.reduce((sum, row) => sum + row.amount, 0);\n  return <output>{total}</output>;\n}\n\n// Two owners, different facts: the draft is intent, the cache is the confirmed record.\nconst draft = { amount: 0 };                 // owned by the form until submit\nasync function submit() {\n  await saveDraft(draft);\n  await queryClient.invalidateQueries({ queryKey: ['reports'] });  // the cache supersedes the draft\n}"
+}
+pitfalls: "Server response mirrored into a store → a second truth no invalidation reaches."
+pitfalls: "Filter in component state → the view vanishes on reload and cannot be shared."
+pitfalls: "Same value in two stores → the stale copy wins in production."
+pitfalls: "Draft and record merged as duplication → the reconciliation feature is deleted."
+verify {
+  method: "observation"
+  pass_condition: "Server data is read from the cache and refetched, not mirrored."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Filters, pagination and tabs survive refresh and sharing through the URL."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each value has exactly one owner. Everything else is derived."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Draft versus record reconciliation has a named superseding moment."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-history"
+sources: "react-state-structure"
+sources: "tanstack-query"

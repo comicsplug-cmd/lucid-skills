@@ -3,5 +3,16 @@ name: "Immutable State"
 law: "Make each state object immutable."
 why: "A mutable state object changes without a signal to the UI."
 how: "Return a new state object for each change. Compare the old and the new object."
-deliberate_break: "Mutate only a local buffer before it becomes state. Do not share the buffer."
-practitioner_notes: "android-activity"
+scope: "Situations in State that involve immutable state."
+break_allowed: true
+deliberate_break {
+  condition: "Mutate only a local buffer before it becomes state. Do not share the buffer."
+  justification: "In the stated situation the trade-off for 'Immutable State' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "android-activity"
+  relevance: "Source supports principle 'Immutable State' (immutable-state) of State: Make each state object immutable."
+}
+related_guides: "activity-own-the-window"
+related_guides: "background-show-progress"

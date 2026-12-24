@@ -1,0 +1,39 @@
+id: "failure-handling-specific-handling"
+principle_id: "specific-handling"
+title: "Catch the specific exception."
+when: "When working on failure handling and the rule 'Specific Handling' applies. Handled exceptions name the exact failure they absorb."
+when_not: "The scope of 'Specific Handling' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Catch the specific exception."
+  condition: "always"
+  expected: "Observable result after completing 'Catch the specific exception'"
+}
+steps {
+  instruction: "Let unexpected failures propagate."
+  condition: "always"
+  expected: "Observable result after completing 'Let unexpected failures propagate'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a cleanup boundary may catch broad errors only to release resources and re-raise."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a cleanup boundary may catch broad errors only to release resources and re-raise'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A handler wide enough for every exception absorbs failures nobody intended to handle, and they vanish without a trace."
+pitfalls: "Silently absorbing every error is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that handled exceptions name the exact failure they absorb."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: silently absorbing every error does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "python-exceptions"
+sources: "rust-result"

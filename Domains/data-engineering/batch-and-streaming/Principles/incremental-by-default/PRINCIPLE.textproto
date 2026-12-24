@@ -3,7 +3,25 @@ name: "Incremental by Default"
 law: "A repeated load processes only what changed since the last successful run."
 why: "Reprocessing everything on every run makes cost grow with history. The change since yesterday is the only new work."
 how: "Make the incremental path the default load. Keep full refresh as the recovery path."
-deliberate_break: "A small lookup table may be fully refreshed every run when a full scan is cheaper than change tracking. Defaulting a large history to full refresh is the defect."
-standards: "beam-batch-streaming"
-practitioner_notes: "beam-programming-guide"
-practitioner_notes: "dbt-incremental"
+scope: "Situations in Batch And Streaming that involve incremental by default."
+break_allowed: true
+deliberate_break {
+  condition: "A small lookup table may be fully refreshed every run when a full scan is cheaper than change tracking. Defaulting a large history to full refresh is the defect."
+  justification: "In the stated situation the trade-off for 'Incremental by Default' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "beam-batch-streaming"
+  relevance: "Source supports principle 'Incremental by Default' (incremental-by-default) of Batch And Streaming: A repeated load processes only what changed since the last successful run."
+}
+evidence {
+  source_id: "beam-programming-guide"
+  relevance: "Source supports principle 'Incremental by Default' (incremental-by-default) of Batch And Streaming: A repeated load processes only what changed since the last successful run."
+}
+evidence {
+  source_id: "dbt-incremental"
+  relevance: "Source supports principle 'Incremental by Default' (incremental-by-default) of Batch And Streaming: A repeated load processes only what changed since the last successful run."
+}
+related_guides: "backfills-and-idempotency-bounded-backfill"
+related_guides: "backfills-and-idempotency-processed-window"
+related_guides: "backfills-and-idempotency-rerun-safe-load"

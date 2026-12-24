@@ -1,0 +1,33 @@
+id: "style-consistency-follow-the-project-guide"
+principle_id: "project-first"
+title: "Check the project guide first."
+when: "A general style guide conflicts with the project style guide."
+when_not: "The scope of 'Project First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the project style guide."
+  condition: "always"
+  expected: "Observable result after completing 'Find the project style guide'"
+}
+steps {
+  instruction: "Apply the project rule."
+  condition: "always"
+  expected: "Observable result after completing 'Apply the project rule'"
+}
+steps {
+  instruction: "Use the general guide for open questions."
+  condition: "always"
+  expected: "Observable result after completing 'Use the general guide for open questions'"
+}
+pitfalls: "A general guide overrides a project term."
+pitfalls: "Two terms describe the same object."
+verify {
+  method: "observation"
+  pass_condition: "The project term wins."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The general guide covers only open questions."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "google-style-guide-2"

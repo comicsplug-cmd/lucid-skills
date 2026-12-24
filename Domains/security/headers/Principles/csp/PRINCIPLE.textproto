@@ -3,7 +3,25 @@ name: "CSP"
 law: "Content Security Policy is a response-header allowlist for what the browser may load."
 why: "Without it, any injection can run any script. With a weak one, unsafe-inline reopens the same door."
 how: "Send CSP as a header with nonces or hashes and no unsafe-inline."
-deliberate_break: "A static, fully trusted page may start with a report-only policy. No policy, or one defeated by unsafe-inline, is the defect."
-standards: "mdn-cors-credentials"
-standards: "mdn-csp"
-practitioner_notes: "owasp-headers"
+scope: "Situations in Headers that involve csp."
+break_allowed: true
+deliberate_break {
+  condition: "A static, fully trusted page may start with a report-only policy. No policy, or one defeated by unsafe-inline, is the defect."
+  justification: "In the stated situation the trade-off for 'CSP' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-cors-credentials"
+  relevance: "Source supports principle 'CSP' (csp) of Headers: Content Security Policy is a response-header allowlist for what the browser may load."
+}
+evidence {
+  source_id: "mdn-csp"
+  relevance: "Source supports principle 'CSP' (csp) of Headers: Content Security Policy is a response-header allowlist for what the browser may load."
+}
+evidence {
+  source_id: "owasp-headers"
+  relevance: "Source supports principle 'CSP' (csp) of Headers: Content Security Policy is a response-header allowlist for what the browser may load."
+}
+related_guides: "headers-global-header"
+related_guides: "headers-policy-on-every-response"
+related_guides: "headers-preload"

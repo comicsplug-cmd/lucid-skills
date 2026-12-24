@@ -3,6 +3,21 @@ name: "Risk Order"
 law: "Review risky changes before safe ones."
 why: "Risky changes can cause outages. Safe changes cannot."
 how: "Prioritise security, data and money changes in your review queue."
-deliberate_break: "Review risky changes first. They matter most."
-practitioner_notes: "google-review"
-practitioner_notes: "google-reviewer"
+scope: "Situations in Reading that involve risk order."
+break_allowed: true
+deliberate_break {
+  condition: "Review risky changes first. They matter most."
+  justification: "In the stated situation the trade-off for 'Risk Order' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "google-review"
+  relevance: "Source supports principle 'Risk Order' (risk-order) of Reading: Review risky changes before safe ones."
+}
+evidence {
+  source_id: "google-reviewer"
+  relevance: "Source supports principle 'Risk Order' (risk-order) of Reading: Review risky changes before safe ones."
+}
+related_guides: "author-attention-budget"
+related_guides: "author-diff-scope"
+related_guides: "author-self-review-first"

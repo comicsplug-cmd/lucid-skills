@@ -1,0 +1,33 @@
+id: "site-moves-map-each-old-url"
+principle_id: "redirect-map"
+title: "Map each old URL to one new URL."
+when: "A site move leaves old URLs with no redirect."
+when_not: "The scope of 'Redirect Map' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List each old URL and new URL."
+  condition: "always"
+  expected: "Observable result after completing 'List each old URL and new URL'"
+}
+steps {
+  instruction: "Add one 301 redirect."
+  condition: "always"
+  expected: "Observable result after completing 'Add one 301 redirect'"
+}
+steps {
+  instruction: "Test each redirect."
+  condition: "always"
+  expected: "Observable result after completing 'Test each redirect'"
+}
+pitfalls: "Two old URLs point to one new URL with no plan."
+pitfalls: "An old URL returns 404."
+verify {
+  method: "observation"
+  pass_condition: "Each old URL has one redirect."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each redirect returns 301."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "seo-mobile"

@@ -3,6 +3,21 @@ name: "Attribute Limits"
 law: "The number of vertex attributes a shader can declare is capped by the hardware."
 why: "Every attribute consumes a hardware slot. A layout that exceeds the guaranteed minimum works on one GPU and fails on another."
 how: "Pack data into vectors and stay within the guaranteed minimum of 16 four-component attributes."
-deliberate_break: "A known target GPU may let more attributes when the deployment hardware is fixed and checked. Assuming more than the guaranteed minimum on unknown hardware is the defect."
-practitioner_notes: "learnopengl-hello-triangle"
-practitioner_notes: "learnopengl-shaders"
+scope: "Situations in Geometry that involve attribute limits."
+break_allowed: true
+deliberate_break {
+  condition: "A known target GPU may let more attributes when the deployment hardware is fixed and checked. Assuming more than the guaranteed minimum on unknown hardware is the defect."
+  justification: "In the stated situation the trade-off for 'Attribute Limits' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "learnopengl-hello-triangle"
+  relevance: "Source supports principle 'Attribute Limits' (attribute-limits) of Geometry: The number of vertex attributes a shader can declare is capped by the hardware."
+}
+evidence {
+  source_id: "learnopengl-shaders"
+  relevance: "Source supports principle 'Attribute Limits' (attribute-limits) of Geometry: The number of vertex attributes a shader can declare is capped by the hardware."
+}
+related_guides: "geometry-organization-specified"
+related_guides: "geometry-primitives-drawn"
+related_guides: "pipeline-clipping-discards"

@@ -3,7 +3,25 @@ name: "Tenant Key"
 law: "A cache key without the tenant serves one customer another's record."
 why: "Identical user ids across tenants collide and the cache cannot tell them apart."
 how: "Put the tenant in every cache key, queue payload and log line."
-deliberate_break: "A single-tenant deployment may omit the key. Shared keys without tenant is the defect."
-standards: "azure-multitenant-overview"
-standards: "azure-noisy-neighbor"
-standards: "azure-tenancy-models"
+scope: "Situations in Multi Tenancy that involve tenant key."
+break_allowed: true
+deliberate_break {
+  condition: "A single-tenant deployment may omit the key. Shared keys without tenant is the defect."
+  justification: "In the stated situation the trade-off for 'Tenant Key' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "azure-multitenant-overview"
+  relevance: "Source supports principle 'Tenant Key' (tenant-key) of Multi Tenancy: A cache key without the tenant serves one customer another's record."
+}
+evidence {
+  source_id: "azure-noisy-neighbor"
+  relevance: "Source supports principle 'Tenant Key' (tenant-key) of Multi Tenancy: A cache key without the tenant serves one customer another's record."
+}
+evidence {
+  source_id: "azure-tenancy-models"
+  relevance: "Source supports principle 'Tenant Key' (tenant-key) of Multi Tenancy: A cache key without the tenant serves one customer another's record."
+}
+related_guides: "multi-tenancy-filter-forgotten"
+related_guides: "multi-tenancy-isolation-cost"
+related_guides: "multi-tenancy-noisy-tenant"

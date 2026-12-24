@@ -1,0 +1,33 @@
+id: "plain-language-use-the-plain-word"
+principle_id: "plain-term"
+title: "Replace a rare word with the plain word."
+when: "A text uses a rare word or an indirect phrase."
+when_not: "The scope of 'Plain Term' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the rare word or the indirect phrase."
+  condition: "always"
+  expected: "Observable result after completing 'Find the rare word or the indirect phrase'"
+}
+steps {
+  instruction: "Write the plain word for the same meaning."
+  condition: "always"
+  expected: "Observable result after completing 'Write the plain word for the same meaning'"
+}
+steps {
+  instruction: "Check that the meaning does not change."
+  condition: "always"
+  expected: "Observable result after completing 'Check that the meaning does not change'"
+}
+pitfalls: "Use a euphemism for a simple action."
+pitfalls: "A rare word hides the meaning from a new reader."
+verify {
+  method: "observation"
+  pass_condition: "Each term has one plain meaning."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No euphemism replaces a simple word."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-plain-english"

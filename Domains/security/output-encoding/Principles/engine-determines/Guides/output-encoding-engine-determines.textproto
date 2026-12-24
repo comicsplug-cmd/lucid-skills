@@ -1,0 +1,35 @@
+id: "output-encoding-engine-determines"
+principle_id: "engine-determines"
+title: "Know which contexts the engine escapes and handle the rest explicitly."
+when: "When working on output encoding and the rule 'Engine Determines' applies. The rendering engine's rules determine the escaping, not the programmer's habits."
+when_not: "The scope of 'Engine Determines' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Know which contexts the engine escapes and handle the rest explicitly."
+  condition: "always"
+  expected: "Observable result after completing 'Know which contexts the engine escapes and handle the rest explicitly'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a templating engine with correct auto-escaping may be relied on."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a templating engine with correct auto-escaping may be relied on'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Auto-escaping templates cover some contexts and not others, so output that looks escaped can still be live in the uncovered one."
+pitfalls: "Escaping by habit without knowing the engine's rules is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the rendering engine's rules determine the escaping, not the programmer's habits."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: escaping by habit without knowing the engine's rules does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-trusted-types"
+sources: "owasp-dom-xss"
+sources: "owasp-xss-prevention"

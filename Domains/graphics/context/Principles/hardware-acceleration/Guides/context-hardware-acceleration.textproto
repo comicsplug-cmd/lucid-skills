@@ -1,0 +1,35 @@
+id: "context-hardware-acceleration"
+principle_id: "hardware-acceleration"
+title: "Create the hardware-backed context first and treat software rendering as a."
+when: "When working on context and the rule 'Hardware Acceleration' applies. Rendering targets the GPU by default. A software path is the fallback, never the plan."
+when_not: "The scope of 'Hardware Acceleration' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Create the hardware-backed context first and treat software rendering as a declared fallback for unsupported devices."
+  condition: "always"
+  expected: "Observable result after completing 'Create the hardware-backed context first and treat software rendering as a declared fallback for unsupported devices'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a headless test renderer or a device with no GPU may deliberately use software rendering when output is checked offline."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a headless test renderer or a device with no GPU may deliberately use software rendering when output is checked offline'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Real-time frame budgets assume hardware acceleration."
+pitfalls: "Choosing a software path silently spends the budget on the CPU."
+pitfalls: "Shipping the software path as the default is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that rendering targets the GPU by default. A software path is the fallback, never the plan."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: shipping the software path as the default does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-hello-window"
+sources: "mdn-webgl-api"

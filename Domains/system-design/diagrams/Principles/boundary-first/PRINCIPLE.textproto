@@ -3,6 +3,21 @@ name: "Boundary First"
 law: "A system diagram starts with the system's boundary and what lies outside it."
 why: "Starting at classes hides the decisions that actually fail: who calls in, what is called, and which data crosses which boundary."
 how: "Draw the system, its users and its external dependencies before any internals."
-deliberate_break: "A sketch of one function may start inside. System diagrams starting at classes are the defect."
-standards: "c4model"
-practitioner_notes: "fowler-continuous-integration"
+scope: "Situations in Diagrams that involve boundary first."
+break_allowed: true
+deliberate_break {
+  condition: "A sketch of one function may start inside. System diagrams starting at classes are the defect."
+  justification: "In the stated situation the trade-off for 'Boundary First' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "c4model"
+  relevance: "Source supports principle 'Boundary First' (boundary-first) of Diagrams: A system diagram starts with the system's boundary and what lies outside it."
+}
+evidence {
+  source_id: "fowler-continuous-integration"
+  relevance: "Source supports principle 'Boundary First' (boundary-first) of Diagrams: A system diagram starts with the system's boundary and what lies outside it."
+}
+related_guides: "diagrams-label-every-edge"
+related_guides: "diagrams-model-the-tool"
+related_guides: "diagrams-one-question-per-diagram"

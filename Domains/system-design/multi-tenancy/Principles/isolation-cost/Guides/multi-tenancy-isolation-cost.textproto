@@ -1,0 +1,35 @@
+id: "multi-tenancy-isolation-cost"
+principle_id: "isolation-cost"
+title: "Choose the model per data class and plan the path to the next one."
+when: "When working on multi tenancy and the rule 'Isolation Cost' applies. Isolation is bought with operational cost."
+when_not: "The scope of 'Isolation Cost' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Choose the model per data class and plan the path to the next one."
+  condition: "always"
+  expected: "Observable result after completing 'Choose the model per data class and plan the path to the next one'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a low-risk internal tool may share everything."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a low-risk internal tool may share everything'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Schema-per-tenant and database-per-tenant buy stronger boundaries at the price of multiplied migrations."
+pitfalls: "Isolation bought without measuring its cost is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that isolation is bought with operational cost."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: isolation bought without measuring its cost does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "azure-multitenant-overview"
+sources: "azure-noisy-neighbor"
+sources: "azure-tenancy-models"

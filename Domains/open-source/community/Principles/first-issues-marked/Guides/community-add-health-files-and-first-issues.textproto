@@ -1,0 +1,63 @@
+id: "community-add-health-files-and-first-issues"
+principle_id: "first-issues-marked"
+title: "Add health files and mark good first issues before newcomers arrive."
+when: "Opening a project to outside contributors. Newcomers ask how to help or where to start. A code-of-conduct report needs handling."
+when_not: "The scope of 'First Issues Marked' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add CONTRIBUTING and CODE_OF_CONDUCT files at the repository root before inviting contributors."
+  condition: "always"
+  expected: "Observable result after completing 'Add CONTRIBUTING and CODE_OF_CONDUCT files at the repository root before inviting contributors'"
+}
+steps {
+  instruction: "Label small, finishable issues as good first issue and keep the label list short."
+  condition: "always"
+  expected: "Observable result after completing 'Label small, finishable issues as good first issue and keep the label list short'"
+}
+steps {
+  instruction: "Enforce the code of conduct the same way for regulars and first-timers."
+  condition: "always"
+  expected: "Observable result after completing 'Enforce the code of conduct the same way for regulars and first-timers'"
+}
+steps {
+  instruction: "Protect the small core the project depends on and plan succession for it."
+  condition: "always"
+  expected: "Observable result after completing 'Protect the small core the project depends on and plan succession for it'"
+}
+steps {
+  instruction: "Point newcomers at the marked issues from the README."
+  condition: "always"
+  expected: "Observable result after completing 'Point newcomers at the marked issues from the README'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "First Issues Marked code artifact 1"
+  language: "bash"
+  body: "# Community health files live at the repository root (or .github/), where newcomers look first.\nmkdir -p .github\ncat > CONTRIBUTING.md <<'EOF'\n## How to contribute\n1. Open an issue before a large change.\n2. Run `make test` before opening a pull request.\n3. Keep each pull request reviewable in one sitting.\nEOF\ncat > CODE_OF_CONDUCT.md <<'EOF'\nThis code applies to everyone, regulars and first-timers alike.\nReport concerns to conduct@example.org.\nEOF\n# Mark the entry point explicitly:\ngh issue list --label \"good first issue\" --state open"
+}
+pitfalls: "No health files → every newcomer guesses whether rules exist and what they are."
+pitfalls: "An unmarked issue pile → first-timers cannot tell what is safe to touch."
+pitfalls: "Enforcing the code of conduct only on newcomers → a hierarchy, not a standard."
+pitfalls: "Spreading maintainer load evenly on paper → the sqrt who carry it burn out unnoticed."
+verify {
+  method: "observation"
+  pass_condition: "CONTRIBUTING and CODE_OF_CONDUCT exist at the repository root or. Github/."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "At least three open issues carry good first issue and are small enough for one sitting."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A conduct report against a regular is handled by the same process as one against a newcomer."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The people producing most of the output are named and have a succession plan."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "gh-health-files"
+sources: "gh-healthy-contributions"
+sources: "wikipedia-price-law"

@@ -1,0 +1,39 @@
+id: "colour-separate-light-and-shadow"
+principle_id: "temperature-contrast"
+title: "Separate light and shadow by temperature"
+when: "Light and shadow share one temperature and blend together."
+when_not: "The scope of 'Temperature Contrast' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the light temperature"
+  condition: "always"
+  expected: "Observable result after completing 'Name the light temperature'"
+}
+steps {
+  instruction: "Name the shadow temperature"
+  condition: "always"
+  expected: "Observable result after completing 'Name the shadow temperature'"
+}
+steps {
+  instruction: "Keep the two opposite"
+  condition: "always"
+  expected: "Observable result after completing 'Keep the two opposite'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Temperature Contrast code artifact 1"
+  language: "rust"
+  body: "pub fn warm(c: f32) -> bool { c > 0.0 }"
+}
+pitfalls: "Warm light sits on warm shadow"
+pitfalls: "The form loses its light"
+verify {
+  method: "observation"
+  pass_condition: "Light and shadow differ in temperature"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The form reads from a distance"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-painting"

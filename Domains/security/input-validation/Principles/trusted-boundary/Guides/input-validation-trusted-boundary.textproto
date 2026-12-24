@@ -1,0 +1,35 @@
+id: "input-validation-trusted-boundary"
+principle_id: "trusted-boundary"
+title: "Validate at the boundary where the value enters your control, whatever produced it."
+when: "When working on input validation and the rule 'Trusted Boundary' applies. Every value that crosses a trust boundary is untrusted until validated there."
+when_not: "The scope of 'Trusted Boundary' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Validate at the boundary where the value enters your control, whatever produced it."
+  condition: "always"
+  expected: "Observable result after completing 'Validate at the boundary where the value enters your control, whatever produced it'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: values produced entirely inside the trusted boundary need no revalidation."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: values produced entirely inside the trusted boundary need no revalidation'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Your form, a partner API and a database row all cross a boundary."
+pitfalls: "Trusting them by origin is second-order injection."
+pitfalls: "Trusting input because it came from your own UI is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that every value that crosses a trust boundary is untrusted until validated there."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: trusting input because it came from your own UI does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "owasp-input-validation"
+sources: "owasp-sqli"

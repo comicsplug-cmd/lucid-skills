@@ -3,7 +3,25 @@ name: "Timestamps Present Frames"
 law: "Frames are presented when their timestamps say, held for their durations."
 why: "A frame decoded early waits for its timestamp. A frame decoded late is dropped or repeated by the clock, not by the decoder's convenience."
 how: "Present by timestamp against a media clock. Let late frames drop rather than drift."
-deliberate_break: "A low-latency live view may drop late frames aggressively to stay at the live edge. Holding every late frame to preserve completeness is the defect there."
-standards: "mdn-videoframe"
-standards: "mdn-webcodecs"
-practitioner_notes: "wikipedia-nyquist-shannon"
+scope: "Situations in Timing that involve timestamps present frames."
+break_allowed: true
+deliberate_break {
+  condition: "A low-latency live view may drop late frames aggressively to stay at the live edge. Holding every late frame to preserve completeness is the defect there."
+  justification: "In the stated situation the trade-off for 'Timestamps Present Frames' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-videoframe"
+  relevance: "Source supports principle 'Timestamps Present Frames' (timestamps-present-frames) of Timing: Frames are presented when their timestamps say, held for their durations."
+}
+evidence {
+  source_id: "mdn-webcodecs"
+  relevance: "Source supports principle 'Timestamps Present Frames' (timestamps-present-frames) of Timing: Frames are presented when their timestamps say, held for their durations."
+}
+evidence {
+  source_id: "wikipedia-nyquist-shannon"
+  relevance: "Source supports principle 'Timestamps Present Frames' (timestamps-present-frames) of Timing: Frames are presented when their timestamps say, held for their durations."
+}
+related_guides: "codecs-chunks-to-frames"
+related_guides: "codecs-transcode-by-default"
+related_guides: "codecs-transcode-or-copy-per-stream"

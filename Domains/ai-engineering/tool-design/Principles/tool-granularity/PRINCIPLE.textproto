@@ -3,7 +3,25 @@ name: "Tool Granularity"
 law: "Related actions are consolidated and return only high-signal results within a token budget."
 why: "Tracking tool calls reveals workflows to consolidate, and returning only high-signal information keeps context efficient."
 how: "Group related actions, paginate or truncate large outputs with key fields, and review call logs for overlaps."
-deliberate_break: "Tools may return full payloads. Dumping low-signal output or splitting related actions is the defect."
-standards: "anthropic-tool-use"
-practitioner_notes: "anthropic-building-effective-agents"
-practitioner_notes: "anthropic-writing-tools"
+scope: "Situations in Tool Design that involve tool granularity."
+break_allowed: true
+deliberate_break {
+  condition: "Tools may return full payloads. Dumping low-signal output or splitting related actions is the defect."
+  justification: "In the stated situation the trade-off for 'Tool Granularity' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-building-effective-agents"
+  relevance: "Source supports principle 'Tool Granularity' (tool-granularity) of Tool Design: Related actions are consolidated and return only high-signal results within a token budget."
+}
+evidence {
+  source_id: "anthropic-tool-use"
+  relevance: "Source supports principle 'Tool Granularity' (tool-granularity) of Tool Design: Related actions are consolidated and return only high-signal results within a token budget."
+}
+evidence {
+  source_id: "anthropic-writing-tools"
+  relevance: "Source supports principle 'Tool Granularity' (tool-granularity) of Tool Design: Related actions are consolidated and return only high-signal results within a token budget."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

@@ -1,0 +1,58 @@
+id: "presentation-layers-containers"
+principle_id: "container-width"
+title: "Layers, containers and fallbacks."
+when: "A component must adapt to a sidebar and a wide column. Third-party CSS overrides the design system. A new CSS feature must not break older browsers."
+when_not: "The scope of 'Container Width' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Declare the layer order up front and put third-party CSS inside a layer."
+  condition: "always"
+  expected: "Observable result after completing 'Declare the layer order up front and put third-party CSS inside a layer'"
+}
+steps {
+  instruction: "Expose theme values as custom properties rather than rules others must override."
+  condition: "always"
+  expected: "Observable result after completing 'Expose theme values as custom properties rather than rules others must override'"
+}
+steps {
+  instruction: "Use container queries for any component appearing in more than one slot."
+  condition: "always"
+  expected: "Observable result after completing 'Use container queries for any component appearing in more than one slot'"
+}
+steps {
+  instruction: "Ship the usable fallback first and guard enhancements with @supports."
+  condition: "always"
+  expected: "Observable result after completing 'Ship the usable fallback first and guard enhancements with @supports'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Container Width code artifact 1"
+  language: "css"
+  body: "@layer reset, vendor, components, utilities;\n\n:root {\n  --card-bg: #fff;                 /* the theming channel a component cannot close */\n  --card-fg: #1c1c1e;\n}\n\n.card {\n  background: var(--card-bg);\n  color: var(--card-fg);\n  padding: 1rem;                   /* usable layout exists before the enhancement */\n}\n\n.card-container { container-type: inline-size; }\n\n@supports (container-type: inline-size) {\n  @container (min-width: 480px) {\n    .card { display: grid; grid-template-columns: 120px 1fr; }\n  }\n}\n\n@layer components {\n  .card-title { font-weight: 600; }   /* layer order decides before specificity */\n}"
+}
+pitfalls: "Media query for a reusable card → it knows the window, not the slot."
+pitfalls: "Unlayered third-party rule → it beats every layered selector regardless of specificity."
+pitfalls: "Theme values as ordinary rules → other origins must override them with specificity wars."
+pitfalls: "Enhancement without fallback → an older browser loses the usable layout."
+verify {
+  method: "observation"
+  pass_condition: "Layer order is declared once, up front, and vendor CSS is layered."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Theme values cross boundaries only as custom properties."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Reusable components respond to their container's width."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The base layout works with the enhancement's rules ignored."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-container-queries"
+sources: "mdn-layer"
+sources: "mdn-supports"

@@ -1,0 +1,37 @@
+id: "evaluation-invented-metric-guard"
+principle_id: "invented-metric-guard"
+title: "Define per-case pass conditions and report counts, precision, recall, and."
+when: "When working on evaluation and the rule 'Invented Metric Guard' applies. A metric is defined against explicit success criteria, never invented to look precise."
+when_not: "The scope of 'Invented Metric Guard' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Define per-case pass conditions and report counts, precision, recall, and confidence intervals rather than a vague score."
+  condition: "always"
+  expected: "Observable result after completing 'Define per-case pass conditions and report counts, precision, recall, and confidence intervals rather than a vague score'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a score may appear without definition."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a score may appear without definition'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Success criteria come first."
+pitfalls: "Raw agreement can mislead on imbalanced classes, and undefined scores hide failures."
+pitfalls: "Reporting an invented or misleading metric is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a metric is defined against explicit success criteria, never invented to look precise."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: reporting an invented or misleading metric does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-evals"
+sources: "hamel-husain-evals"
+sources: "llm-as-judge"
+sources: "ragas"

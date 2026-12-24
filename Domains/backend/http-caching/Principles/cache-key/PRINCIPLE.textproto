@@ -3,7 +3,25 @@ name: "Cache Key"
 law: "A cache key must contain every input the response depends on."
 why: "A header that changes the representation but not the key produces the wrong representation under the right URL."
 how: "Declare each such header in Vary and check the key against the real dependencies."
-deliberate_break: "A response that never varies by header needs no Vary. Varying content under an unchanged key is the defect."
-standards: "mdn-if-none-match"
-standards: "mdn-vary"
-standards: "rfc9111"
+scope: "Situations in Http Caching that involve cache key."
+break_allowed: true
+deliberate_break {
+  condition: "A response that never varies by header needs no Vary. Varying content under an unchanged key is the defect."
+  justification: "In the stated situation the trade-off for 'Cache Key' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-if-none-match"
+  relevance: "Source supports principle 'Cache Key' (cache-key) of Http Caching: A cache key must contain every input the response depends on."
+}
+evidence {
+  source_id: "mdn-vary"
+  relevance: "Source supports principle 'Cache Key' (cache-key) of Http Caching: A cache key must contain every input the response depends on."
+}
+evidence {
+  source_id: "rfc9111"
+  relevance: "Source supports principle 'Cache Key' (cache-key) of Http Caching: A cache key must contain every input the response depends on."
+}
+related_guides: "http-caching-keys-and-validators"
+related_guides: "http-caching-purge-race"
+related_guides: "http-caching-shared-cache"

@@ -1,0 +1,35 @@
+id: "pooling-sum-of-pools"
+principle_id: "sum-of-pools"
+title: "Divide the server's connection budget across all pools and keep a reserve for."
+when: "When working on pooling and the rule 'Sum of Pools' applies. The connection budget is the sum of every pool, not the size of one."
+when_not: "The scope of 'Sum of Pools' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Divide the server's connection budget across all pools and keep a reserve for administration."
+  condition: "always"
+  expected: "Observable result after completing 'Divide the server's connection budget across all pools and keep a reserve for administration'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: one pool per database may be sized alone."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: one pool per database may be sized alone'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Ten instances each allowed a hundred connections demand a thousand from a server capped at two hundred, so scale-out becomes an outage."
+pitfalls: "Per-instance pools whose sum exceeds max_connections are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the connection budget is the sum of every pool, not the size of one."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: per-instance pools whose sum exceeds max_connections does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-rds-proxy"
+sources: "pg-max-connections"
+sources: "pgbouncer-config"

@@ -1,0 +1,39 @@
+id: "style-limit-the-palette"
+principle_id: "limit-colours"
+title: "Limit the palette to colours that carry meaning"
+when: "Ten colours compete and the subject disappears."
+when_not: "The scope of 'Limit Colours' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pick the subject colour"
+  condition: "always"
+  expected: "Observable result after completing 'Pick the subject colour'"
+}
+steps {
+  instruction: "Pick the accent colour"
+  condition: "always"
+  expected: "Observable result after completing 'Pick the accent colour'"
+}
+steps {
+  instruction: "Remove colours with no role"
+  condition: "always"
+  expected: "Observable result after completing 'Remove colours with no role'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Limit Colours code artifact 1"
+  language: "rust"
+  body: "pub fn palette_size(n: usize) -> bool { n <= 5 }"
+}
+pitfalls: "Every object has a different colour"
+pitfalls: "The focal point has no contrast"
+verify {
+  method: "observation"
+  pass_condition: "Each colour has a role"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The accent stands out"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-illustration"

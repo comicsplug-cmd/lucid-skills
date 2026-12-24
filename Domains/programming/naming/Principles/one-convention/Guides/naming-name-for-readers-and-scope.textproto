@@ -1,0 +1,62 @@
+id: "naming-name-for-readers-and-scope"
+principle_id: "one-convention"
+title: "Name for the reader, sized to scope, with one codebase convention."
+when: "A name needs a comment to explain what it is. Naming a new function, variable or module. Reviewing names with inconsistent style or cryptic abbreviations."
+when_not: "The scope of 'One Convention' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the name for the reader's understanding, not the fewest letters."
+  condition: "always"
+  expected: "Observable result after completing 'Write the name for the reader's understanding, not the fewest letters'"
+}
+steps {
+  instruction: "Remove type words the declaration already states."
+  condition: "always"
+  expected: "Observable result after completing 'Remove type words the declaration already states'"
+}
+steps {
+  instruction: "Match the surrounding case and shape convention in one pass."
+  condition: "always"
+  expected: "Observable result after completing 'Match the surrounding case and shape convention in one pass'"
+}
+steps {
+  instruction: "Keep loop-local names short. Make module-level names explicit."
+  condition: "always"
+  expected: "Observable result after completing 'Keep loop-local names short. Make module-level names explicit'"
+}
+steps {
+  instruction: "Rename when a scope grows or readers multiply."
+  condition: "always"
+  expected: "Observable result after completing 'Rename when a scope grows or readers multiply'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "One Convention code artifact 1"
+  language: "python"
+  body: "# Scope-sized names: short inside the loop, explicit at module level.\nDEFAULT_RETRY_LIMIT = 3\n\ndef count_retries(attempts: list[int]) -> int:\n    total = 0\n    for n in attempts:\n        if n > DEFAULT_RETRY_LIMIT:\n            total += 1\n    return total\n\n# No type echo: 'retry_count' over 'retry_count_int'.\nprint(count_retries([1, 2, 5, 4]))"
+}
+pitfalls: "Cryptic names → every reader solves the same riddle again."
+pitfalls: "Type words in names → noise that goes stale when the type changes."
+pitfalls: "Mixed case conventions → readers re-derive rules at every name."
+pitfalls: "One-letter module-level names → read alone, far from any assignment."
+verify {
+  method: "observation"
+  pass_condition: "Each name is understood at its use without a comment."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No name repeats a type the declaration already states."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Naming case and form match surrounding code throughout the file."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Name length grows with the scope it lives in."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "google-pyguide-naming"
+sources: "pep8-function-names"

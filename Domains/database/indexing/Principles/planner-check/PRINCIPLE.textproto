@@ -3,7 +3,25 @@ name: "Planner Check"
 law: "Every shipped query has had its plan read at least once."
 why: "The planner, not the SQL text, decides the work, and a query that looks indexed can still scan."
 how: "Run EXPLAIN on each new query and read the plan against real data volume."
-deliberate_break: "An obviously indexed tiny lookup may skip EXPLAIN. Shipping a query whose plan was never read is the defect."
-standards: "pg-explain"
-standards: "pg-expression-indexes"
-standards: "pg-index-only"
+scope: "Situations in Indexing that involve planner check."
+break_allowed: true
+deliberate_break {
+  condition: "An obviously indexed tiny lookup may skip EXPLAIN. Shipping a query whose plan was never read is the defect."
+  justification: "In the stated situation the trade-off for 'Planner Check' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "pg-explain"
+  relevance: "Source supports principle 'Planner Check' (planner-check) of Indexing: Every shipped query has had its plan read at least once."
+}
+evidence {
+  source_id: "pg-expression-indexes"
+  relevance: "Source supports principle 'Planner Check' (planner-check) of Indexing: Every shipped query has had its plan read at least once."
+}
+evidence {
+  source_id: "pg-index-only"
+  relevance: "Source supports principle 'Planner Check' (planner-check) of Indexing: Every shipped query has had its plan read at least once."
+}
+related_guides: "full-text-search-scan-cost"
+related_guides: "indexing-covering-index"
+related_guides: "indexing-index-for-the-predicate"

@@ -1,0 +1,35 @@
+id: "rate-limiting-limited-unit"
+principle_id: "limited-unit"
+title: "Price the endpoint and key the limit on the tenant that consumes it."
+when: "When working on rate limiting and the rule 'Limited Unit' applies. A limit on the wrong unit controls a cost nobody is paying."
+when_not: "The scope of 'Limited Unit' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Price the endpoint and key the limit on the tenant that consumes it."
+  condition: "always"
+  expected: "Observable result after completing 'Price the endpoint and key the limit on the tenant that consumes it'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: endpoints with genuinely uniform cost may count requests."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: endpoints with genuinely uniform cost may count requests'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A request is not a unit of work: a search costs more than a lookup."
+pitfalls: "One flat request rate over cheap and costly work is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a limit on the wrong unit controls a cost nobody is paying."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: one flat request rate over cheap and costly work does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-retry-after"
+sources: "ratelimit-headers"
+sources: "rfc6585"

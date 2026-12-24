@@ -1,0 +1,46 @@
+id: "orchestration-structured-handoff"
+principle_id: "structured-handoff"
+title: "Define a schema for each handoff."
+when: "When working on orchestration and the rule 'Structured Handoff' applies. Every handoff between steps passes a structured, validated artifact."
+when_not: "The scope of 'Structured Handoff' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Define a schema for each handoff."
+  condition: "always"
+  expected: "Observable result after completing 'Define a schema for each handoff'"
+}
+steps {
+  instruction: "Validate it at the boundary."
+  condition: "always"
+  expected: "Observable result after completing 'Validate it at the boundary'"
+}
+steps {
+  instruction: "Include provenance with the payload."
+  condition: "always"
+  expected: "Observable result after completing 'Include provenance with the payload'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: steps may pass free-form prose."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: steps may pass free-form prose'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Workflows orchestrate code paths and agents direct themselves."
+pitfalls: "Free-form prose between steps loses state and hides schema drift."
+pitfalls: "Handing off unvalidated text between agents is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that every handoff between steps passes a structured, validated artifact."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: handing off unvalidated text between agents does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-building-effective-agents"
+sources: "langgraph"
+sources: "temporal-durable-execution"

@@ -1,0 +1,33 @@
+id: "arguments-flags-over-prompts"
+principle_id: "flags-over-prompts"
+title: "Add a flag or an argument for each value that a prompt asks for."
+when: "When working on arguments and the rule 'Flags Over Prompts' applies. A command must accept input by a flag or an argument."
+when_not: "The scope of 'Flags Over Prompts' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add a flag or an argument for each value that a prompt asks for."
+  condition: "always"
+  expected: "Observable result after completing 'Add a flag or an argument for each value that a prompt asks for'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an interactive wizard can prompt when stdin is a terminal."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an interactive wizard can prompt when stdin is a terminal'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A prompt as the only input path stops scripts and automation."
+pitfalls: "Flags serve the terminal and the pipeline."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a command must accept input by a flag or an argument."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "clig"

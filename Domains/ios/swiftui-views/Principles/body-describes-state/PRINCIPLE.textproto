@@ -3,7 +3,25 @@ name: "Body Describes State"
 law: "A SwiftUI view's body describes the interface for the current state."
 why: "Views updated imperatively drift from the state they display. A descriptive body re-renders from state and cannot go stale."
 how: "Change state and let the body redraw. Never poke views into agreement by hand."
-deliberate_break: "A heavy computation may be cached in the model the body reads. Performing it inline in body or mutating views by hand is the defect."
-standards: "apple-hig-accessibility"
-practitioner_notes: "hws-navigationview"
-practitioner_notes: "hws-state-observable"
+scope: "Situations in Swiftui Views that involve body describes state."
+break_allowed: true
+deliberate_break {
+  condition: "A heavy computation may be cached in the model the body reads. Performing it inline in body or mutating views by hand is the defect."
+  justification: "In the stated situation the trade-off for 'Body Describes State' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "apple-hig-accessibility"
+  relevance: "Source supports principle 'Body Describes State' (body-describes-state) of Swiftui Views: A SwiftUI view's body describes the interface for the current state."
+}
+evidence {
+  source_id: "hws-navigationview"
+  relevance: "Source supports principle 'Body Describes State' (body-describes-state) of Swiftui Views: A SwiftUI view's body describes the interface for the current state."
+}
+evidence {
+  source_id: "hws-state-observable"
+  relevance: "Source supports principle 'Body Describes State' (body-describes-state) of Swiftui Views: A SwiftUI view's body describes the interface for the current state."
+}
+related_guides: "navigation-container-owns-the-stack"
+related_guides: "navigation-declare-destinations-at-the-link"
+related_guides: "navigation-title-states-place"

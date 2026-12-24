@@ -1,0 +1,39 @@
+id: "vector-use-shapes-not-strokes"
+principle_id: "shape-not-stroke"
+title: "Use a filled shape for a closed form"
+when: "The outline gets thick when the icon scales."
+when_not: "The scope of 'Shape Not Stroke' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Draw the shape as a fill"
+  condition: "always"
+  expected: "Observable result after completing 'Draw the shape as a fill'"
+}
+steps {
+  instruction: "Add the outline as a shape"
+  condition: "always"
+  expected: "Observable result after completing 'Add the outline as a shape'"
+}
+steps {
+  instruction: "Check the scale"
+  condition: "always"
+  expected: "Observable result after completing 'Check the scale'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Shape Not Stroke code artifact 1"
+  language: "rust"
+  body: "pub fn closed_fill(path_closed: bool) -> bool { path_closed }"
+}
+pitfalls: "The icon outline grows at small size"
+pitfalls: "The stroke width changes with scale"
+verify {
+  method: "observation"
+  pass_condition: "Each closed form is a fill"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The outline scales with the shape"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-digital-art"

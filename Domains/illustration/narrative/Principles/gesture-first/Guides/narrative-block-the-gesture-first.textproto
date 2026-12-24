@@ -1,0 +1,39 @@
+id: "narrative-block-the-gesture-first"
+principle_id: "gesture-first"
+title: "Block the gesture before the anatomy"
+when: "A figure looks stiff although each part is correct."
+when_not: "The scope of 'Gesture First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Draw the gesture line"
+  condition: "always"
+  expected: "Observable result after completing 'Draw the gesture line'"
+}
+steps {
+  instruction: "Check the action"
+  condition: "always"
+  expected: "Observable result after completing 'Check the action'"
+}
+steps {
+  instruction: "Add anatomy after"
+  condition: "always"
+  expected: "Observable result after completing 'Add anatomy after'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Gesture First code artifact 1"
+  language: "rust"
+  body: "pub fn gesture_strength(curve: f32) -> bool { curve > 0.0 }"
+}
+pitfalls: "The pose looks stiff"
+pitfalls: "Each limb is correct and the action is lost"
+verify {
+  method: "observation"
+  pass_condition: "The gesture line shows the action"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Anatomy sits on the gesture"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-illustration"

@@ -3,7 +3,25 @@ name: "Borrow Before Clone"
 law: "Borrowing shares access without sharing ownership, and cloning shares neither cheaply."
 why: "Cloning to satisfy the checker pays memory and time for what a reference states for free. The clone forks the value's story."
 how: "Reach for a reference first. Clone only where a second owner is the design."
-deliberate_break: "Clone when a second owner is the design. The value must outlive the borrow, cross a thread, or sit beside its source. Name both owners. Cloning to appease the checker is the defect."
-standards: "rust-borrowing"
-standards: "rust-ownership"
-standards: "rust-variables"
+scope: "Situations in Rust that involve borrow before clone."
+break_allowed: true
+deliberate_break {
+  condition: "Clone when a second owner is the design. The value must outlive the borrow, cross a thread, or sit beside its source. Name both owners. Cloning to appease the checker is the defect."
+  justification: "In the stated situation the trade-off for 'Borrow Before Clone' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "rust-borrowing"
+  relevance: "Source supports principle 'Borrow Before Clone' (borrow-before-clone) of Rust: Borrowing shares access without sharing ownership, and cloning shares neither cheaply."
+}
+evidence {
+  source_id: "rust-ownership"
+  relevance: "Source supports principle 'Borrow Before Clone' (borrow-before-clone) of Rust: Borrowing shares access without sharing ownership, and cloning shares neither cheaply."
+}
+evidence {
+  source_id: "rust-variables"
+  relevance: "Source supports principle 'Borrow Before Clone' (borrow-before-clone) of Rust: Borrowing shares access without sharing ownership, and cloning shares neither cheaply."
+}
+related_guides: "borrowing-resolve-conflicting-borrows"
+related_guides: "concurrency-spawn-independent-work"
+related_guides: "lifetimes-annotate-only-what-inference-cannot"

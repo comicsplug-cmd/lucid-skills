@@ -3,7 +3,25 @@ name: "Remapping"
 law: "A theme is a remapping, not a second stylesheet."
 why: "When a component names a primitive it hard-codes one theme. When it names a meaning the theme is one block of values elsewhere."
 how: "Keep primitives and semantics in separate layers and let components consume only semantics."
-deliberate_break: "A third genuinely different product may fork styles. A second stylesheet for what is only a theme is the defect."
-standards: "carbon-themes"
-standards: "mdn-custom-props"
-practitioner_notes: "nng-dark-mode"
+scope: "Situations in Theming that involve remapping."
+break_allowed: true
+deliberate_break {
+  condition: "A third genuinely different product may fork styles. A second stylesheet for what is only a theme is the defect."
+  justification: "In the stated situation the trade-off for 'Remapping' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "carbon-themes"
+  relevance: "Source supports principle 'Remapping' (remapping) of Theming: A theme is a remapping, not a second stylesheet."
+}
+evidence {
+  source_id: "mdn-custom-props"
+  relevance: "Source supports principle 'Remapping' (remapping) of Theming: A theme is a remapping, not a second stylesheet."
+}
+evidence {
+  source_id: "nng-dark-mode"
+  relevance: "Source supports principle 'Remapping' (remapping) of Theming: A theme is a remapping, not a second stylesheet."
+}
+related_guides: "colour-elevation"
+related_guides: "theming-elevation"
+related_guides: "theming-persistence"

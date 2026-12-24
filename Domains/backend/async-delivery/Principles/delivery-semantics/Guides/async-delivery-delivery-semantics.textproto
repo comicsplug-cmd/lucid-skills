@@ -1,0 +1,37 @@
+id: "async-delivery-delivery-semantics"
+principle_id: "delivery-semantics"
+title: "Give every consumer a dedupe key and make the handler produce the same result on."
+when: "When working on async delivery and the rule 'Delivery Semantics' applies. Delivery is a promise about attempts, not about outcomes."
+when_not: "The scope of 'Delivery Semantics' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Give every consumer a dedupe key and make the handler produce the same result on replay."
+  condition: "always"
+  expected: "Observable result after completing 'Give every consumer a dedupe key and make the handler produce the same result on replay'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a naturally idempotent handler, such as a set-to-value write, may skip dedupe."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a naturally idempotent handler, such as a set-to-value write, may skip dedupe'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "At-least-once guarantees the message arrives, not that it arrives once."
+pitfalls: "The network cannot distinguish a lost acknowledgement from a lost message."
+pitfalls: "Assuming exactly-once from the broker is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that delivery is a promise about attempts, not about outcomes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: assuming exactly-once from the broker does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-sqs-dedupe"
+sources: "aws-sqs-delivery"
+sources: "aws-sqs-dlq"
+sources: "outbox-pattern"

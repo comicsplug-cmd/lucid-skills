@@ -3,6 +3,21 @@ name: "Harm Taxonomy"
 law: "Harm categories and forbidden actions are declared before guardrails are configured."
 why: "Input, output, retrieval, and tool checks need a shared policy. Declaring what each agent may do comes before choosing rules or models."
 how: "Write the harm taxonomy and allowed actions, map each category to a control, and test the policy with red-team cases."
-deliberate_break: "Guardrails may be added ad hoc. Configuring checks without declared harm categories is the defect."
-standards: "nemo-guardrails"
-standards: "owasp-prompt-injection"
+scope: "Situations in Guardrails that involve harm taxonomy."
+break_allowed: true
+deliberate_break {
+  condition: "Guardrails may be added ad hoc. Configuring checks without declared harm categories is the defect."
+  justification: "In the stated situation the trade-off for 'Harm Taxonomy' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "nemo-guardrails"
+  relevance: "Source supports principle 'Harm Taxonomy' (harm-taxonomy) of Guardrails: Harm categories and forbidden actions are declared before guardrails are configured."
+}
+evidence {
+  source_id: "owasp-prompt-injection"
+  relevance: "Source supports principle 'Harm Taxonomy' (harm-taxonomy) of Guardrails: Harm categories and forbidden actions are declared before guardrails are configured."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

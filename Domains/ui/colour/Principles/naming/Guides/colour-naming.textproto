@@ -1,0 +1,37 @@
+id: "colour-naming"
+principle_id: "naming"
+title: "Name by role, and let the value move underneath without touching a consumer."
+when: "When working on colour and the rule 'Naming' applies. A name outlives the value it names."
+when_not: "The scope of 'Naming' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name by role, and let the value move underneath without touching a consumer."
+  condition: "always"
+  expected: "Observable result after completing 'Name by role, and let the value move underneath without touching a consumer'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a one-off prototype may hard-code a value."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a one-off prototype may hard-code a value'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A token bound to appearance (--blue-500) breaks the moment the brand shifts."
+pitfalls: "A token bound to job (--danger) survives the shift."
+pitfalls: "A name that lies about the value it holds, or values with no names, is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a name outlives the value it names."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a name that lies about the value it holds, or values with no names, does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "design-tokens-format"
+sources: "uswds-color"
+sources: "wcag-contrast-minimum"
+sources: "wcag-use-of-color"

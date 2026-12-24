@@ -1,0 +1,35 @@
+id: "rendering-strategy-strategy-choice"
+principle_id: "strategy-choice"
+title: "Write down the two facts and let them choose the strategy."
+when: "When working on rendering strategy and the rule 'Strategy Choice' applies. A strategy follows from freshness and shareability, not from habit."
+when_not: "The scope of 'Strategy Choice' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write down the two facts and let them choose the strategy."
+  condition: "always"
+  expected: "Observable result after completing 'Write down the two facts and let them choose the strategy'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: two routes with identical freshness and shareability may share a strategy."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: two routes with identical freshness and shareability may share a strategy'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Whether the HTML differs per reader and whether it must be current at request time determine the option."
+pitfalls: "A template inherited from another route answers neither question."
+pitfalls: "Inheriting one by habit is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a strategy follows from freshness and shareability, not from habit."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: inheriting one by habit does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-cachecontrol"
+sources: "webdev-rendering"

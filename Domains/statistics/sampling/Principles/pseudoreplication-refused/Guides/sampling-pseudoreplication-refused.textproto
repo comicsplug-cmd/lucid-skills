@@ -1,0 +1,39 @@
+id: "sampling-pseudoreplication-refused"
+principle_id: "pseudoreplication-refused"
+title: "Name the independent unit in every design."
+when: "When working on sampling and the rule 'Pseudoreplication Refused' applies. Repeatedly testing the same units while claiming a large sample is pseudoreplication."
+when_not: "The scope of 'Pseudoreplication Refused' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the independent unit in every design."
+  condition: "always"
+  expected: "Observable result after completing 'Name the independent unit in every design'"
+}
+steps {
+  instruction: "A claim of size beyond it is pseudoreplication."
+  condition: "always"
+  expected: "Observable result after completing 'A claim of size beyond it is pseudoreplication'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: subsample measurements are valid replicates when the treatment is randomised at the subsample level."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: subsample measurements are valid replicates when the treatment is randomised at the subsample level'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A claimed large sample built on repeated measures manufactures significance and power the data never contained."
+pitfalls: "Using them as replicates of a unit-level treatment is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that repeatedly testing the same units while claiming a large sample is pseudoreplication."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: using them as replicates of a unit-level treatment does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-sampling-distributions"
+sources: "sdw-pseudoreplication"

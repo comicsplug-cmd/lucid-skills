@@ -3,6 +3,21 @@ name: "Snapshot Cost"
 law: "Snapshot tests couple to output structure. They break on innocent changes."
 why: "A snapshot test that breaks on every innocent change trains the team to ignore it."
 how: "Prefer explicit assertions over snapshots where possible."
-deliberate_break: "Snapshot tests couple to output structure. They break on innocent changes."
-practitioner_notes: "fowler-testpyramid"
-practitioner_notes: "google-review"
+scope: "Situations in Test Review that involve snapshot cost."
+break_allowed: true
+deliberate_break {
+  condition: "Snapshot tests couple to output structure. They break on innocent changes."
+  justification: "In the stated situation the trade-off for 'Snapshot Cost' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-testpyramid"
+  relevance: "Source supports principle 'Snapshot Cost' (snapshot-cost) of Test Review: Snapshot tests couple to output structure. They break on innocent changes."
+}
+evidence {
+  source_id: "google-review"
+  relevance: "Source supports principle 'Snapshot Cost' (snapshot-cost) of Test Review: Snapshot tests couple to output structure. They break on innocent changes."
+}
+related_guides: "author-attention-budget"
+related_guides: "author-diff-scope"
+related_guides: "author-self-review-first"

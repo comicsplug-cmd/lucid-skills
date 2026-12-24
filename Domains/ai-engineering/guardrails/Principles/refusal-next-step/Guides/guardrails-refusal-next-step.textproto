@@ -1,0 +1,35 @@
+id: "guardrails-refusal-next-step"
+principle_id: "refusal-next-step"
+title: "State what cannot be done, offer a safe alternative or support path, and avoid."
+when: "When working on guardrails and the rule 'Refusal Next Step' applies. A refusal explains the limit and offers a safe next step without leaking policy internals."
+when_not: "The scope of 'Refusal Next Step' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "State what cannot be done, offer a safe alternative or support path, and avoid exposing internal rules."
+  condition: "always"
+  expected: "Observable result after completing 'State what cannot be done, offer a safe alternative or support path, and avoid exposing internal rules'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a refusal may only say no."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a refusal may only say no'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A bare refusal leaves users stuck and invites retries."
+pitfalls: "A clear reason and alternative respects the safety boundary while keeping the product useful."
+pitfalls: "Leaving the user with no reason or next step is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a refusal explains the limit and offers a safe next step without leaking policy internals."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: leaving the user with no reason or next step does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nemo-guardrails"
+sources: "owasp-prompt-injection"

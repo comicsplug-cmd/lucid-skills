@@ -1,0 +1,35 @@
+id: "unit-tests-assumes"
+principle_id: "assumes"
+title: "Keep the sequence in one test when the order is the behaviour."
+when: "When working on unit tests and the rule 'Assumes' applies. One assertion per test assumes the requirement is one fact."
+when_not: "The scope of 'Assumes' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Keep the sequence in one test when the order is the behaviour."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the sequence in one test when the order is the behaviour'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: multiple assertions may hide the failing step."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: multiple assertions may hide the failing step'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A stateful component's requirement is an order."
+pitfalls: "Create, then close, then read."
+pitfalls: "And splitting removes the only thing that could fail."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that one assertion per test assumes the requirement is one fact."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-boundary-value"
+sources: "wikipedia-equivalence-partitioning"

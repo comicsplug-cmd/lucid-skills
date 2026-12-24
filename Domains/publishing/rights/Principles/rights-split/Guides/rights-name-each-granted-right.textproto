@@ -1,0 +1,39 @@
+id: "rights-name-each-granted-right"
+principle_id: "rights-split"
+title: "Name each right and the term of the grant"
+when: "The publisher holds film and translation rights for no extra fee."
+when_not: "The scope of 'Rights Split' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Read the grant clause"
+  condition: "always"
+  expected: "Observable result after completing 'Read the grant clause'"
+}
+steps {
+  instruction: "List each right and term"
+  condition: "always"
+  expected: "Observable result after completing 'List each right and term'"
+}
+steps {
+  instruction: "Negotiate limits before signing"
+  condition: "always"
+  expected: "Observable result after completing 'Negotiate limits before signing'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Rights Split code artifact 1"
+  language: "rust"
+  body: "pub fn named(right: &str, term: &str) -> bool { !right.is_empty() && !term.is_empty() }"
+}
+pitfalls: "The author cannot sell translation rights"
+pitfalls: "The contract takes all media forever"
+verify {
+  method: "observation"
+  pass_condition: "Each granted right is named"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each grant has a term"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-publishing"

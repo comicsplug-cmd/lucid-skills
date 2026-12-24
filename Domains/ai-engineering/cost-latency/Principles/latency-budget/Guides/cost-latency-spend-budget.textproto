@@ -1,0 +1,64 @@
+id: "cost-latency-spend-budget"
+principle_id: "latency-budget"
+title: "Meter spend and latency."
+when: "An LLM feature has a cost or latency target. Monthly model spend rises unexpectedly. Users report slow responses."
+when_not: "The scope of 'Latency Budget' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Compute per-request cost from current input, cached-input, and output rates."
+  condition: "always"
+  expected: "Observable result after completing 'Compute per-request cost from current input, cached-input, and output rates'"
+}
+steps {
+  instruction: "Log token counts and cost by feature, model, and prompt version."
+  condition: "always"
+  expected: "Observable result after completing 'Log token counts and cost by feature, model, and prompt version'"
+}
+steps {
+  instruction: "Cache stable prefixes when repeated reuse pays back the write premium."
+  condition: "always"
+  expected: "Observable result after completing 'Cache stable prefixes when repeated reuse pays back the write premium'"
+}
+steps {
+  instruction: "Count failed and retried calls in spend and cap attempts with backoff."
+  condition: "always"
+  expected: "Observable result after completing 'Count failed and retried calls in spend and cap attempts with backoff'"
+}
+steps {
+  instruction: "Set a p95 latency budget and choose models, caching, or streaming to meet it."
+  condition: "always"
+  expected: "Observable result after completing 'Set a p95 latency budget and choose models, caching, or streaming to meet it'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Latency Budget code artifact 1"
+  language: "python"
+  body: "PRICES = {\n    \"small\": {\"in\": 0.80, \"out\": 4.00, \"cached_in\": 0.08},\n    \"large\": {\"in\": 3.00, \"out\": 15.00, \"cached_in\": 0.30},\n}\n\ndef cost(model, inp, out, cached=0):\n    p = PRICES[model]\n    fresh = inp - cached\n    total = fresh * p[\"in\"] + cached * p[\"cached_in\"] + out * p[\"out\"]\n    return round(total / 1_000_000, 6)\n\ndef retry_spend(model, inp, out, attempts):\n    calls = [cost(model, inp, out) for _ in range(attempts)]\n    return round(sum(calls), 6), len(calls)\n\nprint(\"cached saving:\", round(cost(\"small\", 10000, 500) - cost(\"small\", 10000, 500, 8000), 4))\nprint(\"retry spend:\", retry_spend(\"small\", 10000, 500, attempts=2))\nTARGET_MS = 800\nprint(\"latency ok (cached):\", 1200 * 0.35 <= TARGET_MS)\nprint(\"latency ok (cold):\", 1200 <= TARGET_MS)"
+}
+pitfalls: "Ignoring cached-input or output rates hides where spend actually goes."
+pitfalls: "Retry loops without caps multiply cost and latency silently."
+pitfalls: "Caching a prefix that changes every call pays a write premium for no hits."
+pitfalls: "Choosing the largest model without a latency target makes chat feel broken."
+verify {
+  method: "observation"
+  pass_condition: "Every request logs token counts, cost, and model from a price table."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Retries are capped, backed off, and included in cost reports."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Cache hit rate and savings are measured for repeated prefixes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each user-facing operation has a measured p95 against its budget."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-building-effective-agents"
+sources: "anthropic-pricing"
+sources: "anthropic-prompt-caching"
+sources: "openai-pricing"

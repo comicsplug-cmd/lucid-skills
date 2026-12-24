@@ -1,0 +1,33 @@
+id: "sessions-idle-only"
+principle_id: "idle-only"
+title: "Expire on both idle and absolute clocks."
+when: "When working on sessions and the rule 'Idle-only' applies. An idle-only session lives forever in a background tab."
+when_not: "The scope of 'Idle-only' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Expire on both idle and absolute clocks."
+  condition: "always"
+  expected: "Observable result after completing 'Expire on both idle and absolute clocks'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a display-only public page needs no timeout."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a display-only public page needs no timeout'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Activity keeps resetting a clock that was meant to bound exposure."
+pitfalls: "A session that never expires absolutely is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an idle-only session lives forever in a background tab."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a session that never expires absolutely does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "owasp-session-management"

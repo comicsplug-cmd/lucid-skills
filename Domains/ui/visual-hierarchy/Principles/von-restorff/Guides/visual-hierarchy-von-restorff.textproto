@@ -1,0 +1,35 @@
+id: "visual-hierarchy-von-restorff"
+principle_id: "von-restorff"
+title: "Establish the norm first, then break it exactly once."
+when: "When working on visual hierarchy and the rule 'Von Restorff' applies. The item that differs from its neighbours is the one remembered."
+when_not: "The scope of 'Von Restorff' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Establish the norm first, then break it exactly once."
+  condition: "always"
+  expected: "Observable result after completing 'Establish the norm first, then break it exactly once'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a repeated pattern the user must scan may stay uniform."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a repeated pattern the user must scan may stay uniform'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An item that differs from its neighbours stands out and is remembered, but only while it is the only difference."
+pitfalls: "Several 'unique' accents competing at once are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the item that differs from its neighbours is the one remembered."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: several 'unique' accents competing at once does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-flat-design"
+sources: "nng-visual-hierarchy"
+sources: "wikipedia-von-restorff"

@@ -1,0 +1,62 @@
+id: "concrete-examples-open-with-a-worked-case"
+principle_id: "collect-many-examples"
+title: "Open a new concept with a concrete worked example."
+when: "Introducing a new concept or formula to a learner. An explanation feels abstract or the learner cannot start a problem. Designing a worked example or study sheet."
+when_not: "The scope of 'Collect Many Examples' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pick a case where the concept's defining features stand out and name those features."
+  condition: "always"
+  expected: "Observable result after completing 'Pick a case where the concept's defining features stand out and name those features'"
+}
+steps {
+  instruction: "Show the full worked solution, every step, before stating the general rule."
+  condition: "always"
+  expected: "Observable result after completing 'Show the full worked solution, every step, before stating the general rule'"
+}
+steps {
+  instruction: "Give a faded case next. The same structure with one step left blank."
+  condition: "always"
+  expected: "Observable result after completing 'Give a faded case next. The same structure with one step left blank'"
+}
+steps {
+  instruction: "Finish with an independent problem with no hints. Collect a second example for each variant."
+  condition: "always"
+  expected: "Observable result after completing 'Finish with an independent problem with no hints. Collect a second example for each variant'"
+}
+steps {
+  instruction: "State the general rule only after the worked case has been studied."
+  condition: "always"
+  expected: "Observable result after completing 'State the general rule only after the worked case has been studied'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Collect Many Examples code artifact 1"
+  language: "python"
+  body: "def worked_example_sheet(concept: str, worked: str, faded: str, practice: str) -> str:\n    \"\"\"Three-step sequence: fully worked -> faded -> independent practice.\"\"\"\n    return \"\\n\\n\".join([\n        f\"## {concept}\",\n        f\"### 1. Worked example (study every step)\\n{worked}\",\n        f\"### 2. Faded example (finish the missing step)\\n{faded}\",\n        f\"### 3. Your turn (no hints)\\n{practice}\",\n    ])\n\nsheet = worked_example_sheet(\n    \"Area of a triangle\",\n    \"Base 6 cm, height 4 cm: A = 1/2 x 6 x 4 = 12 cm^2.\",\n    \"Base 10 cm, height 5 cm: A = 1/2 x 10 x ___ = ___ cm^2.\",\n    \"Base 7 cm, height 3 cm. Show every step.\",\n)\nprint(sheet)"
+}
+pitfalls: "Starting with the abstract rule → the learner has nothing to attach it to."
+pitfalls: "One example only → learners memorise its surface details instead of the concept."
+pitfalls: "Skipping the faded step → the jump from watching to solving is too steep."
+pitfalls: "A messy real-world case on first exposure → incidentals hide the essential features."
+verify {
+  method: "observation"
+  pass_condition: "The first item shown is a fully worked case with every step visible."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The sheet names which features of the example matter."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A faded example sits between the worked case and independent practice."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "At least two examples exist for any concept with variants."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ls-six-strategies-posters"
+sources: "wikipedia-worked-example"

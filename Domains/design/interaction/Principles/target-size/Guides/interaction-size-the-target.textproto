@@ -1,0 +1,33 @@
+id: "interaction-size-the-target"
+principle_id: "target-size"
+title: "Make the target at least 24 by 24 pixels."
+when: "A button, link, or icon has a small hit area."
+when_not: "The scope of 'Target Size' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the width and height of the target."
+  condition: "always"
+  expected: "Observable result after completing 'Measure the width and height of the target'"
+}
+steps {
+  instruction: "Increase the target to at least 24 by 24 CSS pixels."
+  condition: "always"
+  expected: "Observable result after completing 'Increase the target to at least 24 by 24 CSS pixels'"
+}
+steps {
+  instruction: "Add space between adjacent targets."
+  condition: "always"
+  expected: "Observable result after completing 'Add space between adjacent targets'"
+}
+pitfalls: "A close icon has a 12 pixel hit area."
+pitfalls: "Two targets touch with no gap between them."
+verify {
+  method: "observation"
+  pass_condition: "Each target measures at least 24 by 24 CSS pixels."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Adjacent targets have a visible gap."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wcag-target-size-minimum"

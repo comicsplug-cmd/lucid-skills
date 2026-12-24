@@ -1,0 +1,37 @@
+id: "typography-measure"
+principle_id: "measure"
+title: "Constrain measure with ch units rather than pixels."
+when: "When working on typography and the rule 'Measure' applies. A line has a comfortable length measured in characters."
+when_not: "The scope of 'Measure' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Constrain measure with ch units rather than pixels."
+  condition: "always"
+  expected: "Observable result after completing 'Constrain measure with ch units rather than pixels'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a caption or label may run short by design."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a caption or label may run short by design'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Prose beyond roughly 75 characters makes the eye lose the start of the next line."
+pitfalls: "The limit is a reading fact rather than a style choice."
+pitfalls: "Body text at 150 characters a line is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a line has a comfortable length measured in characters."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: body text at 150 characters a line does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "butterick-line-length"
+sources: "butterick-line-spacing"
+sources: "carbon-typography"
+sources: "uswds-typesetting"

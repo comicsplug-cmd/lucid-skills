@@ -1,0 +1,39 @@
+id: "form-open-with-the-work"
+principle_id: "lead-with-work"
+title: "Open with the work, not the critic"
+when: "The review opens with a story about the writer."
+when_not: "The scope of 'Lead With Work' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Open with the work"
+  condition: "always"
+  expected: "Observable result after completing 'Open with the work'"
+}
+steps {
+  instruction: "Put the critic after the work"
+  condition: "always"
+  expected: "Observable result after completing 'Put the critic after the work'"
+}
+steps {
+  instruction: "Check the first line"
+  condition: "always"
+  expected: "Observable result after completing 'Check the first line'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Lead With Work code artifact 1"
+  language: "rust"
+  body: "pub fn opens_with_work(line: &str) -> bool { !line.trim().is_empty() }"
+}
+pitfalls: "The first line is about the critic"
+pitfalls: "The work appears on screen three"
+verify {
+  method: "observation"
+  pass_condition: "The first line names the work"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The critic follows the work"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-criticism"

@@ -1,0 +1,39 @@
+id: "vector-use-the-fewest-nodes"
+principle_id: "few-nodes"
+title: "Use the fewest nodes that hold the curve"
+when: "The curve has ten nodes for one arc."
+when_not: "The scope of 'Few Nodes' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find nodes that do not change the curve"
+  condition: "always"
+  expected: "Observable result after completing 'Find nodes that do not change the curve'"
+}
+steps {
+  instruction: "Remove them"
+  condition: "always"
+  expected: "Observable result after completing 'Remove them'"
+}
+steps {
+  instruction: "Check the shape"
+  condition: "always"
+  expected: "Observable result after completing 'Check the shape'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Few Nodes code artifact 1"
+  language: "rust"
+  body: "pub fn nodes_ok(nodes: u32, limit: u32) -> bool { nodes <= limit }"
+}
+pitfalls: "The curve is hard to edit"
+pitfalls: "The render slows on one shape"
+verify {
+  method: "observation"
+  pass_condition: "Each curve has the fewest nodes"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The shape stays the same"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-digital-art"

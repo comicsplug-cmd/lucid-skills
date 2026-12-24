@@ -1,0 +1,33 @@
+id: "security-logging-logging-rule"
+principle_id: "logging-rule"
+title: "Log security events with identifiers and mask or omit credential and personal."
+when: "When working on security logging and the rule 'Logging Rule' applies. Security logging records events, never secrets."
+when_not: "The scope of 'Logging Rule' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Log security events with identifiers and mask or omit credential and personal fields."
+  condition: "always"
+  expected: "Observable result after completing 'Log security events with identifiers and mask or omit credential and personal fields'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: debug logs may stay verbose in development."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: debug logs may stay verbose in development'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Passwords, tokens and personal data in logs become a second breach, so the audit trail itself must be designed to exclude them."
+pitfalls: "Sensitive values or no audit trail in production is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that security logging records events, never secrets."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: sensitive values or no audit trail in production does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "owasp-logging"

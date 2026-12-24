@@ -1,0 +1,40 @@
+id: "triage-labels-organize"
+principle_id: "labels-organize"
+title: "Label by area and by welcome for newcomers."
+when: "When working on triage and the rule 'Labels Organize' applies. Labels turn an issue pile into a queue contributors can enter."
+when_not: "The scope of 'Labels Organize' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Label by area and by welcome for newcomers."
+  condition: "always"
+  expected: "Observable result after completing 'Label by area and by welcome for newcomers'"
+}
+steps {
+  instruction: "Keep the label set small enough to hold in the head."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the label set small enough to hold in the head'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a tiny project with ten issues may skip labels while the pile is small."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a tiny project with ten issues may skip labels while the pile is small'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An unlabeled pile is sorted only in the maintainer's head."
+pitfalls: "Labels make the queue legible to strangers."
+pitfalls: "A queue nobody can enter is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that labels turn an issue pile into a queue contributors can enter."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a queue nobody can enter does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "best-practices"
+sources: "gh-healthy-contributions"

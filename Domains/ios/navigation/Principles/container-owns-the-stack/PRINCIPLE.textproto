@@ -3,6 +3,21 @@ name: "Container Owns the Stack"
 law: "The navigation container owns the stack. Links push and the back path returns."
 why: "Hand-managed stacks duplicate the container's job and lose its back behaviour, animations and state restoration."
 how: "Let the container manage the stack. Add destinations, do not rebuild the path."
-deliberate_break: "A deep link may drive the container's programmatic path. Keeping a separate hand-built stack beside it is the defect."
-practitioner_notes: "hws-navigationview"
-practitioner_notes: "hws-state-observable"
+scope: "Situations in Navigation that involve container owns the stack."
+break_allowed: true
+deliberate_break {
+  condition: "A deep link may drive the container's programmatic path. Keeping a separate hand-built stack beside it is the defect."
+  justification: "In the stated situation the trade-off for 'Container Owns the Stack' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "hws-navigationview"
+  relevance: "Source supports principle 'Container Owns the Stack' (container-owns-the-stack) of Navigation: The navigation container owns the stack. Links push and the back path returns."
+}
+evidence {
+  source_id: "hws-state-observable"
+  relevance: "Source supports principle 'Container Owns the Stack' (container-owns-the-stack) of Navigation: The navigation container owns the stack. Links push and the back path returns."
+}
+related_guides: "navigation-declare-destinations-at-the-link"
+related_guides: "navigation-title-states-place"
+related_guides: "state-observable-classes"

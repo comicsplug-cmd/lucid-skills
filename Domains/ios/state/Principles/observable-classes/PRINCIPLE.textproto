@@ -3,6 +3,21 @@ name: "Observable Classes"
 law: "A class used with @State must be marked @Observable for views to update."
 why: "Classes lack structs' automatic observation. Without @Observable the view shows stale values while the class changes."
 how: "Mark shared state classes @Observable, or keep their state in structs."
-deliberate_break: "A service with no view-observed state needs no @Observable. A state-holding class left unobserved is the defect."
-standards: "apple-swiftui-state"
-practitioner_notes: "hws-state-observable"
+scope: "Situations in State that involve observable classes."
+break_allowed: true
+deliberate_break {
+  condition: "A service with no view-observed state needs no @Observable. A state-holding class left unobserved is the defect."
+  justification: "In the stated situation the trade-off for 'Observable Classes' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "apple-swiftui-state"
+  relevance: "Source supports principle 'Observable Classes' (observable-classes) of State: A class used with @State must be marked @Observable for views to update."
+}
+evidence {
+  source_id: "hws-state-observable"
+  relevance: "Source supports principle 'Observable Classes' (observable-classes) of State: A class used with @State must be marked @Observable for views to update."
+}
+related_guides: "navigation-container-owns-the-stack"
+related_guides: "navigation-declare-destinations-at-the-link"
+related_guides: "navigation-title-states-place"

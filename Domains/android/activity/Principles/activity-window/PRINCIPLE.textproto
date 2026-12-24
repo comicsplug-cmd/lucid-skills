@@ -3,5 +3,16 @@ name: "Activity Window"
 law: "An activity owns the window that draws its UI."
 why: "An activity that does not own its window leaks state into another screen."
 how: "Give each screen one activity. Draw the UI in that activity window."
-deliberate_break: "Share one activity only for a small flow with one window. State the flow."
-practitioner_notes: "android-activity"
+scope: "Situations in Activity that involve activity window."
+break_allowed: true
+deliberate_break {
+  condition: "Share one activity only for a small flow with one window. State the flow."
+  justification: "In the stated situation the trade-off for 'Activity Window' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "android-activity"
+  relevance: "Source supports principle 'Activity Window' (activity-window) of Activity: An activity owns the window that draws its UI."
+}
+related_guides: "background-show-progress"
+related_guides: "state-return-new-state"

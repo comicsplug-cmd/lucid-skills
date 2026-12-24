@@ -3,7 +3,25 @@ name: "Containment"
 law: "Containment is a relationship, not a hierarchy to exploit."
 why: "Nesting tells the reader the child cannot be addressed without the parent."
 how: "Nest one level and promote anything deeper to a top-level resource."
-deliberate_break: "A child that truly cannot exist without its parent may nest one level. Deep nesting used as a query language is the defect."
-standards: "gcp-custom-methods"
-standards: "gcp-naming"
-standards: "gcp-resources"
+scope: "Situations in Resources that involve containment."
+break_allowed: true
+deliberate_break {
+  condition: "A child that truly cannot exist without its parent may nest one level. Deep nesting used as a query language is the defect."
+  justification: "In the stated situation the trade-off for 'Containment' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "gcp-custom-methods"
+  relevance: "Source supports principle 'Containment' (containment) of Resources: Containment is a relationship, not a hierarchy to exploit."
+}
+evidence {
+  source_id: "gcp-naming"
+  relevance: "Source supports principle 'Containment' (containment) of Resources: Containment is a relationship, not a hierarchy to exploit."
+}
+evidence {
+  source_id: "gcp-resources"
+  relevance: "Source supports principle 'Containment' (containment) of Resources: Containment is a relationship, not a hierarchy to exploit."
+}
+related_guides: "resources-nouns-and-transitions"
+related_guides: "resources-opaque-identifier"
+related_guides: "resources-predictable-url"

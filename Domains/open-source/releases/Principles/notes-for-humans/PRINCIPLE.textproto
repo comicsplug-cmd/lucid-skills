@@ -3,7 +3,25 @@ name: "Notes for Humans"
 law: "Release notes state what changed for users, not what changed in commits."
 why: "A commit log is written for committers under time pressure. Users need the change translated into what they can now do or must now redo."
 how: "Write release notes per audience: what is new, what broke, what to do about it."
-deliberate_break: "A changelog entry may be auto-generated for a developer-only tool whose users read commits. Presenting a raw commit log to end users is the defect."
-standards: "gh-releases"
-practitioner_notes: "best-practices"
-practitioner_notes: "starting-a-project"
+scope: "Situations in Releases that involve notes for humans."
+break_allowed: true
+deliberate_break {
+  condition: "A changelog entry may be auto-generated for a developer-only tool whose users read commits. Presenting a raw commit log to end users is the defect."
+  justification: "In the stated situation the trade-off for 'Notes for Humans' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "best-practices"
+  relevance: "Source supports principle 'Notes for Humans' (notes-for-humans) of Releases: Release notes state what changed for users, not what changed in commits."
+}
+evidence {
+  source_id: "gh-releases"
+  relevance: "Source supports principle 'Notes for Humans' (notes-for-humans) of Releases: Release notes state what changed for users, not what changed in commits."
+}
+evidence {
+  source_id: "starting-a-project"
+  relevance: "Source supports principle 'Notes for Humans' (notes-for-humans) of Releases: Release notes state what changed for users, not what changed in commits."
+}
+related_guides: "contributing-guidelines-exist"
+related_guides: "contributing-reviewable-size"
+related_guides: "contributing-scan-before-you-patch"

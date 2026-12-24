@@ -3,6 +3,21 @@ name: "Retransmission Talks First"
 law: "Retransmission under loss lengthens latency before it breaks connections."
 why: "Latency is the early symptom of loss. By the time connections break, the loss has been talking for a while."
 how: "Treat latency spikes as a loss measurement problem before treating them as a capacity problem."
-deliberate_break: "A latency spike may be a capacity symptom when CPU or queue depth is saturated and loss counters are flat. Blaming capacity while loss counters rise is the defect."
-standards: "mdn-http-overview"
-practitioner_notes: "wikipedia-tcp"
+scope: "Situations in Diagnosis that involve retransmission talks first."
+break_allowed: true
+deliberate_break {
+  condition: "A latency spike may be a capacity symptom when CPU or queue depth is saturated and loss counters are flat. Blaming capacity while loss counters rise is the defect."
+  justification: "In the stated situation the trade-off for 'Retransmission Talks First' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-http-overview"
+  relevance: "Source supports principle 'Retransmission Talks First' (retransmission-talks-first) of Diagnosis: Retransmission under loss lengthens latency before it breaks connections."
+}
+evidence {
+  source_id: "wikipedia-tcp"
+  relevance: "Source supports principle 'Retransmission Talks First' (retransmission-talks-first) of Diagnosis: Retransmission under loss lengthens latency before it breaks connections."
+}
+related_guides: "connections-handshake-costs-latency"
+related_guides: "connections-http-over-secure-transport"
+related_guides: "connections-reuse-connections-and-count-handshakes"

@@ -3,6 +3,20 @@ name: "Selector"
 law: "A selector is a declaration of what counts as the same interface."
 why: "A role or accessible name survives a refactor. A CSS path does not."
 how: "Select the way a user finds the control."
-deliberate_break: "A CSS-path selector may break on every refactor. Selecting by role or accessible name is the default."
-standards: "playwright"
-practitioner_notes: "martin-fowler-e2e"
+scope: "Situations in E2e that involve selector."
+break_allowed: true
+deliberate_break {
+  condition: "A CSS-path selector may break on every refactor. Selecting by role or accessible name is the default."
+  justification: "In the stated situation the trade-off for 'Selector' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "martin-fowler-e2e"
+  relevance: "Source supports principle 'Selector' (selector) of E2e: A selector is a declaration of what counts as the same interface."
+}
+evidence {
+  source_id: "playwright"
+  relevance: "Source supports principle 'Selector' (selector) of E2e: A selector is a declaration of what counts as the same interface."
+}
+related_guides: "e2e-copy-test"
+related_guides: "e2e-select-by-role-and-keep-journeys-small"

@@ -1,0 +1,39 @@
+id: "judgment-separate-taste-from-claim"
+principle_id: "separate-taste"
+title: "Separate taste from the claim about the work"
+when: "The review calls a work ugly and gives no claim."
+when_not: "The scope of 'Separate Taste' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the taste"
+  condition: "always"
+  expected: "Observable result after completing 'Name the taste'"
+}
+steps {
+  instruction: "Name the claim about the work"
+  condition: "always"
+  expected: "Observable result after completing 'Name the claim about the work'"
+}
+steps {
+  instruction: "Keep the two apart"
+  condition: "always"
+  expected: "Observable result after completing 'Keep the two apart'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Separate Taste code artifact 1"
+  language: "rust"
+  body: "pub fn separated(taste: &str, claim: &str) -> bool { taste != claim }"
+}
+pitfalls: "The taste hides as a fact"
+pitfalls: "The reader cannot tell what is claimed"
+verify {
+  method: "observation"
+  pass_condition: "Taste and claim are separate"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The claim can be checked"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-criticism"

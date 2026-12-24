@@ -1,0 +1,39 @@
+id: "panel-size-the-gutter-for-time"
+principle_id: "gutter-space"
+title: "Size the gutter for the time between panels"
+when: "A wide gutter breaks a fast fight into slow beats."
+when_not: "The scope of 'Gutter Space' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Decide the time gap"
+  condition: "always"
+  expected: "Observable result after completing 'Decide the time gap'"
+}
+steps {
+  instruction: "Set the gutter width"
+  condition: "always"
+  expected: "Observable result after completing 'Set the gutter width'"
+}
+steps {
+  instruction: "Check at reading size"
+  condition: "always"
+  expected: "Observable result after completing 'Check at reading size'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Gutter Space code artifact 1"
+  language: "rust"
+  body: "pub fn gap_px(time: f32) -> f32 { time * 8.0 }"
+}
+pitfalls: "The action stops between every panel"
+pitfalls: "Two moments merge into one"
+verify {
+  method: "observation"
+  pass_condition: "The gutter matches the time gap"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The page rhythm reads clear"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-sequential-art"

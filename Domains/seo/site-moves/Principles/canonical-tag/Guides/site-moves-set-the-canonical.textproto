@@ -1,0 +1,33 @@
+id: "site-moves-set-the-canonical"
+principle_id: "canonical-tag"
+title: "Name the canonical URL."
+when: "Two URLs show the same content with no canonical tag."
+when_not: "The scope of 'Canonical Tag' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pick the canonical URL."
+  condition: "always"
+  expected: "Observable result after completing 'Pick the canonical URL'"
+}
+steps {
+  instruction: "Add the canonical tag."
+  condition: "always"
+  expected: "Observable result after completing 'Add the canonical tag'"
+}
+steps {
+  instruction: "Check the tag on each duplicate."
+  condition: "always"
+  expected: "Observable result after completing 'Check the tag on each duplicate'"
+}
+pitfalls: "Two pages name themselves canonical."
+pitfalls: "A duplicate page has no canonical tag."
+verify {
+  method: "observation"
+  pass_condition: "Each duplicate page names one canonical URL."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The canonical URL returns 200."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "seo-index"

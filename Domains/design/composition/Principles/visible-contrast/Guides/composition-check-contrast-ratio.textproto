@@ -1,0 +1,33 @@
+id: "composition-check-contrast-ratio"
+principle_id: "visible-contrast"
+title: "Check the contrast ratio before you ship."
+when: "Text or a control uses a colour close to its background."
+when_not: "The scope of 'Visible Contrast' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the contrast ratio of the text and the background."
+  condition: "always"
+  expected: "Observable result after completing 'Measure the contrast ratio of the text and the background'"
+}
+steps {
+  instruction: "Compare the ratio with the threshold: 4. 5:1 for text, 3:1 for controls."
+  condition: "always"
+  expected: "Observable result after completing 'Compare the ratio with the threshold: 4. 5:1 for text, 3:1 for controls'"
+}
+steps {
+  instruction: "Change the colour until the ratio passes."
+  condition: "always"
+  expected: "Observable result after completing 'Change the colour until the ratio passes'"
+}
+pitfalls: "Light grey text sits on a white background."
+pitfalls: "Colour alone carries the difference for a colour-blind reader."
+verify {
+  method: "observation"
+  pass_condition: "Each text and background pair meets 4. 5:1."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each control boundary meets 3:1."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wcag-contrast-minimum"

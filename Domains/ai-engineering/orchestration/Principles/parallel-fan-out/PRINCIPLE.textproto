@@ -3,7 +3,25 @@ name: "Parallel Fan-Out"
 law: "Independent subtasks fan out in parallel and are aggregated programmatically."
 why: "Models can work simultaneously on independent subtasks, and code-level aggregation is deterministic and faster than serial handoffs."
 how: "Identify independent subtasks, fan them out concurrently, and merge outputs with explicit rules or voting."
-deliberate_break: "Independent subtasks may run one by one. Serializing work that can fan out is the defect."
-standards: "temporal-durable-execution"
-practitioner_notes: "anthropic-building-effective-agents"
-practitioner_notes: "langgraph"
+scope: "Situations in Orchestration that involve parallel fan-out."
+break_allowed: true
+deliberate_break {
+  condition: "Independent subtasks may run one by one. Serializing work that can fan out is the defect."
+  justification: "In the stated situation the trade-off for 'Parallel Fan-Out' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-building-effective-agents"
+  relevance: "Source supports principle 'Parallel Fan-Out' (parallel-fan-out) of Orchestration: Independent subtasks fan out in parallel and are aggregated programmatically."
+}
+evidence {
+  source_id: "langgraph"
+  relevance: "Source supports principle 'Parallel Fan-Out' (parallel-fan-out) of Orchestration: Independent subtasks fan out in parallel and are aggregated programmatically."
+}
+evidence {
+  source_id: "temporal-durable-execution"
+  relevance: "Source supports principle 'Parallel Fan-Out' (parallel-fan-out) of Orchestration: Independent subtasks fan out in parallel and are aggregated programmatically."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

@@ -1,0 +1,39 @@
+id: "drape-add-and-test-the-seam"
+principle_id: "seam-allowance"
+title: "Add a seam allowance and test the seam"
+when: "The seam opens after the first wash."
+when_not: "The scope of 'Seam Allowance' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add the allowance"
+  condition: "always"
+  expected: "Observable result after completing 'Add the allowance'"
+}
+steps {
+  instruction: "Sew a test seam"
+  condition: "always"
+  expected: "Observable result after completing 'Sew a test seam'"
+}
+steps {
+  instruction: "Pull the test seam"
+  condition: "always"
+  expected: "Observable result after completing 'Pull the test seam'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Seam Allowance code artifact 1"
+  language: "rust"
+  body: "pub fn allowance(seam: f32, need: f32) -> bool { seam >= need }"
+}
+pitfalls: "The seam opens at the armhole"
+pitfalls: "The seam frays to the edge"
+verify {
+  method: "observation"
+  pass_condition: "Each seam has an allowance"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The test seam holds the pull"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-textile"

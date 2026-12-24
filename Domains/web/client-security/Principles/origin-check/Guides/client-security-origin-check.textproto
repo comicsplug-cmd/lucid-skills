@@ -1,0 +1,40 @@
+id: "client-security-origin-check"
+principle_id: "origin-check"
+title: "Check event."
+when: "When working on client security and the rule 'Origin Check' applies. A message listener accepts any origin until told otherwise."
+when_not: "The scope of 'Origin Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Check event."
+  condition: "always"
+  expected: "Observable result after completing 'Check event'"
+}
+steps {
+  instruction: "Origin on every listener."
+  condition: "always"
+  expected: "Observable result after completing 'Origin on every listener'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a channel that never leaves one document may simplify the check."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a channel that never leaves one document may simplify the check'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "PostMessage carries no proof of sender, so a framed page can send commands that look local."
+pitfalls: "A window listener accepting cross-origin messages without checking origin is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a message listener accepts any origin until told otherwise."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a window listener accepting cross-origin messages without checking origin does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-csp"
+sources: "mdn-postmessage"
+sources: "owasp-html5"

@@ -1,0 +1,57 @@
+id: "rendering-strategy-route-strategy"
+principle_id: "mixed-strategy"
+title: "One rendering strategy per route."
+when: "A new route needs a rendering strategy. An indexable page renders only after JavaScript. A shared cache serves one user's page to another."
+when_not: "The scope of 'Mixed Strategy' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write down whether the HTML differs per reader and whether it must be current at request time."
+  condition: "always"
+  expected: "Observable result after completing 'Write down whether the HTML differs per reader and whether it must be current at request time'"
+}
+steps {
+  instruction: "Server-render the shell for anything that must be seen or crawled before JavaScript."
+  condition: "always"
+  expected: "Observable result after completing 'Server-render the shell for anything that must be seen or crawled before JavaScript'"
+}
+steps {
+  instruction: "Keep one explicit strategy per route instead of an accidental mix."
+  condition: "always"
+  expected: "Observable result after completing 'Keep one explicit strategy per route instead of an accidental mix'"
+}
+steps {
+  instruction: "Mark personalised responses private or no-store and assemble per-user fragments outside the shared layer."
+  condition: "always"
+  expected: "Observable result after completing 'Mark personalised responses private or no-store and assemble per-user fragments outside the shared layer'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Mixed Strategy code artifact 1"
+  language: "javascript"
+  body: "// The two facts choose the strategy; habit does not.\nfunction strategyFor(route) {\n  const perReader = route.personalised;      // does the HTML differ per reader?\n  const current = route.mustBeCurrent;       // must it be fresh at request time?\n  if (perReader) return 'server-rendered, Cache-Control: private, no-store';\n  if (current) return 'server-rendered per request';\n  return 'static, revalidated on a schedule';\n}\n\nconsole.log(strategyFor({ personalised: false, mustBeCurrent: false })); // marketing page\nconsole.log(strategyFor({ personalised: true, mustBeCurrent: true }));   // account page\n\n// Personalised responses never enter the path-keyed shared cache:\n// Cache-Control: private, no-store\n// Shared shell + per-user fragment: the fragment is fetched separately,\n// so the route has one documented strategy per part, not an accidental mix."
+}
+pitfalls: "Client-rendered indexable page → the first paint is paid for twice."
+pitfalls: "Strategy inherited from another route → neither freshness nor shareability was answered."
+pitfalls: "Static HTML plus per-user mount fetch → stale-cache and hydration bugs at once."
+pitfalls: "Personalised HTML in a shared cache → one reader's page served to the next."
+verify {
+  method: "observation"
+  pass_condition: "Each route records its per-reader and freshness facts."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Indexable and above-the-fold content arrives as HTML."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every route has one explicit strategy, or a documented islands split."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Personalised responses carry private or no-store and never share a cache key."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-cachecontrol"
+sources: "webdev-rendering"

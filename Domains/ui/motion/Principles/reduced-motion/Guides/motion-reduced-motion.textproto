@@ -1,0 +1,35 @@
+id: "motion-reduced-motion"
+principle_id: "reduced-motion"
+title: "Replace travel with a fade or an instant change and keep the communication."
+when: "When working on motion and the rule 'Reduced Motion' applies. Reduced motion removes travel, not information."
+when_not: "The scope of 'Reduced Motion' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Replace travel with a fade or an instant change and keep the communication."
+  condition: "always"
+  expected: "Observable result after completing 'Replace travel with a fade or an instant change and keep the communication'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: essential motion that carries the information itself may remain."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: essential motion that carries the information itself may remain'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "For a vestibular-sensitive user the movement is the hazard, but the state change still needs to be signalled."
+pitfalls: "Travel and parallax with no reduced alternative are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that reduced motion removes travel, not information."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: travel and parallax with no reduced alternative does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "carbon-motion"
+sources: "mdn-reduced-motion"
+sources: "webdev-animations"

@@ -1,0 +1,33 @@
+id: "evidence-capture-the-trace"
+principle_id: "trace-evidence"
+title: "Record the trace that shows the data path."
+when: "A finding has no trace and no artifact."
+when_not: "The scope of 'Trace Evidence' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Capture the trace."
+  condition: "always"
+  expected: "Observable result after completing 'Capture the trace'"
+}
+steps {
+  instruction: "Mark where the data changes."
+  condition: "always"
+  expected: "Observable result after completing 'Mark where the data changes'"
+}
+steps {
+  instruction: "Attach the trace to the claim."
+  condition: "always"
+  expected: "Observable result after completing 'Attach the trace to the claim'"
+}
+pitfalls: "The finding rests on memory."
+pitfalls: "Another person cannot repeat the check."
+verify {
+  method: "observation"
+  pass_condition: "Each finding has a trace."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each trace marks the change point."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "re-static"

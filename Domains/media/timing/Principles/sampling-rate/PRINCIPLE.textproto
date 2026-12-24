@@ -3,7 +3,25 @@ name: "Sampling Rate"
 law: "A signal with no frequencies above B hertz is determined by samples spaced less than 1/(2B) seconds apart."
 why: "Sample slower than twice the highest frequency and excess frequencies fold back as aliases that no later processing can unfold."
 how: "Sample at more than twice the highest frequency present, low-pass filtering before sampling, never after."
-deliberate_break: "A signal already band-limited below B may skip the anti-alias low-pass. Sampling below 2B without filtering is the defect."
-standards: "mdn-videoframe"
-standards: "mdn-webcodecs"
-practitioner_notes: "wikipedia-nyquist-shannon"
+scope: "Situations in Timing that involve sampling rate."
+break_allowed: true
+deliberate_break {
+  condition: "A signal already band-limited below B may skip the anti-alias low-pass. Sampling below 2B without filtering is the defect."
+  justification: "In the stated situation the trade-off for 'Sampling Rate' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-videoframe"
+  relevance: "Source supports principle 'Sampling Rate' (sampling-rate) of Timing: A signal with no frequencies above B hertz is determined by samples spaced less than 1/(2B) seconds apart."
+}
+evidence {
+  source_id: "mdn-webcodecs"
+  relevance: "Source supports principle 'Sampling Rate' (sampling-rate) of Timing: A signal with no frequencies above B hertz is determined by samples spaced less than 1/(2B) seconds apart."
+}
+evidence {
+  source_id: "wikipedia-nyquist-shannon"
+  relevance: "Source supports principle 'Sampling Rate' (sampling-rate) of Timing: A signal with no frequencies above B hertz is determined by samples spaced less than 1/(2B) seconds apart."
+}
+related_guides: "codecs-chunks-to-frames"
+related_guides: "codecs-transcode-by-default"
+related_guides: "codecs-transcode-or-copy-per-stream"

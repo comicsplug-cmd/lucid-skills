@@ -3,6 +3,20 @@ name: "Permanent Storage Shape"
 law: "Persisted data is modelled as objects whose properties are read from and written to permanent storage."
 why: "An object graph models the app's objects as used instead of flattening them into key-value storage by hand."
 how: "Model persisted data as SwiftData objects. Read and write them through the framework."
-deliberate_break: "A lone setting stays in UserDefaults. Flattening linked objects into key-value storage is the defect."
-standards: "apple-swiftdata-modelcontainer"
-practitioner_notes: "hws-swiftdata-intro"
+scope: "Situations in Persistence that involve permanent storage shape."
+break_allowed: true
+deliberate_break {
+  condition: "A lone setting stays in UserDefaults. Flattening linked objects into key-value storage is the defect."
+  justification: "In the stated situation the trade-off for 'Permanent Storage Shape' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "apple-swiftdata-modelcontainer"
+  relevance: "Source supports principle 'Permanent Storage Shape' (permanent-storage-shape) of Persistence: Persisted data is modelled as objects whose properties are read from and written to permanent storage."
+}
+evidence {
+  source_id: "hws-swiftdata-intro"
+  relevance: "Source supports principle 'Permanent Storage Shape' (permanent-storage-shape) of Persistence: Persisted data is modelled as objects whose properties are read from and written to permanent storage."
+}
+related_guides: "persistence-beyond-key-value"
+related_guides: "persistence-model-data-with-swiftdata"

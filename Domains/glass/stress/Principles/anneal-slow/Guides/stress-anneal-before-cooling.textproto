@@ -1,0 +1,39 @@
+id: "stress-anneal-before-cooling"
+principle_id: "anneal-slow"
+title: "Anneal the piece before it cools"
+when: "A bowl cracks on the shelf two days later."
+when_not: "The scope of 'Anneal Slow' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put the piece in the kiln"
+  condition: "always"
+  expected: "Observable result after completing 'Put the piece in the kiln'"
+}
+steps {
+  instruction: "Hold the anneal point"
+  condition: "always"
+  expected: "Observable result after completing 'Hold the anneal point'"
+}
+steps {
+  instruction: "Cool slowly"
+  condition: "always"
+  expected: "Observable result after completing 'Cool slowly'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Anneal Slow code artifact 1"
+  language: "rust"
+  body: "pub fn cooled(rate: f32, limit: f32) -> bool { rate <= limit }"
+}
+pitfalls: "The bowl cracks after two days"
+pitfalls: "The piece shatters in the hand"
+verify {
+  method: "observation"
+  pass_condition: "The piece anneals in the kiln"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The cool rate stays under the limit"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-glass"

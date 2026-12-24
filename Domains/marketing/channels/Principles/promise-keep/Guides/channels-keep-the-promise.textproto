@@ -1,0 +1,33 @@
+id: "channels-keep-the-promise"
+principle_id: "promise-keep"
+title: "Keep the same promise across the path."
+when: "The ad promises one offer and the page shows another."
+when_not: "The scope of 'Promise Keep' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Repeat the ad promise in the page headline."
+  condition: "always"
+  expected: "Observable result after completing 'Repeat the ad promise in the page headline'"
+}
+steps {
+  instruction: "Keep the offer the same."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the offer the same'"
+}
+steps {
+  instruction: "Check the full path."
+  condition: "always"
+  expected: "Observable result after completing 'Check the full path'"
+}
+pitfalls: "The ad offers a trial and the page asks for a card."
+pitfalls: "The headline changes the offer."
+verify {
+  method: "observation"
+  pass_condition: "The ad and the page state one promise."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The offer is the same on both."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mkt-customer"

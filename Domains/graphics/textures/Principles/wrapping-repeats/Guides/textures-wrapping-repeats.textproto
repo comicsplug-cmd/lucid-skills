@@ -1,0 +1,49 @@
+id: "textures-wrapping-repeats"
+principle_id: "wrapping-repeats"
+title: "Choose the wrap mode explicitly: repeat for tiling."
+when: "When working on textures and the rule 'Wrapping Repeats' applies. Texture coordinates outside 0. 1 wrap by repeating the texture unless another wrap mode is set."
+when_not: "The scope of 'Wrapping Repeats' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Choose the wrap mode explicitly: repeat for tiling."
+  condition: "always"
+  expected: "Observable result after completing 'Choose the wrap mode explicitly: repeat for tiling'"
+}
+steps {
+  instruction: "Clamp for single images."
+  condition: "always"
+  expected: "Observable result after completing 'Clamp for single images'"
+}
+steps {
+  instruction: "Author UVs inside 0."
+  condition: "always"
+  expected: "Observable result after completing 'Author UVs inside 0'"
+}
+steps {
+  instruction: "1 otherwise."
+  condition: "always"
+  expected: "Observable result after completing '1 otherwise'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: tiling surfaces (floors, walls) deliberately use UVs beyond 1 to repeat."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: tiling surfaces (floors, walls) deliberately use UVs beyond 1 to repeat'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The default wrap mode repeats the image, so an out-of-range UV tiles the texture instead of clamping it."
+pitfalls: "Clamping everything is the defect there."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that texture coordinates outside 0. 1 wrap by repeating the texture unless another wrap mode is set."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: clamping everything is the defect there does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-textures"
+sources: "wikipedia-gamma-correction"

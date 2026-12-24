@@ -1,0 +1,39 @@
+id: "pricing-state-the-price-basis"
+principle_id: "price-basis"
+title: "State the basis of each price"
+when: "The price changes for each buyer with no reason."
+when_not: "The scope of 'Price Basis' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the basis"
+  condition: "always"
+  expected: "Observable result after completing 'Write the basis'"
+}
+steps {
+  instruction: "Set the price from it"
+  condition: "always"
+  expected: "Observable result after completing 'Set the price from it'"
+}
+steps {
+  instruction: "Keep the record"
+  condition: "always"
+  expected: "Observable result after completing 'Keep the record'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Price Basis code artifact 1"
+  language: "rust"
+  body: "pub fn price(rate: f32, units: f32) -> f32 { rate * units }"
+}
+pitfalls: "The price has no reason"
+pitfalls: "Two buyers get two prices with no basis"
+verify {
+  method: "observation"
+  pass_condition: "Each price has a written basis"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The basis can be repeated"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-practice"

@@ -1,0 +1,39 @@
+id: "abstraction-smaller-problems"
+principle_id: "smaller-problems"
+title: "Name the smaller problem each abstraction owns."
+when: "When working on abstraction and the rule 'Smaller Problems' applies. Abstraction breaks a problem into smaller problems behind named boundaries."
+when_not: "The scope of 'Smaller Problems' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the smaller problem each abstraction owns."
+  condition: "always"
+  expected: "Observable result after completing 'Name the smaller problem each abstraction owns'"
+}
+steps {
+  instruction: "Keep its boundary at the name."
+  condition: "always"
+  expected: "Observable result after completing 'Keep its boundary at the name'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a genuinely atomic operation may stand alone with no smaller parts."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a genuinely atomic operation may stand alone with no smaller parts'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A problem that cannot be stated as smaller problems cannot be delegated, tested, or replaced in pieces."
+pitfalls: "A large problem kept as one unnamed block is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that abstraction breaks a problem into smaller problems behind named boundaries."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a large problem kept as one unnamed block does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cs50-abstraction"
+sources: "metz-wrong-abstraction"

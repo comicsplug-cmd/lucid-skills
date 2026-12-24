@@ -3,8 +3,29 @@ name: "Access Control"
 law: "Memory paths are validated and confined to the owning user before any read or write."
 why: "Memory handlers map paths to real storage. Directory traversal such as. /secrets. Env can read files outside the memory root."
 how: "Normalize and validate every path, reject traversal and symlinks, and confine storage to the authenticated user's namespace."
-deliberate_break: "Memory paths may be trusted as strings. Allowing traversal or cross-user reads is the defect."
-standards: "anthropic-memory-tool"
-practitioner_notes: "langgraph"
-practitioner_notes: "mem0"
-practitioner_notes: "memgpt"
+scope: "Situations in Memory that involve access control."
+break_allowed: true
+deliberate_break {
+  condition: "Memory paths may be trusted as strings. Allowing traversal or cross-user reads is the defect."
+  justification: "In the stated situation the trade-off for 'Access Control' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-memory-tool"
+  relevance: "Source supports principle 'Access Control' (access-control) of Memory: Memory paths are validated and confined to the owning user before any read or write."
+}
+evidence {
+  source_id: "langgraph"
+  relevance: "Source supports principle 'Access Control' (access-control) of Memory: Memory paths are validated and confined to the owning user before any read or write."
+}
+evidence {
+  source_id: "mem0"
+  relevance: "Source supports principle 'Access Control' (access-control) of Memory: Memory paths are validated and confined to the owning user before any read or write."
+}
+evidence {
+  source_id: "memgpt"
+  relevance: "Source supports principle 'Access Control' (access-control) of Memory: Memory paths are validated and confined to the owning user before any read or write."
+}
+related_guides: "memory-fact-vs-window"
+related_guides: "memory-forgetting-policy"
+related_guides: "memory-scoped-memory"

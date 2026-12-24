@@ -1,0 +1,39 @@
+id: "join-clean-and-fit-the-joint"
+principle_id: "clean-joint"
+title: "Clean and fit the joint before soldering"
+when: "The solder balls and will not flow into the seam."
+when_not: "The scope of 'Clean Joint' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Clean the joint"
+  condition: "always"
+  expected: "Observable result after completing 'Clean the joint'"
+}
+steps {
+  instruction: "Fit the parts"
+  condition: "always"
+  expected: "Observable result after completing 'Fit the parts'"
+}
+steps {
+  instruction: "Check the seam for gap"
+  condition: "always"
+  expected: "Observable result after completing 'Check the seam for gap'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Clean Joint code artifact 1"
+  language: "rust"
+  body: "pub fn gap_ok(gap: f32) -> bool { gap <= 0.05 }"
+}
+pitfalls: "The solder balls on the surface"
+pitfalls: "The seam breaks under a pull"
+verify {
+  method: "observation"
+  pass_condition: "The joint is clean and fitted"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The solder flows into the seam"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-jewelry"

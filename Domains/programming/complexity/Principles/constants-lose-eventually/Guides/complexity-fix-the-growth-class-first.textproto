@@ -1,0 +1,62 @@
+id: "complexity-fix-the-growth-class-first"
+principle_id: "constants-lose-eventually"
+title: "Fix the growth class before tuning constants or adding workers."
+when: "Code is too slow on growing inputs. Deciding whether to parallelise a pipeline. Reviewing an algorithm's cost claim."
+when_not: "The scope of 'Constants Lose Eventually' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "State the growth class of each step in big-O terms."
+  condition: "always"
+  expected: "Observable result after completing 'State the growth class of each step in big-O terms'"
+}
+steps {
+  instruction: "Find the step whose class dominates as input grows."
+  condition: "always"
+  expected: "Observable result after completing 'Find the step whose class dominates as input grows'"
+}
+steps {
+  instruction: "Fix the growth class first. Tune constants only inside it."
+  condition: "always"
+  expected: "Observable result after completing 'Fix the growth class first. Tune constants only inside it'"
+}
+steps {
+  instruction: "Before parallelising, measure the serial fraction of the work."
+  condition: "always"
+  expected: "Observable result after completing 'Before parallelising, measure the serial fraction of the work'"
+}
+steps {
+  instruction: "Shrink the serial residue before adding more workers."
+  condition: "always"
+  expected: "Observable result after completing 'Shrink the serial residue before adding more workers'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Constants Lose Eventually code artifact 1"
+  language: "python"
+  body: "from time import perf_counter\n\ndef contains_quadratic(values: list[int], target: int) -> bool:\n    for i, v in enumerate(values):\n        for _ in values[i:]:\n            if v == target:\n                return True\n    return False\n\ndef contains_linear(values: list[int], target: int) -> bool:\n    return any(v == target for v in values)\n\ndata = list(range(10_000))\nfor fn in (contains_quadratic, contains_linear):\n    start = perf_counter()\n    fn(data, 9_999)\n    print(fn.__name__, round(perf_counter() - start, 4))"
+}
+pitfalls: "Tuning constants inside a quadratic → the asymptotics reclaim the gain."
+pitfalls: "Parallelising before measuring the serial part → workers idle behind the bottleneck."
+pitfalls: "Judging complexity from one benchmark → the growth class is hidden by constants."
+pitfalls: "Optimising the non-dominant step → complexity class stays the same."
+verify {
+  method: "observation"
+  pass_condition: "The dominant step's growth class is stated explicitly."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Constants are tuned only after the growth class is right."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The serial fraction is measured before parallel workers are added."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A benchmark at two input sizes supports the claimed growth class."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-amdahl"
+sources: "wikipedia-big-o"

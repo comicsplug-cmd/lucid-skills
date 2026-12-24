@@ -1,0 +1,37 @@
+id: "components-states"
+principle_id: "states"
+title: "Enumerate the states before drawing and design them together."
+when: "When working on components and the rule 'States' applies. A component is the set of its states, not its default screenshot."
+when_not: "The scope of 'States' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Enumerate the states before drawing and design them together."
+  condition: "always"
+  expected: "Observable result after completing 'Enumerate the states before drawing and design them together'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a static display-only element may have one state."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a static display-only element may have one state'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The default is the one state a consumer rarely sees."
+pitfalls: "Hover, focus, loading, empty and overflow are where the interface lives."
+pitfalls: "A component shipped as its default screenshot is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a component is the set of its states, not its default screenshot."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a component shipped as its default screenshot does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-design-systems"
+sources: "nng-real-content"
+sources: "nng-states"
+sources: "wcag-focus-visible"

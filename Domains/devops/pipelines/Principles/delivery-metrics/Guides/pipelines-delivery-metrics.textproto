@@ -1,0 +1,34 @@
+id: "pipelines-delivery-metrics"
+principle_id: "delivery-metrics"
+title: "Measure the four DORA keys continuously and optimize throughput and stability."
+when: "When working on pipelines and the rule 'Delivery Metrics' applies. Delivery performance is four numbers: lead time, deployment frequency, failure rate, recovery time."
+when_not: "The scope of 'Delivery Metrics' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the four DORA keys continuously and optimize throughput and stability together."
+  condition: "always"
+  expected: "Observable result after completing 'Measure the four DORA keys continuously and optimize throughput and stability together'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: delivery performance is four numbers."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: delivery performance is four numbers'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "DORA measures software delivery throughput and instability through change failure."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that delivery performance is four numbers: lead time, deployment frequency, failure rate, recovery time."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "dora-metrics"
+sources: "slsa"
+sources: "sre-book"

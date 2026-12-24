@@ -1,0 +1,39 @@
+id: "edition-set-the-size-before-the-run"
+principle_id: "edition-size"
+title: "Set the edition size before the run"
+when: "The edition size changes during the run."
+when_not: "The scope of 'Edition Size' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set the size"
+  condition: "always"
+  expected: "Observable result after completing 'Set the size'"
+}
+steps {
+  instruction: "Print the full run"
+  condition: "always"
+  expected: "Observable result after completing 'Print the full run'"
+}
+steps {
+  instruction: "Record each print"
+  condition: "always"
+  expected: "Observable result after completing 'Record each print'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Edition Size code artifact 1"
+  language: "rust"
+  body: "pub fn edition_ok(printed: u32, size: u32) -> bool { printed <= size }"
+}
+pitfalls: "The numbering has two editions"
+pitfalls: "The gallery cannot verify the run"
+verify {
+  method: "observation"
+  pass_condition: "The size is fixed before the run"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each print has a number"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-printmaking"

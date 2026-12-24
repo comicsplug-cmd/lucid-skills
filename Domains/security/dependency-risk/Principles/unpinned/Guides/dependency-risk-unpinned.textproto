@@ -1,0 +1,35 @@
+id: "dependency-risk-unpinned"
+principle_id: "unpinned"
+title: "Pin versions, commit the lockfile and treat a lockfile change as a reviewed change."
+when: "When working on dependency risk and the rule 'Unpinned' applies. An unpinned dependency is an unreviewed code change by a stranger."
+when_not: "The scope of 'Unpinned' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pin versions, commit the lockfile and treat a lockfile change as a reviewed change."
+  condition: "always"
+  expected: "Observable result after completing 'Pin versions, commit the lockfile and treat a lockfile change as a reviewed change'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a local experiment may float versions."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a local experiment may float versions'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Every install can resolve a different version than the last one."
+pitfalls: "Unreviewed version changes reaching production are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an unpinned dependency is an unreviewed code change by a stranger."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: unreviewed version changes reaching production does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "github-advisories"
+sources: "npm-scripts"
+sources: "owasp-dependency-management"

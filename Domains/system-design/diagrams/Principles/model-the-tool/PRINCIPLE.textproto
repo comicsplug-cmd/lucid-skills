@@ -3,6 +3,21 @@ name: "Model the Tool"
 law: "A living architecture model is expressed so a tool can check and regenerate it."
 why: "A diagram drawn once in a graphics tool cannot be reviewed, diffed or tested, so it quietly stops matching the system."
 how: "Keep the model as code or structured text and generate the diagrams from it."
-deliberate_break: "A quick hand sketch for one conversation is fine. A model no tool can check or regenerate is the defect."
-standards: "c4model"
-practitioner_notes: "fowler-continuous-integration"
+scope: "Situations in Diagrams that involve model the tool."
+break_allowed: true
+deliberate_break {
+  condition: "A quick hand sketch for one conversation is fine. A model no tool can check or regenerate is the defect."
+  justification: "In the stated situation the trade-off for 'Model the Tool' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "c4model"
+  relevance: "Source supports principle 'Model the Tool' (model-the-tool) of Diagrams: A living architecture model is expressed so a tool can check and regenerate it."
+}
+evidence {
+  source_id: "fowler-continuous-integration"
+  relevance: "Source supports principle 'Model the Tool' (model-the-tool) of Diagrams: A living architecture model is expressed so a tool can check and regenerate it."
+}
+related_guides: "diagrams-boundary-first"
+related_guides: "diagrams-label-every-edge"
+related_guides: "diagrams-one-question-per-diagram"

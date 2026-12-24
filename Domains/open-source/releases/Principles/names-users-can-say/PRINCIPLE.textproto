@@ -3,6 +3,21 @@ name: "Names Users Can Say"
 law: "Every release carries a version identity users can name when reporting a problem."
 why: "A report against latest cannot be reproduced tomorrow. A named version can, and reproduction is where fixes start."
 how: "Version deterministically and keep old releases addressable by name."
-deliberate_break: "A rolling release may identify builds by date and commit for users who can name them. Shipping unversioned 'latest' with no identity is the defect."
-standards: "gh-releases"
-practitioner_notes: "best-practices"
+scope: "Situations in Releases that involve names users can say."
+break_allowed: true
+deliberate_break {
+  condition: "A rolling release may identify builds by date and commit for users who can name them. Shipping unversioned 'latest' with no identity is the defect."
+  justification: "In the stated situation the trade-off for 'Names Users Can Say' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "best-practices"
+  relevance: "Source supports principle 'Names Users Can Say' (names-users-can-say) of Releases: Every release carries a version identity users can name when reporting a problem."
+}
+evidence {
+  source_id: "gh-releases"
+  relevance: "Source supports principle 'Names Users Can Say' (names-users-can-say) of Releases: Every release carries a version identity users can name when reporting a problem."
+}
+related_guides: "releases-notes-for-humans"
+related_guides: "releases-packaged-for-users"
+related_guides: "sustainability-automate-the-repetition"

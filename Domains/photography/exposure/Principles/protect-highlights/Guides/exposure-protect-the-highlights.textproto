@@ -1,0 +1,39 @@
+id: "exposure-protect-the-highlights"
+principle_id: "protect-highlights"
+title: "Protect the important highlights"
+when: "The face highlight is pure white with no detail."
+when_not: "The scope of 'Protect Highlights' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the highlight"
+  condition: "always"
+  expected: "Observable result after completing 'Find the highlight'"
+}
+steps {
+  instruction: "Set the exposure below clipping"
+  condition: "always"
+  expected: "Observable result after completing 'Set the exposure below clipping'"
+}
+steps {
+  instruction: "Check the histogram"
+  condition: "always"
+  expected: "Observable result after completing 'Check the histogram'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Protect Highlights code artifact 1"
+  language: "rust"
+  body: "pub fn highlight_ok(value: u32) -> bool { value < 255 }"
+}
+pitfalls: "The forehead is pure white"
+pitfalls: "The highlight cannot be recovered"
+verify {
+  method: "observation"
+  pass_condition: "The highlight keeps detail"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The histogram shows no clip"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-photography"

@@ -1,0 +1,36 @@
+id: "typography-leading"
+principle_id: "leading"
+title: "Set leading per size band instead of once globally."
+when: "When working on typography and the rule 'Leading' applies. Line height is a function of size, not a constant."
+when_not: "The scope of 'Leading' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set leading per size band instead of once globally."
+  condition: "always"
+  expected: "Observable result after completing 'Set leading per size band instead of once globally'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a large display heading may tighten deliberately."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a large display heading may tighten deliberately'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Large type carries proportionally less leading than body text, so one value across the scale is wrong somewhere."
+pitfalls: "One fixed line height for every size is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that line height is a function of size, not a constant."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: one fixed line height for every size does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "butterick-line-length"
+sources: "butterick-line-spacing"
+sources: "carbon-typography"
+sources: "uswds-typesetting"

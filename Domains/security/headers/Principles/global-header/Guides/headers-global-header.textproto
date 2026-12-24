@@ -1,0 +1,35 @@
+id: "headers-global-header"
+principle_id: "global-header"
+title: "Emit the security headers on every response, including errors and APIs."
+when: "When working on headers and the rule 'Global Header' applies. A security header protects only the responses that carry it."
+when_not: "The scope of 'Global Header' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Emit the security headers on every response, including errors and APIs."
+  condition: "always"
+  expected: "Observable result after completing 'Emit the security headers on every response, including errors and APIs'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a page with no sensitive content may omit a header deliberately."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a page with no sensitive content may omit a header deliberately'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The login page may have CSP while the settings page has none, and the attacker simply chooses the weaker page."
+pitfalls: "Headers present only on the homepage are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a security header protects only the responses that carry it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: headers present only on the homepage does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-cors-credentials"
+sources: "mdn-csp"
+sources: "owasp-headers"

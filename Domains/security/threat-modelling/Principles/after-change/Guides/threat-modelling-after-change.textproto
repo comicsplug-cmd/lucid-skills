@@ -1,0 +1,34 @@
+id: "threat-modelling-after-change"
+principle_id: "after-change"
+title: "Re-run the threat model on each meaningful architecture or data change."
+when: "When working on threat modelling and the rule 'After Change' applies. The threat model is revisited whenever the system changes."
+when_not: "The scope of 'After Change' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Re-run the threat model on each meaningful architecture or data change."
+  condition: "always"
+  expected: "Observable result after completing 'Re-run the threat model on each meaningful architecture or data change'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a typo fix may skip review."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a typo fix may skip review'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "New endpoints, vendors and data flows create threats the original model never covered, so an old model reassures without protecting."
+pitfalls: "Shipping architecture changes without revisiting the model is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the threat model is revisited whenever the system changes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: shipping architecture changes without revisiting the model does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "microsoft-stride"
+sources: "owasp-threat-modeling"

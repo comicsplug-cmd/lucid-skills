@@ -3,5 +3,17 @@ name: "Ship Small"
 law: "Ship the smallest change that gives a result."
 why: "A large release hides which change caused the result and raises the risk."
 how: "Split the work into small releases. Ship one release. Measure the result."
-deliberate_break: "Ship a large release only when a migration needs it. State the migration plan."
-practitioner_notes: "mvp-test"
+scope: "Situations in Delivery that involve ship small."
+break_allowed: true
+deliberate_break {
+  condition: "Ship a large release only when a migration needs it. State the migration plan."
+  justification: "In the stated situation the trade-off for 'Ship Small' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mvp-test"
+  relevance: "Source supports principle 'Ship Small' (ship-small) of Delivery: Ship the smallest change that gives a result."
+}
+related_guides: "delivery-iterate-one-change"
+related_guides: "discovery-close-the-feedback-loop"
+related_guides: "prioritisation-measure-the-outcome"

@@ -1,0 +1,36 @@
+id: "visual-hierarchy-norm"
+principle_id: "norm"
+title: "Establish the norm first, then break it exactly once."
+when: "When working on visual hierarchy and the rule 'Norm' applies. Hierarchy is a relation to a norm, not a property of an element."
+when_not: "The scope of 'Norm' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Establish the norm first, then break it exactly once."
+  condition: "always"
+  expected: "Observable result after completing 'Establish the norm first, then break it exactly once'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an intentionally norm-breaking brand piece may ignore it."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an intentionally norm-breaking brand piece may ignore it'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A filled button ranks first only because the others are outlined."
+pitfalls: "Make everything filled and nothing ranks."
+pitfalls: "Hierarchy claimed without a norm to deviate from is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that hierarchy is a relation to a norm, not a property of an element."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: hierarchy claimed without a norm to deviate from does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-flat-design"
+sources: "nng-visual-hierarchy"
+sources: "wikipedia-von-restorff"

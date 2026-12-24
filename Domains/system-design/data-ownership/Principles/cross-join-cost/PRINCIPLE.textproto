@@ -3,8 +3,29 @@ name: "Cross-Join Cost"
 law: "A join that must cross services is paid for in latency and availability, not just in code."
 why: "A join the database used to do becomes several network calls plus partial-failure handling, with a tail and a failure mode."
 how: "Move the data, duplicate deliberately, or accept the join's latency and failure cost explicitly."
-deliberate_break: "A small, bounded join may stay in one database. A join made into several network calls is the defect."
-practitioner_notes: "fowler-cqrs"
-practitioner_notes: "fowler-event-sourcing"
-practitioner_notes: "fowler-microservices"
-practitioner_notes: "fowler-reporting-database"
+scope: "Situations in Data Ownership that involve cross-join cost."
+break_allowed: true
+deliberate_break {
+  condition: "A small, bounded join may stay in one database. A join made into several network calls is the defect."
+  justification: "In the stated situation the trade-off for 'Cross-Join Cost' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-cqrs"
+  relevance: "Source supports principle 'Cross-Join Cost' (cross-join-cost) of Data Ownership: A join that must cross services is paid for in latency and availability, not just in code."
+}
+evidence {
+  source_id: "fowler-event-sourcing"
+  relevance: "Source supports principle 'Cross-Join Cost' (cross-join-cost) of Data Ownership: A join that must cross services is paid for in latency and availability, not just in code."
+}
+evidence {
+  source_id: "fowler-microservices"
+  relevance: "Source supports principle 'Cross-Join Cost' (cross-join-cost) of Data Ownership: A join that must cross services is paid for in latency and availability, not just in code."
+}
+evidence {
+  source_id: "fowler-reporting-database"
+  relevance: "Source supports principle 'Cross-Join Cost' (cross-join-cost) of Data Ownership: A join that must cross services is paid for in latency and availability, not just in code."
+}
+related_guides: "boundaries-mirroring-cost"
+related_guides: "data-ownership-derived-total"
+related_guides: "data-ownership-one-writer-and-a-detected-copy"

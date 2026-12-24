@@ -1,0 +1,62 @@
+id: "distributions-describe-shape-before-mean"
+principle_id: "name-the-shape"
+title: "Describe the shape of a distribution before quoting its mean."
+when: "A mean or standard deviation is about to be quoted for a variable. A metric is skewed by outliers or a long tail. Choosing between mean and median for a dashboard or report."
+when_not: "The scope of 'Name the Shape' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Plot the variable. Histogram or density. Before computing any summary number."
+  condition: "always"
+  expected: "Observable result after completing 'Plot the variable. Histogram or density. Before computing any summary number'"
+}
+steps {
+  instruction: "Report n, mean, median, standard deviation and the interquartile range side by side."
+  condition: "always"
+  expected: "Observable result after completing 'Report n, mean, median, standard deviation and the interquartile range side by side'"
+}
+steps {
+  instruction: "When mean and median diverge by more than a few percent, state that the shape is skewed."
+  condition: "always"
+  expected: "Observable result after completing 'When mean and median diverge by more than a few percent, state that the shape is skewed'"
+}
+steps {
+  instruction: "Convert to standard units before comparing tails or extremes across different scales."
+  condition: "always"
+  expected: "Observable result after completing 'Convert to standard units before comparing tails or extremes across different scales'"
+}
+steps {
+  instruction: "Use a normal approximation only after checking the count or sample is large enough for it."
+  condition: "always"
+  expected: "Observable result after completing 'Use a normal approximation only after checking the count or sample is large enough for it'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Name the Shape code artifact 1"
+  language: "python"
+  body: "import random\nimport statistics as st\n\nrandom.seed(7)\nwait = sorted(round(random.expovariate(1 / 12), 1) for _ in range(500))\nq = st.quantiles(wait, n=4)\n\nsummary = {\n    \"n\": len(wait), \"mean\": st.mean(wait), \"median\": st.median(wait),\n    \"std\": st.stdev(wait), \"q25\": q[0], \"q75\": q[2],\n}\nprint({k: round(v, 2) for k, v in summary.items()})\nprint(\"mean/median:\", round(st.mean(wait) / st.median(wait), 2))  # > 1.1 -> skewed, report median"
+}
+pitfalls: "A mean of a skewed variable hides the tail → report the median and quartiles beside it."
+pitfalls: "Standard deviation on a bimodal variable → two peaks average into a valley nobody has."
+pitfalls: "Comparing raw-unit spreads across scales → convert to standard units first."
+pitfalls: "Using the normal approximation for small binomial counts → check the expected counts first."
+verify {
+  method: "observation"
+  pass_condition: "A histogram or density plot sits next to every table of means."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Mean and median are both reported. A gap above 10% is labelled skewed."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Standard units are stated whenever distributions on different scales are compared."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any normal approximation names the count or sample size that justifies it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-normal-distribution"
+sources: "ose-sampling-distributions"

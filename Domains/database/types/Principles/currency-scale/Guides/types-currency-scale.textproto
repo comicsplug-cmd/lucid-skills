@@ -1,0 +1,35 @@
+id: "types-currency-scale"
+principle_id: "currency-scale"
+title: "State the scale and carry the currency alongside the amount."
+when: "When working on types and the rule 'Currency Scale' applies. A scale is a claim about the currency."
+when_not: "The scope of 'Currency Scale' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "State the scale and carry the currency alongside the amount."
+  condition: "always"
+  expected: "Observable result after completing 'State the scale and carry the currency alongside the amount'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a single-currency system may fix one scale."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single-currency system may fix one scale'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Two decimal places fit the dollar and lose the yen, so a fixed scale encodes an assumption about which money is stored."
+pitfalls: "Rounding by display convention rather than currency is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a scale is a claim about the currency."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: rounding by display convention rather than currency does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-datetime"
+sources: "pg-expression-indexes"
+sources: "pg-numeric-types"

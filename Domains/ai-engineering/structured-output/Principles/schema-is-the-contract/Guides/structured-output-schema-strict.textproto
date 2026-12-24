@@ -1,0 +1,65 @@
+id: "structured-output-schema-strict"
+principle_id: "schema-is-the-contract"
+title: "Strict schema and stop reasons."
+when: "A model response is parsed by code. An API contract requires JSON fields. Structured output fails or returns unexpected keys."
+when_not: "The scope of 'Schema Is the Contract' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Use constrained decoding or native structured outputs with the schema at generation time."
+  condition: "always"
+  expected: "Observable result after completing 'Use constrained decoding or native structured outputs with the schema at generation time'"
+}
+steps {
+  instruction: "Make the schema strict with additionalProperties false and explicit required fields."
+  condition: "always"
+  expected: "Observable result after completing 'Make the schema strict with additionalProperties false and explicit required fields'"
+}
+steps {
+  instruction: "Validate the parsed object and check business rules the schema cannot express."
+  condition: "always"
+  expected: "Observable result after completing 'Validate the parsed object and check business rules the schema cannot express'"
+}
+steps {
+  instruction: "Branch explicitly on refusal and length stop reasons before parsing."
+  condition: "always"
+  expected: "Observable result after completing 'Branch explicitly on refusal and length stop reasons before parsing'"
+}
+steps {
+  instruction: "Prefer structured outputs over plain JSON mode and version the schema."
+  condition: "always"
+  expected: "Observable result after completing 'Prefer structured outputs over plain JSON mode and version the schema'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Schema Is the Contract code artifact 1"
+  language: "python"
+  body: "import json\n\nSCHEMA = {\n    \"required\": [\"status\", \"items\"],\n    \"properties\": {\n        \"status\": {\"enum\": [\"ok\", \"refused\"]},\n        \"items\": {\"type\": list},\n    },\n}\n\ndef validate(obj):\n    errs = []\n    for key in SCHEMA[\"required\"]:\n        if key not in obj:\n            errs.append(f\"missing {key}\")\n    extra = set(obj) - set(SCHEMA[\"properties\"])\n    errs.extend(f\"unexpected {k}\" for k in extra)\n    if \"status\" in obj and obj[\"status\"] not in SCHEMA[\"properties\"][\"status\"][\"enum\"]:\n        errs.append(\"invalid status\")\n    if \"items\" in obj and not isinstance(obj[\"items\"], list):\n        errs.append(\"items must be list\")\n    return errs\n\ndef parse_response(raw, stop_reason, refusal):\n    if refusal:\n        return {\"error\": \"refusal\", \"next\": \"rephrase safely\"}\n    if stop_reason == \"length\":\n        return {\"error\": \"truncated\", \"next\": \"retry with higher limit\"}\n    data = json.loads(raw)\n    errs = validate(data)\n    return {\"data\": data} if not errs else {\"error\": \"schema\", \"details\": errs}\n\nprint(parse_response('{\"status\":\"ok\",\"items\":[\"a\"]}', \"stop\", None))\nprint(parse_response('{\"status\":\"ok\",\"items\":[\"a\"],\"extra\":1}', \"stop\", None))\nprint(parse_response(\"{}\", \"length\", None))\nprint(parse_response(\"\", \"stop\", \"safety\"))"
+}
+pitfalls: "Regex repairs after generation break on nested values and hide schema mismatch."
+pitfalls: "Trusting JSON mode accepts valid JSON with missing or wrong fields."
+pitfalls: "Skipping validation lets extra fields and invalid enums reach business logic."
+pitfalls: "Ignoring refusal or truncation causes crashes on empty or partial output."
+verify {
+  method: "observation"
+  pass_condition: "Generation uses schema constraints or structured outputs, not post-hoc repair."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Schemas set required fields and reject more properties."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Refusals and length stops are handled before JSON parsing."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every parsed response is validated against the versioned schema."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-structured-outputs"
+sources: "guidance"
+sources: "json-schema"
+sources: "openai-structured-outputs"
+sources: "outlines"

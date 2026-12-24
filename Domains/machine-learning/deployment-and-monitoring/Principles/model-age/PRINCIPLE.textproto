@@ -3,6 +3,21 @@ name: "Model Age"
 law: "Model age is monitored. A model is a perishable artifact."
 why: "The world the model was trained on keeps moving. Age is the cheapest drift alarm there is, and it needs no labels."
 how: "Record training date with every model. Set a review age per model before it ships."
-deliberate_break: "A model in a stationary environment may ship without a review age when the world it encodes does not move. Assuming stationarity is the defect."
-standards: "mlcc-monitoring"
-practitioner_notes: "madewithml-monitoring"
+scope: "Situations in Deployment And Monitoring that involve model age."
+break_allowed: true
+deliberate_break {
+  condition: "A model in a stationary environment may ship without a review age when the world it encodes does not move. Assuming stationarity is the defect."
+  justification: "In the stated situation the trade-off for 'Model Age' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "madewithml-monitoring"
+  relevance: "Source supports principle 'Model Age' (model-age) of Deployment And Monitoring: Model age is monitored. A model is a perishable artifact."
+}
+evidence {
+  source_id: "mlcc-monitoring"
+  relevance: "Source supports principle 'Model Age' (model-age) of Deployment And Monitoring: Model age is monitored. A model is a perishable artifact."
+}
+related_guides: "deployment-and-monitoring-leakage-watched"
+related_guides: "deployment-and-monitoring-skew-monitored"
+related_guides: "error-analysis-delayed-outcomes"

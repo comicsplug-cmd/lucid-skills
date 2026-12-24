@@ -1,0 +1,63 @@
+id: "boundaries-own-every-flow-end-to-end"
+principle_id: "end-to-end-ownership"
+title: "Own each flow end to end and guard its boundary."
+when: "Two services share a table. A boundary is drawn but nothing checks it. A flow spans four teams."
+when_not: "The scope of 'End-to-End Ownership' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Draw a boundary only where the two sides change independently."
+  condition: "always"
+  expected: "Observable result after completing 'Draw a boundary only where the two sides change independently'"
+}
+steps {
+  instruction: "Assign one owner to the whole flow, interface, logic and data."
+  condition: "always"
+  expected: "Observable result after completing 'Assign one owner to the whole flow, interface, logic and data'"
+}
+steps {
+  instruction: "Enforce the boundary at runtime, not only in the diagram."
+  condition: "always"
+  expected: "Observable result after completing 'Enforce the boundary at runtime, not only in the diagram'"
+}
+steps {
+  instruction: "Prove the boundary by replacing one side without touching the other."
+  condition: "always"
+  expected: "Observable result after completing 'Prove the boundary by replacing one side without touching the other'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "End-to-End Ownership code artifact 1"
+  language: "python"
+  body: "class Orders:\n    # One owner owns interface, logic and data for this capability.\n    def __init__(self, table):\n        self.table = table\n\n    def place(self, order):\n        if order['total'] < 0:\n            raise ValueError('boundary check, not diagram comment')\n        self.table.append(order)\n        return order['id']\n\norders = Orders([])\nprint(orders.place({'id': 'o1', 'total': 20}))\n\n# Proof by replacement: a second implementation satisfies the same boundary.\nclass OrdersFromCache(Orders):\n    def place(self, order):\n        return f'cached:{order[\"id\"]}'\n\nprint(OrdersFromCache([]).place({'id': 'o2', 'total': 5}))\nprint('a shared table written by two services would dissolve this boundary')"
+}
+pitfalls: "Boundary drawn over code that always changes together → a seam with no load."
+pitfalls: "Interface owned by one team, data by another → no one can change the flow alone."
+pitfalls: "Boundary in the diagram only → it erodes at the first deadline."
+pitfalls: "Mirror copy added without measuring lag and rebuild cost → a second system nobody budgeted."
+verify {
+  method: "observation"
+  pass_condition: "Each boundary separates sides that change independently."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each capability has one owner from interface to data."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Boundary rules are enforced at runtime."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "One side has been replaced without changing the other."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any mirror states its lag and rebuild cost."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-bounded-context"
+sources: "fowler-integration-database"
+sources: "wikipedia-end-to-end"

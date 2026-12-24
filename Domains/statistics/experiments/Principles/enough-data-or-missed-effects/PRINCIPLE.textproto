@@ -3,7 +3,25 @@ name: "Enough Data or Missed Effects"
 law: "It is possible to miss a real effect simply by not taking enough data."
 why: "Underpowered studies miss viable medicines and important side-effects alike. Absence of significance in a small study is absence of evidence, stated plainly."
 how: "Size the study to the smallest effect worth detecting before collecting anything."
-deliberate_break: "A study may accept low power when the effect sought is large or the cost of a false positive is high. Declare that trade. Reading non-significance as proof of absence is the defect."
-standards: "ose-power"
-practitioner_notes: "sdw-power"
-practitioner_notes: "sdw-stopping-rules"
+scope: "Situations in Experiments that involve enough data or missed effects."
+break_allowed: true
+deliberate_break {
+  condition: "A study may accept low power when the effect sought is large or the cost of a false positive is high. Declare that trade. Reading non-significance as proof of absence is the defect."
+  justification: "In the stated situation the trade-off for 'Enough Data or Missed Effects' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ose-power"
+  relevance: "Source supports principle 'Enough Data or Missed Effects' (enough-data-or-missed-effects) of Experiments: It is possible to miss a real effect simply by not taking enough data."
+}
+evidence {
+  source_id: "sdw-power"
+  relevance: "Source supports principle 'Enough Data or Missed Effects' (enough-data-or-missed-effects) of Experiments: It is possible to miss a real effect simply by not taking enough data."
+}
+evidence {
+  source_id: "sdw-stopping-rules"
+  relevance: "Source supports principle 'Enough Data or Missed Effects' (enough-data-or-missed-effects) of Experiments: It is possible to miss a real effect simply by not taking enough data."
+}
+related_guides: "experiments-plan-power-before-collecting"
+related_guides: "experiments-power-factors-planned"
+related_guides: "regression-check-regression-to-the-mean"

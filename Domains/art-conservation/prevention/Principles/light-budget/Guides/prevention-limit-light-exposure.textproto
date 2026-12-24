@@ -1,0 +1,50 @@
+id: "prevention-limit-light-exposure"
+principle_id: "light-budget"
+title: "Set lux, UV filtration, and display hours from material sensitivity."
+when: "A sensitive work is placed on display, near a window, or under unshielded lamps."
+when_not: "The scope of 'Light Budget' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Classify the material sensitivity (high: textiles, paper, watercolors, photographs, feathers; medium: oil and acrylic paint, polychrome, wood)."
+  condition: "always"
+  expected: "Observable result after completing 'Classify the material sensitivity (high: textiles, paper, watercolors, photographs, feathers; medium: oil and acrylic paint, polychrome, wood)'"
+}
+steps {
+  instruction: "Eliminate daylight or add UV-filtering film and blinds so UV stays below 75 uW/lm (target 0 to 10 uW/lm)."
+  condition: "always"
+  expected: "Observable result after completing 'Eliminate daylight or add UV-filtering film and blinds so UV stays below 75 uW/lm (target 0 to 10 uW/lm)'"
+}
+steps {
+  instruction: "Set visible light at or below 50 lux for high-sensitivity works and 150 lux for medium-sensitivity works."
+  condition: "always"
+  expected: "Observable result after completing 'Set visible light at or below 50 lux for high-sensitivity works and 150 lux for medium-sensitivity works'"
+}
+steps {
+  instruction: "Calculate absolute UV exposure in mW/m2 with UV_Ab = (lux * UV_R) / 1000 and multiply lux by annual open hours to track cumulative dose."
+  condition: "always"
+  expected: "Observable result after completing 'Calculate absolute UV exposure in mW/m2 with UV_Ab = (lux * UV_R) / 1000 and multiply lux by annual open hours to track cumulative dose'"
+}
+steps {
+  instruction: "Shorten open hours with timers, curtains, or rotation schedules when a higher lux level is needed for viewing."
+  condition: "always"
+  expected: "Observable result after completing 'Shorten open hours with timers, curtains, or rotation schedules when a higher lux level is needed for viewing'"
+}
+pitfalls: "Checking lux without measuring UV misses rapid yellowing and embrittlement from unshielded daylight or fluorescent tubes."
+pitfalls: "Lowering lux for a short gallery run without counting open hours ignores cumulative dose across years."
+pitfalls: "Infrared heat from close spotlights dries and warps wood, paint, and parchment."
+verify {
+  method: "observation"
+  pass_condition: "Measured UV is at or below 75 uW/lm at the object surface (0 to 10 uW/lm preferred)."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Measured lux matches the object sensitivity tier (<= 50 lux high, <= 150 lux medium)."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Annual lux-hours and any rotation rest dates are logged in the exhibition record."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "case-rotating-paper-display"
+sources: "cci-light-levels"

@@ -3,8 +3,29 @@ name: "Invented Metric Guard"
 law: "A metric is defined against explicit success criteria, never invented to look precise."
 why: "Success criteria come first. Raw agreement can mislead on imbalanced classes, and undefined scores hide failures."
 how: "Define per-case pass conditions and report counts, precision, recall, and confidence intervals rather than a vague score."
-deliberate_break: "A score may appear without definition. Reporting an invented or misleading metric is the defect."
-standards: "anthropic-evals"
-standards: "ragas"
-practitioner_notes: "hamel-husain-evals"
-practitioner_notes: "llm-as-judge"
+scope: "Situations in Evaluation that involve invented metric guard."
+break_allowed: true
+deliberate_break {
+  condition: "A score may appear without definition. Reporting an invented or misleading metric is the defect."
+  justification: "In the stated situation the trade-off for 'Invented Metric Guard' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-evals"
+  relevance: "Source supports principle 'Invented Metric Guard' (invented-metric-guard) of Evaluation: A metric is defined against explicit success criteria, never invented to look precise."
+}
+evidence {
+  source_id: "hamel-husain-evals"
+  relevance: "Source supports principle 'Invented Metric Guard' (invented-metric-guard) of Evaluation: A metric is defined against explicit success criteria, never invented to look precise."
+}
+evidence {
+  source_id: "llm-as-judge"
+  relevance: "Source supports principle 'Invented Metric Guard' (invented-metric-guard) of Evaluation: A metric is defined against explicit success criteria, never invented to look precise."
+}
+evidence {
+  source_id: "ragas"
+  relevance: "Source supports principle 'Invented Metric Guard' (invented-metric-guard) of Evaluation: A metric is defined against explicit success criteria, never invented to look precise."
+}
+related_guides: "evaluation-end-to-end-eval"
+related_guides: "evaluation-eval-loop"
+related_guides: "evaluation-judge-calibration"

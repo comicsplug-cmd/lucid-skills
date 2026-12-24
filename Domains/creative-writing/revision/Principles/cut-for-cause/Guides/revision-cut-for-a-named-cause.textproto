@@ -1,0 +1,39 @@
+id: "revision-cut-for-a-named-cause"
+principle_id: "cut-for-cause"
+title: "Cut a line only for a named cause"
+when: "A good line is cut because the editor was tired."
+when_not: "The scope of 'Cut For Cause' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the cause"
+  condition: "always"
+  expected: "Observable result after completing 'Name the cause'"
+}
+steps {
+  instruction: "Cut the line"
+  condition: "always"
+  expected: "Observable result after completing 'Cut the line'"
+}
+steps {
+  instruction: "Check the scene still works"
+  condition: "always"
+  expected: "Observable result after completing 'Check the scene still works'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Cut For Cause code artifact 1"
+  language: "rust"
+  body: "pub fn has_cause(cause: &str) -> bool { !cause.is_empty() }"
+}
+pitfalls: "The cut removes a needed clue"
+pitfalls: "The scene loses its turn"
+verify {
+  method: "observation"
+  pass_condition: "Each cut has a named cause"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The scene works after the cut"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-creative-writing"

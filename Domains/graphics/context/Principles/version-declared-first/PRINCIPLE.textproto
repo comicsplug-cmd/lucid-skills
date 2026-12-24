@@ -3,5 +3,17 @@ name: "Version Declared First"
 law: "The context version and profile are declared before the window is created."
 why: "Hints such as GLFW_CONTEXT_VERSION_MINOR 3 with GLFW_OPENGL_CORE_PROFILE must precede creation. The context cannot be renegotiated afterward."
 how: "Declare the context version and profile before creating the window that needs them."
-deliberate_break: "A context may be created with defaults when only legacy fixed-function features are used. Needing a core profile without declaring it first is the defect."
-practitioner_notes: "learnopengl-hello-window"
+scope: "Situations in Context that involve version declared first."
+break_allowed: true
+deliberate_break {
+  condition: "A context may be created with defaults when only legacy fixed-function features are used. Needing a core profile without declaring it first is the defect."
+  justification: "In the stated situation the trade-off for 'Version Declared First' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "learnopengl-hello-window"
+  relevance: "Source supports principle 'Version Declared First' (version-declared-first) of Context: The context version and profile are declared before the window is created."
+}
+related_guides: "context-hardware-acceleration"
+related_guides: "context-initialize-context-before-configuring"
+related_guides: "render-loop-frame-budget"

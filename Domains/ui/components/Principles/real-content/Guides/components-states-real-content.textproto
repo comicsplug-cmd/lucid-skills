@@ -1,0 +1,69 @@
+id: "components-states-real-content"
+principle_id: "real-content"
+title: "Design every state with real content and visible focus."
+when: "A component is delivered as one screenshot. Real data breaks the mockup. Keyboard users cannot see where they are."
+when_not: "The scope of 'Real Content' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List every state the component can be in and design each one, including focus."
+  condition: "always"
+  expected: "Observable result after completing 'List every state the component can be in and design each one, including focus'"
+}
+steps {
+  instruction: "Fill the design with the longest, shortest and missing content the product really has."
+  condition: "always"
+  expected: "Observable result after completing 'Fill the design with the longest, shortest and missing content the product really has'"
+}
+steps {
+  instruction: "Reserve space so state changes do not move the reader's content."
+  condition: "always"
+  expected: "Observable result after completing 'Reserve space so state changes do not move the reader's content'"
+}
+steps {
+  instruction: "Size targets for human movement and keep the focus indicator visible."
+  condition: "always"
+  expected: "Observable result after completing 'Size targets for human movement and keep the focus indicator visible'"
+}
+steps {
+  instruction: "Test the states consumers compose, not just the ones you designed."
+  condition: "always"
+  expected: "Observable result after completing 'Test the states consumers compose, not just the ones you designed'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Real Content code artifact 1"
+  language: "html"
+  body: "<style>\n  .button { min-block-size: 44px; padding: 0 16px; }\n  .button:focus-visible { outline: 3px solid #0f62fe; outline-offset: 2px; }\n  .button[disabled] { opacity: 0.5; cursor: not-allowed; }\n  .button__spinner { inline-size: 1em; }        /* spinner slot reserved: no layout shift */\n  .field__error { min-block-size: 1.5em; }       /* error text has a home before it exists */\n</style>\n\n<button class=\"button\" type=\"submit\">\n  <span class=\"button__spinner\" aria-hidden=\"true\"></span>\n  Save report\n</button>\n<p class=\"field__error\" role=\"status\"></p>\n\n<!-- Real content: the actual 41-character project name, an empty description,\n     and the loading, error and disabled states — not one perfect screenshot. -->"
+}
+pitfalls: "Only the default state designed → loading, error and disabled are invented in code."
+pitfalls: "Lorem ipsum in the mockup → real labels wrap and the layout was never tested."
+pitfalls: "Error text inserted with no reserved slot → the form jumps as it appears."
+pitfalls: "Outline: none on focus → keyboard users lose their place."
+pitfalls: "Consumer states unconsidered → a disabled-loading combination renders nonsense."
+verify {
+  method: "observation"
+  pass_condition: "Every state, including focus and error, has a deliberate design."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Designs use real content at its real extremes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "State changes cause no unexpected layout shift."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Targets meet the size guidance and focus is always visible."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Composed consumer states are enumerated and tested."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-real-content"
+sources: "nng-states"
+sources: "wcag-focus-visible"

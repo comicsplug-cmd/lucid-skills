@@ -1,0 +1,33 @@
+id: "information-architecture-keep-navigation-visible"
+principle_id: "navigation-visible"
+title: "Keep the main navigation visible."
+when: "A design hides the main navigation behind a menu control."
+when_not: "The scope of 'Navigation Visible' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the main destinations."
+  condition: "always"
+  expected: "Observable result after completing 'List the main destinations'"
+}
+steps {
+  instruction: "Show the main destinations on the page."
+  condition: "always"
+  expected: "Observable result after completing 'Show the main destinations on the page'"
+}
+steps {
+  instruction: "Use a visible menu control only on a small screen."
+  condition: "always"
+  expected: "Observable result after completing 'Use a visible menu control only on a small screen'"
+}
+pitfalls: "A hamburger menu hides the main path on a desktop screen."
+pitfalls: "The menu control has no text label."
+verify {
+  method: "observation"
+  pass_condition: "The main destinations are visible on a desktop screen."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The menu control is visible on a small screen."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-hamburger-menus"

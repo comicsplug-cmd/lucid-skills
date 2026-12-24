@@ -3,5 +3,16 @@ name: "Background Visible"
 law: "Show the user that background work runs."
 why: "A task with no visible state looks like a hang."
 how: "Show a progress state near the action. Show the result when the task ends."
-deliberate_break: "Hide progress only when the task ends in one second. State the time bound."
-practitioner_notes: "android-activity"
+scope: "Situations in Background that involve background visible."
+break_allowed: true
+deliberate_break {
+  condition: "Hide progress only when the task ends in one second. State the time bound."
+  justification: "In the stated situation the trade-off for 'Background Visible' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "android-activity"
+  relevance: "Source supports principle 'Background Visible' (background-visible) of Background: Show the user that background work runs."
+}
+related_guides: "activity-own-the-window"
+related_guides: "state-return-new-state"

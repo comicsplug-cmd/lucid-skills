@@ -1,0 +1,39 @@
+id: "concept-state-why-each-work-is-in"
+principle_id: "selection-reason"
+title: "Write the reason for each selected work"
+when: "A work is in the show because it was available."
+when_not: "The scope of 'Selection Reason' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the reason for each work"
+  condition: "always"
+  expected: "Observable result after completing 'Write the reason for each work'"
+}
+steps {
+  instruction: "Check it against the question"
+  condition: "always"
+  expected: "Observable result after completing 'Check it against the question'"
+}
+steps {
+  instruction: "Remove works with no reason"
+  condition: "always"
+  expected: "Observable result after completing 'Remove works with no reason'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Selection Reason code artifact 1"
+  language: "rust"
+  body: "pub fn selected(reason: &str) -> bool { !reason.trim().is_empty() }"
+}
+pitfalls: "The work is present because it is famous"
+pitfalls: "The reason does not answer the question"
+verify {
+  method: "observation"
+  pass_condition: "Each work has a written reason"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The reason answers the question"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-curation"

@@ -3,5 +3,16 @@ name: "Authoritative Per Domain"
 law: "Each domain has at least one authoritative server publishing its information."
 why: "The authoritative answer is the source of truth for a name. Caches and resolvers only repeat it, accurately or late."
 how: "Compare the authoritative answer with what clients actually received when a name misbehaves."
-deliberate_break: "A local override may intentionally diverge from the authoritative zone for testing or a failover drill. Silently diverging from authority in production is the defect."
-practitioner_notes: "wikipedia-dns"
+scope: "Situations in Dns that involve authoritative per domain."
+break_allowed: true
+deliberate_break {
+  condition: "A local override may intentionally diverge from the authoritative zone for testing or a failover drill. Silently diverging from authority in production is the defect."
+  justification: "In the stated situation the trade-off for 'Authoritative Per Domain' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "wikipedia-dns"
+  relevance: "Source supports principle 'Authoritative Per Domain' (authoritative-per-domain) of Dns: Each domain has at least one authoritative server publishing its information."
+}
+related_guides: "dns-distributed-database"
+related_guides: "dns-names-to-addresses"

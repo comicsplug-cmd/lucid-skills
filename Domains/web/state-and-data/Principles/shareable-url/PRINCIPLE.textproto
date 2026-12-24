@@ -3,7 +3,25 @@ name: "Shareable URL"
 law: "The URL is the owner of anything a user would share."
 why: "A filter held in component state vanishes on reload and cannot be sent to a colleague. A shareable view that is not in the URL is not shareable."
 how: "Put filters, pagination and selected tabs in the URL."
-deliberate_break: "Private transient state such as an unsent keystroke may stay local. Filters, pagination and tabs kept out of the URL are the defect."
-standards: "mdn-history"
-standards: "react-state-structure"
-practitioner_notes: "tanstack-query"
+scope: "Situations in State And Data that involve shareable url."
+break_allowed: true
+deliberate_break {
+  condition: "Private transient state such as an unsent keystroke may stay local. Filters, pagination and tabs kept out of the URL are the defect."
+  justification: "In the stated situation the trade-off for 'Shareable URL' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-history"
+  relevance: "Source supports principle 'Shareable URL' (shareable-url) of State And Data: The URL is the owner of anything a user would share."
+}
+evidence {
+  source_id: "react-state-structure"
+  relevance: "Source supports principle 'Shareable URL' (shareable-url) of State And Data: The URL is the owner of anything a user would share."
+}
+evidence {
+  source_id: "tanstack-query"
+  relevance: "Source supports principle 'Shareable URL' (shareable-url) of State And Data: The URL is the owner of anything a user would share."
+}
+related_guides: "client-routing-back"
+related_guides: "client-routing-prefetching"
+related_guides: "client-routing-route-change"

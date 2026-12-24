@@ -1,0 +1,36 @@
+id: "performance-percentile"
+principle_id: "percentile"
+title: "Measure the field first and treat lab scores as a way to reproduce, not to claim."
+when: "When working on performance and the rule 'Percentile' applies. The metric is the 75th percentile of real sessions."
+when_not: "The scope of 'Percentile' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the field first and treat lab scores as a way to reproduce, not to claim."
+  condition: "always"
+  expected: "Observable result after completing 'Measure the field first and treat lab scores as a way to reproduce, not to claim'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: lab runs may reproduce and debug a regression."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: lab runs may reproduce and debug a regression'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A local Lighthouse run on a warm cache measures a machine no visitor has."
+pitfalls: "It is a debugging aid rather than the thing being reported."
+pitfalls: "Claiming the metric from a warm local Lighthouse run is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the metric is the 75th percentile of real sessions."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: claiming the metric from a warm local Lighthouse run does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "webdev-budgets"
+sources: "webdev-field"
+sources: "webdev-vitals"

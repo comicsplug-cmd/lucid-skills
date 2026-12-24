@@ -1,0 +1,39 @@
+id: "analysis-describe-before-interpret"
+principle_id: "describe-first"
+title: "Describe the visible work before interpretation"
+when: "The essay gives a meaning with no visible evidence."
+when_not: "The scope of 'Describe First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Describe the work"
+  condition: "always"
+  expected: "Observable result after completing 'Describe the work'"
+}
+steps {
+  instruction: "List the visible facts"
+  condition: "always"
+  expected: "Observable result after completing 'List the visible facts'"
+}
+steps {
+  instruction: "Add interpretation after the facts"
+  condition: "always"
+  expected: "Observable result after completing 'Add interpretation after the facts'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Describe First code artifact 1"
+  language: "rust"
+  body: "pub fn has_facts(facts: &[&str]) -> bool { !facts.is_empty() }"
+}
+pitfalls: "The meaning has no visual evidence"
+pitfalls: "The description misses the object"
+verify {
+  method: "observation"
+  pass_condition: "The description names visible facts"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Interpretation cites the facts"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-history"

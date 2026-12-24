@@ -1,0 +1,52 @@
+id: "config-validate-at-startup"
+principle_id: "required-config"
+title: "Validate config at startup. Fail fast on missing required values."
+when: "An application starts without checking config. A config key is missing at runtime. Config is baked into a container image."
+when_not: "The scope of 'Required Config' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Validate all required config on startup."
+  condition: "always"
+  expected: "Observable result after completing 'Validate all required config on startup'"
+}
+steps {
+  instruction: "Fail fast if any required value is absent."
+  condition: "always"
+  expected: "Observable result after completing 'Fail fast if any required value is absent'"
+}
+steps {
+  instruction: "Keep environment-specific values out of artifacts."
+  condition: "always"
+  expected: "Observable result after completing 'Keep environment-specific values out of artifacts'"
+}
+steps {
+  instruction: "Route infrastructure changes through version-controlled code."
+  condition: "always"
+  expected: "Observable result after completing 'Route infrastructure changes through version-controlled code'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Required Config code artifact 1"
+  language: "python"
+  body: "import os\nrequired = ['DB_URL', 'API_KEY']\nmissing = [k for k in required if not os.environ.get(k)]\nprint('missing:', missing if missing else 'none')"
+}
+pitfalls: "Config read from environment at runtime must be validated. Missing values are silent failures."
+pitfalls: "A config key with no default must fail fast if absent."
+pitfalls: "Changes made through a console are untracked and unrepeatable."
+verify {
+  method: "observation"
+  pass_condition: "Startup fails when required config is missing."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Environment-specific values are not baked into artifacts."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No infrastructure changes are made through a console."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "12factor"
+sources: "k8s-docs"
+sources: "terraformweekly"

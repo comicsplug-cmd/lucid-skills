@@ -1,0 +1,49 @@
+id: "draft-name-the-subject-and-one-fact"
+principle_id: "name-the-subject"
+title: "Name the subject and one fact in the headline."
+when: "A headline could fit any product in the category."
+when_not: "The scope of 'Name the Subject' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the subject as a noun the reader already knows: the books, the van, the onboarding email."
+  condition: "always"
+  expected: "Observable result after completing 'Write the subject as a noun the reader already knows: the books, the van, the onboarding email'"
+}
+steps {
+  instruction: "Add one specific fact: a number, a time, a place, or a named object."
+  condition: "always"
+  expected: "Observable result after completing 'Add one specific fact: a number, a time, a place, or a named object'"
+}
+steps {
+  instruction: "Delete adjectives that carry no fact: powerful, seamless, next-generation."
+  condition: "always"
+  expected: "Observable result after completing 'Delete adjectives that carry no fact: powerful, seamless, next-generation'"
+}
+steps {
+  instruction: "Read the headline without the brand name. If it still means something, keep it."
+  condition: "always"
+  expected: "Observable result after completing 'Read the headline without the brand name. If it still means something, keep it'"
+}
+steps {
+  instruction: "Move the fact to the subhead only when the headline needs to stay short."
+  condition: "always"
+  expected: "Observable result after completing 'Move the fact to the subhead only when the headline needs to stay short'"
+}
+pitfalls: "The headline says Unlock your potential."
+pitfalls: "The headline says The future of work with no subject."
+pitfalls: "The fact is a round number with no source."
+verify {
+  method: "observation"
+  pass_condition: "The headline names a concrete subject."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The headline carries one specific fact."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No adjective is doing the work of a fact."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "case-rolls-royce-headline"

@@ -1,0 +1,34 @@
+id: "pipelines-rebuilding-stages"
+principle_id: "rebuilding-stages"
+title: "Cache stages by input hash and rebuild only what changed."
+when: "When working on pipelines and the rule 'Rebuilding Stages' applies. Rebuilding every stage on every change wastes time and masks flaky steps."
+when_not: "The scope of 'Rebuilding Stages' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Cache stages by input hash and rebuild only what changed."
+  condition: "always"
+  expected: "Observable result after completing 'Cache stages by input hash and rebuild only what changed'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: rebuilding every stage on every change wastes time and masks flaky steps."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: rebuilding every stage on every change wastes time and masks flaky steps'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Full rebuilds waste time and mask flaky individual steps."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that rebuilding every stage on every change wastes time and masks flaky steps."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "dora-metrics"
+sources: "slsa"
+sources: "sre-book"

@@ -1,0 +1,40 @@
+id: "synchronization-duration-holds-the-frame"
+principle_id: "duration-holds-the-frame"
+title: "Hold and drop frames by timestamp and duration."
+when: "When working on synchronization and the rule 'Duration Holds the Frame' applies. Each frame holds for its duration, so streams meet at presentation times."
+when_not: "The scope of 'Duration Holds the Frame' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Hold and drop frames by timestamp and duration."
+  condition: "always"
+  expected: "Observable result after completing 'Hold and drop frames by timestamp and duration'"
+}
+steps {
+  instruction: "Never by decode order."
+  condition: "always"
+  expected: "Observable result after completing 'Never by decode order'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: variable-frame-rate content may let presentation timestamps alone decide holds."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: variable-frame-rate content may let presentation timestamps alone decide holds'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A frame's duration is its display lifetime after adjustments."
+pitfalls: "Synchronization is the discipline of those lifetimes overlapping correctly."
+pitfalls: "Ignoring duration where frames carry one is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that each frame holds for its duration, so streams meet at presentation times."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: ignoring duration where frames carry one does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "gstreamer-elements"
+sources: "mdn-videoframe"

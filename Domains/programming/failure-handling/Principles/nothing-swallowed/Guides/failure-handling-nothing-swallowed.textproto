@@ -1,0 +1,39 @@
+id: "failure-handling-nothing-swallowed"
+principle_id: "nothing-swallowed"
+title: "Log the failure with context and re-raise it, or handle it completely."
+when: "When working on failure handling and the rule 'Nothing Swallowed' applies. A caught failure is handled, logged, or re-raised. It is never dropped."
+when_not: "The scope of 'Nothing Swallowed' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Log the failure with context and re-raise it, or handle it completely."
+  condition: "always"
+  expected: "Observable result after completing 'Log the failure with context and re-raise it, or handle it completely'"
+}
+steps {
+  instruction: "An empty handler is a defect."
+  condition: "always"
+  expected: "Observable result after completing 'An empty handler is a defect'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a top-level boundary may log and stop the request."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a top-level boundary may log and stop the request'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A dropped failure leaves the caller believing an operation succeeded, and the damage surfaces far from its cause."
+pitfalls: "Returning success after dropping a failure is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a caught failure is handled, logged, or re-raised. It is never dropped."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: returning success after dropping a failure does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "python-exceptions"
+sources: "rust-result"

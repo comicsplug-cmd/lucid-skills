@@ -1,0 +1,33 @@
+id: "document-purpose-show-a-small-example"
+principle_id: "small-example"
+title: "Show a small example that runs."
+when: "A document lists features but shows no code."
+when_not: "The scope of 'Small Example' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the smallest code that runs."
+  condition: "always"
+  expected: "Observable result after completing 'Write the smallest code that runs'"
+}
+steps {
+  instruction: "Show the input and the output."
+  condition: "always"
+  expected: "Observable result after completing 'Show the input and the output'"
+}
+steps {
+  instruction: "Run the example before you publish it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the example before you publish it'"
+}
+pitfalls: "The example needs a hidden setup step."
+pitfalls: "The output in the text differs from the real output."
+verify {
+  method: "observation"
+  pass_condition: "The example runs as written."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The output in the text matches the real output."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "writethedocs-guide-4"

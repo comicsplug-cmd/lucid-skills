@@ -3,6 +3,21 @@ name: "Harm Escalation"
 law: "Uncertain or high-risk guardrail results route to human review rather than silent pass or block."
 why: "Automated checks are imperfect. When checks run independently, the harness must decide whether to continue, and borderline harm needs a reviewer."
 how: "Classify severity, escalate uncertain or high-risk cases with context, and audit every decision."
-deliberate_break: "Borderline cases may pass or block silently. Routing uncertain harm to no human is the defect."
-standards: "nemo-guardrails"
-standards: "owasp-prompt-injection"
+scope: "Situations in Guardrails that involve harm escalation."
+break_allowed: true
+deliberate_break {
+  condition: "Borderline cases may pass or block silently. Routing uncertain harm to no human is the defect."
+  justification: "In the stated situation the trade-off for 'Harm Escalation' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "nemo-guardrails"
+  relevance: "Source supports principle 'Harm Escalation' (harm-escalation) of Guardrails: Uncertain or high-risk guardrail results route to human review rather than silent pass or block."
+}
+evidence {
+  source_id: "owasp-prompt-injection"
+  relevance: "Source supports principle 'Harm Escalation' (harm-escalation) of Guardrails: Uncertain or high-risk guardrail results route to human review rather than silent pass or block."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

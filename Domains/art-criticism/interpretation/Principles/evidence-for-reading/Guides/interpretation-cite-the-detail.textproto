@@ -1,0 +1,39 @@
+id: "interpretation-cite-the-detail"
+principle_id: "evidence-for-reading"
+title: "Support each reading with a detail"
+when: "The reading rests on the title only."
+when_not: "The scope of 'Evidence For Reading' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "State the reading"
+  condition: "always"
+  expected: "Observable result after completing 'State the reading'"
+}
+steps {
+  instruction: "Point to the detail"
+  condition: "always"
+  expected: "Observable result after completing 'Point to the detail'"
+}
+steps {
+  instruction: "Check the support"
+  condition: "always"
+  expected: "Observable result after completing 'Check the support'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Evidence For Reading code artifact 1"
+  language: "rust"
+  body: "pub fn detail_cited(detail: &str) -> bool { !detail.is_empty() }"
+}
+pitfalls: "The reading ignores the image"
+pitfalls: "The detail does not support the claim"
+verify {
+  method: "observation"
+  pass_condition: "Each reading cites a detail"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The detail supports the reading"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-criticism"

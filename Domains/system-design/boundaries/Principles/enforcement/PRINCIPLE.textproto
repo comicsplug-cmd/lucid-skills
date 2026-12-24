@@ -3,7 +3,25 @@ name: "Enforcement"
 law: "A boundary nothing checks erodes on the first deadline."
 why: "Without a mechanical rule, an import added under pressure quietly becomes permanent."
 how: "Enforce the direction with an import lint, architecture test or build rule."
-deliberate_break: "A prototype may leave the boundary unguarded. A boundary with nothing checking it is the defect."
-practitioner_notes: "fowler-bounded-context"
-practitioner_notes: "fowler-integration-database"
-practitioner_notes: "wikipedia-end-to-end"
+scope: "Situations in Boundaries that involve enforcement."
+break_allowed: true
+deliberate_break {
+  condition: "A prototype may leave the boundary unguarded. A boundary with nothing checking it is the defect."
+  justification: "In the stated situation the trade-off for 'Enforcement' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-bounded-context"
+  relevance: "Source supports principle 'Enforcement' (enforcement) of Boundaries: A boundary nothing checks erodes on the first deadline."
+}
+evidence {
+  source_id: "fowler-integration-database"
+  relevance: "Source supports principle 'Enforcement' (enforcement) of Boundaries: A boundary nothing checks erodes on the first deadline."
+}
+evidence {
+  source_id: "wikipedia-end-to-end"
+  relevance: "Source supports principle 'Enforcement' (enforcement) of Boundaries: A boundary nothing checks erodes on the first deadline."
+}
+related_guides: "boundaries-mirroring-cost"
+related_guides: "boundaries-own-every-flow-end-to-end"
+related_guides: "boundaries-proof-by-replacement"

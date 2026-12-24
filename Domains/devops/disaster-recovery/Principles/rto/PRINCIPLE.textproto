@@ -3,6 +3,21 @@ name: "RTO"
 law: "A recovery time objective must be measured to be a target."
 why: "An unmeasured RTO is a hope, not a commitment."
 how: "Measure restore time in drills and set the RTO from observed results."
-deliberate_break: "A recovery time objective that is never measured is a hope, not a target."
-practitioner_notes: "k8s-docs"
-practitioner_notes: "sre-book"
+scope: "Situations in Disaster Recovery that involve rto."
+break_allowed: true
+deliberate_break {
+  condition: "A recovery time objective that is never measured is a hope, not a target."
+  justification: "In the stated situation the trade-off for 'RTO' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "k8s-docs"
+  relevance: "Source supports principle 'RTO' (rto) of Disaster Recovery: A recovery time objective must be measured to be a target."
+}
+evidence {
+  source_id: "sre-book"
+  relevance: "Source supports principle 'RTO' (rto) of Disaster Recovery: A recovery time objective must be measured to be a target."
+}
+related_guides: "cloud-cost-halts"
+related_guides: "cloud-cost-second-largest"
+related_guides: "cloud-cost-tag"

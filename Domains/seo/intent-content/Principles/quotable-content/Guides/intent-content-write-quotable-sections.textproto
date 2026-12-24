@@ -1,0 +1,33 @@
+id: "intent-content-write-quotable-sections"
+principle_id: "quotable-content"
+title: "Write sections that a reader can quote."
+when: "A section buries the answer in a long narrative."
+when_not: "The scope of 'Quotable Content' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the answer in one sentence."
+  condition: "always"
+  expected: "Observable result after completing 'Write the answer in one sentence'"
+}
+steps {
+  instruction: "Add the fact and the source."
+  condition: "always"
+  expected: "Observable result after completing 'Add the fact and the source'"
+}
+steps {
+  instruction: "Keep the section self-contained."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the section self-contained'"
+}
+pitfalls: "The answer has no fact."
+pitfalls: "The section needs another section to make sense."
+verify {
+  method: "observation"
+  pass_condition: "Each section has one answer sentence."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each claim has a source."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "seo-geo"

@@ -3,6 +3,21 @@ name: "Single Source"
 law: "A value has one source of truth: the owner that declares it, never copies synced by hand."
 why: "Copies become several facts after the first change that misses one. The owner stays authoritative and copies go stale."
 how: "Declare the value once in its owner's @State or shared @Observable model and pass it down."
-deliberate_break: "An isolated draft form may snapshot while editing. Keeping two live copies in sync by hand is the defect."
-standards: "apple-swiftui-state"
-practitioner_notes: "hws-state-observable"
+scope: "Situations in State that involve single source."
+break_allowed: true
+deliberate_break {
+  condition: "An isolated draft form may snapshot while editing. Keeping two live copies in sync by hand is the defect."
+  justification: "In the stated situation the trade-off for 'Single Source' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "apple-swiftui-state"
+  relevance: "Source supports principle 'Single Source' (single-source) of State: A value has one source of truth: the owner that declares it, never copies synced by hand."
+}
+evidence {
+  source_id: "hws-state-observable"
+  relevance: "Source supports principle 'Single Source' (single-source) of State: A value has one source of truth: the owner that declares it, never copies synced by hand."
+}
+related_guides: "navigation-container-owns-the-stack"
+related_guides: "navigation-declare-destinations-at-the-link"
+related_guides: "navigation-title-states-place"

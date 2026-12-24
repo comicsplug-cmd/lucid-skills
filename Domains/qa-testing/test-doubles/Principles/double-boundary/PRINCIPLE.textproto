@@ -3,5 +3,16 @@ name: "Double Boundary"
 law: "Test doubles stay inside the test boundary."
 why: "A double that reaches production or shared state defeats the purpose of isolation."
 how: "Seal doubles so they cannot affect anything outside the test."
-deliberate_break: "A double may cross into production code. Not sealing the test boundary is the defect."
-practitioner_notes: "martin-fowler-mocks"
+scope: "Situations in Test Doubles that involve double boundary."
+break_allowed: true
+deliberate_break {
+  condition: "A double may cross into production code. Not sealing the test boundary is the defect."
+  justification: "In the stated situation the trade-off for 'Double Boundary' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "martin-fowler-mocks"
+  relevance: "Source supports principle 'Double Boundary' (double-boundary) of Test Doubles: Test doubles stay inside the test boundary."
+}
+related_guides: "test-doubles-fake-s-contract"
+related_guides: "test-doubles-interaction-check"

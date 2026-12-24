@@ -3,7 +3,25 @@ name: "Two Owners"
 law: "Two owners can both be correct when they hold different facts."
 why: "A server cache holds the confirmed record and a form draft holds unconfirmed intent. Reconciling them is the feature rather than a duplication bug."
 how: "Name each owner's fact and define the moment one supersedes the other."
-deliberate_break: "Two owners of the same fact still violate single ownership. Treating different facts as duplication to merge is the defect."
-standards: "mdn-history"
-standards: "react-state-structure"
-practitioner_notes: "tanstack-query"
+scope: "Situations in State And Data that involve two owners."
+break_allowed: true
+deliberate_break {
+  condition: "Two owners of the same fact still violate single ownership. Treating different facts as duplication to merge is the defect."
+  justification: "In the stated situation the trade-off for 'Two Owners' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-history"
+  relevance: "Source supports principle 'Two Owners' (two-owners) of State And Data: Two owners can both be correct when they hold different facts."
+}
+evidence {
+  source_id: "react-state-structure"
+  relevance: "Source supports principle 'Two Owners' (two-owners) of State And Data: Two owners can both be correct when they hold different facts."
+}
+evidence {
+  source_id: "tanstack-query"
+  relevance: "Source supports principle 'Two Owners' (two-owners) of State And Data: Two owners can both be correct when they hold different facts."
+}
+related_guides: "client-routing-back"
+related_guides: "client-routing-prefetching"
+related_guides: "client-routing-route-change"

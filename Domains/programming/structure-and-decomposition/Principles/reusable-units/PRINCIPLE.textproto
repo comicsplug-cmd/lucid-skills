@@ -3,6 +3,21 @@ name: "Reusable Units"
 law: "Modularity is units a caller can reuse without importing their context."
 why: "A unit that only works inside its original caller exports its internals as obligations. Every reuse pays them again."
 how: "Reuse a unit across callers, or copy it into the caller that owns its context."
-deliberate_break: "A unit tightly coupled to one caller may stay local rather than be exported. Exporting it as reusable with hidden context is the defect."
-standards: "python-defining-functions"
-practitioner_notes: "exercism-functions"
+scope: "Situations in Structure And Decomposition that involve reusable units."
+break_allowed: true
+deliberate_break {
+  condition: "A unit tightly coupled to one caller may stay local rather than be exported. Exporting it as reusable with hidden context is the defect."
+  justification: "In the stated situation the trade-off for 'Reusable Units' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "exercism-functions"
+  relevance: "Source supports principle 'Reusable Units' (reusable-units) of Structure And Decomposition: Modularity is units a caller can reuse without importing their context."
+}
+evidence {
+  source_id: "python-defining-functions"
+  relevance: "Source supports principle 'Reusable Units' (reusable-units) of Structure And Decomposition: Modularity is units a caller can reuse without importing their context."
+}
+related_guides: "structure-and-decomposition-composition"
+related_guides: "structure-and-decomposition-one-task"
+related_guides: "structure-and-decomposition-small-units-with-explicit-inputs"

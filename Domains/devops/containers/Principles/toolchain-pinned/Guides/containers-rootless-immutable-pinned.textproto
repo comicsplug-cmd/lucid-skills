@@ -1,0 +1,52 @@
+id: "containers-rootless-immutable-pinned"
+principle_id: "toolchain-pinned"
+title: "Run rootless, build immutable images, pin toolchains."
+when: "A container runs as root. An image build is not reproducible. A toolchain version is unpinned."
+when_not: "The scope of 'Toolchain Pinned' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Run containers as a configured non-root user."
+  condition: "always"
+  expected: "Observable result after completing 'Run containers as a configured non-root user'"
+}
+steps {
+  instruction: "Build images from deterministic inputs with pinned dependency versions."
+  condition: "always"
+  expected: "Observable result after completing 'Build images from deterministic inputs with pinned dependency versions'"
+}
+steps {
+  instruction: "Hash dependency files into cache keys."
+  condition: "always"
+  expected: "Observable result after completing 'Hash dependency files into cache keys'"
+}
+steps {
+  instruction: "Pin compilers, linters and package managers to exact versions."
+  condition: "always"
+  expected: "Observable result after completing 'Pin compilers, linters and package managers to exact versions'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Toolchain Pinned code artifact 1"
+  language: "python"
+  body: "from hashlib import sha256\nimport json\ndeps = {'requests': '2.28.0', 'flask': '2.3.0'}\nkey = sha256(json.dumps(deps, sort_keys=True).encode()).hexdigest()[:12]\nprint('cache key:', key)"
+}
+pitfalls: "Containers running as root are a privilege-escalation risk."
+pitfalls: "An image rebuilt from the same source must be byte-identical."
+pitfalls: "A stale layer cache can hide changed dependencies."
+verify {
+  method: "observation"
+  pass_condition: "Containers run as a non-root user."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Image rebuilds are byte-identical from the same source."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Cache keys include dependency file hashes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnk8s"
+sources: "oci-image-spec"
+sources: "terraform-docs"

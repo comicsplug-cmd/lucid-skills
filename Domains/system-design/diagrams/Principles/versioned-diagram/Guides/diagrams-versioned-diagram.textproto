@@ -1,0 +1,34 @@
+id: "diagrams-versioned-diagram"
+principle_id: "versioned-diagram"
+title: "Keep the diagram beside the code and date it, or generate it from source."
+when: "When working on diagrams and the rule 'Versioned Diagram' applies. A diagram outside version control is accurate for one afternoon."
+when_not: "The scope of 'Versioned Diagram' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Keep the diagram beside the code and date it, or generate it from source."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the diagram beside the code and date it, or generate it from source'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a throwaway whiteboard photo may expire."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a throwaway whiteboard photo may expire'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "With nothing diffable, drift is invisible until someone compares the picture to the system by hand."
+pitfalls: "The system's only diagram living outside version control is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a diagram outside version control is accurate for one afternoon."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: the system's only diagram living outside version control does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "c4model"
+sources: "fowler-continuous-integration"

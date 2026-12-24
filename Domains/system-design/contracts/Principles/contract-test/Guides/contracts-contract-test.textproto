@@ -1,0 +1,35 @@
+id: "contracts-contract-test"
+principle_id: "contract-test"
+title: "Run consumer-driven contract tests in both pipelines before release."
+when: "When working on contracts and the rule 'Contract Test' applies. A contract between independent teams is checked by tests on both sides."
+when_not: "The scope of 'Contract Test' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Run consumer-driven contract tests in both pipelines before release."
+  condition: "always"
+  expected: "Observable result after completing 'Run consumer-driven contract tests in both pipelines before release'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a contract with one in-repo consumer may be tested together."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a contract with one in-repo consumer may be tested together'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Each side's assumption about the other's behaviour is otherwise discovered in production, where the fix costs an incident."
+pitfalls: "Cross-team contracts without contract tests are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a contract between independent teams is checked by tests on both sides."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: cross-team contracts without contract tests does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-consumer-driven-contracts"
+sources: "json-schema-object"
+sources: "semver"

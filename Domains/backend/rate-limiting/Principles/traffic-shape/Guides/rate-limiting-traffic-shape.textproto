@@ -1,0 +1,40 @@
+id: "rate-limiting-traffic-shape"
+principle_id: "traffic-shape"
+title: "Choose an algorithm and window that fit the workload."
+when: "When working on rate limiting and the rule 'Traffic Shape' applies. One client shape does not describe all traffic."
+when_not: "The scope of 'Traffic Shape' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Choose an algorithm and window that fit the workload."
+  condition: "always"
+  expected: "Observable result after completing 'Choose an algorithm and window that fit the workload'"
+}
+steps {
+  instruction: "Document the batch path."
+  condition: "always"
+  expected: "Observable result after completing 'Document the batch path'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a single well-known client class may use one window."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single well-known client class may use one window'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An interactive script and a batch job have similar request rates but different useful windows."
+pitfalls: "One algorithm imposed on interactive and batch traffic is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that one client shape does not describe all traffic."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: one algorithm imposed on interactive and batch traffic does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-retry-after"
+sources: "ratelimit-headers"
+sources: "rfc6585"

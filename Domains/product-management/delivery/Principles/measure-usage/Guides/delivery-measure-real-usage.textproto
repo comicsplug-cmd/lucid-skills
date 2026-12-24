@@ -1,0 +1,33 @@
+id: "delivery-measure-real-usage"
+principle_id: "measure-usage"
+title: "Measure what users do, not what they say."
+when: "A team trusts a survey of intent and ships no usage data."
+when_not: "The scope of 'Measure Usage' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add the event that shows the action."
+  condition: "always"
+  expected: "Observable result after completing 'Add the event that shows the action'"
+}
+steps {
+  instruction: "Compare usage with the stated intent."
+  condition: "always"
+  expected: "Observable result after completing 'Compare usage with the stated intent'"
+}
+steps {
+  instruction: "Report the difference."
+  condition: "always"
+  expected: "Observable result after completing 'Report the difference'"
+}
+pitfalls: "Only surveys exist."
+pitfalls: "No event shows the action."
+verify {
+  method: "observation"
+  pass_condition: "Each feature has a usage event."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Usage is compared with intent."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mvp-def"

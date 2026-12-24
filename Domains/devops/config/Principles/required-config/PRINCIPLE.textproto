@@ -3,7 +3,25 @@ name: "Required Config"
 law: "A config key with no default must fail fast if absent."
 why: "Silently continuing with a missing key produces subtle failures downstream."
 how: "Treat missing required config as a startup error, not a runtime surprise."
-deliberate_break: "A config key with no default must fail fast if absent. Silently continuing is the defect."
-practitioner_notes: "12factor"
-practitioner_notes: "k8s-docs"
-practitioner_notes: "terraformweekly"
+scope: "Situations in Config that involve required config."
+break_allowed: true
+deliberate_break {
+  condition: "A config key with no default must fail fast if absent. Silently continuing is the defect."
+  justification: "In the stated situation the trade-off for 'Required Config' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "12factor"
+  relevance: "Source supports principle 'Required Config' (required-config) of Config: A config key with no default must fail fast if absent."
+}
+evidence {
+  source_id: "k8s-docs"
+  relevance: "Source supports principle 'Required Config' (required-config) of Config: A config key with no default must fail fast if absent."
+}
+evidence {
+  source_id: "terraformweekly"
+  relevance: "Source supports principle 'Required Config' (required-config) of Config: A config key with no default must fail fast if absent."
+}
+related_guides: "cloud-cost-halts"
+related_guides: "cloud-cost-second-largest"
+related_guides: "cloud-cost-tag"

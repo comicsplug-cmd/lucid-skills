@@ -3,5 +3,17 @@ name: "Dangerous Property"
 law: "Changes to security, money or data properties need extra scrutiny."
 why: "Mistakes in these areas have the highest cost and are hardest to undo."
 how: "Require a second reviewer for changes touching security, money or data."
-deliberate_break: "Changes to security, money or data properties need extra scrutiny."
-practitioner_notes: "google-review"
+scope: "Situations in Risky Changes that involve dangerous property."
+break_allowed: true
+deliberate_break {
+  condition: "Changes to security, money or data properties need extra scrutiny."
+  justification: "In the stated situation the trade-off for 'Dangerous Property' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "google-review"
+  relevance: "Source supports principle 'Dangerous Property' (dangerous-property) of Risky Changes: Changes to security, money or data properties need extra scrutiny."
+}
+related_guides: "author-attention-budget"
+related_guides: "author-diff-scope"
+related_guides: "author-self-review-first"

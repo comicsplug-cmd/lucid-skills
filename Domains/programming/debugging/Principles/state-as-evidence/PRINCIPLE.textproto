@@ -3,6 +3,21 @@ name: "State as Evidence"
 law: "State at the failure is evidence. Beliefs about state are not."
 why: "The wrong value is somewhere specific. Inspection finds it, reasoning about it does not."
 how: "Inspect frames and variables at the failure before changing any code."
-deliberate_break: "A production incident with no debugger may rely on captured traces and logs. Guessing state without inspecting any evidence is the defect."
-standards: "python-pdb"
-practitioner_notes: "cs50-debugging"
+scope: "Situations in Debugging that involve state as evidence."
+break_allowed: true
+deliberate_break {
+  condition: "A production incident with no debugger may rely on captured traces and logs. Guessing state without inspecting any evidence is the defect."
+  justification: "In the stated situation the trade-off for 'State as Evidence' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "cs50-debugging"
+  relevance: "Source supports principle 'State as Evidence' (state-as-evidence) of Debugging: State at the failure is evidence. Beliefs about state are not."
+}
+evidence {
+  source_id: "python-pdb"
+  relevance: "Source supports principle 'State as Evidence' (state-as-evidence) of Debugging: State at the failure is evidence. Beliefs about state are not."
+}
+related_guides: "debugging-reproduce-first"
+related_guides: "debugging-reproduce-shrink-inspect"
+related_guides: "debugging-smallest-case"

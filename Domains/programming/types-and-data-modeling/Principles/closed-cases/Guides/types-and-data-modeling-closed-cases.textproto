@@ -1,0 +1,40 @@
+id: "types-and-data-modeling-closed-cases"
+principle_id: "closed-cases"
+title: "Enumerate the cases in the type."
+when: "When working on types and data modeling and the rule 'Closed Cases' applies. A concept with a fixed set of cases gets a type with exactly those cases."
+when_not: "The scope of 'Closed Cases' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Enumerate the cases in the type."
+  condition: "always"
+  expected: "Observable result after completing 'Enumerate the cases in the type'"
+}
+steps {
+  instruction: "Let new cases fail compilation until handled."
+  condition: "always"
+  expected: "Observable result after completing 'Let new cases fail compilation until handled'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an open-ended set may use a string or extensible enum."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an open-ended set may use a string or extensible enum'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A string standing for four cases admits a fifth that no code handles."
+pitfalls: "The type with four variants makes the fifth unwritable."
+pitfalls: "A type with an open string for a fixed set of cases is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a concept with a fixed set of cases gets a type with exactly those cases."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a type with an open string for a fixed set of cases does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "rust-enums"
+sources: "typescript-narrowing"

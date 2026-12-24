@@ -1,0 +1,35 @@
+id: "schema-design-spanning-invariant"
+principle_id: "spanning-invariant"
+title: "Name that boundary and put the cross-table check in one place, with a test."
+when: "When working on schema design and the rule 'Spanning Invariant' applies. An invariant spanning tables has no single constraint to live in."
+when_not: "The scope of 'Spanning Invariant' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name that boundary and put the cross-table check in one place, with a test."
+  condition: "always"
+  expected: "Observable result after completing 'Name that boundary and put the cross-table check in one place, with a test'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an invariant checked once at import time may live outside."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an invariant checked once at import time may live outside'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "This is the point where the database cannot carry the rule and the application becomes the enforcement."
+pitfalls: "Cross-table invariants left to each writer are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an invariant spanning tables has no single constraint to live in."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: cross-table invariants left to each writer does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-constraints"
+sources: "pg-domains"
+sources: "pg-exclude-constraints"

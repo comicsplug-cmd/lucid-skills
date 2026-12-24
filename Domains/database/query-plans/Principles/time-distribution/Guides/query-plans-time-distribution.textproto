@@ -1,0 +1,35 @@
+id: "query-plans-time-distribution"
+principle_id: "time-distribution"
+title: "Rank work by total time, not by the worst single plan."
+when: "When working on query plans and the rule 'Time Distribution' applies. Time spent is not distributed like cost."
+when_not: "The scope of 'Time Distribution' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Rank work by total time, not by the worst single plan."
+  condition: "always"
+  expected: "Observable result after completing 'Rank work by total time, not by the worst single plan'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an evenly cheap plan needs no breakdown."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an evenly cheap plan needs no breakdown'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A query running twice a day matters less than a 400ms query running ten thousand times."
+pitfalls: "Assuming each node costs what its share of rows suggests is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that time spent is not distributed like cost."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: assuming each node costs what its share of rows suggests does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-explain-analyze"
+sources: "pg-statistics-target"
+sources: "use-the-index-luke"

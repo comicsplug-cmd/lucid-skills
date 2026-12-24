@@ -1,0 +1,35 @@
+id: "context-budget-prefix-reuse"
+principle_id: "prefix-reuse"
+title: "Put system prompt, tools, examples, and long documents before the changing user."
+when: "When working on context budget and the rule 'Prefix Reuse' applies. Stable prompt prefixes precede variable input so prompt caching can hit."
+when_not: "The scope of 'Prefix Reuse' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put system prompt, tools, examples, and long documents before the changing user input, and monitor cache reads."
+  condition: "always"
+  expected: "Observable result after completing 'Put system prompt, tools, examples, and long documents before the changing user input, and monitor cache reads'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: prompt sections may be reordered each call."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: prompt sections may be reordered each call'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Caching reuses previously processed prefixes for lower cost and latency, but reordering or editing the prefix invalidates the cache."
+pitfalls: "Variable content before a stable prefix is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that stable prompt prefixes precede variable input so prompt caching can hit."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: variable content before a stable prefix does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-context-engineering"
+sources: "anthropic-prompt-caching"
+sources: "lost-in-the-middle"

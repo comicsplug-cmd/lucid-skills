@@ -3,6 +3,21 @@ name: "RTT Is Primary"
 law: "Reducing round-trip time is a primary goal of a CDN."
 why: "Round-trip time is the latency the network itself adds to every exchange. No server optimisation repeals distance."
 how: "Measure round-trip time before optimising anything built on top of it."
-deliberate_break: "When the workload is compute-bound and the user is far from any server, adding capacity can beat shaving milliseconds. Ignoring RTT when it dominates the budget is the defect."
-practitioner_notes: "cloudflare-rtt"
-practitioner_notes: "wikipedia-tcp"
+scope: "Situations in Latency that involve rtt is primary."
+break_allowed: true
+deliberate_break {
+  condition: "When the workload is compute-bound and the user is far from any server, adding capacity can beat shaving milliseconds. Ignoring RTT when it dominates the budget is the defect."
+  justification: "In the stated situation the trade-off for 'RTT Is Primary' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "cloudflare-rtt"
+  relevance: "Source supports principle 'RTT Is Primary' (rtt-is-primary) of Latency: Reducing round-trip time is a primary goal of a CDN."
+}
+evidence {
+  source_id: "wikipedia-tcp"
+  relevance: "Source supports principle 'RTT Is Primary' (rtt-is-primary) of Latency: Reducing round-trip time is a primary goal of a CDN."
+}
+related_guides: "connections-handshake-costs-latency"
+related_guides: "connections-http-over-secure-transport"
+related_guides: "connections-reuse-connections-and-count-handshakes"

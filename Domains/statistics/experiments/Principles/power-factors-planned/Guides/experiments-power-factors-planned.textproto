@@ -1,0 +1,41 @@
+id: "experiments-power-factors-planned"
+principle_id: "power-factors-planned"
+title: "Compute power from the factors before collecting."
+when: "When working on experiments and the rule 'Power Factors Planned' applies. Power is planned from its factors. Effect size, sample size, variation. Before data collection."
+when_not: "The scope of 'Power Factors Planned' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Compute power from the factors before collecting."
+  condition: "always"
+  expected: "Observable result after completing 'Compute power from the factors before collecting'"
+}
+steps {
+  instruction: "A study that cannot detect its target effect should not run."
+  condition: "always"
+  expected: "Observable result after completing 'A study that cannot detect its target effect should not run'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a pilot or feasibility study may run underpowered by design when its declared purpose is to estimate variance for the real trial, not to test."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a pilot or feasibility study may run underpowered by design when its declared purpose is to estimate variance for the real trial, not to test'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Factors affecting power are knowable in advance."
+pitfalls: "A study whose power was never computed gambles its conclusion on its budget."
+pitfalls: "Reporting its null result as evidence of no effect is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that power is planned from its factors. Effect size, sample size, variation. Before data collection."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: reporting its null result as evidence of no effect does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-power"
+sources: "sdw-power"
+sources: "sdw-stopping-rules"

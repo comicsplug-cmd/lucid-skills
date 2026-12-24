@@ -3,6 +3,21 @@ name: "Stored Types Are Real"
 law: "A warehouse column's stored type is part of its meaning, not a display detail."
 why: "Numbers stored as text look correct and aggregate wrong. The warehouse holds the stored form, so the stored form is the truth."
 how: "Store numbers as numbers. Text that merely looks numeric is a defect to fix at ingestion."
-deliberate_break: "Identifiers that look numeric (ZIP codes, phone numbers) are legitimately text. Storing measures as text is the defect."
-standards: "mode-sql-data-types"
-practitioner_notes: "dbt-snapshots"
+scope: "Situations in Warehouse Modeling that involve stored types are real."
+break_allowed: true
+deliberate_break {
+  condition: "Identifiers that look numeric (ZIP codes, phone numbers) are legitimately text. Storing measures as text is the defect."
+  justification: "In the stated situation the trade-off for 'Stored Types Are Real' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "dbt-snapshots"
+  relevance: "Source supports principle 'Stored Types Are Real' (stored-types-are-real) of Warehouse Modeling: A warehouse column's stored type is part of its meaning, not a display detail."
+}
+evidence {
+  source_id: "mode-sql-data-types"
+  relevance: "Source supports principle 'Stored Types Are Real' (stored-types-are-real) of Warehouse Modeling: A warehouse column's stored type is part of its meaning, not a display detail."
+}
+related_guides: "data-quality-in-pipelines-assert-every-run"
+related_guides: "data-quality-in-pipelines-fail-before-consumers"
+related_guides: "data-quality-in-pipelines-stored-type-integrity"

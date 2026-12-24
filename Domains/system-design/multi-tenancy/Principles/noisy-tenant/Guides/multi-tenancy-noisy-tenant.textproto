@@ -1,0 +1,35 @@
+id: "multi-tenancy-noisy-tenant"
+principle_id: "noisy-tenant"
+title: "Add per-tenant rate limits and queues and keep global data explicitly outside the."
+when: "When working on multi tenancy and the rule 'Noisy Tenant' applies. One tenant's batch job can starve every other customer."
+when_not: "The scope of 'Noisy Tenant' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add per-tenant rate limits and queues and keep global data explicitly outside the tenant scope."
+  condition: "always"
+  expected: "Observable result after completing 'Add per-tenant rate limits and queues and keep global data explicitly outside the tenant scope'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a tiny, known tenant base may share freely."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a tiny, known tenant base may share freely'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A shared queue turns one customer's load into everyone's latency."
+pitfalls: "One tenant able to starve the rest is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that one tenant's batch job can starve every other customer."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: one tenant able to starve the rest does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "azure-multitenant-overview"
+sources: "azure-noisy-neighbor"
+sources: "azure-tenancy-models"

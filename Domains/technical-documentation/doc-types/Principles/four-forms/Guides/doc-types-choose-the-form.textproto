@@ -1,0 +1,33 @@
+id: "doc-types-choose-the-form"
+principle_id: "four-forms"
+title: "Choose the form from the need."
+when: "A document mixes a tutorial, a reference, and an explanation."
+when_not: "The scope of 'Four Forms' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the need of the reader."
+  condition: "always"
+  expected: "Observable result after completing 'Name the need of the reader'"
+}
+steps {
+  instruction: "Pick the matching form: tutorial, how-to, reference, or explanation."
+  condition: "always"
+  expected: "Observable result after completing 'Pick the matching form: tutorial, how-to, reference, or explanation'"
+}
+steps {
+  instruction: "Move the other content to its own document."
+  condition: "always"
+  expected: "Observable result after completing 'Move the other content to its own document'"
+}
+pitfalls: "A reference page turns into a tutorial."
+pitfalls: "A tutorial stops to explain the theory."
+verify {
+  method: "observation"
+  pass_condition: "Each document has one form."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The form matches the need of the reader."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "diataxis"

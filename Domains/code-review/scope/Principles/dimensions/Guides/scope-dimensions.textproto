@@ -1,0 +1,33 @@
+id: "scope-dimensions"
+principle_id: "dimensions"
+title: "Stop at the first failing dimension and leave the detail for later."
+when: "When working on scope and the rule 'Dimensions' applies. Dimensions have an order of consequence."
+when_not: "The scope of 'Dimensions' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Stop at the first failing dimension and leave the detail for later."
+  condition: "always"
+  expected: "Observable result after completing 'Stop at the first failing dimension and leave the detail for later'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: dimensions have an order of consequence."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: dimensions have an order of consequence'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A design flaw survives a hundred perfect lines."
+pitfalls: "A style slip costs little to fix."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that dimensions have an order of consequence."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "google-reviewer"

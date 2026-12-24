@@ -1,0 +1,37 @@
+id: "behaviour-delegation"
+principle_id: "delegation"
+title: "Move the listener into the component lifecycle where the framework owns the DOM."
+when: "When working on behaviour and the rule 'Delegation' applies. Delegation depends on the ancestor outliving its children."
+when_not: "The scope of 'Delegation' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Move the listener into the component lifecycle where the framework owns the DOM."
+  condition: "always"
+  expected: "Observable result after completing 'Move the listener into the component lifecycle where the framework owns the DOM'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: delegation may stay on a document-lived container the framework never replaces."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: delegation may stay on a document-lived container the framework never replaces'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "It works on a container whose children come and go."
+pitfalls: "Where a framework owns that container and replaces it, a delegated handler fights the renderer."
+pitfalls: "Delegating inside a container the renderer rebuilds is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that delegation depends on the ancestor outliving its children."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: delegating inside a container the renderer rebuilds does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-addeventlistener"
+sources: "mdn-event-bubbling"
+sources: "mdn-intersectionobserver"
+sources: "webdev-layout-thrashing"

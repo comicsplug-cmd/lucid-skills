@@ -3,8 +3,29 @@ name: "Empty State"
 law: "An empty chart is not a zero."
 why: "A flat line at zero says the measurement was taken and was zero, where \"no data\" says nothing was measured."
 how: "Design the empty and loading states as distinct from any value."
-deliberate_break: "A dashboard with all widgets populated needs no empty design. A blank container with no explanation or next step is the defect."
-standards: "carbon-empty"
-practitioner_notes: "nng-empty-states"
-practitioner_notes: "wikipedia-graphical-perception"
-practitioner_notes: "wikipedia-misleading-graph"
+scope: "Situations in Data Display that involve empty state."
+break_allowed: true
+deliberate_break {
+  condition: "A dashboard with all widgets populated needs no empty design. A blank container with no explanation or next step is the defect."
+  justification: "In the stated situation the trade-off for 'Empty State' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "carbon-empty"
+  relevance: "Source supports principle 'Empty State' (empty-state) of Data Display: An empty chart is not a zero."
+}
+evidence {
+  source_id: "nng-empty-states"
+  relevance: "Source supports principle 'Empty State' (empty-state) of Data Display: An empty chart is not a zero."
+}
+evidence {
+  source_id: "wikipedia-graphical-perception"
+  relevance: "Source supports principle 'Empty State' (empty-state) of Data Display: An empty chart is not a zero."
+}
+evidence {
+  source_id: "wikipedia-misleading-graph"
+  relevance: "Source supports principle 'Empty State' (empty-state) of Data Display: An empty chart is not a zero."
+}
+related_guides: "data-display-choose-the-encoding"
+related_guides: "data-display-precision"
+related_guides: "data-display-units"

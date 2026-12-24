@@ -1,0 +1,62 @@
+id: "triage-label-link-and-close-stale"
+principle_id: "duplicates-linked"
+title: "Label by area, link duplicates to a canonical issue, and sweep stale issues."
+when: "The open issue list is growing and nobody can triage it. The same bug is reported several times. Old issues sit open for months with no activity."
+when_not: "The scope of 'Duplicates Linked' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Label by area and by newcomer-welcome. Keep the label set small enough to remember."
+  condition: "always"
+  expected: "Observable result after completing 'Label by area and by newcomer-welcome. Keep the label set small enough to remember'"
+}
+steps {
+  instruction: "Link every duplicate to the canonical issue and close the copy with a pointer."
+  condition: "always"
+  expected: "Observable result after completing 'Link every duplicate to the canonical issue and close the copy with a pointer'"
+}
+steps {
+  instruction: "Sweep stale issues on a cadence. Reopening stays one comment away."
+  condition: "always"
+  expected: "Observable result after completing 'Sweep stale issues on a cadence. Reopening stays one comment away'"
+}
+steps {
+  instruction: "Keep a pinned label for issues deliberately retained as roadmap reminders."
+  condition: "always"
+  expected: "Observable result after completing 'Keep a pinned label for issues deliberately retained as roadmap reminders'"
+}
+steps {
+  instruction: "Review labels and stale policy as the project grows."
+  condition: "always"
+  expected: "Observable result after completing 'Review labels and stale policy as the project grows'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Duplicates Linked code artifact 1"
+  language: "python"
+  body: "from collections import Counter\n\nissues = [  # (number, labels, canonical_of)\n    (101, [\"bug\", \"area:parser\"], None),\n    (102, [\"bug\", \"area:parser\"], None),\n    (103, [\"question\"], None),\n    (104, [\"bug\", \"area:parser\"], 101),   # duplicate of 101\n]\nlabels = Counter(l for _, ls, _ in issues for l in ls)\nopen_issues = [n for n, _, canon in issues if canon is None]\ndupes = {n: canon for n, _, canon in issues if canon is not None}\nprint(\"label counts:\", dict(labels))\nprint(\"open queue :\", open_issues)\nprint(\"duplicates :\", dupes, \"-> linked to canonical, copies closed with a pointer\")"
+}
+pitfalls: "An unlabelled pile → the queue is sorted only in the maintainer's head."
+pitfalls: "Parallel duplicate issues → discussion, votes and verification split apart."
+pitfalls: "Zombie issues left open → contributors learn reporting is pointless."
+pitfalls: "Closing stale issues with no reopen path → legitimate reports are lost."
+verify {
+  method: "observation"
+  pass_condition: "Every open issue has at least an area label or an explicit 'needs triage' label."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Duplicates are closed with a link to the canonical issue."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Stale issues are swept on a schedule and can be reopened with one comment."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Roadmap reminders are pinned rather than left as stale open issues."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "best-practices"
+sources: "gh-healthy-contributions"

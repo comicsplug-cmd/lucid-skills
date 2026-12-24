@@ -1,0 +1,35 @@
+id: "generalization-and-overfitting-complexity-causes"
+principle_id: "complexity-causes"
+title: "Shrink the model or repair the data before reaching for stronger regularization."
+when: "When working on generalization and overfitting and the rule 'Complexity Causes' applies. Overly complex models and unrepresentative training data cause overfitting."
+when_not: "The scope of 'Complexity Causes' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Shrink the model or repair the data before reaching for stronger regularization."
+  condition: "always"
+  expected: "Observable result after completing 'Shrink the model or repair the data before reaching for stronger regularization'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a richer model may be chosen when validation shows the data supports it."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a richer model may be chosen when validation shows the data supports it'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Reaching for regularization while the data misrepresents the world treats the symptom."
+pitfalls: "The causes are named and fixable directly."
+pitfalls: "Reaching for complexity before checking data quality is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that overly complex models and unrepresentative training data cause overfitting."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: reaching for complexity before checking data quality does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mlcc-overfitting-lesson"
+sources: "wikipedia-no-free-lunch"

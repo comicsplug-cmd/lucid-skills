@@ -1,0 +1,33 @@
+id: "attribution-ingest-offline-events"
+principle_id: "offline-path"
+title: "Give offline events a separate path."
+when: "A business has offline sales and online ads."
+when_not: "The scope of 'Offline Path' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Collect offline events from the source system."
+  condition: "always"
+  expected: "Observable result after completing 'Collect offline events from the source system'"
+}
+steps {
+  instruction: "Join on a stated key."
+  condition: "always"
+  expected: "Observable result after completing 'Join on a stated key'"
+}
+steps {
+  instruction: "Report the match rate."
+  condition: "always"
+  expected: "Observable result after completing 'Report the match rate'"
+}
+pitfalls: "Offline sales are missing."
+pitfalls: "The join key is a guess."
+verify {
+  method: "observation"
+  pass_condition: "Each offline event has a source."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The report states the match rate."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "web-analytics-segment"

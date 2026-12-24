@@ -3,6 +3,21 @@ name: "Tag Itself"
 law: "The tag itself is the thing consent gates."
 why: "Loading the vendor and suppressing events still sends the request and the IP, so the choice was not actually withheld."
 how: "Gate the script element rather than only the data it emits."
-deliberate_break: "A vendor needed for the refused feature itself may sit behind the same gate. Loading the vendor and merely suppressing its events is the defect."
-standards: "gdpr-art7"
-standards: "gdpr-recital30"
+scope: "Situations in Privacy that involve tag itself."
+break_allowed: true
+deliberate_break {
+  condition: "A vendor needed for the refused feature itself may sit behind the same gate. Loading the vendor and merely suppressing its events is the defect."
+  justification: "In the stated situation the trade-off for 'Tag Itself' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "gdpr-art7"
+  relevance: "Source supports principle 'Tag Itself' (tag-itself) of Privacy: The tag itself is the thing consent gates."
+}
+evidence {
+  source_id: "gdpr-recital30"
+  relevance: "Source supports principle 'Tag Itself' (tag-itself) of Privacy: The tag itself is the thing consent gates."
+}
+related_guides: "privacy-consent-symmetry"
+related_guides: "privacy-consent-version"
+related_guides: "privacy-refusal"

@@ -1,0 +1,40 @@
+id: "pipeline-clipping-discards"
+principle_id: "clipping-discards"
+title: "Keep off-screen geometry cheap."
+when: "When working on pipeline and the rule 'Clipping Discards' applies. Clipping discards fragments outside the view, increasing performance."
+when_not: "The scope of 'Clipping Discards' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Keep off-screen geometry cheap."
+  condition: "always"
+  expected: "Observable result after completing 'Keep off-screen geometry cheap'"
+}
+steps {
+  instruction: "Let clipping earn the performance it promises."
+  condition: "always"
+  expected: "Observable result after completing 'Let clipping earn the performance it promises'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: geometry that must cast shadows or feed a render-to-texture pass is not off-screen work to drop."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: geometry that must cast shadows or feed a render-to-texture pass is not off-screen work to drop'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Work outside the view is discarded before the expensive fragment stage."
+pitfalls: "Geometry far off-screen costs transform, not shading."
+pitfalls: "Assuming clipping removes it is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that clipping discards fragments outside the view, increasing performance."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: assuming clipping removes it does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-depth-testing"
+sources: "learnopengl-hello-triangle"

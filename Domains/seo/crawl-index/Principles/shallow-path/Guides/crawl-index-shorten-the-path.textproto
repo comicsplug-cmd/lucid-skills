@@ -1,0 +1,33 @@
+id: "crawl-index-shorten-the-path"
+principle_id: "shallow-path"
+title: "Keep important pages near the root."
+when: "An important page sits six links from the home page."
+when_not: "The scope of 'Shallow Path' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the depth of the page."
+  condition: "always"
+  expected: "Observable result after completing 'Find the depth of the page'"
+}
+steps {
+  instruction: "Move the page near the root."
+  condition: "always"
+  expected: "Observable result after completing 'Move the page near the root'"
+}
+steps {
+  instruction: "Link the page from a main page."
+  condition: "always"
+  expected: "Observable result after completing 'Link the page from a main page'"
+}
+pitfalls: "The page has no link from a main page."
+pitfalls: "The crawl budget goes to deep pages."
+verify {
+  method: "observation"
+  pass_condition: "Each important page has a short path."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each important page has a main link."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "seo-index"

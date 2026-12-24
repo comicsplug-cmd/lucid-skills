@@ -1,0 +1,35 @@
+id: "motion-compositor"
+principle_id: "compositor"
+title: "Animate only properties the compositor can handle so the explanation does not."
+when: "When working on motion and the rule 'Compositor' applies. What animates decides whether the frame is free."
+when_not: "The scope of 'Compositor' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Animate only properties the compositor can handle so the explanation does not cost frames."
+  condition: "always"
+  expected: "Observable result after completing 'Animate only properties the compositor can handle so the explanation does not cost frames'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a one-off, tiny transition may animate another property."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a one-off, tiny transition may animate another property'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Width, height, top and left force layout on every frame, while transform and opacity stay on the compositor."
+pitfalls: "Animating layout or paint properties every frame is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that what animates decides whether the frame is free."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: animating layout or paint properties every frame does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "carbon-motion"
+sources: "mdn-reduced-motion"
+sources: "webdev-animations"

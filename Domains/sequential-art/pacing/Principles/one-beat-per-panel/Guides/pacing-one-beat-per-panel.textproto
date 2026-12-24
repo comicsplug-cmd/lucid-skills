@@ -1,0 +1,39 @@
+id: "pacing-one-beat-per-panel"
+principle_id: "one-beat-per-panel"
+title: "Give each panel one beat"
+when: "A panel shows a punch and a reaction at once."
+when_not: "The scope of 'One Beat Per Panel' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the beats"
+  condition: "always"
+  expected: "Observable result after completing 'List the beats'"
+}
+steps {
+  instruction: "Give each beat one panel"
+  condition: "always"
+  expected: "Observable result after completing 'Give each beat one panel'"
+}
+steps {
+  instruction: "Move extra beats to new panels"
+  condition: "always"
+  expected: "Observable result after completing 'Move extra beats to new panels'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "One Beat Per Panel code artifact 1"
+  language: "rust"
+  body: "pub fn one_beat(beats: u32) -> bool { beats == 1 }"
+}
+pitfalls: "The reaction gets lost in the punch"
+pitfalls: "The scene reads as a summary"
+verify {
+  method: "observation"
+  pass_condition: "Each panel has one beat"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The beats follow the scene order"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-sequential-art"

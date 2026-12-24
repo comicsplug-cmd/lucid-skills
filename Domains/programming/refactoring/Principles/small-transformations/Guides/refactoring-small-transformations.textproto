@@ -1,0 +1,34 @@
+id: "refactoring-small-transformations"
+principle_id: "small-transformations"
+title: "One transformation at a time, verified before the next."
+when: "When working on refactoring and the rule 'Small Transformations' applies. Each transformation is small enough that being wrong stays cheap."
+when_not: "The scope of 'Small Transformations' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "One transformation at a time, verified before the next."
+  condition: "always"
+  expected: "Observable result after completing 'One transformation at a time, verified before the next'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a generated mechanical rewrite may land all at once when each step is trivially reversible."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a generated mechanical rewrite may land all at once when each step is trivially reversible'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Large restructurings fail in large ways."
+pitfalls: "A failed small step is undone in seconds and teaches where the misunderstanding was."
+pitfalls: "An unverified large restructuring is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that each transformation is small enough that being wrong stays cheap."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: an unverified large restructuring does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-refactoring"

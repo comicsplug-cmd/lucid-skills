@@ -1,0 +1,39 @@
+id: "compression-cut-what-does-not-carry-the-core"
+principle_id: "cut-not-lose"
+title: "Cut scenes that do not carry the core"
+when: "The film cuts the scene that explains the betrayal."
+when_not: "The scope of 'Cut Not Lose' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List scenes by function"
+  condition: "always"
+  expected: "Observable result after completing 'List scenes by function'"
+}
+steps {
+  instruction: "Cut scenes with no core function"
+  condition: "always"
+  expected: "Observable result after completing 'Cut scenes with no core function'"
+}
+steps {
+  instruction: "Check the cause chain"
+  condition: "always"
+  expected: "Observable result after completing 'Check the cause chain'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Cut Not Lose code artifact 1"
+  language: "rust"
+  body: "pub fn carries(function: &str) -> bool { !function.is_empty() }"
+}
+pitfalls: "The ending has no cause"
+pitfalls: "The cut removes the clue"
+verify {
+  method: "observation"
+  pass_condition: "Each cut has a function reason"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The cause chain stays whole"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-adaptation"

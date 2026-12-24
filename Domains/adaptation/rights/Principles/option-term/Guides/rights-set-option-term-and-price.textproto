@@ -1,0 +1,39 @@
+id: "rights-set-option-term-and-price"
+principle_id: "option-term"
+title: "Set the option term and the price before work"
+when: "The studio holds the book for ten years with no fee."
+when_not: "The scope of 'Option Term' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the option term"
+  condition: "always"
+  expected: "Observable result after completing 'Write the option term'"
+}
+steps {
+  instruction: "Write the option fee"
+  condition: "always"
+  expected: "Observable result after completing 'Write the option fee'"
+}
+steps {
+  instruction: "Set the purchase price"
+  condition: "always"
+  expected: "Observable result after completing 'Set the purchase price'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Option Term code artifact 1"
+  language: "rust"
+  body: "pub fn term_ok(years: u32) -> bool { years <= 2 }"
+}
+pitfalls: "The book is blocked for ten years"
+pitfalls: "No fee is paid for the option"
+verify {
+  method: "observation"
+  pass_condition: "The option has a term"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The option has a fee"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-adaptation"

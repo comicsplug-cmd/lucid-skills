@@ -1,0 +1,58 @@
+id: "i18n-locale-messages"
+principle_id: "locale-rules"
+title: "Locale rules and whole messages."
+when: "Times render wrong for travelling readers. Plural or currency formatting is hand-branched. Translators cannot reorder a sentence."
+when_not: "The scope of 'Locale Rules' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Store the instant in UTC with the chosen IANA zone and format at the edge."
+  condition: "always"
+  expected: "Observable result after completing 'Store the instant in UTC with the chosen IANA zone and format at the edge'"
+}
+steps {
+  instruction: "Ask the locale for calendar and week information before drawing a date grid."
+  condition: "always"
+  expected: "Observable result after completing 'Ask the locale for calendar and week information before drawing a date grid'"
+}
+steps {
+  instruction: "Use Intl formatters and plural rules instead of hand-built branches."
+  condition: "always"
+  expected: "Observable result after completing 'Use Intl formatters and plural rules instead of hand-built branches'"
+}
+steps {
+  instruction: "Keep messages whole, with plural and select arguments the translator can move."
+  condition: "always"
+  expected: "Observable result after completing 'Keep messages whole, with plural and select arguments the translator can move'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Locale Rules code artifact 1"
+  language: "javascript"
+  body: "const instant = new Date('2026-12-15T18:30:00Z');   // one moment, stored in UTC\nconst zone = 'Asia/Tokyo';                             // the reader's IANA zone\n\nnew Intl.DateTimeFormat('ja-JP', { dateStyle: 'full', timeStyle: 'short', timeZone: zone })\n  .format(instant);\n\n// The locale decides calendar and week start, not a hard-coded grid.\nnew Intl.DateTimeFormat('th-TH', { dateStyle: 'full', timeZone: zone }).format(instant);\n\nnew Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(1234.5);\n\n// Plural categories come from the locale, not from count === 1.\nconst plural = new Intl.PluralRules('ar');\nfunction label(count) { return plural.select(count); }\n\n// ICU message: one whole unit, arguments the translator can reorder.\n// '{count, plural, =0 {No reports} one {# report} other {# reports}}'\nconsole.log(label(0), label(1), label(3));"
+}
+pitfalls: "Bare local datetime stored → ambiguous the moment the reader travels."
+pitfalls: "Assumed Gregorian calendar or Monday week start → Intl faithfully renders the wrong grid."
+pitfalls: "Count === 1 branch → languages with more plural categories break."
+pitfalls: "Concatenated label, count and noun → English word order is frozen into the code."
+verify {
+  method: "observation"
+  pass_condition: "Instants are stored in UTC and formatted with an explicit IANA zone."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Calendar and week information come from the locale."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Plural, currency and collation use Intl rules, not local branches."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every translatable string is a whole message with movable arguments."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "icu-messageformat"
+sources: "mdn-date"
+sources: "mdn-datetimeformat"

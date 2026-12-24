@@ -1,0 +1,39 @@
+id: "firing-leave-clearance-and-shelves"
+principle_id: "shelf-clearance"
+title: "Keep space around each piece and a shelf below"
+when: "Two glazed bowls fuse together in the kiln."
+when_not: "The scope of 'Shelf Clearance' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Space the pieces"
+  condition: "always"
+  expected: "Observable result after completing 'Space the pieces'"
+}
+steps {
+  instruction: "Put a shelf below glazed work"
+  condition: "always"
+  expected: "Observable result after completing 'Put a shelf below glazed work'"
+}
+steps {
+  instruction: "Check the clearance"
+  condition: "always"
+  expected: "Observable result after completing 'Check the clearance'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Shelf Clearance code artifact 1"
+  language: "rust"
+  body: "pub fn clearance(gap_mm: f32) -> bool { gap_mm >= 10.0 }"
+}
+pitfalls: "Two bowls fuse at the rim"
+pitfalls: "The glaze drips onto the kiln shelf"
+verify {
+  method: "observation"
+  pass_condition: "Pieces have clearance"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each glazed work has a shelf"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-ceramics"

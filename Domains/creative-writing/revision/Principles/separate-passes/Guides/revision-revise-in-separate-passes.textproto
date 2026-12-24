@@ -1,0 +1,39 @@
+id: "revision-revise-in-separate-passes"
+principle_id: "separate-passes"
+title: "Revise structure, scene, and lines in separate passes"
+when: "The prose is polished while a whole chapter is missing."
+when_not: "The scope of 'Separate Passes' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Finish the structure pass"
+  condition: "always"
+  expected: "Observable result after completing 'Finish the structure pass'"
+}
+steps {
+  instruction: "Do the scene pass"
+  condition: "always"
+  expected: "Observable result after completing 'Do the scene pass'"
+}
+steps {
+  instruction: "Do the line pass"
+  condition: "always"
+  expected: "Observable result after completing 'Do the line pass'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Separate Passes code artifact 1"
+  language: "rust"
+  body: "pub fn pass_order(pass: u32) -> bool { pass <= 3 }"
+}
+pitfalls: "The sentences shine on a broken plot"
+pitfalls: "A cut scene is polished line by line"
+verify {
+  method: "observation"
+  pass_condition: "Each pass has one level"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The line pass comes last"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-creative-writing"

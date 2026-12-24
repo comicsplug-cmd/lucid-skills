@@ -3,7 +3,25 @@ name: "Tolerant Reader"
 law: "A tolerant reader turns additive changes into non-events."
 why: "Ignoring unknown fields removes the need to coordinate on every new field a provider adds."
 how: "Make consumers tolerant and enforce compatibility rules at publish time."
-deliberate_break: "A consumer of a frozen, versioned contract may be strict. Breaking on additive changes is the defect."
-standards: "json-schema-object"
-standards: "semver"
-practitioner_notes: "fowler-consumer-driven-contracts"
+scope: "Situations in Contracts that involve tolerant reader."
+break_allowed: true
+deliberate_break {
+  condition: "A consumer of a frozen, versioned contract may be strict. Breaking on additive changes is the defect."
+  justification: "In the stated situation the trade-off for 'Tolerant Reader' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-consumer-driven-contracts"
+  relevance: "Source supports principle 'Tolerant Reader' (tolerant-reader) of Contracts: A tolerant reader turns additive changes into non-events."
+}
+evidence {
+  source_id: "json-schema-object"
+  relevance: "Source supports principle 'Tolerant Reader' (tolerant-reader) of Contracts: A tolerant reader turns additive changes into non-events."
+}
+evidence {
+  source_id: "semver"
+  relevance: "Source supports principle 'Tolerant Reader' (tolerant-reader) of Contracts: A tolerant reader turns additive changes into non-events."
+}
+related_guides: "contracts-compatibility-rule"
+related_guides: "contracts-contract-test"
+related_guides: "contracts-presence-rule"

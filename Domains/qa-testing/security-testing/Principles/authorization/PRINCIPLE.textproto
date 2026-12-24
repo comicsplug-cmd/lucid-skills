@@ -3,6 +3,20 @@ name: "Authorization"
 law: "Authorization defects live between the collection and the object."
 why: "A check on the endpoint passes while user A reads user B's record by guessing its id."
 how: "Test the matrix per role and per object."
-deliberate_break: "A 403 may hide that user A can read user B's record. Not testing the role-object matrix is the defect."
-standards: "owasp-authz"
-practitioner_notes: "owasp-input-validation"
+scope: "Situations in Security Testing that involve authorization."
+break_allowed: true
+deliberate_break {
+  condition: "A 403 may hide that user A can read user B's record. Not testing the role-object matrix is the defect."
+  justification: "In the stated situation the trade-off for 'Authorization' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "owasp-authz"
+  relevance: "Source supports principle 'Authorization' (authorization) of Security Testing: Authorization defects live between the collection and the object."
+}
+evidence {
+  source_id: "owasp-input-validation"
+  relevance: "Source supports principle 'Authorization' (authorization) of Security Testing: Authorization defects live between the collection and the object."
+}
+related_guides: "security-testing-system-boundary"
+related_guides: "security-testing-test-authorization-per-object"

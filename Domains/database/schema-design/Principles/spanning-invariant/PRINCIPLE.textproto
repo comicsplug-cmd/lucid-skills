@@ -3,7 +3,25 @@ name: "Spanning Invariant"
 law: "An invariant spanning tables has no single constraint to live in."
 why: "This is the point where the database cannot carry the rule and the application becomes the enforcement."
 how: "Name that boundary and put the cross-table check in one place, with a test."
-deliberate_break: "An invariant checked once at import time may live outside. Cross-table invariants left to each writer are the defect."
-standards: "pg-constraints"
-standards: "pg-domains"
-standards: "pg-exclude-constraints"
+scope: "Situations in Schema Design that involve spanning invariant."
+break_allowed: true
+deliberate_break {
+  condition: "An invariant checked once at import time may live outside. Cross-table invariants left to each writer are the defect."
+  justification: "In the stated situation the trade-off for 'Spanning Invariant' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "pg-constraints"
+  relevance: "Source supports principle 'Spanning Invariant' (spanning-invariant) of Schema Design: An invariant spanning tables has no single constraint to live in."
+}
+evidence {
+  source_id: "pg-domains"
+  relevance: "Source supports principle 'Spanning Invariant' (spanning-invariant) of Schema Design: An invariant spanning tables has no single constraint to live in."
+}
+evidence {
+  source_id: "pg-exclude-constraints"
+  relevance: "Source supports principle 'Spanning Invariant' (spanning-invariant) of Schema Design: An invariant spanning tables has no single constraint to live in."
+}
+related_guides: "schema-design-admitted-value"
+related_guides: "schema-design-constraints-not-conventions"
+related_guides: "schema-design-foreign-key"

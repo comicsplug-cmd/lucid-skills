@@ -3,7 +3,25 @@ name: "Implicit Lifetime"
 law: "A lifetime left implicit becomes forever."
 why: "Tables grow by default, so the absence of a policy is itself a policy of indefinite retention."
 how: "State a lifetime for every table."
-deliberate_break: "Truly permanent records may be kept by decision. Data retained forever by default is the defect."
-standards: "gdpr-art17"
-standards: "pg-drop-partition"
-standards: "pg-vacuum"
+scope: "Situations in Data Retention that involve implicit lifetime."
+break_allowed: true
+deliberate_break {
+  condition: "Truly permanent records may be kept by decision. Data retained forever by default is the defect."
+  justification: "In the stated situation the trade-off for 'Implicit Lifetime' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "gdpr-art17"
+  relevance: "Source supports principle 'Implicit Lifetime' (implicit-lifetime) of Data Retention: A lifetime left implicit becomes forever."
+}
+evidence {
+  source_id: "pg-drop-partition"
+  relevance: "Source supports principle 'Implicit Lifetime' (implicit-lifetime) of Data Retention: A lifetime left implicit becomes forever."
+}
+evidence {
+  source_id: "pg-vacuum"
+  relevance: "Source supports principle 'Implicit Lifetime' (implicit-lifetime) of Data Retention: A lifetime left implicit becomes forever."
+}
+related_guides: "data-retention-deletion-deadline"
+related_guides: "data-retention-erasure-with-a-deadline"
+related_guides: "data-retention-metadata-deletion"

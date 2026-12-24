@@ -1,0 +1,36 @@
+id: "experiments-enough-data-or-missed-effects"
+principle_id: "enough-data-or-missed-effects"
+title: "Size the study to the smallest effect worth detecting before collecting anything."
+when: "When working on experiments and the rule 'Enough Data or Missed Effects' applies. It is possible to miss a real effect simply by not taking enough data."
+when_not: "The scope of 'Enough Data or Missed Effects' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Size the study to the smallest effect worth detecting before collecting anything."
+  condition: "always"
+  expected: "Observable result after completing 'Size the study to the smallest effect worth detecting before collecting anything'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a study may accept low power when the effect sought is large or the cost of a false positive is high."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a study may accept low power when the effect sought is large or the cost of a false positive is high'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Underpowered studies miss viable medicines and important side-effects alike."
+pitfalls: "Absence of significance in a small study is absence of evidence, stated plainly."
+pitfalls: "Reading non-significance as proof of absence is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that it is possible to miss a real effect simply by not taking enough data."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: reading non-significance as proof of absence does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-power"
+sources: "sdw-power"
+sources: "sdw-stopping-rules"

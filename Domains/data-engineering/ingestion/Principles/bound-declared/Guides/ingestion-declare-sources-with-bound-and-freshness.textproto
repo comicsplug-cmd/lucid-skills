@@ -1,0 +1,62 @@
+id: "ingestion-declare-sources-with-bound-and-freshness"
+principle_id: "bound-declared"
+title: "Declare every source with an owner, a bound and a freshness threshold."
+when: "Connecting a new external table or API to the pipeline. A model reads a source system directly. Stale data reached a dashboard unnoticed."
+when_not: "The scope of 'Bound Declared' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Declare every external table or stream as a source with its owner."
+  condition: "always"
+  expected: "Observable result after completing 'Declare every external table or stream as a source with its owner'"
+}
+steps {
+  instruction: "Classify each input as bounded or unbounded at read time and record it."
+  condition: "always"
+  expected: "Observable result after completing 'Classify each input as bounded or unbounded at read time and record it'"
+}
+steps {
+  instruction: "Record loaded-at time per source and alert when age passes the declared threshold."
+  condition: "always"
+  expected: "Observable result after completing 'Record loaded-at time per source and alert when age passes the declared threshold'"
+}
+steps {
+  instruction: "Read external data only through the declaration, never mid-model."
+  condition: "always"
+  expected: "Observable result after completing 'Read external data only through the declaration, never mid-model'"
+}
+steps {
+  instruction: "Review source declarations when ownership or upstream systems change."
+  condition: "always"
+  expected: "Observable result after completing 'Review source declarations when ownership or upstream systems change'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Bound Declared code artifact 1"
+  language: "python"
+  body: "from datetime import datetime, timedelta, timezone\n\nSOURCES = {\n    \"orders_api\": {\"owner\": \"sales-eng\", \"bound\": \"unbounded\", \"max_age_minutes\": 15},\n    \"fx_rates\": {\"owner\": \"finance-data\", \"bound\": \"bounded\", \"max_age_minutes\": 24 * 60},\n}\n\ndef check_freshness(name, loaded_at):\n    limit = timedelta(minutes=SOURCES[name][\"max_age_minutes\"])\n    age = datetime.now(timezone.utc) - loaded_at\n    status = \"fresh\" if age <= limit else \"STALE\"\n    return f\"{name}: loaded {age.total_seconds() / 60:.0f} min ago -> {status}\"\n\nnow = datetime.now(timezone.utc)\nprint(check_freshness(\"orders_api\", now - timedelta(minutes=5)))\nprint(check_freshness(\"orders_api\", now - timedelta(minutes=40)))\nprint(\"declared:\", {k: (v[\"owner\"], v[\"bound\"]) for k, v in SOURCES.items()})"
+}
+pitfalls: "Reading a source system directly in a model → lineage is hidden and breaks are a surprise."
+pitfalls: "Unclassified input → nobody knows when the pipeline is done or what a rerun redoes."
+pitfalls: "Stale data loaded silently → the failure surfaces as a wrong decision far downstream."
+pitfalls: "No owner on a source → nobody to call when it changes or stops."
+verify {
+  method: "observation"
+  pass_condition: "Every external table appears in the source declarations with an owner."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each input carries bounded or unbounded and loaded-at time."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A source older than its declared threshold raises an alert."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No model references a source table that is not declared."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "beam-programming-guide"
+sources: "dbt-sources"

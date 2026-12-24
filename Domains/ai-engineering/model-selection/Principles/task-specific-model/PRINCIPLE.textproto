@@ -3,10 +3,37 @@ name: "Task-Specific Model"
 law: "Each task routes to the smallest model that meets its eval threshold."
 why: "Routing bars the right model to each task. Smaller models cut cost and latency where quality is enough."
 how: "Define task tiers and thresholds, route easy work to small models, and escalate only when the threshold is missed."
-deliberate_break: "One largest model may serve every task. Never routing small tasks to a cheaper enough model is the defect."
-standards: "anthropic-model-deprecations"
-standards: "anthropic-models-overview"
-standards: "openai-prompt-engineering"
-practitioner_notes: "anthropic-building-effective-agents"
-practitioner_notes: "chatbot-arena"
-practitioner_notes: "lost-in-the-middle"
+scope: "Situations in Model Selection that involve task-specific model."
+break_allowed: true
+deliberate_break {
+  condition: "One largest model may serve every task. Never routing small tasks to a cheaper enough model is the defect."
+  justification: "In the stated situation the trade-off for 'Task-Specific Model' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-building-effective-agents"
+  relevance: "Source supports principle 'Task-Specific Model' (task-specific-model) of Model Selection: Each task routes to the smallest model that meets its eval threshold."
+}
+evidence {
+  source_id: "anthropic-model-deprecations"
+  relevance: "Source supports principle 'Task-Specific Model' (task-specific-model) of Model Selection: Each task routes to the smallest model that meets its eval threshold."
+}
+evidence {
+  source_id: "anthropic-models-overview"
+  relevance: "Source supports principle 'Task-Specific Model' (task-specific-model) of Model Selection: Each task routes to the smallest model that meets its eval threshold."
+}
+evidence {
+  source_id: "chatbot-arena"
+  relevance: "Source supports principle 'Task-Specific Model' (task-specific-model) of Model Selection: Each task routes to the smallest model that meets its eval threshold."
+}
+evidence {
+  source_id: "lost-in-the-middle"
+  relevance: "Source supports principle 'Task-Specific Model' (task-specific-model) of Model Selection: Each task routes to the smallest model that meets its eval threshold."
+}
+evidence {
+  source_id: "openai-prompt-engineering"
+  relevance: "Source supports principle 'Task-Specific Model' (task-specific-model) of Model Selection: Each task routes to the smallest model that meets its eval threshold."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

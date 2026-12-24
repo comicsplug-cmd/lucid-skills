@@ -1,0 +1,62 @@
+id: "abstraction-wait-for-the-third-use"
+principle_id: "concrete-first"
+title: "Extract an abstraction only after concrete uses repeat."
+when: "Two pieces of code look similar and someone wants a shared helper. A new abstraction is proposed before any working version exists. A caller depends on an implementation detail."
+when_not: "The scope of 'Concrete First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the concrete version for the first use and keep it readable."
+  condition: "always"
+  expected: "Observable result after completing 'Write the concrete version for the first use and keep it readable'"
+}
+steps {
+  instruction: "Copy the code for a second use. Let the copies diverge if they need to."
+  condition: "always"
+  expected: "Observable result after completing 'Copy the code for a second use. Let the copies diverge if they need to'"
+}
+steps {
+  instruction: "Extract the abstraction once the same shape survives a third use."
+  condition: "always"
+  expected: "Observable result after completing 'Extract the abstraction once the same shape survives a third use'"
+}
+steps {
+  instruction: "Name the smaller problem each abstraction owns and hide its internals."
+  condition: "always"
+  expected: "Observable result after completing 'Name the smaller problem each abstraction owns and hide its internals'"
+}
+steps {
+  instruction: "Treat any caller that reaches inside the abstraction as a leak to seal."
+  condition: "always"
+  expected: "Observable result after completing 'Treat any caller that reaches inside the abstraction as a leak to seal'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Concrete First code artifact 1"
+  language: "python"
+  body: "def area_rectangle(width: float, height: float) -> float:\n    return width * height\n\ndef area_triangle(base: float, height: float) -> float:\n    return base * height / 2\n\n# Only after repeated shapes appear: name the shared boundary.\ndef area_scaled(base: float, height: float, factor: float) -> float:\n    return base * height * factor\n\nprint(area_rectangle(3, 4), area_triangle(6, 4), area_scaled(6, 4, 0.5))"
+}
+pitfalls: "Abstraction before concrete uses → it guesses at a sameness that does not exist."
+pitfalls: "Abstracting on second use → copies that would diverge are forced together."
+pitfalls: "Callers reaching inside → every internal change breaks every caller."
+pitfalls: "An abstraction with no named smaller problem → untestable and hard to replace."
+verify {
+  method: "observation"
+  pass_condition: "The abstraction follows at least two working concrete uses."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each boundary names the smaller problem it owns."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No caller reaches into the abstraction's internals."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Removing the abstraction would leave the copies simpler to read right now."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cs50-abstraction"
+sources: "metz-wrong-abstraction"

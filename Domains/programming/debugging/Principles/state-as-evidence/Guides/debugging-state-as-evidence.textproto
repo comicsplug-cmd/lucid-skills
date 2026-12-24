@@ -1,0 +1,35 @@
+id: "debugging-state-as-evidence"
+principle_id: "state-as-evidence"
+title: "Inspect frames and variables at the failure before changing any code."
+when: "When working on debugging and the rule 'State as Evidence' applies. State at the failure is evidence. Beliefs about state are not."
+when_not: "The scope of 'State as Evidence' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Inspect frames and variables at the failure before changing any code."
+  condition: "always"
+  expected: "Observable result after completing 'Inspect frames and variables at the failure before changing any code'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a production incident with no debugger may rely on captured traces and logs."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a production incident with no debugger may rely on captured traces and logs'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The wrong value is somewhere specific."
+pitfalls: "Inspection finds it, reasoning about it does not."
+pitfalls: "Guessing state without inspecting any evidence is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that state at the failure is evidence. Beliefs about state are not."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: guessing state without inspecting any evidence does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cs50-debugging"
+sources: "python-pdb"

@@ -1,0 +1,35 @@
+id: "context-budget-context-scope"
+principle_id: "context-scope"
+title: "Scope context per task, summarize older turns, and retrieve details just in time."
+when: "When working on context budget and the rule 'Context Scope' applies. Each request carries only the context needed for its current task."
+when_not: "The scope of 'Context Scope' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Scope context per task, summarize older turns, and retrieve details just in time when needed."
+  condition: "always"
+  expected: "Observable result after completing 'Scope context per task, summarize older turns, and retrieve details just in time when needed'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: each request may carry unrelated history."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: each request may carry unrelated history'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Loading all history or whole documents increases cost and introduces distractors that degrade answer quality."
+pitfalls: "Loading a larger context than the task needs is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that each request carries only the context needed for its current task."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: loading a larger context than the task needs does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-context-engineering"
+sources: "anthropic-prompt-caching"
+sources: "lost-in-the-middle"

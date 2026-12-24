@@ -1,0 +1,34 @@
+id: "complexity-serial-fraction"
+principle_id: "serial-fraction"
+title: "Measure the serial fraction before parallelising, and shrink it before adding."
+when: "When working on complexity and the rule 'Serial Fraction' applies. Speedup is capped by the serial fraction: half serial means at most twice as fast."
+when_not: "The scope of 'Serial Fraction' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the serial fraction before parallelising, and shrink it before adding workers past the cap."
+  condition: "always"
+  expected: "Observable result after completing 'Measure the serial fraction before parallelising, and shrink it before adding workers past the cap'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a one-off batch may add workers without shrinking the serial part when its deadline is loose."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a one-off batch may add workers without shrinking the serial part when its deadline is loose'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Amdahl's law caps speedup at the serial residue: if 50% of work is parallel, the best possible speedup is 2x."
+pitfalls: "Ignoring a hard cap on speedup is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that speedup is capped by the serial fraction: half serial means at most twice as fast."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: ignoring a hard cap on speedup does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-amdahl"
+sources: "wikipedia-big-o"

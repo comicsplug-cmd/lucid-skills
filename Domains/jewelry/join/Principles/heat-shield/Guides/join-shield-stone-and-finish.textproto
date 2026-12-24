@@ -1,0 +1,39 @@
+id: "join-shield-stone-and-finish"
+principle_id: "heat-shield"
+title: "Shield the stone and finished parts from heat"
+when: "The emerald cracks during a simple solder joint."
+when_not: "The scope of 'Heat Shield' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Cover the stone"
+  condition: "always"
+  expected: "Observable result after completing 'Cover the stone'"
+}
+steps {
+  instruction: "Wrap the finished part"
+  condition: "always"
+  expected: "Observable result after completing 'Wrap the finished part'"
+}
+steps {
+  instruction: "Heat only the joint"
+  condition: "always"
+  expected: "Observable result after completing 'Heat only the joint'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Heat Shield code artifact 1"
+  language: "rust"
+  body: "pub fn shielded(covered: bool) -> bool { covered }"
+}
+pitfalls: "The stone cracks at the setting"
+pitfalls: "The polished surface burns black"
+verify {
+  method: "observation"
+  pass_condition: "The stone is covered"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Heat stays on the joint"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-jewelry"

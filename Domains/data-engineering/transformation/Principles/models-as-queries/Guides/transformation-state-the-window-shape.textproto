@@ -1,0 +1,62 @@
+id: "transformation-state-the-window-shape"
+principle_id: "models-as-queries"
+title: "Write transformations as models and name every window's partition and order."
+when: "Writing a SQL model with an aggregate or window function. A metric total differs depending on who runs the query. Transformations live in scripts or notebooks."
+when_not: "The scope of 'Models as Queries' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write each transformation as a named model selecting from its inputs by reference."
+  condition: "always"
+  expected: "Observable result after completing 'Write each transformation as a named model selecting from its inputs by reference'"
+}
+steps {
+  instruction: "State the window of every aggregate: whole table, partition, or running frame."
+  condition: "always"
+  expected: "Observable result after completing 'State the window of every aggregate: whole table, partition, or running frame'"
+}
+steps {
+  instruction: "Name the partition and ordering of every window calculation."
+  condition: "always"
+  expected: "Observable result after completing 'Name the partition and ordering of every window calculation'"
+}
+steps {
+  instruction: "Ban writes hidden in jobs around the model. The model is the transformation."
+  condition: "always"
+  expected: "Observable result after completing 'Ban writes hidden in jobs around the model. The model is the transformation'"
+}
+steps {
+  instruction: "Check that the same model produces the same result when re-run on the same inputs."
+  condition: "always"
+  expected: "Observable result after completing 'Check that the same model produces the same result when re-run on the same inputs'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Models as Queries code artifact 1"
+  language: "python"
+  body: "rows = [  # (customer, day, amount)\n    (\"c1\", \"2026-12-13\", 10.0), (\"c1\", \"2026-12-14\", 5.0), (\"c1\", \"2026-12-15\", 7.0),\n    (\"c2\", \"2026-12-14\", 20.0), (\"c2\", \"2026-12-15\", 30.0),\n]\n\ndef running_total(rows):\n    \"\"\"Window: partition by customer, order by day, frame = all rows up to the current one.\"\"\"\n    out, running = [], {}\n    for customer, day, amount in sorted(rows, key=lambda r: (r[0], r[1])):\n        running[customer] = running.get(customer, 0.0) + amount\n        out.append((customer, day, amount, running[customer]))\n    return out\n\nfor customer, day, amount, total in running_total(rows):\n    print(f\"{customer} {day} amount={amount:5.1f} running_total={total:5.1f}\")"
+}
+pitfalls: "An unstated window → total, subtotal and running sum are indistinguishable in review."
+pitfalls: "Logic hidden in a job script → cannot be reviewed, tested or re-run."
+pitfalls: "Copied table-name strings → break silently when an object moves."
+pitfalls: "A running aggregate without an order → results depend on storage order."
+verify {
+  method: "observation"
+  pass_condition: "Each transformation exists as a named model referring to its inputs by reference."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every window function names its partition, order and frame (or the whole-table intent)."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No writes happen outside the model that claims to produce the output."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Re-running the model on the same inputs yields identical rows."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "dbt-models"
+sources: "mode-window-functions"

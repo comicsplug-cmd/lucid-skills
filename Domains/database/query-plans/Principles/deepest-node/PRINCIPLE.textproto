@@ -3,7 +3,25 @@ name: "Deepest Node"
 law: "The deepest expensive node owns the time."
 why: "Time accumulates up the plan tree, so the highest-cost line at the top is often the parent of the problem rather than the cause."
 how: "Read the plan bottom-up."
-deliberate_break: "A fast query needs no plan reading. Tuning the visible top node while the expensive node sits deeper is the defect."
-standards: "pg-explain-analyze"
-standards: "pg-statistics-target"
-practitioner_notes: "use-the-index-luke"
+scope: "Situations in Query Plans that involve deepest node."
+break_allowed: true
+deliberate_break {
+  condition: "A fast query needs no plan reading. Tuning the visible top node while the expensive node sits deeper is the defect."
+  justification: "In the stated situation the trade-off for 'Deepest Node' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "pg-explain-analyze"
+  relevance: "Source supports principle 'Deepest Node' (deepest-node) of Query Plans: The deepest expensive node owns the time."
+}
+evidence {
+  source_id: "pg-statistics-target"
+  relevance: "Source supports principle 'Deepest Node' (deepest-node) of Query Plans: The deepest expensive node owns the time."
+}
+evidence {
+  source_id: "use-the-index-luke"
+  relevance: "Source supports principle 'Deepest Node' (deepest-node) of Query Plans: The deepest expensive node owns the time."
+}
+related_guides: "query-plans-estimate-vs-actual"
+related_guides: "query-plans-hint-cost"
+related_guides: "query-plans-statistics"

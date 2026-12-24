@@ -1,0 +1,35 @@
+id: "debugging-reproduce-first"
+principle_id: "reproduce-first"
+title: "Capture the failing input and steps before opening the code."
+when: "When working on debugging and the rule 'Reproduce First' applies. Investigation starts from a reproduction, not a suspicion."
+when_not: "The scope of 'Reproduce First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Capture the failing input and steps before opening the code."
+  condition: "always"
+  expected: "Observable result after completing 'Capture the failing input and steps before opening the code'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a hard crash may be reproduced from a core dump or failing test instead of manual steps."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a hard crash may be reproduced from a core dump or failing test instead of manual steps'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A suspicion cannot be run."
+pitfalls: "Until the failure repeats on demand, every change is a guess tested against nothing."
+pitfalls: "Changing code before any reproduction is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that investigation starts from a reproduction, not a suspicion."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: changing code before any reproduction does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cs50-debugging"
+sources: "python-pdb"

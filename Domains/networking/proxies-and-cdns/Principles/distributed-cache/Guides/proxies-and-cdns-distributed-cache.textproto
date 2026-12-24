@@ -1,0 +1,40 @@
+id: "proxies-and-cdns-distributed-cache"
+principle_id: "distributed-cache"
+title: "Cache close to users."
+when: "When working on proxies and cdns and the rule 'Distributed Cache' applies. A CDN is a geographically distributed group of servers caching content close to end users."
+when_not: "The scope of 'Distributed Cache' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Cache close to users."
+  condition: "always"
+  expected: "Observable result after completing 'Cache close to users'"
+}
+steps {
+  instruction: "Distance is latency no server upgrade can repeal."
+  condition: "always"
+  expected: "Observable result after completing 'Distance is latency no server upgrade can repeal'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: highly personalised or per-request content should skip the shared cache and go to the origin."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: highly personalised or per-request content should skip the shared cache and go to the origin'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Content cached close to users travels the short last stretch."
+pitfalls: "The quick transfer of assets is bought with geography, not bandwidth."
+pitfalls: "Caching it anyway is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a CDN is a geographically distributed group of servers caching content close to end users."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: caching it anyway does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cloudflare-cdn"
+sources: "wikipedia-http2"

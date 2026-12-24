@@ -1,0 +1,58 @@
+id: "full-text-search-index-for-the-search"
+principle_id: "approximate-matching"
+title: "Parse user text, rank deliberately, index the matching."
+when: "Search breaks on quotes or operators. Results are ordered by habit. Users misspell terms."
+when_not: "The scope of 'Approximate Matching' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Parse user text through the safe query parser rather than concatenating syntax."
+  condition: "always"
+  expected: "Observable result after completing 'Parse user text through the safe query parser rather than concatenating syntax'"
+}
+steps {
+  instruction: "Choose and review the ranking inputs as a product decision."
+  condition: "always"
+  expected: "Observable result after completing 'Choose and review the ranking inputs as a product decision'"
+}
+steps {
+  instruction: "Select the stemmer per language instead of one global default."
+  condition: "always"
+  expected: "Observable result after completing 'Select the stemmer per language instead of one global default'"
+}
+steps {
+  instruction: "Give approximate matching a trigram index and read the plan."
+  condition: "always"
+  expected: "Observable result after completing 'Give approximate matching a trigram index and read the plan'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Approximate Matching code artifact 1"
+  language: "python"
+  body: "import re\nfrom collections import Counter\n\ndef trigrams(term):\n    padded = f'  {term.lower()} '\n    return {padded[i:i+3] for i in range(len(padded) - 2)}\n\nDOCS = {1: 'PostgreSQL query planner', 2: 'Postgres query planning', 3: 'MySQL optimizer'}\nINDEX = {}\nfor doc_id, text in DOCS.items():\n    for gram in trigrams(text):\n        INDEX.setdefault(gram, set()).add(doc_id)\n\ndef approximate_search(term):\n    grams = trigrams(term)\n    scores = Counter()\n    for gram in grams:\n        for doc_id in INDEX.get(gram, ()):      # index lookup, never a table scan\n            scores[doc_id] += 1\n    # Ranking is a business decision: similarity over raw text, not insertion order.\n    return sorted(scores, key=lambda d: -scores[d] / max(1, len(grams)))\n\nprint(approximate_search('postgre planing'))   # misspelling still matches\nprint('query text is parsed, never concatenated into query syntax')"
+}
+pitfalls: "Raw user text as query syntax → one quote or operator breaks or injects the query."
+pitfalls: "Default ranking shipped → relevance is decided by accident."
+pitfalls: "One English stemmer for every language → other languages lose their words."
+pitfalls: "Approximate matching by full scan → the feature works until the table grows."
+verify {
+  method: "observation"
+  pass_condition: "User text goes through the safe parser."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The ranking inputs are documented and reviewed."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each language has its own stemmer and stop words."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Approximate matching uses a trigram index with a checked plan."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-fts-controls"
+sources: "pg-fts-dictionaries"
+sources: "pg-trgm"

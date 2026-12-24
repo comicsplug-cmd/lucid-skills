@@ -1,0 +1,37 @@
+id: "evaluation-end-to-end-eval"
+principle_id: "end-to-end-eval"
+title: "Build a versioned dataset, run it through the real retrieval, prompt, and tools."
+when: "When working on evaluation and the rule 'End-to-End Eval' applies. Evaluation runs the full application path against a versioned test set."
+when_not: "The scope of 'End-to-End Eval' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Build a versioned dataset, run it through the real retrieval, prompt, and tools path, and track results over time."
+  condition: "always"
+  expected: "Observable result after completing 'Build a versioned dataset, run it through the real retrieval, prompt, and tools path, and track results over time'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a prompt may be spot-checked by hand."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a prompt may be spot-checked by hand'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Traditional metrics do not capture LLM application behaviour."
+pitfalls: "Systematic eval loops replace vibe checks and catch regressions across the whole pipeline."
+pitfalls: "Treating vibe checks as evaluation is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that evaluation runs the full application path against a versioned test set."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: treating vibe checks as evaluation does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-evals"
+sources: "hamel-husain-evals"
+sources: "llm-as-judge"
+sources: "ragas"

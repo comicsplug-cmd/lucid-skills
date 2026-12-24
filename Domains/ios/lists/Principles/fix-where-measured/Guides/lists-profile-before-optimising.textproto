@@ -1,0 +1,62 @@
+id: "lists-profile-before-optimising"
+principle_id: "fix-where-measured"
+title: "Profile a slow SwiftUI List, fix the measured hotspot, then profile again."
+when: "A SwiftUI List drops frames while scrolling or updating. Someone proposes a list optimisation based on reading the code. A list fix needs confirmation that it helped."
+when_not: "The scope of 'Fix Where Measured' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Reproduce the slow interaction in the simulator or on device."
+  condition: "always"
+  expected: "Observable result after completing 'Reproduce the slow interaction in the simulator or on device'"
+}
+steps {
+  instruction: "Record a Time Profiler trace of the exact scrolling or update interaction."
+  condition: "always"
+  expected: "Observable result after completing 'Record a Time Profiler trace of the exact scrolling or update interaction'"
+}
+steps {
+  instruction: "Identify the hottest work in the trace and keep each row's identity stable."
+  condition: "always"
+  expected: "Observable result after completing 'Identify the hottest work in the trace and keep each row's identity stable'"
+}
+steps {
+  instruction: "Change the measured hotspot first. Measure any second fix separately."
+  condition: "always"
+  expected: "Observable result after completing 'Change the measured hotspot first. Measure any second fix separately'"
+}
+steps {
+  instruction: "Re-take the profile after the change and compare frame cost."
+  condition: "always"
+  expected: "Observable result after completing 'Re-take the profile after the change and compare frame cost'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Fix Where Measured code artifact 1"
+  language: "bash"
+  body: "# Record the slow interaction with Time Profiler, then inspect the hottest stack.\nxcrun xctrace record --template 'Time Profiler' \\\n  --device booted --output list-scroll.trace --launch -- com.example.app\n# After the run, open list-scroll.trace in Instruments and read the heaviest frames.\nopen list-scroll.trace"
+}
+pitfalls: "Optimising by guesswork → effort lands on code that was never slow."
+pitfalls: "Changing several things at once → nobody knows which change moved the cost."
+pitfalls: "Measuring on a tiny dataset → the cost only appears under real data."
+pitfalls: "Skipping the second profile → regressions hide behind an unverified fix."
+verify {
+  method: "observation"
+  pass_condition: "A Time Profiler trace of the slow interaction exists."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The fix names the hotspot the trace reported, not a guessed one."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A second profile after the fix shows the cost moved or the frame restored."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Row identity is stable so SwiftUI can diff updates instead of rebuilding rows."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "apple-swiftui-list"
+sources: "hws-list-updates"

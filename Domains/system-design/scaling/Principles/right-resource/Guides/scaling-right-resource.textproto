@@ -1,0 +1,35 @@
+id: "scaling-right-resource"
+principle_id: "right-resource"
+title: "Instrument each tier and name the saturated resource before adding capacity."
+when: "When working on scaling and the rule 'Right Resource' applies. Scaling the wrong resource is expensive and changes nothing."
+when_not: "The scope of 'Right Resource' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Instrument each tier and name the saturated resource before adding capacity."
+  condition: "always"
+  expected: "Observable result after completing 'Instrument each tier and name the saturated resource before adding capacity'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a system proven CPU-bound may scale compute."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a system proven CPU-bound may scale compute'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A saturated connection pool is unaffected by more application instances."
+pitfalls: "Scaling instances against a non-compute limit is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that scaling the wrong resource is expensive and changes nothing."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: scaling instances against a non-compute limit does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-queue-backlogs-pool"
+sources: "fowler-serverless"
+sources: "wikipedia-scalability"

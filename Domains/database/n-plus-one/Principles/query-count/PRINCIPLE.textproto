@@ -3,6 +3,21 @@ name: "Query Count"
 law: "A constant query count is not a constant cost."
 why: "An ORM that batches ten thousand ids into one IN list has fixed the count and grown the statement."
 how: "Bound the batch size and watch the parameter list as well as the count."
-deliberate_break: "A bounded small fan-out may be measured and accepted. Assuming fewer queries always means lower cost is the defect."
-standards: "django-select-related"
-practitioner_notes: "use-the-index-luke-nested-loops"
+scope: "Situations in N Plus One that involve query count."
+break_allowed: true
+deliberate_break {
+  condition: "A bounded small fan-out may be measured and accepted. Assuming fewer queries always means lower cost is the defect."
+  justification: "In the stated situation the trade-off for 'Query Count' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "django-select-related"
+  relevance: "Source supports principle 'Query Count' (query-count) of N Plus One: A constant query count is not a constant cost."
+}
+evidence {
+  source_id: "use-the-index-luke-nested-loops"
+  relevance: "Source supports principle 'Query Count' (query-count) of N Plus One: A constant query count is not a constant cost."
+}
+related_guides: "n-plus-one-correct-results"
+related_guides: "n-plus-one-eager-loading"
+related_guides: "n-plus-one-eliminate-the-loop"

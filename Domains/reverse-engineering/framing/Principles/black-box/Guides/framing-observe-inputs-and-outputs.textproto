@@ -1,0 +1,33 @@
+id: "framing-observe-inputs-and-outputs"
+principle_id: "black-box"
+title: "Observe the inputs and the outputs first."
+when: "A team reads the code and guesses the behaviour."
+when_not: "The scope of 'Black Box' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Feed an input."
+  condition: "always"
+  expected: "Observable result after completing 'Feed an input'"
+}
+steps {
+  instruction: "Record the output."
+  condition: "always"
+  expected: "Observable result after completing 'Record the output'"
+}
+steps {
+  instruction: "Compare the output with the model."
+  condition: "always"
+  expected: "Observable result after completing 'Compare the output with the model'"
+}
+pitfalls: "The code and the behaviour disagree."
+pitfalls: "No input or output is recorded."
+verify {
+  method: "observation"
+  pass_condition: "Each claim has an input and an output."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The model matches the observation."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "re-static"

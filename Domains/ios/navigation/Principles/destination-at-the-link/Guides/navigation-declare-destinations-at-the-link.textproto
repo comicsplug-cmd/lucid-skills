@@ -1,0 +1,62 @@
+id: "navigation-declare-destinations-at-the-link"
+principle_id: "destination-at-the-link"
+title: "Let NavigationStack own the path and declare each destination at its link."
+when: "Adding a push navigation flow in SwiftUI. Hand-managed navigation state is fighting the back button. A deep link must open a destination inside the existing stack."
+when_not: "The scope of 'Destination at the Link' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Wrap the flow in a NavigationStack and let it own the path."
+  condition: "always"
+  expected: "Observable result after completing 'Wrap the flow in a NavigationStack and let it own the path'"
+}
+steps {
+  instruction: "Give destinations a value type and declare navigationDestination for that type."
+  condition: "always"
+  expected: "Observable result after completing 'Give destinations a value type and declare navigationDestination for that type'"
+}
+steps {
+  instruction: "Place NavigationLink(value:) where the user taps it."
+  condition: "always"
+  expected: "Observable result after completing 'Place NavigationLink(value:) where the user taps it'"
+}
+steps {
+  instruction: "Set navigationTitle on every pushed destination in the content's own terms."
+  condition: "always"
+  expected: "Observable result after completing 'Set navigationTitle on every pushed destination in the content's own terms'"
+}
+steps {
+  instruction: "For deep links, drive the container's path with the same destination types."
+  condition: "always"
+  expected: "Observable result after completing 'For deep links, drive the container's path with the same destination types'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Destination at the Link code artifact 1"
+  language: "swift"
+  body: "struct Item: Hashable, Identifiable {\n    let id: UUID\n    let title: String\n}\n\nstruct ItemListView: View {\n    let items: [Item]\n\n    var body: some View {\n        NavigationStack {\n            List(items) { item in\n                NavigationLink(value: item) { Text(item.title) }\n            }\n            .navigationTitle(\"Items\")\n            .navigationDestination(for: Item.self) { item in\n                ItemDetailView(item: item)\n                    .navigationTitle(item.title)\n            }\n        }\n    }\n}"
+}
+pitfalls: "Hand-managed navigation stacks → back behaviour and state restoration break."
+pitfalls: "Destinations wired in distant callbacks → the navigation graph is hidden."
+pitfalls: "A pushed view with no navigationTitle → the user cannot tell where they are."
+pitfalls: "A separate deep-link path beside the links → two navigation graphs drift."
+verify {
+  method: "observation"
+  pass_condition: "The flow uses NavigationStack. No hand-built stack duplicates its job."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every destination is declared at its link or on the stack's programmatic path."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every pushed screen sets a navigationTitle."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Deep links reuse the same destination types as the links."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "hws-navigationview"
+sources: "hws-state-observable"

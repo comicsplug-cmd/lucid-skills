@@ -1,0 +1,38 @@
+id: "rollout-deploy-release"
+principle_id: "deploy-release"
+title: "Separate deploy from release."
+when: "When working on rollout and the rule 'Deploy ≠ Release' applies. Deploying an artifact is not the same as releasing it to users."
+when_not: "The scope of 'Deploy ≠ Release' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Separate deploy from release."
+  condition: "always"
+  expected: "Observable result after completing 'Separate deploy from release'"
+}
+steps {
+  instruction: "Use feature flags to control user visibility."
+  condition: "always"
+  expected: "Observable result after completing 'Use feature flags to control user visibility'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: deploying without a release gate pushes unvetted changes to users."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: deploying without a release gate pushes unvetted changes to users'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A deploy can succeed while the release is still gated behind a flag or approval."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that deploying an artifact is not the same as releasing it to users."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "k8s-docs"
+sources: "sre-book"

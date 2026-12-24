@@ -3,6 +3,21 @@ name: "Duplication First"
 law: "Duplication is cheaper than an abstraction over an unproven sameness."
 why: "Code copied stays independent when the copies diverge. Code abstracted over a wrong sameness breaks at every divergence."
 how: "Copy first. Abstract when the sameness survives its third use."
-deliberate_break: "A tiny trivial helper may be extracted on second use when the shared shape is unmistakable. Abstractions over unproven sameness are the defect."
-practitioner_notes: "cs50-abstraction"
-practitioner_notes: "metz-wrong-abstraction"
+scope: "Situations in Abstraction that involve duplication first."
+break_allowed: true
+deliberate_break {
+  condition: "A tiny trivial helper may be extracted on second use when the shared shape is unmistakable. Abstractions over unproven sameness are the defect."
+  justification: "In the stated situation the trade-off for 'Duplication First' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "cs50-abstraction"
+  relevance: "Source supports principle 'Duplication First' (duplication-first) of Abstraction: Duplication is cheaper than an abstraction over an unproven sameness."
+}
+evidence {
+  source_id: "metz-wrong-abstraction"
+  relevance: "Source supports principle 'Duplication First' (duplication-first) of Abstraction: Duplication is cheaper than an abstraction over an unproven sameness."
+}
+related_guides: "abstraction-hidden-inside"
+related_guides: "abstraction-smaller-problems"
+related_guides: "abstraction-wait-for-the-third-use"

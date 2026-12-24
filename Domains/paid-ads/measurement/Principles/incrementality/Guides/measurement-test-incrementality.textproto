@@ -1,0 +1,33 @@
+id: "measurement-test-incrementality"
+principle_id: "incrementality"
+title: "Test whether the ad causes the sale."
+when: "A campaign claims credit for sales that would happen anyway."
+when_not: "The scope of 'Incrementality' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Hold out a control group."
+  condition: "always"
+  expected: "Observable result after completing 'Hold out a control group'"
+}
+steps {
+  instruction: "Compare the sale rate in both groups."
+  condition: "always"
+  expected: "Observable result after completing 'Compare the sale rate in both groups'"
+}
+steps {
+  instruction: "Report the lift."
+  condition: "always"
+  expected: "Observable result after completing 'Report the lift'"
+}
+pitfalls: "The campaign claims brand-search sales."
+pitfalls: "No control group exists."
+verify {
+  method: "observation"
+  pass_condition: "Each claim has a control result."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The lift is reported."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ppc-model"

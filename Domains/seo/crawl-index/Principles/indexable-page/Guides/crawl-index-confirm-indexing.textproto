@@ -1,0 +1,33 @@
+id: "crawl-index-confirm-indexing"
+principle_id: "indexable-page"
+title: "Confirm that the page is indexed."
+when: "A new page does not appear in search."
+when_not: "The scope of 'Indexable Page' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Check the robots rules."
+  condition: "always"
+  expected: "Observable result after completing 'Check the robots rules'"
+}
+steps {
+  instruction: "Check the meta robots tag."
+  condition: "always"
+  expected: "Observable result after completing 'Check the meta robots tag'"
+}
+steps {
+  instruction: "Confirm the page in the index."
+  condition: "always"
+  expected: "Observable result after completing 'Confirm the page in the index'"
+}
+pitfalls: "A noindex tag stays on a live page."
+pitfalls: "The robots file blocks the whole site."
+verify {
+  method: "observation"
+  pass_condition: "Each page that must rank is in the index."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each blocked page has a reason."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "seo-index"

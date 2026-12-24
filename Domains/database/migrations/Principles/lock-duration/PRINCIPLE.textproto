@@ -3,6 +3,21 @@ name: "Lock Duration"
 law: "Lock duration is the resource being spent."
 why: "ACCESS EXCLUSIVE on a live table blocks every reader, and a long ALTER queues the whole application behind it."
 how: "Know the lock each statement takes and bound its wait with a timeout."
-deliberate_break: "A metadata-only change may take its instant lock. Long table locks treated as free are the defect."
-standards: "pg-alter-table"
-standards: "prisma-expand-contract"
+scope: "Situations in Migrations that involve lock duration."
+break_allowed: true
+deliberate_break {
+  condition: "A metadata-only change may take its instant lock. Long table locks treated as free are the defect."
+  justification: "In the stated situation the trade-off for 'Lock Duration' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "pg-alter-table"
+  relevance: "Source supports principle 'Lock Duration' (lock-duration) of Migrations: Lock duration is the resource being spent."
+}
+evidence {
+  source_id: "prisma-expand-contract"
+  relevance: "Source supports principle 'Lock Duration' (lock-duration) of Migrations: Lock duration is the resource being spent."
+}
+related_guides: "migrations-batch"
+related_guides: "migrations-both-schemas"
+related_guides: "migrations-expand-migrate-contract"

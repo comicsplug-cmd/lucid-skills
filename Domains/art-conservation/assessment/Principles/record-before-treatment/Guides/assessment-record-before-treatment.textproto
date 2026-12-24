@@ -1,0 +1,52 @@
+id: "assessment-record-before-treatment"
+principle_id: "record-before-treatment"
+title: "Create a dated condition record and treatment plan before intervention."
+when: "A work enters the studio, prepares for a loan, or waits for cleaning or repair."
+when_not: "The scope of 'Record Before Treatment' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Record the object identifier, title, date of examination, and examiner name."
+  condition: "always"
+  expected: "Observable result after completing 'Record the object identifier, title, date of examination, and examiner name'"
+}
+steps {
+  instruction: "Describe structure, materials, prior repairs, and pertinent history."
+  condition: "always"
+  expected: "Observable result after completing 'Describe structure, materials, prior repairs, and pertinent history'"
+}
+steps {
+  instruction: "Map existing faults (cracks, losses, lifting paint, stains, corrosion) by location and size."
+  condition: "always"
+  expected: "Observable result after completing 'Map existing faults (cracks, losses, lifting paint, stains, corrosion) by location and size'"
+}
+steps {
+  instruction: "Take dated before-treatment photographs with a color target and scale, including raking light for surface deformation."
+  condition: "always"
+  expected: "Observable result after completing 'Take dated before-treatment photographs with a color target and scale, including raking light for surface deformation'"
+}
+steps {
+  instruction: "Write a treatment plan that states objectives, justification, alternatives, and risks before starting work."
+  condition: "always"
+  expected: "Observable result after completing 'Write a treatment plan that states objectives, justification, alternatives, and risks before starting work'"
+}
+pitfalls: "A photo with no scale, date, or color card cannot prove change or fading."
+pitfalls: "Dusting or wiping a surface before photographing destroys evidence of soot, pests, or previous coatings."
+pitfalls: "Verbal approval replaces a written treatment proposal and causes disputes about scope."
+verify {
+  method: "observation"
+  pass_condition: "The record names the object, date, examiner, materials, and condition."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Before-treatment images are dated, labeled, and stored separately from after-treatment images."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A written treatment plan exists and is signed or acknowledged by the custodian before treatment starts."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aic-doc-of-examination"
+sources: "aic-documentation"
+sources: "aic-treatment-plan"
+sources: "case-loan-condition-record"

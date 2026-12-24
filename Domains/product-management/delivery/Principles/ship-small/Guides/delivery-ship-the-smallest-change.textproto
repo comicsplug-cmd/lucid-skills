@@ -1,0 +1,33 @@
+id: "delivery-ship-the-smallest-change"
+principle_id: "ship-small"
+title: "Ship the smallest change that gives a result."
+when: "A team waits a quarter for one large release."
+when_not: "The scope of 'Ship Small' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Split the work into small releases."
+  condition: "always"
+  expected: "Observable result after completing 'Split the work into small releases'"
+}
+steps {
+  instruction: "Ship one release."
+  condition: "always"
+  expected: "Observable result after completing 'Ship one release'"
+}
+steps {
+  instruction: "Measure the result."
+  condition: "always"
+  expected: "Observable result after completing 'Measure the result'"
+}
+pitfalls: "One release has fifty changes."
+pitfalls: "No one can tell which change helped."
+verify {
+  method: "observation"
+  pass_condition: "Each release has one goal."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each release has a measured result."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mvp-test"

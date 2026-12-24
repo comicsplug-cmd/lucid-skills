@@ -1,0 +1,47 @@
+id: "visual-hierarchy-proximity"
+principle_id: "proximity-3"
+title: "Group before styling."
+when: "When working on visual hierarchy and the rule 'Proximity' applies. Grouping is the cheapest layer of hierarchy."
+when_not: "The scope of 'Proximity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Group before styling."
+  condition: "always"
+  expected: "Observable result after completing 'Group before styling'"
+}
+steps {
+  instruction: "Treat proximity as the first layer of hierarchy."
+  condition: "always"
+  expected: "Observable result after completing 'Treat proximity as the first layer of hierarchy'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: deliberate separation may signal a break."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: deliberate separation may signal a break'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Grouping by distance adds a layer of hierarchy without any extra ink."
+pitfalls: "Equal spacing that hides grouping is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that grouping is the cheapest layer of hierarchy."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: equal spacing that hides grouping does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "carbon-spacing"
+sources: "nng-flat-design"
+sources: "nng-visual-hierarchy"
+sources: "smashing-flow"
+sources: "uswds-spacing"
+sources: "uxlaw-common-region"
+sources: "uxlaw-proximity"
+sources: "webtypography-rhythm"
+sources: "wikipedia-gestalt"
+sources: "wikipedia-von-restorff"

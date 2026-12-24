@@ -1,0 +1,38 @@
+id: "structured-output-constrained-decoding"
+principle_id: "constrained-decoding"
+title: "Use native structured outputs or constrained decoding against the schema for."
+when: "When working on structured output and the rule 'Constrained Decoding' applies. Schema constraints are enforced during generation rather than repaired after it."
+when_not: "The scope of 'Constrained Decoding' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Use native structured outputs or constrained decoding against the schema for every machine-read response."
+  condition: "always"
+  expected: "Observable result after completing 'Use native structured outputs or constrained decoding against the schema for every machine-read response'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: invalid JSON may be caught with regex after generation."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: invalid JSON may be caught with regex after generation'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Outlines and Guidance guarantee structure during generation."
+pitfalls: "Regex repairs after generation are fragile and break on edge cases."
+pitfalls: "Repairing output instead of constraining generation is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that schema constraints are enforced during generation rather than repaired after it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: repairing output instead of constraining generation does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-structured-outputs"
+sources: "guidance"
+sources: "json-schema"
+sources: "openai-structured-outputs"
+sources: "outlines"

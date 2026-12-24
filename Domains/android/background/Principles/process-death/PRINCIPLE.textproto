@@ -3,5 +3,17 @@ name: "Process Death"
 law: "Save the state that must survive process death."
 why: "Android can stop the process and restart the activity later."
 how: "Save the small state that the user needs on return. Restore it on create."
-deliberate_break: "Save only the state that the user needs. Reload the rest from the source."
-practitioner_notes: "android-lifecycle"
+scope: "Situations in Background that involve process death."
+break_allowed: true
+deliberate_break {
+  condition: "Save only the state that the user needs. Reload the rest from the source."
+  justification: "In the stated situation the trade-off for 'Process Death' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "android-lifecycle"
+  relevance: "Source supports principle 'Process Death' (process-death) of Background: Save the state that must survive process death."
+}
+related_guides: "activity-release-on-destroy"
+related_guides: "state-hoist-to-common-owner"
+related_guides: "state-keep-one-owner"

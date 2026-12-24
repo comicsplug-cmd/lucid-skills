@@ -3,7 +3,25 @@ name: "Timestamp in Microseconds"
 law: "A video frame's timestamp is an integer indicating microseconds."
 why: "VideoFrame. Timestamp returns an integer indicating the timestamp of the video in microseconds. Presentation time is data on the frame, not arrival order at the renderer."
 how: "Schedule display by frame timestamps. Never by decode or arrival order."
-deliberate_break: "A pipeline working at one constant frame rate may count frames instead of timestamps. Converting to microseconds only when variable timing matters is the deliberate simplification."
-standards: "mdn-videoframe"
-standards: "mdn-webcodecs"
-practitioner_notes: "wikipedia-nyquist-shannon"
+scope: "Situations in Timing that involve timestamp in microseconds."
+break_allowed: true
+deliberate_break {
+  condition: "A pipeline working at one constant frame rate may count frames instead of timestamps. Converting to microseconds only when variable timing matters is the deliberate simplification."
+  justification: "In the stated situation the trade-off for 'Timestamp in Microseconds' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-videoframe"
+  relevance: "Source supports principle 'Timestamp in Microseconds' (timestamp-in-microseconds) of Timing: A video frame's timestamp is an integer indicating microseconds."
+}
+evidence {
+  source_id: "mdn-webcodecs"
+  relevance: "Source supports principle 'Timestamp in Microseconds' (timestamp-in-microseconds) of Timing: A video frame's timestamp is an integer indicating microseconds."
+}
+evidence {
+  source_id: "wikipedia-nyquist-shannon"
+  relevance: "Source supports principle 'Timestamp in Microseconds' (timestamp-in-microseconds) of Timing: A video frame's timestamp is an integer indicating microseconds."
+}
+related_guides: "codecs-chunks-to-frames"
+related_guides: "codecs-transcode-by-default"
+related_guides: "codecs-transcode-or-copy-per-stream"

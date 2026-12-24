@@ -3,7 +3,25 @@ name: "Caller Need"
 law: "The choice follows the caller's need for the answer."
 why: "A caller that cannot continue without a result has a synchronous dependency regardless of what the queue is called."
 how: "Choose sync when the answer is required now and async when work can reconcile later."
-deliberate_break: "A fire-and-forget event may be right when no answer is needed. Forcing request-response everywhere is the defect."
-practitioner_notes: "fowler-consumer-driven-contracts"
-practitioner_notes: "fowler-event-driven"
-practitioner_notes: "fowler-microservices"
+scope: "Situations in Integration Style that involve caller need."
+break_allowed: true
+deliberate_break {
+  condition: "A fire-and-forget event may be right when no answer is needed. Forcing request-response everywhere is the defect."
+  justification: "In the stated situation the trade-off for 'Caller Need' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-consumer-driven-contracts"
+  relevance: "Source supports principle 'Caller Need' (caller-need) of Integration Style: The choice follows the caller's need for the answer."
+}
+evidence {
+  source_id: "fowler-event-driven"
+  relevance: "Source supports principle 'Caller Need' (caller-need) of Integration Style: The choice follows the caller's need for the answer."
+}
+evidence {
+  source_id: "fowler-microservices"
+  relevance: "Source supports principle 'Caller Need' (caller-need) of Integration Style: The choice follows the caller's need for the answer."
+}
+related_guides: "contracts-compatibility-rule"
+related_guides: "contracts-contract-test"
+related_guides: "contracts-presence-rule"

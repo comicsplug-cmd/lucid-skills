@@ -1,0 +1,35 @@
+id: "cryptography-primitive-choice"
+principle_id: "primitive-choice"
+title: "Pick the algorithm and mode the current guidance names, and record any legacy."
+when: "When working on cryptography and the rule 'Primitive Choice' applies. Cryptographic primitives are chosen from current reviewed standards, not from memory."
+when_not: "The scope of 'Primitive Choice' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pick the algorithm and mode the current guidance names, and record any legacy exception."
+  condition: "always"
+  expected: "Observable result after completing 'Pick the algorithm and mode the current guidance names, and record any legacy exception'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a legacy primitive kept for interop with a migration plan may remain."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a legacy primitive kept for interop with a migration plan may remain'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "MD5, SHA-1 and ECB are still defaults in libraries, and using them inherits breaks that are already public."
+pitfalls: "New systems choosing deprecated primitives is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that cryptographic primitives are chosen from current reviewed standards, not from memory."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: new systems choosing deprecated primitives does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "owasp-crypto-storage"
+sources: "owasp-password-storage"
+sources: "wikipedia-kerckhoffs"

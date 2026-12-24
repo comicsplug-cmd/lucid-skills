@@ -1,0 +1,51 @@
+id: "prevention-keep-climate-stable"
+principle_id: "stable-climate"
+title: "Control relative humidity and temperature within an achievable stable band."
+when: "A gallery or store shows daily RH swings, mold risk above 75% RH, dry cracking, or an unachievable flat setpoint."
+when_not: "The scope of 'Stable Climate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the materials in the space and note outliers that need microclimates (such as corroding metals or fragile panel paintings)."
+  condition: "always"
+  expected: "Observable result after completing 'List the materials in the space and note outliers that need microclimates (such as corroding metals or fragile panel paintings)'"
+}
+steps {
+  instruction: "Set an achievable target band (40% to 60% RH and 16 to 25 C for most hygroscopic collections) instead of forcing a rigid single number."
+  condition: "always"
+  expected: "Observable result after completing 'Set an achievable target band (40% to 60% RH and 16 to 25 C for most hygroscopic collections) instead of forcing a rigid single number'"
+}
+steps {
+  instruction: "Keep 24-hour fluctuations within +/-10% RH inside that band, and keep RH below 65% to 75% to prevent mold."
+  condition: "always"
+  expected: "Observable result after completing 'Keep 24-hour fluctuations within +/-10% RH inside that band, and keep RH below 65% to 75% to prevent mold'"
+}
+steps {
+  instruction: "Prefer passive controls first: sealed envelopes, buffered display cases with conditioned silica gel, air circulation, and weather-stripping."
+  condition: "always"
+  expected: "Observable result after completing 'Prefer passive controls first: sealed envelopes, buffered display cases with conditioned silica gel, air circulation, and weather-stripping'"
+}
+steps {
+  instruction: "Log temperature and RH continuously, review trends weekly, and fix the physical cause (door seals, damp wall, HVAC cycling) of each excursion."
+  condition: "always"
+  expected: "Observable result after completing 'Log temperature and RH continuously, review trends weekly, and fix the physical cause (door seals, damp wall, HVAC cycling) of each excursion'"
+}
+pitfalls: "Demanding a flat 50% +/-5% RH in a historic building drives condensation inside walls and wastes energy."
+pitfalls: "Treating all objects with one room setpoint lets active iron or bronze corrode in humidity suited to wood."
+pitfalls: "Turning off HVAC overnight creates larger daily RH swings than a wider seasonal band."
+verify {
+  method: "observation"
+  pass_condition: "Continuous datalogger records show RH within the target band and daily swings <= +/-10% RH."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No space exceeds 75% RH, and vulnerable metals sit in dry microclimates."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every excursion above the band has a logged cause and corrective action."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "bizot-green-protocol"
+sources: "case-flat-setpoint-vs-local-climate"
+sources: "iic-icom-cc-2014-declaration"

@@ -1,0 +1,33 @@
+id: "auction-block-non-buying-queries"
+principle_id: "negative-keyword"
+title: "Block the queries that cannot convert."
+when: "A campaign pays for job-seeker queries."
+when_not: "The scope of 'Negative Keyword' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Read the search terms report."
+  condition: "always"
+  expected: "Observable result after completing 'Read the search terms report'"
+}
+steps {
+  instruction: "Find the terms with no buying intent."
+  condition: "always"
+  expected: "Observable result after completing 'Find the terms with no buying intent'"
+}
+steps {
+  instruction: "Add each term as a negative keyword."
+  condition: "always"
+  expected: "Observable result after completing 'Add each term as a negative keyword'"
+}
+pitfalls: "The budget goes to job-seeker clicks."
+pitfalls: "The search terms report is never read."
+verify {
+  method: "observation"
+  pass_condition: "Each non-buying term is blocked."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The report shows no waste from that term."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ads-accidental"

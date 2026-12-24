@@ -1,0 +1,39 @@
+id: "fiction-give-the-character-a-desire"
+principle_id: "desire-drives"
+title: "Give the character a clear desire in each scene"
+when: "The scene has beautiful prose and nothing at stake."
+when_not: "The scope of 'Desire Drives' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the desire"
+  condition: "always"
+  expected: "Observable result after completing 'Name the desire'"
+}
+steps {
+  instruction: "Name the obstacle"
+  condition: "always"
+  expected: "Observable result after completing 'Name the obstacle'"
+}
+steps {
+  instruction: "Show the choice at the end"
+  condition: "always"
+  expected: "Observable result after completing 'Show the choice at the end'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Desire Drives code artifact 1"
+  language: "rust"
+  body: "pub fn has_desire(desire: &str, obstacle: &str) -> bool { !desire.is_empty() && !obstacle.is_empty() }"
+}
+pitfalls: "The scene ends where it started"
+pitfalls: "The reader cannot say what the character wants"
+verify {
+  method: "observation"
+  pass_condition: "Each scene names a desire"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each scene shows an obstacle"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-creative-writing"

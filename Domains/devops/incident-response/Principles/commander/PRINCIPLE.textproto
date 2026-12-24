@@ -3,5 +3,17 @@ name: "Commander"
 law: "The commander who debugs stops holding the whole picture."
 why: "Someone must connect the timeline, the mitigation and the communication while others go deep."
 how: "Separate the coordinating role from the operating one."
-deliberate_break: "The commander who debugs stops holding the whole picture."
-practitioner_notes: "sre-book"
+scope: "Situations in Incident Response that involve commander."
+break_allowed: true
+deliberate_break {
+  condition: "The commander who debugs stops holding the whole picture."
+  justification: "In the stated situation the trade-off for 'Commander' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "sre-book"
+  relevance: "Source supports principle 'Commander' (commander) of Incident Response: The commander who debugs stops holding the whole picture."
+}
+related_guides: "disaster-recovery-failover-half"
+related_guides: "disaster-recovery-path-recovery"
+related_guides: "disaster-recovery-rto"

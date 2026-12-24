@@ -1,0 +1,34 @@
+id: "migrations-lock-duration"
+principle_id: "lock-duration"
+title: "Know the lock each statement takes and bound its wait with a timeout."
+when: "When working on migrations and the rule 'Lock Duration' applies. Lock duration is the resource being spent."
+when_not: "The scope of 'Lock Duration' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Know the lock each statement takes and bound its wait with a timeout."
+  condition: "always"
+  expected: "Observable result after completing 'Know the lock each statement takes and bound its wait with a timeout'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a metadata-only change may take its instant lock."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a metadata-only change may take its instant lock'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "ACCESS EXCLUSIVE on a live table blocks every reader, and a long ALTER queues the whole application behind it."
+pitfalls: "Long table locks treated as free are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that lock duration is the resource being spent."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: long table locks treated as free does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-alter-table"
+sources: "prisma-expand-contract"

@@ -1,0 +1,35 @@
+id: "http-caching-shared-cache"
+principle_id: "shared-cache"
+title: "Mark anything derived from the caller private before it reaches a shared cache."
+when: "When working on http caching and the rule 'Shared Cache' applies. A shared cache assumes the answer is the same for everyone."
+when_not: "The scope of 'Shared Cache' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Mark anything derived from the caller private before it reaches a shared cache."
+  condition: "always"
+  expected: "Observable result after completing 'Mark anything derived from the caller private before it reaches a shared cache'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: truly public, caller-independent content may be shared."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: truly public, caller-independent content may be shared'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "It stores one representation under one key and hands it to the next caller."
+pitfalls: "Caller-derived content without private is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a shared cache assumes the answer is the same for everyone."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: caller-derived content without private does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-if-none-match"
+sources: "mdn-vary"
+sources: "rfc9111"

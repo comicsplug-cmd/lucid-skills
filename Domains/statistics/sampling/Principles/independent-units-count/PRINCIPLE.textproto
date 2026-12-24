@@ -3,6 +3,21 @@ name: "Independent Units Count"
 law: "Independent units, not repeated measurements of the same units, are what sample size counts."
 why: "Data from 1,000 independent patients supports conclusions repeated testing of 100 units cannot, but many times each is measured."
 how: "Count independent units when stating sample size. Repeated measures are one sample, but precise."
-deliberate_break: "A repeated-measures design may count measurements as the sample when the analysis models within-unit correlation (mixed model, GEE). Then the unit count is the clusters. Counting them as independent is the defect."
-standards: "ose-sampling-distributions"
-practitioner_notes: "sdw-pseudoreplication"
+scope: "Situations in Sampling that involve independent units count."
+break_allowed: true
+deliberate_break {
+  condition: "A repeated-measures design may count measurements as the sample when the analysis models within-unit correlation (mixed model, GEE). Then the unit count is the clusters. Counting them as independent is the defect."
+  justification: "In the stated situation the trade-off for 'Independent Units Count' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ose-sampling-distributions"
+  relevance: "Source supports principle 'Independent Units Count' (independent-units-count) of Sampling: Independent units, not repeated measurements of the same units, are what sample size counts."
+}
+evidence {
+  source_id: "sdw-pseudoreplication"
+  relevance: "Source supports principle 'Independent Units Count' (independent-units-count) of Sampling: Independent units, not repeated measurements of the same units, are what sample size counts."
+}
+related_guides: "distributions-binomial-by-normal"
+related_guides: "distributions-describe-shape-before-mean"
+related_guides: "distributions-standard-normal-reference"

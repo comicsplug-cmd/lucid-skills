@@ -3,7 +3,25 @@ name: "Shared Writer"
 law: "Two writers to one table are one module."
 why: "Ownership follows the data, not the diagram, and the shared table is the real boundary."
 how: "Give each fact one writer and cross to readers through an API or an event."
-deliberate_break: "A genuinely shared, owned library module may write to its own store. Two services writing one table is the defect."
-practitioner_notes: "fowler-bounded-context"
-practitioner_notes: "fowler-integration-database"
-practitioner_notes: "wikipedia-end-to-end"
+scope: "Situations in Boundaries that involve shared writer."
+break_allowed: true
+deliberate_break {
+  condition: "A genuinely shared, owned library module may write to its own store. Two services writing one table is the defect."
+  justification: "In the stated situation the trade-off for 'Shared Writer' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-bounded-context"
+  relevance: "Source supports principle 'Shared Writer' (shared-writer) of Boundaries: Two writers to one table are one module."
+}
+evidence {
+  source_id: "fowler-integration-database"
+  relevance: "Source supports principle 'Shared Writer' (shared-writer) of Boundaries: Two writers to one table are one module."
+}
+evidence {
+  source_id: "wikipedia-end-to-end"
+  relevance: "Source supports principle 'Shared Writer' (shared-writer) of Boundaries: Two writers to one table are one module."
+}
+related_guides: "boundaries-enforcement"
+related_guides: "boundaries-mirroring-cost"
+related_guides: "boundaries-own-every-flow-end-to-end"

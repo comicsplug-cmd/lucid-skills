@@ -1,0 +1,63 @@
+id: "form-semantics-blur-validation"
+principle_id: "announced-error"
+title: "Validate on blur. Announce errors."
+when: "A form shows errors while the user is still typing. A screen reader misses a validation message. A mobile keyboard does not match the field."
+when_not: "The scope of 'Announced Error' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Choose the input type and autocomplete token that describe the data before styling."
+  condition: "always"
+  expected: "Observable result after completing 'Choose the input type and autocomplete token that describe the data before styling'"
+}
+steps {
+  instruction: "Validate on blur, then on input only after an error exists, and ignore composing events."
+  condition: "always"
+  expected: "Observable result after completing 'Validate on blur, then on input only after an error exists, and ignore composing events'"
+}
+steps {
+  instruction: "Tie each message with aria-describedby and set aria-invalid."
+  condition: "always"
+  expected: "Observable result after completing 'Tie each message with aria-describedby and set aria-invalid'"
+}
+steps {
+  instruction: "Announce asynchronous errors in a live region."
+  condition: "always"
+  expected: "Observable result after completing 'Announce asynchronous errors in a live region'"
+}
+steps {
+  instruction: "Budget role, states, keys and announcements for any control with no native type."
+  condition: "always"
+  expected: "Observable result after completing 'Budget role, states, keys and announcements for any control with no native type'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Announced Error code artifact 1"
+  language: "html"
+  body: "<form id=\"signup\" novalidate>\n  <label for=\"email\">Email</label>\n  <input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\"\n         aria-describedby=\"email-error\" required>\n  <p id=\"email-error\" role=\"status\" aria-live=\"polite\"></p>\n  <label for=\"phone\">Phone</label>\n  <input id=\"phone\" name=\"tel\" type=\"tel\" autocomplete=\"tel\">\n</form>\n<script>\n  const field = document.querySelector('#email');\n  const message = document.querySelector('#email-error');\n  function validate() {\n    const bad = field.value && !field.validity.valid;\n    message.textContent = bad ? 'Enter an address like name@example.com' : '';\n    field.setAttribute('aria-invalid', String(bad));\n  }\n  field.addEventListener('blur', validate);            // never mid-composition\n  field.addEventListener('input', (event) => {\n    if (event.isComposing) return;\n    if (message.textContent) validate();               // live only once an error exists\n  });\n</script>"
+}
+pitfalls: "Error on the first keystroke → fires mid-IME and punishes composition."
+pitfalls: "Red text or placeholder-only errors → nothing a screen reader can announce."
+pitfalls: "Type=\"text\" for email or tel → wrong keyboard and no autofill contract."
+pitfalls: "Autocomplete=\"off\" → breaks the one-tap fill the browser offers."
+verify {
+  method: "observation"
+  pass_condition: "Each field's type and autocomplete token describe its data."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No error appears before the first blur or during composition."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Errors are tied with aria-describedby, flagged aria-invalid and announced."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Custom controls ship with their full keyboard and announcement contract."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-autocomplete"
+sources: "mdn-iscomposing"
+sources: "wcag-error-id"

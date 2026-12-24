@@ -1,0 +1,35 @@
+id: "transactions-lock-latency"
+principle_id: "lock-latency"
+title: "Keep transactions short and do external work outside them."
+when: "When working on transactions and the rule 'Lock Latency' applies. A lock's duration is other people's latency."
+when_not: "The scope of 'Lock Latency' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Keep transactions short and do external work outside them."
+  condition: "always"
+  expected: "Observable result after completing 'Keep transactions short and do external work outside them'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a lock held for a genuinely atomic step is necessary."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a lock held for a genuinely atomic step is necessary'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A transaction held across an HTTP call pins its rows for the duration of a network the database knows nothing about."
+pitfalls: "Locks held across slow work are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a lock's duration is other people's latency."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: locks held across slow work does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-isolation"
+sources: "pg-locking"
+sources: "pg-serializable"

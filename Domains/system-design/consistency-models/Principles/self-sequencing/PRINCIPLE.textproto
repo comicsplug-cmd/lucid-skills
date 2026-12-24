@@ -3,7 +3,25 @@ name: "Self-Sequencing"
 law: "Ordering survives transport only if the message carries its own sequence."
 why: "Queues redeliver and reorder, so arrival time is not evidence of event order."
 how: "Attach a monotonic key and let consumers detect a gap."
-deliberate_break: "A single-partition log may order for you. Ordering expected from transport alone is the defect."
-practitioner_notes: "aws-idempotent-apis"
-practitioner_notes: "kleppmann-locking"
-practitioner_notes: "wikipedia-cap-theorem"
+scope: "Situations in Consistency Models that involve self-sequencing."
+break_allowed: true
+deliberate_break {
+  condition: "A single-partition log may order for you. Ordering expected from transport alone is the defect."
+  justification: "In the stated situation the trade-off for 'Self-Sequencing' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-idempotent-apis"
+  relevance: "Source supports principle 'Self-Sequencing' (self-sequencing) of Consistency Models: Ordering survives transport only if the message carries its own sequence."
+}
+evidence {
+  source_id: "kleppmann-locking"
+  relevance: "Source supports principle 'Self-Sequencing' (self-sequencing) of Consistency Models: Ordering survives transport only if the message carries its own sequence."
+}
+evidence {
+  source_id: "wikipedia-cap-theorem"
+  relevance: "Source supports principle 'Self-Sequencing' (self-sequencing) of Consistency Models: Ordering survives transport only if the message carries its own sequence."
+}
+related_guides: "consistency-models-committed-publish"
+related_guides: "consistency-models-consistency-scope"
+related_guides: "consistency-models-duplicate-delivery"

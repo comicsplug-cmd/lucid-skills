@@ -3,7 +3,25 @@ name: "Toolchain Pinned"
 law: "Pin every tool version in the build specification."
 why: "An unpinned toolchain can change between builds and produce different output."
 how: "Pin compilers, linters and package managers to exact versions."
-deliberate_break: "An unpinned toolchain version can change between builds. Pin every tool in the build specification."
-standards: "oci-image-spec"
-practitioner_notes: "learnk8s"
-practitioner_notes: "terraform-docs"
+scope: "Situations in Containers that involve toolchain pinned."
+break_allowed: true
+deliberate_break {
+  condition: "An unpinned toolchain version can change between builds. Pin every tool in the build specification."
+  justification: "In the stated situation the trade-off for 'Toolchain Pinned' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "learnk8s"
+  relevance: "Source supports principle 'Toolchain Pinned' (toolchain-pinned) of Containers: Pin every tool version in the build specification."
+}
+evidence {
+  source_id: "oci-image-spec"
+  relevance: "Source supports principle 'Toolchain Pinned' (toolchain-pinned) of Containers: Pin every tool version in the build specification."
+}
+evidence {
+  source_id: "terraform-docs"
+  relevance: "Source supports principle 'Toolchain Pinned' (toolchain-pinned) of Containers: Pin every tool version in the build specification."
+}
+related_guides: "containers-immutable-image"
+related_guides: "containers-layer-cache"
+related_guides: "containers-rootless-process"

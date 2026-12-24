@@ -1,0 +1,33 @@
+id: "navigation-title-states-place"
+principle_id: "title-states-place"
+title: "Set the navigation title on every pushed destination, in the destination's own."
+when: "When working on navigation and the rule 'Title States Place' applies. The navigation title tells the user where they are in the hierarchy."
+when_not: "The scope of 'Title States Place' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set the navigation title on every pushed destination, in the destination's own terms."
+  condition: "always"
+  expected: "Observable result after completing 'Set the navigation title on every pushed destination, in the destination's own terms'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a full-screen immersive canvas may omit a title."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a full-screen immersive canvas may omit a title'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A pushed view without its title leaves the user unable to say how deep they are or what this screen is for."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the navigation title tells the user where they are in the hierarchy."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "hws-navigationview"
+sources: "hws-state-observable"

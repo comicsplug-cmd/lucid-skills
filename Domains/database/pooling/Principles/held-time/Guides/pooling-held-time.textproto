@@ -1,0 +1,35 @@
+id: "pooling-held-time"
+principle_id: "held-time"
+title: "Time out idle transactions and release connections around slow external calls."
+when: "When working on pooling and the rule 'Held Time' applies. Held time matters more than checked-out time."
+when_not: "The scope of 'Held Time' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Time out idle transactions and release connections around slow external calls."
+  condition: "always"
+  expected: "Observable result after completing 'Time out idle transactions and release connections around slow external calls'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a transaction that genuinely needs the connection may hold it."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a transaction that genuinely needs the connection may hold it'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A connection idle in a transaction pins a snapshot and blocks vacuum for everyone else."
+pitfalls: "Connections idled in checked-out state are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that held time matters more than checked-out time."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: connections idled in checked-out state does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-rds-proxy"
+sources: "pg-max-connections"
+sources: "pgbouncer-config"

@@ -1,0 +1,35 @@
+id: "query-plans-hint-cost"
+principle_id: "hint-cost"
+title: "Fix the statistics or the query instead, and date any hint for review."
+when: "When working on query plans and the rule 'Hint Cost' applies. A plan hint freezes the plan that was right today."
+when_not: "The scope of 'Hint Cost' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Fix the statistics or the query instead, and date any hint for review."
+  condition: "always"
+  expected: "Observable result after completing 'Fix the statistics or the query instead, and date any hint for review'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a documented emergency hint with a review date may pin a plan."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a documented emergency hint with a review date may pin a plan'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Data distribution changes while the hint does not, so tomorrow's better plan is unreachable and the hint becomes the problem."
+pitfalls: "Hints left as permanent fixes are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a plan hint freezes the plan that was right today."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: hints left as permanent fixes does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-explain-analyze"
+sources: "pg-statistics-target"
+sources: "use-the-index-luke"

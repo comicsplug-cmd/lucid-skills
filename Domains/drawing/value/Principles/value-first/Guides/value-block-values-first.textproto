@@ -1,0 +1,39 @@
+id: "value-block-values-first"
+principle_id: "value-first"
+title: "Block the large values before detail"
+when: "Detail covers the drawing while the light reads wrong."
+when_not: "The scope of 'Value First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Squint at the subject"
+  condition: "always"
+  expected: "Observable result after completing 'Squint at the subject'"
+}
+steps {
+  instruction: "Block the main dark shape"
+  condition: "always"
+  expected: "Observable result after completing 'Block the main dark shape'"
+}
+steps {
+  instruction: "Add detail after the value holds"
+  condition: "always"
+  expected: "Observable result after completing 'Add detail after the value holds'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Value First code artifact 1"
+  language: "rust"
+  body: "pub fn contrast(light: f32, dark: f32) -> f32 { (light - dark).abs() }"
+}
+pitfalls: "A drawing has detail and no clear light"
+pitfalls: "The eye cannot find the light source"
+verify {
+  method: "observation"
+  pass_condition: "The large values read from a distance"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Detail sits inside the value shape"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-drawing"

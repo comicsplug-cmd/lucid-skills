@@ -1,0 +1,36 @@
+id: "retrieval-index-freshness"
+principle_id: "index-freshness"
+title: "Record source and index timestamps, reindex changed documents on a schedule, and."
+when: "When working on retrieval and the rule 'Index Freshness' applies. The index follows a freshness contract tied to source timestamps."
+when_not: "The scope of 'Index Freshness' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Record source and index timestamps, reindex changed documents on a schedule, and alert on stale data."
+  condition: "always"
+  expected: "Observable result after completing 'Record source and index timestamps, reindex changed documents on a schedule, and alert on stale data'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: the index may be built once."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: the index may be built once'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "RAG adds external knowledge but outdated knowledge remains a core risk."
+pitfalls: "Passages drift from their sources unless updates are tracked."
+pitfalls: "Serving outdated passages with no refresh contract is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the index follows a freshness contract tied to source timestamps."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: serving outdated passages with no refresh contract does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-contextual-retrieval"
+sources: "pinecone-rerankers"
+sources: "rag-survey"

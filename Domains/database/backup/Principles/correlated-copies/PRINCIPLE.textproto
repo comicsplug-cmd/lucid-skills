@@ -3,6 +3,21 @@ name: "Correlated Copies"
 law: "A second copy of the same failure is not a backup."
 why: "WAL on the data volume and a snapshot on the same disk die together with the primary."
 how: "Archive off the machine and off-site."
-deliberate_break: "Copies in independent failure domains may be few for cost. Replicas that share the same corruption path are the defect."
-standards: "pg-backup"
-standards: "pg-pitr"
+scope: "Situations in Backup that involve correlated copies."
+break_allowed: true
+deliberate_break {
+  condition: "Copies in independent failure domains may be few for cost. Replicas that share the same corruption path are the defect."
+  justification: "In the stated situation the trade-off for 'Correlated Copies' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "pg-backup"
+  relevance: "Source supports principle 'Correlated Copies' (correlated-copies) of Backup: A second copy of the same failure is not a backup."
+}
+evidence {
+  source_id: "pg-pitr"
+  relevance: "Source supports principle 'Correlated Copies' (correlated-copies) of Backup: A second copy of the same failure is not a backup."
+}
+related_guides: "backup-rpo"
+related_guides: "backup-rto"
+related_guides: "backup-tested-restore"

@@ -1,0 +1,39 @@
+id: "setting-measure-before-setting"
+principle_id: "measure-stone"
+title: "Measure the stone before you build the setting"
+when: "The stone rocks in the bezel after closing."
+when_not: "The scope of 'Measure Stone' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the stone in two axes"
+  condition: "always"
+  expected: "Observable result after completing 'Measure the stone in two axes'"
+}
+steps {
+  instruction: "Cut the seat"
+  condition: "always"
+  expected: "Observable result after completing 'Cut the seat'"
+}
+steps {
+  instruction: "Test the fit before closing"
+  condition: "always"
+  expected: "Observable result after completing 'Test the fit before closing'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Measure Stone code artifact 1"
+  language: "rust"
+  body: "pub fn fits(seat: f32, stone: f32) -> bool { (seat - stone).abs() < 0.05 }"
+}
+pitfalls: "The stone falls out of the ring"
+pitfalls: "The bezel gaps on one side"
+verify {
+  method: "observation"
+  pass_condition: "The seat matches the stone"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The fit is tested before closing"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-jewelry"

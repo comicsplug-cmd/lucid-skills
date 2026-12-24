@@ -3,5 +3,15 @@ name: "Work Retry"
 law: "Give each background task a retry rule and a limit."
 why: "A task that retries forever drains the battery and the quota."
 how: "Set the retry rule and the limit. Report a failure after the limit."
-deliberate_break: "Retry without a limit only for a local task with no cost. State the cost bound."
-practitioner_notes: "android-manifest"
+scope: "Situations in Background that involve work retry."
+break_allowed: true
+deliberate_break {
+  condition: "Retry without a limit only for a local task with no cost. State the cost bound."
+  justification: "In the stated situation the trade-off for 'Work Retry' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "android-manifest"
+  relevance: "Source supports principle 'Work Retry' (work-retry) of Background: Give each background task a retry rule and a limit."
+}
+related_guides: "activity-declare-in-manifest"

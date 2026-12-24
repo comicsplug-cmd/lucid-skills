@@ -1,0 +1,36 @@
+id: "typography-modular-ratio"
+principle_id: "modular-ratio"
+title: "Pick a base size and one ratio, generate the scale geometrically and name each."
+when: "When working on typography and the rule 'Modular Ratio' applies. Type sizes grow by a constant ratio, because perceived size steps are multiplicative."
+when_not: "The scope of 'Modular Ratio' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pick a base size and one ratio, generate the scale geometrically and name each step's role."
+  condition: "always"
+  expected: "Observable result after completing 'Pick a base size and one ratio, generate the scale geometrically and name each step's role'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a display face with its own optical sizes may ignore the ratio."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a display face with its own optical sizes may ignore the ratio'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Weber–Fechner: equal ratios feel like equal steps at every size, while equal additions crowd small text and leap at large sizes."
+pitfalls: "Additive, eyeballed size steps are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that type sizes grow by a constant ratio, because perceived size steps are multiplicative."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: additive, eyeballed size steps does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "butterick-line-length"
+sources: "butterick-line-spacing"
+sources: "carbon-typography"
+sources: "tim-brown-modular-typography"

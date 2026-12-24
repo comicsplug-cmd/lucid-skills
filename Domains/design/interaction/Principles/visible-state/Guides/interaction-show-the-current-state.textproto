@@ -1,0 +1,33 @@
+id: "interaction-show-the-current-state"
+principle_id: "visible-state"
+title: "Show the current state of the system."
+when: "A user action can take time or can fail."
+when_not: "The scope of 'Visible State' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the states of the action: loading, empty, error, success."
+  condition: "always"
+  expected: "Observable result after completing 'List the states of the action: loading, empty, error, success'"
+}
+steps {
+  instruction: "Show the state next to the element that changed."
+  condition: "always"
+  expected: "Observable result after completing 'Show the state next to the element that changed'"
+}
+steps {
+  instruction: "Keep the state text when the action finishes."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the state text when the action finishes'"
+}
+pitfalls: "A slow action shows no sign that it started."
+pitfalls: "An error state shows no cause and no next step."
+verify {
+  method: "observation"
+  pass_condition: "Each state has a visible message."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A reader can tell what the system does now."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-states"

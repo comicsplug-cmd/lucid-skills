@@ -3,6 +3,21 @@ name: "Flat State"
 law: "State nests only where the problem itself nests."
 why: "Deep paths make every update a journey through containers that carry no meaning of their own."
 how: "Flatten state that code reaches through long paths. Keep depth that mirrors the problem."
-deliberate_break: "State may nest where the problem nests (a tree structure). Wrapping unrelated fields in pointless containers is the defect."
-standards: "rust-ownership"
-practitioner_notes: "react-state-structure"
+scope: "Situations in State And Mutation that involve flat state."
+break_allowed: true
+deliberate_break {
+  condition: "State may nest where the problem nests (a tree structure). Wrapping unrelated fields in pointless containers is the defect."
+  justification: "In the stated situation the trade-off for 'Flat State' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "react-state-structure"
+  relevance: "Source supports principle 'Flat State' (flat-state) of State And Mutation: State nests only where the problem itself nests."
+}
+evidence {
+  source_id: "rust-ownership"
+  relevance: "Source supports principle 'Flat State' (flat-state) of State And Mutation: State nests only where the problem itself nests."
+}
+related_guides: "state-and-mutation-one-owner-one-storage"
+related_guides: "state-and-mutation-ownership-rules"
+related_guides: "state-and-mutation-single-storage"

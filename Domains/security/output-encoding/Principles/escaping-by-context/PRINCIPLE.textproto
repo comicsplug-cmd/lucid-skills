@@ -3,7 +3,25 @@ name: "Escaping by Context"
 law: "Escaping is correct only for the context the value lands in."
 why: "HTML escaping does not protect a JavaScript string, an attribute or a CSS value. One escape function creates the hole it was meant to close."
 how: "Escape for HTML, attribute, JavaScript, CSS or URL as the sink requires."
-deliberate_break: "Static, trusted markup needs no escaping. One escape function used in every context is the defect."
-standards: "mdn-trusted-types"
-practitioner_notes: "owasp-dom-xss"
-practitioner_notes: "owasp-xss-prevention"
+scope: "Situations in Output Encoding that involve escaping by context."
+break_allowed: true
+deliberate_break {
+  condition: "Static, trusted markup needs no escaping. One escape function used in every context is the defect."
+  justification: "In the stated situation the trade-off for 'Escaping by Context' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-trusted-types"
+  relevance: "Source supports principle 'Escaping by Context' (escaping-by-context) of Output Encoding: Escaping is correct only for the context the value lands in."
+}
+evidence {
+  source_id: "owasp-dom-xss"
+  relevance: "Source supports principle 'Escaping by Context' (escaping-by-context) of Output Encoding: Escaping is correct only for the context the value lands in."
+}
+evidence {
+  source_id: "owasp-xss-prevention"
+  relevance: "Source supports principle 'Escaping by Context' (escaping-by-context) of Output Encoding: Escaping is correct only for the context the value lands in."
+}
+related_guides: "output-encoding-engine-determines"
+related_guides: "output-encoding-types"
+related_guides: "output-encoding-url-encoding"

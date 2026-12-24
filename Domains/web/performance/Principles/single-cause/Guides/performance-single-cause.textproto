@@ -1,0 +1,38 @@
+id: "performance-single-cause"
+principle_id: "single-cause"
+title: "Identify the specific element or handler before applying a fix."
+when: "When working on performance and the rule 'Single Cause' applies. Each of the three metrics has one cause at a time."
+when_not: "The scope of 'Single Cause' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Identify the specific element or handler before applying a fix."
+  condition: "always"
+  expected: "Observable result after completing 'Identify the specific element or handler before applying a fix'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: metrics may be worked in parallel once each cause is named."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: metrics may be worked in parallel once each cause is named'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "LCP is one late element, INP one synchronous handler, CLS one element without reserved space."
+pitfalls: "Hunting performance broadly finds none of them."
+pitfalls: "Generic speed tips with no named element or handler are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that each of the three metrics has one cause at a time."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: generic speed tips with no named element or handler does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "webdev-budgets"
+sources: "webdev-field"
+sources: "webdev-inp"
+sources: "webdev-lcp"
+sources: "webdev-vitals"

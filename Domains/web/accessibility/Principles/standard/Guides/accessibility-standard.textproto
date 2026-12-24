@@ -1,0 +1,38 @@
+id: "accessibility-standard"
+principle_id: "standard"
+title: "Cite the W3C criterion when a decision is disputed."
+when: "When working on accessibility and the rule 'Standard' applies. A checklist is an implementation aid, not the standard."
+when_not: "The scope of 'Standard' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Cite the W3C criterion when a decision is disputed."
+  condition: "always"
+  expected: "Observable result after completing 'Cite the W3C criterion when a decision is disputed'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a checklist may drive day-to-day implementation and triage."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a checklist may drive day-to-day implementation and triage'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Condensed checklists span several versions and say so."
+pitfalls: "Where a decision is contested the numbered criterion is the thing being judged."
+pitfalls: "Settling a disputed decision by checklist wording instead of the numbered criterion is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a checklist is an implementation aid, not the standard."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: settling a disputed decision by checklist wording instead of the numbered criterion does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-aria"
+sources: "mdn-button"
+sources: "w3-wai-tools"
+sources: "wcag22"
+sources: "webaim-checklist"

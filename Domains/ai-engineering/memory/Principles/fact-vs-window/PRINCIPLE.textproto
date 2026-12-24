@@ -3,8 +3,29 @@ name: "Fact vs Window"
 law: "Durable memory holds durable facts while the context window holds transient working state."
 why: "Memory files persist across sessions and just-in-time retrieval works best when they record learned facts, not raw chat dumps."
 how: "Write decisions, preferences, and stable facts to memory. Keep scratch reasoning and current task state in the window."
-deliberate_break: "Full chat logs may be stored as memory forever. Confusing durable facts with working context is the defect."
-standards: "anthropic-memory-tool"
-practitioner_notes: "langgraph"
-practitioner_notes: "mem0"
-practitioner_notes: "memgpt"
+scope: "Situations in Memory that involve fact vs window."
+break_allowed: true
+deliberate_break {
+  condition: "Full chat logs may be stored as memory forever. Confusing durable facts with working context is the defect."
+  justification: "In the stated situation the trade-off for 'Fact vs Window' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-memory-tool"
+  relevance: "Source supports principle 'Fact vs Window' (fact-vs-window) of Memory: Durable memory holds durable facts while the context window holds transient working state."
+}
+evidence {
+  source_id: "langgraph"
+  relevance: "Source supports principle 'Fact vs Window' (fact-vs-window) of Memory: Durable memory holds durable facts while the context window holds transient working state."
+}
+evidence {
+  source_id: "mem0"
+  relevance: "Source supports principle 'Fact vs Window' (fact-vs-window) of Memory: Durable memory holds durable facts while the context window holds transient working state."
+}
+evidence {
+  source_id: "memgpt"
+  relevance: "Source supports principle 'Fact vs Window' (fact-vs-window) of Memory: Durable memory holds durable facts while the context window holds transient working state."
+}
+related_guides: "memory-access-control"
+related_guides: "memory-forgetting-policy"
+related_guides: "memory-scoped-memory"

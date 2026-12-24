@@ -1,0 +1,34 @@
+id: "privacy-consent-symmetry"
+principle_id: "consent-symmetry"
+title: "Put one-click withdrawal on every page."
+when: "When working on privacy and the rule 'Consent Symmetry' applies. Withdrawal has to be as easy as giving."
+when_not: "The scope of 'Consent Symmetry' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put one-click withdrawal on every page."
+  condition: "always"
+  expected: "Observable result after completing 'Put one-click withdrawal on every page'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a session-only choice may omit a persistent record."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a session-only choice may omit a persistent record'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A banner that appears once and cannot be reopened fails the symmetry that makes consent meaningful."
+pitfalls: "Making withdrawal harder than giving, or impossible to find, is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that withdrawal has to be as easy as giving."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: making withdrawal harder than giving, or impossible to find, does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "gdpr-art7"
+sources: "gdpr-recital30"

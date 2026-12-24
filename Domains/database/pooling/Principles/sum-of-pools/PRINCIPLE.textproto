@@ -3,7 +3,25 @@ name: "Sum of Pools"
 law: "The connection budget is the sum of every pool, not the size of one."
 why: "Ten instances each allowed a hundred connections demand a thousand from a server capped at two hundred, so scale-out becomes an outage."
 how: "Divide the server's connection budget across all pools and keep a reserve for administration."
-deliberate_break: "One pool per database may be sized alone. Per-instance pools whose sum exceeds max_connections are the defect."
-standards: "aws-rds-proxy"
-standards: "pg-max-connections"
-standards: "pgbouncer-config"
+scope: "Situations in Pooling that involve sum of pools."
+break_allowed: true
+deliberate_break {
+  condition: "One pool per database may be sized alone. Per-instance pools whose sum exceeds max_connections are the defect."
+  justification: "In the stated situation the trade-off for 'Sum of Pools' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-rds-proxy"
+  relevance: "Source supports principle 'Sum of Pools' (sum-of-pools) of Pooling: The connection budget is the sum of every pool, not the size of one."
+}
+evidence {
+  source_id: "pg-max-connections"
+  relevance: "Source supports principle 'Sum of Pools' (sum-of-pools) of Pooling: The connection budget is the sum of every pool, not the size of one."
+}
+evidence {
+  source_id: "pgbouncer-config"
+  relevance: "Source supports principle 'Sum of Pools' (sum-of-pools) of Pooling: The connection budget is the sum of every pool, not the size of one."
+}
+related_guides: "pooling-budget-the-connections"
+related_guides: "pooling-held-time"
+related_guides: "pooling-long-lived-process"

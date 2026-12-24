@@ -3,7 +3,25 @@ name: "Credential Isolation"
 law: "Each agent session uses narrowly scoped short-lived credentials and no token passthrough."
 why: "Token passthrough lets a proxy accept tokens not issued to it, enabling confused-deputy and privilege escalation attacks."
 how: "Issue per-session tokens with a validated audience, validate on each server, and keep user tokens out of downstream calls."
-deliberate_break: "One long-lived token may serve every tool. Passing user tokens through proxies is the defect."
-standards: "mcp-security-best-practices"
-standards: "owasp-prompt-injection"
-practitioner_notes: "anthropic-building-effective-agents"
+scope: "Situations in Agent Safety that involve credential isolation."
+break_allowed: true
+deliberate_break {
+  condition: "One long-lived token may serve every tool. Passing user tokens through proxies is the defect."
+  justification: "In the stated situation the trade-off for 'Credential Isolation' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-building-effective-agents"
+  relevance: "Source supports principle 'Credential Isolation' (credential-isolation) of Agent Safety: Each agent session uses narrowly scoped short-lived credentials and no token passthrough."
+}
+evidence {
+  source_id: "mcp-security-best-practices"
+  relevance: "Source supports principle 'Credential Isolation' (credential-isolation) of Agent Safety: Each agent session uses narrowly scoped short-lived credentials and no token passthrough."
+}
+evidence {
+  source_id: "owasp-prompt-injection"
+  relevance: "Source supports principle 'Credential Isolation' (credential-isolation) of Agent Safety: Each agent session uses narrowly scoped short-lived credentials and no token passthrough."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-unbounded-action"

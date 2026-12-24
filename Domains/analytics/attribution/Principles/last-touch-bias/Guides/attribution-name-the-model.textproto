@@ -1,0 +1,33 @@
+id: "attribution-name-the-model"
+principle_id: "last-touch-bias"
+title: "Name the attribution model."
+when: "A report credits all conversions to the last click."
+when_not: "The scope of 'Last-Touch Bias' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the model in the report."
+  condition: "always"
+  expected: "Observable result after completing 'Name the model in the report'"
+}
+steps {
+  instruction: "Show the journey under a second model."
+  condition: "always"
+  expected: "Observable result after completing 'Show the journey under a second model'"
+}
+steps {
+  instruction: "State the model in each decision."
+  condition: "always"
+  expected: "Observable result after completing 'State the model in each decision'"
+}
+pitfalls: "The report hides the model."
+pitfalls: "A channel is cut on one model only."
+verify {
+  method: "observation"
+  pass_condition: "Each report names the model."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each decision names the model."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "web-analytics-segment"

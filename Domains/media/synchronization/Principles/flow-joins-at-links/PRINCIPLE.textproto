@@ -3,6 +3,21 @@ name: "Flow Joins at Links"
 law: "Synchronization failures appear where independently flowing elements join."
 why: "Data flows through linked source, filter and sink elements. Joins are where independent flows must agree on time."
 how: "Align timestamps at every join between flows. Measure drift where streams meet."
-deliberate_break: "A single stream has no join to align. Adding synchronisation machinery where only one flow exists is the defect."
-standards: "gstreamer-elements"
-standards: "mdn-videoframe"
+scope: "Situations in Synchronization that involve flow joins at links."
+break_allowed: true
+deliberate_break {
+  condition: "A single stream has no join to align. Adding synchronisation machinery where only one flow exists is the defect."
+  justification: "In the stated situation the trade-off for 'Flow Joins at Links' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "gstreamer-elements"
+  relevance: "Source supports principle 'Flow Joins at Links' (flow-joins-at-links) of Synchronization: Synchronization failures appear where independently flowing elements join."
+}
+evidence {
+  source_id: "mdn-videoframe"
+  relevance: "Source supports principle 'Flow Joins at Links' (flow-joins-at-links) of Synchronization: Synchronization failures appear where independently flowing elements join."
+}
+related_guides: "pipelines-bins-make-elements"
+related_guides: "pipelines-building-block-element"
+related_guides: "pipelines-group-elements-into-bins"

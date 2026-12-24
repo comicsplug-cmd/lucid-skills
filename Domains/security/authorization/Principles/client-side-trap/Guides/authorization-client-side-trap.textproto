@@ -1,0 +1,36 @@
+id: "authorization-client-side-trap"
+principle_id: "client-side-trap"
+title: "Enforce every rule on the server and treat client-side checks as usability only."
+when: "When working on authorization and the rule 'Client-Side Trap' applies. The browser is an input channel, never an enforcement point."
+when_not: "The scope of 'Client-Side Trap' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Enforce every rule on the server and treat client-side checks as usability only."
+  condition: "always"
+  expected: "Observable result after completing 'Enforce every rule on the server and treat client-side checks as usability only'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: client-side checks may remain for usability."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: client-side checks may remain for usability'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Hidden buttons and disabled fields are cosmetic: anyone can issue the request directly, so the server must make the decision itself."
+pitfalls: "Relying on them for authorization is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the browser is an input channel, never an enforcement point."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: relying on them for authorization does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "owasp-authorization"
+sources: "owasp-csrf"
+sources: "owasp-idor"
+sources: "wikipedia-least-privilege"

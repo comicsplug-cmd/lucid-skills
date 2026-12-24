@@ -1,0 +1,39 @@
+id: "exposure-meter-the-subject"
+principle_id: "expose-for-subject"
+title: "Set the exposure for the subject"
+when: "The subject is dark against a bright window."
+when_not: "The scope of 'Expose For Subject' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Meter the subject"
+  condition: "always"
+  expected: "Observable result after completing 'Meter the subject'"
+}
+steps {
+  instruction: "Set the exposure for it"
+  condition: "always"
+  expected: "Observable result after completing 'Set the exposure for it'"
+}
+steps {
+  instruction: "Check the subject brightness"
+  condition: "always"
+  expected: "Observable result after completing 'Check the subject brightness'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Expose For Subject code artifact 1"
+  language: "rust"
+  body: "pub fn subject_ok(value: f32, low: f32, high: f32) -> bool { value >= low && value <= high }"
+}
+pitfalls: "The face is dark in front of the window"
+pitfalls: "The background is correct and the subject is not"
+verify {
+  method: "observation"
+  pass_condition: "The subject is at the target brightness"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The background is allowed to move"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-photography"

@@ -3,7 +3,25 @@ name: "Opaque Identifier"
 law: "An identifier that looks like a number becomes one to the client."
 why: "Clients do arithmetic on integers and assume the next one exists."
 how: "Keep ids opaque strings in the path regardless of the storage type."
-deliberate_break: "An integer id may be stored as one internally. Clients doing arithmetic on path identifiers are the defect."
-standards: "gcp-custom-methods"
-standards: "gcp-naming"
-standards: "gcp-resources"
+scope: "Situations in Resources that involve opaque identifier."
+break_allowed: true
+deliberate_break {
+  condition: "An integer id may be stored as one internally. Clients doing arithmetic on path identifiers are the defect."
+  justification: "In the stated situation the trade-off for 'Opaque Identifier' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "gcp-custom-methods"
+  relevance: "Source supports principle 'Opaque Identifier' (opaque-identifier) of Resources: An identifier that looks like a number becomes one to the client."
+}
+evidence {
+  source_id: "gcp-naming"
+  relevance: "Source supports principle 'Opaque Identifier' (opaque-identifier) of Resources: An identifier that looks like a number becomes one to the client."
+}
+evidence {
+  source_id: "gcp-resources"
+  relevance: "Source supports principle 'Opaque Identifier' (opaque-identifier) of Resources: An identifier that looks like a number becomes one to the client."
+}
+related_guides: "resources-containment"
+related_guides: "resources-nouns-and-transitions"
+related_guides: "resources-predictable-url"

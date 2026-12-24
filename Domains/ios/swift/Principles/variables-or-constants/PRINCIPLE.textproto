@@ -3,6 +3,21 @@ name: "Variables or Constants"
 law: "Every program stores data as variables or as constants, chosen per value."
 why: "A value that never changes declared mutable invites writes the design never intended. A constant that must change invites workarounds around the declaration."
 how: "Default to let constants. Switch to var only where the value truly changes."
-deliberate_break: "A value reassigned during init or iteration is var deliberately. Declaring everything var by default is the defect."
-practitioner_notes: "hws-swift-overview"
-practitioner_notes: "hws-variables-constants"
+scope: "Situations in Swift that involve variables or constants."
+break_allowed: true
+deliberate_break {
+  condition: "A value reassigned during init or iteration is var deliberately. Declaring everything var by default is the defect."
+  justification: "In the stated situation the trade-off for 'Variables or Constants' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "hws-swift-overview"
+  relevance: "Source supports principle 'Variables or Constants' (variables-or-constants) of Swift: Every program stores data as variables or as constants, chosen per value."
+}
+evidence {
+  source_id: "hws-variables-constants"
+  relevance: "Source supports principle 'Variables or Constants' (variables-or-constants) of Swift: Every program stores data as variables or as constants, chosen per value."
+}
+related_guides: "api-design-clarity-at-use"
+related_guides: "api-design-declared-once"
+related_guides: "api-design-name-for-the-call-site"

@@ -3,7 +3,25 @@ name: "Layers"
 law: "A token layer is a contract between things that change at different rates."
 why: "Palettes rebrand, roles shift meaning, and components are rebuilt. Letting one read another directly couples all three."
 how: "Layer primitives, semantics and components, and lint the boundaries."
-deliberate_break: "A small system may start with one flat token set. Values that change at different rates sharing one layer are the defect."
-standards: "design-tokens-format"
-practitioner_notes: "bradfrost-governance"
-practitioner_notes: "nng-design-systems"
+scope: "Situations in Design Systems that involve layers."
+break_allowed: true
+deliberate_break {
+  condition: "A small system may start with one flat token set. Values that change at different rates sharing one layer are the defect."
+  justification: "In the stated situation the trade-off for 'Layers' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "bradfrost-governance"
+  relevance: "Source supports principle 'Layers' (layers) of Design Systems: A token layer is a contract between things that change at different rates."
+}
+evidence {
+  source_id: "design-tokens-format"
+  relevance: "Source supports principle 'Layers' (layers) of Design Systems: A token layer is a contract between things that change at different rates."
+}
+evidence {
+  source_id: "nng-design-systems"
+  relevance: "Source supports principle 'Layers' (layers) of Design Systems: A token layer is a contract between things that change at different rates."
+}
+related_guides: "colour-naming"
+related_guides: "components-composition"
+related_guides: "components-states"

@@ -3,6 +3,20 @@ name: "Automated Tool's Limit"
 law: "An accessibility tool finds a subset of issues, not all of them."
 why: "Automated scanners catch contrast and missing alt text but never whether a landmark is meaningful or focus order makes sense."
 how: "Pair automated scans with keyboard and screen-reader testing."
-deliberate_break: "A clean scan may gate mechanical regressions. Relying on a tool alone for conformance is the defect."
-standards: "axe-core"
-standards: "w3c-wai-eval"
+scope: "Situations in Accessibility Testing that involve automated tool's limit."
+break_allowed: true
+deliberate_break {
+  condition: "A clean scan may gate mechanical regressions. Relying on a tool alone for conformance is the defect."
+  justification: "In the stated situation the trade-off for 'Automated Tool's Limit' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "axe-core"
+  relevance: "Source supports principle 'Automated Tool's Limit' (automated-tool-s-limit) of Accessibility Testing: An accessibility tool finds a subset of issues, not all of them."
+}
+evidence {
+  source_id: "w3c-wai-eval"
+  relevance: "Source supports principle 'Automated Tool's Limit' (automated-tool-s-limit) of Accessibility Testing: An accessibility tool finds a subset of issues, not all of them."
+}
+related_guides: "accessibility-testing-manual-check"
+related_guides: "accessibility-testing-sighted-check"

@@ -1,0 +1,39 @@
+id: "voice-vary-sentence-length"
+principle_id: "sentence-rhythm"
+title: "Vary sentence length to control pace"
+when: "The chase reads at the same speed as the calm scene."
+when_not: "The scope of 'Sentence Rhythm' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Read the paragraph aloud"
+  condition: "always"
+  expected: "Observable result after completing 'Read the paragraph aloud'"
+}
+steps {
+  instruction: "Mark sentence lengths"
+  condition: "always"
+  expected: "Observable result after completing 'Mark sentence lengths'"
+}
+steps {
+  instruction: "Change where the pace lags"
+  condition: "always"
+  expected: "Observable result after completing 'Change where the pace lags'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Sentence Rhythm code artifact 1"
+  language: "rust"
+  body: "pub fn varies(lengths: &[usize]) -> bool { if lengths.len() < 2 { true } else { lengths[0] != lengths[1] } }"
+}
+pitfalls: "The tense scene has no speed"
+pitfalls: "The paragraph drones"
+verify {
+  method: "observation"
+  pass_condition: "Short sentences carry the fast beat"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Long sentences carry the slow beat"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-creative-writing"

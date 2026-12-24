@@ -1,0 +1,39 @@
+id: "heat-heat-the-glass-evenly"
+principle_id: "even-heat"
+title: "Heat the glass evenly before you shape it"
+when: "The rod cracks at a cold point in the flame."
+when_not: "The scope of 'Even Heat' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Move the glass through the flame"
+  condition: "always"
+  expected: "Observable result after completing 'Move the glass through the flame'"
+}
+steps {
+  instruction: "Check the glow"
+  condition: "always"
+  expected: "Observable result after completing 'Check the glow'"
+}
+steps {
+  instruction: "Shape after heat is even"
+  condition: "always"
+  expected: "Observable result after completing 'Shape after heat is even'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Even Heat code artifact 1"
+  language: "rust"
+  body: "pub fn glow_even(min: f32, max: f32) -> bool { max - min < 50.0 }"
+}
+pitfalls: "The rod cracks in the flame"
+pitfalls: "The gather slumps on one side"
+verify {
+  method: "observation"
+  pass_condition: "The glass heats evenly"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The glow shows no cold spot"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-glass"

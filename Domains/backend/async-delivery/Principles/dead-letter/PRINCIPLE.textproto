@@ -3,7 +3,25 @@ name: "Dead Letter"
 law: "A dead letter is a decision deferred to a named owner."
 why: "A message that fails five times will fail a sixth, so retrying it spends storage to postpone a judgement."
 how: "Assign the queue an owner and a review path before the first retry is configured."
-deliberate_break: "A transient failure with a known recovery time may retry longer before parking. Retrying forever with no owner or review path is the defect."
-standards: "aws-sqs-delivery"
-standards: "aws-sqs-dlq"
-practitioner_notes: "outbox-pattern"
+scope: "Situations in Async Delivery that involve dead letter."
+break_allowed: true
+deliberate_break {
+  condition: "A transient failure with a known recovery time may retry longer before parking. Retrying forever with no owner or review path is the defect."
+  justification: "In the stated situation the trade-off for 'Dead Letter' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-sqs-delivery"
+  relevance: "Source supports principle 'Dead Letter' (dead-letter) of Async Delivery: A dead letter is a decision deferred to a named owner."
+}
+evidence {
+  source_id: "aws-sqs-dlq"
+  relevance: "Source supports principle 'Dead Letter' (dead-letter) of Async Delivery: A dead letter is a decision deferred to a named owner."
+}
+evidence {
+  source_id: "outbox-pattern"
+  relevance: "Source supports principle 'Dead Letter' (dead-letter) of Async Delivery: A dead letter is a decision deferred to a named owner."
+}
+related_guides: "async-delivery-delivery-semantics"
+related_guides: "async-delivery-dual-write"
+related_guides: "async-delivery-pace-dedupe-park"

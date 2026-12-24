@@ -1,0 +1,39 @@
+id: "setting-close-the-seat"
+principle_id: "closed-seat"
+title: "Close the seat so the stone cannot lift"
+when: "The stone lifts and catches on a sweater."
+when_not: "The scope of 'Closed Seat' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Check the seat edge"
+  condition: "always"
+  expected: "Observable result after completing 'Check the seat edge'"
+}
+steps {
+  instruction: "Close it over the girdle"
+  condition: "always"
+  expected: "Observable result after completing 'Close it over the girdle'"
+}
+steps {
+  instruction: "Pull the stone lightly"
+  condition: "always"
+  expected: "Observable result after completing 'Pull the stone lightly'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Closed Seat code artifact 1"
+  language: "rust"
+  body: "pub fn closed(gap: f32) -> bool { gap <= 0.02 }"
+}
+pitfalls: "The stone catches on cloth"
+pitfalls: "The stone turns in the seat"
+verify {
+  method: "observation"
+  pass_condition: "The seat closes over the stone"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The pull test holds"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-jewelry"

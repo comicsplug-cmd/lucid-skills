@@ -1,0 +1,35 @@
+id: "types-and-data-modeling-impossible-states"
+principle_id: "impossible-states"
+title: "Model forbidden combinations out of the type instead of validating them forever."
+when: "When working on types and data modeling and the rule 'Impossible States' applies. A combination the problem forbids has no representation in the type."
+when_not: "The scope of 'Impossible States' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Model forbidden combinations out of the type instead of validating them forever."
+  condition: "always"
+  expected: "Observable result after completing 'Model forbidden combinations out of the type instead of validating them forever'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: external input may arrive as raw data that is validated at the boundary."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: external input may arrive as raw data that is validated at the boundary'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Invalid combinations represented anyway get re-checked at every use."
+pitfalls: "Unrepresentable combinations cannot occur."
+pitfalls: "Carrying forbidden combinations through internal types is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a combination the problem forbids has no representation in the type."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: carrying forbidden combinations through internal types does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "rust-enums"
+sources: "typescript-narrowing"

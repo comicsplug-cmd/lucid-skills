@@ -1,0 +1,33 @@
+id: "framing-state-the-question"
+principle_id: "question-first"
+title: "State the question before the inspection."
+when: "An investigation starts with a tool and no question."
+when_not: "The scope of 'Question First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the question."
+  condition: "always"
+  expected: "Observable result after completing 'Write the question'"
+}
+steps {
+  instruction: "Write the answer that closes the case."
+  condition: "always"
+  expected: "Observable result after completing 'Write the answer that closes the case'"
+}
+steps {
+  instruction: "Keep the question on the record."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the question on the record'"
+}
+pitfalls: "The team runs tools with no question."
+pitfalls: "No result can close the case."
+verify {
+  method: "observation"
+  pass_condition: "Each case has one question."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each finding answers that question."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "re-dynamic"

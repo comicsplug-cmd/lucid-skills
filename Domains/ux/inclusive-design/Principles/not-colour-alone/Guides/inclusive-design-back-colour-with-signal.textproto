@@ -1,0 +1,33 @@
+id: "inclusive-design-back-colour-with-signal"
+principle_id: "not-colour-alone"
+title: "Back each colour cue with a text or a shape."
+when: "An error, a state, or a category is shown by colour only."
+when_not: "The scope of 'Not Colour Alone' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find each colour cue that carries meaning."
+  condition: "always"
+  expected: "Observable result after completing 'Find each colour cue that carries meaning'"
+}
+steps {
+  instruction: "Add a text label or a shape to the cue."
+  condition: "always"
+  expected: "Observable result after completing 'Add a text label or a shape to the cue'"
+}
+steps {
+  instruction: "Check the cue without colour."
+  condition: "always"
+  expected: "Observable result after completing 'Check the cue without colour'"
+}
+pitfalls: "An error field turns red with no message."
+pitfalls: "A chart uses colour only to name the series."
+verify {
+  method: "observation"
+  pass_condition: "Each colour cue has a text or a shape backup."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The meaning stays clear without colour."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "webaim-colorblind"

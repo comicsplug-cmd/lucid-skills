@@ -3,7 +3,25 @@ name: "Retry Window"
 law: "A 429 without a retry window invites a tight loop."
 why: "A client told no with no when retries immediately and makes the overload worse."
 how: "Return Retry-After and the quota headers with every refusal."
-deliberate_break: "A client under your own control may implement its own schedule. Refusing without Retry-After is the defect."
-standards: "mdn-retry-after"
-standards: "ratelimit-headers"
-standards: "rfc6585"
+scope: "Situations in Rate Limiting that involve retry window."
+break_allowed: true
+deliberate_break {
+  condition: "A client under your own control may implement its own schedule. Refusing without Retry-After is the defect."
+  justification: "In the stated situation the trade-off for 'Retry Window' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-retry-after"
+  relevance: "Source supports principle 'Retry Window' (retry-window) of Rate Limiting: A 429 without a retry window invites a tight loop."
+}
+evidence {
+  source_id: "ratelimit-headers"
+  relevance: "Source supports principle 'Retry Window' (retry-window) of Rate Limiting: A 429 without a retry window invites a tight loop."
+}
+evidence {
+  source_id: "rfc6585"
+  relevance: "Source supports principle 'Retry Window' (retry-window) of Rate Limiting: A 429 without a retry window invites a tight loop."
+}
+related_guides: "rate-limiting-limited-unit"
+related_guides: "rate-limiting-local-counter"
+related_guides: "rate-limiting-traffic-shape"

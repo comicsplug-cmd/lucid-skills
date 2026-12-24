@@ -3,7 +3,25 @@ name: "Decimal Precision"
 law: "Binary floating point cannot represent a decimal cent."
 why: "0. 10 has no exact representation, and the error compounds across a sum until it reaches the invoice."
 how: "Store money as an exact numeric or an integer count of minor units."
-deliberate_break: "Measurements and estimates may use floats. Money stored in binary floating point is the defect."
-standards: "pg-datetime"
-standards: "pg-expression-indexes"
-standards: "pg-numeric-types"
+scope: "Situations in Types that involve decimal precision."
+break_allowed: true
+deliberate_break {
+  condition: "Measurements and estimates may use floats. Money stored in binary floating point is the defect."
+  justification: "In the stated situation the trade-off for 'Decimal Precision' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "pg-datetime"
+  relevance: "Source supports principle 'Decimal Precision' (decimal-precision) of Types: Binary floating point cannot represent a decimal cent."
+}
+evidence {
+  source_id: "pg-expression-indexes"
+  relevance: "Source supports principle 'Decimal Precision' (decimal-precision) of Types: Binary floating point cannot represent a decimal cent."
+}
+evidence {
+  source_id: "pg-numeric-types"
+  relevance: "Source supports principle 'Decimal Precision' (decimal-precision) of Types: Binary floating point cannot represent a decimal cent."
+}
+related_guides: "indexing-covering-index"
+related_guides: "indexing-index-for-the-predicate"
+related_guides: "indexing-planner-check"

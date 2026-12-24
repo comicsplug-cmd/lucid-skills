@@ -3,8 +3,29 @@ name: "Overflow"
 law: "Overflow is a designed behaviour, not an accident to discover."
 why: "Content wider than its box either clips silently or forces the whole page to scroll, and both are defaults, not decisions."
 how: "Choose per component whether overflow clips, scrolls or wraps, and test with long content."
-deliberate_break: "Content that must never scroll may wrap or reflow instead. Clipping or page-wide scrolling by default is the defect."
-standards: "mdn-clamp"
-standards: "mdn-media-queries"
-standards: "mdn-overflow"
-standards: "uswds-grid"
+scope: "Situations in Responsive Layout that involve overflow."
+break_allowed: true
+deliberate_break {
+  condition: "Content that must never scroll may wrap or reflow instead. Clipping or page-wide scrolling by default is the defect."
+  justification: "In the stated situation the trade-off for 'Overflow' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-clamp"
+  relevance: "Source supports principle 'Overflow' (overflow) of Responsive Layout: Overflow is a designed behaviour, not an accident to discover."
+}
+evidence {
+  source_id: "mdn-media-queries"
+  relevance: "Source supports principle 'Overflow' (overflow) of Responsive Layout: Overflow is a designed behaviour, not an accident to discover."
+}
+evidence {
+  source_id: "mdn-overflow"
+  relevance: "Source supports principle 'Overflow' (overflow) of Responsive Layout: Overflow is a designed behaviour, not an accident to discover."
+}
+evidence {
+  source_id: "uswds-grid"
+  relevance: "Source supports principle 'Overflow' (overflow) of Responsive Layout: Overflow is a designed behaviour, not an accident to discover."
+}
+related_guides: "responsive-layout-breakpoints"
+related_guides: "responsive-layout-chrome-budget"
+related_guides: "responsive-layout-one-grid-fluid-scale"

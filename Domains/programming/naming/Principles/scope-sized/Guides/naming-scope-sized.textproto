@@ -1,0 +1,35 @@
+id: "naming-scope-sized"
+principle_id: "scope-sized"
+title: "Size names to their scope: short inside the loop, explicit at module level."
+when: "When working on naming and the rule 'Scope Sized' applies. The wider a name's scope, the more the name must say."
+when_not: "The scope of 'Scope Sized' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Size names to their scope: short inside the loop, explicit at module level."
+  condition: "always"
+  expected: "Observable result after completing 'Size names to their scope: short inside the loop, explicit at module level'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a very short scope may use a conventional loop index i."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a very short scope may use a conventional loop index i'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A loop-local name is read beside its assignment."
+pitfalls: "A module-level name is read alone, far from both."
+pitfalls: "A one-letter module-level name is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the wider a name's scope, the more the name must say."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a one-letter module-level name does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "google-pyguide-naming"
+sources: "pep8-function-names"

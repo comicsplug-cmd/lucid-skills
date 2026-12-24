@@ -1,0 +1,62 @@
+id: "deployment-and-monitoring-monitor-skew-and-age"
+principle_id: "model-age"
+title: "Monitor training-serving skew, drift against a reference window, and model age."
+when: "Shipping a model to production. Production performance differs from offline metrics. Setting up monitoring for a deployed model."
+when_not: "The scope of 'Model Age' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Record the training date with every model and set a review age before it ships."
+  condition: "always"
+  expected: "Observable result after completing 'Record the training date with every model and set a review age before it ships'"
+}
+steps {
+  instruction: "Compare serving-time feature distributions against the training reference continuously."
+  condition: "always"
+  expected: "Observable result after completing 'Compare serving-time feature distributions against the training reference continuously'"
+}
+steps {
+  instruction: "Audit every feature for information unavailable at prediction time, in training and serving."
+  condition: "always"
+  expected: "Observable result after completing 'Audit every feature for information unavailable at prediction time, in training and serving'"
+}
+steps {
+  instruction: "Build proxy signals for delayed ground truth and state their lag beside every metric."
+  condition: "always"
+  expected: "Observable result after completing 'Build proxy signals for delayed ground truth and state their lag beside every metric'"
+}
+steps {
+  instruction: "Alert on distribution shift, model age and skew as first-class production signals."
+  condition: "always"
+  expected: "Observable result after completing 'Alert on distribution shift, model age and skew as first-class production signals'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Model Age code artifact 1"
+  language: "python"
+  body: "import math\n\ndef shares(values, lo, hi, buckets):\n    step = (hi - lo) / buckets or 1.0\n    counts = [0] * buckets\n    for v in values:\n        idx = min(max(int((v - lo) / step), 0), buckets - 1)\n        counts[idx] += 1\n    total = sum(counts)\n    return [max(c / total, 1e-6) for c in counts]\n\ndef psi(expected, actual, buckets=5):\n    \"\"\"Population Stability Index: < 0.1 stable, 0.1-0.2 watch, > 0.2 investigate.\"\"\"\n    lo, hi = min(expected), max(expected)\n    e = shares(expected, lo, hi, buckets)\n    a = shares(actual, lo, hi, buckets)\n    return sum((ai - ei) * math.log(ai / ei) for ai, ei in zip(a, e))\n\ntraining = [round(i * 0.1, 1) for i in range(100)]\nserving = [round(i * 0.1 + 0.4, 1) for i in range(100)]\nprint(\"PSI training vs serving:\", round(psi(training, serving), 3))\nprint(\"training date: 2026-12-15 | review age: 90 days\")"
+}
+pitfalls: "Monitoring only offline metrics → skew and drift are invisible in training numbers."
+pitfalls: "No reference window → drift alarms with nothing to compare against."
+pitfalls: "Shipping with no review age → a perishable model stays until it silently fails."
+pitfalls: "A leaked feature monitored instead of removed → offline scores stay high while serving collapses."
+verify {
+  method: "observation"
+  pass_condition: "Every model record carries a training date and a review age."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Serving feature distributions are compared to training data on a schedule (e. G. PSI)."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each feature is checked for information unavailable at prediction time."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Delayed-label metrics carry proxy signals and their lag."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "madewithml-monitoring"
+sources: "mlcc-monitoring"

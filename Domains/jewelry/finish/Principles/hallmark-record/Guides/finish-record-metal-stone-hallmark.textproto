@@ -1,0 +1,39 @@
+id: "finish-record-metal-stone-hallmark"
+principle_id: "hallmark-record"
+title: "Record the metal, stone, and hallmark before sale"
+when: "A buyer asks for the gold content and no one knows."
+when_not: "The scope of 'Hallmark Record' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Test the metal"
+  condition: "always"
+  expected: "Observable result after completing 'Test the metal'"
+}
+steps {
+  instruction: "Record the stone"
+  condition: "always"
+  expected: "Observable result after completing 'Record the stone'"
+}
+steps {
+  instruction: "Stamp the hallmark"
+  condition: "always"
+  expected: "Observable result after completing 'Stamp the hallmark'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Hallmark Record code artifact 1"
+  language: "rust"
+  body: "pub fn recorded(metal: &str, stone: &str) -> bool { !metal.is_empty() && !stone.is_empty() }"
+}
+pitfalls: "The metal content is a guess"
+pitfalls: "The maker cannot be traced"
+verify {
+  method: "observation"
+  pass_condition: "Each piece has a material record"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each piece has a hallmark"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-jewelry"

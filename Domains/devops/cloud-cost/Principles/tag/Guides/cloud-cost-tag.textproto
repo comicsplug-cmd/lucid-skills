@@ -1,0 +1,33 @@
+id: "cloud-cost-tag"
+principle_id: "tag"
+title: "Tag service, environment, owner and cost centre at creation."
+when: "When working on cloud cost and the rule 'Tag' applies. A tag added after creation has no history to attach to."
+when_not: "The scope of 'Tag' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Tag service, environment, owner and cost centre at creation."
+  condition: "always"
+  expected: "Observable result after completing 'Tag service, environment, owner and cost centre at creation'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a tag added after creation has no history to attach to."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a tag added after creation has no history to attach to'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The mapping from a resource to its owner exists at creation or lives only in memory."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a tag added after creation has no history to attach to."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "k8s-docs"
+sources: "lastweekinaws"

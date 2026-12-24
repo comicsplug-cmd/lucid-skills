@@ -3,6 +3,20 @@ name: "Assembly"
 law: "An end-to-end test buys assembly evidence, not logic coverage."
 why: "It is the only test that sees the parts wired together, and that is worth its slowness once rather than twenty times."
 how: "Keep a handful of journeys chosen by business risk."
-deliberate_break: "Many small UI tests may replace a single end-to-end journey. Skipping end-to-end evidence entirely is the defect."
-standards: "playwright"
-practitioner_notes: "martin-fowler-e2e"
+scope: "Situations in E2e that involve assembly."
+break_allowed: true
+deliberate_break {
+  condition: "Many small UI tests may replace a single end-to-end journey. Skipping end-to-end evidence entirely is the defect."
+  justification: "In the stated situation the trade-off for 'Assembly' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "martin-fowler-e2e"
+  relevance: "Source supports principle 'Assembly' (assembly) of E2e: An end-to-end test buys assembly evidence, not logic coverage."
+}
+evidence {
+  source_id: "playwright"
+  relevance: "Source supports principle 'Assembly' (assembly) of E2e: An end-to-end test buys assembly evidence, not logic coverage."
+}
+related_guides: "e2e-copy-test"
+related_guides: "e2e-selector"

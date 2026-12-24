@@ -1,0 +1,35 @@
+id: "idempotency-key-reuse"
+principle_id: "key-reuse"
+title: "Store a fingerprint of the payload and reject a mismatch."
+when: "When working on idempotency and the rule 'Key Reuse' applies. A key reused with a different body is a client bug, not a new request."
+when_not: "The scope of 'Key Reuse' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Store a fingerprint of the payload and reject a mismatch."
+  condition: "always"
+  expected: "Observable result after completing 'Store a fingerprint of the payload and reject a mismatch'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a key scoped to a deduplicated read may be reused freely."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a key scoped to a deduplicated read may be reused freely'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Returning the first response hides a corrupted caller."
+pitfalls: "Treating it as new defeats the key."
+pitfalls: "Treating a changed payload under one key as a new write is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a key reused with a different body is a client bug, not a new request."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: treating a changed payload under one key as a new write does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "rfc9110"
+sources: "stripe-idempotency"

@@ -3,7 +3,25 @@ name: "Engine Determines"
 law: "The rendering engine's rules determine the escaping, not the programmer's habits."
 why: "Auto-escaping templates cover some contexts and not others, so output that looks escaped can still be live in the uncovered one."
 how: "Know which contexts the engine escapes and handle the rest explicitly."
-deliberate_break: "A templating engine with correct auto-escaping may be relied on. Escaping by habit without knowing the engine's rules is the defect."
-standards: "mdn-trusted-types"
-practitioner_notes: "owasp-dom-xss"
-practitioner_notes: "owasp-xss-prevention"
+scope: "Situations in Output Encoding that involve engine determines."
+break_allowed: true
+deliberate_break {
+  condition: "A templating engine with correct auto-escaping may be relied on. Escaping by habit without knowing the engine's rules is the defect."
+  justification: "In the stated situation the trade-off for 'Engine Determines' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-trusted-types"
+  relevance: "Source supports principle 'Engine Determines' (engine-determines) of Output Encoding: The rendering engine's rules determine the escaping, not the programmer's habits."
+}
+evidence {
+  source_id: "owasp-dom-xss"
+  relevance: "Source supports principle 'Engine Determines' (engine-determines) of Output Encoding: The rendering engine's rules determine the escaping, not the programmer's habits."
+}
+evidence {
+  source_id: "owasp-xss-prevention"
+  relevance: "Source supports principle 'Engine Determines' (engine-determines) of Output Encoding: The rendering engine's rules determine the escaping, not the programmer's habits."
+}
+related_guides: "output-encoding-escape-for-the-context"
+related_guides: "output-encoding-types"
+related_guides: "output-encoding-url-encoding"

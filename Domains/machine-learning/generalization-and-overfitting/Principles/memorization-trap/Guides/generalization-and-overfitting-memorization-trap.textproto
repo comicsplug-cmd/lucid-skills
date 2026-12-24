@@ -1,0 +1,34 @@
+id: "generalization-and-overfitting-memorization-trap"
+principle_id: "memorization-trap"
+title: "Judge every training gain by its validation result before believing it."
+when: "When working on generalization and overfitting and the rule 'Memorization Trap' applies. Matching the training set too closely is failing on new data by definition."
+when_not: "The scope of 'Memorization Trap' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Judge every training gain by its validation result before believing it."
+  condition: "always"
+  expected: "Observable result after completing 'Judge every training gain by its validation result before believing it'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: memorisation is the goal when the task is retrieval or exact lookup, not prediction."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: memorisation is the goal when the task is retrieval or exact lookup, not prediction'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A model that memorizes performs in the lab and is worthless in the world."
+pitfalls: "Closeness to training data is not skill at prediction."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that matching the training set too closely is failing on new data by definition."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mlcc-overfitting-lesson"
+sources: "wikipedia-no-free-lunch"

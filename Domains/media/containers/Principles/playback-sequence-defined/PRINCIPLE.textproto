@@ -3,6 +3,21 @@ name: "Playback Sequence Defined"
 law: "Streams are muxed into a container whose logical playback sequence the container defines."
 why: "Muxed streams play back in the sequence the container structure defines, which is a property of the container, not of the streams alone."
 how: "Inspect the container's structure when playback order surprises. The streams may be innocent."
-deliberate_break: "A player may deliberately ignore container order when it sorts by its own playlist or timestamps. Blaming the streams for an order the container defines is the defect."
-standards: "ffmpeg-documentation"
-standards: "ffmpeg-formats"
+scope: "Situations in Containers that involve playback sequence defined."
+break_allowed: true
+deliberate_break {
+  condition: "A player may deliberately ignore container order when it sorts by its own playlist or timestamps. Blaming the streams for an order the container defines is the defect."
+  justification: "In the stated situation the trade-off for 'Playback Sequence Defined' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ffmpeg-documentation"
+  relevance: "Source supports principle 'Playback Sequence Defined' (playback-sequence-defined) of Containers: Streams are muxed into a container whose logical playback sequence the container defines."
+}
+evidence {
+  source_id: "ffmpeg-formats"
+  relevance: "Source supports principle 'Playback Sequence Defined' (playback-sequence-defined) of Containers: Streams are muxed into a container whose logical playback sequence the container defines."
+}
+related_guides: "codecs-chunks-to-frames"
+related_guides: "codecs-transcode-by-default"
+related_guides: "codecs-transcode-or-copy-per-stream"

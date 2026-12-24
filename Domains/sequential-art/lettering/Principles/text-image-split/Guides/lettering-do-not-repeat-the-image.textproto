@@ -1,0 +1,39 @@
+id: "lettering-do-not-repeat-the-image"
+principle_id: "text-image-split"
+title: "Do not repeat in text what the image shows"
+when: "The caption says the hero runs while the panel shows the run."
+when_not: "The scope of 'Text Image Split' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List what the image shows"
+  condition: "always"
+  expected: "Observable result after completing 'List what the image shows'"
+}
+steps {
+  instruction: "Cut the repeated text"
+  condition: "always"
+  expected: "Observable result after completing 'Cut the repeated text'"
+}
+steps {
+  instruction: "Keep text that adds a fact"
+  condition: "always"
+  expected: "Observable result after completing 'Keep text that adds a fact'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Text Image Split code artifact 1"
+  language: "rust"
+  body: "pub fn adds_fact(text: &str, shown: &str) -> bool { text != shown }"
+}
+pitfalls: "The caption repeats the panel"
+pitfalls: "The dialogue says what the face shows"
+verify {
+  method: "observation"
+  pass_condition: "Each text adds a fact"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No caption repeats the image"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-sequential-art"

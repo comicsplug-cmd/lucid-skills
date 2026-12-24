@@ -1,0 +1,40 @@
+id: "features-and-data-representative-data"
+principle_id: "representative-data"
+title: "Compare training data against production data distributions before training."
+when: "When working on features and data and the rule 'Representative Data' applies. Training data that misrepresents the real world teaches a model for a world that does not exist."
+when_not: "The scope of 'Representative Data' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Compare training data against production data distributions before training."
+  condition: "always"
+  expected: "Observable result after completing 'Compare training data against production data distributions before training'"
+}
+steps {
+  instruction: "Fix the gap at collection."
+  condition: "always"
+  expected: "Observable result after completing 'Fix the gap at collection'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a deliberately narrow training domain is valid when the deployment scope matches it and is stated."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a deliberately narrow training domain is valid when the deployment scope matches it and is stated'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Unrepresentative training data is a named cause of overfitting: the model learns the sample's quirks as if they were the world's laws."
+pitfalls: "Claiming general performance from it is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that training data that misrepresents the real world teaches a model for a world that does not exist."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: claiming general performance from it does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mlcc-dividing"
+sources: "mlcc-numerical-data"
+sources: "mlcc-overfitting-lesson"

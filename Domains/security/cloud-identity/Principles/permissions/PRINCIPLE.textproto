@@ -3,7 +3,25 @@ name: "Permissions"
 law: "Deploy and run permissions have different blast radii."
 why: "A pipeline that can delete a database eventually will, at the worst moment."
 how: "Separate deploy-time from run-time permissions and cap broad roles with permission boundaries."
-deliberate_break: "A toy single-admin account may share roles. Deploy and runtime permissions handed out together are the defect."
-standards: "aws-access-analyzer"
-standards: "aws-iam-least-privilege"
-standards: "aws-iam-trust"
+scope: "Situations in Cloud Identity that involve permissions."
+break_allowed: true
+deliberate_break {
+  condition: "A toy single-admin account may share roles. Deploy and runtime permissions handed out together are the defect."
+  justification: "In the stated situation the trade-off for 'Permissions' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-access-analyzer"
+  relevance: "Source supports principle 'Permissions' (permissions) of Cloud Identity: Deploy and run permissions have different blast radii."
+}
+evidence {
+  source_id: "aws-iam-least-privilege"
+  relevance: "Source supports principle 'Permissions' (permissions) of Cloud Identity: Deploy and run permissions have different blast radii."
+}
+evidence {
+  source_id: "aws-iam-trust"
+  relevance: "Source supports principle 'Permissions' (permissions) of Cloud Identity: Deploy and run permissions have different blast radii."
+}
+related_guides: "authorization-least-privilege"
+related_guides: "cloud-identity-everywhere"
+related_guides: "cloud-identity-trust-and-least-privilege"

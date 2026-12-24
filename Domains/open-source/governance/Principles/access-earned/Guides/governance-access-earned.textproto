@@ -1,0 +1,46 @@
+id: "governance-access-earned"
+principle_id: "access-earned"
+title: "Promote by track record of care."
+when: "When working on governance and the rule 'Access Earned' applies. Commit access follows demonstrated care for the project, in code or around it."
+when_not: "The scope of 'Access Earned' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Promote by track record of care."
+  condition: "always"
+  expected: "Observable result after completing 'Promote by track record of care'"
+}
+steps {
+  instruction: "Reviews, docs, triage."
+  condition: "always"
+  expected: "Observable result after completing 'Reviews, docs, triage'"
+}
+steps {
+  instruction: "Not by availability alone."
+  condition: "always"
+  expected: "Observable result after completing 'Not by availability alone'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: emergency access may be granted quickly to a trusted maintainer during an incident."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: emergency access may be granted quickly to a trusted maintainer during an incident'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Access granted on enthusiasm alone is revoked in conflict."
+pitfalls: "Access earned through care survives disagreement."
+pitfalls: "Granting it to a newcomer on enthusiasm alone is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that commit access follows demonstrated care for the project, in code or around it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: granting it to a newcomer on enthusiasm alone does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "gh-health-files"
+sources: "leadership-governance"
+sources: "wikipedia-dunbar-number"

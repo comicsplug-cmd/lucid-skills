@@ -1,0 +1,35 @@
+id: "consistency-models-duplicate-delivery"
+principle_id: "duplicate-delivery"
+title: "Deduplicate on event id and write with an upsert."
+when: "When working on consistency models and the rule 'Duplicate Delivery' applies. At-least-once delivery makes every consumer a potential duplicate writer."
+when_not: "The scope of 'Duplicate Delivery' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Deduplicate on event id and write with an upsert."
+  condition: "always"
+  expected: "Observable result after completing 'Deduplicate on event id and write with an upsert'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a handler that is naturally idempotent may skip dedupe."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a handler that is naturally idempotent may skip dedupe'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A redelivered message that appends corrupts the table even though nothing failed."
+pitfalls: "Assuming exactly-once from the broker is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that at-least-once delivery makes every consumer a potential duplicate writer."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: assuming exactly-once from the broker does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-idempotent-apis"
+sources: "kleppmann-locking"
+sources: "wikipedia-cap-theorem"

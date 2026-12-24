@@ -3,6 +3,21 @@ name: "Assertions at the Boundary"
 law: "Contract checks run at the boundary, before downstream models consume the data."
 why: "Checks downstream of consumption find violations after they have propagated into every derived table."
 how: "Assert shape and invariants on arrival. Fail the load, not the downstream model."
-deliberate_break: "A cheap structural check may run at the boundary while expensive semantic checks run after staging. Both before consumers. Checks only after consumption are the defect."
-standards: "dbt-data-tests"
-standards: "dbt-sources"
+scope: "Situations in Data Contracts that involve assertions at the boundary."
+break_allowed: true
+deliberate_break {
+  condition: "A cheap structural check may run at the boundary while expensive semantic checks run after staging. Both before consumers. Checks only after consumption are the defect."
+  justification: "In the stated situation the trade-off for 'Assertions at the Boundary' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "dbt-data-tests"
+  relevance: "Source supports principle 'Assertions at the Boundary' (assertions-at-the-boundary) of Data Contracts: Contract checks run at the boundary, before downstream models consume the data."
+}
+evidence {
+  source_id: "dbt-sources"
+  relevance: "Source supports principle 'Assertions at the Boundary' (assertions-at-the-boundary) of Data Contracts: Contract checks run at the boundary, before downstream models consume the data."
+}
+related_guides: "data-contracts-declared-schema"
+related_guides: "data-contracts-freshness-in-the-contract"
+related_guides: "data-quality-in-pipelines-assert-every-run"

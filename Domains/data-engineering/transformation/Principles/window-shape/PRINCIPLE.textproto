@@ -3,6 +3,21 @@ name: "Window Shape"
 law: "Row-wise transformations state their window: whole table, partition, or running frame."
 why: "An unstated window makes an aggregate ambiguous: the same query means a total, a group subtotal. A running sum depending on a clause nobody can see."
 how: "Name the partition and ordering of every window calculation in the model."
-deliberate_break: "A plain aggregate over the whole table may omit a frame clause when the whole-table window is the obvious intent. Leaving partition or order unstated is the defect."
-standards: "dbt-models"
-practitioner_notes: "mode-window-functions"
+scope: "Situations in Transformation that involve window shape."
+break_allowed: true
+deliberate_break {
+  condition: "A plain aggregate over the whole table may omit a frame clause when the whole-table window is the obvious intent. Leaving partition or order unstated is the defect."
+  justification: "In the stated situation the trade-off for 'Window Shape' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "dbt-models"
+  relevance: "Source supports principle 'Window Shape' (window-shape) of Transformation: Row-wise transformations state their window: whole table, partition, or running frame."
+}
+evidence {
+  source_id: "mode-window-functions"
+  relevance: "Source supports principle 'Window Shape' (window-shape) of Transformation: Row-wise transformations state their window: whole table, partition, or running frame."
+}
+related_guides: "transformation-lineage-by-reference"
+related_guides: "transformation-state-the-window-shape"
+related_guides: "warehouse-modeling-declare-grain-and-preserve-history"

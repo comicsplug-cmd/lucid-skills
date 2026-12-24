@@ -1,0 +1,41 @@
+id: "memory-fact-vs-window"
+principle_id: "fact-vs-window"
+title: "Write decisions, preferences, and stable facts to memory."
+when: "When working on memory and the rule 'Fact vs Window' applies. Durable memory holds durable facts while the context window holds transient working state."
+when_not: "The scope of 'Fact vs Window' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write decisions, preferences, and stable facts to memory."
+  condition: "always"
+  expected: "Observable result after completing 'Write decisions, preferences, and stable facts to memory'"
+}
+steps {
+  instruction: "Keep scratch reasoning and current task state in the window."
+  condition: "always"
+  expected: "Observable result after completing 'Keep scratch reasoning and current task state in the window'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: full chat logs may be stored as memory forever."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: full chat logs may be stored as memory forever'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Memory files persist across sessions and just-in-time retrieval works best when they record learned facts, not raw chat dumps."
+pitfalls: "Confusing durable facts with working context is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that durable memory holds durable facts while the context window holds transient working state."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: confusing durable facts with working context does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-memory-tool"
+sources: "langgraph"
+sources: "mem0"
+sources: "memgpt"

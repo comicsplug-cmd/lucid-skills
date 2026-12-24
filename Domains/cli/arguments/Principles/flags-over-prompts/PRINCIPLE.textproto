@@ -3,5 +3,17 @@ name: "Flags Over Prompts"
 law: "A command must accept input by a flag or an argument."
 why: "A prompt as the only input path stops scripts and automation. Flags serve the terminal and the pipeline."
 how: "Add a flag or an argument for each value that a prompt asks for."
-deliberate_break: "An interactive wizard can prompt when stdin is a terminal. The same value must stay available by a flag. A prompt-only path is not a design."
-practitioner_notes: "clig"
+scope: "Situations in Arguments that involve flags over prompts."
+break_allowed: true
+deliberate_break {
+  condition: "An interactive wizard can prompt when stdin is a terminal. The same value must stay available by a flag. A prompt-only path is not a design."
+  justification: "In the stated situation the trade-off for 'Flags Over Prompts' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "clig"
+  relevance: "Source supports principle 'Flags Over Prompts' (flags-over-prompts) of Arguments: A command must accept input by a flag or an argument."
+}
+related_guides: "arguments-never-prompt-in-scripts"
+related_guides: "arguments-required-means-guided"
+related_guides: "arguments-version-and-help"

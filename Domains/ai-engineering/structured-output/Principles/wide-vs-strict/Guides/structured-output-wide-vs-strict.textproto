@@ -1,0 +1,48 @@
+id: "structured-output-wide-vs-strict"
+principle_id: "wide-vs-strict"
+title: "Set additionalProperties false."
+when: "When working on structured output and the rule 'Wide vs Strict' applies. Strict schemas reject missing and extra fields and list every required property."
+when_not: "The scope of 'Wide vs Strict' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set additionalProperties false."
+  condition: "always"
+  expected: "Observable result after completing 'Set additionalProperties false'"
+}
+steps {
+  instruction: "Mark required properties."
+  condition: "always"
+  expected: "Observable result after completing 'Mark required properties'"
+}
+steps {
+  instruction: "Test extra and missing fields."
+  condition: "always"
+  expected: "Observable result after completing 'Test extra and missing fields'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: extra fields may be silently accepted."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: extra fields may be silently accepted'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Strict mode with additionalProperties false catches drift."
+pitfalls: "Permissive schemas hide unexpected keys."
+pitfalls: "A permissive schema that ignores boundary violations is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that strict schemas reject missing and extra fields and list every required property."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a permissive schema that ignores boundary violations does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-structured-outputs"
+sources: "guidance"
+sources: "json-schema"
+sources: "openai-structured-outputs"
+sources: "outlines"

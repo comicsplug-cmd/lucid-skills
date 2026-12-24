@@ -3,7 +3,25 @@ name: "Per-Item Check"
 law: "Authorization is decided per object, not per endpoint."
 why: "A route may be allowed while one object on it is not, so /reports/7 passes the route check and leaks report 7 to another tenant."
 how: "Check the subject's right to the specific object on every read and write."
-deliberate_break: "A collection documented as fully public may skip per-item rules. Checking only the list route is the defect."
-practitioner_notes: "owasp-authorization"
-practitioner_notes: "owasp-idor"
-practitioner_notes: "wikipedia-least-privilege"
+scope: "Situations in Authorization that involve per-item check."
+break_allowed: true
+deliberate_break {
+  condition: "A collection documented as fully public may skip per-item rules. Checking only the list route is the defect."
+  justification: "In the stated situation the trade-off for 'Per-Item Check' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "owasp-authorization"
+  relevance: "Source supports principle 'Per-Item Check' (per-item-check) of Authorization: Authorization is decided per object, not per endpoint."
+}
+evidence {
+  source_id: "owasp-idor"
+  relevance: "Source supports principle 'Per-Item Check' (per-item-check) of Authorization: Authorization is decided per object, not per endpoint."
+}
+evidence {
+  source_id: "wikipedia-least-privilege"
+  relevance: "Source supports principle 'Per-Item Check' (per-item-check) of Authorization: Authorization is decided per object, not per endpoint."
+}
+related_guides: "authorization-absence"
+related_guides: "authorization-check-every-object-and-route"
+related_guides: "authorization-client-side-trap"

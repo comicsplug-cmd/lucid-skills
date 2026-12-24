@@ -1,0 +1,35 @@
+id: "client-security-header-policy"
+principle_id: "header-policy"
+title: "Send the policy as a response header."
+when: "When working on client security and the rule 'Header Policy' applies. A header is a policy. A meta tag is a hint."
+when_not: "The scope of 'Header Policy' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Send the policy as a response header."
+  condition: "always"
+  expected: "Observable result after completing 'Send the policy as a response header'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a meta CSP may add a narrow extra restriction where headers are impossible."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a meta CSP may add a narrow extra restriction where headers are impossible'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "CSP in markup arrives after scripts have begun and cannot express directives such as frame-ancestors."
+pitfalls: "Relying on it as the policy, or for frame-ancestors, is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a header is a policy. A meta tag is a hint."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: relying on it as the policy, or for frame-ancestors, does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-csp"
+sources: "mdn-postmessage"
+sources: "owasp-html5"

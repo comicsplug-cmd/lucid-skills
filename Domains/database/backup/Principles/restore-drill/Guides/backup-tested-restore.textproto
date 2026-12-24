@@ -1,0 +1,57 @@
+id: "backup-tested-restore"
+principle_id: "restore-drill"
+title: "Set RPO and RTO, then rehearse the restore."
+when: "A backup strategy is chosen. A restore has never been tried. Two copies sit in the same place."
+when_not: "The scope of 'Restore Drill' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write down the recovery point and recovery time targets before choosing tools."
+  condition: "always"
+  expected: "Observable result after completing 'Write down the recovery point and recovery time targets before choosing tools'"
+}
+steps {
+  instruction: "Restore into an isolated environment on a schedule and time every step."
+  condition: "always"
+  expected: "Observable result after completing 'Restore into an isolated environment on a schedule and time every step'"
+}
+steps {
+  instruction: "Test the whole recovery window, not just the latest snapshot."
+  condition: "always"
+  expected: "Observable result after completing 'Test the whole recovery window, not just the latest snapshot'"
+}
+steps {
+  instruction: "Keep copies in failure domains that cannot share one loss."
+  condition: "always"
+  expected: "Observable result after completing 'Keep copies in failure domains that cannot share one loss'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Restore Drill code artifact 1"
+  language: "python"
+  body: "RPO_MINUTES, RTO_MINUTES = 5, 60\nWAL_INTERVAL_MINUTES = 5\nSNAPSHOT_INTERVAL_MINUTES = 24 * 60\n\ndef max_data_loss(snapshot_age, wal_age):\n    # The RPO is set by the slowest leg of the backup path, not by the newest artifact.\n    return max(snapshot_age + WAL_INTERVAL_MINUTES, wal_age)\n\ndef restore_plan():\n    steps = [('fetch snapshot', 8), ('replay WAL', 22), ('verify counts', 6), ('point app', 4)]\n    total = sum(minutes for _, minutes in steps)\n    assert total <= RTO_MINUTES, f'restore takes {total}m, exceeds RTO {RTO_MINUTES}m'\n    return steps, total\n\nprint('worst-case loss (minutes):', max_data_loss(snapshot_age=3, wal_age=4))\nsteps, total = restore_plan()\nprint('restore rehearsal:', steps, f'-> {total}m within RTO')\nprint('copies: primary + cross-region replica + offline export (independent failure domains)')"
+}
+pitfalls: "RPO written after the tooling → the backup shape was chosen before the requirement."
+pitfalls: "Restore first attempted in production → the drill happens during the incident."
+pitfalls: "Only the newest snapshot tested → the recovery window is claimed, not proven."
+pitfalls: "Replicas in one account → a single deletion or corruption takes every copy."
+verify {
+  method: "observation"
+  pass_condition: "RPO and RTO are written before the tooling and drive it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A timed restore into isolation runs on a schedule."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The whole recovery window has been restored from."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "At least two copies cannot fail together."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-backup"
+sources: "pg-pitr"

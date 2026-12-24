@@ -3,6 +3,21 @@ name: "Determinism"
 law: "Determinism is a property of construction, not of repetition."
 why: "A clock, a seed, or shared state left implicit makes the result depend on when the test happens to run."
 how: "Inject time, seed randomness, and isolate mutable state."
-deliberate_break: "A test may depend on the clock or random seed. Implicit shared state is the defect."
-practitioner_notes: "wikipedia-boundary-value"
-practitioner_notes: "wikipedia-equivalence-partitioning"
+scope: "Situations in Unit Tests that involve determinism."
+break_allowed: true
+deliberate_break {
+  condition: "A test may depend on the clock or random seed. Implicit shared state is the defect."
+  justification: "In the stated situation the trade-off for 'Determinism' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "wikipedia-boundary-value"
+  relevance: "Source supports principle 'Determinism' (determinism) of Unit Tests: Determinism is a property of construction, not of repetition."
+}
+evidence {
+  source_id: "wikipedia-equivalence-partitioning"
+  relevance: "Source supports principle 'Determinism' (determinism) of Unit Tests: Determinism is a property of construction, not of repetition."
+}
+related_guides: "unit-tests-assumes"
+related_guides: "unit-tests-boundary-values"
+related_guides: "unit-tests-equivalence-partitioning"

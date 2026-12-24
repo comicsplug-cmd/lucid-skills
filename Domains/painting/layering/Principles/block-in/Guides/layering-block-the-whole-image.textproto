@@ -1,0 +1,39 @@
+id: "layering-block-the-whole-image"
+principle_id: "block-in"
+title: "Block the whole image first"
+when: "One corner is finished while the rest is blank."
+when_not: "The scope of 'Block In' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Block every shape"
+  condition: "always"
+  expected: "Observable result after completing 'Block every shape'"
+}
+steps {
+  instruction: "Keep one value range"
+  condition: "always"
+  expected: "Observable result after completing 'Keep one value range'"
+}
+steps {
+  instruction: "Refine after the block"
+  condition: "always"
+  expected: "Observable result after completing 'Refine after the block'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Block In code artifact 1"
+  language: "rust"
+  body: "pub fn coverage(done: u32, total: u32) -> f32 { done as f32 / total as f32 }"
+}
+pitfalls: "One area is finished and the rest is empty"
+pitfalls: "The composition changes late"
+verify {
+  method: "observation"
+  pass_condition: "The block covers the full surface"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Refinement starts after the block"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-painting"

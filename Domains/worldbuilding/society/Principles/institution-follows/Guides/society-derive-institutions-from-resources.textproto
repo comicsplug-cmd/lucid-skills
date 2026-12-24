@@ -1,0 +1,39 @@
+id: "society-derive-institutions-from-resources"
+principle_id: "institution-follows"
+title: "Make each institution follow from resources and power"
+when: "A council rules the water with no reason."
+when_not: "The scope of 'Institution Follows' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the resource"
+  condition: "always"
+  expected: "Observable result after completing 'Name the resource'"
+}
+steps {
+  instruction: "Name who controls it"
+  condition: "always"
+  expected: "Observable result after completing 'Name who controls it'"
+}
+steps {
+  instruction: "Write the institution from them"
+  condition: "always"
+  expected: "Observable result after completing 'Write the institution from them'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Institution Follows code artifact 1"
+  language: "rust"
+  body: "pub fn has_base(resource: &str, power: &str) -> bool { !resource.is_empty() && !power.is_empty() }"
+}
+pitfalls: "The council has no link to the water"
+pitfalls: "The institution appears from nowhere"
+verify {
+  method: "observation"
+  pass_condition: "Each institution has a base"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each base names resource and power"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-worldbuilding"

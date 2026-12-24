@@ -3,6 +3,21 @@ name: "Refusal Next Step"
 law: "A refusal explains the limit and offers a safe next step without leaking policy internals."
 why: "A bare refusal leaves users stuck and invites retries. A clear reason and alternative respects the safety boundary while keeping the product useful."
 how: "State what cannot be done, offer a safe alternative or support path, and avoid exposing internal rules."
-deliberate_break: "A refusal may only say no. Leaving the user with no reason or next step is the defect."
-standards: "nemo-guardrails"
-standards: "owasp-prompt-injection"
+scope: "Situations in Guardrails that involve refusal next step."
+break_allowed: true
+deliberate_break {
+  condition: "A refusal may only say no. Leaving the user with no reason or next step is the defect."
+  justification: "In the stated situation the trade-off for 'Refusal Next Step' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "nemo-guardrails"
+  relevance: "Source supports principle 'Refusal Next Step' (refusal-next-step) of Guardrails: A refusal explains the limit and offers a safe next step without leaking policy internals."
+}
+evidence {
+  source_id: "owasp-prompt-injection"
+  relevance: "Source supports principle 'Refusal Next Step' (refusal-next-step) of Guardrails: A refusal explains the limit and offers a safe next step without leaking policy internals."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

@@ -1,0 +1,35 @@
+id: "evolution-independent-rollback"
+principle_id: "independent-rollback"
+title: "Expand the schema, backfill, switch reads, then contract in separate steps."
+when: "When working on evolution and the rule 'Independent Rollback' applies. Schema and code in one step cannot be rolled back independently."
+when_not: "The scope of 'Independent Rollback' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Expand the schema, backfill, switch reads, then contract in separate steps."
+  condition: "always"
+  expected: "Observable result after completing 'Expand the schema, backfill, switch reads, then contract in separate steps'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a stateless code change may roll back alone."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a stateless code change may roll back alone'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A deploy that writes a new shape leaves the old artifact unable to read it."
+pitfalls: "Schema and code forced into one step is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that schema and code in one step cannot be rolled back independently."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: schema and code forced into one step does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-parallel-change"
+sources: "fowler-strangler-fig"
+sources: "fowler-technical-debt"

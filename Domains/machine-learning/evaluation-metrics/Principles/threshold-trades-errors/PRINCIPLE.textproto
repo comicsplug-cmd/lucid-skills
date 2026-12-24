@@ -3,6 +3,20 @@ name: "Threshold Trades Errors"
 law: "A classifier's threshold trades false positives against false negatives explicitly."
 why: "Raising the threshold decreases false positives and increases false negatives. The trade is made by the threshold whether or not anyone chose it deliberately."
 how: "Set the threshold from the error costs, and treat the default threshold as a decision nobody made."
-deliberate_break: "The default 0. 5 threshold is right when classes are balanced and costs symmetric. Say that. Leaving it unexamined is the defect."
-standards: "mlcc-accuracy"
-practitioner_notes: "mlcc-thresholding"
+scope: "Situations in Evaluation Metrics that involve threshold trades errors."
+break_allowed: true
+deliberate_break {
+  condition: "The default 0. 5 threshold is right when classes are balanced and costs symmetric. Say that. Leaving it unexamined is the defect."
+  justification: "In the stated situation the trade-off for 'Threshold Trades Errors' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mlcc-accuracy"
+  relevance: "Source supports principle 'Threshold Trades Errors' (threshold-trades-errors) of Evaluation Metrics: A classifier's threshold trades false positives against false negatives explicitly."
+}
+evidence {
+  source_id: "mlcc-thresholding"
+  relevance: "Source supports principle 'Threshold Trades Errors' (threshold-trades-errors) of Evaluation Metrics: A classifier's threshold trades false positives against false negatives explicitly."
+}
+related_guides: "evaluation-metrics-accuracy-counts-alike"
+related_guides: "evaluation-metrics-price-errors-with-a-threshold"

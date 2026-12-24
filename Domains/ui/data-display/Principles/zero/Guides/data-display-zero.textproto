@@ -1,0 +1,35 @@
+id: "data-display-zero"
+principle_id: "zero"
+title: "Start bar axes at zero and label any crop on a line chart."
+when: "When working on data display and the rule 'Zero' applies. An axis without a zero is a claim about magnitude."
+when_not: "The scope of 'Zero' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Start bar axes at zero and label any crop on a line chart."
+  condition: "always"
+  expected: "Observable result after completing 'Start bar axes at zero and label any crop on a line chart'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a chart of deviations or small movements may truncate with the break shown."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a chart of deviations or small movements may truncate with the break shown'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Cropping a bar axis turns a two-percent change into a cliff."
+pitfalls: "A truncated axis used to magnify change is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an axis without a zero is a claim about magnitude."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a truncated axis used to magnify change does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-empty-states"
+sources: "wikipedia-graphical-perception"
+sources: "wikipedia-misleading-graph"

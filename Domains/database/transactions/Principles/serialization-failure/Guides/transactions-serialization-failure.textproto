@@ -1,0 +1,35 @@
+id: "transactions-serialization-failure"
+principle_id: "serialization-failure"
+title: "Retry the whole transaction with backoff and an idempotent body."
+when: "When working on transactions and the rule 'Serialization Failure' applies. A serialization failure is a normal outcome."
+when_not: "The scope of 'Serialization Failure' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Retry the whole transaction with backoff and an idempotent body."
+  condition: "always"
+  expected: "Observable result after completing 'Retry the whole transaction with backoff and an idempotent body'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a transaction that cannot be repeated may fail to the user."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a transaction that cannot be repeated may fail to the user'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Under SERIALIZABLE the database rejects one writer by design, so the application must treat 40001 as a retry rather than an error."
+pitfalls: "Treating serialization failure as a bug to eliminate is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a serialization failure is a normal outcome."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: treating serialization failure as a bug to eliminate does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-isolation"
+sources: "pg-locking"
+sources: "pg-serializable"

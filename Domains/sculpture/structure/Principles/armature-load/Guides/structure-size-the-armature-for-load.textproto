@@ -1,0 +1,39 @@
+id: "structure-size-the-armature-for-load"
+principle_id: "armature-load"
+title: "Size the armature for the wet load"
+when: "The armature bends as the clay dries."
+when_not: "The scope of 'Armature Load' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Compute the wet weight"
+  condition: "always"
+  expected: "Observable result after completing 'Compute the wet weight'"
+}
+steps {
+  instruction: "Size the armature"
+  condition: "always"
+  expected: "Observable result after completing 'Size the armature'"
+}
+steps {
+  instruction: "Test the flex"
+  condition: "always"
+  expected: "Observable result after completing 'Test the flex'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Armature Load code artifact 1"
+  language: "rust"
+  body: "pub fn load_ok(capacity: f32, load: f32) -> bool { capacity >= load }"
+}
+pitfalls: "The armature bends under the clay"
+pitfalls: "The base cracks under the weight"
+verify {
+  method: "observation"
+  pass_condition: "The armature holds the wet load"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The flex test passes"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-sculpture"

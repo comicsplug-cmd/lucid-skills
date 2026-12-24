@@ -1,0 +1,63 @@
+id: "agent-tracing-trace-spans"
+principle_id: "uniform-spans"
+title: "Uniform spans and outcome."
+when: "An LLM or agent feature is headed to production. A slow or wrong answer needs diagnosis. Cost or accuracy regresses."
+when_not: "The scope of 'Uniform Spans' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Emit a span for every model, retrieval, embedding, and tool call with standard GenAI attributes."
+  condition: "always"
+  expected: "Observable result after completing 'Emit a span for every model, retrieval, embedding, and tool call with standard GenAI attributes'"
+}
+steps {
+  instruction: "Persist inputs, outputs, token usage, cost, and timestamps keyed by session and prompt version."
+  condition: "always"
+  expected: "Observable result after completing 'Persist inputs, outputs, token usage, cost, and timestamps keyed by session and prompt version'"
+}
+steps {
+  instruction: "Record task outcome and user feedback so confident wrong answers are visible."
+  condition: "always"
+  expected: "Observable result after completing 'Record task outcome and user feedback so confident wrong answers are visible'"
+}
+steps {
+  instruction: "Time each stage as a child span and attribute latency to the slowest named stage."
+  condition: "always"
+  expected: "Observable result after completing 'Time each stage as a child span and attribute latency to the slowest named stage'"
+}
+steps {
+  instruction: "Review traces for wrong-success and outliers after every prompt or model change."
+  condition: "always"
+  expected: "Observable result after completing 'Review traces for wrong-success and outliers after every prompt or model change'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Uniform Spans code artifact 1"
+  language: "python"
+  body: "import json\n\nclass Trace:\n    def __init__(self, task_id):\n        self.task_id = task_id\n        self.spans = []\n    def add(self, name, kind, duration_ms, attrs):\n        self.spans.append({\"name\": name, \"kind\": kind, \"duration_ms\": duration_ms, **attrs})\n    def summary(self):\n        slowest = max(self.spans, key=lambda s: s[\"duration_ms\"])\n        return {\n            \"task_id\": self.task_id,\n            \"total_ms\": sum(s[\"duration_ms\"] for s in self.spans),\n            \"slowest\": slowest[\"name\"],\n            \"wrong_success\": [s[\"name\"] for s in self.spans if s.get(\"answer.correct\") is False],\n        }\n\ntrace = Trace(\"answer-42\")\ntrace.add(\"retrieve\", \"RETRIEVER\", 180, {\"gen_ai.usage.cost\": 0.0})\ntrace.add(\"llm.call\", \"CLIENT\", 900, {\"gen_ai.usage.input_tokens\": 1200, \"gen_ai.usage.cost\": 0.004})\ntrace.add(\"tool.search\", \"TOOL\", 250, {\"tool.name\": \"search\"})\ntrace.add(\"outcome\", \"INTERNAL\", 5, {\"answer.correct\": False, \"answer.confident\": True})\nprint(json.dumps(trace.summary(), sort_keys=True))"
+}
+pitfalls: "Provider-specific ad hoc logs cannot be correlated across retrieval and tool stages."
+pitfalls: "Dropping trace payloads or cost makes regressions impossible to reproduce."
+pitfalls: "Successful HTTP status is mistaken for a correct task outcome."
+pitfalls: "A single total latency hides whether retrieval, the model, or a tool was slow."
+verify {
+  method: "observation"
+  pass_condition: "Every model and tool call produces a span with standard attribute names."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Stored traces include inputs, outputs, cost, and stage latency."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Outcome fields distinguish correct, incorrect, and confident-wrong answers."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Slow traces point to a named stage on the timeline."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "langfuse-docs"
+sources: "otel-genai-semconv"
+sources: "otel-semantic-conventions"

@@ -1,0 +1,33 @@
+id: "auction-match-ad-and-page-to-query"
+principle_id: "quality-score"
+title: "Match the ad and the page to the query."
+when: "An ad uses a word that the page does not show."
+when_not: "The scope of 'Quality Score' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Use the query words in the ad."
+  condition: "always"
+  expected: "Observable result after completing 'Use the query words in the ad'"
+}
+steps {
+  instruction: "Show the same offer on the page."
+  condition: "always"
+  expected: "Observable result after completing 'Show the same offer on the page'"
+}
+steps {
+  instruction: "Remove the words that do not match."
+  condition: "always"
+  expected: "Observable result after completing 'Remove the words that do not match'"
+}
+pitfalls: "The ad names a feature that the page does not show."
+pitfalls: "The query has no match on the page."
+verify {
+  method: "observation"
+  pass_condition: "The ad repeats the query words."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The page shows the same offer."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ppc-measurable"

@@ -3,7 +3,25 @@ name: "Delivery Metrics"
 law: "Delivery performance is four numbers: lead time, deployment frequency, failure rate, recovery time."
 why: "DORA measures software delivery throughput and instability through change failure."
 how: "Measure the four DORA keys continuously and optimize throughput and stability together."
-deliberate_break: "Delivery performance is four numbers."
-standards: "dora-metrics"
-standards: "slsa"
-practitioner_notes: "sre-book"
+scope: "Situations in Pipelines that involve delivery metrics."
+break_allowed: true
+deliberate_break {
+  condition: "Delivery performance is four numbers."
+  justification: "In the stated situation the trade-off for 'Delivery Metrics' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "dora-metrics"
+  relevance: "Source supports principle 'Delivery Metrics' (delivery-metrics) of Pipelines: Delivery performance is four numbers: lead time, deployment frequency, failure rate, recovery time."
+}
+evidence {
+  source_id: "slsa"
+  relevance: "Source supports principle 'Delivery Metrics' (delivery-metrics) of Pipelines: Delivery performance is four numbers: lead time, deployment frequency, failure rate, recovery time."
+}
+evidence {
+  source_id: "sre-book"
+  relevance: "Source supports principle 'Delivery Metrics' (delivery-metrics) of Pipelines: Delivery performance is four numbers: lead time, deployment frequency, failure rate, recovery time."
+}
+related_guides: "disaster-recovery-failover-half"
+related_guides: "disaster-recovery-path-recovery"
+related_guides: "disaster-recovery-rto"

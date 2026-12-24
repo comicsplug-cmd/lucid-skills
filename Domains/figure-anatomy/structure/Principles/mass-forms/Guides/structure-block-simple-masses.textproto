@@ -1,0 +1,39 @@
+id: "structure-block-simple-masses"
+principle_id: "mass-forms"
+title: "Block each body part as a simple mass"
+when: "The forearm is a flat outline with no volume."
+when_not: "The scope of 'Mass Forms' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Block each part as a simple form"
+  condition: "always"
+  expected: "Observable result after completing 'Block each part as a simple form'"
+}
+steps {
+  instruction: "Check size and angle"
+  condition: "always"
+  expected: "Observable result after completing 'Check size and angle'"
+}
+steps {
+  instruction: "Add detail after"
+  condition: "always"
+  expected: "Observable result after completing 'Add detail after'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Mass Forms code artifact 1"
+  language: "rust"
+  body: "pub fn volume(w: f32, h: f32) -> f32 { w * h }"
+}
+pitfalls: "The arm looks like a tube"
+pitfalls: "The torso has no depth"
+verify {
+  method: "observation"
+  pass_condition: "Each part has a simple mass"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The masses read from a distance"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-figure-anatomy"

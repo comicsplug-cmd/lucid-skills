@@ -3,5 +3,17 @@ name: "Force Flags for Danger"
 law: "Dangerous actions confirm by flag when non-interactive, by prompt when interactive."
 why: "Confirmation that only a terminal can give makes dangerous operations unautomatable. Confirmation by flag makes them deliberate in both worlds."
 how: "Accept -f or --force as the non-interactive confirmation for dangerous actions."
-deliberate_break: "A truly irreversible action may refuse --force and require an explicit typed confirmation (--confirm <name>). Stronger than the law, allowed. Weaker is not."
-practitioner_notes: "clig"
+scope: "Situations in Automation that involve force flags for danger."
+break_allowed: true
+deliberate_break {
+  condition: "A truly irreversible action may refuse --force and require an explicit typed confirmation (--confirm <name>). Stronger than the law, allowed. Weaker is not."
+  justification: "In the stated situation the trade-off for 'Force Flags for Danger' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "clig"
+  relevance: "Source supports principle 'Force Flags for Danger' (force-flags-for-danger) of Automation: Dangerous actions confirm by flag when non-interactive, by prompt when interactive."
+}
+related_guides: "arguments-flags-over-prompts"
+related_guides: "arguments-never-prompt-in-scripts"
+related_guides: "arguments-required-means-guided"

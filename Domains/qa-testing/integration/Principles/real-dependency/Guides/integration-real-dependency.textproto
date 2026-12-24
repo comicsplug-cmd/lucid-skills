@@ -1,0 +1,33 @@
+id: "integration-real-dependency"
+principle_id: "real-dependency"
+title: "Test against a real database or service for at least one journey."
+when: "When working on integration and the rule 'Real Dependency' applies. Integration tests use real collaborators, not doubles for everything."
+when_not: "The scope of 'Real Dependency' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Test against a real database or service for at least one journey."
+  condition: "always"
+  expected: "Observable result after completing 'Test against a real database or service for at least one journey'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: mocks may replace every collaborator."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: mocks may replace every collaborator'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Doubles can pass while the real database, queue, or API behaves differently at the boundary."
+pitfalls: "Testing only with doubles is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that integration tests use real collaborators, not doubles for everything."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: testing only with doubles does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "integration-testing"

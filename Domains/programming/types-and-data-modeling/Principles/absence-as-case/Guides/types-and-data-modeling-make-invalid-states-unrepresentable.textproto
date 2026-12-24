@@ -1,0 +1,62 @@
+id: "types-and-data-modeling-make-invalid-states-unrepresentable"
+principle_id: "absence-as-case"
+title: "Model forbidden states out of the type and handle every case."
+when: "A value has a fixed set of possible cases. An invalid combination is checked repeatedly at runtime. Absence is represented by null, a sentinel or an empty value."
+when_not: "The scope of 'Absence as Case' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Enumerate a fixed case set in the type. Let new cases fail until handled."
+  condition: "always"
+  expected: "Observable result after completing 'Enumerate a fixed case set in the type. Let new cases fail until handled'"
+}
+steps {
+  instruction: "Encode absence as its own case and handle it in the same switch."
+  condition: "always"
+  expected: "Observable result after completing 'Encode absence as its own case and handle it in the same switch'"
+}
+steps {
+  instruction: "Model forbidden combinations out of the type instead of validating forever."
+  condition: "always"
+  expected: "Observable result after completing 'Model forbidden combinations out of the type instead of validating forever'"
+}
+steps {
+  instruction: "Switch exhaustively so a missing case is a compile or type error."
+  condition: "always"
+  expected: "Observable result after completing 'Switch exhaustively so a missing case is a compile or type error'"
+}
+steps {
+  instruction: "Validate raw external input once at the boundary."
+  condition: "always"
+  expected: "Observable result after completing 'Validate raw external input once at the boundary'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Absence as Case code artifact 1"
+  language: "python"
+  body: "from dataclasses import dataclass\nfrom typing import Literal\n\n@dataclass(frozen=True)\nclass Paid:\n    amount: int\n\n@dataclass(frozen=True)\nclass Unpaid:\n    due_date: str\n\n@dataclass(frozen=True)\nclass Waived:\n    reason: str\n\nState = Paid | Unpaid | Waived\n\ndef describe(state: State) -> str:\n    match state:\n        case Paid(amount):\n            return f\"paid {amount}\"\n        case Unpaid(due_date):\n            return f\"due {due_date}\"\n        case Waived(reason):\n            return f\"waived: {reason}\"\n        case _:\n            raise AssertionError(\"unhandled case\")\n\nprint(describe(Paid(50)))"
+}
+pitfalls: "A string standing for four cases → a fifth unwritable case arrives unhandled."
+pitfalls: "Absence as null or sentinel → readers who trust the type miss it."
+pitfalls: "Invalid combinations represented and re-validated at every use."
+pitfalls: "A wildcard hiding an unhandled case in a closed type."
+verify {
+  method: "observation"
+  pass_condition: "Fixed case sets are enumerated in the type."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Absence is one handled case, not a sentinel."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Forbidden state combinations cannot be constructed."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every switch covers all cases of a closed type."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "rust-enums"
+sources: "typescript-narrowing"

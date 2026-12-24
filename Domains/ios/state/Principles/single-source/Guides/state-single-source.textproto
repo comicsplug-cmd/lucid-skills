@@ -1,0 +1,35 @@
+id: "state-single-source"
+principle_id: "single-source"
+title: "Declare the value once in its owner's @State or shared @Observable model and pass."
+when: "When working on state and the rule 'Single Source' applies. A value has one source of truth: the owner that declares it, never copies synced by hand."
+when_not: "The scope of 'Single Source' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Declare the value once in its owner's @State or shared @Observable model and pass it down."
+  condition: "always"
+  expected: "Observable result after completing 'Declare the value once in its owner's @State or shared @Observable model and pass it down'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an isolated draft form may snapshot while editing."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an isolated draft form may snapshot while editing'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Copies become several facts after the first change that misses one."
+pitfalls: "The owner stays authoritative and copies go stale."
+pitfalls: "Keeping two live copies in sync by hand is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a value has one source of truth: the owner that declares it, never copies synced by hand."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: keeping two live copies in sync by hand does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "apple-swiftui-state"
+sources: "hws-state-observable"

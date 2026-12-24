@@ -3,7 +3,25 @@ name: "Duplicate Delivery"
 law: "At-least-once delivery makes every consumer a potential duplicate writer."
 why: "A redelivered message that appends corrupts the table even though nothing failed."
 how: "Deduplicate on event id and write with an upsert."
-deliberate_break: "A handler that is naturally idempotent may skip dedupe. Assuming exactly-once from the broker is the defect."
-practitioner_notes: "aws-idempotent-apis"
-practitioner_notes: "kleppmann-locking"
-practitioner_notes: "wikipedia-cap-theorem"
+scope: "Situations in Consistency Models that involve duplicate delivery."
+break_allowed: true
+deliberate_break {
+  condition: "A handler that is naturally idempotent may skip dedupe. Assuming exactly-once from the broker is the defect."
+  justification: "In the stated situation the trade-off for 'Duplicate Delivery' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-idempotent-apis"
+  relevance: "Source supports principle 'Duplicate Delivery' (duplicate-delivery) of Consistency Models: At-least-once delivery makes every consumer a potential duplicate writer."
+}
+evidence {
+  source_id: "kleppmann-locking"
+  relevance: "Source supports principle 'Duplicate Delivery' (duplicate-delivery) of Consistency Models: At-least-once delivery makes every consumer a potential duplicate writer."
+}
+evidence {
+  source_id: "wikipedia-cap-theorem"
+  relevance: "Source supports principle 'Duplicate Delivery' (duplicate-delivery) of Consistency Models: At-least-once delivery makes every consumer a potential duplicate writer."
+}
+related_guides: "consistency-models-committed-publish"
+related_guides: "consistency-models-consistency-scope"
+related_guides: "consistency-models-measured-convergence"

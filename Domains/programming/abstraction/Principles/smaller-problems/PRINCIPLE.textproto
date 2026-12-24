@@ -3,6 +3,21 @@ name: "Smaller Problems"
 law: "Abstraction breaks a problem into smaller problems behind named boundaries."
 why: "A problem that cannot be stated as smaller problems cannot be delegated, tested, or replaced in pieces."
 how: "Name the smaller problem each abstraction owns. Keep its boundary at the name."
-deliberate_break: "A genuinely atomic operation may stand alone with no smaller parts. A large problem kept as one unnamed block is the defect."
-practitioner_notes: "cs50-abstraction"
-practitioner_notes: "metz-wrong-abstraction"
+scope: "Situations in Abstraction that involve smaller problems."
+break_allowed: true
+deliberate_break {
+  condition: "A genuinely atomic operation may stand alone with no smaller parts. A large problem kept as one unnamed block is the defect."
+  justification: "In the stated situation the trade-off for 'Smaller Problems' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "cs50-abstraction"
+  relevance: "Source supports principle 'Smaller Problems' (smaller-problems) of Abstraction: Abstraction breaks a problem into smaller problems behind named boundaries."
+}
+evidence {
+  source_id: "metz-wrong-abstraction"
+  relevance: "Source supports principle 'Smaller Problems' (smaller-problems) of Abstraction: Abstraction breaks a problem into smaller problems behind named boundaries."
+}
+related_guides: "abstraction-duplication-first"
+related_guides: "abstraction-hidden-inside"
+related_guides: "abstraction-wait-for-the-third-use"

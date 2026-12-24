@@ -3,7 +3,25 @@ name: "Compatibility Rule"
 law: "A published contract changes only in compatible ways until a new major version."
 why: "Consumers are built against the old contract, so removing or renaming a field breaks them without any deploy of their own."
 how: "Add rather than remove, and reserve breaking changes for a versioned contract with a migration window."
-deliberate_break: "A private contract with one coordinated consumer may break in lockstep. Silent breaking changes are the defect."
-standards: "json-schema-object"
-standards: "semver"
-practitioner_notes: "fowler-consumer-driven-contracts"
+scope: "Situations in Contracts that involve compatibility rule."
+break_allowed: true
+deliberate_break {
+  condition: "A private contract with one coordinated consumer may break in lockstep. Silent breaking changes are the defect."
+  justification: "In the stated situation the trade-off for 'Compatibility Rule' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-consumer-driven-contracts"
+  relevance: "Source supports principle 'Compatibility Rule' (compatibility-rule) of Contracts: A published contract changes only in compatible ways until a new major version."
+}
+evidence {
+  source_id: "json-schema-object"
+  relevance: "Source supports principle 'Compatibility Rule' (compatibility-rule) of Contracts: A published contract changes only in compatible ways until a new major version."
+}
+evidence {
+  source_id: "semver"
+  relevance: "Source supports principle 'Compatibility Rule' (compatibility-rule) of Contracts: A published contract changes only in compatible ways until a new major version."
+}
+related_guides: "contracts-contract-test"
+related_guides: "contracts-presence-rule"
+related_guides: "contracts-stated-failure"

@@ -3,7 +3,25 @@ name: "Wrong Pages"
 law: "Page the team that owns the affected service, not the on-call generalist."
 why: "Paging the wrong team wastes the response window and delays mitigation."
 how: "Route pages by service ownership, not by schedule."
-deliberate_break: "Paging the wrong team wastes the response window."
-standards: "sre-workbook-alerting"
-practitioner_notes: "sre-book"
-practitioner_notes: "sreweekly"
+scope: "Situations in Monitoring that involve wrong pages."
+break_allowed: true
+deliberate_break {
+  condition: "Paging the wrong team wastes the response window."
+  justification: "In the stated situation the trade-off for 'Wrong Pages' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "sre-book"
+  relevance: "Source supports principle 'Wrong Pages' (wrong-pages) of Monitoring: Page the team that owns the affected service, not the on-call generalist."
+}
+evidence {
+  source_id: "sre-workbook-alerting"
+  relevance: "Source supports principle 'Wrong Pages' (wrong-pages) of Monitoring: Page the team that owns the affected service, not the on-call generalist."
+}
+evidence {
+  source_id: "sreweekly"
+  relevance: "Source supports principle 'Wrong Pages' (wrong-pages) of Monitoring: Page the team that owns the affected service, not the on-call generalist."
+}
+related_guides: "disaster-recovery-failover-half"
+related_guides: "disaster-recovery-path-recovery"
+related_guides: "disaster-recovery-rto"

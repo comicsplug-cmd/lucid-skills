@@ -1,0 +1,33 @@
+id: "coverage-mark-dynamic-targets"
+principle_id: "dynamic-target"
+title: "Mark the targets that static analysis cannot see."
+when: "A report lists every target with no runtime trace."
+when_not: "The scope of 'Dynamic Target' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the dynamic jumps."
+  condition: "always"
+  expected: "Observable result after completing 'List the dynamic jumps'"
+}
+steps {
+  instruction: "Mark each target as unknown."
+  condition: "always"
+  expected: "Observable result after completing 'Mark each target as unknown'"
+}
+steps {
+  instruction: "Confirm with a runtime trace."
+  condition: "always"
+  expected: "Observable result after completing 'Confirm with a runtime trace'"
+}
+pitfalls: "A dynamic jump has a guessed target."
+pitfalls: "The report claims full coverage."
+verify {
+  method: "observation"
+  pass_condition: "Each dynamic jump is marked."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each target has a trace or an unknown mark."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "re-dynamic"

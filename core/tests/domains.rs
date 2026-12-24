@@ -1,6 +1,8 @@
-use lucid_core::gate::validate;
-use lucid_core::store::{find_banned_files, load_all};
-use std::path::PathBuf;
+use lucid_core::v6::compile::compile_domain_dir;
+use lucid_core::v6::gate::{check_corpus, check_domain_dir};
+use lucid_core::v6::store::{domain_dirs, find_banned_files, load_all};
+use lucid_core::v6::DomainStatus;
+use std::path::{Path, PathBuf};
 
 fn domains_root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -9,194 +11,91 @@ fn domains_root() -> PathBuf {
 }
 
 #[test]
-fn all_active_domains_load_and_pass_gate() {
-    let skills = load_all(&domains_root()).unwrap();
-    assert_eq!(
-        skills.len(),
-        35,
-        "expected 35 active domains (24 placeholder domains sit in Domains/draft)"
-    );
-    for skill in &skills {
-        let issues = validate(skill);
-        assert!(
-            issues.is_empty(),
-            "{} failed gate: {issues:?}",
-            skill.domain
-        );
-    }
-}
-
-#[test]
-fn active_and_draft_domains_total_59() {
+fn all_domains_load_from_flat_v6_store_and_pass_l1_l2() {
     let root = domains_root();
-    let active = std::fs::read_dir(&root)
-        .unwrap()
-        .filter_map(|e| e.ok())
-        .filter(|e| e.path().join("SKILL.textproto").is_file())
+    assert!(
+        !root.join("draft").exists(),
+        "Domains/draft/ must be flattened by L2 migration"
+    );
+    let dirs = domain_dirs(&root).unwrap();
+    let domains = load_all(&root).unwrap();
+    assert_eq!(
+        domains.len(),
+        59,
+        "expected 59 flat domains (35 active + 24 migrated draft)"
+    );
+    assert_eq!(dirs.len(), domains.len());
+
+    let (_, issues) = check_corpus(&root, true, true);
+    assert!(
+        issues.is_empty(),
+        "v6 L1/L2 corpus gate failed:\n{:#?}",
+        issues.iter().take(20).collect::<Vec<_>>()
+    );
+
+    let active = domains
+        .iter()
+        .filter(|d| d.status == DomainStatus::Active)
         .count();
-    let draft = std::fs::read_dir(root.join("draft"))
-        .unwrap()
-        .filter_map(|e| e.ok())
-        .filter(|e| e.path().join("SKILL.textproto").is_file())
+    let draft = domains
+        .iter()
+        .filter(|d| d.status == DomainStatus::Draft)
         .count();
     assert_eq!(active, 35);
     assert_eq!(draft, 24);
-    assert_eq!(active + draft, 59);
 }
 
 #[test]
-fn all_new_domains_are_present_active_or_draft() {
+fn every_domain_compiles_to_a_lossless_deterministic_pack() {
     let root = domains_root();
-    let mut names: Vec<String> = load_all(&root)
-        .unwrap()
-        .iter()
-        .map(|s| s.domain.clone())
-        .collect();
-    for entry in std::fs::read_dir(root.join("draft")).unwrap() {
-        let entry = entry.unwrap();
-        if entry.path().join("SKILL.textproto").is_file() {
-            names.push(entry.file_name().to_string_lossy().into_owned());
-        }
-    }
-    let names: Vec<&str> = names.iter().map(String::as_str).collect();
-    let expected = [
-        "drawing",
-        "painting",
-        "printmaking",
-        "sculpture",
-        "photography",
-        "illustration",
-        "art-history",
-        "art-criticism",
-        "curation",
-        "art-conservation",
-        "digital-art",
-        "figure-anatomy",
-        "sequential-art",
-        "animation",
-        "art-practice",
-        "ceramics",
-        "textile",
-        "jewelry",
-        "glass",
-        "creative-writing",
-        "worldbuilding",
-        "publishing",
-        "adaptation",
-        "physics",
-        "psychology",
-    ];
-    for name in expected {
-        assert!(names.contains(&name), "missing new domain {name}");
+    for dir in domain_dirs(&root).unwrap() {
+        let id = dir.file_name().unwrap().to_str().unwrap().to_string();
+        let (name1, bytes1) = compile_domain_dir(&dir, "test").unwrap();
+        let (name2, bytes2) = compile_domain_dir(&dir, "test").unwrap();
+        assert_eq!(name1, id);
+        assert_eq!(name2, id);
+        assert_eq!(bytes1, bytes2, "non-deterministic pack for {id}");
+        let decoded = lucid_core::v6::decode_pack(&bytes1).unwrap();
+        assert_eq!(decoded.id, id);
+        let issues = check_domain_dir(&dir, true, true);
+        assert!(issues.is_empty(), "{id} issues: {issues:?}");
     }
 }
 
 #[test]
-fn every_component_has_principles_and_every_principle_has_guide_and_source() {
-    let skills = load_all(&domains_root()).unwrap();
-    let new_domains = [
-        "drawing",
-        "painting",
-        "printmaking",
-        "sculpture",
-        "photography",
-        "illustration",
-        "art-history",
-        "art-criticism",
-        "curation",
-        "art-conservation",
-        "digital-art",
-        "figure-anatomy",
-        "sequential-art",
-        "animation",
-        "art-practice",
-        "ceramics",
-        "textile",
-        "jewelry",
-        "glass",
-        "creative-writing",
-        "worldbuilding",
-        "publishing",
-        "adaptation",
-        "physics",
-        "psychology",
-    ];
-    for skill in &skills {
-        if new_domains.contains(&skill.domain.as_str()) {
-            assert!(
-                skill.components.len() >= 3,
-                "{} has fewer than 3 components",
-                skill.domain
-            );
-        }
-        for component in &skill.components {
-            assert!(
-                component.principles.len() >= 2,
-                "{}/{} has fewer than 2 principles",
-                skill.domain,
-                component.id
-            );
-            for principle in &component.principles {
+fn migrated_corpus_preserves_evidence_and_artifacts() {
+    let root = domains_root();
+    let domains = load_all(&root).unwrap();
+    let active = domains
+        .iter()
+        .find(|d| d.id == "design")
+        .expect("design domain present");
+    assert_eq!(active.status, DomainStatus::Active);
+    assert!(!active.components.is_empty());
+    assert!(!active.standards.is_empty() || !active.practitioner_notes.is_empty());
+    for d in &domains {
+        for c in &d.components {
+            assert!(!c.principles.is_empty(), "{}/{} empty", d.id, c.id);
+            assert!(c.principles.iter().any(|p| p.id == c.entry_principle));
+            for p in &c.principles {
+                assert_eq!(p.guides.iter().filter(|g| g.variant.is_empty()).count(), 1);
                 assert!(
-                    !principle.guides.is_empty(),
-                    "{}/{}/{} has no guide",
-                    skill.domain,
-                    component.id,
-                    principle.id
+                    !p.evidence.is_empty(),
+                    "{}/{}/{} no evidence",
+                    d.id,
+                    c.id,
+                    p.id
                 );
-                let refs: Vec<&str> = principle
-                    .standards
-                    .iter()
-                    .chain(principle.practitioner_notes.iter())
-                    .map(String::as_str)
-                    .collect();
-                assert!(
-                    !refs.is_empty(),
-                    "{}/{}/{} has no source",
-                    skill.domain,
-                    component.id,
-                    principle.id
-                );
-                for sid in refs {
-                    assert!(
-                        skill
-                            .standards
-                            .iter()
-                            .chain(skill.practitioner_notes.iter())
-                            .any(|s| s.id == sid),
-                        "{}/{}/{} references missing source {}",
-                        skill.domain,
-                        component.id,
-                        principle.id,
-                        sid
-                    );
+                for ev in &p.evidence {
+                    assert!(d.source(&ev.source_id).is_some());
+                    assert!(!ev.relevance.trim().is_empty());
                 }
-                for guide in &principle.guides {
-                    assert!(
-                        !guide.steps.is_empty(),
-                        "{}/{}/{}/{} has no steps",
-                        skill.domain,
-                        component.id,
-                        principle.id,
-                        guide.id
-                    );
-                    assert!(
-                        !guide.verify.is_empty(),
-                        "{}/{}/{}/{} has no verify step",
-                        skill.domain,
-                        component.id,
-                        principle.id,
-                        guide.id
-                    );
-                    for block in &guide.code {
-                        assert!(
-                            !block.body.trim().is_empty(),
-                            "{}/{}/{}/{} has an empty code block body",
-                            skill.domain,
-                            component.id,
-                            principle.id,
-                            guide.id
-                        );
+                for g in &p.guides {
+                    assert_eq!(g.principle_id, p.id);
+                    assert!(!g.steps.is_empty(), "{} steps empty", g.id);
+                    assert!(!g.verify.is_empty(), "{} verify empty", g.id);
+                    for s in &g.sources {
+                        assert!(p.evidence.iter().any(|e| &e.source_id == s));
                     }
                 }
             }
@@ -205,7 +104,31 @@ fn every_component_has_principles_and_every_principle_has_guide_and_source() {
 }
 
 #[test]
-fn domains_tree_has_no_banned_files() {
-    let banned = find_banned_files(&domains_root()).unwrap();
+fn domains_tree_has_no_banned_files_or_legacy_manifests() {
+    let root = domains_root();
+    let banned = find_banned_files(&root).unwrap();
     assert!(banned.is_empty(), "banned files: {banned:?}");
+    let skill_textprotos: Vec<PathBuf> = walk_files(&root)
+        .into_iter()
+        .filter(|p| p.file_name().and_then(|n| n.to_str()) == Some("SKILL.textproto"))
+        .collect();
+    assert!(
+        skill_textprotos.is_empty(),
+        "legacy SKILL.textproto files remain: {skill_textprotos:?}"
+    );
+}
+
+fn walk_files(dir: &Path) -> Vec<PathBuf> {
+    let mut out = Vec::new();
+    if let Ok(entries) = std::fs::read_dir(dir) {
+        for entry in entries.filter_map(|e| e.ok()) {
+            let p = entry.path();
+            if p.is_dir() {
+                out.extend(walk_files(&p));
+            } else {
+                out.push(p);
+            }
+        }
+    }
+    out
 }

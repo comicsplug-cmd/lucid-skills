@@ -1,0 +1,40 @@
+id: "load-balancing-avoid-uneven-overload"
+principle_id: "avoid-uneven-overload"
+title: "Watch the busiest node, not the average."
+when: "When working on load balancing and the rule 'Avoid Uneven Overload' applies. Load balancing optimizes response time and avoids overloading some nodes while others idle."
+when_not: "The scope of 'Avoid Uneven Overload' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Watch the busiest node, not the average."
+  condition: "always"
+  expected: "Observable result after completing 'Watch the busiest node, not the average'"
+}
+steps {
+  instruction: "The average hides the overload that sets response time."
+  condition: "always"
+  expected: "Observable result after completing 'The average hides the overload that sets response time'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: deliberate skew (consistent hashing for cache locality, sticky sessions) can beat even load."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: deliberate skew (consistent hashing for cache locality, sticky sessions) can beat even load'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Response time is set by the busiest node."
+pitfalls: "Averages look healthy while the overloaded node dictates every user's wait."
+pitfalls: "Calling skew a defect without measuring the busiest node is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that load balancing optimizes response time and avoids overloading some nodes while others idle."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: calling skew a defect without measuring the busiest node does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cloudflare-cdn"
+sources: "wikipedia-load-balancing"

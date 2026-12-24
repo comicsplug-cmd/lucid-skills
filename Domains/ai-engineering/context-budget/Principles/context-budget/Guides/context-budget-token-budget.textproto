@@ -1,0 +1,63 @@
+id: "context-budget-token-budget"
+principle_id: "context-budget"
+title: "Smallest high-signal context."
+when: "A prompt approaches the context window limit. Retrieved passages or long documents fill the prompt. Answer quality drops as more context is added."
+when_not: "The scope of 'Context Budget' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set a token budget per request and measure quality as context grows."
+  condition: "always"
+  expected: "Observable result after completing 'Set a token budget per request and measure quality as context grows'"
+}
+steps {
+  instruction: "Keep only high-signal passages and scope each request to its current task."
+  condition: "always"
+  expected: "Observable result after completing 'Keep only high-signal passages and scope each request to its current task'"
+}
+steps {
+  instruction: "Place stable prefixes, tools, and long documents first so caching can reuse them."
+  condition: "always"
+  expected: "Observable result after completing 'Place stable prefixes, tools, and long documents first so caching can reuse them'"
+}
+steps {
+  instruction: "Put critical instructions and decisive facts at the start or end, not in the middle."
+  condition: "always"
+  expected: "Observable result after completing 'Put critical instructions and decisive facts at the start or end, not in the middle'"
+}
+steps {
+  instruction: "Summarize older turns and retrieve details just in time instead of loading everything."
+  condition: "always"
+  expected: "Observable result after completing 'Summarize older turns and retrieve details just in time instead of loading everything'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Context Budget code artifact 1"
+  language: "python"
+  body: "def words(text):\n    return max(1, len(text.split()))\n\ndef budget_context(stable_prefix, documents, query, budget=40):\n    used = words(stable_prefix) + words(query)\n    kept = []\n    for doc in sorted(documents, key=lambda d: d[\"score\"], reverse=True):\n        cost = words(doc[\"text\"])\n        if used + cost <= budget:\n            kept.append(doc)\n            used += cost\n    ordered = stable_prefix + \"\\n\" + \"\\n\".join(d[\"text\"] for d in kept) + \"\\n\" + query\n    return ordered, kept\n\ndocs = [\n    {\"id\": \"policy\", \"text\": \"Returns accepted within 30 days with receipt.\", \"score\": 0.9},\n    {\"id\": \"faq\", \"text\": \"Shipping takes three to five days.\", \"score\": 0.2},\n]\nprefix = \"You are a support agent. Follow the policy.\"\nprompt, kept = budget_context(prefix, docs, \"Can I return this?\", budget=21)\nprint(\"kept:\", [d[\"id\"] for d in kept])\nprint(\"first line:\", prompt.splitlines()[0])\nprint(\"last line:\", prompt.splitlines()[-1])"
+}
+pitfalls: "Pasting every retrieved document crowds out the passage that answers the question."
+pitfalls: "Reordering tools or system text every call destroys prompt-cache hits."
+pitfalls: "Burying decisive facts mid-context lowers recall even on long-context models."
+pitfalls: "Loading full unrelated history increases cost and distracts the model."
+verify {
+  method: "observation"
+  pass_condition: "Each request has a token budget and records context size."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Retrieved passages are ranked, deduped, and capped before insertion."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Stable prefix sits before variable input and cache reads are observed."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Critical instructions and evidence sit at the start or end of the prompt."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-context-engineering"
+sources: "anthropic-prompt-caching"
+sources: "lost-in-the-middle"

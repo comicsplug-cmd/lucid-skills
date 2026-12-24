@@ -1,0 +1,62 @@
+id: "streams-draw-source-filter-sink"
+principle_id: "source-filter-sink"
+title: "Shape every pipeline as source, filters, sink."
+when: "Building or reviewing a GStreamer or ffmpeg pipeline. Adding a live capture input next to existing file inputs. A pipeline has a step that fits no clear role."
+when_not: "The scope of 'Source Filter Sink' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Draw the pipeline as source → filters → sink before writing any command."
+  condition: "always"
+  expected: "Observable result after completing 'Draw the pipeline as source → filters → sink before writing any command'"
+}
+steps {
+  instruction: "Give each element one job: generate, transform, or consume."
+  condition: "always"
+  expected: "Observable result after completing 'Give each element one job: generate, transform, or consume'"
+}
+steps {
+  instruction: "Treat live devices and files as interchangeable sources behind the same interface."
+  condition: "always"
+  expected: "Observable result after completing 'Treat live devices and files as interchangeable sources behind the same interface'"
+}
+steps {
+  instruction: "Differ live from file inputs in source parameters only, not in pipeline architecture."
+  condition: "always"
+  expected: "Observable result after completing 'Differ live from file inputs in source parameters only, not in pipeline architecture'"
+}
+steps {
+  instruction: "Replace a step that fits none of the three roles with the role it actually plays."
+  condition: "always"
+  expected: "Observable result after completing 'Replace a step that fits none of the three roles with the role it actually plays'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Source Filter Sink code artifact 1"
+  language: "bash"
+  body: "# Every pipeline is source -> filters -> sink; live or file, same shape.\ngst-launch-1.0 filesrc location=clip.webm ! decodebin ! videoconvert ! autovideosink\n\n# A live device replaces the source only:\ngst-launch-1.0 v4l2src device=/dev/video0 ! videoconvert ! autovideosink"
+}
+pitfalls: "A second pipeline architecture for live input → double the maintenance for the same flow."
+pitfalls: "A step that is neither source, filter nor sink → misplaced responsibility."
+pitfalls: "Confusing the source's nature with the pipeline's → the same role, different parameters."
+pitfalls: "Testing only with files → live inputs fail on timing and device setup."
+verify {
+  method: "observation"
+  pass_condition: "The pipeline diagram lists source, filters and sink explicitly."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each element has exactly one of the three roles."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The live and file variants differ only in the source element's parameters."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A loopback or test source can substitute for the real source in tests."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ffmpeg-documentation"
+sources: "gstreamer-elements"

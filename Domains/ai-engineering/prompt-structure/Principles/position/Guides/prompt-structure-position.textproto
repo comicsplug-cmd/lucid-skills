@@ -1,0 +1,42 @@
+id: "prompt-structure-position"
+principle_id: "position"
+title: "Place long documents first and instructions after."
+when: "When working on prompt structure and the rule 'Position' applies. Long documents sit above instructions, and critical constraints sit at the edges rather than mid-context."
+when_not: "The scope of 'Position' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Place long documents first and instructions after."
+  condition: "always"
+  expected: "Observable result after completing 'Place long documents first and instructions after'"
+}
+steps {
+  instruction: "Repeat critical rules at the start or end."
+  condition: "always"
+  expected: "Observable result after completing 'Repeat critical rules at the start or end'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: long documents may sit below the question."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: long documents may sit below the question'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Long documents belong first."
+pitfalls: "Middle information in long context is used less reliably."
+pitfalls: "Burying critical constraints mid-prompt is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that long documents sit above instructions, and critical constraints sit at the edges rather than mid-context."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: burying critical constraints mid-prompt does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-prompt-eng-overview"
+sources: "anthropic-prompting-best-practices"
+sources: "lost-in-the-middle"
+sources: "openai-prompt-engineering"

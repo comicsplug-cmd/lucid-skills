@@ -3,6 +3,21 @@ name: "RPO"
 law: "A recovery point objective that tolerates data loss must be stated in writing."
 why: "An unstated RPO means different teams assume different data-loss tolerances."
 how: "Document the maximum acceptable data loss per system."
-deliberate_break: "A recovery point objective that tolerates data loss must be stated in writing."
-practitioner_notes: "k8s-docs"
-practitioner_notes: "sre-book"
+scope: "Situations in Disaster Recovery that involve rpo."
+break_allowed: true
+deliberate_break {
+  condition: "A recovery point objective that tolerates data loss must be stated in writing."
+  justification: "In the stated situation the trade-off for 'RPO' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "k8s-docs"
+  relevance: "Source supports principle 'RPO' (rpo) of Disaster Recovery: A recovery point objective that tolerates data loss must be stated in writing."
+}
+evidence {
+  source_id: "sre-book"
+  relevance: "Source supports principle 'RPO' (rpo) of Disaster Recovery: A recovery point objective that tolerates data loss must be stated in writing."
+}
+related_guides: "cloud-cost-halts"
+related_guides: "cloud-cost-second-largest"
+related_guides: "cloud-cost-tag"

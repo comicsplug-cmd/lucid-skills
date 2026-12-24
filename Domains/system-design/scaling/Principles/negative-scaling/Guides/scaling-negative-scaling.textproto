@@ -1,0 +1,35 @@
+id: "scaling-negative-scaling"
+principle_id: "negative-scaling"
+title: "Identify stateful tiers and partition or resize them rather than replicating the."
+when: "When working on scaling and the rule 'Negative Scaling' applies. Some bottlenecks get worse with more instances."
+when_not: "The scope of 'Negative Scaling' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Identify stateful tiers and partition or resize them rather than replicating the stateless ones."
+  condition: "always"
+  expected: "Observable result after completing 'Identify stateful tiers and partition or resize them rather than replicating the stateless ones'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a single-worker queue may scale by adding workers."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single-worker queue may scale by adding workers'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A shared lock or a single-writer database turns added concurrency into contention."
+pitfalls: "Adding instances against a shared bottleneck is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that some bottlenecks get worse with more instances."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: adding instances against a shared bottleneck does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-queue-backlogs-pool"
+sources: "fowler-serverless"
+sources: "wikipedia-scalability"

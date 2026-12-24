@@ -3,5 +3,17 @@ name: "Initialize Before Configure"
 law: "GLFW is initialized before the window and its context are configured."
 why: "We first initialize GLFW with glfwInit, after which we can configure GLFW. Configuring an uninitialized library is undefined from the first call."
 how: "Initialize the windowing library first. Only then set hints and create windows."
-deliberate_break: "A framework that initializes the library implicitly may let configuration come first. Calling hints before explicit init in raw GLFW is the defect."
-practitioner_notes: "learnopengl-hello-window"
+scope: "Situations in Context that involve initialize before configure."
+break_allowed: true
+deliberate_break {
+  condition: "A framework that initializes the library implicitly may let configuration come first. Calling hints before explicit init in raw GLFW is the defect."
+  justification: "In the stated situation the trade-off for 'Initialize Before Configure' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "learnopengl-hello-window"
+  relevance: "Source supports principle 'Initialize Before Configure' (initialize-before-configure) of Context: GLFW is initialized before the window and its context are configured."
+}
+related_guides: "context-hardware-acceleration"
+related_guides: "context-version-declared-first"
+related_guides: "render-loop-frame-budget"

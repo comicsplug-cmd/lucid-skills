@@ -3,7 +3,25 @@ name: "Eviction"
 law: "Client storage is evictable."
 why: "The browser clears it under pressure and Safari clears after seven days of inactivity. Anything the user would miss needs a request for persistence and a server copy."
 how: "Call persist() for important data and surface when it was not granted."
-deliberate_break: "Disposable caches may be evicted freely. Treating client storage as the only copy of user data is the defect."
-standards: "mdn-eviction"
-standards: "mdn-indexeddb"
-practitioner_notes: "owasp-html5"
+scope: "Situations in Storage that involve eviction."
+break_allowed: true
+deliberate_break {
+  condition: "Disposable caches may be evicted freely. Treating client storage as the only copy of user data is the defect."
+  justification: "In the stated situation the trade-off for 'Eviction' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-eviction"
+  relevance: "Source supports principle 'Eviction' (eviction) of Storage: Client storage is evictable."
+}
+evidence {
+  source_id: "mdn-indexeddb"
+  relevance: "Source supports principle 'Eviction' (eviction) of Storage: Client storage is evictable."
+}
+evidence {
+  source_id: "owasp-html5"
+  relevance: "Source supports principle 'Eviction' (eviction) of Storage: Client storage is evictable."
+}
+related_guides: "client-security-header-policy"
+related_guides: "client-security-headers-text-sinks"
+related_guides: "client-security-inline-policy"

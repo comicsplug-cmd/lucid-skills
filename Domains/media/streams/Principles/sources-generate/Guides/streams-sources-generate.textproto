@@ -1,0 +1,35 @@
+id: "streams-sources-generate"
+principle_id: "sources-generate"
+title: "Treat live devices and files as interchangeable sources behind one interface."
+when: "When working on streams and the rule 'Sources Generate' applies. Source elements generate data for use by a pipeline, from disk, a sound card, or a live device."
+when_not: "The scope of 'Sources Generate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Treat live devices and files as interchangeable sources behind one interface."
+  condition: "always"
+  expected: "Observable result after completing 'Treat live devices and files as interchangeable sources behind one interface'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a source may expose live-specific controls (device choice, timestamps) beyond the file interface."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a source may expose live-specific controls (device choice, timestamps) beyond the file interface'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Reading from disk or from a sound card are the same architectural role."
+pitfalls: "Confusing the source's nature with the pipeline's is a category error."
+pitfalls: "Duplicating the whole pipeline architecture per input type is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that source elements generate data for use by a pipeline, from disk, a sound card, or a live device."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: duplicating the whole pipeline architecture per input type does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ffmpeg-documentation"
+sources: "gstreamer-elements"

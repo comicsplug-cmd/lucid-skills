@@ -3,7 +3,25 @@ name: "Tenant Test"
 law: "A single-tenant test suite cannot detect a missing filter."
 why: "With one tenant in the database there is nothing to leak into."
 how: "Run every integration test with two tenants."
-deliberate_break: "A single-tenant test suite may cover the rest. Shipping tenant features without multi-tenant tests is the defect."
-standards: "azure-multitenant-overview"
-standards: "azure-noisy-neighbor"
-standards: "azure-tenancy-models"
+scope: "Situations in Multi Tenancy that involve tenant test."
+break_allowed: true
+deliberate_break {
+  condition: "A single-tenant test suite may cover the rest. Shipping tenant features without multi-tenant tests is the defect."
+  justification: "In the stated situation the trade-off for 'Tenant Test' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "azure-multitenant-overview"
+  relevance: "Source supports principle 'Tenant Test' (tenant-test) of Multi Tenancy: A single-tenant test suite cannot detect a missing filter."
+}
+evidence {
+  source_id: "azure-noisy-neighbor"
+  relevance: "Source supports principle 'Tenant Test' (tenant-test) of Multi Tenancy: A single-tenant test suite cannot detect a missing filter."
+}
+evidence {
+  source_id: "azure-tenancy-models"
+  relevance: "Source supports principle 'Tenant Test' (tenant-test) of Multi Tenancy: A single-tenant test suite cannot detect a missing filter."
+}
+related_guides: "multi-tenancy-filter-forgotten"
+related_guides: "multi-tenancy-isolation-cost"
+related_guides: "multi-tenancy-noisy-tenant"

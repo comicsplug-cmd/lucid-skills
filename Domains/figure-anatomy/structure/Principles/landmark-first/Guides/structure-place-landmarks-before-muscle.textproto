@@ -1,0 +1,39 @@
+id: "structure-place-landmarks-before-muscle"
+principle_id: "landmark-first"
+title: "Place the bony landmarks before the muscle"
+when: "The shoulder and elbow sit at guessed positions."
+when_not: "The scope of 'Landmark First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Mark the joints and bony points"
+  condition: "always"
+  expected: "Observable result after completing 'Mark the joints and bony points'"
+}
+steps {
+  instruction: "Connect them with the skeleton"
+  condition: "always"
+  expected: "Observable result after completing 'Connect them with the skeleton'"
+}
+steps {
+  instruction: "Add muscle after"
+  condition: "always"
+  expected: "Observable result after completing 'Add muscle after'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Landmark First code artifact 1"
+  language: "rust"
+  body: "pub fn joint_ok(x: f32, y: f32) -> bool { x >= 0.0 && y >= 0.0 }"
+}
+pitfalls: "The elbow bends at the wrong point"
+pitfalls: "The shoulder has no joint"
+verify {
+  method: "observation"
+  pass_condition: "Each joint has a landmark"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The skeleton sits under the muscle"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-figure-anatomy"

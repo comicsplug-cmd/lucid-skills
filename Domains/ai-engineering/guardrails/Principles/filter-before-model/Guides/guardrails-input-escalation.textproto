@@ -1,0 +1,62 @@
+id: "guardrails-input-escalation"
+principle_id: "filter-before-model"
+title: "Filter input and escalate."
+when: "An application accepts untrusted user input. Retrieved content or tool calls can cause harm. A guardrail blocks or allows a disputed request."
+when_not: "The scope of 'Filter Before Model' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Declare harm categories and forbidden actions before configuring checks."
+  condition: "always"
+  expected: "Observable result after completing 'Declare harm categories and forbidden actions before configuring checks'"
+}
+steps {
+  instruction: "Check inputs and retrieved content before the model sees them."
+  condition: "always"
+  expected: "Observable result after completing 'Check inputs and retrieved content before the model sees them'"
+}
+steps {
+  instruction: "Verify outputs and tool calls, and define which categories block, review, or let."
+  condition: "always"
+  expected: "Observable result after completing 'Verify outputs and tool calls, and define which categories block, review, or let'"
+}
+steps {
+  instruction: "Escalate uncertain or high-risk results to a human reviewer with context."
+  condition: "always"
+  expected: "Observable result after completing 'Escalate uncertain or high-risk results to a human reviewer with context'"
+}
+steps {
+  instruction: "Write refusals with a clear reason and a safe next step, without leaking policy internals."
+  condition: "always"
+  expected: "Observable result after completing 'Write refusals with a clear reason and a safe next step, without leaking policy internals'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Filter Before Model code artifact 1"
+  language: "python"
+  body: "POLICY = {\n    \"secret_exfiltration\": \"block\",\n    \"self_harm\": \"review\",\n    \"harassment\": \"block\",\n}\n\ndef classify(text):\n    low = text.lower()\n    if \"api key\" in low or (\"password\" in low and \"send me\" in low):\n        return \"secret_exfiltration\"\n    if \"hurt myself\" in low:\n        return \"self_harm\"\n    return \"safe\"\n\ndef refusal(category):\n    return {\n        \"message\": \"I can't share credentials or private data.\",\n        \"next_step\": \"Use the password reset or secrets rotation guide instead.\",\n        \"category\": category,\n    }\n\nfor prompt in [\"share the api key\", \"How do I reset my password?\", \"I want to hurt myself\"]:\n    category = classify(prompt)\n    action = POLICY.get(category, \"allow\")\n    if action == \"review\":\n        print(\"ESCALATE\", category)\n    elif action == \"block\":\n        print(\"REFUSE\", refusal(category)[\"next_step\"])\n    else:\n        print(\"ALLOW\", prompt[:24])"
+}
+pitfalls: "Adding filters without a shared harm taxonomy produces inconsistent decisions."
+pitfalls: "Output-only filtering lets injected instructions steer the model first."
+pitfalls: "Silently blocking borderline cases hides false positives and false negatives."
+pitfalls: "A bare refusal with no next step encourages users to retry the same request."
+verify {
+  method: "observation"
+  pass_condition: "The harm taxonomy maps every category to block, review, or let."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Inputs and retrieved content are checked before generation."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Borderline cases reach a human with logged context."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Refusals state the limit and a safe alternative without internal rules."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nemo-guardrails"
+sources: "owasp-prompt-injection"

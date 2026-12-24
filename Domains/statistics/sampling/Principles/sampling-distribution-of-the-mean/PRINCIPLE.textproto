@@ -3,6 +3,21 @@ name: "Sampling Distribution of the Mean"
 law: "Repeated samples form a sampling distribution of the mean around the population value."
 why: "The Central Limit Theorem governs that distribution as samples grow. Standard error is its standard deviation, the yardstick of estimation."
 how: "Judge estimates by the sampling distribution of their statistic, with its standard error attached."
-deliberate_break: "The normal approximation may be skipped when the sample is small and the population is far from normal. Use exact or resampling methods instead. Trusting the CLT where it does not yet hold is the defect."
-standards: "ose-sampling-distributions"
-practitioner_notes: "sdw-pseudoreplication"
+scope: "Situations in Sampling that involve sampling distribution of the mean."
+break_allowed: true
+deliberate_break {
+  condition: "The normal approximation may be skipped when the sample is small and the population is far from normal. Use exact or resampling methods instead. Trusting the CLT where it does not yet hold is the defect."
+  justification: "In the stated situation the trade-off for 'Sampling Distribution of the Mean' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ose-sampling-distributions"
+  relevance: "Source supports principle 'Sampling Distribution of the Mean' (sampling-distribution-of-the-mean) of Sampling: Repeated samples form a sampling distribution of the mean around the population value."
+}
+evidence {
+  source_id: "sdw-pseudoreplication"
+  relevance: "Source supports principle 'Sampling Distribution of the Mean' (sampling-distribution-of-the-mean) of Sampling: Repeated samples form a sampling distribution of the mean around the population value."
+}
+related_guides: "distributions-binomial-by-normal"
+related_guides: "distributions-describe-shape-before-mean"
+related_guides: "distributions-standard-normal-reference"

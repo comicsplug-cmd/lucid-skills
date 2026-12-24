@@ -1,0 +1,41 @@
+id: "feedback-verify-after-attempt"
+principle_id: "verify-after-attempt"
+title: "Show answers only after a committed attempt."
+when: "When working on feedback and the rule 'Verify After Attempt' applies. Feedback displays the answer only after the attempt, for verification."
+when_not: "The scope of 'Verify After Attempt' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Show answers only after a committed attempt."
+  condition: "always"
+  expected: "Observable result after completing 'Show answers only after a committed attempt'"
+}
+steps {
+  instruction: "Verification without an attempt teaches recognition, not recall."
+  condition: "always"
+  expected: "Observable result after completing 'Verification without an attempt teaches recognition, not recall'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a first exposure may show the worked answer immediately (the worked-example effect for novices)."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a first exposure may show the worked answer immediately (the worked-example effect for novices)'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "First only the question is displayed."
+pitfalls: "Then the answer is displayed too, for verification."
+pitfalls: "The attempt precedes the correction."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that feedback displays the answer only after the attempt, for verification."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ls-six-strategies-posters"
+sources: "wikipedia-spaced-repetition"
+sources: "wikipedia-testing-effect"

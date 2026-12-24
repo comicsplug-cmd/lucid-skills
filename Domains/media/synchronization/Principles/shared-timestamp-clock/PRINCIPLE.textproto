@@ -3,6 +3,21 @@ name: "Shared Timestamp Clock"
 law: "Audio and video synchronize by timestamps on a shared media clock, not by arrival."
 why: "Frames carry timestamps in microseconds and durations. Alignment against one clock is arithmetic, alignment by arrival is hope."
 how: "Convert every stream's timestamps to one clock before mixing. Keep offsets with the media."
-deliberate_break: "Arrival order may serve as a tie-breaker for frames with identical timestamps. Using arrival as the clock is the defect."
-standards: "gstreamer-elements"
-standards: "mdn-videoframe"
+scope: "Situations in Synchronization that involve shared timestamp clock."
+break_allowed: true
+deliberate_break {
+  condition: "Arrival order may serve as a tie-breaker for frames with identical timestamps. Using arrival as the clock is the defect."
+  justification: "In the stated situation the trade-off for 'Shared Timestamp Clock' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "gstreamer-elements"
+  relevance: "Source supports principle 'Shared Timestamp Clock' (shared-timestamp-clock) of Synchronization: Audio and video synchronize by timestamps on a shared media clock, not by arrival."
+}
+evidence {
+  source_id: "mdn-videoframe"
+  relevance: "Source supports principle 'Shared Timestamp Clock' (shared-timestamp-clock) of Synchronization: Audio and video synchronize by timestamps on a shared media clock, not by arrival."
+}
+related_guides: "pipelines-bins-make-elements"
+related_guides: "pipelines-building-block-element"
+related_guides: "pipelines-group-elements-into-bins"

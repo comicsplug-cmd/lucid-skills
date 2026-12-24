@@ -1,0 +1,69 @@
+id: "theming-remap-tokens"
+principle_id: "contrast-transfer"
+title: "Theme by remapping tokens and re-verifying contrast."
+when: "A dark theme is requested. Light-theme contrast fails after inversion. The user's choice disappears on reload."
+when_not: "The scope of 'Contrast Transfer' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Remap the same semantic tokens per theme instead of writing a second stylesheet."
+  condition: "always"
+  expected: "Observable result after completing 'Remap the same semantic tokens per theme instead of writing a second stylesheet'"
+}
+steps {
+  instruction: "Re-measure every contrast pair inside each theme."
+  condition: "always"
+  expected: "Observable result after completing 'Re-measure every contrast pair inside each theme'"
+}
+steps {
+  instruction: "Carry dark-theme elevation with lightness steps, not stronger shadows."
+  condition: "always"
+  expected: "Observable result after completing 'Carry dark-theme elevation with lightness steps, not stronger shadows'"
+}
+steps {
+  instruction: "Persist the user's choice and respect the system preference as the default."
+  condition: "always"
+  expected: "Observable result after completing 'Persist the user's choice and respect the system preference as the default'"
+}
+steps {
+  instruction: "Theme elevation, images and focus rings alongside colour."
+  condition: "always"
+  expected: "Observable result after completing 'Theme elevation, images and focus rings alongside colour'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Contrast Transfer code artifact 1"
+  language: "html"
+  body: "<style>\n  :root {\n    --surface: #ffffff; --surface-raised: #f4f4f4; --text: #161616; --accent: #0f62fe;\n  }\n  [data-theme='dark'] {\n    --surface: #161616; --surface-raised: #262626;  /* raised means lighter here */\n    --text: #f4f4f4; --accent: #78a9ff;             /* contrast re-measured, not inverted */\n  }\n  body { background: var(--surface); color: var(--text); }\n  .card { background: var(--surface-raised); }\n  a { color: var(--accent); }\n  :focus-visible { outline: 3px solid var(--accent); }\n  @media (prefers-color-scheme: dark) {\n    :root:not([data-theme]) { --surface: #161616; --surface-raised: #262626;\n                              --text: #f4f4f4; --accent: #78a9ff; }\n  }\n</style>\n<script>\n  const saved = localStorage.getItem('theme');\n  if (saved) document.documentElement.dataset.theme = saved;   // the choice survives reloads\n  function chooseTheme(theme) {\n    document.documentElement.dataset.theme = theme;\n    localStorage.setItem('theme', theme);\n  }\n</script>"
+}
+pitfalls: "Second stylesheet per theme → two systems to keep in sync forever."
+pitfalls: "Inverted colours assumed equivalent → contrast that passed in light mode fails in dark."
+pitfalls: "Stronger shadows for dark elevation → depth that still reads as lightness anyway."
+pitfalls: "Choice kept in memory → the promise is broken on every visit."
+pitfalls: "Only colours themed → shadows, images and focus rings betray the theme."
+verify {
+  method: "observation"
+  pass_condition: "Both themes remap one semantic token set."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every contrast pair is re-verified inside each theme."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Dark elevation is carried by lighter surfaces."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The theme choice persists and defaults to the system preference."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Elevation, images and focus states are themed too."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "carbon-themes"
+sources: "mdn-custom-props"
+sources: "nng-dark-mode"

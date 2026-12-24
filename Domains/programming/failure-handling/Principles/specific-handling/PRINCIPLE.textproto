@@ -3,6 +3,21 @@ name: "Specific Handling"
 law: "Handled exceptions name the exact failure they absorb."
 why: "A handler wide enough for every exception absorbs failures nobody intended to handle, and they vanish without a trace."
 how: "Catch the specific exception. Let unexpected failures propagate."
-deliberate_break: "A cleanup boundary may catch broad errors only to release resources and re-raise. Silently absorbing every error is the defect."
-standards: "python-exceptions"
-practitioner_notes: "rust-result"
+scope: "Situations in Failure Handling that involve specific handling."
+break_allowed: true
+deliberate_break {
+  condition: "A cleanup boundary may catch broad errors only to release resources and re-raise. Silently absorbing every error is the defect."
+  justification: "In the stated situation the trade-off for 'Specific Handling' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "python-exceptions"
+  relevance: "Source supports principle 'Specific Handling' (specific-handling) of Failure Handling: Handled exceptions name the exact failure they absorb."
+}
+evidence {
+  source_id: "rust-result"
+  relevance: "Source supports principle 'Specific Handling' (specific-handling) of Failure Handling: Handled exceptions name the exact failure they absorb."
+}
+related_guides: "failure-handling-cleanup-guaranteed"
+related_guides: "failure-handling-handle-specific-failures-and-clean-up"
+related_guides: "failure-handling-nothing-swallowed"

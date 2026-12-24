@@ -1,0 +1,35 @@
+id: "types-and-data-modeling-exhaustive-handling"
+principle_id: "exhaustive-handling"
+title: "Let exhaustiveness checking reject a switch with a missing case."
+when: "When working on types and data modeling and the rule 'Exhaustive Handling' applies. Switching over a closed type names every case."
+when_not: "The scope of 'Exhaustive Handling' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Let exhaustiveness checking reject a switch with a missing case."
+  condition: "always"
+  expected: "Observable result after completing 'Let exhaustiveness checking reject a switch with a missing case'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a wildcard may handle a genuinely open type."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a wildcard may handle a genuinely open type'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An unhandled case does not fail loudly."
+pitfalls: "It falls through silently while the type claimed completeness."
+pitfalls: "Falling through a closed case silently is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that switching over a closed type names every case."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: falling through a closed case silently does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "rust-enums"
+sources: "typescript-narrowing"

@@ -1,0 +1,39 @@
+id: "edition-dry-run-before-ink"
+principle_id: "dry-run"
+title: "Run the process with no ink first"
+when: "The press jams during the edition run."
+when_not: "The scope of 'Dry Run' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Run with no ink"
+  condition: "always"
+  expected: "Observable result after completing 'Run with no ink'"
+}
+steps {
+  instruction: "Check the motion and the marks"
+  condition: "always"
+  expected: "Observable result after completing 'Check the motion and the marks'"
+}
+steps {
+  instruction: "Fix the fault"
+  condition: "always"
+  expected: "Observable result after completing 'Fix the fault'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Dry Run code artifact 1"
+  language: "rust"
+  body: "pub fn dry_pass(ok: bool) -> bool { ok }"
+}
+pitfalls: "The press jams in the edition"
+pitfalls: "The plate slips in the press"
+verify {
+  method: "observation"
+  pass_condition: "A dry run passes"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The fault is fixed before ink"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-printmaking"

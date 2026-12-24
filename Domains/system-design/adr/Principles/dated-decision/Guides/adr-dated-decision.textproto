@@ -1,0 +1,35 @@
+id: "adr-dated-decision"
+principle_id: "dated-decision"
+title: "Put the date on every decision record and review old ones in that light."
+when: "When working on adr and the rule 'Dated Decision' applies. A decision is dated so its era is visible."
+when_not: "The scope of 'Dated Decision' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put the date on every decision record and review old ones in that light."
+  condition: "always"
+  expected: "Observable result after completing 'Put the date on every decision record and review old ones in that light'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a decision made this week may carry only a year."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a decision made this week may carry only a year'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A choice that was right under last year's traffic or team size may be wrong now."
+pitfalls: "Only the date tells the reader which era it belongs to."
+pitfalls: "An undated decision whose era is unknowable is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a decision is dated so its era is visible."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: an undated decision whose era is unknowable does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "adr-home"
+sources: "nygard-adrs"

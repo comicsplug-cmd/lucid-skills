@@ -1,0 +1,39 @@
+id: "model-carry-the-units"
+principle_id: "units-check"
+title: "Carry the units through each step"
+when: "A speed is given in metres instead of metres per second."
+when_not: "The scope of 'Units Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the unit beside each value"
+  condition: "always"
+  expected: "Observable result after completing 'Write the unit beside each value'"
+}
+steps {
+  instruction: "Cancel the units"
+  condition: "always"
+  expected: "Observable result after completing 'Cancel the units'"
+}
+steps {
+  instruction: "Check the result unit"
+  condition: "always"
+  expected: "Observable result after completing 'Check the result unit'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Units Check code artifact 1"
+  language: "rust"
+  body: "pub fn speed(m: f32, s: f32) -> f32 { m / s }"
+}
+pitfalls: "The distance has the unit of time"
+pitfalls: "The answer is off by a factor of ten"
+verify {
+  method: "observation"
+  pass_condition: "Each step keeps the units"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The result unit matches the question"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-physics"

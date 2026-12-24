@@ -1,0 +1,35 @@
+id: "performance-tail"
+principle_id: "tail"
+title: "Split field data by device class and connection before concluding the page is fast."
+when: "When working on performance and the rule 'Tail' applies. An aggregate can be healthy while a device in the tail is not."
+when_not: "The scope of 'Tail' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Split field data by device class and connection before concluding the page is fast."
+  condition: "always"
+  expected: "Observable result after completing 'Split field data by device class and connection before concluding the page is fast'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: the aggregate may remain the release gate."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: the aggregate may remain the release gate'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A good p75 averages over devices and connections, so the slow device generating the complaint hides inside the remaining quarter."
+pitfalls: "Concluding every user is fast from the p75 alone is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an aggregate can be healthy while a device in the tail is not."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: concluding every user is fast from the p75 alone does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "webdev-budgets"
+sources: "webdev-field"
+sources: "webdev-vitals"

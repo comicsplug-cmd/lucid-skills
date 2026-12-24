@@ -1,0 +1,46 @@
+id: "test-review-assertions-guard-tests"
+principle_id: "guard-tests"
+title: "Assert on outcomes. Guard risky code. Avoid snapshot cost."
+when: "Tests assert on implementation structure. Risky code has no guard tests. Snapshot tests break on innocent changes."
+when_not: "The scope of 'Guard Tests' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Assert on observable outcomes that survive a refactor."
+  condition: "always"
+  expected: "Observable result after completing 'Assert on observable outcomes that survive a refactor'"
+}
+steps {
+  instruction: "Write guard tests for risky code."
+  condition: "always"
+  expected: "Observable result after completing 'Write guard tests for risky code'"
+}
+steps {
+  instruction: "Prefer explicit assertions over snapshots where possible."
+  condition: "always"
+  expected: "Observable result after completing 'Prefer explicit assertions over snapshots where possible'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Guard Tests code artifact 1"
+  language: "python"
+  body: "result = {'status': 'ok'}\nassert result['status'] == 'ok', 'outcome mismatch'"
+}
+pitfalls: "Assertions on steps couple the test to a structure that will change."
+pitfalls: "Risky code without guard tests can regress silently."
+pitfalls: "Snapshot tests couple to output structure. They break on innocent changes."
+verify {
+  method: "observation"
+  pass_condition: "Test assertions survive refactors."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Risky code has guard tests."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Snapshot tests are minimised."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-testpyramid"
+sources: "google-review"

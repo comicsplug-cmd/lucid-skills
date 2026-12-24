@@ -1,0 +1,39 @@
+id: "submission-follow-the-guidelines"
+principle_id: "read-guidelines"
+title: "Follow the submission guidelines of each market"
+when: "A manuscript goes out in the wrong genre with no query letter."
+when_not: "The scope of 'Read Guidelines' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the guidelines"
+  condition: "always"
+  expected: "Observable result after completing 'Find the guidelines'"
+}
+steps {
+  instruction: "Check each rule"
+  condition: "always"
+  expected: "Observable result after completing 'Check each rule'"
+}
+steps {
+  instruction: "Format to them"
+  condition: "always"
+  expected: "Observable result after completing 'Format to them'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Read Guidelines code artifact 1"
+  language: "rust"
+  body: "pub fn follows(rule: &str, value: &str) -> bool { !rule.is_empty() && !value.is_empty() }"
+}
+pitfalls: "The submission has no word count"
+pitfalls: "The agent rejects the file on format"
+verify {
+  method: "observation"
+  pass_condition: "Each rule is checked"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The format matches the guidelines"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-publishing"

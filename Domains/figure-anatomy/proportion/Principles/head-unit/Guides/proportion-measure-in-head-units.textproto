@@ -1,0 +1,39 @@
+id: "proportion-measure-in-head-units"
+principle_id: "head-unit"
+title: "Measure the figure in head units"
+when: "The legs grow long as the drawing continues."
+when_not: "The scope of 'Head Unit' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the head height"
+  condition: "always"
+  expected: "Observable result after completing 'Measure the head height'"
+}
+steps {
+  instruction: "Mark the head units"
+  condition: "always"
+  expected: "Observable result after completing 'Mark the head units'"
+}
+steps {
+  instruction: "Place the landmarks on the units"
+  condition: "always"
+  expected: "Observable result after completing 'Place the landmarks on the units'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Head Unit code artifact 1"
+  language: "rust"
+  body: "pub fn units(head_px: f32, total_px: f32) -> f32 { total_px / head_px }"
+}
+pitfalls: "The legs are two heads too long"
+pitfalls: "The shoulder line drifts"
+verify {
+  method: "observation"
+  pass_condition: "The figure has a marked canon"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each landmark sits on a unit"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-figure-anatomy"

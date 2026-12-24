@@ -3,8 +3,29 @@ name: "Lightness"
 law: "Lightness contrast carries legibility regardless of hue."
 why: "Hue and saturation have little effect on reading performance. The light-dark contrast between text and background must hold for every reader."
 how: "Build the lightness hierarchy first and check it in greyscale before fixing hues."
-deliberate_break: "Adjacent hues with deliberately equal lightness may blend for decoration. Expecting hue alone to keep text legible is the defect."
-standards: "mdn-oklch"
-standards: "wcag-contrast-minimum"
-practitioner_notes: "webaim-colorblind"
-practitioner_notes: "wikipedia-color-theory"
+scope: "Situations in Colour Theory that involve lightness."
+break_allowed: true
+deliberate_break {
+  condition: "Adjacent hues with deliberately equal lightness may blend for decoration. Expecting hue alone to keep text legible is the defect."
+  justification: "In the stated situation the trade-off for 'Lightness' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-oklch"
+  relevance: "Source supports principle 'Lightness' (lightness) of Colour Theory: Lightness contrast carries legibility regardless of hue."
+}
+evidence {
+  source_id: "wcag-contrast-minimum"
+  relevance: "Source supports principle 'Lightness' (lightness) of Colour Theory: Lightness contrast carries legibility regardless of hue."
+}
+evidence {
+  source_id: "webaim-colorblind"
+  relevance: "Source supports principle 'Lightness' (lightness) of Colour Theory: Lightness contrast carries legibility regardless of hue."
+}
+evidence {
+  source_id: "wikipedia-color-theory"
+  relevance: "Source supports principle 'Lightness' (lightness) of Colour Theory: Lightness contrast carries legibility regardless of hue."
+}
+related_guides: "colour-accessible-palette"
+related_guides: "colour-elevation"
+related_guides: "colour-naming"

@@ -1,0 +1,39 @@
+id: "space-keep-labels-near-works"
+principle_id: "label-distance"
+title: "Keep each label near its work"
+when: "The label sits two metres from the work."
+when_not: "The scope of 'Label Distance' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Place the label near the work"
+  condition: "always"
+  expected: "Observable result after completing 'Place the label near the work'"
+}
+steps {
+  instruction: "Set reading height"
+  condition: "always"
+  expected: "Observable result after completing 'Set reading height'"
+}
+steps {
+  instruction: "Check the pair"
+  condition: "always"
+  expected: "Observable result after completing 'Check the pair'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Label Distance code artifact 1"
+  language: "rust"
+  body: "pub fn label_ok(distance_m: f32) -> bool { distance_m <= 0.5 }"
+}
+pitfalls: "The label points to the next work"
+pitfalls: "The visitor must guess the pair"
+verify {
+  method: "observation"
+  pass_condition: "Each label sits near its work"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each label is at reading height"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-curation"

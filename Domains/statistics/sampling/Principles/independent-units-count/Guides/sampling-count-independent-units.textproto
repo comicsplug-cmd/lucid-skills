@@ -1,0 +1,62 @@
+id: "sampling-count-independent-units"
+principle_id: "independent-units-count"
+title: "Count independent units, not rows, as your sample size."
+when: "Stating the sample size of a study with repeated measurements. The same subject, batch or cluster is measured many times. A p-value came out significant from a small number of independent units."
+when_not: "The scope of 'Independent Units Count' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the independent unit. Patient, batch, cluster. And the level it was assigned at."
+  condition: "always"
+  expected: "Observable result after completing 'Name the independent unit. Patient, batch, cluster. And the level it was assigned at'"
+}
+steps {
+  instruction: "Count that unit for sample size. Repeated measures of one unit are one sample."
+  condition: "always"
+  expected: "Observable result after completing 'Count that unit for sample size. Repeated measures of one unit are one sample'"
+}
+steps {
+  instruction: "If subsamples are used, model the within-unit correlation (mixed model, GEE) or average them first."
+  condition: "always"
+  expected: "Observable result after completing 'If subsamples are used, model the within-unit correlation (mixed model, GEE) or average them first'"
+}
+steps {
+  instruction: "Judge estimates by the sampling distribution of the statistic, with its standard error attached."
+  condition: "always"
+  expected: "Observable result after completing 'Judge estimates by the sampling distribution of the statistic, with its standard error attached'"
+}
+steps {
+  instruction: "Declare the unit before analysis. Changing it after seeing significance is pseudoreplication."
+  condition: "always"
+  expected: "Observable result after completing 'Declare the unit before analysis. Changing it after seeing significance is pseudoreplication'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Independent Units Count code artifact 1"
+  language: "python"
+  body: "import random\nimport statistics as st\n\nrandom.seed(11)\nrows = []\nfor well in range(12):                      # 6 treated + 6 control wells\n    arm = \"treated\" if well < 6 else \"control\"\n    well_effect = random.gauss(10.0 if arm == \"treated\" else 10.8, 0.6)\n    for rep in range(4):                    # 4 technical replicates of the same well\n        rows.append({\"well\": well, \"arm\": arm, \"rep\": rep,\n                     \"value\": well_effect + random.gauss(0, 0.2)})\n\ndef sem(values):\n    return st.stdev(values) / len(values) ** 0.5\n\nunit = {}\nfor r in rows:\n    unit.setdefault((r[\"well\"], r[\"arm\"]), []).append(r[\"value\"])\nunit_means = [{\"arm\": arm, \"value\": st.mean(vals)} for (_, arm), vals in unit.items()]\n\nprint(\"rows:\", len(rows), \"| independent units:\", len(unit))\nprint(\"naive SE:\", round(sem([r[\"value\"] for r in rows if r[\"arm\"] == \"treated\"]), 3),\n      \"| unit-level SE:\", round(sem([u[\"value\"] for u in unit_means if u[\"arm\"] == \"treated\"]), 3))  # about 2x larger"
+}
+pitfalls: "Treating technical replicates as independent subjects → the p-value is computed on a sample that does not exist."
+pitfalls: "Reporting n = 48 wells when only 12 were independently treated → the real sample is 12."
+pitfalls: "Switching the unit after seeing significance → that is pseudoreplication."
+pitfalls: "Averaging subsamples without saying so → the model should state the unit it counts."
+verify {
+  method: "observation"
+  pass_condition: "The independent unit is named and its count matches the stated sample size."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Replicates are averaged or modelled with their correlation. Rows ≠ n in the report."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The standard error comes from the sampling distribution of the independent-unit statistic."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The unit was declared before the analysis ran (plan, protocol or commit)."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-sampling-distributions"
+sources: "sdw-pseudoreplication"

@@ -21,16 +21,19 @@ We build and push in strict dependency order defined in `SYSTEM.md` section 9:
 |---|---|---|
 | L0 | Spec reconciliation, locked domain/theme model, canonical URLs | Done |
 | L1 | `lucid.proto` v6 + pure-Rust codegen, generated model/wire/textproto, SHA-256 | Done |
-| L2 | Canonical store loader, L1/L2 gates, per-domain `skill.pb` compiler, v5→v6 migration | In progress |
-| L3 | Binary-only runtime CLI, L3/L4 gates, domain-first installer, real updater | Pending |
+| L2 | Canonical store loader, L1/L2 gates, per-domain `skill.pb` compiler, v5→v6 migration | Done |
+| L3 | Binary-only runtime CLI, L3/L4 gates, domain-first installer, real updater | Pending (next) |
 | L4 | Standalone foundation domains (`natural-language`, `design`, `system-design`, `programming`) | Pending |
 | L5 | Archetype pilots (`system-design`, `ai-engineering`, non-code pilot) | Pending |
 | L6 | Remaining domain waves and per-domain binary release packs | Pending |
 
-Note: until L2 and L3 merge, the legacy v5 CLI commands and old installer script
-install the old layout. Do not run `install.sh` on intermediate rollout commits;
-use the development build and test commands below. The installers and CLI switch
-to self-contained per-domain packs in L3.
+Note: `Domains/` is now the flat v6 canonical store (59 domains: 35 `active`, 24
+`draft`; `Domains/draft/` is retired). `lucid gate` (L1+L2 + codegen sync),
+`lucid compile` (`<out>/<domain>.skill.pb`), and `lucid migrate` operate on v6.
+Pre-L3 runtime commands (`route`/`find`/`brief`, `show`, `list`, `index`,
+`install`, `update`) project the v6 store into the legacy model (active domains
+only by default) and switch to binary-only pack reading and self-contained
+`SKILL.md` + `skill.pb` delivery in L3. Do not run `install.sh` until L3 merges.
 
 ## Development checks (CI-equivalent)
 

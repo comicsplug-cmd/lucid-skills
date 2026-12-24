@@ -3,5 +3,16 @@ name: "Threshold"
 law: "A threshold is what turns a chart into a test."
 why: "Without a pass condition the run is a conversation, and the number can be read whichever way the reader wants."
 how: "Put thresholds in the script and name the bottleneck behind them."
-deliberate_break: "A chart without a pass condition may be read any way. Reporting without thresholds is the defect."
-standards: "k6"
+scope: "Situations in Performance Testing that involve threshold."
+break_allowed: true
+deliberate_break {
+  condition: "A chart without a pass condition may be read any way. Reporting without thresholds is the defect."
+  justification: "In the stated situation the trade-off for 'Threshold' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "k6"
+  relevance: "Source supports principle 'Threshold' (threshold) of Performance Testing: A threshold is what turns a chart into a test."
+}
+related_guides: "performance-testing-load-model"
+related_guides: "performance-testing-throughput"

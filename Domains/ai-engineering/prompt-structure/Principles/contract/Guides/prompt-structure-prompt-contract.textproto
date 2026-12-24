@@ -1,0 +1,65 @@
+id: "prompt-structure-prompt-contract"
+principle_id: "contract"
+title: "Delimited contract and examples."
+when: "A prompt is created or changed. A model ignores format or constraints. A prompt mixes instructions, examples, and retrieved data."
+when_not: "The scope of 'Contract' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write checkable success criteria and a small test set before tuning."
+  condition: "always"
+  expected: "Observable result after completing 'Write checkable success criteria and a small test set before tuning'"
+}
+steps {
+  instruction: "State role, task, positive instructions, and output format explicitly."
+  condition: "always"
+  expected: "Observable result after completing 'State role, task, positive instructions, and output format explicitly'"
+}
+steps {
+  instruction: "Wrap documents, examples, and the user question in consistent delimiters."
+  condition: "always"
+  expected: "Observable result after completing 'Wrap documents, examples, and the user question in consistent delimiters'"
+}
+steps {
+  instruction: "Include diverse few-shot input and output examples, including an edge case."
+  condition: "always"
+  expected: "Observable result after completing 'Include diverse few-shot input and output examples, including an edge case'"
+}
+steps {
+  instruction: "Place long documents first and instructions and question after them, with critical rules repeated at the end."
+  condition: "always"
+  expected: "Observable result after completing 'Place long documents first and instructions and question after them, with critical rules repeated at the end'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Contract code artifact 1"
+  language: "python"
+  body: "def build_prompt(documents, question, examples):\n    docs = \"\\n\".join(f\"<document>{d}</document>\" for d in documents)\n    shots = \"\\n\".join(\n        f\"<example><input>{e['input']}</input><output>{e['output']}</output></example>\"\n        for e in examples\n    )\n    return (\n        \"<role>Support analyst</role>\\n\"\n        \"<task>Answer using only the documents and cite the document id.</task>\\n\"\n        f\"<documents>\\n{docs}\\n</documents>\\n\"\n        f\"<examples>\\n{shots}\\n</examples>\\n\"\n        \"<instructions>If evidence is missing, say so. Return JSON with answer and citation.</instructions>\\n\"\n        f\"<question>{question}</question>\"\n    )\n\nprompt = build_prompt(\n    [\"[doc-1] Returns take 30 days.\"],\n    \"How long do returns take?\",\n    [{\"input\": \"Shipping time?\", \"output\": '{\"answer\":\"unknown\",\"citation\":null}'}],\n)\nassert \"<documents>\" in prompt and \"<question>\" in prompt\nprint(\"documents:\", prompt.count(\"<document>\"), \"chars:\", len(prompt))\nprint(\"criteria: cites doc-1 and admits missing evidence\")"
+}
+pitfalls: "Tuning prompts without checkable criteria turns changes into guesswork."
+pitfalls: "Implicit roles and format rules produce variable output."
+pitfalls: "Instructions and retrieved text in one blob blur data and command boundaries."
+pitfalls: "All-easy examples fail to teach edge cases or expected refusal format."
+pitfalls: "Burying critical constraints mid-prompt weakens adherence and cache reuse."
+verify {
+  method: "observation"
+  pass_condition: "Success criteria and tests exist before prompt changes are kept."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Prompt states role, task, constraints, and output format explicitly."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each content type is wrapped in consistent delimiters."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Examples cover edge cases and long documents precede the question."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-prompt-eng-overview"
+sources: "anthropic-prompting-best-practices"
+sources: "lost-in-the-middle"
+sources: "openai-prompt-engineering"

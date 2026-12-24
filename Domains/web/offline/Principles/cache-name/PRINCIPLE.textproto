@@ -3,7 +3,25 @@ name: "Cache Name"
 law: "A cache name tied to the build is what makes deletion possible."
 why: "Without versioning, old chunks accumulate across deploys and eventually consume the quota."
 how: "Version the cache by build and purge every other name in activate."
-deliberate_break: "A single cache for a never-updated demo may keep one name. Unversioned caches accumulating across deploys are the defect."
-standards: "mdn-cachestorage-delete"
-standards: "mdn-skipwaiting"
-practitioner_notes: "webdev-offline-cookbook"
+scope: "Situations in Offline that involve cache name."
+break_allowed: true
+deliberate_break {
+  condition: "A single cache for a never-updated demo may keep one name. Unversioned caches accumulating across deploys are the defect."
+  justification: "In the stated situation the trade-off for 'Cache Name' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-cachestorage-delete"
+  relevance: "Source supports principle 'Cache Name' (cache-name) of Offline: A cache name tied to the build is what makes deletion possible."
+}
+evidence {
+  source_id: "mdn-skipwaiting"
+  relevance: "Source supports principle 'Cache Name' (cache-name) of Offline: A cache name tied to the build is what makes deletion possible."
+}
+evidence {
+  source_id: "webdev-offline-cookbook"
+  relevance: "Source supports principle 'Cache Name' (cache-name) of Offline: A cache name tied to the build is what makes deletion possible."
+}
+related_guides: "offline-freshness-contract"
+related_guides: "offline-stale-read"
+related_guides: "offline-worker-update"

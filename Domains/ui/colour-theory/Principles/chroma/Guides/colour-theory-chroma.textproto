@@ -1,0 +1,36 @@
+id: "colour-theory-chroma"
+principle_id: "chroma"
+title: "Spend chroma on elements that must be found first and grey the rest."
+when: "When working on colour theory and the rule 'Chroma' applies. Chroma is emphasis: saturated colour advances while greyed colour recedes."
+when_not: "The scope of 'Chroma' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Spend chroma on elements that must be found first and grey the rest."
+  condition: "always"
+  expected: "Observable result after completing 'Spend chroma on elements that must be found first and grey the rest'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a fully muted, quiet palette may be the design intent."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a fully muted, quiet palette may be the design intent'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Raising chroma makes an element louder against the neutral ground and lowering pushes it back."
+pitfalls: "A fully saturated palette has no emphasis left to spend."
+pitfalls: "Saturating everything so nothing advances is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that chroma is emphasis: saturated colour advances while greyed colour recedes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: saturating everything so nothing advances does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-oklch"
+sources: "webaim-colorblind"
+sources: "wikipedia-color-theory"

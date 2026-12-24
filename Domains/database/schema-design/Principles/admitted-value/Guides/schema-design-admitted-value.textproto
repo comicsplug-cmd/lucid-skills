@@ -1,0 +1,35 @@
+id: "schema-design-admitted-value"
+principle_id: "admitted-value"
+title: "Choose types that cannot hold the wrong value."
+when: "When working on schema design and the rule 'Admitted Value' applies. A type that admits the wrong value is a bug deferred."
+when_not: "The scope of 'Admitted Value' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Choose types that cannot hold the wrong value."
+  condition: "always"
+  expected: "Observable result after completing 'Choose types that cannot hold the wrong value'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a free-form comment field may accept anything."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a free-form comment field may accept anything'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Float accepts a price and timestamp accepts a moment with no zone, so the error appears in a report months later."
+pitfalls: "A type that admits values the domain forbids is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a type that admits the wrong value is a bug deferred."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a type that admits values the domain forbids does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-constraints"
+sources: "pg-domains"
+sources: "pg-exclude-constraints"

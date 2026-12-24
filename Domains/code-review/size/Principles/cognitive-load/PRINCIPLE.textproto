@@ -3,6 +3,21 @@ name: "Cognitive Load"
 law: "Review comprehension is bounded by working memory, not line count."
 why: "Working memory is limited. Heavy load makes reviewers skim."
 how: "Split changes until a reviewer can hold them in working memory."
-deliberate_break: "Review comprehension is bounded by working memory, not line count."
-practitioner_notes: "google-small-cls"
-practitioner_notes: "wikipedia-cognitive-load"
+scope: "Situations in Size that involve cognitive load."
+break_allowed: true
+deliberate_break {
+  condition: "Review comprehension is bounded by working memory, not line count."
+  justification: "In the stated situation the trade-off for 'Cognitive Load' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "google-small-cls"
+  relevance: "Source supports principle 'Cognitive Load' (cognitive-load) of Size: Review comprehension is bounded by working memory, not line count."
+}
+evidence {
+  source_id: "wikipedia-cognitive-load"
+  relevance: "Source supports principle 'Cognitive Load' (cognitive-load) of Size: Review comprehension is bounded by working memory, not line count."
+}
+related_guides: "author-attention-budget"
+related_guides: "author-diff-scope"
+related_guides: "author-self-review-first"

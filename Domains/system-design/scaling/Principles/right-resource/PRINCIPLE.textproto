@@ -3,7 +3,25 @@ name: "Right Resource"
 law: "Scaling the wrong resource is expensive and changes nothing."
 why: "A saturated connection pool is unaffected by more application instances."
 how: "Instrument each tier and name the saturated resource before adding capacity."
-deliberate_break: "A system proven CPU-bound may scale compute. Scaling instances against a non-compute limit is the defect."
-practitioner_notes: "aws-queue-backlogs-pool"
-practitioner_notes: "fowler-serverless"
-practitioner_notes: "wikipedia-scalability"
+scope: "Situations in Scaling that involve right resource."
+break_allowed: true
+deliberate_break {
+  condition: "A system proven CPU-bound may scale compute. Scaling instances against a non-compute limit is the defect."
+  justification: "In the stated situation the trade-off for 'Right Resource' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-queue-backlogs-pool"
+  relevance: "Source supports principle 'Right Resource' (right-resource) of Scaling: Scaling the wrong resource is expensive and changes nothing."
+}
+evidence {
+  source_id: "fowler-serverless"
+  relevance: "Source supports principle 'Right Resource' (right-resource) of Scaling: Scaling the wrong resource is expensive and changes nothing."
+}
+evidence {
+  source_id: "wikipedia-scalability"
+  relevance: "Source supports principle 'Right Resource' (right-resource) of Scaling: Scaling the wrong resource is expensive and changes nothing."
+}
+related_guides: "failure-modes-abort-condition"
+related_guides: "failure-modes-distributed-fallacies"
+related_guides: "failure-modes-graceful-degradation"

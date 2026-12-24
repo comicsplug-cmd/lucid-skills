@@ -1,0 +1,41 @@
+id: "timing-timestamp-in-microseconds"
+principle_id: "timestamp-in-microseconds"
+title: "Schedule display by frame timestamps."
+when: "When working on timing and the rule 'Timestamp in Microseconds' applies. A video frame's timestamp is an integer indicating microseconds."
+when_not: "The scope of 'Timestamp in Microseconds' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Schedule display by frame timestamps."
+  condition: "always"
+  expected: "Observable result after completing 'Schedule display by frame timestamps'"
+}
+steps {
+  instruction: "Never by decode or arrival order."
+  condition: "always"
+  expected: "Observable result after completing 'Never by decode or arrival order'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a pipeline working at one constant frame rate may count frames instead of timestamps."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a pipeline working at one constant frame rate may count frames instead of timestamps'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "VideoFrame."
+pitfalls: "Timestamp returns an integer indicating the timestamp of the video in microseconds."
+pitfalls: "Presentation time is data on the frame, not arrival order at the renderer."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a video frame's timestamp is an integer indicating microseconds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-videoframe"
+sources: "mdn-webcodecs"
+sources: "wikipedia-nyquist-shannon"

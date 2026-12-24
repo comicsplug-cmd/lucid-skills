@@ -1,0 +1,40 @@
+id: "latency-reliability-lengthens-latency"
+principle_id: "reliability-lengthens-latency"
+title: "Measure loss first when latency spikes."
+when: "When working on latency and the rule 'Reliability Lengthens Latency' applies. Retransmission and error detection add reliability but lengthen latency."
+when_not: "The scope of 'Reliability Lengthens Latency' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure loss first when latency spikes."
+  condition: "always"
+  expected: "Observable result after completing 'Measure loss first when latency spikes'"
+}
+steps {
+  instruction: "Retransmission is the symptom talking."
+  condition: "always"
+  expected: "Observable result after completing 'Retransmission is the symptom talking'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: on a lossy link carrying real-time media, dropping a retransmit can be deliberate."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: on a lossy link carrying real-time media, dropping a retransmit can be deliberate'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Under loss, reliability mechanisms spend time resending."
+pitfalls: "Latency spikes are often retransmission waiting, not server slowness."
+pitfalls: "Disabling reliability where every byte matters is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that retransmission and error detection add reliability but lengthen latency."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: disabling reliability where every byte matters does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cloudflare-rtt"
+sources: "wikipedia-tcp"

@@ -1,0 +1,33 @@
+id: "information-architecture-design-around-real-content"
+principle_id: "content-first"
+title: "Design the layout around real content."
+when: "A layout uses placeholder text or fake data."
+when_not: "The scope of 'Content First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Collect a real sample."
+  condition: "always"
+  expected: "Observable result after completing 'Collect a real sample'"
+}
+steps {
+  instruction: "Put the sample in the layout."
+  condition: "always"
+  expected: "Observable result after completing 'Put the sample in the layout'"
+}
+steps {
+  instruction: "Test the longest, shortest, and empty values."
+  condition: "always"
+  expected: "Observable result after completing 'Test the longest, shortest, and empty values'"
+}
+pitfalls: "A short fake name hides the overflow case."
+pitfalls: "An empty state has no message."
+verify {
+  method: "observation"
+  pass_condition: "The layout holds real content."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The empty case has a clear message."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-real-content"

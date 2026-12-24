@@ -3,7 +3,25 @@ name: "Cutover Plan"
 law: "A migration moves traffic in stages, with each stage reversible."
 why: "A single big-bang cutover makes every small mistake a full outage, while staged moves let each one be measured and undone."
 how: "Route a small slice first, measure, then expand or roll back before continuing."
-deliberate_break: "A tiny system may switch in one step. A migration with no staged cutover is the defect."
-practitioner_notes: "fowler-parallel-change"
-practitioner_notes: "fowler-strangler-fig"
-practitioner_notes: "fowler-technical-debt"
+scope: "Situations in Evolution that involve cutover plan."
+break_allowed: true
+deliberate_break {
+  condition: "A tiny system may switch in one step. A migration with no staged cutover is the defect."
+  justification: "In the stated situation the trade-off for 'Cutover Plan' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-parallel-change"
+  relevance: "Source supports principle 'Cutover Plan' (cutover-plan) of Evolution: A migration moves traffic in stages, with each stage reversible."
+}
+evidence {
+  source_id: "fowler-strangler-fig"
+  relevance: "Source supports principle 'Cutover Plan' (cutover-plan) of Evolution: A migration moves traffic in stages, with each stage reversible."
+}
+evidence {
+  source_id: "fowler-technical-debt"
+  relevance: "Source supports principle 'Cutover Plan' (cutover-plan) of Evolution: A migration moves traffic in stages, with each stage reversible."
+}
+related_guides: "evolution-independent-rollback"
+related_guides: "evolution-reversibility"
+related_guides: "evolution-stage-every-migration"

@@ -1,0 +1,33 @@
+id: "interaction-mark-the-control"
+principle_id: "visible-signifier"
+title: "Mark each control as a control."
+when: "A clickable element has no visible sign of its function."
+when_not: "The scope of 'Visible Signifier' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List each clickable element."
+  condition: "always"
+  expected: "Observable result after completing 'List each clickable element'"
+}
+steps {
+  instruction: "Add a sign that shows the element is clickable."
+  condition: "always"
+  expected: "Observable result after completing 'Add a sign that shows the element is clickable'"
+}
+steps {
+  instruction: "Test the sign without colour."
+  condition: "always"
+  expected: "Observable result after completing 'Test the sign without colour'"
+}
+pitfalls: "Flat design removes the border from a button."
+pitfalls: "A link uses the same colour and weight as body text."
+verify {
+  method: "observation"
+  pass_condition: "Each clickable element has a visible sign."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The sign stays visible without colour."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-flat-design"

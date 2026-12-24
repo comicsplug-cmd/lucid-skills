@@ -1,0 +1,33 @@
+id: "measurement-gate-collection"
+principle_id: "consent-gate"
+title: "Gate each event on consent."
+when: "An analytics tag fires before the consent choice."
+when_not: "The scope of 'Consent Gate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Check the consent state before the event fires."
+  condition: "always"
+  expected: "Observable result after completing 'Check the consent state before the event fires'"
+}
+steps {
+  instruction: "Store the consent version with the event."
+  condition: "always"
+  expected: "Observable result after completing 'Store the consent version with the event'"
+}
+steps {
+  instruction: "Block the event when consent is absent."
+  condition: "always"
+  expected: "Observable result after completing 'Block the event when consent is absent'"
+}
+pitfalls: "The tag fires before the user chooses."
+pitfalls: "The consent record has no version."
+verify {
+  method: "observation"
+  pass_condition: "Each event has a consent record."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No event fires without consent."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "web-analytics-ab"

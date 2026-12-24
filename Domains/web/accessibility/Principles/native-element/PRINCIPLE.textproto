@@ -3,7 +3,25 @@ name: "Native Element"
 law: "A native element arrives with its behaviour already implemented."
 why: "A button carries role, keyboard operation and focus for free. A clickable div carries none of them and must have each rebuilt."
 how: "Choose the element that already means what the content is before reaching for ARIA."
-deliberate_break: "A genuinely novel widget with no native counterpart may be built from generic elements. Replacing a native button or link for styling convenience is the defect."
-standards: "mdn-aria"
-standards: "mdn-button"
-standards: "w3-wai-tools"
+scope: "Situations in Accessibility that involve native element."
+break_allowed: true
+deliberate_break {
+  condition: "A genuinely novel widget with no native counterpart may be built from generic elements. Replacing a native button or link for styling convenience is the defect."
+  justification: "In the stated situation the trade-off for 'Native Element' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-aria"
+  relevance: "Source supports principle 'Native Element' (native-element) of Accessibility: A native element arrives with its behaviour already implemented."
+}
+evidence {
+  source_id: "mdn-button"
+  relevance: "Source supports principle 'Native Element' (native-element) of Accessibility: A native element arrives with its behaviour already implemented."
+}
+evidence {
+  source_id: "w3-wai-tools"
+  relevance: "Source supports principle 'Native Element' (native-element) of Accessibility: A native element arrives with its behaviour already implemented."
+}
+related_guides: "accessibility-aria"
+related_guides: "accessibility-scanner"
+related_guides: "accessibility-standard"

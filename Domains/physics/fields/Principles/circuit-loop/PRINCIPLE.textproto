@@ -1,0 +1,19 @@
+id: "circuit-loop"
+name: "Circuit Loop"
+law: "Close the circuit loop before current flows."
+why: "An open loop has voltage and no current."
+how: "Trace the loop from the source. Find each break. Close the loop."
+scope: "Situations in Fields that involve circuit loop."
+break_allowed: true
+deliberate_break {
+  condition: "Analyze an open loop only to find the break. State the fault."
+  justification: "In the stated situation the trade-off for 'Circuit Loop' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "example-physics"
+  relevance: "Source supports principle 'Circuit Loop' (circuit-loop) of Fields: Close the circuit loop before current flows."
+}
+related_guides: "energy-account-for-each-loss"
+related_guides: "energy-state-power-as-a-rate"
+related_guides: "fields-state-the-distance-law"

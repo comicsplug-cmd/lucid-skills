@@ -1,0 +1,36 @@
+id: "client-ai-availability-contract"
+principle_id: "availability-contract"
+title: "Expose downloading, ready, and unavailable states in the UI and show progress and."
+when: "When working on client ai and the rule 'Availability Contract' applies. Users are told when a local model is downloading, ready, or unavailable."
+when_not: "The scope of 'Availability Contract' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Expose downloading, ready, and unavailable states in the UI and show progress and recovery actions."
+  condition: "always"
+  expected: "Observable result after completing 'Expose downloading, ready, and unavailable states in the UI and show progress and recovery actions'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: download may stall silently."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: download may stall silently'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Silent downloads look like frozen features."
+pitfalls: "A clear state contract lets the interface set expectations and offer alternatives."
+pitfalls: "Not telling users when a model is downloading or ready is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that users are told when a local model is downloading, ready, or unavailable."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: not telling users when a model is downloading or ready does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "chrome-built-in-ai"
+sources: "ollama"
+sources: "web-llm"

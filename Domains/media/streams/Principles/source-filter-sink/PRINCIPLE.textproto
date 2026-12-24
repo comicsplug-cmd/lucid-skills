@@ -3,6 +3,21 @@ name: "Source Filter Sink"
 law: "A pipeline links a source element, filter-like elements, and a sink element. Data flows through."
 why: "This is the basic concept of media handling in GStreamer: sources generate, filters transform, sinks consume, in one declared flow."
 how: "Draw every pipeline as source, filters, sink. A step that fits none of the three is misplaced."
-deliberate_break: "A loopback or test source may replace a real source in tests. A pipeline step that fits none of source, filter or sink is misplaced."
-standards: "ffmpeg-documentation"
-standards: "gstreamer-elements"
+scope: "Situations in Streams that involve source filter sink."
+break_allowed: true
+deliberate_break {
+  condition: "A loopback or test source may replace a real source in tests. A pipeline step that fits none of source, filter or sink is misplaced."
+  justification: "In the stated situation the trade-off for 'Source Filter Sink' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ffmpeg-documentation"
+  relevance: "Source supports principle 'Source Filter Sink' (source-filter-sink) of Streams: A pipeline links a source element, filter-like elements, and a sink element. Data flows through."
+}
+evidence {
+  source_id: "gstreamer-elements"
+  relevance: "Source supports principle 'Source Filter Sink' (source-filter-sink) of Streams: A pipeline links a source element, filter-like elements, and a sink element. Data flows through."
+}
+related_guides: "codecs-chunks-to-frames"
+related_guides: "codecs-transcode-by-default"
+related_guides: "codecs-transcode-or-copy-per-stream"

@@ -1,0 +1,37 @@
+id: "cost-latency-input-cost"
+principle_id: "input-cost"
+title: "Log token counts and cost per request from a price table, and review cost by."
+when: "When working on cost latency and the rule 'Input Cost' applies. Every request is metered in input, cached, and output tokens at current per-token rates."
+when_not: "The scope of 'Input Cost' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Log token counts and cost per request from a price table, and review cost by feature and model."
+  condition: "always"
+  expected: "Observable result after completing 'Log token counts and cost per request from a price table, and review cost by feature and model'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a request may be treated as one unit."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a request may be treated as one unit'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Providers bill per token with separate input, output, cached, and long-context rates."
+pitfalls: "A single blended estimate hides which workload is expensive."
+pitfalls: "Ignoring input, output and cached token rates is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that every request is metered in input, cached, and output tokens at current per-token rates."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: ignoring input, output and cached token rates does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-building-effective-agents"
+sources: "anthropic-pricing"
+sources: "anthropic-prompt-caching"
+sources: "openai-pricing"

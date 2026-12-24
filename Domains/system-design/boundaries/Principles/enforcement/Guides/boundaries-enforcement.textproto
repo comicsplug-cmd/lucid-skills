@@ -1,0 +1,35 @@
+id: "boundaries-enforcement"
+principle_id: "enforcement"
+title: "Enforce the direction with an import lint, architecture test or build rule."
+when: "When working on boundaries and the rule 'Enforcement' applies. A boundary nothing checks erodes on the first deadline."
+when_not: "The scope of 'Enforcement' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Enforce the direction with an import lint, architecture test or build rule."
+  condition: "always"
+  expected: "Observable result after completing 'Enforce the direction with an import lint, architecture test or build rule'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a prototype may leave the boundary unguarded."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a prototype may leave the boundary unguarded'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Without a mechanical rule, an import added under pressure quietly becomes permanent."
+pitfalls: "A boundary with nothing checking it is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a boundary nothing checks erodes on the first deadline."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a boundary with nothing checking it does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-bounded-context"
+sources: "fowler-integration-database"
+sources: "wikipedia-end-to-end"

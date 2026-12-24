@@ -3,6 +3,20 @@ name: "Explicit Graph"
 law: "Dependencies between steps exist as an explicit graph the scheduler can see."
 why: "Hidden dependencies. A step that waits for a file to appear. Run in an order nobody declared and fail in ways nobody can replay."
 how: "Declare upstream steps for every step. A step never waits on a side effect."
-deliberate_break: "A sensor or event trigger may start a pipeline outside the graph when the trigger is declared as an input. Waiting on an undeclared file is the defect."
-standards: "dagster-assets"
-practitioner_notes: "prefect-flows"
+scope: "Situations in Orchestration that involve explicit graph."
+break_allowed: true
+deliberate_break {
+  condition: "A sensor or event trigger may start a pipeline outside the graph when the trigger is declared as an input. Waiting on an undeclared file is the defect."
+  justification: "In the stated situation the trade-off for 'Explicit Graph' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "dagster-assets"
+  relevance: "Source supports principle 'Explicit Graph' (explicit-graph) of Orchestration: Dependencies between steps exist as an explicit graph the scheduler can see."
+}
+evidence {
+  source_id: "prefect-flows"
+  relevance: "Source supports principle 'Explicit Graph' (explicit-graph) of Orchestration: Dependencies between steps exist as an explicit graph the scheduler can see."
+}
+related_guides: "orchestration-declared-schedules"
+related_guides: "orchestration-materialized-assets"

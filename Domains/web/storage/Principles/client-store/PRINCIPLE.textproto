@@ -3,8 +3,29 @@ name: "Client Store"
 law: "IndexedDB is the only client store with indexes and transactions."
 why: "Records, blobs and megabyte-scale data cannot be squeezed into a synchronous string store without serialising on every keystroke."
 how: "Use IndexedDB for structured data and localStorage only for small key-values."
-deliberate_break: "Small key-value preferences may use localStorage. Structured records or blobs forced into synchronous string storage are the defect."
-standards: "mdn-eviction"
-standards: "mdn-indexeddb"
-standards: "mdn-webstorage"
-practitioner_notes: "owasp-html5"
+scope: "Situations in Storage that involve client store."
+break_allowed: true
+deliberate_break {
+  condition: "Small key-value preferences may use localStorage. Structured records or blobs forced into synchronous string storage are the defect."
+  justification: "In the stated situation the trade-off for 'Client Store' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-eviction"
+  relevance: "Source supports principle 'Client Store' (client-store) of Storage: IndexedDB is the only client store with indexes and transactions."
+}
+evidence {
+  source_id: "mdn-indexeddb"
+  relevance: "Source supports principle 'Client Store' (client-store) of Storage: IndexedDB is the only client store with indexes and transactions."
+}
+evidence {
+  source_id: "mdn-webstorage"
+  relevance: "Source supports principle 'Client Store' (client-store) of Storage: IndexedDB is the only client store with indexes and transactions."
+}
+evidence {
+  source_id: "owasp-html5"
+  relevance: "Source supports principle 'Client Store' (client-store) of Storage: IndexedDB is the only client store with indexes and transactions."
+}
+related_guides: "client-security-header-policy"
+related_guides: "client-security-headers-text-sinks"
+related_guides: "client-security-inline-policy"

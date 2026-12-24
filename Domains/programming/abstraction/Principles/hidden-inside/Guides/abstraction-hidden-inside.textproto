@@ -1,0 +1,39 @@
+id: "abstraction-hidden-inside"
+principle_id: "hidden-inside"
+title: "Change the inside freely."
+when: "When working on abstraction and the rule 'Hidden Inside' applies. Callers of an abstraction never depend on its insides."
+when_not: "The scope of 'Hidden Inside' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Change the inside freely."
+  condition: "always"
+  expected: "Observable result after completing 'Change the inside freely'"
+}
+steps {
+  instruction: "Treat any caller knowledge of it as a leak to seal."
+  condition: "always"
+  expected: "Observable result after completing 'Treat any caller knowledge of it as a leak to seal'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a test may reach inside an abstraction to verify its contract."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a test may reach inside an abstraction to verify its contract'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Dependence on insides turns every internal change into a breaking change at every caller."
+pitfalls: "Production callers depending on internals are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that callers of an abstraction never depend on its insides."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: production callers depending on internals does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cs50-abstraction"
+sources: "metz-wrong-abstraction"

@@ -1,0 +1,35 @@
+id: "layout-alignment"
+principle_id: "alignment"
+title: "Choose the axis and align every element to it, allowing deliberate outliers."
+when: "When working on layout and the rule 'Alignment' applies. A shared edge is a visible relationship between elements."
+when_not: "The scope of 'Alignment' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Choose the axis and align every element to it, allowing deliberate outliers."
+  condition: "always"
+  expected: "Observable result after completing 'Choose the axis and align every element to it, allowing deliberate outliers'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: one deliberate outlier may break the axis for emphasis."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: one deliberate outlier may break the axis for emphasis'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Misaligned edges make the eye search for structure that is not there, while one strong axis organises the scan path."
+pitfalls: "Edges misaligned by accident are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a shared edge is a visible relationship between elements."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: edges misaligned by accident does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "smashing-flow"
+sources: "uxlaw-common-region"
+sources: "uxlaw-proximity"

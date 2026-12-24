@@ -3,5 +3,17 @@ name: "Feedback Loop"
 law: "Release to a limited group and use the feedback."
 why: "Feedback that no one collects cannot guide the next version."
 how: "Pick the limited group. Collect feedback on function, use, and value. Record the result."
-deliberate_break: "Release to all users only when the cost of a fault is small. State the rollback."
-practitioner_notes: "mvp-test"
+scope: "Situations in Discovery that involve feedback loop."
+break_allowed: true
+deliberate_break {
+  condition: "Release to all users only when the cost of a fault is small. State the rollback."
+  justification: "In the stated situation the trade-off for 'Feedback Loop' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mvp-test"
+  relevance: "Source supports principle 'Feedback Loop' (feedback-loop) of Discovery: Release to a limited group and use the feedback."
+}
+related_guides: "delivery-iterate-one-change"
+related_guides: "delivery-ship-the-smallest-change"
+related_guides: "prioritisation-measure-the-outcome"

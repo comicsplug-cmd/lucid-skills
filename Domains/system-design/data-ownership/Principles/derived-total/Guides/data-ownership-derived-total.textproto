@@ -1,0 +1,35 @@
+id: "data-ownership-derived-total"
+principle_id: "derived-total"
+title: "Keep aggregate maintenance with the owner of its inputs and let readers consume."
+when: "When working on data ownership and the rule 'Derived Total' applies. A derived total recomputed by two writers converges on two answers."
+when_not: "The scope of 'Derived Total' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Keep aggregate maintenance with the owner of its inputs and let readers consume the result."
+  condition: "always"
+  expected: "Observable result after completing 'Keep aggregate maintenance with the owner of its inputs and let readers consume the result'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a total derived once from the owning write side is fine."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a total derived once from the owning write side is fine'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Neither copy is wrong locally, but the business has no single number."
+pitfalls: "Each reader computing its own is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a derived total recomputed by two writers converges on two answers."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: each reader computing its own does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-cqrs"
+sources: "fowler-event-sourcing"
+sources: "fowler-reporting-database"

@@ -1,0 +1,33 @@
+id: "exploratory-output-note"
+principle_id: "output-note"
+title: "Write down the charter, what was covered, what was skipped, and what was found."
+when: "When working on exploratory and the rule 'Output Note' applies. What was tested and what was not must be recorded."
+when_not: "The scope of 'Output Note' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write down the charter, what was covered, what was skipped, and what was found."
+  condition: "always"
+  expected: "Observable result after completing 'Write down the charter, what was covered, what was skipped, and what was found'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a session's findings may go unrecorded."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a session's findings may go unrecorded'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Without notes, a session's findings cannot be reviewed, reproduced, or acted on."
+pitfalls: "Not writing down what was tested is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that what was tested and what was not must be recorded."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: not writing down what was tested does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-exploratory-testing"

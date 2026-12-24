@@ -1,0 +1,33 @@
+id: "interaction-design-size-the-target"
+principle_id: "reachable-target"
+title: "Make the target easy to hit."
+when: "A control has a small hit area."
+when_not: "The scope of 'Reachable Target' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the target."
+  condition: "always"
+  expected: "Observable result after completing 'Measure the target'"
+}
+steps {
+  instruction: "Increase the target to 24 by 24 pixels or more."
+  condition: "always"
+  expected: "Observable result after completing 'Increase the target to 24 by 24 pixels or more'"
+}
+steps {
+  instruction: "Add space between adjacent targets."
+  condition: "always"
+  expected: "Observable result after completing 'Add space between adjacent targets'"
+}
+pitfalls: "A close icon has a 12 pixel hit area."
+pitfalls: "Two targets touch with no gap."
+verify {
+  method: "observation"
+  pass_condition: "Each target measures at least 24 by 24 pixels."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Adjacent targets have a gap."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wcag-target-size-minimum"

@@ -1,0 +1,38 @@
+id: "control-flow-visible-exits"
+principle_id: "visible-exits"
+title: "Put the exit test at the loop's head."
+when: "When working on control flow and the rule 'Visible Exits' applies. A loop's exit condition can be found without tracing its body."
+when_not: "The scope of 'Visible Exits' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put the exit test at the loop's head."
+  condition: "always"
+  expected: "Observable result after completing 'Put the exit test at the loop's head'"
+}
+steps {
+  instruction: "Reserve interior exits for the exceptional path."
+  condition: "always"
+  expected: "Observable result after completing 'Reserve interior exits for the exceptional path'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an exceptional path may exit from the loop interior."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an exceptional path may exit from the loop interior'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An exit buried mid-body turns every reading of the loop into a search for the way out."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a loop's exit condition can be found without tracing its body."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cs50-conditionals"
+sources: "mdn-conditionals"

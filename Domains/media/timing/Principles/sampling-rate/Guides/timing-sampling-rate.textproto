@@ -1,0 +1,35 @@
+id: "timing-sampling-rate"
+principle_id: "sampling-rate"
+title: "Sample at more than twice the highest frequency present, low-pass filtering."
+when: "When working on timing and the rule 'Sampling Rate' applies. A signal with no frequencies above B hertz is determined by samples spaced less than 1/(2B) seconds apart."
+when_not: "The scope of 'Sampling Rate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Sample at more than twice the highest frequency present, low-pass filtering before sampling, never after."
+  condition: "always"
+  expected: "Observable result after completing 'Sample at more than twice the highest frequency present, low-pass filtering before sampling, never after'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a signal already band-limited below B may skip the anti-alias low-pass."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a signal already band-limited below B may skip the anti-alias low-pass'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Sample slower than twice the highest frequency and excess frequencies fold back as aliases that no later processing can unfold."
+pitfalls: "Sampling below 2B without filtering is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a signal with no frequencies above B hertz is determined by samples spaced less than 1/(2B) seconds apart."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: sampling below 2B without filtering does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-videoframe"
+sources: "mdn-webcodecs"
+sources: "wikipedia-nyquist-shannon"

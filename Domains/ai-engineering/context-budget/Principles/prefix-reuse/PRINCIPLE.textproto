@@ -3,7 +3,25 @@ name: "Prefix Reuse"
 law: "Stable prompt prefixes precede variable input so prompt caching can hit."
 why: "Caching reuses previously processed prefixes for lower cost and latency, but reordering or editing the prefix invalidates the cache."
 how: "Put system prompt, tools, examples, and long documents before the changing user input, and monitor cache reads."
-deliberate_break: "Prompt sections may be reordered each call. Variable content before a stable prefix is the defect."
-standards: "anthropic-prompt-caching"
-practitioner_notes: "anthropic-context-engineering"
-practitioner_notes: "lost-in-the-middle"
+scope: "Situations in Context Budget that involve prefix reuse."
+break_allowed: true
+deliberate_break {
+  condition: "Prompt sections may be reordered each call. Variable content before a stable prefix is the defect."
+  justification: "In the stated situation the trade-off for 'Prefix Reuse' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-context-engineering"
+  relevance: "Source supports principle 'Prefix Reuse' (prefix-reuse) of Context Budget: Stable prompt prefixes precede variable input so prompt caching can hit."
+}
+evidence {
+  source_id: "anthropic-prompt-caching"
+  relevance: "Source supports principle 'Prefix Reuse' (prefix-reuse) of Context Budget: Stable prompt prefixes precede variable input so prompt caching can hit."
+}
+evidence {
+  source_id: "lost-in-the-middle"
+  relevance: "Source supports principle 'Prefix Reuse' (prefix-reuse) of Context Budget: Stable prompt prefixes precede variable input so prompt caching can hit."
+}
+related_guides: "context-budget-context-scope"
+related_guides: "context-budget-lost-in-the-middle"
+related_guides: "context-budget-retrieval-budget"

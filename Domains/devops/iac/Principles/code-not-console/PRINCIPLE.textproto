@@ -3,7 +3,25 @@ name: "Code Not Console"
 law: "Console changes are untracked and unrepeatable."
 why: "Console changes leave no audit trail and cannot be reproduced after a failure."
 how: "Route every infrastructure change through version-controlled code."
-deliberate_break: "Changes made through a console are untracked and unrepeatable."
-practitioner_notes: "fowler-immutable-server"
-practitioner_notes: "lastweekinaws"
-practitioner_notes: "terraform-docs"
+scope: "Situations in Iac that involve code not console."
+break_allowed: true
+deliberate_break {
+  condition: "Changes made through a console are untracked and unrepeatable."
+  justification: "In the stated situation the trade-off for 'Code Not Console' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-immutable-server"
+  relevance: "Source supports principle 'Code Not Console' (code-not-console) of Iac: Console changes are untracked and unrepeatable."
+}
+evidence {
+  source_id: "lastweekinaws"
+  relevance: "Source supports principle 'Code Not Console' (code-not-console) of Iac: Console changes are untracked and unrepeatable."
+}
+evidence {
+  source_id: "terraform-docs"
+  relevance: "Source supports principle 'Code Not Console' (code-not-console) of Iac: Console changes are untracked and unrepeatable."
+}
+related_guides: "cloud-cost-halts"
+related_guides: "cloud-cost-second-largest"
+related_guides: "cloud-cost-tag"

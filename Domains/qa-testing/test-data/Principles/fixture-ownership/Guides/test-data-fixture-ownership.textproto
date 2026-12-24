@@ -1,0 +1,33 @@
+id: "test-data-fixture-ownership"
+principle_id: "fixture-ownership"
+title: "Assign ownership of each fixture and review it on a schedule."
+when: "When working on test data and the rule 'Fixture Ownership' applies. Every fixture has an owner who can change or retire it."
+when_not: "The scope of 'Fixture Ownership' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Assign ownership of each fixture and review it on a schedule."
+  condition: "always"
+  expected: "Observable result after completing 'Assign ownership of each fixture and review it on a schedule'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a fixture may be owned by no one."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a fixture may be owned by no one'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Unowned test data drifts and becomes a source of unexplained failures."
+pitfalls: "Unowned test data drifting is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that every fixture has an owner who can change or retire it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: unowned test data drifting does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fixture-per-test"

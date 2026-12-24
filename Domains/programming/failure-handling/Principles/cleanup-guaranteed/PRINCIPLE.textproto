@@ -3,6 +3,21 @@ name: "Cleanup Guaranteed"
 law: "Cleanup runs on every path out of a unit, failure included."
 why: "Resources released only on the success path leak exactly when the program is already in trouble."
 how: "Release resources in a finally-style construct that runs on success and failure alike."
-deliberate_break: "A process may rely on OS cleanup at exit for one-shot scripts. Leaking handles in a long-running unit is the defect."
-standards: "python-exceptions"
-practitioner_notes: "rust-result"
+scope: "Situations in Failure Handling that involve cleanup guaranteed."
+break_allowed: true
+deliberate_break {
+  condition: "A process may rely on OS cleanup at exit for one-shot scripts. Leaking handles in a long-running unit is the defect."
+  justification: "In the stated situation the trade-off for 'Cleanup Guaranteed' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "python-exceptions"
+  relevance: "Source supports principle 'Cleanup Guaranteed' (cleanup-guaranteed) of Failure Handling: Cleanup runs on every path out of a unit, failure included."
+}
+evidence {
+  source_id: "rust-result"
+  relevance: "Source supports principle 'Cleanup Guaranteed' (cleanup-guaranteed) of Failure Handling: Cleanup runs on every path out of a unit, failure included."
+}
+related_guides: "failure-handling-handle-specific-failures-and-clean-up"
+related_guides: "failure-handling-nothing-swallowed"
+related_guides: "failure-handling-specific-handling"

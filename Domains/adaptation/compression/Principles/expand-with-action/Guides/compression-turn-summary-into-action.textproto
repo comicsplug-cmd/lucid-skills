@@ -1,0 +1,39 @@
+id: "compression-turn-summary-into-action"
+principle_id: "expand-with-action"
+title: "Expand a summary beat into action"
+when: "The film says they fell in love over months in one line."
+when_not: "The scope of 'Expand With Action' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the summary beat"
+  condition: "always"
+  expected: "Observable result after completing 'Find the summary beat'"
+}
+steps {
+  instruction: "Write the action that shows it"
+  condition: "always"
+  expected: "Observable result after completing 'Write the action that shows it'"
+}
+steps {
+  instruction: "Cut the explaining line"
+  condition: "always"
+  expected: "Observable result after completing 'Cut the explaining line'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Expand With Action code artifact 1"
+  language: "rust"
+  body: "pub fn has_action(scene: &str) -> bool { !scene.is_empty() }"
+}
+pitfalls: "The romance happens in a voiceover"
+pitfalls: "The scene has no visible event"
+verify {
+  method: "observation"
+  pass_condition: "The beat becomes a scene"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The explaining line is gone"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-adaptation"

@@ -1,0 +1,35 @@
+id: "status-codes-existence-disclosure"
+principle_id: "existence-disclosure"
+title: "Use absence when the caller is not entitled to know."
+when: "When working on status codes and the rule 'Existence Disclosure' applies. A code that reveals existence is a privacy control."
+when_not: "The scope of 'Existence Disclosure' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Use absence when the caller is not entitled to know."
+  condition: "always"
+  expected: "Observable result after completing 'Use absence when the caller is not entitled to know'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an authorised caller may be told 403 to explain the denial."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an authorised caller may be told 403 to explain the denial'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Returning 403 where 404 would do tells a caller a resource is there."
+pitfalls: "Revealing existence to an unentitled caller is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a code that reveals existence is a privacy control."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: revealing existence to an unentitled caller does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-207"
+sources: "mdn-403"
+sources: "rfc9110"

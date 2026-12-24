@@ -1,0 +1,40 @@
+id: "pipeline-managed-transformation"
+principle_id: "managed-transformation"
+title: "Feed the pipeline vertices and shaders."
+when: "When working on pipeline and the rule 'Managed Transformation' applies. Transforming 3D coordinates to 2D pixels is managed by the graphics pipeline, stage by stage."
+when_not: "The scope of 'Managed Transformation' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Feed the pipeline vertices and shaders."
+  condition: "always"
+  expected: "Observable result after completing 'Feed the pipeline vertices and shaders'"
+}
+steps {
+  instruction: "Never hand-rasterize pixels the pipeline owns."
+  condition: "always"
+  expected: "Observable result after completing 'Never hand-rasterize pixels the pipeline owns'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a post-process or debug overlay that composites pixels in a full-screen pass is still pipeline work."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a post-process or debug overlay that composites pixels in a full-screen pass is still pipeline work'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The process is managed by the pipeline, not by the application drawing pixels itself."
+pitfalls: "The app supplies vertices and shaders, the pipeline does the transforming."
+pitfalls: "Hand-rasterising in application loops is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that transforming 3D coordinates to 2D pixels is managed by the graphics pipeline, stage by stage."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: hand-rasterising in application loops does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-depth-testing"
+sources: "learnopengl-hello-triangle"

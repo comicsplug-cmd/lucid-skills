@@ -1,0 +1,39 @@
+id: "staging-make-the-silhouette-read"
+principle_id: "silhouette-read"
+title: "Make each pose read as a clear silhouette"
+when: "The action is lost in a tangle of limbs."
+when_not: "The scope of 'Silhouette Read' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Fill the pose in black"
+  condition: "always"
+  expected: "Observable result after completing 'Fill the pose in black'"
+}
+steps {
+  instruction: "Check the silhouette"
+  condition: "always"
+  expected: "Observable result after completing 'Check the silhouette'"
+}
+steps {
+  instruction: "Change the pose until it reads"
+  condition: "always"
+  expected: "Observable result after completing 'Change the pose until it reads'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Silhouette Read code artifact 1"
+  language: "rust"
+  body: "pub fn clear(contrast: f32) -> bool { contrast > 0.5 }"
+}
+pitfalls: "The pose is a blob"
+pitfalls: "The action cannot be named from the outline"
+verify {
+  method: "observation"
+  pass_condition: "Each pose reads in silhouette"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The action is clear with no detail"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-animation"

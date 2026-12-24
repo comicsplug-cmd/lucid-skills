@@ -3,6 +3,21 @@ name: "Packaged for Users"
 law: "A release packages software with notes and binaries for people who only want to use it."
 why: "A tag serves builders. A release serves users, and users are the population the license was chosen for."
 how: "Attach release notes and downloadable artifacts. A bare tag serves nobody."
-deliberate_break: "A library published to a package registry is packaged for users through the registry. A bare git tag with no artifacts or notes is the defect."
-standards: "gh-releases"
-practitioner_notes: "best-practices"
+scope: "Situations in Releases that involve packaged for users."
+break_allowed: true
+deliberate_break {
+  condition: "A library published to a package registry is packaged for users through the registry. A bare git tag with no artifacts or notes is the defect."
+  justification: "In the stated situation the trade-off for 'Packaged for Users' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "best-practices"
+  relevance: "Source supports principle 'Packaged for Users' (packaged-for-users) of Releases: A release packages software with notes and binaries for people who only want to use it."
+}
+evidence {
+  source_id: "gh-releases"
+  relevance: "Source supports principle 'Packaged for Users' (packaged-for-users) of Releases: A release packages software with notes and binaries for people who only want to use it."
+}
+related_guides: "releases-cut-a-release-users-can-name"
+related_guides: "releases-notes-for-humans"
+related_guides: "sustainability-automate-the-repetition"

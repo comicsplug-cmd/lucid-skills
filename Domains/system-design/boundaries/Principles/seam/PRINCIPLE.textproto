@@ -3,7 +3,25 @@ name: "Seam"
 law: "A boundary that changes on both sides is a seam with no load."
 why: "Two components that always move together pay a translation layer for independent deployment they never use."
 how: "Split where rates of change differ and keep things that change together in one module."
-deliberate_break: "A seam that carries real, independent change is a boundary. Drawing one over code that always changes together is the defect."
-practitioner_notes: "fowler-bounded-context"
-practitioner_notes: "fowler-integration-database"
-practitioner_notes: "wikipedia-end-to-end"
+scope: "Situations in Boundaries that involve seam."
+break_allowed: true
+deliberate_break {
+  condition: "A seam that carries real, independent change is a boundary. Drawing one over code that always changes together is the defect."
+  justification: "In the stated situation the trade-off for 'Seam' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-bounded-context"
+  relevance: "Source supports principle 'Seam' (seam) of Boundaries: A boundary that changes on both sides is a seam with no load."
+}
+evidence {
+  source_id: "fowler-integration-database"
+  relevance: "Source supports principle 'Seam' (seam) of Boundaries: A boundary that changes on both sides is a seam with no load."
+}
+evidence {
+  source_id: "wikipedia-end-to-end"
+  relevance: "Source supports principle 'Seam' (seam) of Boundaries: A boundary that changes on both sides is a seam with no load."
+}
+related_guides: "boundaries-enforcement"
+related_guides: "boundaries-mirroring-cost"
+related_guides: "boundaries-own-every-flow-end-to-end"

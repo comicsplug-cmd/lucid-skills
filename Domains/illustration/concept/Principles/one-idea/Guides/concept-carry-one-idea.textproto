@@ -1,0 +1,39 @@
+id: "concept-carry-one-idea"
+principle_id: "one-idea"
+title: "Carry one idea in each illustration"
+when: "The image has two subjects that compete."
+when_not: "The scope of 'One Idea' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the one idea"
+  condition: "always"
+  expected: "Observable result after completing 'Write the one idea'"
+}
+steps {
+  instruction: "Draw a thumbnail"
+  condition: "always"
+  expected: "Observable result after completing 'Draw a thumbnail'"
+}
+steps {
+  instruction: "Cut the second idea"
+  condition: "always"
+  expected: "Observable result after completing 'Cut the second idea'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "One Idea code artifact 1"
+  language: "rust"
+  body: "pub fn one_idea(ideas: &[&str]) -> bool { ideas.len() == 1 }"
+}
+pitfalls: "Two symbols fight for attention"
+pitfalls: "The reader cannot name the idea"
+verify {
+  method: "observation"
+  pass_condition: "The image has one idea"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The idea fits one sentence"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-illustration"

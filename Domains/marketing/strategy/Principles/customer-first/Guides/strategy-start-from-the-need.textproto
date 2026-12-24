@@ -1,0 +1,33 @@
+id: "strategy-start-from-the-need"
+principle_id: "customer-first"
+title: "Start from the customer need."
+when: "A campaign lists features with no customer need."
+when_not: "The scope of 'Customer First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the customer need."
+  condition: "always"
+  expected: "Observable result after completing 'Name the customer need'"
+}
+steps {
+  instruction: "Write the result for that need."
+  condition: "always"
+  expected: "Observable result after completing 'Write the result for that need'"
+}
+steps {
+  instruction: "Put the need before the feature."
+  condition: "always"
+  expected: "Observable result after completing 'Put the need before the feature'"
+}
+pitfalls: "The page lists features only."
+pitfalls: "The customer cannot see the value."
+verify {
+  method: "observation"
+  pass_condition: "Each message names a customer need."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The feature follows the need."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mkt-customer"

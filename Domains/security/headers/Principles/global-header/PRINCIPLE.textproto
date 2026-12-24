@@ -3,7 +3,25 @@ name: "Global Header"
 law: "A security header protects only the responses that carry it."
 why: "The login page may have CSP while the settings page has none, and the attacker simply chooses the weaker page."
 how: "Emit the security headers on every response, including errors and APIs."
-deliberate_break: "A page with no sensitive content may omit a header deliberately. Headers present only on the homepage are the defect."
-standards: "mdn-cors-credentials"
-standards: "mdn-csp"
-practitioner_notes: "owasp-headers"
+scope: "Situations in Headers that involve global header."
+break_allowed: true
+deliberate_break {
+  condition: "A page with no sensitive content may omit a header deliberately. Headers present only on the homepage are the defect."
+  justification: "In the stated situation the trade-off for 'Global Header' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-cors-credentials"
+  relevance: "Source supports principle 'Global Header' (global-header) of Headers: A security header protects only the responses that carry it."
+}
+evidence {
+  source_id: "mdn-csp"
+  relevance: "Source supports principle 'Global Header' (global-header) of Headers: A security header protects only the responses that carry it."
+}
+evidence {
+  source_id: "owasp-headers"
+  relevance: "Source supports principle 'Global Header' (global-header) of Headers: A security header protects only the responses that carry it."
+}
+related_guides: "headers-csp"
+related_guides: "headers-policy-on-every-response"
+related_guides: "headers-preload"

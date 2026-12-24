@@ -1,0 +1,57 @@
+id: "hydration-match-server"
+principle_id: "attachment"
+title: "Match server markup on hydration."
+when: "A hydration mismatch warning appears. The page flickers and loses focus on load. A timestamp or random id differs between server and client."
+when_not: "The scope of 'Attachment' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Make the first client render a pure function of the data the server had."
+  condition: "always"
+  expected: "Observable result after completing 'Make the first client render a pure function of the data the server had'"
+}
+steps {
+  instruction: "Pass unknown values from the server, or compute them after mount."
+  condition: "always"
+  expected: "Observable result after completing 'Pass unknown values from the server, or compute them after mount'"
+}
+steps {
+  instruction: "Render a stable placeholder on both sides for client-only subtrees."
+  condition: "always"
+  expected: "Observable result after completing 'Render a stable placeholder on both sides for client-only subtrees'"
+}
+steps {
+  instruction: "Narrow any suppression to the single text node whose difference is accepted."
+  condition: "always"
+  expected: "Observable result after completing 'Narrow any suppression to the single text node whose difference is accepted'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Attachment code artifact 1"
+  language: "javascript"
+  body: "import { useEffect, useState } from 'react';\nimport { hydrateRoot } from 'react-dom/client';\n\nfunction Timestamp({ serverValue }) {\n  const [value, setValue] = useState(serverValue);   // first render matches the server\n  useEffect(() => {\n    setValue(new Date().toLocaleString());            // client-only value after mount\n  }, []);\n  return <time>{value}</time>;\n}\n\nfunction ClientOnlyChart() {\n  const [ready, setReady] = useState(false);\n  useEffect(() => setReady(true), []);\n  return ready ? <Chart /> : <div className=\"chart-placeholder\" />;  // same placeholder both sides\n}\n\n// Accepted difference: suppression on this one text node only, never at the root.\n// <span suppressHydrationWarning>{serverProvidedLabel}</span>\nhydrateRoot(document.getElementById('root'), <Timestamp serverValue={window.__SERVED_AT__} />);"
+}
+pitfalls: "Reading window or Date. Now() in the first render → a tree the server could not have sent."
+pitfalls: "Random ids instead of useId → server and client markup disagree."
+pitfalls: "Tolerating the warning → the framework discards the server DOM and rebuilds it."
+pitfalls: "Suppression at the app root → the mismatch evidence disappears."
+verify {
+  method: "observation"
+  pass_condition: "The first client render uses only data the server also had."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Client-only values appear after mount or behind a stable placeholder."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No hydration warnings remain in the console."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any suppression covers exactly one accepted text node."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "react-hydrateroot"
+sources: "react-useid"

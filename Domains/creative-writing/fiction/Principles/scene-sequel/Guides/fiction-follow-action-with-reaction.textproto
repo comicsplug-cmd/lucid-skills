@@ -1,0 +1,39 @@
+id: "fiction-follow-action-with-reaction"
+principle_id: "scene-sequel"
+title: "Follow an action scene with a reaction beat"
+when: "The fight ends and the next fight starts with no pause."
+when_not: "The scope of 'Scene Sequel' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the action scene"
+  condition: "always"
+  expected: "Observable result after completing 'Write the action scene'"
+}
+steps {
+  instruction: "Write the reaction"
+  condition: "always"
+  expected: "Observable result after completing 'Write the reaction'"
+}
+steps {
+  instruction: "Link the reaction to the next desire"
+  condition: "always"
+  expected: "Observable result after completing 'Link the reaction to the next desire'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Scene Sequel code artifact 1"
+  language: "rust"
+  body: "pub fn linked(reaction: &str, next_goal: &str) -> bool { !reaction.is_empty() && !next_goal.is_empty() }"
+}
+pitfalls: "The fights run together"
+pitfalls: "The reader does not know what the loss means"
+verify {
+  method: "observation"
+  pass_condition: "Each action has a reaction beat"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each reaction sets the next desire"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-creative-writing"

@@ -1,0 +1,39 @@
+id: "surface-match-ground-to-paint"
+principle_id: "ground-tooth"
+title: "Match the ground texture to the paint"
+when: "A fine line breaks on a rough ground."
+when_not: "The scope of 'Ground Tooth' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Check the ground tooth"
+  condition: "always"
+  expected: "Observable result after completing 'Check the ground tooth'"
+}
+steps {
+  instruction: "Match the brush size"
+  condition: "always"
+  expected: "Observable result after completing 'Match the brush size'"
+}
+steps {
+  instruction: "Match the paint thickness"
+  condition: "always"
+  expected: "Observable result after completing 'Match the paint thickness'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Ground Tooth code artifact 1"
+  language: "rust"
+  body: "pub fn tooth_ok(tooth: f32, brush: f32) -> bool { tooth <= brush }"
+}
+pitfalls: "The line breaks on the texture"
+pitfalls: "The paint sinks into the ground"
+verify {
+  method: "observation"
+  pass_condition: "The brush fits the ground"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The paint holds the mark"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-painting"

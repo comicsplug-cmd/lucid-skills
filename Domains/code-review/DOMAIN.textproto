@@ -1,0 +1,33 @@
+id: "code-review"
+title: "Code Review"
+description: "Code review: authoring, feedback, reading, risky changes, scope, size and test review. MANDATORY: consult before sending or reviewing a change. Trigger immediately for: pull request, diff review, reviewer feedback, change scope, change size, test assertions, author self-review, comment tone, risky changes. DO NOT trigger for: writing code (programming), architecture design (architecture), test strategy (qa-testing)."
+theme: "software"
+status: DOMAIN_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
+workflow: "Name the default answer, name its opposite, then move to the third answer that comes from a fact of this case. Laws apply by default. Breaking one on purpose is a design decision. State the reason. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+primary_medium: MEDIUM_MIXED
+triggers: "pull request"
+triggers: "diff review"
+triggers: "reviewer feedback"
+triggers: "change scope"
+triggers: "change size"
+triggers: "test assertions"
+triggers: "author self-review"
+triggers: "comment tone"
+triggers: "risky changes"
+exclusions {
+  topic: "writing code"
+  redirect_domain: "programming"
+}
+exclusions {
+  topic: "architecture design"
+  redirect_domain: "architecture"
+}
+exclusions {
+  topic: "test strategy"
+  redirect_domain: "qa-testing"
+}
+related_domains: "architecture"
+related_domains: "programming"
+related_domains: "qa-testing"
+schema_version: "6"

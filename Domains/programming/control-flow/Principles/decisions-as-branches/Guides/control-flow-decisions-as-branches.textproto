@@ -1,0 +1,40 @@
+id: "control-flow-decisions-as-branches"
+principle_id: "decisions-as-branches"
+title: "Name the decision each branch makes."
+when: "When working on control flow and the rule 'Decisions as Branches' applies. Each branch in code represents one real decision in the problem."
+when_not: "The scope of 'Decisions as Branches' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the decision each branch makes."
+  condition: "always"
+  expected: "Observable result after completing 'Name the decision each branch makes'"
+}
+steps {
+  instruction: "Merge branches deciding the same thing twice."
+  condition: "always"
+  expected: "Observable result after completing 'Merge branches deciding the same thing twice'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a branch may encode one decision with several guards in sequence."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a branch may encode one decision with several guards in sequence'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A branch deciding nothing doubles the paths a reader traces."
+pitfalls: "A branch deciding two things hides both behind one test."
+pitfalls: "One branch deciding two things at once is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that each branch in code represents one real decision in the problem."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: one branch deciding two things at once does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cs50-conditionals"
+sources: "mdn-conditionals"

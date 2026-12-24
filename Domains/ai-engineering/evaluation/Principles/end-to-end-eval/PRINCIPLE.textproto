@@ -3,8 +3,29 @@ name: "End-to-End Eval"
 law: "Evaluation runs the full application path against a versioned test set."
 why: "Traditional metrics do not capture LLM application behaviour. Systematic eval loops replace vibe checks and catch regressions across the whole pipeline."
 how: "Build a versioned dataset, run it through the real retrieval, prompt, and tools path, and track results over time."
-deliberate_break: "A prompt may be spot-checked by hand. Treating vibe checks as evaluation is the defect."
-standards: "anthropic-evals"
-standards: "ragas"
-practitioner_notes: "hamel-husain-evals"
-practitioner_notes: "llm-as-judge"
+scope: "Situations in Evaluation that involve end-to-end eval."
+break_allowed: true
+deliberate_break {
+  condition: "A prompt may be spot-checked by hand. Treating vibe checks as evaluation is the defect."
+  justification: "In the stated situation the trade-off for 'End-to-End Eval' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-evals"
+  relevance: "Source supports principle 'End-to-End Eval' (end-to-end-eval) of Evaluation: Evaluation runs the full application path against a versioned test set."
+}
+evidence {
+  source_id: "hamel-husain-evals"
+  relevance: "Source supports principle 'End-to-End Eval' (end-to-end-eval) of Evaluation: Evaluation runs the full application path against a versioned test set."
+}
+evidence {
+  source_id: "llm-as-judge"
+  relevance: "Source supports principle 'End-to-End Eval' (end-to-end-eval) of Evaluation: Evaluation runs the full application path against a versioned test set."
+}
+evidence {
+  source_id: "ragas"
+  relevance: "Source supports principle 'End-to-End Eval' (end-to-end-eval) of Evaluation: Evaluation runs the full application path against a versioned test set."
+}
+related_guides: "evaluation-eval-loop"
+related_guides: "evaluation-invented-metric-guard"
+related_guides: "evaluation-judge-calibration"

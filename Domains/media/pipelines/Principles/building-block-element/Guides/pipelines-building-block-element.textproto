@@ -1,0 +1,40 @@
+id: "pipelines-building-block-element"
+principle_id: "building-block-element"
+title: "Design pipelines from elements with one job each."
+when: "When working on pipelines and the rule 'Building Block Element' applies. An element is the basic building block for a media pipeline."
+when_not: "The scope of 'Building Block Element' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Design pipelines from elements with one job each."
+  condition: "always"
+  expected: "Observable result after completing 'Design pipelines from elements with one job each'"
+}
+steps {
+  instruction: "Compose before inventing new abstractions."
+  condition: "always"
+  expected: "Observable result after completing 'Compose before inventing new abstractions'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a custom all-in-one element is justified when no composition of elements meets the latency or format constraint."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a custom all-in-one element is justified when no composition of elements meets the latency or format constraint'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "All higher structures in GStreamer are elements composed."
+pitfalls: "The element is the unit every other concept is built from."
+pitfalls: "Hiding a whole pipeline inside one opaque element is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an element is the basic building block for a media pipeline."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: hiding a whole pipeline inside one opaque element does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "gstreamer-bins"
+sources: "gstreamer-elements"

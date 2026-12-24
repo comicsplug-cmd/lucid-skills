@@ -1,0 +1,35 @@
+id: "data-ownership-single-writer"
+principle_id: "single-writer"
+title: "Assign one writer per entity and route every other access through its API or."
+when: "When working on data ownership and the rule 'Single Writer' applies. Two writers to a fact produce two truths."
+when_not: "The scope of 'Single Writer' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Assign one writer per entity and route every other access through its API or events."
+  condition: "always"
+  expected: "Observable result after completing 'Assign one writer per entity and route every other access through its API or events'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a single-owner derived view may be read by many."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single-owner derived view may be read by many'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Their updates race and the last one silently overwrites the other's contribution."
+pitfalls: "Two writers to one fact are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that two writers to a fact produce two truths."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: two writers to one fact does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-cqrs"
+sources: "fowler-event-sourcing"
+sources: "fowler-reporting-database"

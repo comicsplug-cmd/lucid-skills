@@ -1,0 +1,45 @@
+id: "guardrails-harm-taxonomy"
+principle_id: "harm-taxonomy"
+title: "Write the harm taxonomy and allowed actions."
+when: "When working on guardrails and the rule 'Harm Taxonomy' applies. Harm categories and forbidden actions are declared before guardrails are configured."
+when_not: "The scope of 'Harm Taxonomy' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the harm taxonomy and allowed actions."
+  condition: "always"
+  expected: "Observable result after completing 'Write the harm taxonomy and allowed actions'"
+}
+steps {
+  instruction: "Map each category to a control."
+  condition: "always"
+  expected: "Observable result after completing 'Map each category to a control'"
+}
+steps {
+  instruction: "Test the policy with red-team cases."
+  condition: "always"
+  expected: "Observable result after completing 'Test the policy with red-team cases'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: guardrails may be added ad hoc."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: guardrails may be added ad hoc'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Input, output, retrieval, and tool checks need a shared policy."
+pitfalls: "Declaring what each agent may do comes before choosing rules or models."
+pitfalls: "Configuring checks without declared harm categories is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that harm categories and forbidden actions are declared before guardrails are configured."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: configuring checks without declared harm categories does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nemo-guardrails"
+sources: "owasp-prompt-injection"

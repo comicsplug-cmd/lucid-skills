@@ -3,17 +3,13 @@
 pub mod install;
 pub mod router;
 
-use lucid_core::compile::compile_all;
 use lucid_core::error::{Error, Result};
-use lucid_core::gate::{validate, validate_corpus};
-use lucid_core::pack::encode_corpus;
-use lucid_core::store::{find_banned_files, load_all};
+use lucid_core::v6::compile::compile_all;
+use lucid_core::v6::gate::{check_corpus, GateTier};
+use lucid_core::v6::legacy::{load_legacy_domain, load_legacy_skills};
+use lucid_core::v6::migrate::migrate_corpus;
 use std::fs;
 use std::path::{Path, PathBuf};
-
-fn io(path: &Path, err: std::io::Error) -> Error {
-    Error::Io(format!("{}: {err}", path.display()))
-}
 
 fn default_domains() -> PathBuf {
     if let Ok(v) = std::env::var("LUCID_DOMAINS") {
@@ -95,6 +91,7 @@ pub fn run(args: &[String]) -> Result<()> {
     match cmd {
         "gate" => cmd_gate(rest),
         "compile" => cmd_compile(rest),
+        "migrate" => cmd_migrate(rest),
         "list" => cmd_list(rest),
         "route" | "brief" | "find" => cmd_route(rest),
         "index" => cmd_index(rest),
@@ -118,8 +115,9 @@ fn print_help() {
         "lucid — skill router and tooling\n\
          \n\
          Commands:\n\
-         \x20 gate    [--domains DIR]              Validate every domain. Fail closed.\n\
-         \x20 compile [--domains DIR] [--out DIR]  Compile domains to binary payloads.\n\
+         \x20 gate    [--domains DIR] [--tier L1|L2]  Run v6 L1/L2 gates (default both). Fail closed.\n\
+         \x20 compile [--domains DIR] [--out DIR] [--commit SHA]  Compile each domain to <out>/<domain>.skill.pb.\n\
+         \x20 migrate [--domains DIR | --from SRC] [--to DST]     Migrate v5 layout to v6 canonical store.\n\
          \x20 list    [--domains DIR]              List domains and components.\n\
          \x20 index   [--domains DIR]              List domains, capabilities, and components.\n\
          \x20 find    [--domains DIR] <task>       Find the best domain, principle, and guide.\n\
@@ -129,29 +127,75 @@ fn print_help() {
     );
 }
 
-fn cmd_gate(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--domains"])?;
-    let root = domains_root(&parsed);
-    let banned = find_banned_files(&root)?;
-    let skills = load_all(&root)?;
-    let mut failures = 0usize;
-    for path in &banned {
-        println!("FAIL {}: JSON is banned", path.display());
-        failures += 1;
+fn repo_root_for(domains_dir: &Path) -> PathBuf {
+    if let Some(parent) = domains_dir.parent() {
+        if parent.join("Schema/lucid.proto").is_file()
+            && parent.join("core/src/v6/generated.rs").is_file()
+        {
+            return parent.to_path_buf();
+        }
     }
-    for skill in &skills {
-        let issues = validate(skill);
-        if issues.is_empty() {
-            println!("PASS {}", skill.domain);
-        } else {
-            failures += issues.len();
-            for issue in issues {
-                println!("FAIL {}: {}: {}", skill.domain, issue.path, issue.message);
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .unwrap_or_else(|| Path::new("."))
+        .to_path_buf()
+}
+
+/// L1.1: Schema/lucid.proto must generate core/src/v6/generated.rs byte-for-byte.
+fn check_codegen_sync(domains_dir: &Path) -> std::result::Result<(), String> {
+    let repo_root = repo_root_for(domains_dir);
+    let proto_path = repo_root.join("Schema/lucid.proto");
+    let gen_path = repo_root.join("core/src/v6/generated.rs");
+    let proto = fs::read(&proto_path).map_err(|e| format!("{}: {e}", proto_path.display()))?;
+    let expected = lucid_codegen::generate_rust(&proto).map_err(|e| e.to_string())?;
+    let checked_in = fs::read(&gen_path).map_err(|e| format!("{}: {e}", gen_path.display()))?;
+    if expected.as_bytes() != checked_in.as_slice() {
+        return Err(format!(
+            "{} is out of sync with {}; run `cargo run -p lucid-codegen -- --write`",
+            gen_path.display(),
+            proto_path.display()
+        ));
+    }
+    Ok(())
+}
+
+fn cmd_gate(args: &[String]) -> Result<()> {
+    let parsed = parse_args(args, &["--domains", "--tier"])?;
+    let root = domains_root(&parsed);
+    let mut run_l1 = true;
+    let mut run_l2 = true;
+    if let Some(tier) = parsed.values.get("--tier") {
+        match tier.to_ascii_uppercase().as_str() {
+            "L1" => {
+                run_l1 = true;
+                run_l2 = false;
+            }
+            "L2" => {
+                run_l1 = false;
+                run_l2 = true;
+            }
+            other => {
+                return Err(Error::Model(format!(
+                    "unsupported --tier '{other}' at rollout L2 (supported: L1, L2; L3/L4 land in rollout L3)"
+                )));
             }
         }
     }
-    for issue in validate_corpus(&skills) {
-        println!("FAIL {}: {}", issue.path, issue.message);
+
+    let mut failures = 0usize;
+    if run_l1 {
+        if let Err(msg) = check_codegen_sync(&root) {
+            println!("FAIL L1 codegen-sync: {msg}");
+            failures += 1;
+        }
+    }
+    let (count, issues) = check_corpus(&root, run_l1, run_l2);
+    for issue in &issues {
+        let label = match issue.tier {
+            GateTier::L1 => "L1",
+            GateTier::L2 => "L2",
+        };
+        println!("FAIL {label} {}: {}", issue.path, issue.message);
         failures += 1;
     }
     if failures > 0 {
@@ -159,35 +203,63 @@ fn cmd_gate(args: &[String]) -> Result<()> {
             "gate failed with {failures} issue(s)"
         )));
     }
-    println!("gate ok: {} domain(s)", skills.len());
+    let mut tiers = Vec::new();
+    if run_l1 {
+        tiers.push("L1");
+    }
+    if run_l2 {
+        tiers.push("L2");
+    }
+    println!("gate ok: {count} domain(s) [{}]", tiers.join("+"));
     Ok(())
 }
 
 fn cmd_compile(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--domains", "--out"])?;
+    let parsed = parse_args(args, &["--domains", "--out", "--commit"])?;
     let root = domains_root(&parsed);
     let out = parsed
         .values
         .get("--out")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("out"));
-    let compiled = compile_all(&root)?;
-    fs::create_dir_all(&out).map_err(|e| io(&out, e))?;
-    let mut skills = Vec::new();
-    for (domain, bytes) in &compiled {
-        let path = out.join(format!("{domain}.pb"));
-        fs::write(&path, bytes).map_err(|e| io(&path, e))?;
-        let skill = lucid_core::store::load_domain(&root.join(domain))?;
-        skills.push(skill);
-        println!("compiled {domain}: {} bytes", bytes.len());
+    let commit = parsed.values.get("--commit").cloned().unwrap_or_default();
+    if let Err(msg) = check_codegen_sync(&root) {
+        return Err(Error::Model(format!("L1 codegen sync failed: {msg}")));
     }
-    let corpus = encode_corpus(&skills);
-    let corpus_path = out.join("corpus.pb");
-    fs::write(&corpus_path, &corpus).map_err(|e| io(&corpus_path, e))?;
+    let compiled = compile_all(&root, &out, &commit)?;
+    let count = compiled.len();
+    for pack in &compiled {
+        println!(
+            "compiled {}: {} bytes -> {}",
+            pack.domain,
+            pack.bytes.len(),
+            pack.path.display()
+        );
+    }
+    println!("compile ok: {count} pack(s) in {}", out.display());
+    Ok(())
+}
+
+fn cmd_migrate(args: &[String]) -> Result<()> {
+    let parsed = parse_args(args, &["--domains", "--from", "--to", "--out"])?;
+    let src = parsed
+        .values
+        .get("--from")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| domains_root(&parsed));
+    let dst = parsed
+        .values
+        .get("--to")
+        .or_else(|| parsed.values.get("--out"))
+        .map(PathBuf::from)
+        .unwrap_or_else(|| src.clone());
+    let summary = migrate_corpus(&src, &dst)?;
     println!(
-        "corpus: {} bytes, {} domain(s)",
-        corpus.len(),
-        compiled.len()
+        "migrated {} domain(s): {} active, {} draft -> {}",
+        summary.total,
+        summary.active,
+        summary.draft,
+        dst.display()
     );
     Ok(())
 }
@@ -195,7 +267,8 @@ fn cmd_compile(args: &[String]) -> Result<()> {
 fn cmd_list(args: &[String]) -> Result<()> {
     let parsed = parse_args(args, &["--domains"])?;
     let root = domains_root(&parsed);
-    let skills = load_all(&root)?;
+    let include_draft = parsed.flags.iter().any(|f| f == "--include-draft");
+    let skills = load_legacy_skills(&root, include_draft)?;
     for skill in &skills {
         println!("{} ({} components)", skill.domain, skill.components.len());
         for c in &skill.components {
@@ -212,7 +285,8 @@ fn cmd_route(args: &[String]) -> Result<()> {
     if query.trim().is_empty() {
         return Err(Error::Model("route needs a task text".into()));
     }
-    let skills = load_all(&root)?;
+    let include_draft = parsed.flags.iter().any(|f| f == "--include-draft");
+    let skills = load_legacy_skills(&root, include_draft)?;
     let hits = router::route(&skills, &query);
     if hits.is_empty() {
         println!("no match");
@@ -270,7 +344,8 @@ fn target_roots(parsed: &Args) -> Result<Vec<PathBuf>> {
 fn cmd_index(args: &[String]) -> Result<()> {
     let parsed = parse_args(args, &["--domains"])?;
     let root = domains_root(&parsed);
-    let skills = load_all(&root)?;
+    let include_draft = parsed.flags.iter().any(|f| f == "--include-draft");
+    let skills = load_legacy_skills(&root, include_draft)?;
     println!("domains: {}", skills.len());
     for skill in &skills {
         let first = skill
@@ -303,7 +378,7 @@ fn cmd_show(args: &[String]) -> Result<()> {
             "show path must be <domain>/<component>/<principle>".into(),
         ));
     }
-    let skill = lucid_core::store::load_domain(&root.join(parts[0]))?;
+    let skill = load_legacy_domain(&root.join(parts[0]))?;
     let component = skill
         .component(parts[1])
         .ok_or_else(|| Error::Model(format!("unknown component '{}'", parts[1])))?;
@@ -370,24 +445,17 @@ fn cmd_show(args: &[String]) -> Result<()> {
 }
 
 fn load_and_check(root: &Path) -> Result<Vec<lucid_core::Skill>> {
-    let skills = load_all(root)?;
-    for skill in &skills {
-        let issues = validate(skill);
-        if !issues.is_empty() {
-            return Err(Error::Model(format!(
-                "domain {} fails the gate; fix it first",
-                skill.domain
-            )));
-        }
-    }
-    let corpus_issues = validate_corpus(&skills);
-    if !corpus_issues.is_empty() {
+    let (_, issues) = check_corpus(root, true, true);
+    if !issues.is_empty() {
         return Err(Error::Model(format!(
-            "corpus fails the gate: {}: {}",
-            corpus_issues[0].path, corpus_issues[0].message
+            "corpus fails v6 L1/L2 gate ({} issues); fix it first: {} {}",
+            issues.len(),
+            issues[0].path,
+            issues[0].message
         )));
     }
-    Ok(skills)
+    // Default install ships active domains only (draft requires explicit opt-in in L3).
+    load_legacy_skills(root, false)
 }
 
 fn cmd_install(args: &[String]) -> Result<()> {

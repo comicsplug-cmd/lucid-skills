@@ -1,0 +1,35 @@
+id: "design-systems-scale-threshold"
+principle_id: "scale-threshold"
+title: "Scale the machinery to the number of surfaces."
+when: "When working on design systems and the rule 'Scale Threshold' applies. A system's cost is justified by the number of consumers it serves."
+when_not: "The scope of 'Scale Threshold' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Scale the machinery to the number of surfaces."
+  condition: "always"
+  expected: "Observable result after completing 'Scale the machinery to the number of surfaces'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a one-off artifact may skip the system."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a one-off artifact may skip the system'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "On one product and one surface the contract is between a team and itself, and the ceremony outweighs it."
+pitfalls: "Building and governing a full system for a prototype is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a system's cost is justified by the number of consumers it serves."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: building and governing a full system for a prototype does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "bradfrost-governance"
+sources: "design-tokens-format"
+sources: "nng-design-systems"

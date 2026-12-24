@@ -3,7 +3,25 @@ name: "Noisy Tenant"
 law: "One tenant's batch job can starve every other customer."
 why: "A shared queue turns one customer's load into everyone's latency."
 how: "Add per-tenant rate limits and queues and keep global data explicitly outside the tenant scope."
-deliberate_break: "A tiny, known tenant base may share freely. One tenant able to starve the rest is the defect."
-standards: "azure-multitenant-overview"
-standards: "azure-noisy-neighbor"
-standards: "azure-tenancy-models"
+scope: "Situations in Multi Tenancy that involve noisy tenant."
+break_allowed: true
+deliberate_break {
+  condition: "A tiny, known tenant base may share freely. One tenant able to starve the rest is the defect."
+  justification: "In the stated situation the trade-off for 'Noisy Tenant' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "azure-multitenant-overview"
+  relevance: "Source supports principle 'Noisy Tenant' (noisy-tenant) of Multi Tenancy: One tenant's batch job can starve every other customer."
+}
+evidence {
+  source_id: "azure-noisy-neighbor"
+  relevance: "Source supports principle 'Noisy Tenant' (noisy-tenant) of Multi Tenancy: One tenant's batch job can starve every other customer."
+}
+evidence {
+  source_id: "azure-tenancy-models"
+  relevance: "Source supports principle 'Noisy Tenant' (noisy-tenant) of Multi Tenancy: One tenant's batch job can starve every other customer."
+}
+related_guides: "multi-tenancy-filter-forgotten"
+related_guides: "multi-tenancy-isolation-cost"
+related_guides: "multi-tenancy-tenant-key-filter-and-test"

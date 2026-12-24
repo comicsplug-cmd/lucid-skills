@@ -3,7 +3,25 @@ name: "Tail"
 law: "An aggregate can be healthy while a device in the tail is not."
 why: "A good p75 averages over devices and connections, so the slow device generating the complaint hides inside the remaining quarter."
 how: "Split field data by device class and connection before concluding the page is fast."
-deliberate_break: "The aggregate may remain the release gate. Concluding every user is fast from the p75 alone is the defect."
-standards: "webdev-budgets"
-standards: "webdev-field"
-standards: "webdev-vitals"
+scope: "Situations in Performance that involve tail."
+break_allowed: true
+deliberate_break {
+  condition: "The aggregate may remain the release gate. Concluding every user is fast from the p75 alone is the defect."
+  justification: "In the stated situation the trade-off for 'Tail' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "webdev-budgets"
+  relevance: "Source supports principle 'Tail' (tail) of Performance: An aggregate can be healthy while a device in the tail is not."
+}
+evidence {
+  source_id: "webdev-field"
+  relevance: "Source supports principle 'Tail' (tail) of Performance: An aggregate can be healthy while a device in the tail is not."
+}
+evidence {
+  source_id: "webdev-vitals"
+  relevance: "Source supports principle 'Tail' (tail) of Performance: An aggregate can be healthy while a device in the tail is not."
+}
+related_guides: "performance-percentile"
+related_guides: "performance-single-cause"
+related_guides: "performance-thresholds"

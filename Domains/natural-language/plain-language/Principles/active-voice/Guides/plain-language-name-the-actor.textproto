@@ -1,0 +1,33 @@
+id: "plain-language-name-the-actor"
+principle_id: "active-voice"
+title: "Name the actor in each sentence."
+when: "A sentence uses the passive voice."
+when_not: "The scope of 'Active Voice' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the passive verb."
+  condition: "always"
+  expected: "Observable result after completing 'Find the passive verb'"
+}
+steps {
+  instruction: "Name the actor who does the action."
+  condition: "always"
+  expected: "Observable result after completing 'Name the actor who does the action'"
+}
+steps {
+  instruction: "Put the actor at the start of the sentence."
+  condition: "always"
+  expected: "Observable result after completing 'Put the actor at the start of the sentence'"
+}
+pitfalls: "The report is reviewed."
+pitfalls: "The actor is missing from the sentence."
+verify {
+  method: "observation"
+  pass_condition: "Each sentence names the actor."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The passive voice appears only when the actor is unknown."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-ste-4"

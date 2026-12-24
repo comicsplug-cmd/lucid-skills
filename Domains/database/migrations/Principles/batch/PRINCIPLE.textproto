@@ -3,7 +3,25 @@ name: "Batch"
 law: "A batch is a unit of reversibility."
 why: "One UPDATE over ten million rows cannot be stopped, rolled back cheaply, or resumed after a failure."
 how: "Backfill in batches with commits between them."
-deliberate_break: "A small table may be migrated in one statement. A giant irreversible batch is the defect."
-standards: "pg-alter-table"
-standards: "pg-vacuum"
-standards: "prisma-expand-contract"
+scope: "Situations in Migrations that involve batch."
+break_allowed: true
+deliberate_break {
+  condition: "A small table may be migrated in one statement. A giant irreversible batch is the defect."
+  justification: "In the stated situation the trade-off for 'Batch' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "pg-alter-table"
+  relevance: "Source supports principle 'Batch' (batch) of Migrations: A batch is a unit of reversibility."
+}
+evidence {
+  source_id: "pg-vacuum"
+  relevance: "Source supports principle 'Batch' (batch) of Migrations: A batch is a unit of reversibility."
+}
+evidence {
+  source_id: "prisma-expand-contract"
+  relevance: "Source supports principle 'Batch' (batch) of Migrations: A batch is a unit of reversibility."
+}
+related_guides: "data-retention-deletion-deadline"
+related_guides: "data-retention-erasure-with-a-deadline"
+related_guides: "data-retention-implicit-lifetime"

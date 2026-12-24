@@ -3,6 +3,21 @@ name: "Explicit Inputs"
 law: "A function receives its inputs as arguments and returns its result."
 why: "Inputs arriving through globals or hidden state make the unit depend on its caller, so it cannot be reused or tested alone."
 how: "Pass state in and return results out. Make hidden dependencies into arguments."
-deliberate_break: "A framework entry point may read configuration from its context. A reusable unit hiding dependencies in globals is the defect."
-standards: "python-defining-functions"
-practitioner_notes: "exercism-functions"
+scope: "Situations in Structure And Decomposition that involve explicit inputs."
+break_allowed: true
+deliberate_break {
+  condition: "A framework entry point may read configuration from its context. A reusable unit hiding dependencies in globals is the defect."
+  justification: "In the stated situation the trade-off for 'Explicit Inputs' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "exercism-functions"
+  relevance: "Source supports principle 'Explicit Inputs' (explicit-inputs) of Structure And Decomposition: A function receives its inputs as arguments and returns its result."
+}
+evidence {
+  source_id: "python-defining-functions"
+  relevance: "Source supports principle 'Explicit Inputs' (explicit-inputs) of Structure And Decomposition: A function receives its inputs as arguments and returns its result."
+}
+related_guides: "structure-and-decomposition-composition"
+related_guides: "structure-and-decomposition-one-task"
+related_guides: "structure-and-decomposition-reusable-units"

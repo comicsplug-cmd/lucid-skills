@@ -3,7 +3,25 @@ name: "Wrong-Success Detection"
 law: "Traces record task outcome so confident but wrong answers can be found."
 why: "A fluent response can be logged as success while the task failed. Explicit outcome fields make wrong-success visible."
 how: "Attach correctness or user-feedback labels to traces and alert on confident failures."
-deliberate_break: "A confident answer may be logged as success. Not recording task outcome is the defect."
-standards: "langfuse-docs"
-standards: "otel-genai-semconv"
-standards: "otel-semantic-conventions"
+scope: "Situations in Agent Tracing that involve wrong-success detection."
+break_allowed: true
+deliberate_break {
+  condition: "A confident answer may be logged as success. Not recording task outcome is the defect."
+  justification: "In the stated situation the trade-off for 'Wrong-Success Detection' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "langfuse-docs"
+  relevance: "Source supports principle 'Wrong-Success Detection' (wrong-success-detection) of Agent Tracing: Traces record task outcome so confident but wrong answers can be found."
+}
+evidence {
+  source_id: "otel-genai-semconv"
+  relevance: "Source supports principle 'Wrong-Success Detection' (wrong-success-detection) of Agent Tracing: Traces record task outcome so confident but wrong answers can be found."
+}
+evidence {
+  source_id: "otel-semantic-conventions"
+  relevance: "Source supports principle 'Wrong-Success Detection' (wrong-success-detection) of Agent Tracing: Traces record task outcome so confident but wrong answers can be found."
+}
+related_guides: "agent-tracing-latency-attribution"
+related_guides: "agent-tracing-trace-spans"
+related_guides: "agent-tracing-trace-storage"

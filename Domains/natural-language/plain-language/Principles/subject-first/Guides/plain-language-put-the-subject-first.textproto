@@ -1,0 +1,33 @@
+id: "plain-language-put-the-subject-first"
+principle_id: "subject-first"
+title: "Put the subject at the start."
+when: "A sentence starts with a long condition or a phrase before the actor."
+when_not: "The scope of 'Subject First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the actor."
+  condition: "always"
+  expected: "Observable result after completing 'Find the actor'"
+}
+steps {
+  instruction: "Move the actor to the start of the sentence."
+  condition: "always"
+  expected: "Observable result after completing 'Move the actor to the start of the sentence'"
+}
+steps {
+  instruction: "Move the condition after the actor, or make it a separate sentence."
+  condition: "always"
+  expected: "Observable result after completing 'Move the condition after the actor, or make it a separate sentence'"
+}
+pitfalls: "After the build completes, the server starts."
+pitfalls: "The reader waits for the actor."
+verify {
+  method: "observation"
+  pass_condition: "The actor is the first element of the sentence."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No long condition comes before the actor."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-plain-english"

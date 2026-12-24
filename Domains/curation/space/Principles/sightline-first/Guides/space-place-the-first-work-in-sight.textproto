@@ -1,0 +1,39 @@
+id: "space-place-the-first-work-in-sight"
+principle_id: "sightline-first"
+title: "Place the first work in the entry sightline"
+when: "The visitor enters and sees a wall."
+when_not: "The scope of 'Sightline First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Stand at the entry"
+  condition: "always"
+  expected: "Observable result after completing 'Stand at the entry'"
+}
+steps {
+  instruction: "Check the sightline"
+  condition: "always"
+  expected: "Observable result after completing 'Check the sightline'"
+}
+steps {
+  instruction: "Move the first work into view"
+  condition: "always"
+  expected: "Observable result after completing 'Move the first work into view'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Sightline First code artifact 1"
+  language: "rust"
+  body: "pub fn visible(distance: f32, height: f32) -> bool { distance > 0.0 && height > 0.0 }"
+}
+pitfalls: "The entry shows a blank wall"
+pitfalls: "The visitor misses the first work"
+verify {
+  method: "observation"
+  pass_condition: "The first work is visible on entry"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The sightline is checked"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-curation"

@@ -1,0 +1,35 @@
+id: "cloud-identity-everywhere"
+principle_id: "everywhere"
+title: "Give each workload its own identity and scope the role to the resources it touches."
+when: "When working on cloud identity and the rule 'Everywhere' applies. A key that works everywhere is worth stealing everywhere."
+when_not: "The scope of 'Everywhere' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Give each workload its own identity and scope the role to the resources it touches."
+  condition: "always"
+  expected: "Observable result after completing 'Give each workload its own identity and scope the role to the resources it touches'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a local throwaway credential may be broad."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a local throwaway credential may be broad'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A shared long-lived credential gives a compromise of one process the reach of all of them."
+pitfalls: "One key reused across accounts, regions and services is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a key that works everywhere is worth stealing everywhere."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: one key reused across accounts, regions and services does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-access-analyzer"
+sources: "aws-iam-least-privilege"
+sources: "aws-iam-trust"

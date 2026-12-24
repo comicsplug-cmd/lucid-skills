@@ -1,0 +1,41 @@
+id: "inference-not-the-chance-of-the-claim"
+principle_id: "not-the-chance-of-the-claim"
+title: "Refuse readings of p as the probability a claim is true."
+when: "When working on inference and the rule 'Not the Chance of the Claim' applies. A p-value does not tell the chance the effect is real."
+when_not: "The scope of 'Not the Chance of the Claim' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Refuse readings of p as the probability a claim is true."
+  condition: "always"
+  expected: "Observable result after completing 'Refuse readings of p as the probability a claim is true'"
+}
+steps {
+  instruction: "Bring base rates to that question."
+  condition: "always"
+  expected: "Observable result after completing 'Bring base rates to that question'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a Bayesian posterior may state the probability a claim is true when priors are declared."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a Bayesian posterior may state the probability a claim is true when priors are declared'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "It does not tell us the chance the medication is effective."
+pitfalls: "That chance needs base rates the p-value never sees."
+pitfalls: "Reading that probability out of a p-value is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a p-value does not tell the chance the effect is real."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: reading that probability out of a p-value does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-estimation"
+sources: "sdw-p-value"
+sources: "wikipedia-survivorship"

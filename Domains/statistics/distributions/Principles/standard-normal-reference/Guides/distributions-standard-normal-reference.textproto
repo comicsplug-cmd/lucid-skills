@@ -1,0 +1,35 @@
+id: "distributions-standard-normal-reference"
+principle_id: "standard-normal-reference"
+title: "Convert to standard units before comparing areas, tails or extremes across."
+when: "When working on distributions and the rule 'Standard Normal Reference' applies. The standard normal is the reference distribution, described in standard units."
+when_not: "The scope of 'Standard Normal Reference' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Convert to standard units before comparing areas, tails or extremes across distributions."
+  condition: "always"
+  expected: "Observable result after completing 'Convert to standard units before comparing areas, tails or extremes across distributions'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: raw units may be compared directly when both measures share the same scale and unit."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: raw units may be compared directly when both measures share the same scale and unit'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Standardising puts distributions on one comparable scale."
+pitfalls: "Raw-unit comparisons across different scales compare units, not data."
+pitfalls: "Standardising to hide a unit difference is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the standard normal is the reference distribution, described in standard units."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: standardising to hide a unit difference does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-normal-distribution"
+sources: "ose-sampling-distributions"

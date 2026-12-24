@@ -1,0 +1,40 @@
+id: "colour-redundancy"
+principle_id: "redundancy"
+title: "Meaning carried by colour is paired with text, icon, shape, or position."
+when: "When working on colour and the rule 'Redundancy' applies. A channel that can fail needs a second one."
+when_not: "The scope of 'Redundancy' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Meaning carried by colour is paired with text, icon, shape, or position."
+  condition: "always"
+  expected: "Observable result after completing 'Meaning carried by colour is paired with text, icon, shape, or position'"
+}
+steps {
+  instruction: "The semantic name survives the loss of the colour it was named for."
+  condition: "always"
+  expected: "Observable result after completing 'The semantic name survives the loss of the colour it was named for'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: purely decorative colour may stand alone."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: purely decorative colour may stand alone'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Hue disappears in monochrome, forced colours, sunlight, and for roughly one man in twelve."
+pitfalls: "Colour as the only carrier of a distinction is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a channel that can fail needs a second one."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: colour as the only carrier of a distinction does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "uswds-color"
+sources: "wcag-contrast-minimum"
+sources: "wcag-use-of-color"

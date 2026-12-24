@@ -1,0 +1,35 @@
+id: "rendering-strategy-double-paint"
+principle_id: "double-paint"
+title: "Server-render the shell for anything that must be seen or crawled before JS."
+when: "When working on rendering strategy and the rule 'Double Paint' applies. A client-rendered page pays for its first paint twice."
+when_not: "The scope of 'Double Paint' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Server-render the shell for anything that must be seen or crawled before JS."
+  condition: "always"
+  expected: "Observable result after completing 'Server-render the shell for anything that must be seen or crawled before JS'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an authenticated app shell behind a login may render on the client."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an authenticated app shell behind a login may render on the client'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The document arrives, then JavaScript arrives, then the content appears."
+pitfalls: "An indexable or above-the-fold page cannot afford the second wait."
+pitfalls: "Client-rendering indexable or above-the-fold content is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a client-rendered page pays for its first paint twice."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: client-rendering indexable or above-the-fold content does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-cachecontrol"
+sources: "webdev-rendering"

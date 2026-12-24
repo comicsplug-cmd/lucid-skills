@@ -3,6 +3,21 @@ name: "Binomial by Normal"
 law: "The binomial distribution can be approximated by a normal distribution."
 why: "Counting successes in repeated trials approaches normality as trials accumulate. The approximation exists to make those probabilities computable."
 how: "Approximate large binomial counts with the normal, and check the count is large enough before trusting it."
-deliberate_break: "Skip the approximation when the count is small and exact binomial probabilities are computable. The normal shortcut is for large counts. Using it where it fails is the defect."
-standards: "ose-normal-distribution"
-standards: "ose-sampling-distributions"
+scope: "Situations in Distributions that involve binomial by normal."
+break_allowed: true
+deliberate_break {
+  condition: "Skip the approximation when the count is small and exact binomial probabilities are computable. The normal shortcut is for large counts. Using it where it fails is the defect."
+  justification: "In the stated situation the trade-off for 'Binomial by Normal' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ose-normal-distribution"
+  relevance: "Source supports principle 'Binomial by Normal' (binomial-by-normal) of Distributions: The binomial distribution can be approximated by a normal distribution."
+}
+evidence {
+  source_id: "ose-sampling-distributions"
+  relevance: "Source supports principle 'Binomial by Normal' (binomial-by-normal) of Distributions: The binomial distribution can be approximated by a normal distribution."
+}
+related_guides: "distributions-describe-shape-before-mean"
+related_guides: "distributions-standard-normal-reference"
+related_guides: "sampling-count-independent-units"

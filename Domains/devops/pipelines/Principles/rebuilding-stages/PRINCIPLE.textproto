@@ -3,7 +3,25 @@ name: "Rebuilding Stages"
 law: "Rebuilding every stage on every change wastes time and masks flaky steps."
 why: "Full rebuilds waste time and mask flaky individual steps."
 how: "Cache stages by input hash and rebuild only what changed."
-deliberate_break: "Rebuilding every stage on every change wastes time and masks flaky steps."
-standards: "dora-metrics"
-standards: "slsa"
-practitioner_notes: "sre-book"
+scope: "Situations in Pipelines that involve rebuilding stages."
+break_allowed: true
+deliberate_break {
+  condition: "Rebuilding every stage on every change wastes time and masks flaky steps."
+  justification: "In the stated situation the trade-off for 'Rebuilding Stages' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "dora-metrics"
+  relevance: "Source supports principle 'Rebuilding Stages' (rebuilding-stages) of Pipelines: Rebuilding every stage on every change wastes time and masks flaky steps."
+}
+evidence {
+  source_id: "slsa"
+  relevance: "Source supports principle 'Rebuilding Stages' (rebuilding-stages) of Pipelines: Rebuilding every stage on every change wastes time and masks flaky steps."
+}
+evidence {
+  source_id: "sre-book"
+  relevance: "Source supports principle 'Rebuilding Stages' (rebuilding-stages) of Pipelines: Rebuilding every stage on every change wastes time and masks flaky steps."
+}
+related_guides: "disaster-recovery-failover-half"
+related_guides: "disaster-recovery-path-recovery"
+related_guides: "disaster-recovery-rto"

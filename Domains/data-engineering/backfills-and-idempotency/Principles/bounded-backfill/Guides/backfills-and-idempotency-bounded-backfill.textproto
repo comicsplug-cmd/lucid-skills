@@ -1,0 +1,33 @@
+id: "backfills-and-idempotency-bounded-backfill"
+principle_id: "bounded-backfill"
+title: "Scope every backfill to an explicit start and end and run it in partition-sized."
+when: "When working on backfills and idempotency and the rule 'Bounded Backfill' applies. A backfill is bounded: it names the date range and partitions it processes and touches nothing outside it."
+when_not: "The scope of 'Bounded Backfill' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Scope every backfill to an explicit start and end and run it in partition-sized chunks that can resume."
+  condition: "always"
+  expected: "Observable result after completing 'Scope every backfill to an explicit start and end and run it in partition-sized chunks that can resume'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a small table may be fully rebuilt in one bounded run when it fits a single chunk."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a small table may be fully rebuilt in one bounded run when it fits a single chunk'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An unbounded backfill over the whole history competes with production, breaks SLAs and cannot be resumed if it fails halfway."
+pitfalls: "An unbounded rebuild of a large history in production is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a backfill is bounded: it names the date range and partitions it processes and touches nothing outside it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: an unbounded rebuild of a large history in production does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "dbt-incremental"

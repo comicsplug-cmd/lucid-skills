@@ -1,0 +1,35 @@
+id: "observability-late-sample"
+principle_id: "late-sample"
+title: "Decide after the outcome and keep every error and slow trace."
+when: "When working on observability and the rule 'Late Sample' applies. A sample taken before the outcome cannot favour the interesting request."
+when_not: "The scope of 'Late Sample' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Decide after the outcome and keep every error and slow trace."
+  condition: "always"
+  expected: "Observable result after completing 'Decide after the outcome and keep every error and slow trace'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: head sampling may remain for cheap high-volume debugging."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: head sampling may remain for cheap high-volume debugging'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "At the edge the error has not happened yet, so a random one percent discards failures at the same rate as successes."
+pitfalls: "Sampling that discards errors and slow traces is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a sample taken before the outcome cannot favour the interesting request."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: sampling that discards errors and slow traces does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "otel-tail-sampling"
+sources: "prometheus-instrumentation"
+sources: "w3c-trace-context"

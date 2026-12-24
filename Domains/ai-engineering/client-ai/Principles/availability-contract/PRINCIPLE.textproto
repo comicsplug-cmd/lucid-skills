@@ -3,7 +3,25 @@ name: "Availability Contract"
 law: "Users are told when a local model is downloading, ready, or unavailable."
 why: "Silent downloads look like frozen features. A clear state contract lets the interface set expectations and offer alternatives."
 how: "Expose downloading, ready, and unavailable states in the UI and show progress and recovery actions."
-deliberate_break: "Download may stall silently. Not telling users when a model is downloading or ready is the defect."
-standards: "chrome-built-in-ai"
-standards: "ollama"
-practitioner_notes: "web-llm"
+scope: "Situations in Client AI that involve availability contract."
+break_allowed: true
+deliberate_break {
+  condition: "Download may stall silently. Not telling users when a model is downloading or ready is the defect."
+  justification: "In the stated situation the trade-off for 'Availability Contract' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "chrome-built-in-ai"
+  relevance: "Source supports principle 'Availability Contract' (availability-contract) of Client AI: Users are told when a local model is downloading, ready, or unavailable."
+}
+evidence {
+  source_id: "ollama"
+  relevance: "Source supports principle 'Availability Contract' (availability-contract) of Client AI: Users are told when a local model is downloading, ready, or unavailable."
+}
+evidence {
+  source_id: "web-llm"
+  relevance: "Source supports principle 'Availability Contract' (availability-contract) of Client AI: Users are told when a local model is downloading, ready, or unavailable."
+}
+related_guides: "client-ai-local-fallback"
+related_guides: "client-ai-no-model-fallback"
+related_guides: "client-ai-weights-budget"

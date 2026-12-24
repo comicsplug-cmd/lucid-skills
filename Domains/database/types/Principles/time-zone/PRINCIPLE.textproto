@@ -3,7 +3,25 @@ name: "Time Zone"
 law: "An instant is stored with its zone. A wall clock without one is not an instant."
 why: "The same local time occurs at two different UTC instants across daylight-saving changes, so a bare timestamp cannot be ordered or compared correctly."
 how: "Store timestamps with time zone and convert to local time at the edge."
-deliberate_break: "A local-only daily schedule may store local time. Instants stored without a zone are the defect."
-standards: "pg-datetime"
-standards: "pg-expression-indexes"
-standards: "pg-numeric-types"
+scope: "Situations in Types that involve time zone."
+break_allowed: true
+deliberate_break {
+  condition: "A local-only daily schedule may store local time. Instants stored without a zone are the defect."
+  justification: "In the stated situation the trade-off for 'Time Zone' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "pg-datetime"
+  relevance: "Source supports principle 'Time Zone' (time-zone) of Types: An instant is stored with its zone. A wall clock without one is not an instant."
+}
+evidence {
+  source_id: "pg-expression-indexes"
+  relevance: "Source supports principle 'Time Zone' (time-zone) of Types: An instant is stored with its zone. A wall clock without one is not an instant."
+}
+evidence {
+  source_id: "pg-numeric-types"
+  relevance: "Source supports principle 'Time Zone' (time-zone) of Types: An instant is stored with its zone. A wall clock without one is not an instant."
+}
+related_guides: "indexing-covering-index"
+related_guides: "indexing-index-for-the-predicate"
+related_guides: "indexing-planner-check"

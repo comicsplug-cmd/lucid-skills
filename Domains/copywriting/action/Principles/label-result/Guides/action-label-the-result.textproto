@@ -1,0 +1,50 @@
+id: "action-label-the-result"
+principle_id: "label-result"
+title: "Label the button with the result."
+when: "A button says Submit, Continue, Learn more, or Get started."
+when_not: "The scope of 'Label the Result' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the sentence I want to ___."
+  condition: "always"
+  expected: "Observable result after completing 'Write the sentence I want to ___'"
+}
+steps {
+  instruction: "Put the result in the label as a verb and object: Get the report, Start the trial, Send the invoice."
+  condition: "always"
+  expected: "Observable result after completing 'Put the result in the label as a verb and object: Get the report, Start the trial, Send the invoice'"
+}
+steps {
+  instruction: "Keep the label under five words."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the label under five words'"
+}
+steps {
+  instruction: "Put the cost or obligation next to the label when the action creates one."
+  condition: "always"
+  expected: "Observable result after completing 'Put the cost or obligation next to the label when the action creates one'"
+}
+steps {
+  instruction: "Test the label without the surrounding paragraph."
+  condition: "always"
+  expected: "Observable result after completing 'Test the label without the surrounding paragraph'"
+}
+pitfalls: "The payment button says Continue."
+pitfalls: "The newsletter button says Submit."
+pitfalls: "The label names the mechanism: Process order."
+verify {
+  method: "observation"
+  pass_condition: "The label names the result."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The label reads as a verb and object."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The cost or obligation is visible next to the label."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "case-submit-button"
+sources: "wcag-2-4-6"

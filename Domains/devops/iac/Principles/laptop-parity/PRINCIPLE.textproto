@@ -3,7 +3,25 @@ name: "Laptop Parity"
 law: "A deployment must work identically on laptop and production."
 why: "A configuration mismatch between laptop and production causes silent failures."
 how: "Match laptop and production environments exactly."
-deliberate_break: "A deployment that works on a laptop but not in production is a configuration mismatch."
-practitioner_notes: "fowler-immutable-server"
-practitioner_notes: "lastweekinaws"
-practitioner_notes: "terraform-docs"
+scope: "Situations in Iac that involve laptop parity."
+break_allowed: true
+deliberate_break {
+  condition: "A deployment that works on a laptop but not in production is a configuration mismatch."
+  justification: "In the stated situation the trade-off for 'Laptop Parity' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-immutable-server"
+  relevance: "Source supports principle 'Laptop Parity' (laptop-parity) of Iac: A deployment must work identically on laptop and production."
+}
+evidence {
+  source_id: "lastweekinaws"
+  relevance: "Source supports principle 'Laptop Parity' (laptop-parity) of Iac: A deployment must work identically on laptop and production."
+}
+evidence {
+  source_id: "terraform-docs"
+  relevance: "Source supports principle 'Laptop Parity' (laptop-parity) of Iac: A deployment must work identically on laptop and production."
+}
+related_guides: "cloud-cost-halts"
+related_guides: "cloud-cost-second-largest"
+related_guides: "cloud-cost-tag"

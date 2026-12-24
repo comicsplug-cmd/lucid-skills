@@ -3,5 +3,17 @@ name: "Line Text Pipes"
 law: "Plain line-based text pipes between commands. Structured formats integrate with the web."
 why: "Line text composes with forty years of Unix tools. Structured formats trade that composability for richer data when the consumer needs it."
 how: "Default to plain line-based text. Offer structured output where a consumer needs the structure."
-deliberate_break: "Structured output (--json) is the deliberate break for consumers that need structure. It is opt-in, not the default."
-practitioner_notes: "clig"
+scope: "Situations in Machine Readable Output that involve line text pipes."
+break_allowed: true
+deliberate_break {
+  condition: "Structured output (--json) is the deliberate break for consumers that need structure. It is opt-in, not the default."
+  justification: "In the stated situation the trade-off for 'Line Text Pipes' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "clig"
+  relevance: "Source supports principle 'Line Text Pipes' (line-text-pipes) of Machine Readable Output: Plain line-based text pipes between commands. Structured formats integrate with the web."
+}
+related_guides: "arguments-flags-over-prompts"
+related_guides: "arguments-never-prompt-in-scripts"
+related_guides: "arguments-required-means-guided"

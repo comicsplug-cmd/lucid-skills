@@ -1,0 +1,40 @@
+id: "abstraction-duplication-first"
+principle_id: "duplication-first"
+title: "Copy first."
+when: "When working on abstraction and the rule 'Duplication First' applies. Duplication is cheaper than an abstraction over an unproven sameness."
+when_not: "The scope of 'Duplication First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Copy first."
+  condition: "always"
+  expected: "Observable result after completing 'Copy first'"
+}
+steps {
+  instruction: "Abstract when the sameness survives its third use."
+  condition: "always"
+  expected: "Observable result after completing 'Abstract when the sameness survives its third use'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a tiny trivial helper may be extracted on second use when the shared shape is unmistakable."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a tiny trivial helper may be extracted on second use when the shared shape is unmistakable'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Code copied stays independent when the copies diverge."
+pitfalls: "Code abstracted over a wrong sameness breaks at every divergence."
+pitfalls: "Abstractions over unproven sameness are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that duplication is cheaper than an abstraction over an unproven sameness."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: abstractions over unproven sameness does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "cs50-abstraction"
+sources: "metz-wrong-abstraction"

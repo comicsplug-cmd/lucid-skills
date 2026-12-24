@@ -1,0 +1,38 @@
+id: "backfills-and-idempotency-processed-window"
+principle_id: "processed-window"
+title: "Track the processed window per source."
+when: "When working on backfills and idempotency and the rule 'Processed Window' applies. An incremental load knows the window it already processed and skips it."
+when_not: "The scope of 'Processed Window' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Track the processed window per source."
+  condition: "always"
+  expected: "Observable result after completing 'Track the processed window per source'"
+}
+steps {
+  instruction: "Resume from it after any failure."
+  condition: "always"
+  expected: "Observable result after completing 'Resume from it after any failure'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a full refresh deliberately ignores the processed window when it rebuilds everything as the recovery path."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a full refresh deliberately ignores the processed window when it rebuilds everything as the recovery path'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Without a remembered window, recovery after failure means either reprocessing everything or skipping data nobody can name."
+pitfalls: "An incremental load that forgets its window is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an incremental load knows the window it already processed and skips it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: an incremental load that forgets its window does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "dbt-incremental"

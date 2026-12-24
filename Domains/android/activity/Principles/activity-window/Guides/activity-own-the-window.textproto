@@ -1,0 +1,33 @@
+id: "activity-own-the-window"
+principle_id: "activity-window"
+title: "Give each screen one activity window."
+when: "A screen draws its UI outside its activity."
+when_not: "The scope of 'Activity Window' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Give the screen one activity."
+  condition: "always"
+  expected: "Observable result after completing 'Give the screen one activity'"
+}
+steps {
+  instruction: "Draw the UI in the activity window."
+  condition: "always"
+  expected: "Observable result after completing 'Draw the UI in the activity window'"
+}
+steps {
+  instruction: "Keep state inside the activity scope."
+  condition: "always"
+  expected: "Observable result after completing 'Keep state inside the activity scope'"
+}
+pitfalls: "Two screens draw in one window."
+pitfalls: "State leaks between screens."
+verify {
+  method: "observation"
+  pass_condition: "Each screen has one activity."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The UI draws inside that activity."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "android-activity"

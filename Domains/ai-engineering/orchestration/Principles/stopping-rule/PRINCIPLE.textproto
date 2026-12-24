@@ -3,7 +3,25 @@ name: "Stopping Rule"
 law: "Runs stop on explicit success, failure, or human checkpoints, not model intuition."
 why: "Agents hit blockers or pause for humans. Durable execution resumes saved state, so terminal states belong in code."
 how: "Name terminal states and success checks, checkpoint progress, and pause for approvals."
-deliberate_break: "A run may end when the model says done. Relying on intuition instead of explicit terminal states is the defect."
-standards: "temporal-durable-execution"
-practitioner_notes: "anthropic-building-effective-agents"
-practitioner_notes: "langgraph"
+scope: "Situations in Orchestration that involve stopping rule."
+break_allowed: true
+deliberate_break {
+  condition: "A run may end when the model says done. Relying on intuition instead of explicit terminal states is the defect."
+  justification: "In the stated situation the trade-off for 'Stopping Rule' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-building-effective-agents"
+  relevance: "Source supports principle 'Stopping Rule' (stopping-rule) of Orchestration: Runs stop on explicit success, failure, or human checkpoints, not model intuition."
+}
+evidence {
+  source_id: "langgraph"
+  relevance: "Source supports principle 'Stopping Rule' (stopping-rule) of Orchestration: Runs stop on explicit success, failure, or human checkpoints, not model intuition."
+}
+evidence {
+  source_id: "temporal-durable-execution"
+  relevance: "Source supports principle 'Stopping Rule' (stopping-rule) of Orchestration: Runs stop on explicit success, failure, or human checkpoints, not model intuition."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

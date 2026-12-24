@@ -3,5 +3,14 @@ name: "Target Size"
 law: "A pointer target must be large enough to hit."
 why: "A small target increases the time and error rate of a pointer action. WCAG 2. 2 sets the minimum at 24 by 24 CSS pixels."
 how: "Make each pointer target at least 24 by 24 CSS pixels. Add space between targets."
-deliberate_break: "Use a smaller target only when it is a duplicate of a larger control. State the duplicate."
-standards: "wcag-target-size-minimum"
+scope: "Situations in Interaction that involve target size."
+break_allowed: true
+deliberate_break {
+  condition: "Use a smaller target only when it is a duplicate of a larger control. State the duplicate."
+  justification: "In the stated situation the trade-off for 'Target Size' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "wcag-target-size-minimum"
+  relevance: "Source supports principle 'Target Size' (target-size) of Interaction: A pointer target must be large enough to hit."
+}

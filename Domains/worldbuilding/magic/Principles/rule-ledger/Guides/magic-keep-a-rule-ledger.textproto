@@ -1,0 +1,39 @@
+id: "magic-keep-a-rule-ledger"
+principle_id: "rule-ledger"
+title: "Write the magic rules in one ledger"
+when: "The hero uses a power that the rules banned last chapter."
+when_not: "The scope of 'Rule Ledger' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List each rule"
+  condition: "always"
+  expected: "Observable result after completing 'List each rule'"
+}
+steps {
+  instruction: "List each exception"
+  condition: "always"
+  expected: "Observable result after completing 'List each exception'"
+}
+steps {
+  instruction: "Check each scene"
+  condition: "always"
+  expected: "Observable result after completing 'Check each scene'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Rule Ledger code artifact 1"
+  language: "rust"
+  body: "pub fn in_ledger(rule: &str, ledger: &[&str]) -> bool { ledger.contains(&rule) }"
+}
+pitfalls: "A new power appears with no rule"
+pitfalls: "The climax breaks the ledger"
+verify {
+  method: "observation"
+  pass_condition: "Each rule is in the ledger"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each scene follows the ledger"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-worldbuilding"

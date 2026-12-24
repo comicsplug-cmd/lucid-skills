@@ -3,7 +3,25 @@ name: "CAP Tradeoff"
 law: "A distributed store gives at most two of consistency, availability, and partition tolerance."
 why: "During a partition a store must choose between consistency and availability. The third guarantee is the one that cannot be had."
 how: "Decide which two the store provides and write down what callers lose in a partition."
-deliberate_break: "A single-node system may claim strong properties trivially. Claiming all three in a distributed system is the defect."
-practitioner_notes: "aws-idempotent-apis"
-practitioner_notes: "kleppmann-locking"
-practitioner_notes: "wikipedia-cap-theorem"
+scope: "Situations in Consistency Models that involve cap tradeoff."
+break_allowed: true
+deliberate_break {
+  condition: "A single-node system may claim strong properties trivially. Claiming all three in a distributed system is the defect."
+  justification: "In the stated situation the trade-off for 'CAP Tradeoff' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-idempotent-apis"
+  relevance: "Source supports principle 'CAP Tradeoff' (cap-tradeoff) of Consistency Models: A distributed store gives at most two of consistency, availability, and partition tolerance."
+}
+evidence {
+  source_id: "kleppmann-locking"
+  relevance: "Source supports principle 'CAP Tradeoff' (cap-tradeoff) of Consistency Models: A distributed store gives at most two of consistency, availability, and partition tolerance."
+}
+evidence {
+  source_id: "wikipedia-cap-theorem"
+  relevance: "Source supports principle 'CAP Tradeoff' (cap-tradeoff) of Consistency Models: A distributed store gives at most two of consistency, availability, and partition tolerance."
+}
+related_guides: "consistency-models-committed-publish"
+related_guides: "consistency-models-consistency-scope"
+related_guides: "consistency-models-duplicate-delivery"

@@ -1,0 +1,35 @@
+id: "integration-style-unknown-fields"
+principle_id: "unknown-fields"
+title: "Version asynchronous schemas and tolerate added fields."
+when: "When working on integration style and the rule 'Unknown Fields' applies. A consumer that rejects unknown fields turns every producer change into an outage."
+when_not: "The scope of 'Unknown Fields' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Version asynchronous schemas and tolerate added fields."
+  condition: "always"
+  expected: "Observable result after completing 'Version asynchronous schemas and tolerate added fields'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a contract that forbids additions explicitly may reject them."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a contract that forbids additions explicitly may reject them'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Additive schema changes are meant to be safe and strict parsing makes them the opposite."
+pitfalls: "Consumers breaking on unknown fields is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a consumer that rejects unknown fields turns every producer change into an outage."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: consumers breaking on unknown fields does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-consumer-driven-contracts"
+sources: "fowler-event-driven"
+sources: "fowler-microservices"

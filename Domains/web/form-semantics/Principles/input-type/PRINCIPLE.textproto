@@ -3,8 +3,29 @@ name: "Input Type"
 law: "The input type is a contract with the keyboard and the password manager."
 why: "Email and tel select the mobile keyboard and autocomplete tokens enable one-tap fill. Autocomplete off breaks both."
 how: "Choose the type and token that describe the data before styling the field."
-deliberate_break: "A free-text field with no matching type may stay text. Forcing autocomplete off or using text for email and tel is the defect."
-standards: "mdn-autocomplete"
-standards: "mdn-input"
-standards: "mdn-iscomposing"
-standards: "wcag-error-id"
+scope: "Situations in Form Semantics that involve input type."
+break_allowed: true
+deliberate_break {
+  condition: "A free-text field with no matching type may stay text. Forcing autocomplete off or using text for email and tel is the defect."
+  justification: "In the stated situation the trade-off for 'Input Type' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-autocomplete"
+  relevance: "Source supports principle 'Input Type' (input-type) of Form Semantics: The input type is a contract with the keyboard and the password manager."
+}
+evidence {
+  source_id: "mdn-input"
+  relevance: "Source supports principle 'Input Type' (input-type) of Form Semantics: The input type is a contract with the keyboard and the password manager."
+}
+evidence {
+  source_id: "mdn-iscomposing"
+  relevance: "Source supports principle 'Input Type' (input-type) of Form Semantics: The input type is a contract with the keyboard and the password manager."
+}
+evidence {
+  source_id: "wcag-error-id"
+  relevance: "Source supports principle 'Input Type' (input-type) of Form Semantics: The input type is a contract with the keyboard and the password manager."
+}
+related_guides: "form-semantics-blur-validation"
+related_guides: "form-semantics-costly-role"
+related_guides: "form-semantics-first-blur"

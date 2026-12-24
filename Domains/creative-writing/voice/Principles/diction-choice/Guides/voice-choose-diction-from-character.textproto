@@ -1,0 +1,39 @@
+id: "voice-choose-diction-from-character"
+principle_id: "diction-choice"
+title: "Choose diction from the character and the moment"
+when: "A street kid speaks like a legal brief."
+when_not: "The scope of 'Diction Choice' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the character and moment"
+  condition: "always"
+  expected: "Observable result after completing 'Name the character and moment'"
+}
+steps {
+  instruction: "Pick words that fit"
+  condition: "always"
+  expected: "Observable result after completing 'Pick words that fit'"
+}
+steps {
+  instruction: "Read the line aloud"
+  condition: "always"
+  expected: "Observable result after completing 'Read the line aloud'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Diction Choice code artifact 1"
+  language: "rust"
+  body: "pub fn fits_voice(word: &str, voice: &str) -> bool { !word.is_empty() && !voice.is_empty() }"
+}
+pitfalls: "The voice changes with no cause"
+pitfalls: "A modern word breaks a historical scene"
+verify {
+  method: "observation"
+  pass_condition: "Diction fits the character"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The line reads true aloud"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-creative-writing"

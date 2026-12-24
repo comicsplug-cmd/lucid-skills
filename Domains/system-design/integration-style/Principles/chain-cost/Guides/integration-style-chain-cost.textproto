@@ -1,0 +1,36 @@
+id: "integration-style-chain-cost"
+principle_id: "chain-cost"
+title: "Count the chain's latency and availability before adding another synchronous hop."
+when: "When working on integration style and the rule 'Chain Cost' applies. A synchronous chain costs the sum of its links' latency and its weakest link's availability."
+when_not: "The scope of 'Chain Cost' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Count the chain's latency and availability before adding another synchronous hop."
+  condition: "always"
+  expected: "Observable result after completing 'Count the chain's latency and availability before adding another synchronous hop'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a co-located call may be cheap."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a co-located call may be cheap'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Five sequential calls at 40ms each and 99."
+pitfalls: "9% uptime each become a slow, fragile 'single' request, even though every service looks healthy alone."
+pitfalls: "A long synchronous chain treated as one call is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a synchronous chain costs the sum of its links' latency and its weakest link's availability."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a long synchronous chain treated as one call does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-consumer-driven-contracts"
+sources: "fowler-event-driven"
+sources: "fowler-microservices"

@@ -1,0 +1,39 @@
+id: "studio-name-and-store-each-work"
+principle_id: "archive-findable"
+title: "Name and store each work so you can find it again"
+when: "A buyer asks for a work that no one can find."
+when_not: "The scope of 'Archive Findable' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Give each work a name and date"
+  condition: "always"
+  expected: "Observable result after completing 'Give each work a name and date'"
+}
+steps {
+  instruction: "Record the place"
+  condition: "always"
+  expected: "Observable result after completing 'Record the place'"
+}
+steps {
+  instruction: "Store file and photo under the name"
+  condition: "always"
+  expected: "Observable result after completing 'Store file and photo under the name'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Archive Findable code artifact 1"
+  language: "rust"
+  body: "pub fn named(title: &str, date: &str) -> bool { !title.is_empty() && !date.is_empty() }"
+}
+pitfalls: "The work has no title in the records"
+pitfalls: "The photo file has a camera name"
+verify {
+  method: "observation"
+  pass_condition: "Each work has a name and date"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each work has one storage place"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-practice"

@@ -1,0 +1,44 @@
+id: "navigation-container-owns-the-stack"
+principle_id: "container-owns-the-stack"
+title: "Let the container manage the stack."
+when: "When working on navigation and the rule 'Container Owns the Stack' applies. The navigation container owns the stack. Links push and the back path returns."
+when_not: "The scope of 'Container Owns the Stack' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Let the container manage the stack."
+  condition: "always"
+  expected: "Observable result after completing 'Let the container manage the stack'"
+}
+steps {
+  instruction: "Add destinations."
+  condition: "always"
+  expected: "Observable result after completing 'Add destinations'"
+}
+steps {
+  instruction: "Do not rebuild the path."
+  condition: "always"
+  expected: "Observable result after completing 'Do not rebuild the path'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a deep link may drive the container's programmatic path."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a deep link may drive the container's programmatic path'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Hand-managed stacks duplicate the container's job and lose its back behaviour, animations and state restoration."
+pitfalls: "Keeping a separate hand-built stack beside it is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the navigation container owns the stack. Links push and the back path returns."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: keeping a separate hand-built stack beside it does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "hws-navigationview"
+sources: "hws-state-observable"

@@ -1,0 +1,33 @@
+id: "doc-types-give-a-support-path"
+principle_id: "support-path"
+title: "Give the reader a support path."
+when: "A document has no support or issue link."
+when_not: "The scope of 'Support Path' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add the issue tracker link."
+  condition: "always"
+  expected: "Observable result after completing 'Add the issue tracker link'"
+}
+steps {
+  instruction: "Add the question channel."
+  condition: "always"
+  expected: "Observable result after completing 'Add the question channel'"
+}
+steps {
+  instruction: "State what to include in a report."
+  condition: "always"
+  expected: "Observable result after completing 'State what to include in a report'"
+}
+pitfalls: "The reader has no place to report a fault."
+pitfalls: "The support link points to a dead page."
+verify {
+  method: "observation"
+  pass_condition: "The support section has a live link."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The report steps are clear."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "writethedocs-guide-2"

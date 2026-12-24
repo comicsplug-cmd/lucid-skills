@@ -1,0 +1,39 @@
+id: "persistence-beyond-key-value"
+principle_id: "beyond-key-value"
+title: "Reach for SwiftData where data sorts, queries or links."
+when: "When working on persistence and the rule 'Beyond Key-Value' applies. SwiftData goes beyond Codable and UserDefaults with sorting, querying and linking."
+when_not: "The scope of 'Beyond Key-Value' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Reach for SwiftData where data sorts, queries or links."
+  condition: "always"
+  expected: "Observable result after completing 'Reach for SwiftData where data sorts, queries or links'"
+}
+steps {
+  instruction: "Keep UserDefaults for lone settings."
+  condition: "always"
+  expected: "Observable result after completing 'Keep UserDefaults for lone settings'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: lone settings and flags stay in UserDefaults."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: lone settings and flags stay in UserDefaults'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Key-value storage answers 'what is the value'."
+pitfalls: "An object graph answers which objects match, in what order, linked to what."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that swiftData goes beyond Codable and UserDefaults with sorting, querying and linking."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "apple-swiftdata-modelcontainer"
+sources: "hws-swiftdata-intro"

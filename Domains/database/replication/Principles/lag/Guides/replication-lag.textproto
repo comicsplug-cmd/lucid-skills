@@ -1,0 +1,35 @@
+id: "replication-lag"
+principle_id: "lag"
+title: "Measure and alert on replay lag in seconds."
+when: "When working on replication and the rule 'Lag' applies. Lag measured in bytes says nothing about staleness."
+when_not: "The scope of 'Lag' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure and alert on replay lag in seconds."
+  condition: "always"
+  expected: "Observable result after completing 'Measure and alert on replay lag in seconds'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a byte-lag alert may remain as a proxy."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a byte-lag alert may remain as a proxy'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Without the write rate, a stalled replica on a quiet system looks healthy."
+pitfalls: "Claiming freshness from bytes alone is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that lag measured in bytes says nothing about staleness."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: claiming freshness from bytes alone does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-replication-monitoring"
+sources: "pg-replication-slots"
+sources: "pg-synchronous-replication"

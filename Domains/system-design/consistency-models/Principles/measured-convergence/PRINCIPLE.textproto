@@ -3,8 +3,29 @@ name: "Measured Convergence"
 law: "A convergence nobody measures is an assumption."
 why: "Divergence from a dropped event or a slow replica stays invisible until a customer reports it."
 how: "Schedule reconciliation and record the result."
-deliberate_break: "A copy refreshed synchronously needs no convergence metric. Convergence assumed is the defect."
-practitioner_notes: "aws-idempotent-apis"
-practitioner_notes: "kleppmann-locking"
-practitioner_notes: "wikipedia-cap-theorem"
-practitioner_notes: "wikipedia-eventual-consistency"
+scope: "Situations in Consistency Models that involve measured convergence."
+break_allowed: true
+deliberate_break {
+  condition: "A copy refreshed synchronously needs no convergence metric. Convergence assumed is the defect."
+  justification: "In the stated situation the trade-off for 'Measured Convergence' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-idempotent-apis"
+  relevance: "Source supports principle 'Measured Convergence' (measured-convergence) of Consistency Models: A convergence nobody measures is an assumption."
+}
+evidence {
+  source_id: "kleppmann-locking"
+  relevance: "Source supports principle 'Measured Convergence' (measured-convergence) of Consistency Models: A convergence nobody measures is an assumption."
+}
+evidence {
+  source_id: "wikipedia-cap-theorem"
+  relevance: "Source supports principle 'Measured Convergence' (measured-convergence) of Consistency Models: A convergence nobody measures is an assumption."
+}
+evidence {
+  source_id: "wikipedia-eventual-consistency"
+  relevance: "Source supports principle 'Measured Convergence' (measured-convergence) of Consistency Models: A convergence nobody measures is an assumption."
+}
+related_guides: "consistency-models-committed-publish"
+related_guides: "consistency-models-consistency-scope"
+related_guides: "consistency-models-duplicate-delivery"

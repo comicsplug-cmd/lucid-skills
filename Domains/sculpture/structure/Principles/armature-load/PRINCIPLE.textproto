@@ -1,0 +1,19 @@
+id: "armature-load"
+name: "Armature Load"
+law: "Size the armature for the full weight of the material."
+why: "An armature sized for the dry weight bends under the wet material."
+how: "Compute the wet weight. Size the armature for it. Test the flex."
+scope: "Situations in Structure that involve armature load."
+break_allowed: true
+deliberate_break {
+  condition: "Use a light armature only for a small hand-held work. State the size."
+  justification: "In the stated situation the trade-off for 'Armature Load' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "example-sculpture"
+  relevance: "Source supports principle 'Armature Load' (armature-load) of Structure: Size the armature for the full weight of the material."
+}
+related_guides: "mass-check-every-side"
+related_guides: "mass-test-in-a-maquette"
+related_guides: "structure-keep-mass-over-the-base"

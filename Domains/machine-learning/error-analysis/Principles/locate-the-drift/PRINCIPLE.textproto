@@ -3,6 +3,21 @@ name: "Locate the Drift"
 law: "Drift is located against a reference window before it is acted on."
 why: "Comparing production data to nothing produces alarms without addresses. The reference window is the benchmark that makes a shift locatable."
 how: "Fix a reference window, compare production distributions to it, and localize where they diverge."
-deliberate_break: "A brand-new product has no reference window yet. The launch distribution becomes the first reference. Comparing against nothing is the defect."
-standards: "mlcc-monitoring"
-practitioner_notes: "madewithml-monitoring"
+scope: "Situations in Error Analysis that involve locate the drift."
+break_allowed: true
+deliberate_break {
+  condition: "A brand-new product has no reference window yet. The launch distribution becomes the first reference. Comparing against nothing is the defect."
+  justification: "In the stated situation the trade-off for 'Locate the Drift' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "madewithml-monitoring"
+  relevance: "Source supports principle 'Locate the Drift' (locate-the-drift) of Error Analysis: Drift is located against a reference window before it is acted on."
+}
+evidence {
+  source_id: "mlcc-monitoring"
+  relevance: "Source supports principle 'Locate the Drift' (locate-the-drift) of Error Analysis: Drift is located against a reference window before it is acted on."
+}
+related_guides: "deployment-and-monitoring-leakage-watched"
+related_guides: "deployment-and-monitoring-monitor-skew-and-age"
+related_guides: "deployment-and-monitoring-skew-monitored"

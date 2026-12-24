@@ -1,0 +1,34 @@
+id: "webgl-hardware-decides"
+principle_id: "hardware-decides"
+title: "Query limits and extensions at startup and adapt the rendering path to what the."
+when: "When working on webgl and the rule 'Hardware Decides' applies. The device's GPU and driver decide what WebGL can do. Capabilities are queried, not assumed."
+when_not: "The scope of 'Hardware Decides' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Query limits and extensions at startup and adapt the rendering path to what the device reports."
+  condition: "always"
+  expected: "Observable result after completing 'Query limits and extensions at startup and adapt the rendering path to what the device reports'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a known fleet may skip checks for capabilities every device in it is verified to have."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a known fleet may skip checks for capabilities every device in it is verified to have'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Limits, extensions and precision differ per device."
+pitfalls: "Assuming a capability that was not queried fails on the device that lacks it."
+pitfalls: "Assuming them for unknown devices is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the device's GPU and driver decide what WebGL can do. Capabilities are queried, not assumed."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: assuming them for unknown devices does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-webgl-api"

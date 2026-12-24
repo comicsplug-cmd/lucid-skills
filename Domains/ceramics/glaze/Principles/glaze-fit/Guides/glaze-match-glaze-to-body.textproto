@@ -1,0 +1,39 @@
+id: "glaze-match-glaze-to-body"
+principle_id: "glaze-fit"
+title: "Match the glaze expansion to the clay body"
+when: "The glaze flakes off the pot after cooling."
+when_not: "The scope of 'Glaze Fit' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Check clay and glaze expansion"
+  condition: "always"
+  expected: "Observable result after completing 'Check clay and glaze expansion'"
+}
+steps {
+  instruction: "Use a matching pair"
+  condition: "always"
+  expected: "Observable result after completing 'Use a matching pair'"
+}
+steps {
+  instruction: "Test a tile"
+  condition: "always"
+  expected: "Observable result after completing 'Test a tile'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Glaze Fit code artifact 1"
+  language: "rust"
+  body: "pub fn match_expansion(clay: f32, glaze: f32) -> bool { (clay - glaze).abs() < 0.1 }"
+}
+pitfalls: "The glaze cracks in a net"
+pitfalls: "The glaze flakes off the rim"
+verify {
+  method: "observation"
+  pass_condition: "The glaze fits the clay body"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The test tile shows no crackle"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-ceramics"

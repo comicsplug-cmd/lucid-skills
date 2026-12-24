@@ -1,0 +1,39 @@
+id: "state-and-mutation-single-storage"
+principle_id: "single-storage"
+title: "Store the fact once."
+when: "When working on state and mutation and the rule 'Single Storage' applies. The same fact is stored in one place and derived everywhere else."
+when_not: "The scope of 'Single Storage' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Store the fact once."
+  condition: "always"
+  expected: "Observable result after completing 'Store the fact once'"
+}
+steps {
+  instruction: "Compute every other copy from it at read time."
+  condition: "always"
+  expected: "Observable result after completing 'Compute every other copy from it at read time'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a cache may intentionally store a derived copy when measured performance requires it."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a cache may intentionally store a derived copy when measured performance requires it'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A fact stored twice is two facts after the first update that reaches only one copy."
+pitfalls: "Two stored truths kept in sync by hand are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the same fact is stored in one place and derived everywhere else."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: two stored truths kept in sync by hand does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "react-state-structure"
+sources: "rust-ownership"

@@ -3,5 +3,17 @@ name: "State and Money First"
 law: "Changes to state or money-handling code need the deepest review."
 why: "Incorrect state or money handling corrupts data and loses customer trust."
 how: "Review state transitions and money calculations with extra care."
-deliberate_break: "Changes to state or money-handling code need the deepest review."
-practitioner_notes: "google-review"
+scope: "Situations in Risky Changes that involve state and money first."
+break_allowed: true
+deliberate_break {
+  condition: "Changes to state or money-handling code need the deepest review."
+  justification: "In the stated situation the trade-off for 'State and Money First' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "google-review"
+  relevance: "Source supports principle 'State and Money First' (state-and-money-first) of Risky Changes: Changes to state or money-handling code need the deepest review."
+}
+related_guides: "author-attention-budget"
+related_guides: "author-diff-scope"
+related_guides: "author-self-review-first"

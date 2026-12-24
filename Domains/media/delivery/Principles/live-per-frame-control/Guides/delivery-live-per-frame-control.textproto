@@ -1,0 +1,40 @@
+id: "delivery-live-per-frame-control"
+principle_id: "live-per-frame-control"
+title: "Use per-frame APIs or filters when frames must be altered in flight."
+when: "When working on delivery and the rule 'Live Per-Frame Control' applies. Live per-frame control requires processing frames individually as they arrive, not after the file is written."
+when_not: "The scope of 'Live Per-Frame Control' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Use per-frame APIs or filters when frames must be altered in flight."
+  condition: "always"
+  expected: "Observable result after completing 'Use per-frame APIs or filters when frames must be altered in flight'"
+}
+steps {
+  instruction: "Keep file-level tools for offline work."
+  condition: "always"
+  expected: "Observable result after completing 'Keep file-level tools for offline work'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: offline batch jobs may deliberately trade per-frame control for throughput and simplicity."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: offline batch jobs may deliberately trade per-frame control for throughput and simplicity'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Live streaming and browser editing must inspect or replace a frame before the next one is due."
+pitfalls: "File-level tools only see the finished stream."
+pitfalls: "Using a batch pipeline where latency is the requirement is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that live per-frame control requires processing frames individually as they arrive, not after the file is written."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: using a batch pipeline where latency is the requirement does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ffmpeg-documentation"
+sources: "mdn-webcodecs"

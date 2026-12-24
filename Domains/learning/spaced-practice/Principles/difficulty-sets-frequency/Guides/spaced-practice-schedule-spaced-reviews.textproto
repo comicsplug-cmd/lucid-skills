@@ -1,0 +1,62 @@
+id: "spaced-practice-schedule-spaced-reviews"
+principle_id: "difficulty-sets-frequency"
+title: "Schedule reviews across expanding gaps instead of cramming."
+when: "Planning study time before an exam or deadline. Building a review calendar or spaced-repetition deck. Tempted to cram everything the night before."
+when_not: "The scope of 'Difficulty Sets Frequency' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Start studying early enough to fit at least four review sessions before the deadline."
+  condition: "always"
+  expected: "Observable result after completing 'Start studying early enough to fit at least four review sessions before the deadline'"
+}
+steps {
+  instruction: "Schedule reviews on expanding gaps (1, 3, 7, 16, 35 days), not on consecutive nights."
+  condition: "always"
+  expected: "Observable result after completing 'Schedule reviews on expanding gaps (1, 3, 7, 16, 35 days), not on consecutive nights'"
+}
+steps {
+  instruction: "Let gaps happen. The effort of recalling after forgetting is the training."
+  condition: "always"
+  expected: "Observable result after completing 'Let gaps happen. The effort of recalling after forgetting is the training'"
+}
+steps {
+  instruction: "Review new or difficult material more often than mastered material."
+  condition: "always"
+  expected: "Observable result after completing 'Review new or difficult material more often than mastered material'"
+}
+steps {
+  instruction: "If time is short, compress the intervals proportionally rather than massing one session."
+  condition: "always"
+  expected: "Observable result after completing 'If time is short, compress the intervals proportionally rather than massing one session'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Difficulty Sets Frequency code artifact 1"
+  language: "python"
+  body: "from datetime import date, timedelta\n\nINTERVALS = [1, 3, 7, 16, 35]\n\ndef schedule(first_studied: date, intervals: list[int] = INTERVALS) -> list[date]:\n    return [first_studied + timedelta(days=sum(intervals[: i + 1])) for i in range(len(intervals))]\n\nstart = date(2026, 12, 15)\nprint(\"review dates:\", \", \".join(d.isoformat() for d in schedule(start)))"
+}
+pitfalls: "One long session before the test → fast gains that decay within days."
+pitfalls: "Reviewing everything on the same interval → hard and easy items need different gaps."
+pitfalls: "Treating forgetting between sessions as failure → it is the mechanism that makes recall effortful."
+pitfalls: "Re-reading during the gap instead of recalling → the spacing effect is lost."
+verify {
+  method: "observation"
+  pass_condition: "The plan has at least four sessions spread over different days."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Gaps between sessions grow rather than shrink."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Hard or new items appear more often than mastered ones."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A compressed plan shortens gaps proportionally and still keeps them apart."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ls-six-strategies-posters"
+sources: "wikipedia-spaced-repetition"

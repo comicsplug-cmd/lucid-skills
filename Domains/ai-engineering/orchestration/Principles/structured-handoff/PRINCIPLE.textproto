@@ -3,7 +3,25 @@ name: "Structured Handoff"
 law: "Every handoff between steps passes a structured, validated artifact."
 why: "Workflows orchestrate code paths and agents direct themselves. Free-form prose between steps loses state and hides schema drift."
 how: "Define a schema for each handoff, validate it at the boundary, and include provenance with the payload."
-deliberate_break: "Steps may pass free-form prose. Handing off unvalidated text between agents is the defect."
-standards: "temporal-durable-execution"
-practitioner_notes: "anthropic-building-effective-agents"
-practitioner_notes: "langgraph"
+scope: "Situations in Orchestration that involve structured handoff."
+break_allowed: true
+deliberate_break {
+  condition: "Steps may pass free-form prose. Handing off unvalidated text between agents is the defect."
+  justification: "In the stated situation the trade-off for 'Structured Handoff' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-building-effective-agents"
+  relevance: "Source supports principle 'Structured Handoff' (structured-handoff) of Orchestration: Every handoff between steps passes a structured, validated artifact."
+}
+evidence {
+  source_id: "langgraph"
+  relevance: "Source supports principle 'Structured Handoff' (structured-handoff) of Orchestration: Every handoff between steps passes a structured, validated artifact."
+}
+evidence {
+  source_id: "temporal-durable-execution"
+  relevance: "Source supports principle 'Structured Handoff' (structured-handoff) of Orchestration: Every handoff between steps passes a structured, validated artifact."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

@@ -3,5 +3,17 @@ name: "Signed Session"
 law: "A session payload the client carries is trusted only when its integrity is verified."
 why: "An unsigned cookie is an input like any other, so a user who edits it becomes an admin in the server's eyes."
 how: "Sign or encrypt client-carried session state and verify it on every request."
-deliberate_break: "A cookie holding only a theme preference may be unsigned. Trusting an unsigned session payload is the defect."
-practitioner_notes: "owasp-session-management"
+scope: "Situations in Sessions that involve signed session."
+break_allowed: true
+deliberate_break {
+  condition: "A cookie holding only a theme preference may be unsigned. Trusting an unsigned session payload is the defect."
+  justification: "In the stated situation the trade-off for 'Signed Session' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "owasp-session-management"
+  relevance: "Source supports principle 'Signed Session' (signed-session) of Sessions: A session payload the client carries is trusted only when its integrity is verified."
+}
+related_guides: "authentication-session"
+related_guides: "sessions-fixation"
+related_guides: "sessions-idle-only"

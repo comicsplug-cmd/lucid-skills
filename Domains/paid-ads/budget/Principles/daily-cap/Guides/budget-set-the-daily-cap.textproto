@@ -1,0 +1,33 @@
+id: "budget-set-the-daily-cap"
+principle_id: "daily-cap"
+title: "Set the daily cap before the campaign starts."
+when: "A campaign has no daily cap."
+when_not: "The scope of 'Daily Cap' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set the daily cap."
+  condition: "always"
+  expected: "Observable result after completing 'Set the daily cap'"
+}
+steps {
+  instruction: "Set the monthly cap."
+  condition: "always"
+  expected: "Observable result after completing 'Set the monthly cap'"
+}
+steps {
+  instruction: "Stop at the cap."
+  condition: "always"
+  expected: "Observable result after completing 'Stop at the cap'"
+}
+pitfalls: "The campaign spends the month budget in one day."
+pitfalls: "No one watches the spend."
+verify {
+  method: "observation"
+  pass_condition: "Each campaign has a daily cap."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each campaign stops at the cap."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ppc-measurable"

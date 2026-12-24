@@ -1,0 +1,35 @@
+id: "client-routing-back"
+principle_id: "back"
+title: "Store scroll with the entry and restore it on popstate."
+when: "When working on client routing and the rule 'Back' applies. Back is a promise about position, not just about view."
+when_not: "The scope of 'Back' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Store scroll with the entry and restore it on popstate."
+  condition: "always"
+  expected: "Observable result after completing 'Store scroll with the entry and restore it on popstate'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a deliberate reset such as a fresh search may scroll to the top."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a deliberate reset such as a fresh search may scroll to the top'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Restoring the view but scrolling to the top makes the user repeat the search that got them there."
+pitfalls: "Restoring a previous view without its scroll position is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that back is a promise about position, not just about view."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: restoring a previous view without its scroll position does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-history"
+sources: "mdn-scrollrestoration"
+sources: "wcag-focus-order"

@@ -1,0 +1,39 @@
+id: "judgment-give-a-reason"
+principle_id: "reason-for-judgment"
+title: "Give a reason for each judgement"
+when: "The review says the show is bad and stops."
+when_not: "The scope of 'Reason For Judgment' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the judgement"
+  condition: "always"
+  expected: "Observable result after completing 'Write the judgement'"
+}
+steps {
+  instruction: "Write the reason from the work"
+  condition: "always"
+  expected: "Observable result after completing 'Write the reason from the work'"
+}
+steps {
+  instruction: "Check the support"
+  condition: "always"
+  expected: "Observable result after completing 'Check the support'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Reason For Judgment code artifact 1"
+  language: "rust"
+  body: "pub fn has_reason(reason: &str) -> bool { !reason.trim().is_empty() }"
+}
+pitfalls: "The review says boring with no cause"
+pitfalls: "The reader cannot check the claim"
+verify {
+  method: "observation"
+  pass_condition: "Each judgement has a reason"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The reason points to the work"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-criticism"

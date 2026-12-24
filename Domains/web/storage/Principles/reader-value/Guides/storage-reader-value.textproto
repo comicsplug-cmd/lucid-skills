@@ -1,0 +1,38 @@
+id: "storage-reader-value"
+principle_id: "reader-value"
+title: "Choose the store by who reads it rather than by which API is simplest."
+when: "When working on storage and the rule 'Reader Value' applies. A value lives where its reader can reach it."
+when_not: "The scope of 'Reader Value' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Choose the store by who reads it rather than by which API is simplest."
+  condition: "always"
+  expected: "Observable result after completing 'Choose the store by who reads it rather than by which API is simplest'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a value read only in the browser may stay in web storage."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a value read only in the browser may stay in web storage'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A cookie travels with the request."
+pitfalls: "LocalStorage is invisible to the server, so a value the server needs cannot live there without a round trip."
+pitfalls: "Values the server needs kept out of cookies are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a value lives where its reader can reach it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: values the server needs kept out of cookies does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-cookies-guide"
+sources: "mdn-eviction"
+sources: "mdn-indexeddb"
+sources: "mdn-webstorage"
+sources: "owasp-html5"

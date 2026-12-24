@@ -3,7 +3,25 @@ name: "Power Factors Planned"
 law: "Power is planned from its factors. Effect size, sample size, variation. Before data collection."
 why: "Factors affecting power are knowable in advance. A study whose power was never computed gambles its conclusion on its budget."
 how: "Compute power from the factors before collecting. A study that cannot detect its target effect should not run."
-deliberate_break: "A pilot or feasibility study may run underpowered by design when its declared purpose is to estimate variance for the real trial, not to test. Reporting its null result as evidence of no effect is the defect."
-standards: "ose-power"
-practitioner_notes: "sdw-power"
-practitioner_notes: "sdw-stopping-rules"
+scope: "Situations in Experiments that involve power factors planned."
+break_allowed: true
+deliberate_break {
+  condition: "A pilot or feasibility study may run underpowered by design when its declared purpose is to estimate variance for the real trial, not to test. Reporting its null result as evidence of no effect is the defect."
+  justification: "In the stated situation the trade-off for 'Power Factors Planned' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ose-power"
+  relevance: "Source supports principle 'Power Factors Planned' (power-factors-planned) of Experiments: Power is planned from its factors. Effect size, sample size, variation. Before data collection."
+}
+evidence {
+  source_id: "sdw-power"
+  relevance: "Source supports principle 'Power Factors Planned' (power-factors-planned) of Experiments: Power is planned from its factors. Effect size, sample size, variation. Before data collection."
+}
+evidence {
+  source_id: "sdw-stopping-rules"
+  relevance: "Source supports principle 'Power Factors Planned' (power-factors-planned) of Experiments: Power is planned from its factors. Effect size, sample size, variation. Before data collection."
+}
+related_guides: "experiments-enough-data-or-missed-effects"
+related_guides: "experiments-plan-power-before-collecting"
+related_guides: "regression-check-regression-to-the-mean"

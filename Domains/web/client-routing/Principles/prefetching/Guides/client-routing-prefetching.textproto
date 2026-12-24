@@ -1,0 +1,36 @@
+id: "client-routing-prefetching"
+principle_id: "prefetching"
+title: "Prefetch on intent, from pointer entry or intersection."
+when: "When working on client routing and the rule 'Prefetching' applies. Prefetching everything competes with the first paint."
+when_not: "The scope of 'Prefetching' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Prefetch on intent, from pointer entry or intersection."
+  condition: "always"
+  expected: "Observable result after completing 'Prefetch on intent, from pointer entry or intersection'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a tiny app with one likely next route may prefetch eagerly."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a tiny app with one likely next route may prefetch eagerly'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Loading all twelve routes on page load spends bandwidth on pages the visitor may never open."
+pitfalls: "Prefetching every route on load is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that prefetching everything competes with the first paint."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: prefetching every route on load does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-history"
+sources: "mdn-prefetch"
+sources: "mdn-scrollrestoration"
+sources: "wcag-focus-order"

@@ -3,8 +3,29 @@ name: "Contrast"
 law: "Contrast is a relation, not a property."
 why: "A foreground has no ratio until a background is named, so checking a colour in isolation checks nothing that will appear on screen."
 how: "Every ink token declares its surface, and each pair is measured rather than eyeballed."
-deliberate_break: "Decorative elements with no information may ignore contrast. Text or controls below the required ratio are the defect."
-standards: "uswds-color"
-standards: "wcag-contrast-minimum"
-standards: "wcag-non-text-contrast"
-standards: "wcag-use-of-color"
+scope: "Situations in Colour that involve contrast."
+break_allowed: true
+deliberate_break {
+  condition: "Decorative elements with no information may ignore contrast. Text or controls below the required ratio are the defect."
+  justification: "In the stated situation the trade-off for 'Contrast' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "uswds-color"
+  relevance: "Source supports principle 'Contrast' (contrast) of Colour: Contrast is a relation, not a property."
+}
+evidence {
+  source_id: "wcag-contrast-minimum"
+  relevance: "Source supports principle 'Contrast' (contrast) of Colour: Contrast is a relation, not a property."
+}
+evidence {
+  source_id: "wcag-non-text-contrast"
+  relevance: "Source supports principle 'Contrast' (contrast) of Colour: Contrast is a relation, not a property."
+}
+evidence {
+  source_id: "wcag-use-of-color"
+  relevance: "Source supports principle 'Contrast' (contrast) of Colour: Contrast is a relation, not a property."
+}
+related_guides: "colour-elevation"
+related_guides: "colour-naming"
+related_guides: "colour-ramp"

@@ -1,0 +1,36 @@
+id: "motion-easing"
+principle_id: "easing"
+title: "Match ease-out to entering, ease-in to leaving, ease-in-out to a move."
+when: "When working on motion and the rule 'Easing' applies. Easing is the physical story of the movement."
+when_not: "The scope of 'Easing' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Match ease-out to entering, ease-in to leaving, ease-in-out to a move."
+  condition: "always"
+  expected: "Observable result after completing 'Match ease-out to entering, ease-in to leaving, ease-in-out to a move'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a conveyor-like mechanical loop may stay linear."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a conveyor-like mechanical loop may stay linear'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Something arriving decelerates into place, something leaving accelerates away, and a move between two resting places does both."
+pitfalls: "The wrong curve makes the same path read as a different event."
+pitfalls: "Natural movement with no acceleration story is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that easing is the physical story of the movement."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: natural movement with no acceleration story does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "carbon-motion"
+sources: "mdn-reduced-motion"
+sources: "webdev-animations"

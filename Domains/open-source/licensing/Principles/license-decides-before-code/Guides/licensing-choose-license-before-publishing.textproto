@@ -1,0 +1,63 @@
+id: "licensing-choose-license-before-publishing"
+principle_id: "license-decides-before-code"
+title: "Choose and ship the license before the first public commit."
+when: "Publishing a new repository publicly. A project has no LICENSE file. Redistributing a copy or a binary."
+when_not: "The scope of 'License Decides Before Code' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Decide the license before the first public commit. Published code without one is all rights reserved."
+  condition: "always"
+  expected: "Observable result after completing 'Decide the license before the first public commit. Published code without one is all rights reserved'"
+}
+steps {
+  instruction: "Choose copyleft when derivatives must stay free. Permissive when adoption matters more."
+  condition: "always"
+  expected: "Observable result after completing 'Choose copyleft when derivatives must stay free. Permissive when adoption matters more'"
+}
+steps {
+  instruction: "Add the LICENSE text and copyright notice at the repository root and in every release artifact."
+  condition: "always"
+  expected: "Observable result after completing 'Add the LICENSE text and copyright notice at the repository root and in every release artifact'"
+}
+steps {
+  instruction: "Keep third-party notices in every redistributed copy."
+  condition: "always"
+  expected: "Observable result after completing 'Keep third-party notices in every redistributed copy'"
+}
+steps {
+  instruction: "Record the license choice in the README and package metadata."
+  condition: "always"
+  expected: "Observable result after completing 'Record the license choice in the README and package metadata'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "License Decides Before Code code artifact 1"
+  language: "bash"
+  body: "# Before the first public push: no license means all rights reserved by default.\n# Permissive (adoption first): MIT — https://choosealicense.com/licenses/mit/\n# Copyleft (derivatives stay free): GPL-3.0 — https://www.gnu.org/licenses/gpl-3.0.en.html\nls LICENSE COPYING NOTICE 2>/dev/null\n# A permissive license binds users to keep the notice in every copy:\ntar -tzf dist/app-1.4.0.tar.gz | grep -E '^(LICENSE|NOTICE)$'"
+}
+pitfalls: "Publishing without a license → nobody may legally reuse it."
+pitfalls: "Choosing the license after contributors arrive → every contributor must consent."
+pitfalls: "Stripping LICENSE or NOTICE from binaries → the permission granted is voided."
+pitfalls: "Mixing permissive and copyleft code without checking compatibility → unshippable release."
+verify {
+  method: "observation"
+  pass_condition: "LICENSE exists at the repository root before the first public commit."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The chosen license matches the stated goal (copyleft for derivatives staying free, permissive for adoption)."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every release archive lists LICENSE and NOTICE at its root."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Package metadata names the same license as the LICENSE file."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "gnu-gpl3"
+sources: "mit-license"
+sources: "starting-a-project"

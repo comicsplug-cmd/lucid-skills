@@ -1,0 +1,40 @@
+id: "webgl-version-2-broadens"
+principle_id: "version-2-broadens"
+title: "Target WebGL 2 where the audience's browsers support it and fall back to 1."
+when: "When working on webgl and the rule 'Version 2 Broadens' applies. WebGL 2 supports much of the OpenGL ES 3. 0 feature set that WebGL 1 lacks."
+when_not: "The scope of 'Version 2 Broadens' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Target WebGL 2 where the audience's browsers support it and fall back to 1."
+  condition: "always"
+  expected: "Observable result after completing 'Target WebGL 2 where the audience's browsers support it and fall back to 1'"
+}
+steps {
+  instruction: "0 only for the remainder."
+  condition: "always"
+  expected: "Observable result after completing '0 only for the remainder'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a legacy or embedded browser audience may pin the code to WebGL 1 deliberately."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a legacy or embedded browser audience may pin the code to WebGL 1 deliberately'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Features such as instancing and multiple render targets arrive with WebGL 2."
+pitfalls: "Writing only to the 1."
+pitfalls: "0 feature set avoids them."
+pitfalls: "0-only features without a fallback is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that webGL 2 supports much of the OpenGL ES 3. 0 feature set that WebGL 1 lacks."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: 0-only features without a fallback does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-webgl-api"

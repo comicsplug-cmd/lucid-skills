@@ -1,0 +1,36 @@
+id: "layout-continuity"
+principle_id: "continuity"
+title: "Lay sequences on one continuous axis and keep interruptions out of the path."
+when: "When working on layout and the rule 'Continuity' applies. The eye follows a continuous line through a layout rather than jumping between fragments."
+when_not: "The scope of 'Continuity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Lay sequences on one continuous axis and keep interruptions out of the path."
+  condition: "always"
+  expected: "Observable result after completing 'Lay sequences on one continuous axis and keep interruptions out of the path'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a deliberate interruption may mark a break in the sequence."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a deliberate interruption may mark a break in the sequence'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Elements along one curve or axis read as a single sequence, so a broken axis reads as a broken sequence."
+pitfalls: "An axis broken by accident is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the eye follows a continuous line through a layout rather than jumping between fragments."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: an axis broken by accident does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "smashing-flow"
+sources: "uxlaw-common-region"
+sources: "uxlaw-proximity"
+sources: "wikipedia-gestalt-grouping"

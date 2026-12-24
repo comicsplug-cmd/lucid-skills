@@ -1,0 +1,33 @@
+id: "document-structure-outline-before-text"
+principle_id: "outline-first"
+title: "Write the headings before the body."
+when: "You write a document with more than one section."
+when_not: "The scope of 'Outline First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write each heading."
+  condition: "always"
+  expected: "Observable result after completing 'Write each heading'"
+}
+steps {
+  instruction: "Put one idea under each heading."
+  condition: "always"
+  expected: "Observable result after completing 'Put one idea under each heading'"
+}
+steps {
+  instruction: "Write the body text for each heading."
+  condition: "always"
+  expected: "Observable result after completing 'Write the body text for each heading'"
+}
+pitfalls: "The document has one long section with no heading."
+pitfalls: "Two headings cover the same idea."
+verify {
+  method: "observation"
+  pass_condition: "Each heading covers one idea."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The headings appear before the body text."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-ste"

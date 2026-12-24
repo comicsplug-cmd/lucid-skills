@@ -1,0 +1,33 @@
+id: "segmentation-prove-the-claim"
+principle_id: "proof-claim"
+title: "Back each claim with proof."
+when: "A campaign makes a claim with no proof."
+when_not: "The scope of 'Proof Claim' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the claim."
+  condition: "always"
+  expected: "Observable result after completing 'Write the claim'"
+}
+steps {
+  instruction: "Add the proof that the segment trusts."
+  condition: "always"
+  expected: "Observable result after completing 'Add the proof that the segment trusts'"
+}
+steps {
+  instruction: "Remove the claim if no proof exists."
+  condition: "always"
+  expected: "Observable result after completing 'Remove the claim if no proof exists'"
+}
+pitfalls: "The claim says best with no measure."
+pitfalls: "The proof is from a source the segment rejects."
+verify {
+  method: "observation"
+  pass_condition: "Each claim has a proof."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each proof fits the segment."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mkt-customer"

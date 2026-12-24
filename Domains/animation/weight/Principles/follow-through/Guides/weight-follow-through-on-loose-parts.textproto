@@ -1,0 +1,39 @@
+id: "weight-follow-through-on-loose-parts"
+principle_id: "follow-through"
+title: "Let loose parts finish after the body stops"
+when: "The cape stops at the same frame as the body."
+when_not: "The scope of 'Follow Through' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Stop the main body"
+  condition: "always"
+  expected: "Observable result after completing 'Stop the main body'"
+}
+steps {
+  instruction: "Continue hair and cloth"
+  condition: "always"
+  expected: "Observable result after completing 'Continue hair and cloth'"
+}
+steps {
+  instruction: "Settle them after"
+  condition: "always"
+  expected: "Observable result after completing 'Settle them after'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Follow Through code artifact 1"
+  language: "rust"
+  body: "pub fn settles(after: u32, stop: u32) -> bool { after > stop }"
+}
+pitfalls: "The cape looks glued to the back"
+pitfalls: "The stop looks frozen"
+verify {
+  method: "observation"
+  pass_condition: "Loose parts finish after the body"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The settle reads as weight"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-animation"

@@ -1,0 +1,37 @@
+id: "colour-theory-lightness"
+principle_id: "lightness"
+title: "Build the lightness hierarchy first and check it in greyscale before fixing hues."
+when: "When working on colour theory and the rule 'Lightness' applies. Lightness contrast carries legibility regardless of hue."
+when_not: "The scope of 'Lightness' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Build the lightness hierarchy first and check it in greyscale before fixing hues."
+  condition: "always"
+  expected: "Observable result after completing 'Build the lightness hierarchy first and check it in greyscale before fixing hues'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: adjacent hues with deliberately equal lightness may blend for decoration."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: adjacent hues with deliberately equal lightness may blend for decoration'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Hue and saturation have little effect on reading performance."
+pitfalls: "The light-dark contrast between text and background must hold for every reader."
+pitfalls: "Expecting hue alone to keep text legible is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that lightness contrast carries legibility regardless of hue."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: expecting hue alone to keep text legible does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-oklch"
+sources: "wcag-contrast-minimum"
+sources: "webaim-colorblind"
+sources: "wikipedia-color-theory"

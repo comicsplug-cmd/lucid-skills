@@ -1,0 +1,36 @@
+id: "headers-csp"
+principle_id: "csp"
+title: "Send CSP as a header with nonces or hashes and no unsafe-inline."
+when: "When working on headers and the rule 'CSP' applies. Content Security Policy is a response-header allowlist for what the browser may load."
+when_not: "The scope of 'CSP' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Send CSP as a header with nonces or hashes and no unsafe-inline."
+  condition: "always"
+  expected: "Observable result after completing 'Send CSP as a header with nonces or hashes and no unsafe-inline'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a static, fully trusted page may start with a report-only policy."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a static, fully trusted page may start with a report-only policy'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Without it, any injection can run any script."
+pitfalls: "With a weak one, unsafe-inline reopens the same door."
+pitfalls: "No policy, or one defeated by unsafe-inline, is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that content Security Policy is a response-header allowlist for what the browser may load."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: no policy, or one defeated by unsafe-inline, does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-cors-credentials"
+sources: "mdn-csp"
+sources: "owasp-headers"

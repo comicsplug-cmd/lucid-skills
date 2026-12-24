@@ -1,0 +1,33 @@
+id: "test-doubles-interaction-check"
+principle_id: "interaction-check"
+title: "Assert that expected calls were made to collaborators."
+when: "When working on test doubles and the rule 'Interaction Check' applies. Interactions with collaborators are verified, not only state."
+when_not: "The scope of 'Interaction Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Assert that expected calls were made to collaborators."
+  condition: "always"
+  expected: "Observable result after completing 'Assert that expected calls were made to collaborators'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: state may be asserted without verifying calls."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: state may be asserted without verifying calls'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Asserting end state without checking calls can hide the wrong collaborator being used."
+pitfalls: "Never checking interactions is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that interactions with collaborators are verified, not only state."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: never checking interactions does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "martin-fowler-mocks"

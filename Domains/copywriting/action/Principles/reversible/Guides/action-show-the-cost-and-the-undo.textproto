@@ -1,0 +1,50 @@
+id: "action-show-the-cost-and-the-undo"
+principle_id: "reversible"
+title: "Show the cost and the undo path."
+when: "A CTA starts a paid plan, a subscription, or a data-storing account."
+when_not: "The scope of 'Reversible' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put the price, the billing period, and the renewal date next to the button."
+  condition: "always"
+  expected: "Observable result after completing 'Put the price, the billing period, and the renewal date next to the button'"
+}
+steps {
+  instruction: "Name the data the action stores and who can see it."
+  condition: "always"
+  expected: "Observable result after completing 'Name the data the action stores and who can see it'"
+}
+steps {
+  instruction: "Show the cancel or return path in the same flow, before the click."
+  condition: "always"
+  expected: "Observable result after completing 'Show the cancel or return path in the same flow, before the click'"
+}
+steps {
+  instruction: "Test the exit yourself: cancel, return, or delete the account."
+  condition: "always"
+  expected: "Observable result after completing 'Test the exit yourself: cancel, return, or delete the account'"
+}
+steps {
+  instruction: "Keep the exit visible after the click, not buried in a menu."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the exit visible after the click, not buried in a menu'"
+}
+pitfalls: "The price appears only after the account is created."
+pitfalls: "The cancel link is hidden in a help article."
+pitfalls: "The trial converts to a paid plan without a reminder."
+verify {
+  method: "observation"
+  pass_condition: "The cost and renewal are visible before the click."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The undo path is named and works."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The exit is reachable after the click without support."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "case-cancel-flow"
+sources: "eu-crd-8-2"

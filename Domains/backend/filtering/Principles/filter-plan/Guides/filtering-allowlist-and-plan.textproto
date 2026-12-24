@@ -1,0 +1,57 @@
+id: "filtering-allowlist-and-plan"
+principle_id: "filter-plan"
+title: "Allowlist filter fields, bind values and read the plan."
+when: "A filter grammar accepts arbitrary columns. A new filter makes the endpoint scan. An unknown parameter silently returns everything."
+when_not: "The scope of 'Filter Plan' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Fix the set of filterable fields and bind every value as a parameter."
+  condition: "always"
+  expected: "Observable result after completing 'Fix the set of filterable fields and bind every value as a parameter'"
+}
+steps {
+  instruction: "Pair each allowed filter with an index and read the query plan before shipping."
+  condition: "always"
+  expected: "Observable result after completing 'Pair each allowed filter with an index and read the query plan before shipping'"
+}
+steps {
+  instruction: "Make the default sort total with a unique tiebreaker so pagination can resume."
+  condition: "always"
+  expected: "Observable result after completing 'Make the default sort total with a unique tiebreaker so pagination can resume'"
+}
+steps {
+  instruction: "Reject unknown fields with a 400 that names the field."
+  condition: "always"
+  expected: "Observable result after completing 'Reject unknown fields with a 400 that names the field'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Filter Plan code artifact 1"
+  language: "python"
+  body: "import sqlite3\n\nALLOWED = {'status': 'status', 'region': 'region'}     # the exposed grammar is this set\n\ndef build_query(params):\n    unknown = set(params) - set(ALLOWED) - {'sort'}\n    if unknown:\n        return 400, f\"unknown filter field: {sorted(unknown)[0]}\"\n    where = ' AND '.join(f'{ALLOWED[k]}=?' for k in params if k in ALLOWED)\n    sql = 'SELECT id, status, region FROM reports'\n    if where:\n        sql += f' WHERE {where}'\n    sql += ' ORDER BY created_at, id'                  # total order: ties end at the unique key\n    return 200, (sql, [v for k, v in params.items() if k in ALLOWED])\n\ndb = sqlite3.connect(':memory:')\ndb.execute('CREATE TABLE reports (id TEXT, status TEXT, region TEXT, created_at TEXT)')\ndb.execute('CREATE INDEX idx_reports_status ON reports (status, created_at, id)')\nprint(build_query({'status': 'open', 'bogus': 'x'})[0])\nstatus, (sql, values) = build_query({'status': 'open'})\nprint(sql, values)\nplan = db.execute('EXPLAIN QUERY PLAN ' + sql, values).fetchall()\nprint([row[-1] for row in plan])                        # read the plan, not just the SQL"
+}
+pitfalls: "Client-named columns → injection surface plus an unbounded scan."
+pitfalls: "Filter without an index → the grammar expresses what the database cannot answer."
+pitfalls: "Sort with ties → the cursor has no unique place to resume and pages disagree."
+pitfalls: "Unknown field ignored → the whole collection looks like a valid answer."
+verify {
+  method: "observation"
+  pass_condition: "Only allowlisted fields reach the query and every value is bound."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each allowed filter has a supporting index whose plan was read."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The default sort ends with a unique key."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Unknown fields are rejected with a 400 naming the field."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "owasp-sqli"
+sources: "pg-explain"

@@ -1,0 +1,71 @@
+id: "concurrency-spawn-independent-work"
+principle_id: "independent-parts"
+title: "Spawn threads for independent work and join them."
+when: "A CPU-bound job blocks the main thread. Looping over items that can be processed in parallel. A worker must run alongside the caller and return a result."
+when_not: "The scope of 'Independent Parts' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Partition the work into independent parts that share no mutable state. Dependent steps stay in one thread."
+  condition: "always"
+  expected: "Observable result after completing 'Partition the work into independent parts that share no mutable state. Dependent steps stay in one thread'"
+}
+steps {
+  instruction: "Move exactly what each closure needs: thread::spawn(move ||. ) takes ownership of captured values."
+  condition: "always"
+  expected: "Observable result after completing 'Move exactly what each closure needs: thread::spawn(move ||. ) takes ownership of captured values'"
+}
+steps {
+  instruction: "Keep the JoinHandle and call join() to wait and collect the Result. A dropped handle detaches the thread."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the JoinHandle and call join() to wait and collect the Result. A dropped handle detaches the thread'"
+}
+steps {
+  instruction: "Use thread::scope when workers must borrow non-'static data. The scope proves they join before it drops."
+  condition: "always"
+  expected: "Observable result after completing 'Use thread::scope when workers must borrow non-'static data. The scope proves they join before it drops'"
+}
+steps {
+  instruction: "Send results through mpsc::channel when producers outnumber consumers or completion order is not fixed."
+  condition: "always"
+  expected: "Observable result after completing 'Send results through mpsc::channel when producers outnumber consumers or completion order is not fixed'"
+}
+steps {
+  instruction: "Share read-only data with Arc<T>. For shared mutation use Arc<Mutex<T>> and keep the lock scope minimal."
+  condition: "always"
+  expected: "Observable result after completing 'Share read-only data with Arc<T>. For shared mutation use Arc<Mutex<T>> and keep the lock scope minimal'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Independent Parts code artifact 1"
+  language: "rust"
+  body: "use std::sync::mpsc;\nuse std::thread;\nuse std::time::Duration;\n\nfn main() {\n    let data = vec![1u64, 2, 3, 4];\n\n    // Scoped threads: workers borrow `data` — no Arc, no clone.\n    let totals: Vec<u64> = thread::scope(|s| {\n        let handles: Vec<_> = data\n            .chunks(2)\n            .map(|chunk| s.spawn(move || chunk.iter().sum::<u64>()))\n            .collect();\n        handles.into_iter().map(|h| h.join().unwrap()).collect()\n    });\n    println!(\"totals: {totals:?}\");\n\n    // Owned spawn + channel: results arrive as workers finish.\n    let (tx, rx) = mpsc::channel();\n    for (i, total) in totals.into_iter().enumerate() {\n        let tx = tx.clone();\n        thread::spawn(move || {\n            thread::sleep(Duration::from_millis(10 * (i as u64 + 1)));\n            tx.send((i, total)).unwrap();\n        });\n    }\n    drop(tx);                                    // close the channel so rx ends after all sends\n    let mut results: Vec<(usize, u64)> = rx.iter().collect();\n    results.sort_by_key(|(i, _)| *i);            // completion order is not spawn order\n    println!(\"results: {results:?}\");\n}"
+}
+pitfalls: "Dropping a JoinHandle without joining → the thread detaches. Main may exit before it finishes."
+pitfalls: "Spawning one thread per tiny item → spawn overhead dominates. Chunk the work first."
+pitfalls: "Capturing a non-'static borrow in thread::spawn → compile error. Move ownership or use thread::scope."
+pitfalls: "Sharing Rc<RefCell<T>> across threads → not Send. Use Arc<Mutex<T>> and name what is shared."
+pitfalls: "Holding a MutexGuard across I/O or a long computation → every worker serializes. Lock, copy, unlock."
+pitfalls: "Assuming threads finish in spawn order → the scheduler decides. Index and sort results when order matters."
+verify {
+  method: "observation"
+  pass_condition: "A test runs the parallel path and asserts the result equals the sequential result."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every spawned handle is joined, or its detach is documented in a comment."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Cargo check passes with no Rc or RefCell in threaded code."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Cargo test passes in the default parallel test runner and with --test-threads=1."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "rust-channels"
+sources: "rust-shared-state"
+sources: "rust-threads"
+sources: "rust-variables"

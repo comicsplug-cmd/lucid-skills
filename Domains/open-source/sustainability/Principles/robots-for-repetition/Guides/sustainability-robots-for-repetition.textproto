@@ -1,0 +1,41 @@
+id: "sustainability-robots-for-repetition"
+principle_id: "robots-for-repetition"
+title: "Automate the repetitive maintainer chores first."
+when: "When working on sustainability and the rule 'Robots for Repetition' applies. Repetitive maintainer work is handed to automation before it is handed to a person."
+when_not: "The scope of 'Robots for Repetition' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Automate the repetitive maintainer chores first."
+  condition: "always"
+  expected: "Observable result after completing 'Automate the repetitive maintainer chores first'"
+}
+steps {
+  instruction: "Spend people on decisions only people can make."
+  condition: "always"
+  expected: "Observable result after completing 'Spend people on decisions only people can make'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a chore a robot cannot judge (a sensitive security report, a conduct case) stays with a person."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a chore a robot cannot judge (a sensitive security report, a conduct case) stays with a person'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Work a bot can do."
+pitfalls: "Stale sweeps, welcome messages, label routing."
+pitfalls: "Spends the human attention that judgement calls actually need."
+pitfalls: "Automating judgement calls is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that repetitive maintainer work is handed to automation before it is handed to a person."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: automating judgement calls does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "best-practices"
+sources: "starting-a-project"

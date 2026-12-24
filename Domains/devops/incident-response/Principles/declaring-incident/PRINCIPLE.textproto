@@ -3,5 +3,17 @@ name: "Declaring Incident"
 law: "Declare an incident before the impact grows. Late declaration converts a small failure into an outage."
 why: "Hesitating to declare costs more time than an early false alarm."
 how: "Empower any engineer to declare an incident and name a commander immediately."
-deliberate_break: "Declaring an incident too late converts a small failure into an outage."
-practitioner_notes: "sre-book"
+scope: "Situations in Incident Response that involve declaring incident."
+break_allowed: true
+deliberate_break {
+  condition: "Declaring an incident too late converts a small failure into an outage."
+  justification: "In the stated situation the trade-off for 'Declaring Incident' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "sre-book"
+  relevance: "Source supports principle 'Declaring Incident' (declaring-incident) of Incident Response: Declare an incident before the impact grows. Late declaration converts a small failure into an outage."
+}
+related_guides: "disaster-recovery-failover-half"
+related_guides: "disaster-recovery-path-recovery"
+related_guides: "disaster-recovery-rto"

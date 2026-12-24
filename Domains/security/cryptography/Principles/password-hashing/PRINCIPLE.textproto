@@ -3,7 +3,25 @@ name: "Password Hashing"
 law: "Passwords are hashed with a deliberately slow, memory-hard password hash."
 why: "A stolen database of fast hashes falls to offline guessing at billions per second, while a tuned password hash makes each guess expensive."
 how: "Use Argon2id, bcrypt or scrypt with per-user salts and a reviewed work factor."
-deliberate_break: "Non-password tokens may use a fast hash. Passwords stored with a general-purpose hash are the defect."
-practitioner_notes: "owasp-crypto-storage"
-practitioner_notes: "owasp-password-storage"
-practitioner_notes: "wikipedia-kerckhoffs"
+scope: "Situations in Cryptography that involve password hashing."
+break_allowed: true
+deliberate_break {
+  condition: "Non-password tokens may use a fast hash. Passwords stored with a general-purpose hash are the defect."
+  justification: "In the stated situation the trade-off for 'Password Hashing' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "owasp-crypto-storage"
+  relevance: "Source supports principle 'Password Hashing' (password-hashing) of Cryptography: Passwords are hashed with a deliberately slow, memory-hard password hash."
+}
+evidence {
+  source_id: "owasp-password-storage"
+  relevance: "Source supports principle 'Password Hashing' (password-hashing) of Cryptography: Passwords are hashed with a deliberately slow, memory-hard password hash."
+}
+evidence {
+  source_id: "wikipedia-kerckhoffs"
+  relevance: "Source supports principle 'Password Hashing' (password-hashing) of Cryptography: Passwords are hashed with a deliberately slow, memory-hard password hash."
+}
+related_guides: "authentication-hashing"
+related_guides: "authentication-lockout"
+related_guides: "authentication-no-enumeration-and-slow-hashes"

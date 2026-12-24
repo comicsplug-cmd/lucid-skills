@@ -1,0 +1,33 @@
+id: "state-return-new-state"
+principle_id: "immutable-state"
+title: "Return a new state object for each change."
+when: "A screen changes a state field in place."
+when_not: "The scope of 'Immutable State' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Copy the state."
+  condition: "always"
+  expected: "Observable result after completing 'Copy the state'"
+}
+steps {
+  instruction: "Change the copy."
+  condition: "always"
+  expected: "Observable result after completing 'Change the copy'"
+}
+steps {
+  instruction: "Return the new state."
+  condition: "always"
+  expected: "Observable result after completing 'Return the new state'"
+}
+pitfalls: "A field changes in place."
+pitfalls: "The UI shows no update."
+verify {
+  method: "observation"
+  pass_condition: "Each change returns a new state."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No shared state object changes in place."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "android-activity"

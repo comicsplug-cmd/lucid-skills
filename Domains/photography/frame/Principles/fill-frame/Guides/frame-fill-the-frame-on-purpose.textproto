@@ -1,0 +1,39 @@
+id: "frame-fill-the-frame-on-purpose"
+principle_id: "fill-frame"
+title: "Fill the frame with the subject on purpose"
+when: "The subject is small in a wide empty frame."
+when_not: "The scope of 'Fill Frame' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Decide the subject size"
+  condition: "always"
+  expected: "Observable result after completing 'Decide the subject size'"
+}
+steps {
+  instruction: "Move closer or change lens"
+  condition: "always"
+  expected: "Observable result after completing 'Move closer or change lens'"
+}
+steps {
+  instruction: "Check the edges"
+  condition: "always"
+  expected: "Observable result after completing 'Check the edges'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Fill Frame code artifact 1"
+  language: "rust"
+  body: "pub fn fill_ratio(subject: f32, frame: f32) -> f32 { subject / frame }"
+}
+pitfalls: "The subject is lost in the frame"
+pitfalls: "The edges hold empty clutter"
+verify {
+  method: "observation"
+  pass_condition: "The subject fills the frame on purpose"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each edge element has a reason"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-photography"

@@ -3,6 +3,21 @@ name: "Round Trip"
 law: "Round trips, not query time, are the cost of a loop."
 why: "Two hundred one-millisecond queries spend two hundred milliseconds in transit, which no index can remove."
 how: "Count queries per request, not just the duration of each."
-deliberate_break: "A co-located database may make round trips cheap. Optimising query text while ignoring the loop is the defect."
-standards: "django-select-related"
-practitioner_notes: "use-the-index-luke-nested-loops"
+scope: "Situations in N Plus One that involve round trip."
+break_allowed: true
+deliberate_break {
+  condition: "A co-located database may make round trips cheap. Optimising query text while ignoring the loop is the defect."
+  justification: "In the stated situation the trade-off for 'Round Trip' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "django-select-related"
+  relevance: "Source supports principle 'Round Trip' (round-trip) of N Plus One: Round trips, not query time, are the cost of a loop."
+}
+evidence {
+  source_id: "use-the-index-luke-nested-loops"
+  relevance: "Source supports principle 'Round Trip' (round-trip) of N Plus One: Round trips, not query time, are the cost of a loop."
+}
+related_guides: "n-plus-one-correct-results"
+related_guides: "n-plus-one-eager-loading"
+related_guides: "n-plus-one-eliminate-the-loop"

@@ -1,0 +1,39 @@
+id: "evidence-report-the-effect-size"
+principle_id: "effect-size"
+title: "Report the effect size, not only significance"
+when: "A tiny effect is called important because p is small."
+when_not: "The scope of 'Effect Size' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Report the effect size"
+  condition: "always"
+  expected: "Observable result after completing 'Report the effect size'"
+}
+steps {
+  instruction: "Report the interval"
+  condition: "always"
+  expected: "Observable result after completing 'Report the interval'"
+}
+steps {
+  instruction: "Compare with the threshold"
+  condition: "always"
+  expected: "Observable result after completing 'Compare with the threshold'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Effect Size code artifact 1"
+  language: "rust"
+  body: "pub fn matters(effect: f32, threshold: f32) -> bool { effect >= threshold }"
+}
+pitfalls: "A tiny effect drives a policy"
+pitfalls: "The reader cannot tell the size"
+verify {
+  method: "observation"
+  pass_condition: "The effect size is reported"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The interval is reported"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-psychology"

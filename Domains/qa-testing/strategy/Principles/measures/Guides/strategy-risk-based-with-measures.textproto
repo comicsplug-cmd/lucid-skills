@@ -1,0 +1,62 @@
+id: "strategy-risk-based-with-measures"
+principle_id: "measures"
+title: "Test by risk and read coverage as a symptom."
+when: "A new domain is being tested. Test time is limited. Coverage is high but bugs escape."
+when_not: "The scope of 'Measures' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write down the risk map before testing."
+  condition: "always"
+  expected: "Observable result after completing 'Write down the risk map before testing'"
+}
+steps {
+  instruction: "Spend early tests on the areas with the most uncertain risk."
+  condition: "always"
+  expected: "Observable result after completing 'Spend early tests on the areas with the most uncertain risk'"
+}
+steps {
+  instruction: "Read coverage as a symptom, not as proof of safety."
+  condition: "always"
+  expected: "Observable result after completing 'Read coverage as a symptom, not as proof of safety'"
+}
+steps {
+  instruction: "Delete tests that cannot fail."
+  condition: "always"
+  expected: "Observable result after completing 'Delete tests that cannot fail'"
+}
+steps {
+  instruction: "Revisit the risk map after each test cycle."
+  condition: "always"
+  expected: "Observable result after completing 'Revisit the risk map after each test cycle'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Measures code artifact 1"
+  language: "python"
+  body: "RISK_MAP = {\n    'checkout': {'risk': 'high', 'tests': 0},\n    'product_listing': {'risk': 'low', 'tests': 0},\n    'user_profile': {'risk': 'medium', 'tests': 0},\n}\n\ndef allocate_tests(risk_map, budget=10):\n    # Spend tests on the highest-risk areas first.\n    ordered = sorted(risk_map.items(), key=lambda kv: {'high': 3, 'medium': 2, 'low': 1}[kv[1]['risk']], reverse=True)\n    for name, info in ordered:\n        info['tests'] = budget // len(risk_map)\n        budget -= info['tests']\n    return ordered\n\nprint(allocate_tests(RISK_MAP))\n\nCOVERAGE = 85  # percent\ndef coverage_is_protection(coverage):\n    return coverage < 100  # coverage is never proof of safety\n\nprint(f'coverage {COVERAGE}% is protection: {coverage_is_protection(COVERAGE)}')"
+}
+pitfalls: "Risk map treated as fact → new risks are never discovered."
+pitfalls: "Coverage as protection → executed lines are mistaken for safety."
+pitfalls: "No early risk testing → the most important areas are tested last."
+pitfalls: "Tests that cannot fail → they give no signal."
+verify {
+  method: "observation"
+  pass_condition: "A risk map exists and is revisited each cycle."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Early tests target the highest-risk areas."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Coverage is reported as a symptom, not a guarantee."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Tests that cannot fail are deleted."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "coverage"
+sources: "risk-based-testing"

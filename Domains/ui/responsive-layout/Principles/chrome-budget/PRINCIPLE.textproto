@@ -3,8 +3,29 @@ name: "Chrome Budget"
 law: "On a small screen, navigation chrome spends the space content needs."
 why: "Persistent bars and menus consume the viewport's scarcest dimension, so secondary navigation belongs behind a disclosure."
 how: "Budget chrome by viewport and move secondary navigation into a disclosure on small screens."
-deliberate_break: "A wide desktop may keep persistent chrome. Full navigation bars consuming a small screen are the defect."
-standards: "mdn-clamp"
-standards: "mdn-media-queries"
-standards: "uswds-grid"
-practitioner_notes: "nng-hamburger-menus"
+scope: "Situations in Responsive Layout that involve chrome budget."
+break_allowed: true
+deliberate_break {
+  condition: "A wide desktop may keep persistent chrome. Full navigation bars consuming a small screen are the defect."
+  justification: "In the stated situation the trade-off for 'Chrome Budget' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-clamp"
+  relevance: "Source supports principle 'Chrome Budget' (chrome-budget) of Responsive Layout: On a small screen, navigation chrome spends the space content needs."
+}
+evidence {
+  source_id: "mdn-media-queries"
+  relevance: "Source supports principle 'Chrome Budget' (chrome-budget) of Responsive Layout: On a small screen, navigation chrome spends the space content needs."
+}
+evidence {
+  source_id: "nng-hamburger-menus"
+  relevance: "Source supports principle 'Chrome Budget' (chrome-budget) of Responsive Layout: On a small screen, navigation chrome spends the space content needs."
+}
+evidence {
+  source_id: "uswds-grid"
+  relevance: "Source supports principle 'Chrome Budget' (chrome-budget) of Responsive Layout: On a small screen, navigation chrome spends the space content needs."
+}
+related_guides: "responsive-layout-breakpoints"
+related_guides: "responsive-layout-one-grid-fluid-scale"
+related_guides: "responsive-layout-overflow"

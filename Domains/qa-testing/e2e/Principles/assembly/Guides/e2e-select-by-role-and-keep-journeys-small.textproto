@@ -1,0 +1,57 @@
+id: "e2e-select-by-role-and-keep-journeys-small"
+principle_id: "assembly"
+title: "Select by role and keep end-to-end journeys small."
+when: "A new user journey is added. CSS-path selectors break on refactor. The end-to-end suite is slow."
+when_not: "The scope of 'Assembly' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Select elements by role and accessible name, not CSS paths."
+  condition: "always"
+  expected: "Observable result after completing 'Select elements by role and accessible name, not CSS paths'"
+}
+steps {
+  instruction: "Keep end-to-end tests to a handful of journeys chosen by business risk."
+  condition: "always"
+  expected: "Observable result after completing 'Keep end-to-end tests to a handful of journeys chosen by business risk'"
+}
+steps {
+  instruction: "Separate end-to-end tests from unit tests in the pipeline."
+  condition: "always"
+  expected: "Observable result after completing 'Separate end-to-end tests from unit tests in the pipeline'"
+}
+steps {
+  instruction: "Run end-to-end tests in a production-like environment."
+  condition: "always"
+  expected: "Observable result after completing 'Run end-to-end tests in a production-like environment'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Assembly code artifact 1"
+  language: "python"
+  body: "from http.server import BaseHTTPRequestHandler, HTTPServer\nimport threading\nimport time\nimport urllib.request\n\nclass ReportHandler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        if self.path == '/reports':\n            self.send_response(200)\n            self.send_header('Content-Type', 'text/html')\n            self.end_headers()\n            self.wfile.write(b'<button role=\"button\" name=\"submit-report\">Submit report</button><h1 role=\"heading\" name=\"report-saved\">Report saved</h1>')\n        else:\n            self.send_response(404)\n            self.end_headers()\n\ndef simulate_user_flow():\n    resp = urllib.request.urlopen('http://localhost:18080/reports')\n    html = resp.read().decode()\n    assert 'Submit report' in html\n    assert 'Report saved' in html\n    print('journey complete')\n\nserver = HTTPServer(('localhost', 18080), ReportHandler)\nthreading.Thread(target=server.serve_forever, daemon=True).start()\ntime.sleep(0.2)\nsimulate_user_flow()\nserver.shutdown()"
+}
+pitfalls: "CSS-path selectors → break on every refactor or class change."
+pitfalls: "Too many end-to-end tests → slow, brittle suite."
+pitfalls: "End-to-end tests mixed with unit tests → pipeline takes too long."
+pitfalls: "No production-like environment → tests pass locally and fail in production."
+verify {
+  method: "observation"
+  pass_condition: "Every selector uses role or accessible name."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The end-to-end suite covers business-risk journeys only."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "End-to-end tests are separate from unit tests."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Tests run in a production-like environment."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "martin-fowler-e2e"
+sources: "playwright"

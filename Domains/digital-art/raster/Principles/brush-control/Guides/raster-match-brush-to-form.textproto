@@ -1,0 +1,39 @@
+id: "raster-match-brush-to-form"
+principle_id: "brush-control"
+title: "Match the brush to the form and the surface"
+when: "A hard metal edge looks soft and flat."
+when_not: "The scope of 'Brush Control' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the edge"
+  condition: "always"
+  expected: "Observable result after completing 'Name the edge'"
+}
+steps {
+  instruction: "Pick the brush for it"
+  condition: "always"
+  expected: "Observable result after completing 'Pick the brush for it'"
+}
+steps {
+  instruction: "Test on a sample layer"
+  condition: "always"
+  expected: "Observable result after completing 'Test on a sample layer'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Brush Control code artifact 1"
+  language: "rust"
+  body: "pub fn brush_hard(edge: &str) -> bool { edge == \"hard\" }"
+}
+pitfalls: "The metal edge looks like cotton"
+pitfalls: "The form has no edge"
+verify {
+  method: "observation"
+  pass_condition: "The brush matches the edge"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The test layer shows the form"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-digital-art"

@@ -3,6 +3,21 @@ name: "Declared Sources"
 law: "External data enters the pipeline through declared sources, never by reaching into a source system mid-model."
 why: "Undeclared reads hide lineage: nobody can list what a model depends on, so nobody can say what breaks when a source changes."
 how: "Declare every external table as a source with its owner. Read through the declaration."
-deliberate_break: "A direct read may be acceptable for a one-off investigation outside the pipeline. A production model reading a source system directly is the defect."
-standards: "dbt-sources"
-practitioner_notes: "beam-programming-guide"
+scope: "Situations in Ingestion that involve declared sources."
+break_allowed: true
+deliberate_break {
+  condition: "A direct read may be acceptable for a one-off investigation outside the pipeline. A production model reading a source system directly is the defect."
+  justification: "In the stated situation the trade-off for 'Declared Sources' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "beam-programming-guide"
+  relevance: "Source supports principle 'Declared Sources' (declared-sources) of Ingestion: External data enters the pipeline through declared sources, never by reaching into a source system mid-model."
+}
+evidence {
+  source_id: "dbt-sources"
+  relevance: "Source supports principle 'Declared Sources' (declared-sources) of Ingestion: External data enters the pipeline through declared sources, never by reaching into a source system mid-model."
+}
+related_guides: "batch-and-streaming-bounded-means-done"
+related_guides: "batch-and-streaming-incremental-by-default"
+related_guides: "batch-and-streaming-state-the-completion-rule"

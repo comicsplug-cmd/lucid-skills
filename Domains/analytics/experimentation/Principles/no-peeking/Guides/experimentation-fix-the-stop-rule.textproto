@@ -1,0 +1,33 @@
+id: "experimentation-fix-the-stop-rule"
+principle_id: "no-peeking"
+title: "Fix the stop rule before the test."
+when: "A team checks the test each day and stops when it looks good."
+when_not: "The scope of 'No Peeking' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the stop rule before the test."
+  condition: "always"
+  expected: "Observable result after completing 'Write the stop rule before the test'"
+}
+steps {
+  instruction: "Check the result only at the end."
+  condition: "always"
+  expected: "Observable result after completing 'Check the result only at the end'"
+}
+steps {
+  instruction: "Record each early stop and its reason."
+  condition: "always"
+  expected: "Observable result after completing 'Record each early stop and its reason'"
+}
+pitfalls: "The test stops on the first good day."
+pitfalls: "The stop rule changes after the result."
+verify {
+  method: "observation"
+  pass_condition: "The stop rule is written before the test."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No early stop has no stated fault."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "web-analytics-ab"

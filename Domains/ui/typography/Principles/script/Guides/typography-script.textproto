@@ -1,0 +1,36 @@
+id: "typography-script"
+principle_id: "script"
+title: "Recalibrate all three with real content in the target script."
+when: "When working on typography and the rule 'Script' applies. Latin calibration does not transfer to other scripts."
+when_not: "The scope of 'Script' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Recalibrate all three with real content in the target script."
+  condition: "always"
+  expected: "Observable result after completing 'Recalibrate all three with real content in the target script'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a Latin-only product may calibrate for Latin."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a Latin-only product may calibrate for Latin'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Devanagari and CJK carry different glyph heights and densities, so the line height, measure and scale tuned for Latin lowercase are wrong for them."
+pitfalls: "Applying Latin metrics to every script is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that latin calibration does not transfer to other scripts."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: applying Latin metrics to every script does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "butterick-line-length"
+sources: "butterick-line-spacing"
+sources: "carbon-typography"
+sources: "uswds-typesetting"

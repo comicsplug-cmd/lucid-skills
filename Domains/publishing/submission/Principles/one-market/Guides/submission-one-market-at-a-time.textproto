@@ -1,0 +1,39 @@
+id: "submission-one-market-at-a-time"
+principle_id: "one-market"
+title: "Send one work to one market at a time"
+when: "The agent learns that the story went to five markets at once."
+when_not: "The scope of 'One Market' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Check the market rule"
+  condition: "always"
+  expected: "Observable result after completing 'Check the market rule'"
+}
+steps {
+  instruction: "Send to one market"
+  condition: "always"
+  expected: "Observable result after completing 'Send to one market'"
+}
+steps {
+  instruction: "Wait for the reply"
+  condition: "always"
+  expected: "Observable result after completing 'Wait for the reply'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "One Market code artifact 1"
+  language: "rust"
+  body: "pub fn one(active: u32) -> bool { active <= 1 }"
+}
+pitfalls: "Two agents ask for the full text"
+pitfalls: "The market blacklists the author"
+verify {
+  method: "observation"
+  pass_condition: "One market holds the work"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The reply arrives before the next send"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-publishing"

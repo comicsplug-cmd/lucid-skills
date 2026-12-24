@@ -3,8 +3,29 @@ name: "Worker Update"
 law: "A worker that updates without telling the page can strand an open tab."
 why: "New HTML with old JS, or the reverse, fails in ways that look unrelated to the deploy."
 how: "Activate deliberately with a reload prompt rather than silent skipWaiting."
-deliberate_break: "SkipWaiting may be used when old and new assets are verified compatible. Activating silently while tabs run the previous build is the defect."
-standards: "mdn-cachestorage-delete"
-standards: "mdn-skipwaiting"
-standards: "mdn-sw-update"
-practitioner_notes: "webdev-offline-cookbook"
+scope: "Situations in Offline that involve worker update."
+break_allowed: true
+deliberate_break {
+  condition: "SkipWaiting may be used when old and new assets are verified compatible. Activating silently while tabs run the previous build is the defect."
+  justification: "In the stated situation the trade-off for 'Worker Update' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-cachestorage-delete"
+  relevance: "Source supports principle 'Worker Update' (worker-update) of Offline: A worker that updates without telling the page can strand an open tab."
+}
+evidence {
+  source_id: "mdn-skipwaiting"
+  relevance: "Source supports principle 'Worker Update' (worker-update) of Offline: A worker that updates without telling the page can strand an open tab."
+}
+evidence {
+  source_id: "mdn-sw-update"
+  relevance: "Source supports principle 'Worker Update' (worker-update) of Offline: A worker that updates without telling the page can strand an open tab."
+}
+evidence {
+  source_id: "webdev-offline-cookbook"
+  relevance: "Source supports principle 'Worker Update' (worker-update) of Offline: A worker that updates without telling the page can strand an open tab."
+}
+related_guides: "offline-cache-freshness"
+related_guides: "offline-freshness-contract"
+related_guides: "offline-stale-read"

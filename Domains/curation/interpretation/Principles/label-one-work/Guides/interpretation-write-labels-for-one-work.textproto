@@ -1,0 +1,39 @@
+id: "interpretation-write-labels-for-one-work"
+principle_id: "label-one-work"
+title: "Write each label about one work and one idea"
+when: "Every label repeats the exhibition theme."
+when_not: "The scope of 'Label One Work' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the work"
+  condition: "always"
+  expected: "Observable result after completing 'Name the work'"
+}
+steps {
+  instruction: "Name one idea"
+  condition: "always"
+  expected: "Observable result after completing 'Name one idea'"
+}
+steps {
+  instruction: "Write the label for that pair"
+  condition: "always"
+  expected: "Observable result after completing 'Write the label for that pair'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Label One Work code artifact 1"
+  language: "rust"
+  body: "pub fn one_work(work: &str, idea: &str) -> bool { !work.is_empty() && !idea.is_empty() }"
+}
+pitfalls: "The label repeats the theme"
+pitfalls: "The visitor learns nothing about the work"
+verify {
+  method: "observation"
+  pass_condition: "Each label names its work"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each label carries one idea"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-curation"

@@ -1,0 +1,33 @@
+id: "budget-pause-the-loser"
+principle_id: "pause-loser"
+title: "Pause the campaign that spends past the limit."
+when: "A campaign spends past its limit for a week."
+when_not: "The scope of 'Pause Loser' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set a review date."
+  condition: "always"
+  expected: "Observable result after completing 'Set a review date'"
+}
+steps {
+  instruction: "Check the spend and the result."
+  condition: "always"
+  expected: "Observable result after completing 'Check the spend and the result'"
+}
+steps {
+  instruction: "Pause the campaign past the limit."
+  condition: "always"
+  expected: "Observable result after completing 'Pause the campaign past the limit'"
+}
+pitfalls: "The campaign spends past the cap."
+pitfalls: "No review date exists."
+verify {
+  method: "observation"
+  pass_condition: "Each campaign has a review date."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each loser is paused at the limit."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ads-accidental"

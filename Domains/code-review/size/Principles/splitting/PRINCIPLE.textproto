@@ -3,6 +3,21 @@ name: "Splitting"
 law: "Splitting is a design decision with a deployability constraint."
 why: "A half that cannot land on its own is not a smaller change but a broken one, but reviewable it looks."
 how: "Split along seams that ship independently, and stack the halves when they cannot."
-deliberate_break: "Splitting is a design decision with a deployability constraint."
-practitioner_notes: "google-small-cls"
-practitioner_notes: "wikipedia-cognitive-load"
+scope: "Situations in Size that involve splitting."
+break_allowed: true
+deliberate_break {
+  condition: "Splitting is a design decision with a deployability constraint."
+  justification: "In the stated situation the trade-off for 'Splitting' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "google-small-cls"
+  relevance: "Source supports principle 'Splitting' (splitting) of Size: Splitting is a design decision with a deployability constraint."
+}
+evidence {
+  source_id: "wikipedia-cognitive-load"
+  relevance: "Source supports principle 'Splitting' (splitting) of Size: Splitting is a design decision with a deployability constraint."
+}
+related_guides: "author-attention-budget"
+related_guides: "author-diff-scope"
+related_guides: "author-self-review-first"

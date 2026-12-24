@@ -3,7 +3,25 @@ name: "Loss Measures Quality"
 law: "A loss function tells how good the current classifier is on the data given."
 why: "Without a stated loss, 'better' has no measurement. The loss is the quality the training process can actually see."
 how: "State the loss before training and read it on validation data, not only training data."
-deliberate_break: "A business metric may be the true target while a surrogate loss is optimised, provided the mapping is stated. Reading the loss as the business metric is the defect."
-standards: "mlcc-overfitting-lesson"
-practitioner_notes: "cs231n-lecture3"
-practitioner_notes: "wikipedia-bias-variance"
+scope: "Situations in Regularization that involve loss measures quality."
+break_allowed: true
+deliberate_break {
+  condition: "A business metric may be the true target while a surrogate loss is optimised, provided the mapping is stated. Reading the loss as the business metric is the defect."
+  justification: "In the stated situation the trade-off for 'Loss Measures Quality' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "cs231n-lecture3"
+  relevance: "Source supports principle 'Loss Measures Quality' (loss-measures-quality) of Regularization: A loss function tells how good the current classifier is on the data given."
+}
+evidence {
+  source_id: "mlcc-overfitting-lesson"
+  relevance: "Source supports principle 'Loss Measures Quality' (loss-measures-quality) of Regularization: A loss function tells how good the current classifier is on the data given."
+}
+evidence {
+  source_id: "wikipedia-bias-variance"
+  relevance: "Source supports principle 'Loss Measures Quality' (loss-measures-quality) of Regularization: A loss function tells how good the current classifier is on the data given."
+}
+related_guides: "datasets-and-splits-split-before-fitting"
+related_guides: "datasets-and-splits-three-subsets"
+related_guides: "datasets-and-splits-unseen-test"

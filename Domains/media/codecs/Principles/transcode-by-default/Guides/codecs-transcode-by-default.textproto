@@ -1,0 +1,40 @@
+id: "codecs-transcode-by-default"
+principle_id: "transcode-by-default"
+title: "Decide per stream: transcode, copy, or drop."
+when: "When working on codecs and the rule 'Transcode by Default' applies. Transcoding is the default. Streams are copied only when explicitly told to copy."
+when_not: "The scope of 'Transcode by Default' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Decide per stream: transcode, copy, or drop."
+  condition: "always"
+  expected: "Observable result after completing 'Decide per stream: transcode, copy, or drop'"
+}
+steps {
+  instruction: "And write the decision in the command."
+  condition: "always"
+  expected: "Observable result after completing 'And write the decision in the command'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a transcode is deliberate when a filter or codec change is the point (normalising sources, cutting, burning subtitles)."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a transcode is deliberate when a filter or codec change is the point (normalising sources, cutting, burning subtitles)'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Ffmpeg will transcode all audio, video, and subtitle streams unless you specify -c copy for them."
+pitfalls: "An unexamined pipeline rewrites streams nobody asked to change."
+pitfalls: "Transcoding by accident is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that transcoding is the default. Streams are copied only when explicitly told to copy."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: transcoding by accident does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ffmpeg-documentation"
+sources: "mdn-webcodecs"

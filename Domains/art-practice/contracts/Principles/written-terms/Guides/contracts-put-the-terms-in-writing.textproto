@@ -1,0 +1,39 @@
+id: "contracts-put-the-terms-in-writing"
+principle_id: "written-terms"
+title: "Put the fee, date, scope, and rights in writing"
+when: "A client changes the scope with no written limit."
+when_not: "The scope of 'Written Terms' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the fee, date, scope, and rights"
+  condition: "always"
+  expected: "Observable result after completing 'Write the fee, date, scope, and rights'"
+}
+steps {
+  instruction: "Send it"
+  condition: "always"
+  expected: "Observable result after completing 'Send it'"
+}
+steps {
+  instruction: "Get a signed copy"
+  condition: "always"
+  expected: "Observable result after completing 'Get a signed copy'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Written Terms code artifact 1"
+  language: "rust"
+  body: "pub fn complete(terms: u32) -> bool { terms >= 4 }"
+}
+pitfalls: "The client adds three revisions with no fee"
+pitfalls: "No one remembers the delivery date"
+verify {
+  method: "observation"
+  pass_condition: "The terms are written"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A signed copy exists before work"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-practice"

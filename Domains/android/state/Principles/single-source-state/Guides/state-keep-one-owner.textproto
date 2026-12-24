@@ -1,0 +1,33 @@
+id: "state-keep-one-owner"
+principle_id: "single-source-state"
+title: "Keep one owner for each state value."
+when: "A value lives in the view and in the view model."
+when_not: "The scope of 'Single Source State' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the owner."
+  condition: "always"
+  expected: "Observable result after completing 'Name the owner'"
+}
+steps {
+  instruction: "Read the value from the owner."
+  condition: "always"
+  expected: "Observable result after completing 'Read the value from the owner'"
+}
+steps {
+  instruction: "Derive the copy from the owner."
+  condition: "always"
+  expected: "Observable result after completing 'Derive the copy from the owner'"
+}
+pitfalls: "The view and the model hold two values."
+pitfalls: "The screen shows an old value."
+verify {
+  method: "observation"
+  pass_condition: "Each state value has one owner."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No copy disagrees with the owner."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "android-lifecycle"

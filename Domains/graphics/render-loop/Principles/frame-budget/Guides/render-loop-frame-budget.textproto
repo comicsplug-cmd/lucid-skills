@@ -1,0 +1,40 @@
+id: "render-loop-frame-budget"
+principle_id: "frame-budget"
+title: "Measure frame time against the display cadence (16."
+when: "When working on render loop and the rule 'Frame Budget' applies. A frame must finish inside its display budget (about 16. 7 ms at 60 Hz) or the animation stutters."
+when_not: "The scope of 'Frame Budget' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure frame time against the display cadence (16."
+  condition: "always"
+  expected: "Observable result after completing 'Measure frame time against the display cadence (16'"
+}
+steps {
+  instruction: "7 ms at 60 Hz) and cut work that exceeds it."
+  condition: "always"
+  expected: "Observable result after completing '7 ms at 60 Hz) and cut work that exceeds it'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a loading frame or one-off capture may exceed the budget while the loop is paused."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a loading frame or one-off capture may exceed the budget while the loop is paused'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The display asks for a frame on a fixed cadence."
+pitfalls: "Work beyond the budget pushes the loop into dropped frames and visible judder."
+pitfalls: "An interactive loop that routinely overruns is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a frame must finish inside its display budget (about 16. 7 ms at 60 Hz) or the animation stutters."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: an interactive loop that routinely overruns does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-hello-window"
+sources: "mdn-requestanimationframe"

@@ -3,6 +3,20 @@ name: "Risk Bet"
 law: "A risk map is a hypothesis, not a fact."
 why: "The strategy can only test the team's assumptions about where risk lives until evidence arrives."
 how: "Treat the risk map as revisable and update it after each test cycle."
-deliberate_break: "A risk map may be treated as fact. Never revisiting the risk hypothesis is the defect."
-practitioner_notes: "coverage"
-practitioner_notes: "risk-based-testing"
+scope: "Situations in Strategy that involve risk bet."
+break_allowed: true
+deliberate_break {
+  condition: "A risk map may be treated as fact. Never revisiting the risk hypothesis is the defect."
+  justification: "In the stated situation the trade-off for 'Risk Bet' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "coverage"
+  relevance: "Source supports principle 'Risk Bet' (risk-bet) of Strategy: A risk map is a hypothesis, not a fact."
+}
+evidence {
+  source_id: "risk-based-testing"
+  relevance: "Source supports principle 'Risk Bet' (risk-bet) of Strategy: A risk map is a hypothesis, not a fact."
+}
+related_guides: "strategy-domain"
+related_guides: "strategy-risk-based-with-measures"

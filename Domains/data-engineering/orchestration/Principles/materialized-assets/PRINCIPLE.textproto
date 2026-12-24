@@ -3,6 +3,20 @@ name: "Materialized Assets"
 law: "Each pipeline step materializes a named asset into persistent storage."
 why: "A step whose output exists only in a job's memory has no recorded existence. Downstream consumers cannot tell what was produced, when, or by which run."
 how: "Name every step's output as an asset and record its materialization."
-deliberate_break: "A pure intermediate step may stay in memory when it is not a named asset and nothing downstream depends on it. Hiding a shared output in job memory is the defect."
-standards: "dagster-assets"
-practitioner_notes: "prefect-flows"
+scope: "Situations in Orchestration that involve materialized assets."
+break_allowed: true
+deliberate_break {
+  condition: "A pure intermediate step may stay in memory when it is not a named asset and nothing downstream depends on it. Hiding a shared output in job memory is the defect."
+  justification: "In the stated situation the trade-off for 'Materialized Assets' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "dagster-assets"
+  relevance: "Source supports principle 'Materialized Assets' (materialized-assets) of Orchestration: Each pipeline step materializes a named asset into persistent storage."
+}
+evidence {
+  source_id: "prefect-flows"
+  relevance: "Source supports principle 'Materialized Assets' (materialized-assets) of Orchestration: Each pipeline step materializes a named asset into persistent storage."
+}
+related_guides: "orchestration-declared-schedules"
+related_guides: "orchestration-explicit-graph-with-materialized-assets"

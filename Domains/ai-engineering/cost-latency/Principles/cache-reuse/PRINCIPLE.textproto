@@ -3,8 +3,29 @@ name: "Cache Reuse"
 law: "Repeated prompt prefixes use caching when reuse outweighs the write premium."
 why: "Cache reads cost a fraction of input and cut latency, but writes carry a premium."
 how: "Cache stable repeated prefixes, keep them unchanged, and verify hit rate and savings."
-deliberate_break: "The same prefix may be reprocessed every call. Skipping cache when reuse outweighs the write premium is the defect."
-standards: "anthropic-pricing"
-standards: "anthropic-prompt-caching"
-standards: "openai-pricing"
-practitioner_notes: "anthropic-building-effective-agents"
+scope: "Situations in Cost Latency that involve cache reuse."
+break_allowed: true
+deliberate_break {
+  condition: "The same prefix may be reprocessed every call. Skipping cache when reuse outweighs the write premium is the defect."
+  justification: "In the stated situation the trade-off for 'Cache Reuse' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-building-effective-agents"
+  relevance: "Source supports principle 'Cache Reuse' (cache-reuse) of Cost Latency: Repeated prompt prefixes use caching when reuse outweighs the write premium."
+}
+evidence {
+  source_id: "anthropic-pricing"
+  relevance: "Source supports principle 'Cache Reuse' (cache-reuse) of Cost Latency: Repeated prompt prefixes use caching when reuse outweighs the write premium."
+}
+evidence {
+  source_id: "anthropic-prompt-caching"
+  relevance: "Source supports principle 'Cache Reuse' (cache-reuse) of Cost Latency: Repeated prompt prefixes use caching when reuse outweighs the write premium."
+}
+evidence {
+  source_id: "openai-pricing"
+  relevance: "Source supports principle 'Cache Reuse' (cache-reuse) of Cost Latency: Repeated prompt prefixes use caching when reuse outweighs the write premium."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

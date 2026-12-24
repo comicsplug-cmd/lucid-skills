@@ -1,0 +1,35 @@
+id: "structure-and-decomposition-one-task"
+principle_id: "one-task"
+title: "Split a unit when its name needs \"and\" to describe it."
+when: "When working on structure and decomposition and the rule 'One Task' applies. A unit of code does one task and is named for that task alone."
+when_not: "The scope of 'One Task' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Split a unit when its name needs \"and\" to describe it."
+  condition: "always"
+  expected: "Observable result after completing 'Split a unit when its name needs \"and\" to describe it'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a trivial helper named for one task may still perform two tiny steps."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a trivial helper named for one task may still perform two tiny steps'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A unit that needs \"and\" in its name is two units sharing a body."
+pitfalls: "A change to one task forces edits and re-testing in the other."
+pitfalls: "A unit that needs 'and' in its name is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a unit of code does one task and is named for that task alone."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a unit that needs 'and' in its name does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "exercism-functions"
+sources: "python-defining-functions"

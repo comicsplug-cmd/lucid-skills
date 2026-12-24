@@ -3,7 +3,25 @@ name: "Robustness Principle"
 law: "Be conservative in what you send, liberal in what you accept."
 why: "Interoperation survives imperfect peers when senders emit only well-formed messages and receivers tolerate what peers actually send."
 how: "Emit strictly conforming messages. Parse leniently and ignore unknown fields on receipt."
-deliberate_break: "Lenient acceptance is how ambiguity becomes a security hole. Strict parsing is justified for security-sensitive or safety-critical input when tolerance would admit malformed or hostile data. Lenient parsing everywhere is the defect."
-standards: "mdn-http-overview"
-practitioner_notes: "wikipedia-http2"
-practitioner_notes: "wikipedia-robustness-principle"
+scope: "Situations in Http that involve robustness principle."
+break_allowed: true
+deliberate_break {
+  condition: "Lenient acceptance is how ambiguity becomes a security hole. Strict parsing is justified for security-sensitive or safety-critical input when tolerance would admit malformed or hostile data. Lenient parsing everywhere is the defect."
+  justification: "In the stated situation the trade-off for 'Robustness Principle' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-http-overview"
+  relevance: "Source supports principle 'Robustness Principle' (robustness-principle) of Http: Be conservative in what you send, liberal in what you accept."
+}
+evidence {
+  source_id: "wikipedia-http2"
+  relevance: "Source supports principle 'Robustness Principle' (robustness-principle) of Http: Be conservative in what you send, liberal in what you accept."
+}
+evidence {
+  source_id: "wikipedia-robustness-principle"
+  relevance: "Source supports principle 'Robustness Principle' (robustness-principle) of Http: Be conservative in what you send, liberal in what you accept."
+}
+related_guides: "connections-handshake-costs-latency"
+related_guides: "connections-http-over-secure-transport"
+related_guides: "connections-reuse-connections-and-count-handshakes"

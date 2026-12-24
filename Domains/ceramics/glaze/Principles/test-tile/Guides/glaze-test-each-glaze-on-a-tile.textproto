@@ -1,0 +1,39 @@
+id: "glaze-test-each-glaze-on-a-tile"
+principle_id: "test-tile"
+title: "Test each glaze on a tile before the work"
+when: "The glaze runs off the bowl onto the shelf."
+when_not: "The scope of 'Test Tile' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Glaze a test tile"
+  condition: "always"
+  expected: "Observable result after completing 'Glaze a test tile'"
+}
+steps {
+  instruction: "Fire with the work cycle"
+  condition: "always"
+  expected: "Observable result after completing 'Fire with the work cycle'"
+}
+steps {
+  instruction: "Check colour and fit"
+  condition: "always"
+  expected: "Observable result after completing 'Check colour and fit'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Test Tile code artifact 1"
+  language: "rust"
+  body: "pub fn fit_ok(crackle: u32, run_mm: f32) -> bool { crackle == 0 && run_mm <= 1.0 }"
+}
+pitfalls: "The glaze runs onto the kiln shelf"
+pitfalls: "The colour changes in the kiln"
+verify {
+  method: "observation"
+  pass_condition: "Each glaze has a fired test tile"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The fit and colour pass"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-ceramics"

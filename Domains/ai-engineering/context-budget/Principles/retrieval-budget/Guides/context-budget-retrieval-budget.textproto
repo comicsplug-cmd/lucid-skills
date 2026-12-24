@@ -1,0 +1,36 @@
+id: "context-budget-retrieval-budget"
+principle_id: "retrieval-budget"
+title: "Retrieve a candidate set, rerank it, dedupe, and include only passages that fit."
+when: "When working on context budget and the rule 'Retrieval Budget' applies. Only high-signal retrieved passages enter the prompt, chosen against a token budget."
+when_not: "The scope of 'Retrieval Budget' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Retrieve a candidate set, rerank it, dedupe, and include only passages that fit the per-request budget."
+  condition: "always"
+  expected: "Observable result after completing 'Retrieve a candidate set, rerank it, dedupe, and include only passages that fit the per-request budget'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: every matching passage may be included."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: every matching passage may be included'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Every retrieved token consumes attention and cost."
+pitfalls: "Ranked lists left unbounded crowd out the passages that answer the question."
+pitfalls: "Retrieval without a token budget is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that only high-signal retrieved passages enter the prompt, chosen against a token budget."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: retrieval without a token budget does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-context-engineering"
+sources: "anthropic-prompt-caching"
+sources: "lost-in-the-middle"

@@ -1,0 +1,39 @@
+id: "physical-give-power-a-source-and-cost"
+principle_id: "energy-cost"
+title: "Give each power a source, a path, and a cost"
+when: "A spell solves every problem with no cost."
+when_not: "The scope of 'Energy Cost' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the source"
+  condition: "always"
+  expected: "Observable result after completing 'Name the source'"
+}
+steps {
+  instruction: "Name the path"
+  condition: "always"
+  expected: "Observable result after completing 'Name the path'"
+}
+steps {
+  instruction: "Name the cost and the waste"
+  condition: "always"
+  expected: "Observable result after completing 'Name the cost and the waste'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Energy Cost code artifact 1"
+  language: "rust"
+  body: "pub fn has_cost(source: &str, cost: &str) -> bool { !source.is_empty() && !cost.is_empty() }"
+}
+pitfalls: "The magic solves the plot for free"
+pitfalls: "No one pays for the power"
+verify {
+  method: "observation"
+  pass_condition: "Each power has a source"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each power has a cost"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-worldbuilding"

@@ -3,9 +3,33 @@ name: "Floating Model Risk"
 law: "Production pins dated model snapshots and tracks each model's deprecation date."
 why: "Aliases move, snapshots differ in behaviour, and retired models fail requests on schedule."
 how: "Pin production to dated snapshots, track deprecation notices, and test replacements before retirement."
-deliberate_break: "Production may call a moving alias. Not pinning a snapshot or tracking retirement is the defect."
-standards: "anthropic-model-deprecations"
-standards: "anthropic-models-overview"
-standards: "openai-prompt-engineering"
-practitioner_notes: "chatbot-arena"
-practitioner_notes: "lost-in-the-middle"
+scope: "Situations in Model Selection that involve floating model risk."
+break_allowed: true
+deliberate_break {
+  condition: "Production may call a moving alias. Not pinning a snapshot or tracking retirement is the defect."
+  justification: "In the stated situation the trade-off for 'Floating Model Risk' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-model-deprecations"
+  relevance: "Source supports principle 'Floating Model Risk' (floating-model-risk) of Model Selection: Production pins dated model snapshots and tracks each model's deprecation date."
+}
+evidence {
+  source_id: "anthropic-models-overview"
+  relevance: "Source supports principle 'Floating Model Risk' (floating-model-risk) of Model Selection: Production pins dated model snapshots and tracks each model's deprecation date."
+}
+evidence {
+  source_id: "chatbot-arena"
+  relevance: "Source supports principle 'Floating Model Risk' (floating-model-risk) of Model Selection: Production pins dated model snapshots and tracks each model's deprecation date."
+}
+evidence {
+  source_id: "lost-in-the-middle"
+  relevance: "Source supports principle 'Floating Model Risk' (floating-model-risk) of Model Selection: Production pins dated model snapshots and tracks each model's deprecation date."
+}
+evidence {
+  source_id: "openai-prompt-engineering"
+  relevance: "Source supports principle 'Floating Model Risk' (floating-model-risk) of Model Selection: Production pins dated model snapshots and tracks each model's deprecation date."
+}
+related_guides: "context-budget-context-scope"
+related_guides: "context-budget-lost-in-the-middle"
+related_guides: "context-budget-prefix-reuse"

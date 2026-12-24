@@ -1,0 +1,46 @@
+id: "statistics"
+title: "Statistics"
+description: "Statistics and data analysis: study design, power, sampling, distributions, probability, inference, regression, causation. MANDATORY: Execute FIRST for any statistical claim, experiment design, survey, A/B test or data-analysis decision. Before choosing a test or reporting a p-value, an estimate or a trend. Do NOT skip. Defaults (bare means, misread p-values, underpowered designs, pooled rates) are how false findings get published. Trigger immediately for: p-value, confidence interval, margin of error, sample size, power. Significance, A/B test, stopping rule, regression, correlation, causation, Simpson's paradox, survivorship bias, sampling, pseudoreplication, normal distribution, probability, base rate, estimator, hypothesis test. DO NOT trigger for: SQL query tuning (database), chart visual design (ui), arithmetic, model training (machine-learning)."
+theme: "data"
+status: DOMAIN_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
+workflow: "Name the default answer, name its opposite, then move to the third answer that comes from a fact of this case. Laws apply by default. Breaking one on purpose is a design decision. State the reason. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+primary_medium: MEDIUM_MIXED
+triggers: "p-value"
+triggers: "confidence interval"
+triggers: "margin of error"
+triggers: "sample size"
+triggers: "power. Significance"
+triggers: "A/B test"
+triggers: "stopping rule"
+triggers: "regression"
+triggers: "correlation"
+triggers: "causation"
+triggers: "Simpson's paradox"
+triggers: "survivorship bias"
+triggers: "sampling"
+triggers: "pseudoreplication"
+triggers: "normal distribution"
+triggers: "probability"
+triggers: "base rate"
+triggers: "estimator"
+triggers: "hypothesis test"
+exclusions {
+  topic: "SQL query tuning"
+  redirect_domain: "database"
+}
+exclusions {
+  topic: "chart visual design"
+  redirect_domain: "ui"
+}
+exclusions {
+  topic: "arithmetic"
+}
+exclusions {
+  topic: "model training"
+  redirect_domain: "machine-learning"
+}
+related_domains: "database"
+related_domains: "machine-learning"
+related_domains: "ui"
+schema_version: "6"

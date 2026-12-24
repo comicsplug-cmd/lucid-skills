@@ -1,0 +1,40 @@
+id: "connections-handshake-costs-latency"
+principle_id: "handshake-costs-latency"
+title: "Count TCP and TLS handshakes in every connection budget."
+when: "When working on connections and the rule 'Handshake Costs Latency' applies. The three-way handshake adds reliability and lengthens latency."
+when_not: "The scope of 'Handshake Costs Latency' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Count TCP and TLS handshakes in every connection budget."
+  condition: "always"
+  expected: "Observable result after completing 'Count TCP and TLS handshakes in every connection budget'"
+}
+steps {
+  instruction: "Reuse connections to amortise them."
+  condition: "always"
+  expected: "Observable result after completing 'Reuse connections to amortise them'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a one-shot diagnostic request may pay a fresh handshake because isolation is worth the round trips."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a one-shot diagnostic request may pay a fresh handshake because isolation is worth the round trips'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Reliability is bought with round trips."
+pitfalls: "Every new connection pays the handshake before the first byte of application data."
+pitfalls: "Production paths that handshake per request are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the three-way handshake adds reliability and lengthens latency."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: production paths that handshake per request does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-http-overview"
+sources: "wikipedia-tcp"

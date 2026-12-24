@@ -1,0 +1,68 @@
+id: "partitioning-prune-and-drop"
+principle_id: "default-partition"
+title: "Partition for pruning and drop as metadata."
+when: "A large table is partitioned but queries scan everything. A default partition grows silently. Millions of rows must be removed."
+when_not: "The scope of 'Default Partition' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Partition only when the common queries can prune to a few partitions."
+  condition: "always"
+  expected: "Observable result after completing 'Partition only when the common queries can prune to a few partitions'"
+}
+steps {
+  instruction: "Write predicates as literal comparisons on the partition key."
+  condition: "always"
+  expected: "Observable result after completing 'Write predicates as literal comparisons on the partition key'"
+}
+steps {
+  instruction: "Watch the default partition for unplanned rows."
+  condition: "always"
+  expected: "Observable result after completing 'Watch the default partition for unplanned rows'"
+}
+steps {
+  instruction: "Keep the partition count small enough for the planner."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the partition count small enough for the planner'"
+}
+steps {
+  instruction: "Drop or detach partitions instead of deleting their rows."
+  condition: "always"
+  expected: "Observable result after completing 'Drop or detach partitions instead of deleting their rows'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Default Partition code artifact 1"
+  language: "python"
+  body: "PARTITIONS = {'events_2026_10', 'events_2026_11', 'events_2026_12', 'default'}\n\ndef route(query_month):\n    # A literal predicate on the key prunes; a function-wrapped key prunes nothing.\n    if query_month is None:\n        return {'default'}                                  # unplanned rows land here: watch it\n    return {f'events_2026_{query_month:02d}'} & PARTITIONS or {'default'}\n\ndef plan(month):\n    targets = route(month)\n    return f'{len(targets)} partition(s) scanned: {sorted(targets)}'\n\nprint(plan(11))\nprint(plan(None))\nprint('DROP TABLE events_2026_10;   -- metadata operation, not a mass delete')\nprint('partition budget: 12 monthly partitions, not 5,000 daily ones')"
+}
+pitfalls: "Partitioning for tidiness → planning cost with no pruning benefit."
+pitfalls: "Predicate on a function of the key → every partition is scanned anyway."
+pitfalls: "Default partition ignored → unplanned data hides there forever."
+pitfalls: "Thousands of partitions → the planner becomes the bottleneck."
+pitfalls: "Mass DELETE where a drop would do → hours of row work for a metadata job."
+verify {
+  method: "observation"
+  pass_condition: "Common queries prune to a small number of partitions."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Predicates use literal comparisons on the key."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The default partition has a size check and a purge path."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Partition count is bounded deliberately."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Old ranges are dropped, not deleted row by row."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-partition-pruning"
+sources: "pg-truncate"

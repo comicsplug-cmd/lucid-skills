@@ -3,6 +3,21 @@ name: "Transform in the Browser"
 law: "Browser pipelines transform encoded chunks into frames entirely in the page."
 why: "VideoDecoder and VideoEncoder transform chunks to frames and back inside the browser. Delivery no longer implies a server round trip."
 how: "Push chunk-to-frame transforms to the client where the frames are consumed."
-deliberate_break: "Server-side transforms remain right when the client is too weak, the result must be watermarked centrally, or the source must stay hidden. Moving them to the client anyway is the defect."
-standards: "ffmpeg-documentation"
-standards: "mdn-webcodecs"
+scope: "Situations in Delivery that involve transform in the browser."
+break_allowed: true
+deliberate_break {
+  condition: "Server-side transforms remain right when the client is too weak, the result must be watermarked centrally, or the source must stay hidden. Moving them to the client anyway is the defect."
+  justification: "In the stated situation the trade-off for 'Transform in the Browser' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ffmpeg-documentation"
+  relevance: "Source supports principle 'Transform in the Browser' (transform-in-the-browser) of Delivery: Browser pipelines transform encoded chunks into frames entirely in the page."
+}
+evidence {
+  source_id: "mdn-webcodecs"
+  relevance: "Source supports principle 'Transform in the Browser' (transform-in-the-browser) of Delivery: Browser pipelines transform encoded chunks into frames entirely in the page."
+}
+related_guides: "codecs-chunks-to-frames"
+related_guides: "codecs-transcode-by-default"
+related_guides: "codecs-transcode-or-copy-per-stream"

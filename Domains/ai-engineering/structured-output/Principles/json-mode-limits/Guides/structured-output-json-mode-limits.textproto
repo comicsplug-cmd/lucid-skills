@@ -1,0 +1,38 @@
+id: "structured-output-json-mode-limits"
+principle_id: "json-mode-limits"
+title: "Prefer structured outputs over JSON mode, and validate parsed objects against the."
+when: "When working on structured output and the rule 'JSON-Mode Limits' applies. Valid JSON is not schema compliance, and JSON mode alone does not enforce fields."
+when_not: "The scope of 'JSON-Mode Limits' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Prefer structured outputs over JSON mode, and validate parsed objects against the schema."
+  condition: "always"
+  expected: "Observable result after completing 'Prefer structured outputs over JSON mode, and validate parsed objects against the schema'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: valid JSON may be read as schema compliance."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: valid JSON may be read as schema compliance'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "JSON mode guarantees syntax only."
+pitfalls: "Schema adherence needs structured outputs and validation."
+pitfalls: "Trusting JSON mode to enforce required fields is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that valid JSON is not schema compliance, and JSON mode alone does not enforce fields."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: trusting JSON mode to enforce required fields does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-structured-outputs"
+sources: "guidance"
+sources: "json-schema"
+sources: "openai-structured-outputs"
+sources: "outlines"

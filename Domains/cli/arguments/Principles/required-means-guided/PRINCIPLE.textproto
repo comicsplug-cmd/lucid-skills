@@ -3,5 +3,17 @@ name: "Required Means Guided"
 law: "A missing required argument must end with guidance, not a bare failure."
 why: "A bare failure makes the user search the help text for the missing value. The error already knows the answer."
 how: "Name the missing value in the error. Show the command that supplies the value."
-deliberate_break: "A missing argument can exit non-zero with no message only in an explicit quiet mode. Send the reason to stderr."
-practitioner_notes: "clig"
+scope: "Situations in Arguments that involve required means guided."
+break_allowed: true
+deliberate_break {
+  condition: "A missing argument can exit non-zero with no message only in an explicit quiet mode. Send the reason to stderr."
+  justification: "In the stated situation the trade-off for 'Required Means Guided' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "clig"
+  relevance: "Source supports principle 'Required Means Guided' (required-means-guided) of Arguments: A missing required argument must end with guidance, not a bare failure."
+}
+related_guides: "arguments-flags-over-prompts"
+related_guides: "arguments-never-prompt-in-scripts"
+related_guides: "arguments-version-and-help"

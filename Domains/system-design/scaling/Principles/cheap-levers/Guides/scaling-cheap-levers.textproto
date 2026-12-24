@@ -1,0 +1,37 @@
+id: "scaling-cheap-levers"
+principle_id: "cheap-levers"
+title: "Try index, cache, batch and denormalise before a bigger machine or more machines."
+when: "When working on scaling and the rule 'Cheap Levers' applies. Cheap levers precede expensive ones because they change less."
+when_not: "The scope of 'Cheap Levers' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Try index, cache, batch and denormalise before a bigger machine or more machines."
+  condition: "always"
+  expected: "Observable result after completing 'Try index, cache, batch and denormalise before a bigger machine or more machines'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a measured hot spot may go straight to the expensive fix."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a measured hot spot may go straight to the expensive fix'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An index or a cache alters a query path."
+pitfalls: "Sharding alters the data model and every cross-shard operation."
+pitfalls: "Expensive levers tried first are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that cheap levers precede expensive ones because they change less."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: expensive levers tried first does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-queue-backlogs-pool"
+sources: "fowler-microservice-premium"
+sources: "fowler-serverless"
+sources: "wikipedia-scalability"

@@ -1,0 +1,37 @@
+id: "form-semantics-first-blur"
+principle_id: "first-blur"
+title: "Validate on blur, then on input only after an error exists."
+when: "When working on form semantics and the rule 'First Blur' applies. Validating before the first blur punishes composition."
+when_not: "The scope of 'First Blur' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Validate on blur, then on input only after an error exists."
+  condition: "always"
+  expected: "Observable result after completing 'Validate on blur, then on input only after an error exists'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: validation may run on input for a field the user has already left once."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: validation may run on input for a field the user has already left once'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "An error on the first keystroke fires mid-IME for Japanese and Chinese input."
+pitfalls: "It tells the user they are wrong while they still form a word."
+pitfalls: "Erroring on the first keystroke, especially during composition, is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that validating before the first blur punishes composition."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: erroring on the first keystroke, especially during composition, does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-autocomplete"
+sources: "mdn-blur-event"
+sources: "mdn-iscomposing"
+sources: "wcag-error-id"

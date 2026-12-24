@@ -1,0 +1,39 @@
+id: "exit-codes-zero-is-success"
+principle_id: "zero-is-success"
+title: "Reserve zero for completed work."
+when: "When working on exit codes and the rule 'Zero Is Success' applies. Exit code zero is the only success signal. Every other code names a failure."
+when_not: "The scope of 'Zero Is Success' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Reserve zero for completed work."
+  condition: "always"
+  expected: "Observable result after completing 'Reserve zero for completed work'"
+}
+steps {
+  instruction: "Partial work exits non-zero under its documented code."
+  condition: "always"
+  expected: "Observable result after completing 'Partial work exits non-zero under its documented code'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a command whose job is a check (tool check, grep) may return non-zero for a negative result by convention (1 = answer is no)."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a command whose job is a check (tool check, grep) may return non-zero for a negative result by convention (1 = answer is no)'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Partial work reported as success poisons every automation downstream."
+pitfalls: "The exit code is the one bit of output scripts always read."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that exit code zero is the only success signal. Every other code names a failure."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "clig"
+sources: "rust-process-exit"

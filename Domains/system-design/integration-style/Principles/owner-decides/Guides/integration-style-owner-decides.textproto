@@ -1,0 +1,36 @@
+id: "integration-style-owner-decides"
+principle_id: "owner-decides"
+title: "Let the owner shape the model and agree the exposed contract together."
+when: "When working on integration style and the rule 'Owner Decides' applies. The owner of the data decides its model. Consumers negotiate the contract, not the internals."
+when_not: "The scope of 'Owner Decides' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Let the owner shape the model and agree the exposed contract together."
+  condition: "always"
+  expected: "Observable result after completing 'Let the owner shape the model and agree the exposed contract together'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a consumer-driven contract may shape the API."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a consumer-driven contract may shape the API'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A consumer that dictates the owner's schema turns its convenience into the owner's constraint, and the next consumer gets a veto too."
+pitfalls: "The consumer dictating the owner's model is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the owner of the data decides its model. Consumers negotiate the contract, not the internals."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: the consumer dictating the owner's model does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-bounded-context"
+sources: "fowler-consumer-driven-contracts"
+sources: "fowler-event-driven"
+sources: "fowler-microservices"

@@ -1,0 +1,33 @@
+id: "evidence-cross-check-the-finding"
+principle_id: "cross-check"
+title: "Check each finding with a second method."
+when: "A finding rests on one disassembler only."
+when_not: "The scope of 'Cross Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Repeat the finding with a second tool."
+  condition: "always"
+  expected: "Observable result after completing 'Repeat the finding with a second tool'"
+}
+steps {
+  instruction: "Use a second input."
+  condition: "always"
+  expected: "Observable result after completing 'Use a second input'"
+}
+steps {
+  instruction: "Compare the results."
+  condition: "always"
+  expected: "Observable result after completing 'Compare the results'"
+}
+pitfalls: "Two tools give two answers with no note."
+pitfalls: "The finding has one method."
+verify {
+  method: "observation"
+  pass_condition: "Each finding has two methods."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The two results are compared."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "re-variable"

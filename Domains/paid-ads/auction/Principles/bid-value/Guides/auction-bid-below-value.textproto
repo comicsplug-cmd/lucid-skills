@@ -1,0 +1,33 @@
+id: "auction-bid-below-value"
+principle_id: "bid-value"
+title: "Bid no more than the action is worth."
+when: "A bid costs more than the sale it wins."
+when_not: "The scope of 'Bid Value' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Compute the conversion value."
+  condition: "always"
+  expected: "Observable result after completing 'Compute the conversion value'"
+}
+steps {
+  instruction: "Set the bid below that value."
+  condition: "always"
+  expected: "Observable result after completing 'Set the bid below that value'"
+}
+steps {
+  instruction: "Check the cost for each conversion."
+  condition: "always"
+  expected: "Observable result after completing 'Check the cost for each conversion'"
+}
+pitfalls: "The bid is higher than the order value."
+pitfalls: "The account loses money on each click."
+verify {
+  method: "observation"
+  pass_condition: "Each bid sits below the value."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each campaign reports cost per conversion."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ppc-model"

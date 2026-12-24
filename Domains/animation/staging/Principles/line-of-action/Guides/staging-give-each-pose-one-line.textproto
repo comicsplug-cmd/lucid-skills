@@ -1,0 +1,39 @@
+id: "staging-give-each-pose-one-line"
+principle_id: "line-of-action"
+title: "Give each pose one clear line of action"
+when: "The pose bends in two directions with no energy."
+when_not: "The scope of 'Line Of Action' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the main line"
+  condition: "always"
+  expected: "Observable result after completing 'Find the main line'"
+}
+steps {
+  instruction: "Align the body to it"
+  condition: "always"
+  expected: "Observable result after completing 'Align the body to it'"
+}
+steps {
+  instruction: "Remove the counter line"
+  condition: "always"
+  expected: "Observable result after completing 'Remove the counter line'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Line Of Action code artifact 1"
+  language: "rust"
+  body: "pub fn one_line(lines: u32) -> bool { lines == 1 }"
+}
+pitfalls: "The pose looks weak"
+pitfalls: "The energy goes two ways"
+verify {
+  method: "observation"
+  pass_condition: "Each pose has one line of action"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The line carries the motion"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-animation"

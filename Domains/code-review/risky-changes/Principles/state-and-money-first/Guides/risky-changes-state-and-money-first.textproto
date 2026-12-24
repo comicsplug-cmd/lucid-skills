@@ -1,0 +1,45 @@
+id: "risky-changes-state-and-money-first"
+principle_id: "state-and-money-first"
+title: "Review state, money and dangerous properties with extra care."
+when: "A change touches security, money or data. A dependency is being upgraded. State transitions are being modified."
+when_not: "The scope of 'State and Money First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Require a second reviewer for security, money or data changes."
+  condition: "always"
+  expected: "Observable result after completing 'Require a second reviewer for security, money or data changes'"
+}
+steps {
+  instruction: "Review dependency upgrades like code changes."
+  condition: "always"
+  expected: "Observable result after completing 'Review dependency upgrades like code changes'"
+}
+steps {
+  instruction: "Review state transitions and money calculations with extra care."
+  condition: "always"
+  expected: "Observable result after completing 'Review state transitions and money calculations with extra care'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "State and Money First code artifact 1"
+  language: "python"
+  body: "risky = {'security': True, 'money': False, 'data': True}\nprint('needs second reviewer:', any(risky.values()))"
+}
+pitfalls: "Changes to security, money or data properties need extra scrutiny."
+pitfalls: "Dependency upgrades carry hidden risk. Review them like code changes."
+pitfalls: "Changes to state or money-handling code need the deepest review."
+verify {
+  method: "observation"
+  pass_condition: "Security, money and data changes have a second reviewer."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Dependency upgrades are reviewed like code changes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "State and money code gets the deepest review."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "google-review"

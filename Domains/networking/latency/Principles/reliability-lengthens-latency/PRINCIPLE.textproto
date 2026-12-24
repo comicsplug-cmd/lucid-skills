@@ -3,6 +3,21 @@ name: "Reliability Lengthens Latency"
 law: "Retransmission and error detection add reliability but lengthen latency."
 why: "Under loss, reliability mechanisms spend time resending. Latency spikes are often retransmission waiting, not server slowness."
 how: "Measure loss first when latency spikes. Retransmission is the symptom talking."
-deliberate_break: "On a lossy link carrying real-time media, dropping a retransmit can be deliberate. Late data is useless. Disabling reliability where every byte matters is the defect."
-practitioner_notes: "cloudflare-rtt"
-practitioner_notes: "wikipedia-tcp"
+scope: "Situations in Latency that involve reliability lengthens latency."
+break_allowed: true
+deliberate_break {
+  condition: "On a lossy link carrying real-time media, dropping a retransmit can be deliberate. Late data is useless. Disabling reliability where every byte matters is the defect."
+  justification: "In the stated situation the trade-off for 'Reliability Lengthens Latency' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "cloudflare-rtt"
+  relevance: "Source supports principle 'Reliability Lengthens Latency' (reliability-lengthens-latency) of Latency: Retransmission and error detection add reliability but lengthen latency."
+}
+evidence {
+  source_id: "wikipedia-tcp"
+  relevance: "Source supports principle 'Reliability Lengthens Latency' (reliability-lengthens-latency) of Latency: Retransmission and error detection add reliability but lengthen latency."
+}
+related_guides: "connections-handshake-costs-latency"
+related_guides: "connections-http-over-secure-transport"
+related_guides: "connections-reuse-connections-and-count-handshakes"

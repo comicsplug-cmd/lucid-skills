@@ -1,0 +1,33 @@
+id: "measurement-track-the-paying-action"
+principle_id: "conversion-tag"
+title: "Track the action that pays."
+when: "The account reports clicks and no sales."
+when_not: "The scope of 'Conversion Tag' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the paying action."
+  condition: "always"
+  expected: "Observable result after completing 'Name the paying action'"
+}
+steps {
+  instruction: "Add the conversion tag."
+  condition: "always"
+  expected: "Observable result after completing 'Add the conversion tag'"
+}
+steps {
+  instruction: "Check the tag in the platform."
+  condition: "always"
+  expected: "Observable result after completing 'Check the tag in the platform'"
+}
+pitfalls: "Only clicks are counted."
+pitfalls: "The conversion tag is not verified."
+verify {
+  method: "observation"
+  pass_condition: "Each campaign tracks the paying action."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The tag is verified in the platform."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ppc-measurable"

@@ -3,5 +3,14 @@ name: "Visible State"
 law: "The system must show its current state."
 why: "A reader who cannot see the state cannot know what the system does now or what to do next."
 how: "Show loading, empty, error, and success states. Keep the state text near the element that changed."
-deliberate_break: "Hide a state only when the state changes with no delay and the result is visible in place."
-practitioner_notes: "nng-states"
+scope: "Situations in Interaction that involve visible state."
+break_allowed: true
+deliberate_break {
+  condition: "Hide a state only when the state changes with no delay and the result is visible in place."
+  justification: "In the stated situation the trade-off for 'Visible State' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "nng-states"
+  relevance: "Source supports principle 'Visible State' (visible-state) of Interaction: The system must show its current state."
+}

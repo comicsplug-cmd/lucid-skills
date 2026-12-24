@@ -1,0 +1,33 @@
+id: "strategy-choose-segment-target-position"
+principle_id: "stp-choice"
+title: "Choose one segment, target, and position."
+when: "A campaign tries to speak to every customer."
+when_not: "The scope of 'STP Choice' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the segment."
+  condition: "always"
+  expected: "Observable result after completing 'Name the segment'"
+}
+steps {
+  instruction: "Pick the target."
+  condition: "always"
+  expected: "Observable result after completing 'Pick the target'"
+}
+steps {
+  instruction: "Write the one position for the target."
+  condition: "always"
+  expected: "Observable result after completing 'Write the one position for the target'"
+}
+pitfalls: "The message targets all users."
+pitfalls: "Two positions compete in one campaign."
+verify {
+  method: "observation"
+  pass_condition: "Each campaign names one segment."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each campaign states one position."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mkt-stp"

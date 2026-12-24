@@ -1,0 +1,41 @@
+id: "swiftui-views-interactivity-signalled"
+principle_id: "interactivity-signalled"
+title: "Let the framework signal interactivity."
+when: "When working on swiftui views and the rule 'Interactivity Signalled' applies. SwiftUI signals interactivity itself, turning a tapped text view blue automatically."
+when_not: "The scope of 'Interactivity Signalled' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Let the framework signal interactivity."
+  condition: "always"
+  expected: "Observable result after completing 'Let the framework signal interactivity'"
+}
+steps {
+  instruction: "Restyle only where the signal would mislead."
+  condition: "always"
+  expected: "Observable result after completing 'Restyle only where the signal would mislead'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a custom button may restyle interaction when affordance stays obvious."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a custom button may restyle interaction when affordance stays obvious'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Users read the blue signal as tappable."
+pitfalls: "Fighting the default styling makes interactive elements look dead and dead ones look alive."
+pitfalls: "Stripping the signal from tappable text is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that swiftUI signals interactivity itself, turning a tapped text view blue automatically."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: stripping the signal from tappable text does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "apple-hig-accessibility"
+sources: "hws-navigationview"
+sources: "hws-state-observable"

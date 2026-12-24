@@ -3,6 +3,20 @@ name: "Constants Lose Eventually"
 law: "A worse growth rate eventually beats any constant-factor advantage."
 why: "Big-O discards constants. A fast quadratic still loses to a slow linear once input passes the crossover the constants bought."
 how: "Fix the growth class first whenever inputs can grow. Tune constants only inside the right class."
-deliberate_break: "A bounded small input may favour the lower-constant implementation. Tuning constants inside the wrong growth class is the defect."
-practitioner_notes: "wikipedia-amdahl"
-practitioner_notes: "wikipedia-big-o"
+scope: "Situations in Complexity that involve constants lose eventually."
+break_allowed: true
+deliberate_break {
+  condition: "A bounded small input may favour the lower-constant implementation. Tuning constants inside the wrong growth class is the defect."
+  justification: "In the stated situation the trade-off for 'Constants Lose Eventually' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "wikipedia-amdahl"
+  relevance: "Source supports principle 'Constants Lose Eventually' (constants-lose-eventually) of Complexity: A worse growth rate eventually beats any constant-factor advantage."
+}
+evidence {
+  source_id: "wikipedia-big-o"
+  relevance: "Source supports principle 'Constants Lose Eventually' (constants-lose-eventually) of Complexity: A worse growth rate eventually beats any constant-factor advantage."
+}
+related_guides: "complexity-growth-rate"
+related_guides: "complexity-serial-fraction"

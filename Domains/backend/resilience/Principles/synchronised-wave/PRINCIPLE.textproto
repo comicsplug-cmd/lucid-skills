@@ -3,6 +3,21 @@ name: "Synchronised Wave"
 law: "Synchronised retries arrive as a wave."
 why: "Clients that failed together back off by the same schedule and hit the recovering service at once."
 how: "Add jitter so the retries spread out."
-deliberate_break: "A single client's retries need no jitter. Many clients backing off on the same schedule are the defect."
-practitioner_notes: "aws-builders-backoff"
-practitioner_notes: "fowler-circuit-breaker"
+scope: "Situations in Resilience that involve synchronised wave."
+break_allowed: true
+deliberate_break {
+  condition: "A single client's retries need no jitter. Many clients backing off on the same schedule are the defect."
+  justification: "In the stated situation the trade-off for 'Synchronised Wave' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-builders-backoff"
+  relevance: "Source supports principle 'Synchronised Wave' (synchronised-wave) of Resilience: Synchronised retries arrive as a wave."
+}
+evidence {
+  source_id: "fowler-circuit-breaker"
+  relevance: "Source supports principle 'Synchronised Wave' (synchronised-wave) of Resilience: Synchronised retries arrive as a wave."
+}
+related_guides: "resilience-backoff"
+related_guides: "resilience-deadlines-and-jitter"
+related_guides: "resilience-retry-multiplication"

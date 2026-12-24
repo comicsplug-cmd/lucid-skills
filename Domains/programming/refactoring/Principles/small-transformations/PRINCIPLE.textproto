@@ -3,5 +3,17 @@ name: "Small Transformations"
 law: "Each transformation is small enough that being wrong stays cheap."
 why: "Large restructurings fail in large ways. A failed small step is undone in seconds and teaches where the misunderstanding was."
 how: "One transformation at a time, verified before the next."
-deliberate_break: "A generated mechanical rewrite may land all at once when each step is trivially reversible. An unverified large restructuring is the defect."
-practitioner_notes: "fowler-refactoring"
+scope: "Situations in Refactoring that involve small transformations."
+break_allowed: true
+deliberate_break {
+  condition: "A generated mechanical rewrite may land all at once when each step is trivially reversible. An unverified large restructuring is the defect."
+  justification: "In the stated situation the trade-off for 'Small Transformations' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-refactoring"
+  relevance: "Source supports principle 'Small Transformations' (small-transformations) of Refactoring: Each transformation is small enough that being wrong stays cheap."
+}
+related_guides: "refactoring-behaviour-preserved"
+related_guides: "refactoring-cheaper-next-change"
+related_guides: "refactoring-refactor-in-small-preserving-steps"

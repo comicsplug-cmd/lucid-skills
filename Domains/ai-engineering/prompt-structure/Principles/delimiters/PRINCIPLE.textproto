@@ -3,8 +3,29 @@ name: "Delimiters"
 law: "Delimiters separate instructions, data, and examples so boundaries cannot blur."
 why: "XML tags help parse complex prompts unambiguously when instructions, context, examples, and variable inputs mix."
 how: "Wrap each content type in descriptive consistent tags and escape content that could close a tag early."
-deliberate_break: "Instructions and data may share one blob. Failing to delimit boundaries is the defect."
-standards: "anthropic-prompt-eng-overview"
-standards: "anthropic-prompting-best-practices"
-standards: "openai-prompt-engineering"
-practitioner_notes: "lost-in-the-middle"
+scope: "Situations in Prompt Structure that involve delimiters."
+break_allowed: true
+deliberate_break {
+  condition: "Instructions and data may share one blob. Failing to delimit boundaries is the defect."
+  justification: "In the stated situation the trade-off for 'Delimiters' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-prompt-eng-overview"
+  relevance: "Source supports principle 'Delimiters' (delimiters) of Prompt Structure: Delimiters separate instructions, data, and examples so boundaries cannot blur."
+}
+evidence {
+  source_id: "anthropic-prompting-best-practices"
+  relevance: "Source supports principle 'Delimiters' (delimiters) of Prompt Structure: Delimiters separate instructions, data, and examples so boundaries cannot blur."
+}
+evidence {
+  source_id: "lost-in-the-middle"
+  relevance: "Source supports principle 'Delimiters' (delimiters) of Prompt Structure: Delimiters separate instructions, data, and examples so boundaries cannot blur."
+}
+evidence {
+  source_id: "openai-prompt-engineering"
+  relevance: "Source supports principle 'Delimiters' (delimiters) of Prompt Structure: Delimiters separate instructions, data, and examples so boundaries cannot blur."
+}
+related_guides: "context-budget-context-scope"
+related_guides: "context-budget-lost-in-the-middle"
+related_guides: "context-budget-prefix-reuse"

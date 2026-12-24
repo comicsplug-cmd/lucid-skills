@@ -3,5 +3,16 @@ name: "Interaction Check"
 law: "Interactions with collaborators are verified, not only state."
 why: "Asserting end state without checking calls can hide the wrong collaborator being used."
 how: "Assert that expected calls were made to collaborators."
-deliberate_break: "State may be asserted without verifying calls. Never checking interactions is the defect."
-practitioner_notes: "martin-fowler-mocks"
+scope: "Situations in Test Doubles that involve interaction check."
+break_allowed: true
+deliberate_break {
+  condition: "State may be asserted without verifying calls. Never checking interactions is the defect."
+  justification: "In the stated situation the trade-off for 'Interaction Check' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "martin-fowler-mocks"
+  relevance: "Source supports principle 'Interaction Check' (interaction-check) of Test Doubles: Interactions with collaborators are verified, not only state."
+}
+related_guides: "test-doubles-contract-and-boundary"
+related_guides: "test-doubles-fake-s-contract"

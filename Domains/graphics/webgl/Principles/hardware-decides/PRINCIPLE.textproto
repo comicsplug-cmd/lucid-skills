@@ -3,5 +3,17 @@ name: "Hardware Decides"
 law: "The device's GPU and driver decide what WebGL can do. Capabilities are queried, not assumed."
 why: "Limits, extensions and precision differ per device. Assuming a capability that was not queried fails on the device that lacks it."
 how: "Query limits and extensions at startup and adapt the rendering path to what the device reports."
-deliberate_break: "A known fleet may skip checks for capabilities every device in it is verified to have. Assuming them for unknown devices is the defect."
-standards: "mdn-webgl-api"
+scope: "Situations in Webgl that involve hardware decides."
+break_allowed: true
+deliberate_break {
+  condition: "A known fleet may skip checks for capabilities every device in it is verified to have. Assuming them for unknown devices is the defect."
+  justification: "In the stated situation the trade-off for 'Hardware Decides' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-webgl-api"
+  relevance: "Source supports principle 'Hardware Decides' (hardware-decides) of Webgl: The device's GPU and driver decide what WebGL can do. Capabilities are queried, not assumed."
+}
+related_guides: "context-hardware-acceleration"
+related_guides: "webgl-browser-support"
+related_guides: "webgl-query-capabilities-and-fall-back"

@@ -1,0 +1,40 @@
+id: "causation-correlation-found-by-searching"
+principle_id: "correlation-found-by-searching"
+title: "Pre-commit the analysis."
+when: "When working on causation and the rule 'Correlation Found by Searching' applies. Flexible data analysis makes it easy to find a correlation where none exists."
+when_not: "The scope of 'Correlation Found by Searching' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pre-commit the analysis."
+  condition: "always"
+  expected: "Observable result after completing 'Pre-commit the analysis'"
+}
+steps {
+  instruction: "Treat searched-for correlations as hypotheses until replicated on fresh data."
+  condition: "always"
+  expected: "Observable result after completing 'Treat searched-for correlations as hypotheses until replicated on fresh data'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an explicit fishing expedition is legitimate when every cast is reported and labelled exploratory."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an explicit fishing expedition is legitimate when every cast is reported and labelled exploratory'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Flexible analysis causes many false positives: searching many relationships guarantees finding some, with none of them real."
+pitfalls: "Presenting the catch as a pre-committed finding is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that flexible data analysis makes it easy to find a correlation where none exists."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: presenting the catch as a pre-committed finding does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-bivariate"
+sources: "sdw-introduction"
+sources: "wikipedia-simpson-paradox"

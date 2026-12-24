@@ -3,7 +3,25 @@ name: "Latency Attribution"
 law: "Latency is attributed to named stages on the trace timeline."
 why: "One total duration cannot show whether retrieval, model generation, or a tool call caused the delay."
 how: "Time each stage as child spans and inspect the slowest span on every slow trace."
-deliberate_break: "Total latency may be one number. Failing to attribute time to named stages is the defect."
-standards: "langfuse-docs"
-standards: "otel-genai-semconv"
-standards: "otel-semantic-conventions"
+scope: "Situations in Agent Tracing that involve latency attribution."
+break_allowed: true
+deliberate_break {
+  condition: "Total latency may be one number. Failing to attribute time to named stages is the defect."
+  justification: "In the stated situation the trade-off for 'Latency Attribution' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "langfuse-docs"
+  relevance: "Source supports principle 'Latency Attribution' (latency-attribution) of Agent Tracing: Latency is attributed to named stages on the trace timeline."
+}
+evidence {
+  source_id: "otel-genai-semconv"
+  relevance: "Source supports principle 'Latency Attribution' (latency-attribution) of Agent Tracing: Latency is attributed to named stages on the trace timeline."
+}
+evidence {
+  source_id: "otel-semantic-conventions"
+  relevance: "Source supports principle 'Latency Attribution' (latency-attribution) of Agent Tracing: Latency is attributed to named stages on the trace timeline."
+}
+related_guides: "agent-tracing-trace-spans"
+related_guides: "agent-tracing-trace-storage"
+related_guides: "agent-tracing-wrong-success-detection"

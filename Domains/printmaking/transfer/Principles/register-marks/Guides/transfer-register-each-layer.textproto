@@ -1,0 +1,39 @@
+id: "transfer-register-each-layer"
+principle_id: "register-marks"
+title: "Register each layer with marks"
+when: "The second colour shifts out of the line."
+when_not: "The scope of 'Register Marks' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add register marks"
+  condition: "always"
+  expected: "Observable result after completing 'Add register marks'"
+}
+steps {
+  instruction: "Align the marks"
+  condition: "always"
+  expected: "Observable result after completing 'Align the marks'"
+}
+steps {
+  instruction: "Check the proof"
+  condition: "always"
+  expected: "Observable result after completing 'Check the proof'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Register Marks code artifact 1"
+  language: "rust"
+  body: "pub fn aligned(offset_mm: f32, limit_mm: f32) -> bool { offset_mm <= limit_mm }"
+}
+pitfalls: "The colour sits outside the line"
+pitfalls: "The image looks blurred"
+verify {
+  method: "observation"
+  pass_condition: "Each layer has register marks"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The offset is within the limit"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-printmaking"

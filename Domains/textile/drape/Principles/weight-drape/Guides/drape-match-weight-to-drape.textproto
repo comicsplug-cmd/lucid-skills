@@ -1,0 +1,39 @@
+id: "drape-match-weight-to-drape"
+principle_id: "weight-drape"
+title: "Match the cloth weight to the drape"
+when: "A light skirt hangs like a tube with heavy cloth."
+when_not: "The scope of 'Weight Drape' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the drape"
+  condition: "always"
+  expected: "Observable result after completing 'Name the drape'"
+}
+steps {
+  instruction: "Pick the weight"
+  condition: "always"
+  expected: "Observable result after completing 'Pick the weight'"
+}
+steps {
+  instruction: "Hang a sample and check"
+  condition: "always"
+  expected: "Observable result after completing 'Hang a sample and check'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Weight Drape code artifact 1"
+  language: "rust"
+  body: "pub fn drapes(weight: f32, target: f32) -> bool { (weight - target).abs() < 0.2 }"
+}
+pitfalls: "The skirt stands out from the body"
+pitfalls: "The curtain has no folds"
+verify {
+  method: "observation"
+  pass_condition: "The cloth weight matches the drape"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The sample hangs as designed"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-textile"

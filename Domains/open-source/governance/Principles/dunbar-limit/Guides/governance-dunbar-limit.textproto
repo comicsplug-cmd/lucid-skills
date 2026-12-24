@@ -1,0 +1,35 @@
+id: "governance-dunbar-limit"
+principle_id: "dunbar-limit"
+title: "Past roughly 150 active contributors, replace everyone's-knows-everyone."
+when: "When working on governance and the rule 'Dunbar Limit' applies. Coordination by mutual knowledge stops scaling around 150 people."
+when_not: "The scope of 'Dunbar Limit' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Past roughly 150 active contributors, replace everyone's-knows-everyone coordination with formal rules and sub-group structure."
+  condition: "always"
+  expected: "Observable result after completing 'Past roughly 150 active contributors, replace everyone's-knows-everyone coordination with formal rules and sub-group structure'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a project may stay below ~150 active contributors deliberately, with sub-groups for the rest."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a project may stay below ~150 active contributors deliberately, with sub-groups for the rest'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Dunbar's number is the suggested cognitive limit to people one can hold stable social relationships with."
+pitfalls: "Past that scale informal mutual awareness cannot carry coordination."
+pitfalls: "Informal coordination past that scale is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that coordination by mutual knowledge stops scaling around 150 people."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: informal coordination past that scale does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "leadership-governance"
+sources: "wikipedia-dunbar-number"

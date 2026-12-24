@@ -1,0 +1,39 @@
+id: "launch-describe-for-the-reader"
+principle_id: "reader-first"
+title: "Describe the book to the reader who will read it"
+when: "The back cover talks about the author childhood."
+when_not: "The scope of 'Reader First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the reader"
+  condition: "always"
+  expected: "Observable result after completing 'Name the reader'"
+}
+steps {
+  instruction: "Name the promise"
+  condition: "always"
+  expected: "Observable result after completing 'Name the promise'"
+}
+steps {
+  instruction: "Write the description for that reader"
+  condition: "always"
+  expected: "Observable result after completing 'Write the description for that reader'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Reader First code artifact 1"
+  language: "rust"
+  body: "pub fn has_promise(promise: &str) -> bool { !promise.trim().is_empty() }"
+}
+pitfalls: "The description tells no story"
+pitfalls: "The reader cannot tell the genre"
+verify {
+  method: "observation"
+  pass_condition: "The description names the reader"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The promise sits in the first line"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-publishing"

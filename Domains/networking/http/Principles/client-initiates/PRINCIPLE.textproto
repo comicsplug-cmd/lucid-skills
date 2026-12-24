@@ -3,7 +3,25 @@ name: "Client Initiates"
 law: "HTTP is a client-server protocol: requests are initiated by the recipient."
 why: "Servers answer. Clients ask. Tracing a failure from the wrong end reads responses for a request nobody sent."
 how: "Trace every HTTP failure from the initiating request outward."
-deliberate_break: "Server-push protocols (WebSocket, SSE) send data the client did not ask for per message, but the session still begins with a client request. Reading push as a server-initiated connection is the defect."
-standards: "mdn-http-overview"
-practitioner_notes: "wikipedia-http2"
-practitioner_notes: "wikipedia-robustness-principle"
+scope: "Situations in Http that involve client initiates."
+break_allowed: true
+deliberate_break {
+  condition: "Server-push protocols (WebSocket, SSE) send data the client did not ask for per message, but the session still begins with a client request. Reading push as a server-initiated connection is the defect."
+  justification: "In the stated situation the trade-off for 'Client Initiates' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-http-overview"
+  relevance: "Source supports principle 'Client Initiates' (client-initiates) of Http: HTTP is a client-server protocol: requests are initiated by the recipient."
+}
+evidence {
+  source_id: "wikipedia-http2"
+  relevance: "Source supports principle 'Client Initiates' (client-initiates) of Http: HTTP is a client-server protocol: requests are initiated by the recipient."
+}
+evidence {
+  source_id: "wikipedia-robustness-principle"
+  relevance: "Source supports principle 'Client Initiates' (client-initiates) of Http: HTTP is a client-server protocol: requests are initiated by the recipient."
+}
+related_guides: "connections-handshake-costs-latency"
+related_guides: "connections-http-over-secure-transport"
+related_guides: "connections-reuse-connections-and-count-handshakes"

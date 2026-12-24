@@ -3,6 +3,20 @@ name: "Metric from Error Costs"
 law: "The metric is chosen from the cost of errors before the model is judged by it."
 why: "A metric picked because it is handy certifies the model's strength. A metric picked from error costs certifies the decision the model supports."
 how: "Name the cost of a false positive and a false negative, then choose the metric that prices them."
-deliberate_break: "A proxy metric may be used while error costs are unknown, provided it is labelled a proxy and revisited. Claiming it prices the errors is the defect."
-standards: "mlcc-accuracy"
-practitioner_notes: "mlcc-thresholding"
+scope: "Situations in Evaluation Metrics that involve metric from error costs."
+break_allowed: true
+deliberate_break {
+  condition: "A proxy metric may be used while error costs are unknown, provided it is labelled a proxy and revisited. Claiming it prices the errors is the defect."
+  justification: "In the stated situation the trade-off for 'Metric from Error Costs' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mlcc-accuracy"
+  relevance: "Source supports principle 'Metric from Error Costs' (metric-from-error-costs) of Evaluation Metrics: The metric is chosen from the cost of errors before the model is judged by it."
+}
+evidence {
+  source_id: "mlcc-thresholding"
+  relevance: "Source supports principle 'Metric from Error Costs' (metric-from-error-costs) of Evaluation Metrics: The metric is chosen from the cost of errors before the model is judged by it."
+}
+related_guides: "evaluation-metrics-accuracy-counts-alike"
+related_guides: "evaluation-metrics-threshold-trades-errors"

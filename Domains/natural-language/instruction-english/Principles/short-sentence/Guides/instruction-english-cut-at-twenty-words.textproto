@@ -1,0 +1,33 @@
+id: "instruction-english-cut-at-twenty-words"
+principle_id: "short-sentence"
+title: "Cut instructions at 20 words."
+when: "An instruction has more than 20 words."
+when_not: "The scope of 'Short Sentence' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Count the words in the instruction."
+  condition: "always"
+  expected: "Observable result after completing 'Count the words in the instruction'"
+}
+steps {
+  instruction: "Find the second idea in the sentence."
+  condition: "always"
+  expected: "Observable result after completing 'Find the second idea in the sentence'"
+}
+steps {
+  instruction: "Cut the sentence into two sentences."
+  condition: "always"
+  expected: "Observable result after completing 'Cut the sentence into two sentences'"
+}
+pitfalls: "One sentence holds the action and the reason."
+pitfalls: "The reader loses the first step before the second step starts."
+verify {
+  method: "observation"
+  pass_condition: "Each instruction has 20 words or fewer."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each instruction holds one idea."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-ste-3"

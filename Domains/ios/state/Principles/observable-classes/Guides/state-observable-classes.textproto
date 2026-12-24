@@ -1,0 +1,35 @@
+id: "state-observable-classes"
+principle_id: "observable-classes"
+title: "Mark shared state classes @Observable, or keep their state in structs."
+when: "When working on state and the rule 'Observable Classes' applies. A class used with @State must be marked @Observable for views to update."
+when_not: "The scope of 'Observable Classes' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Mark shared state classes @Observable, or keep their state in structs."
+  condition: "always"
+  expected: "Observable result after completing 'Mark shared state classes @Observable, or keep their state in structs'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a service with no view-observed state needs no @Observable."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a service with no view-observed state needs no @Observable'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Classes lack structs' automatic observation."
+pitfalls: "Without @Observable the view shows stale values while the class changes."
+pitfalls: "A state-holding class left unobserved is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a class used with @State must be marked @Observable for views to update."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a state-holding class left unobserved does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "apple-swiftui-state"
+sources: "hws-state-observable"

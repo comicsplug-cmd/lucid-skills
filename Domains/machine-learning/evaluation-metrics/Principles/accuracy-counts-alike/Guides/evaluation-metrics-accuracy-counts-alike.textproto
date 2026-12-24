@@ -1,0 +1,39 @@
+id: "evaluation-metrics-accuracy-counts-alike"
+principle_id: "accuracy-counts-alike"
+title: "Report accuracy beside the class balance."
+when: "When working on evaluation metrics and the rule 'Accuracy Counts Alike' applies. Accuracy counts every correct classification alike, positive or negative."
+when_not: "The scope of 'Accuracy Counts Alike' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Report accuracy beside the class balance."
+  condition: "always"
+  expected: "Observable result after completing 'Report accuracy beside the class balance'"
+}
+steps {
+  instruction: "On skewed data, judge by precision and recall."
+  condition: "always"
+  expected: "Observable result after completing 'On skewed data, judge by precision and recall'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: accuracy is the right metric on balanced data with equal costs."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: accuracy is the right metric on balanced data with equal costs'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "On a skewed data set, accuracy rewards predicting the majority class and hides every failure on the rare class that usually carries the cost."
+pitfalls: "Quoting it on skewed data without the class balance is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that accuracy counts every correct classification alike, positive or negative."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: quoting it on skewed data without the class balance does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mlcc-accuracy"
+sources: "mlcc-thresholding"

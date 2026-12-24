@@ -1,0 +1,39 @@
+id: "provenance-record-each-owner"
+principle_id: "provenance-chain"
+title: "Record each owner with a date and a source"
+when: "The owner list jumps twenty years with no note."
+when_not: "The scope of 'Provenance Chain' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List each owner with a date"
+  condition: "always"
+  expected: "Observable result after completing 'List each owner with a date'"
+}
+steps {
+  instruction: "Add a source for each step"
+  condition: "always"
+  expected: "Observable result after completing 'Add a source for each step'"
+}
+steps {
+  instruction: "Mark each gap"
+  condition: "always"
+  expected: "Observable result after completing 'Mark each gap'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Provenance Chain code artifact 1"
+  language: "rust"
+  body: "pub fn chain_ok(steps: u32, sourced: u32) -> bool { steps == sourced }"
+}
+pitfalls: "The ownership jumps with no record"
+pitfalls: "The gap is filled by a guess"
+verify {
+  method: "observation"
+  pass_condition: "Each owner has a date and a source"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each gap is marked"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-history"

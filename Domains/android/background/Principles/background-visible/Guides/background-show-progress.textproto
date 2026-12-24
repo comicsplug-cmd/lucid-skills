@@ -1,0 +1,33 @@
+id: "background-show-progress"
+principle_id: "background-visible"
+title: "Show the state of background work."
+when: "A long task shows no sign that it started."
+when_not: "The scope of 'Background Visible' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Show a progress state."
+  condition: "always"
+  expected: "Observable result after completing 'Show a progress state'"
+}
+steps {
+  instruction: "Show the result when the task ends."
+  condition: "always"
+  expected: "Observable result after completing 'Show the result when the task ends'"
+}
+steps {
+  instruction: "Keep the state near the action."
+  condition: "always"
+  expected: "Observable result after completing 'Keep the state near the action'"
+}
+pitfalls: "The screen looks frozen."
+pitfalls: "The user starts the task again."
+verify {
+  method: "observation"
+  pass_condition: "The task shows a progress state."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The result is visible at the end."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "android-activity"

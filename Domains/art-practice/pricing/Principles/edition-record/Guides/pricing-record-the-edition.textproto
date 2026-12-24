@@ -1,0 +1,39 @@
+id: "pricing-record-the-edition"
+principle_id: "edition-record"
+title: "Record the size, number, and proof of each edition"
+when: "A buyer asks how many prints exist and no one knows."
+when_not: "The scope of 'Edition Record' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the edition size"
+  condition: "always"
+  expected: "Observable result after completing 'Write the edition size'"
+}
+steps {
+  instruction: "Number each print"
+  condition: "always"
+  expected: "Observable result after completing 'Number each print'"
+}
+steps {
+  instruction: "Keep the proof record"
+  condition: "always"
+  expected: "Observable result after completing 'Keep the proof record'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Edition Record code artifact 1"
+  language: "rust"
+  body: "pub fn numbered(n: u32, size: u32) -> bool { n >= 1 && n <= size }"
+}
+pitfalls: "The edition size is unknown"
+pitfalls: "Two prints share one number"
+verify {
+  method: "observation"
+  pass_condition: "Each edition has a record"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each print has a number"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-practice"

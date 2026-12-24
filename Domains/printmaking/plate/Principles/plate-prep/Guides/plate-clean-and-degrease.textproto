@@ -1,0 +1,39 @@
+id: "plate-clean-and-degrease"
+principle_id: "plate-prep"
+title: "Clean and degrease the plate first"
+when: "The ground lifts in patches during etching."
+when_not: "The scope of 'Plate Prep' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Clean the plate"
+  condition: "always"
+  expected: "Observable result after completing 'Clean the plate'"
+}
+steps {
+  instruction: "Degrease the surface"
+  condition: "always"
+  expected: "Observable result after completing 'Degrease the surface'"
+}
+steps {
+  instruction: "Dry before the ground"
+  condition: "always"
+  expected: "Observable result after completing 'Dry before the ground'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Plate Prep code artifact 1"
+  language: "rust"
+  body: "pub fn plate_ready(grease: f32) -> bool { grease < 0.05 }"
+}
+pitfalls: "The ground lifts in patches"
+pitfalls: "The ink beads on the plate"
+verify {
+  method: "observation"
+  pass_condition: "The ground holds the whole plate"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No patch lifts"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-printmaking"

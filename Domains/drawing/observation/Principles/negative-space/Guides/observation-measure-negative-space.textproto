@@ -1,0 +1,39 @@
+id: "observation-measure-negative-space"
+principle_id: "negative-space"
+title: "Measure the space around the form"
+when: "A form looks wrong but the outline looks right."
+when_not: "The scope of 'Negative Space' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the gap between two forms"
+  condition: "always"
+  expected: "Observable result after completing 'Find the gap between two forms'"
+}
+steps {
+  instruction: "Compare the gap with the drawing"
+  condition: "always"
+  expected: "Observable result after completing 'Compare the gap with the drawing'"
+}
+steps {
+  instruction: "Correct the gap"
+  condition: "always"
+  expected: "Observable result after completing 'Correct the gap'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Negative Space code artifact 1"
+  language: "rust"
+  body: "pub fn gap_ratio(gap: f32, width: f32) -> f32 { gap / width }"
+}
+pitfalls: "The gap between the arm and the torso is too wide"
+pitfalls: "The form looks wrong with no cause"
+verify {
+  method: "observation"
+  pass_condition: "The drawing matches the measured gap"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The gap check finds the error"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-drawing"

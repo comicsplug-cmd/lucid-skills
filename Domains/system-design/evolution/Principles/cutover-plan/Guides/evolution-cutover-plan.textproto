@@ -1,0 +1,35 @@
+id: "evolution-cutover-plan"
+principle_id: "cutover-plan"
+title: "Route a small slice first, measure, then expand or roll back before continuing."
+when: "When working on evolution and the rule 'Cutover Plan' applies. A migration moves traffic in stages, with each stage reversible."
+when_not: "The scope of 'Cutover Plan' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Route a small slice first, measure, then expand or roll back before continuing."
+  condition: "always"
+  expected: "Observable result after completing 'Route a small slice first, measure, then expand or roll back before continuing'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a tiny system may switch in one step."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a tiny system may switch in one step'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A single big-bang cutover makes every small mistake a full outage, while staged moves let each one be measured and undone."
+pitfalls: "A migration with no staged cutover is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a migration moves traffic in stages, with each stage reversible."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a migration with no staged cutover does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-parallel-change"
+sources: "fowler-strangler-fig"
+sources: "fowler-technical-debt"

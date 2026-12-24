@@ -1,0 +1,35 @@
+id: "consistency-models-self-sequencing"
+principle_id: "self-sequencing"
+title: "Attach a monotonic key and let consumers detect a gap."
+when: "When working on consistency models and the rule 'Self-Sequencing' applies. Ordering survives transport only if the message carries its own sequence."
+when_not: "The scope of 'Self-Sequencing' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Attach a monotonic key and let consumers detect a gap."
+  condition: "always"
+  expected: "Observable result after completing 'Attach a monotonic key and let consumers detect a gap'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a single-partition log may order for you."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single-partition log may order for you'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Queues redeliver and reorder, so arrival time is not evidence of event order."
+pitfalls: "Ordering expected from transport alone is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that ordering survives transport only if the message carries its own sequence."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: ordering expected from transport alone does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-idempotent-apis"
+sources: "kleppmann-locking"
+sources: "wikipedia-cap-theorem"

@@ -3,7 +3,25 @@ name: "Derived Total"
 law: "A derived total recomputed by two writers converges on two answers."
 why: "Neither copy is wrong locally, but the business has no single number."
 how: "Keep aggregate maintenance with the owner of its inputs and let readers consume the result."
-deliberate_break: "A total derived once from the owning write side is fine. Each reader computing its own is the defect."
-practitioner_notes: "fowler-cqrs"
-practitioner_notes: "fowler-event-sourcing"
-practitioner_notes: "fowler-reporting-database"
+scope: "Situations in Data Ownership that involve derived total."
+break_allowed: true
+deliberate_break {
+  condition: "A total derived once from the owning write side is fine. Each reader computing its own is the defect."
+  justification: "In the stated situation the trade-off for 'Derived Total' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-cqrs"
+  relevance: "Source supports principle 'Derived Total' (derived-total) of Data Ownership: A derived total recomputed by two writers converges on two answers."
+}
+evidence {
+  source_id: "fowler-event-sourcing"
+  relevance: "Source supports principle 'Derived Total' (derived-total) of Data Ownership: A derived total recomputed by two writers converges on two answers."
+}
+evidence {
+  source_id: "fowler-reporting-database"
+  relevance: "Source supports principle 'Derived Total' (derived-total) of Data Ownership: A derived total recomputed by two writers converges on two answers."
+}
+related_guides: "boundaries-mirroring-cost"
+related_guides: "data-ownership-cross-join-cost"
+related_guides: "data-ownership-one-writer-and-a-detected-copy"

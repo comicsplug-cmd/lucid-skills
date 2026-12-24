@@ -3,7 +3,25 @@ name: "Proof by Replacement"
 law: "A boundary is proven by replacing one side."
 why: "A diagram shows an intention. The edit count after a swap shows whether the seam exists."
 how: "Swap an implementation and count the files edited outside it."
-deliberate_break: "A tiny, stable helper may never need replacing. An untested boundary assumed to be real is the defect."
-practitioner_notes: "fowler-bounded-context"
-practitioner_notes: "fowler-integration-database"
-practitioner_notes: "wikipedia-end-to-end"
+scope: "Situations in Boundaries that involve proof by replacement."
+break_allowed: true
+deliberate_break {
+  condition: "A tiny, stable helper may never need replacing. An untested boundary assumed to be real is the defect."
+  justification: "In the stated situation the trade-off for 'Proof by Replacement' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-bounded-context"
+  relevance: "Source supports principle 'Proof by Replacement' (proof-by-replacement) of Boundaries: A boundary is proven by replacing one side."
+}
+evidence {
+  source_id: "fowler-integration-database"
+  relevance: "Source supports principle 'Proof by Replacement' (proof-by-replacement) of Boundaries: A boundary is proven by replacing one side."
+}
+evidence {
+  source_id: "wikipedia-end-to-end"
+  relevance: "Source supports principle 'Proof by Replacement' (proof-by-replacement) of Boundaries: A boundary is proven by replacing one side."
+}
+related_guides: "boundaries-enforcement"
+related_guides: "boundaries-mirroring-cost"
+related_guides: "boundaries-own-every-flow-end-to-end"

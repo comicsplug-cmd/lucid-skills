@@ -1,0 +1,39 @@
+id: "physical-respect-conservation"
+principle_id: "conservation"
+title: "Keep energy and matter within the world limits"
+when: "A city makes food from nothing and hunger disappears."
+when_not: "The scope of 'Conservation' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set the limits"
+  condition: "always"
+  expected: "Observable result after completing 'Set the limits'"
+}
+steps {
+  instruction: "Check each new power"
+  condition: "always"
+  expected: "Observable result after completing 'Check each new power'"
+}
+steps {
+  instruction: "Show the limit in the story"
+  condition: "always"
+  expected: "Observable result after completing 'Show the limit in the story'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Conservation code artifact 1"
+  language: "rust"
+  body: "pub fn within(input: f32, output: f32) -> bool { output <= input * 1.1 }"
+}
+pitfalls: "The economy loses all scarcity"
+pitfalls: "The power has no limit"
+verify {
+  method: "observation"
+  pass_condition: "Each power stays within the limits"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The limit appears in the story"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-worldbuilding"

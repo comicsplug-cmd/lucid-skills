@@ -1,0 +1,33 @@
+id: "segmentation-serve-one-segment"
+principle_id: "one-segment"
+title: "Serve one segment first."
+when: "A small team runs four segments at once."
+when_not: "The scope of 'One Segment' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pick the segment with the strongest need."
+  condition: "always"
+  expected: "Observable result after completing 'Pick the segment with the strongest need'"
+}
+steps {
+  instruction: "Serve that segment."
+  condition: "always"
+  expected: "Observable result after completing 'Serve that segment'"
+}
+steps {
+  instruction: "Add the next segment after a result."
+  condition: "always"
+  expected: "Observable result after completing 'Add the next segment after a result'"
+}
+pitfalls: "Four messages run with one team."
+pitfalls: "No segment gets a clear message."
+verify {
+  method: "observation"
+  pass_condition: "Each campaign serves one segment."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The next segment starts after a result."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mkt-stp"

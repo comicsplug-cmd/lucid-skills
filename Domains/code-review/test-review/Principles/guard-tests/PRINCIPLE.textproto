@@ -3,6 +3,21 @@ name: "Guard Tests"
 law: "Guard tests protect against regressions. Write them for risky code."
 why: "Risky code without guard tests can regress silently."
 how: "Add guard tests for every risky change."
-deliberate_break: "Guard tests protect against regressions. Write them for risky code."
-practitioner_notes: "fowler-testpyramid"
-practitioner_notes: "google-review"
+scope: "Situations in Test Review that involve guard tests."
+break_allowed: true
+deliberate_break {
+  condition: "Guard tests protect against regressions. Write them for risky code."
+  justification: "In the stated situation the trade-off for 'Guard Tests' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-testpyramid"
+  relevance: "Source supports principle 'Guard Tests' (guard-tests) of Test Review: Guard tests protect against regressions. Write them for risky code."
+}
+evidence {
+  source_id: "google-review"
+  relevance: "Source supports principle 'Guard Tests' (guard-tests) of Test Review: Guard tests protect against regressions. Write them for risky code."
+}
+related_guides: "author-attention-budget"
+related_guides: "author-diff-scope"
+related_guides: "author-self-review-first"

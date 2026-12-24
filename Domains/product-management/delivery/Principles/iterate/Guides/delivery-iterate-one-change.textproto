@@ -1,0 +1,33 @@
+id: "delivery-iterate-one-change"
+principle_id: "iterate"
+title: "Change one thing in each cycle."
+when: "A cycle changes the flow and the copy and the price."
+when_not: "The scope of 'Iterate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pick one change from the feedback."
+  condition: "always"
+  expected: "Observable result after completing 'Pick one change from the feedback'"
+}
+steps {
+  instruction: "Ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Ship it'"
+}
+steps {
+  instruction: "Measure the result and keep or revert."
+  condition: "always"
+  expected: "Observable result after completing 'Measure the result and keep or revert'"
+}
+pitfalls: "Five changes land in one cycle."
+pitfalls: "No one knows which change helped."
+verify {
+  method: "observation"
+  pass_condition: "Each cycle has one change."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each change has a result."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mvp-test"

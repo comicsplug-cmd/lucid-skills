@@ -1,0 +1,39 @@
+id: "pattern-match-the-repeat"
+principle_id: "repeat-match"
+title: "Match the pattern repeat at each seam"
+when: "The stripe breaks at the curtain seam."
+when_not: "The scope of 'Repeat Match' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the repeat"
+  condition: "always"
+  expected: "Observable result after completing 'Measure the repeat'"
+}
+steps {
+  instruction: "Match at the seam"
+  condition: "always"
+  expected: "Observable result after completing 'Match at the seam'"
+}
+steps {
+  instruction: "Cut after the match"
+  condition: "always"
+  expected: "Observable result after completing 'Cut after the match'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Repeat Match code artifact 1"
+  language: "rust"
+  body: "pub fn matched(a: f32, b: f32, repeat: f32) -> bool { ((a - b) % repeat).abs() < 0.1 }"
+}
+pitfalls: "The stripe jumps at the seam"
+pitfalls: "The join shows from across the room"
+verify {
+  method: "observation"
+  pass_condition: "Each seam matches the repeat"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The pattern line stays continuous"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-textile"

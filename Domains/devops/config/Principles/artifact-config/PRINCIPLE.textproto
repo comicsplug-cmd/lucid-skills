@@ -3,7 +3,25 @@ name: "Artifact Config"
 law: "Configuration baked into an artifact cannot change without rebuild."
 why: "Environment-specific values embedded in an image couple the artifact to one environment."
 how: "Keep environment-specific values out of the artifact. Read them at runtime."
-deliberate_break: "Configuration baked into an artifact cannot change without rebuild. Environment-specific values must stay out of the artifact."
-practitioner_notes: "12factor"
-practitioner_notes: "k8s-docs"
-practitioner_notes: "terraformweekly"
+scope: "Situations in Config that involve artifact config."
+break_allowed: true
+deliberate_break {
+  condition: "Configuration baked into an artifact cannot change without rebuild. Environment-specific values must stay out of the artifact."
+  justification: "In the stated situation the trade-off for 'Artifact Config' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "12factor"
+  relevance: "Source supports principle 'Artifact Config' (artifact-config) of Config: Configuration baked into an artifact cannot change without rebuild."
+}
+evidence {
+  source_id: "k8s-docs"
+  relevance: "Source supports principle 'Artifact Config' (artifact-config) of Config: Configuration baked into an artifact cannot change without rebuild."
+}
+evidence {
+  source_id: "terraformweekly"
+  relevance: "Source supports principle 'Artifact Config' (artifact-config) of Config: Configuration baked into an artifact cannot change without rebuild."
+}
+related_guides: "cloud-cost-halts"
+related_guides: "cloud-cost-second-largest"
+related_guides: "cloud-cost-tag"

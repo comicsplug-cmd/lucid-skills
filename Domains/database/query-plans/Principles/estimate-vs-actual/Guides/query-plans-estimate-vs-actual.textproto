@@ -1,0 +1,35 @@
+id: "query-plans-estimate-vs-actual"
+principle_id: "estimate-vs-actual"
+title: "Run EXPLAIN ANALYZE and compare each node's estimated and actual row counts."
+when: "When working on query plans and the rule 'Estimate vs Actual' applies. A plan is judged by estimated rows against actual rows, not by how it looks."
+when_not: "The scope of 'Estimate vs Actual' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Run EXPLAIN ANALYZE and compare each node's estimated and actual row counts."
+  condition: "always"
+  expected: "Observable result after completing 'Run EXPLAIN ANALYZE and compare each node's estimated and actual row counts'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a plan whose estimates match actuals may be trusted."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a plan whose estimates match actuals may be trusted'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A plan that reads cheap can execute expensively when the estimate is off by orders of magnitude, and only measurement shows which."
+pitfalls: "Blaming the planner without comparing rows is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a plan is judged by estimated rows against actual rows, not by how it looks."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: blaming the planner without comparing rows does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-explain-analyze"
+sources: "pg-statistics-target"
+sources: "use-the-index-luke"

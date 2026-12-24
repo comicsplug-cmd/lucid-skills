@@ -3,6 +3,21 @@ name: "Backoff"
 law: "Backoff assumes the outage ends soon."
 why: "A dependency down for an hour turns every retry into amplified load with no prospect of success."
 how: "Add a breaker that fails fast and probes, separate from the retry policy."
-deliberate_break: "A short, bounded retry burst for a blip is the intended case. Retrying through a long outage without a breaker is the defect."
-practitioner_notes: "aws-builders-backoff"
-practitioner_notes: "fowler-circuit-breaker"
+scope: "Situations in Resilience that involve backoff."
+break_allowed: true
+deliberate_break {
+  condition: "A short, bounded retry burst for a blip is the intended case. Retrying through a long outage without a breaker is the defect."
+  justification: "In the stated situation the trade-off for 'Backoff' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-builders-backoff"
+  relevance: "Source supports principle 'Backoff' (backoff) of Resilience: Backoff assumes the outage ends soon."
+}
+evidence {
+  source_id: "fowler-circuit-breaker"
+  relevance: "Source supports principle 'Backoff' (backoff) of Resilience: Backoff assumes the outage ends soon."
+}
+related_guides: "resilience-deadlines-and-jitter"
+related_guides: "resilience-retry-multiplication"
+related_guides: "resilience-synchronised-wave"

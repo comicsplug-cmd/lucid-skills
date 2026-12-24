@@ -1,0 +1,35 @@
+id: "multi-tenancy-tenant-test"
+principle_id: "tenant-test"
+title: "Run every integration test with two tenants."
+when: "When working on multi tenancy and the rule 'Tenant Test' applies. A single-tenant test suite cannot detect a missing filter."
+when_not: "The scope of 'Tenant Test' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Run every integration test with two tenants."
+  condition: "always"
+  expected: "Observable result after completing 'Run every integration test with two tenants'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a single-tenant test suite may cover the rest."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single-tenant test suite may cover the rest'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "With one tenant in the database there is nothing to leak into."
+pitfalls: "Shipping tenant features without multi-tenant tests is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a single-tenant test suite cannot detect a missing filter."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: shipping tenant features without multi-tenant tests does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "azure-multitenant-overview"
+sources: "azure-noisy-neighbor"
+sources: "azure-tenancy-models"

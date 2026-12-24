@@ -3,7 +3,25 @@ name: "Duration Is Display Time"
 law: "A frame's duration is how long it displays after aspect-ratio adjustment."
 why: "Duration is display time, distinct from decode time. Conflating them shows frames for the wrong lengths."
 how: "Carry duration with every frame from decode to display. Drop or repeat by timestamp arithmetic."
-deliberate_break: "A container may store only timestamps and derive duration from the next frame. The rule binds wherever duration is carried."
-standards: "mdn-videoframe"
-standards: "mdn-webcodecs"
-practitioner_notes: "wikipedia-nyquist-shannon"
+scope: "Situations in Timing that involve duration is display time."
+break_allowed: true
+deliberate_break {
+  condition: "A container may store only timestamps and derive duration from the next frame. The rule binds wherever duration is carried."
+  justification: "In the stated situation the trade-off for 'Duration Is Display Time' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-videoframe"
+  relevance: "Source supports principle 'Duration Is Display Time' (duration-is-display-time) of Timing: A frame's duration is how long it displays after aspect-ratio adjustment."
+}
+evidence {
+  source_id: "mdn-webcodecs"
+  relevance: "Source supports principle 'Duration Is Display Time' (duration-is-display-time) of Timing: A frame's duration is how long it displays after aspect-ratio adjustment."
+}
+evidence {
+  source_id: "wikipedia-nyquist-shannon"
+  relevance: "Source supports principle 'Duration Is Display Time' (duration-is-display-time) of Timing: A frame's duration is how long it displays after aspect-ratio adjustment."
+}
+related_guides: "codecs-chunks-to-frames"
+related_guides: "codecs-transcode-by-default"
+related_guides: "codecs-transcode-or-copy-per-stream"

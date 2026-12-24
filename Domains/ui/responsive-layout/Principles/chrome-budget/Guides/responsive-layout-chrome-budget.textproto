@@ -1,0 +1,36 @@
+id: "responsive-layout-chrome-budget"
+principle_id: "chrome-budget"
+title: "Budget chrome by viewport and move secondary navigation into a disclosure on."
+when: "When working on responsive layout and the rule 'Chrome Budget' applies. On a small screen, navigation chrome spends the space content needs."
+when_not: "The scope of 'Chrome Budget' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Budget chrome by viewport and move secondary navigation into a disclosure on small screens."
+  condition: "always"
+  expected: "Observable result after completing 'Budget chrome by viewport and move secondary navigation into a disclosure on small screens'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a wide desktop may keep persistent chrome."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a wide desktop may keep persistent chrome'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Persistent bars and menus consume the viewport's scarcest dimension, so secondary navigation belongs behind a disclosure."
+pitfalls: "Full navigation bars consuming a small screen are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that on a small screen, navigation chrome spends the space content needs."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: full navigation bars consuming a small screen does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-clamp"
+sources: "mdn-media-queries"
+sources: "nng-hamburger-menus"
+sources: "uswds-grid"

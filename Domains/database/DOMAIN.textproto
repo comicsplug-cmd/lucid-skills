@@ -1,0 +1,41 @@
+id: "database"
+title: "Database"
+description: "Relational data: schema design, types, indexing, query plans, transactions, migrations, partitioning, pooling, replication, backup and retention. MANDATORY: consult before modelling tables, diagnosing a slow query, planning a migration or choosing a consistency trade-off. Trigger immediately for: normalization and constraints, numeric and timestamp types, index selection and covering indexes. EXPLAIN and row estimates, isolation levels and serialization failures, N+1 queries, zero-downtime migrations. Partition pruning, connection pooling, replication lag and failover, PITR backups and restore drills, deletes, VACUUM and erasure deadlines, full text search and trigram matching. DO NOT trigger for: API shape (backend), application-level caching (web), analytics event design (analytics), infrastructure provisioning (devops)."
+theme: "software"
+status: DOMAIN_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
+workflow: "Name the default answer, name its opposite, then move to the third answer that comes from a fact of this case. Laws apply by default. Breaking one on purpose is a design decision. State the reason. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+primary_medium: MEDIUM_MIXED
+triggers: "normalization and constraints"
+triggers: "numeric and timestamp types"
+triggers: "index selection and covering indexes. EXPLAIN and row estimates"
+triggers: "isolation levels and serialization failures"
+triggers: "N+1 queries"
+triggers: "zero-downtime migrations. Partition pruning"
+triggers: "connection pooling"
+triggers: "replication lag and failover"
+triggers: "PITR backups and restore drills"
+triggers: "deletes"
+triggers: "VACUUM and erasure deadlines"
+triggers: "full text search and trigram matching"
+exclusions {
+  topic: "API shape"
+  redirect_domain: "backend"
+}
+exclusions {
+  topic: "application-level caching"
+  redirect_domain: "web"
+}
+exclusions {
+  topic: "analytics event design"
+  redirect_domain: "analytics"
+}
+exclusions {
+  topic: "infrastructure provisioning"
+  redirect_domain: "devops"
+}
+related_domains: "analytics"
+related_domains: "backend"
+related_domains: "devops"
+related_domains: "web"
+schema_version: "6"

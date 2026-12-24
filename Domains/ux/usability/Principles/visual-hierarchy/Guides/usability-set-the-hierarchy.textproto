@@ -1,0 +1,33 @@
+id: "usability-set-the-hierarchy"
+principle_id: "visual-hierarchy"
+title: "Guide the eye to the most important element."
+when: "A page has many elements with equal weight."
+when_not: "The scope of 'Visual Hierarchy' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the most important element."
+  condition: "always"
+  expected: "Observable result after completing 'Name the most important element'"
+}
+steps {
+  instruction: "Give it the strongest weight."
+  condition: "always"
+  expected: "Observable result after completing 'Give it the strongest weight'"
+}
+steps {
+  instruction: "Lower the weight of the other elements."
+  condition: "always"
+  expected: "Observable result after completing 'Lower the weight of the other elements'"
+}
+pitfalls: "Every action uses the primary style."
+pitfalls: "A user cannot find the main task."
+verify {
+  method: "observation"
+  pass_condition: "One element has the strongest weight."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A user can name the main task in one look."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-visual-hierarchy"

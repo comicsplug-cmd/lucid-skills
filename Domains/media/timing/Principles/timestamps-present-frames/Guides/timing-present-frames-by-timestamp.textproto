@@ -1,0 +1,63 @@
+id: "timing-present-frames-by-timestamp"
+principle_id: "timestamps-present-frames"
+title: "Present frames by timestamp against a media clock."
+when: "A video renderer shows frames early, late or for the wrong length. Audio and video timing disagree at the presentation stage. Choosing a sample rate or checking for aliasing."
+when_not: "The scope of 'Timestamps Present Frames' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Carry every frame's timestamp in microseconds and its duration to the renderer."
+  condition: "always"
+  expected: "Observable result after completing 'Carry every frame's timestamp in microseconds and its duration to the renderer'"
+}
+steps {
+  instruction: "Present a frame when the media clock reaches its timestamp. Hold it for its duration."
+  condition: "always"
+  expected: "Observable result after completing 'Present a frame when the media clock reaches its timestamp. Hold it for its duration'"
+}
+steps {
+  instruction: "Drop a frame that arrives after its presentation time rather than shifting the clock."
+  condition: "always"
+  expected: "Observable result after completing 'Drop a frame that arrives after its presentation time rather than shifting the clock'"
+}
+steps {
+  instruction: "Keep timestamps and durations distinct from decode time and arrival order."
+  condition: "always"
+  expected: "Observable result after completing 'Keep timestamps and durations distinct from decode time and arrival order'"
+}
+steps {
+  instruction: "Sample at more than twice the highest frequency present, low-pass filtering before sampling."
+  condition: "always"
+  expected: "Observable result after completing 'Sample at more than twice the highest frequency present, low-pass filtering before sampling'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Timestamps Present Frames code artifact 1"
+  language: "python"
+  body: "frames = [  # (timestamp_us, duration_us, decoded_at_us)\n    (0, 40_000, 5_000),\n    (40_000, 40_000, 30_000),\n    (80_000, 40_000, 95_000),   # decoded after its presentation time\n]\nclock = 0\nfor ts, dur, decoded in frames:\n    present_at = max(ts, clock)\n    if decoded > present_at:\n        print(f\"ts={ts/1e6:.2f}s DROP (decoded late at {decoded/1e6:.2f}s)\")\n        continue\n    print(f\"ts={ts/1e6:.2f}s show until {(present_at + dur)/1e6:.2f}s\")\n    clock = present_at + dur"
+}
+pitfalls: "Presenting in decode order → frames appear at the decoder's convenience, not the clock's."
+pitfalls: "Holding a late frame and shifting the clock → every later frame drifts."
+pitfalls: "Treating duration as decode time → frames display for the wrong lengths."
+pitfalls: "Sampling below twice the highest frequency without filtering → aliases fold back irreversibly."
+verify {
+  method: "observation"
+  pass_condition: "Each frame is scheduled from its timestamp against one media clock."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Late frames are dropped or the drop is logged. The clock does not shift."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Duration is carried separately from decode time to the display step."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Sampling rate is above twice the highest frequency and a low-pass precedes sampling."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-videoframe"
+sources: "mdn-webcodecs"
+sources: "wikipedia-nyquist-shannon"

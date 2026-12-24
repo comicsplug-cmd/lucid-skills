@@ -1,0 +1,39 @@
+id: "fields-close-the-loop"
+principle_id: "circuit-loop"
+title: "Close the circuit loop before current flows"
+when: "A lamp has voltage and no light."
+when_not: "The scope of 'Circuit Loop' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Trace the loop from the source"
+  condition: "always"
+  expected: "Observable result after completing 'Trace the loop from the source'"
+}
+steps {
+  instruction: "Find each break"
+  condition: "always"
+  expected: "Observable result after completing 'Find each break'"
+}
+steps {
+  instruction: "Close the loop"
+  condition: "always"
+  expected: "Observable result after completing 'Close the loop'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Circuit Loop code artifact 1"
+  language: "rust"
+  body: "pub fn closed(breaks: u32) -> bool { breaks == 0 }"
+}
+pitfalls: "The lamp has no current"
+pitfalls: "The switch sits open in the drawing"
+verify {
+  method: "observation"
+  pass_condition: "The loop is closed"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The current path is complete"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-physics"

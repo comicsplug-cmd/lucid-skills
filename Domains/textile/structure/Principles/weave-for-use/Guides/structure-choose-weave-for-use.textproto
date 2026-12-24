@@ -1,0 +1,39 @@
+id: "structure-choose-weave-for-use"
+principle_id: "weave-for-use"
+title: "Choose the weave for the use of the cloth"
+when: "A bag strap tears through a loose weave."
+when_not: "The scope of 'Weave For Use' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the use"
+  condition: "always"
+  expected: "Observable result after completing 'Name the use'"
+}
+steps {
+  instruction: "Pick the weave for it"
+  condition: "always"
+  expected: "Observable result after completing 'Pick the weave for it'"
+}
+steps {
+  instruction: "Test strength and air"
+  condition: "always"
+  expected: "Observable result after completing 'Test strength and air'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Weave For Use code artifact 1"
+  language: "rust"
+  body: "pub fn holds(load: f32, strength: f32) -> bool { strength >= load }"
+}
+pitfalls: "The bag tears at the seam"
+pitfalls: "The cloth does not breathe"
+verify {
+  method: "observation"
+  pass_condition: "The weave matches the use"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The swatch passes the test"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-textile"

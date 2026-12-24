@@ -1,0 +1,39 @@
+id: "pattern-keep-one-dye-lot"
+principle_id: "dye-lot"
+title: "Keep one dye lot for each order"
+when: "One curtain is lighter than the other three."
+when_not: "The scope of 'Dye Lot' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Record the dye lot"
+  condition: "always"
+  expected: "Observable result after completing 'Record the dye lot'"
+}
+steps {
+  instruction: "Order enough for the job"
+  condition: "always"
+  expected: "Observable result after completing 'Order enough for the job'"
+}
+steps {
+  instruction: "Check the lot on arrival"
+  condition: "always"
+  expected: "Observable result after completing 'Check the lot on arrival'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Dye Lot code artifact 1"
+  language: "rust"
+  body: "pub fn same_lot(a: &str, b: &str) -> bool { a == b }"
+}
+pitfalls: "The two curtains show a line of colour"
+pitfalls: "No one knows the lot number"
+verify {
+  method: "observation"
+  pass_condition: "Each order has one dye lot"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The lot number is recorded"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-textile"

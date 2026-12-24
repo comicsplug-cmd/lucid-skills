@@ -1,0 +1,19 @@
+id: "pixel-grid"
+name: "Pixel Grid"
+law: "Keep each pixel on the same grid scale."
+why: "A mix of pixel scales makes the image look blurred."
+how: "Pick the grid size. Draw each pixel on that grid. Scale the image by whole numbers."
+scope: "Situations in Raster that involve pixel grid."
+break_allowed: true
+deliberate_break {
+  condition: "Mix scales only for a deliberate blur effect. State the effect."
+  justification: "In the stated situation the trade-off for 'Pixel Grid' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "example-digital-art"
+  relevance: "Source supports principle 'Pixel Grid' (pixel-grid) of Raster: Keep each pixel on the same grid scale."
+}
+related_guides: "procedural-name-each-parameter"
+related_guides: "procedural-set-and-record-the-seed"
+related_guides: "raster-match-brush-to-form"

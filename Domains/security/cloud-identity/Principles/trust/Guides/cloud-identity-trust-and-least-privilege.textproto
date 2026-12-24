@@ -1,0 +1,58 @@
+id: "cloud-identity-trust-and-least-privilege"
+principle_id: "trust"
+title: "Condition trust, split permissions, validate advice."
+when: "A role trust policy is written. A CI role also runs the service. A policy is copied from a tutorial."
+when_not: "The scope of 'Trust' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Condition every trust policy and never ship an unconditioned wildcard principal."
+  condition: "always"
+  expected: "Observable result after completing 'Condition every trust policy and never ship an unconditioned wildcard principal'"
+}
+steps {
+  instruction: "Split deployment permissions from runtime permissions by blast radius."
+  condition: "always"
+  expected: "Observable result after completing 'Split deployment permissions from runtime permissions by blast radius'"
+}
+steps {
+  instruction: "Scope each credential to one account, service and task."
+  condition: "always"
+  expected: "Observable result after completing 'Scope each credential to one account, service and task'"
+}
+steps {
+  instruction: "Validate and simulate every policy in your account before trusting it."
+  condition: "always"
+  expected: "Observable result after completing 'Validate and simulate every policy in your account before trusting it'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Trust code artifact 1"
+  language: "python"
+  body: "TRUST = {'Principal': {'AWS': '*'},\n         'Condition': {'StringEquals': {'sts:ExternalId': 'build-2026-12'}}}\n\ndef may_assume(principal, external_id):\n    if TRUST['Principal']['AWS'] == '*' and not TRUST.get('Condition'):\n        return False                              # an unconditioned wildcard admits anyone\n    expected = TRUST['Condition']['StringEquals']['sts:ExternalId']\n    return external_id == expected\n\nprint(may_assume('any-aws-account', 'wrong-id'))\nprint(may_assume('partner-ci', 'build-2026-12'))\n\nPERMISSIONS = {'deploy': ['cloudformation:Deploy', 'iam:PassRole'],\n               'runtime': ['s3:GetObject']}\nfor role, actions in PERMISSIONS.items():\n    print(f'{role}: {actions}  (separate roles, separate blast radii)')\nprint('validate: simulate the policy in our account before applying it')"
+}
+pitfalls: "Wildcard principal without conditions → the role is public to every account."
+pitfalls: "Deploy and runtime permissions together → a compromised runtime can redeploy the world."
+pitfalls: "One key for everything → one leak opens everything."
+pitfalls: "Tutorial policy pasted verbatim → wildcards and stale services shipped unseen."
+verify {
+  method: "observation"
+  pass_condition: "Every trust policy has conditions and no bare wildcard."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Deploy and runtime roles are separate."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each credential is scoped to one task."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every policy is validated and simulated before use."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-access-analyzer"
+sources: "aws-iam-least-privilege"
+sources: "aws-iam-trust"

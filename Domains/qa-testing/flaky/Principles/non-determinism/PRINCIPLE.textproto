@@ -3,5 +3,16 @@ name: "Non-determinism"
 law: "A flaky test is evidence of non-determinism in the system."
 why: "The race or shared state it found exists in production too, so deleting the test deletes the evidence."
 how: "Quarantine with an owner and a date rather than deleting outright."
-deliberate_break: "A flaky test may be deleted silently. Deleting evidence instead of investigating is the defect."
-practitioner_notes: "flaky-tests-google"
+scope: "Situations in Flaky that involve non-determinism."
+break_allowed: true
+deliberate_break {
+  condition: "A flaky test may be deleted silently. Deleting evidence instead of investigating is the defect."
+  justification: "In the stated situation the trade-off for 'Non-determinism' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "flaky-tests-google"
+  relevance: "Source supports principle 'Non-determinism' (non-determinism) of Flaky: A flaky test is evidence of non-determinism in the system."
+}
+related_guides: "flaky-quarantine-with-owner-and-date"
+related_guides: "flaky-repetition"

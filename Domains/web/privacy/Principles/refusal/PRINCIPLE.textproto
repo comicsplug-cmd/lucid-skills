@@ -3,6 +3,21 @@ name: "Refusal"
 law: "Refusal is a state the page must render."
 why: "Most paths are tested with consent granted, while the refused path removes analytics, fonts and scripts and is what users who decline actually see."
 how: "Make the page work with nothing loaded and test that path."
-deliberate_break: "Features that genuinely require consent may be disabled on refusal. A page that breaks, or loads the vendors anyway, is the defect."
-standards: "gdpr-art7"
-standards: "gdpr-recital30"
+scope: "Situations in Privacy that involve refusal."
+break_allowed: true
+deliberate_break {
+  condition: "Features that genuinely require consent may be disabled on refusal. A page that breaks, or loads the vendors anyway, is the defect."
+  justification: "In the stated situation the trade-off for 'Refusal' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "gdpr-art7"
+  relevance: "Source supports principle 'Refusal' (refusal) of Privacy: Refusal is a state the page must render."
+}
+evidence {
+  source_id: "gdpr-recital30"
+  relevance: "Source supports principle 'Refusal' (refusal) of Privacy: Refusal is a state the page must render."
+}
+related_guides: "privacy-consent-symmetry"
+related_guides: "privacy-consent-version"
+related_guides: "privacy-gate-tags"

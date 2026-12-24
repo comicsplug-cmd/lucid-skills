@@ -3,7 +3,25 @@ name: "Filter Forgotten"
 law: "A forgotten WHERE clause is a leak waiting for a support ticket."
 why: "Application-level filtering depends on every new query remembering the tenant."
 how: "Enforce below the application with row-level security or a repository that cannot build a query without a tenant."
-deliberate_break: "A global admin view may be unfiltered by design. Tenant data reachable by one forgotten WHERE is the defect."
-standards: "azure-multitenant-overview"
-standards: "azure-noisy-neighbor"
-standards: "azure-tenancy-models"
+scope: "Situations in Multi Tenancy that involve filter forgotten."
+break_allowed: true
+deliberate_break {
+  condition: "A global admin view may be unfiltered by design. Tenant data reachable by one forgotten WHERE is the defect."
+  justification: "In the stated situation the trade-off for 'Filter Forgotten' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "azure-multitenant-overview"
+  relevance: "Source supports principle 'Filter Forgotten' (filter-forgotten) of Multi Tenancy: A forgotten WHERE clause is a leak waiting for a support ticket."
+}
+evidence {
+  source_id: "azure-noisy-neighbor"
+  relevance: "Source supports principle 'Filter Forgotten' (filter-forgotten) of Multi Tenancy: A forgotten WHERE clause is a leak waiting for a support ticket."
+}
+evidence {
+  source_id: "azure-tenancy-models"
+  relevance: "Source supports principle 'Filter Forgotten' (filter-forgotten) of Multi Tenancy: A forgotten WHERE clause is a leak waiting for a support ticket."
+}
+related_guides: "multi-tenancy-isolation-cost"
+related_guides: "multi-tenancy-noisy-tenant"
+related_guides: "multi-tenancy-tenant-key-filter-and-test"

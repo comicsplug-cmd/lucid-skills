@@ -3,7 +3,25 @@ name: "Distributed Fallacies"
 law: "The network is not reliable, latency is not zero, and bandwidth is not infinite."
 why: "Reliable networks, zero latency and infinite bandwidth hold in a process and not across the wire, so error handling and timeouts are design."
 how: "Treat every remote call as unreliable and bound its latency, bandwidth and failure cost."
-deliberate_break: "An in-process call may ignore them. Designing as if the network were reliable is the defect."
-practitioner_notes: "aws-backoff"
-practitioner_notes: "aws-queue-backlogs-pool"
-practitioner_notes: "wikipedia-fallacies-distributed"
+scope: "Situations in Failure Modes that involve distributed fallacies."
+break_allowed: true
+deliberate_break {
+  condition: "An in-process call may ignore them. Designing as if the network were reliable is the defect."
+  justification: "In the stated situation the trade-off for 'Distributed Fallacies' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-backoff"
+  relevance: "Source supports principle 'Distributed Fallacies' (distributed-fallacies) of Failure Modes: The network is not reliable, latency is not zero, and bandwidth is not infinite."
+}
+evidence {
+  source_id: "aws-queue-backlogs-pool"
+  relevance: "Source supports principle 'Distributed Fallacies' (distributed-fallacies) of Failure Modes: The network is not reliable, latency is not zero, and bandwidth is not infinite."
+}
+evidence {
+  source_id: "wikipedia-fallacies-distributed"
+  relevance: "Source supports principle 'Distributed Fallacies' (distributed-fallacies) of Failure Modes: The network is not reliable, latency is not zero, and bandwidth is not infinite."
+}
+related_guides: "failure-modes-abort-condition"
+related_guides: "failure-modes-graceful-degradation"
+related_guides: "failure-modes-shared-pool"

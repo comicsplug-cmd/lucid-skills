@@ -3,7 +3,25 @@ name: "Immutable Image"
 law: "An image rebuilt from the same source must be byte-identical."
 why: "Mutable layers make it impossible to know what is actually deployed."
 how: "Build images from deterministic inputs and pin dependency versions."
-deliberate_break: "An image rebuilt from the same source must be byte-identical. Mutable layers break reproducibility."
-standards: "oci-image-spec"
-practitioner_notes: "learnk8s"
-practitioner_notes: "terraform-docs"
+scope: "Situations in Containers that involve immutable image."
+break_allowed: true
+deliberate_break {
+  condition: "An image rebuilt from the same source must be byte-identical. Mutable layers break reproducibility."
+  justification: "In the stated situation the trade-off for 'Immutable Image' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "learnk8s"
+  relevance: "Source supports principle 'Immutable Image' (immutable-image) of Containers: An image rebuilt from the same source must be byte-identical."
+}
+evidence {
+  source_id: "oci-image-spec"
+  relevance: "Source supports principle 'Immutable Image' (immutable-image) of Containers: An image rebuilt from the same source must be byte-identical."
+}
+evidence {
+  source_id: "terraform-docs"
+  relevance: "Source supports principle 'Immutable Image' (immutable-image) of Containers: An image rebuilt from the same source must be byte-identical."
+}
+related_guides: "containers-layer-cache"
+related_guides: "containers-rootless-immutable-pinned"
+related_guides: "containers-rootless-process"

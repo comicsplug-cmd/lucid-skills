@@ -3,7 +3,25 @@ name: "Presence Rule"
 law: "A field's presence is part of the contract, declared explicitly."
 why: "A reader that assumes a field always exists crashes on its first absence, and a writer that drops it silently creates that absence."
 how: "Declare which fields are required and which are optional and read accordingly."
-deliberate_break: "An explicitly optional field may be absent. Readers assuming every field exists are the defect."
-standards: "json-schema-object"
-standards: "semver"
-practitioner_notes: "fowler-consumer-driven-contracts"
+scope: "Situations in Contracts that involve presence rule."
+break_allowed: true
+deliberate_break {
+  condition: "An explicitly optional field may be absent. Readers assuming every field exists are the defect."
+  justification: "In the stated situation the trade-off for 'Presence Rule' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-consumer-driven-contracts"
+  relevance: "Source supports principle 'Presence Rule' (presence-rule) of Contracts: A field's presence is part of the contract, declared explicitly."
+}
+evidence {
+  source_id: "json-schema-object"
+  relevance: "Source supports principle 'Presence Rule' (presence-rule) of Contracts: A field's presence is part of the contract, declared explicitly."
+}
+evidence {
+  source_id: "semver"
+  relevance: "Source supports principle 'Presence Rule' (presence-rule) of Contracts: A field's presence is part of the contract, declared explicitly."
+}
+related_guides: "contracts-compatibility-rule"
+related_guides: "contracts-contract-test"
+related_guides: "contracts-stated-failure"

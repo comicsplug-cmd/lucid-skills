@@ -3,7 +3,25 @@ name: "Perceptual Ramp"
 law: "Ramps stepped in a perceptually uniform space step evenly to the eye. HSL steps do not."
 why: "Oklch's L is perceived lightness while HSL's L is relative to other colours, so equal HSL steps land as unequal perceived jumps."
 how: "Step ramps in OKLCH lightness and check the perceived jumps, not the numeric ones."
-deliberate_break: "A deliberately non-uniform ramp for a special effect may exist. An HSL-stepped ramp presented as even is the defect."
-standards: "mdn-oklch"
-practitioner_notes: "webaim-colorblind"
-practitioner_notes: "wikipedia-color-theory"
+scope: "Situations in Colour Theory that involve perceptual ramp."
+break_allowed: true
+deliberate_break {
+  condition: "A deliberately non-uniform ramp for a special effect may exist. An HSL-stepped ramp presented as even is the defect."
+  justification: "In the stated situation the trade-off for 'Perceptual Ramp' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-oklch"
+  relevance: "Source supports principle 'Perceptual Ramp' (perceptual-ramp) of Colour Theory: Ramps stepped in a perceptually uniform space step evenly to the eye. HSL steps do not."
+}
+evidence {
+  source_id: "webaim-colorblind"
+  relevance: "Source supports principle 'Perceptual Ramp' (perceptual-ramp) of Colour Theory: Ramps stepped in a perceptually uniform space step evenly to the eye. HSL steps do not."
+}
+evidence {
+  source_id: "wikipedia-color-theory"
+  relevance: "Source supports principle 'Perceptual Ramp' (perceptual-ramp) of Colour Theory: Ramps stepped in a perceptually uniform space step evenly to the eye. HSL steps do not."
+}
+related_guides: "colour-ramp"
+related_guides: "colour-theory-chroma"
+related_guides: "colour-theory-convention"

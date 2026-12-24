@@ -3,8 +3,29 @@ name: "Immutability Enables Safety"
 law: "Immutability by default makes concurrent access safe by construction."
 why: "Default immutability is a nudge toward the safety and easy concurrency Rust offers. Shared immutable data needs no guard at all."
 how: "Prefer immutable shared data across threads. Grant mutability only inside the owning thread."
-deliberate_break: "Shared mutation is a deliberate choice when the design requires it (a cache behind Mutex, an atomic counter). Keep the lock scope minimal and name what is shared."
-standards: "rust-channels"
-standards: "rust-shared-state"
-standards: "rust-threads"
-standards: "rust-variables"
+scope: "Situations in Rust that involve immutability enables safety."
+break_allowed: true
+deliberate_break {
+  condition: "Shared mutation is a deliberate choice when the design requires it (a cache behind Mutex, an atomic counter). Keep the lock scope minimal and name what is shared."
+  justification: "In the stated situation the trade-off for 'Immutability Enables Safety' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "rust-channels"
+  relevance: "Source supports principle 'Immutability Enables Safety' (immutability-enables-safety) of Rust: Immutability by default makes concurrent access safe by construction."
+}
+evidence {
+  source_id: "rust-shared-state"
+  relevance: "Source supports principle 'Immutability Enables Safety' (immutability-enables-safety) of Rust: Immutability by default makes concurrent access safe by construction."
+}
+evidence {
+  source_id: "rust-threads"
+  relevance: "Source supports principle 'Immutability Enables Safety' (immutability-enables-safety) of Rust: Immutability by default makes concurrent access safe by construction."
+}
+evidence {
+  source_id: "rust-variables"
+  relevance: "Source supports principle 'Immutability Enables Safety' (immutability-enables-safety) of Rust: Immutability by default makes concurrent access safe by construction."
+}
+related_guides: "borrowing-resolve-conflicting-borrows"
+related_guides: "concurrency-spawn-independent-work"
+related_guides: "ownership-borrow-or-clone"

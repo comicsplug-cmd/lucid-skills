@@ -1,0 +1,36 @@
+id: "prompt-structure-delimiters"
+principle_id: "delimiters"
+title: "Wrap each content type in descriptive consistent tags and escape content that."
+when: "When working on prompt structure and the rule 'Delimiters' applies. Delimiters separate instructions, data, and examples so boundaries cannot blur."
+when_not: "The scope of 'Delimiters' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Wrap each content type in descriptive consistent tags and escape content that could close a tag early."
+  condition: "always"
+  expected: "Observable result after completing 'Wrap each content type in descriptive consistent tags and escape content that could close a tag early'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: instructions and data may share one blob."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: instructions and data may share one blob'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "XML tags help parse complex prompts unambiguously when instructions, context, examples, and variable inputs mix."
+pitfalls: "Failing to delimit boundaries is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that delimiters separate instructions, data, and examples so boundaries cannot blur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: failing to delimit boundaries does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-prompt-eng-overview"
+sources: "anthropic-prompting-best-practices"
+sources: "lost-in-the-middle"
+sources: "openai-prompt-engineering"

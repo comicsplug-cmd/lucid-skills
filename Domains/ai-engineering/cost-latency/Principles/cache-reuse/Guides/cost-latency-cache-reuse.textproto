@@ -1,0 +1,36 @@
+id: "cost-latency-cache-reuse"
+principle_id: "cache-reuse"
+title: "Cache stable repeated prefixes, keep them unchanged, and verify hit rate and."
+when: "When working on cost latency and the rule 'Cache Reuse' applies. Repeated prompt prefixes use caching when reuse outweighs the write premium."
+when_not: "The scope of 'Cache Reuse' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Cache stable repeated prefixes, keep them unchanged, and verify hit rate and savings."
+  condition: "always"
+  expected: "Observable result after completing 'Cache stable repeated prefixes, keep them unchanged, and verify hit rate and savings'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: the same prefix may be reprocessed every call."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: the same prefix may be reprocessed every call'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Cache reads cost a fraction of input and cut latency, but writes carry a premium."
+pitfalls: "Skipping cache when reuse outweighs the write premium is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that repeated prompt prefixes use caching when reuse outweighs the write premium."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: skipping cache when reuse outweighs the write premium does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-building-effective-agents"
+sources: "anthropic-pricing"
+sources: "anthropic-prompt-caching"
+sources: "openai-pricing"

@@ -1,0 +1,39 @@
+id: "society-match-travel-time-to-geography"
+principle_id: "travel-time"
+title: "Make travel time match geography and technology"
+when: "A rider reaches the capital in one hour across a mountain."
+when_not: "The scope of 'Travel Time' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the distance"
+  condition: "always"
+  expected: "Observable result after completing 'Measure the distance'"
+}
+steps {
+  instruction: "Set the speed"
+  condition: "always"
+  expected: "Observable result after completing 'Set the speed'"
+}
+steps {
+  instruction: "Compute the time"
+  condition: "always"
+  expected: "Observable result after completing 'Compute the time'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Travel Time code artifact 1"
+  language: "rust"
+  body: "pub fn time_hours(km: f32, speed: f32) -> f32 { km / speed }"
+}
+pitfalls: "The message arrives before it is sent"
+pitfalls: "The army teleports across the map"
+verify {
+  method: "observation"
+  pass_condition: "Each journey has a travel time"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The plot clock matches the map"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-worldbuilding"

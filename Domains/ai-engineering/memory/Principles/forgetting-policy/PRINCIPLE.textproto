@@ -3,8 +3,29 @@ name: "Forgetting Policy"
 law: "Memory has expiry, correction, and deletion rules for stale or wrong entries."
 why: "Unmaintained memory grows costly and stale facts poison answers. Expired or corrected entries must be removable on a schedule and on user request."
 how: "Set TTLs or access-based cleanup, support user correction and deletion, and record when facts expire."
-deliberate_break: "Memory may grow forever. Never expiring or deleting stale facts is the defect."
-standards: "anthropic-memory-tool"
-practitioner_notes: "langgraph"
-practitioner_notes: "mem0"
-practitioner_notes: "memgpt"
+scope: "Situations in Memory that involve forgetting policy."
+break_allowed: true
+deliberate_break {
+  condition: "Memory may grow forever. Never expiring or deleting stale facts is the defect."
+  justification: "In the stated situation the trade-off for 'Forgetting Policy' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-memory-tool"
+  relevance: "Source supports principle 'Forgetting Policy' (forgetting-policy) of Memory: Memory has expiry, correction, and deletion rules for stale or wrong entries."
+}
+evidence {
+  source_id: "langgraph"
+  relevance: "Source supports principle 'Forgetting Policy' (forgetting-policy) of Memory: Memory has expiry, correction, and deletion rules for stale or wrong entries."
+}
+evidence {
+  source_id: "mem0"
+  relevance: "Source supports principle 'Forgetting Policy' (forgetting-policy) of Memory: Memory has expiry, correction, and deletion rules for stale or wrong entries."
+}
+evidence {
+  source_id: "memgpt"
+  relevance: "Source supports principle 'Forgetting Policy' (forgetting-policy) of Memory: Memory has expiry, correction, and deletion rules for stale or wrong entries."
+}
+related_guides: "memory-access-control"
+related_guides: "memory-fact-vs-window"
+related_guides: "memory-scoped-memory"

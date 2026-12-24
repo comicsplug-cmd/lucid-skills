@@ -1,0 +1,39 @@
+id: "rights-agree-on-a-kill-fee"
+principle_id: "kill-fee"
+title: "Agree on the fee for a cancelled project before work"
+when: "The publisher cancels the book and pays nothing."
+when_not: "The scope of 'Kill Fee' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the kill fee in the contract"
+  condition: "always"
+  expected: "Observable result after completing 'Write the kill fee in the contract'"
+}
+steps {
+  instruction: "Set the amount by stage"
+  condition: "always"
+  expected: "Observable result after completing 'Set the amount by stage'"
+}
+steps {
+  instruction: "Sign before work"
+  condition: "always"
+  expected: "Observable result after completing 'Sign before work'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Kill Fee code artifact 1"
+  language: "rust"
+  body: "pub fn paid(cancelled: bool, fee: f32) -> bool { if cancelled { fee > 0.0 } else { true } }"
+}
+pitfalls: "The book is cancelled with no payment"
+pitfalls: "The writer works for free for a year"
+verify {
+  method: "observation"
+  pass_condition: "The contract has a kill fee"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The fee covers the stage reached"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-publishing"

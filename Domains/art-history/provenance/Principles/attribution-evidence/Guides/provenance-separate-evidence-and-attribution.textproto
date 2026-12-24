@@ -1,0 +1,39 @@
+id: "provenance-separate-evidence-and-attribution"
+principle_id: "attribution-evidence"
+title: "Separate the evidence from the attribution"
+when: "The label says the master painted it with no evidence."
+when_not: "The scope of 'Attribution Evidence' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the evidence"
+  condition: "always"
+  expected: "Observable result after completing 'Write the evidence'"
+}
+steps {
+  instruction: "Write the attribution"
+  condition: "always"
+  expected: "Observable result after completing 'Write the attribution'"
+}
+steps {
+  instruction: "State the doubt"
+  condition: "always"
+  expected: "Observable result after completing 'State the doubt'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Attribution Evidence code artifact 1"
+  language: "rust"
+  body: "pub fn attributed(evidence: &str, doubt: &str) -> bool { !evidence.is_empty() && !doubt.is_empty() }"
+}
+pitfalls: "The label states an attribution as fact"
+pitfalls: "No evidence is cited"
+verify {
+  method: "observation"
+  pass_condition: "The evidence is listed first"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The doubt is stated"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-history"

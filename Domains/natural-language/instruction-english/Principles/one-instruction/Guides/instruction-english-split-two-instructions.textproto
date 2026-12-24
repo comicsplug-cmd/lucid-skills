@@ -1,0 +1,33 @@
+id: "instruction-english-split-two-instructions"
+principle_id: "one-instruction"
+title: "Split a sentence with two instructions."
+when: "A sentence tells the reader to do two actions."
+when_not: "The scope of 'One Instruction' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the first action."
+  condition: "always"
+  expected: "Observable result after completing 'Find the first action'"
+}
+steps {
+  instruction: "Find the second action."
+  condition: "always"
+  expected: "Observable result after completing 'Find the second action'"
+}
+steps {
+  instruction: "Write each action as its own sentence."
+  condition: "always"
+  expected: "Observable result after completing 'Write each action as its own sentence'"
+}
+pitfalls: "Save the file and then run the test."
+pitfalls: "The reader must split the sentence before the work starts."
+verify {
+  method: "observation"
+  pass_condition: "Each sentence has one instruction."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each step has its own number."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-ste-2"

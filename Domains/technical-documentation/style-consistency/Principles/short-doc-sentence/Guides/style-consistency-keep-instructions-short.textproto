@@ -1,0 +1,33 @@
+id: "style-consistency-keep-instructions-short"
+principle_id: "short-doc-sentence"
+title: "Keep each instruction short."
+when: "An instruction has more than 20 words."
+when_not: "The scope of 'Short Doc Sentence' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Count the words."
+  condition: "always"
+  expected: "Observable result after completing 'Count the words'"
+}
+steps {
+  instruction: "Find the second action."
+  condition: "always"
+  expected: "Observable result after completing 'Find the second action'"
+}
+steps {
+  instruction: "Split the sentence into two sentences."
+  condition: "always"
+  expected: "Observable result after completing 'Split the sentence into two sentences'"
+}
+pitfalls: "A step holds the action and the reason."
+pitfalls: "The reader loses the step in a long sentence."
+verify {
+  method: "observation"
+  pass_condition: "Each instruction has 20 words or fewer."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each instruction has one action."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-ste"

@@ -3,5 +3,17 @@ name: "Window Stated"
 law: "State the attribution window with each number."
 why: "A short window misses late conversions and lowers the channel value."
 how: "Write the window in days. Show the count of late conversions outside the window."
-deliberate_break: "Use a short window only when the case has a short decision cycle. State the cycle."
-practitioner_notes: "web-analytics-ab"
+scope: "Situations in Attribution that involve window stated."
+break_allowed: true
+deliberate_break {
+  condition: "Use a short window only when the case has a short decision cycle. State the cycle."
+  justification: "In the stated situation the trade-off for 'Window Stated' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "web-analytics-ab"
+  relevance: "Source supports principle 'Window Stated' (window-stated) of Attribution: State the attribution window with each number."
+}
+related_guides: "experimentation-change-one-variable"
+related_guides: "experimentation-fix-the-stop-rule"
+related_guides: "measurement-define-the-metric"

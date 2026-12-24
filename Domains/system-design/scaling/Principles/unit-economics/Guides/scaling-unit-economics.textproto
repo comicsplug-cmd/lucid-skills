@@ -1,0 +1,35 @@
+id: "scaling-unit-economics"
+principle_id: "unit-economics"
+title: "Track cost per request, tenant and gigabyte alongside throughput."
+when: "When working on scaling and the rule 'Unit Economics' applies. Technical scale without unit economics is a different failure."
+when_not: "The scope of 'Unit Economics' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Track cost per request, tenant and gigabyte alongside throughput."
+  condition: "always"
+  expected: "Observable result after completing 'Track cost per request, tenant and gigabyte alongside throughput'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a funded research system may ignore cost."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a funded research system may ignore cost'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Cross-zone traffic and per-request calls can raise cost per request while the system stays up."
+pitfalls: "Scaling that ignores unit cost is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that technical scale without unit economics is a different failure."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: scaling that ignores unit cost does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-queue-backlogs-pool"
+sources: "fowler-serverless"
+sources: "wikipedia-scalability"

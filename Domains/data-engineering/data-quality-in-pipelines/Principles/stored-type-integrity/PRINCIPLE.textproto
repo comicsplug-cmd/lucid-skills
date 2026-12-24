@@ -3,6 +3,21 @@ name: "Stored Type Integrity"
 law: "Quality checks include whether values are stored in the type their meaning requires."
 why: "A column that displays as numbers but is stored as text passes eyeball checks and fails every aggregate over it."
 how: "Test stored types, not just displayed values. Numbers stored as text fail the load."
-deliberate_break: "A text column that is genuinely an identifier (postal code, phone) stays text. Storing a numeric quantity as text is the defect."
-standards: "dbt-data-tests"
-standards: "mode-sql-data-types"
+scope: "Situations in Data Quality In Pipelines that involve stored type integrity."
+break_allowed: true
+deliberate_break {
+  condition: "A text column that is genuinely an identifier (postal code, phone) stays text. Storing a numeric quantity as text is the defect."
+  justification: "In the stated situation the trade-off for 'Stored Type Integrity' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "dbt-data-tests"
+  relevance: "Source supports principle 'Stored Type Integrity' (stored-type-integrity) of Data Quality In Pipelines: Quality checks include whether values are stored in the type their meaning requires."
+}
+evidence {
+  source_id: "mode-sql-data-types"
+  relevance: "Source supports principle 'Stored Type Integrity' (stored-type-integrity) of Data Quality In Pipelines: Quality checks include whether values are stored in the type their meaning requires."
+}
+related_guides: "data-contracts-declare-and-assert-at-the-boundary"
+related_guides: "data-contracts-declared-schema"
+related_guides: "data-contracts-freshness-in-the-contract"

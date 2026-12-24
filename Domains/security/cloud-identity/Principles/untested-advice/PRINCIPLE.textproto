@@ -3,7 +3,25 @@ name: "Untested Advice"
 law: "A policy copied from a tutorial is a hypothesis until it is validated in your account."
 why: "Examples optimise for readability and often carry wildcards or stale services, so pasted policy becomes production's biggest hole."
 how: "Validate and simulate every policy before trusting it, and review it against least privilege."
-deliberate_break: "A reference policy may be a starting point. Advice deployed without validating it in your account is the defect."
-standards: "aws-access-analyzer"
-standards: "aws-iam-least-privilege"
-standards: "aws-iam-trust"
+scope: "Situations in Cloud Identity that involve untested advice."
+break_allowed: true
+deliberate_break {
+  condition: "A reference policy may be a starting point. Advice deployed without validating it in your account is the defect."
+  justification: "In the stated situation the trade-off for 'Untested Advice' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-access-analyzer"
+  relevance: "Source supports principle 'Untested Advice' (untested-advice) of Cloud Identity: A policy copied from a tutorial is a hypothesis until it is validated in your account."
+}
+evidence {
+  source_id: "aws-iam-least-privilege"
+  relevance: "Source supports principle 'Untested Advice' (untested-advice) of Cloud Identity: A policy copied from a tutorial is a hypothesis until it is validated in your account."
+}
+evidence {
+  source_id: "aws-iam-trust"
+  relevance: "Source supports principle 'Untested Advice' (untested-advice) of Cloud Identity: A policy copied from a tutorial is a hypothesis until it is validated in your account."
+}
+related_guides: "authorization-least-privilege"
+related_guides: "cloud-identity-everywhere"
+related_guides: "cloud-identity-permissions"

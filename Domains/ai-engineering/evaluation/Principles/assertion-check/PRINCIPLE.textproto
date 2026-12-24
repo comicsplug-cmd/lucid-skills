@@ -3,8 +3,29 @@ name: "Assertion Check"
 law: "Deterministic assertions grade what they can before an LLM judge is used."
 why: "Automated grading is cheaper and repeatable. More questions with slightly lower-signal automated grading beats a few hand-graded cases."
 how: "Use exact, schema, and code-graded assertions first, and reserve LLM judges for subjective criteria."
-deliberate_break: "A judge may grade everything. Skipping deterministic assertions where they apply is the defect."
-standards: "anthropic-evals"
-standards: "ragas"
-practitioner_notes: "hamel-husain-evals"
-practitioner_notes: "llm-as-judge"
+scope: "Situations in Evaluation that involve assertion check."
+break_allowed: true
+deliberate_break {
+  condition: "A judge may grade everything. Skipping deterministic assertions where they apply is the defect."
+  justification: "In the stated situation the trade-off for 'Assertion Check' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-evals"
+  relevance: "Source supports principle 'Assertion Check' (assertion-check) of Evaluation: Deterministic assertions grade what they can before an LLM judge is used."
+}
+evidence {
+  source_id: "hamel-husain-evals"
+  relevance: "Source supports principle 'Assertion Check' (assertion-check) of Evaluation: Deterministic assertions grade what they can before an LLM judge is used."
+}
+evidence {
+  source_id: "llm-as-judge"
+  relevance: "Source supports principle 'Assertion Check' (assertion-check) of Evaluation: Deterministic assertions grade what they can before an LLM judge is used."
+}
+evidence {
+  source_id: "ragas"
+  relevance: "Source supports principle 'Assertion Check' (assertion-check) of Evaluation: Deterministic assertions grade what they can before an LLM judge is used."
+}
+related_guides: "evaluation-end-to-end-eval"
+related_guides: "evaluation-invented-metric-guard"
+related_guides: "evaluation-judge-calibration"

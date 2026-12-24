@@ -1,0 +1,39 @@
+id: "config-artifact-config"
+principle_id: "artifact-config"
+title: "Keep environment-specific values out of the artifact."
+when: "When working on config and the rule 'Artifact Config' applies. Configuration baked into an artifact cannot change without rebuild."
+when_not: "The scope of 'Artifact Config' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Keep environment-specific values out of the artifact."
+  condition: "always"
+  expected: "Observable result after completing 'Keep environment-specific values out of the artifact'"
+}
+steps {
+  instruction: "Read them at runtime."
+  condition: "always"
+  expected: "Observable result after completing 'Read them at runtime'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: configuration baked into an artifact cannot change without rebuild."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: configuration baked into an artifact cannot change without rebuild'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Environment-specific values embedded in an image couple the artifact to one environment."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that configuration baked into an artifact cannot change without rebuild."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "12factor"
+sources: "k8s-docs"
+sources: "terraformweekly"

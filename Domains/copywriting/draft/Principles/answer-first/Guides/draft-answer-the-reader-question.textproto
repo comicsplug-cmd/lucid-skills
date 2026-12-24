@@ -1,0 +1,50 @@
+id: "draft-answer-the-reader-question"
+principle_id: "answer-first"
+title: "Put the answer in the first line."
+when: "A page opens with company history, a mission, or a metaphor."
+when_not: "The scope of 'Answer First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the reader's question in their words: Can I return this after 30 days?"
+  condition: "always"
+  expected: "Observable result after completing 'Write the reader's question in their words: Can I return this after 30 days?'"
+}
+steps {
+  instruction: "Write the answer as a plain sentence: Yes, for 60 days, even if you opened it."
+  condition: "always"
+  expected: "Observable result after completing 'Write the answer as a plain sentence: Yes, for 60 days, even if you opened it'"
+}
+steps {
+  instruction: "Put the answer in the first line or the first screen."
+  condition: "always"
+  expected: "Observable result after completing 'Put the answer in the first line or the first screen'"
+}
+steps {
+  instruction: "Move history, mission, and method below the answer."
+  condition: "always"
+  expected: "Observable result after completing 'Move history, mission, and method below the answer'"
+}
+steps {
+  instruction: "Read the first line alone and check that it still answers the question."
+  condition: "always"
+  expected: "Observable result after completing 'Read the first line alone and check that it still answers the question'"
+}
+pitfalls: "The page starts with We were founded in 2012."
+pitfalls: "The answer sits below three screens of story."
+pitfalls: "The first line repeats the question instead of answering it."
+verify {
+  method: "observation"
+  pass_condition: "The first line answers the reader's question."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The answer is specific enough to act on."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The story follows the answer."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "case-help-page-answer"
+sources: "nng-scanning"

@@ -1,0 +1,40 @@
+id: "timing-duration-is-display-time"
+principle_id: "duration-is-display-time"
+title: "Carry duration with every frame from decode to display."
+when: "When working on timing and the rule 'Duration Is Display Time' applies. A frame's duration is how long it displays after aspect-ratio adjustment."
+when_not: "The scope of 'Duration Is Display Time' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Carry duration with every frame from decode to display."
+  condition: "always"
+  expected: "Observable result after completing 'Carry duration with every frame from decode to display'"
+}
+steps {
+  instruction: "Drop or repeat by timestamp arithmetic."
+  condition: "always"
+  expected: "Observable result after completing 'Drop or repeat by timestamp arithmetic'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a container may store only timestamps and derive duration from the next frame."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a container may store only timestamps and derive duration from the next frame'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Duration is display time, distinct from decode time."
+pitfalls: "Conflating them shows frames for the wrong lengths."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a frame's duration is how long it displays after aspect-ratio adjustment."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-videoframe"
+sources: "mdn-webcodecs"
+sources: "wikipedia-nyquist-shannon"

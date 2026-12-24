@@ -1,0 +1,33 @@
+id: "intent-content-mark-up-with-structured-data"
+principle_id: "structured-data"
+title: "Add structured data that matches the page."
+when: "A page has no structured data or has false values."
+when_not: "The scope of 'Structured Data' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Pick the schema type."
+  condition: "always"
+  expected: "Observable result after completing 'Pick the schema type'"
+}
+steps {
+  instruction: "Fill each value from the visible text."
+  condition: "always"
+  expected: "Observable result after completing 'Fill each value from the visible text'"
+}
+steps {
+  instruction: "Validate the markup."
+  condition: "always"
+  expected: "Observable result after completing 'Validate the markup'"
+}
+pitfalls: "The markup names a price that the page does not show."
+pitfalls: "The markup has no matching content."
+verify {
+  method: "observation"
+  pass_condition: "The markup matches the visible text."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The markup passes validation."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "seo-geo"

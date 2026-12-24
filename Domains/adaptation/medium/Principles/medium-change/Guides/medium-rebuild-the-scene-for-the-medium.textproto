@@ -1,0 +1,39 @@
+id: "medium-rebuild-the-scene-for-the-medium"
+principle_id: "medium-change"
+title: "Change the scene to fit the new medium"
+when: "A film scene explains the plot in a long voiceover."
+when_not: "The scope of 'Medium Change' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the medium"
+  condition: "always"
+  expected: "Observable result after completing 'Name the medium'"
+}
+steps {
+  instruction: "Name its strength"
+  condition: "always"
+  expected: "Observable result after completing 'Name its strength'"
+}
+steps {
+  instruction: "Rebuild the scene for that strength"
+  condition: "always"
+  expected: "Observable result after completing 'Rebuild the scene for that strength'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Medium Change code artifact 1"
+  language: "rust"
+  body: "pub fn fits_medium(form: &str) -> bool { !form.is_empty() }"
+}
+pitfalls: "The film stops for a page of dialogue"
+pitfalls: "The stage has a camera close-up"
+verify {
+  method: "observation"
+  pass_condition: "The scene uses the new medium"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The strengths of the medium carry the beat"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-adaptation"

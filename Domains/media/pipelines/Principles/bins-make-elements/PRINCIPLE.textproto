@@ -3,6 +3,21 @@ name: "Bins Make Elements"
 law: "A bin is a container element that groups other elements into one unit."
 why: "Grouping elements into a bin turns many state changes and bus messages into one manageable unit that can be reused and moved between pipelines."
 how: "Group elements that change state together into a bin and treat the bin as one element."
-deliberate_break: "A flat pipeline of two or three elements is clearer without a bin. Adding bins where no state is shared is the defect."
-standards: "gstreamer-elements"
-practitioner_notes: "gstreamer-bins"
+scope: "Situations in Pipelines that involve bins make elements."
+break_allowed: true
+deliberate_break {
+  condition: "A flat pipeline of two or three elements is clearer without a bin. Adding bins where no state is shared is the defect."
+  justification: "In the stated situation the trade-off for 'Bins Make Elements' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "gstreamer-bins"
+  relevance: "Source supports principle 'Bins Make Elements' (bins-make-elements) of Pipelines: A bin is a container element that groups other elements into one unit."
+}
+evidence {
+  source_id: "gstreamer-elements"
+  relevance: "Source supports principle 'Bins Make Elements' (bins-make-elements) of Pipelines: A bin is a container element that groups other elements into one unit."
+}
+related_guides: "pipelines-building-block-element"
+related_guides: "pipelines-group-elements-into-bins"
+related_guides: "streams-draw-source-filter-sink"

@@ -3,8 +3,29 @@ name: "Input Cost"
 law: "Every request is metered in input, cached, and output tokens at current per-token rates."
 why: "Providers bill per token with separate input, output, cached, and long-context rates. A single blended estimate hides which workload is expensive."
 how: "Log token counts and cost per request from a price table, and review cost by feature and model."
-deliberate_break: "A request may be treated as one unit. Ignoring input, output and cached token rates is the defect."
-standards: "anthropic-pricing"
-standards: "anthropic-prompt-caching"
-standards: "openai-pricing"
-practitioner_notes: "anthropic-building-effective-agents"
+scope: "Situations in Cost Latency that involve input cost."
+break_allowed: true
+deliberate_break {
+  condition: "A request may be treated as one unit. Ignoring input, output and cached token rates is the defect."
+  justification: "In the stated situation the trade-off for 'Input Cost' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-building-effective-agents"
+  relevance: "Source supports principle 'Input Cost' (input-cost) of Cost Latency: Every request is metered in input, cached, and output tokens at current per-token rates."
+}
+evidence {
+  source_id: "anthropic-pricing"
+  relevance: "Source supports principle 'Input Cost' (input-cost) of Cost Latency: Every request is metered in input, cached, and output tokens at current per-token rates."
+}
+evidence {
+  source_id: "anthropic-prompt-caching"
+  relevance: "Source supports principle 'Input Cost' (input-cost) of Cost Latency: Every request is metered in input, cached, and output tokens at current per-token rates."
+}
+evidence {
+  source_id: "openai-pricing"
+  relevance: "Source supports principle 'Input Cost' (input-cost) of Cost Latency: Every request is metered in input, cached, and output tokens at current per-token rates."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

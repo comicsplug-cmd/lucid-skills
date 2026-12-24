@@ -1,0 +1,37 @@
+id: "memory-forgetting-policy"
+principle_id: "forgetting-policy"
+title: "Set TTLs or access-based cleanup, support user correction and deletion, and."
+when: "When working on memory and the rule 'Forgetting Policy' applies. Memory has expiry, correction, and deletion rules for stale or wrong entries."
+when_not: "The scope of 'Forgetting Policy' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set TTLs or access-based cleanup, support user correction and deletion, and record when facts expire."
+  condition: "always"
+  expected: "Observable result after completing 'Set TTLs or access-based cleanup, support user correction and deletion, and record when facts expire'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: memory may grow forever."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: memory may grow forever'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Unmaintained memory grows costly and stale facts poison answers."
+pitfalls: "Expired or corrected entries must be removable on a schedule and on user request."
+pitfalls: "Never expiring or deleting stale facts is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that memory has expiry, correction, and deletion rules for stale or wrong entries."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: never expiring or deleting stale facts does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-memory-tool"
+sources: "langgraph"
+sources: "mem0"
+sources: "memgpt"

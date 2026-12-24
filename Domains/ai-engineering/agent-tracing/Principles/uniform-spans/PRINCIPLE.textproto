@@ -3,7 +3,25 @@ name: "Uniform Spans"
 law: "Every model, tool, and retrieval call emits a span with standard GenAI attributes."
 why: "Semantic conventions fix span names, kinds, and attribute names so telemetry correlates across providers and tools."
 how: "Instrument every model and tool call, tag span kind, and follow GenAI semantic convention attribute names and units."
-deliberate_break: "Each call may log in its own format. Spans without standard GenAI attributes are the defect."
-standards: "langfuse-docs"
-standards: "otel-genai-semconv"
-standards: "otel-semantic-conventions"
+scope: "Situations in Agent Tracing that involve uniform spans."
+break_allowed: true
+deliberate_break {
+  condition: "Each call may log in its own format. Spans without standard GenAI attributes are the defect."
+  justification: "In the stated situation the trade-off for 'Uniform Spans' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "langfuse-docs"
+  relevance: "Source supports principle 'Uniform Spans' (uniform-spans) of Agent Tracing: Every model, tool, and retrieval call emits a span with standard GenAI attributes."
+}
+evidence {
+  source_id: "otel-genai-semconv"
+  relevance: "Source supports principle 'Uniform Spans' (uniform-spans) of Agent Tracing: Every model, tool, and retrieval call emits a span with standard GenAI attributes."
+}
+evidence {
+  source_id: "otel-semantic-conventions"
+  relevance: "Source supports principle 'Uniform Spans' (uniform-spans) of Agent Tracing: Every model, tool, and retrieval call emits a span with standard GenAI attributes."
+}
+related_guides: "agent-tracing-latency-attribution"
+related_guides: "agent-tracing-trace-storage"
+related_guides: "agent-tracing-wrong-success-detection"

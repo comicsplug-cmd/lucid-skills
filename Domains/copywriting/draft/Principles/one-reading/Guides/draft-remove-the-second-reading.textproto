@@ -1,0 +1,50 @@
+id: "draft-remove-the-second-reading"
+principle_id: "one-reading"
+title: "Remove the second reading."
+when: "A line can be read in two ways, or a pronoun could point to two things."
+when_not: "The scope of 'One Reading' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Read the line as the target reader, not as the writer."
+  condition: "always"
+  expected: "Observable result after completing 'Read the line as the target reader, not as the writer'"
+}
+steps {
+  instruction: "Write every reading you can find, including the one you did not intend."
+  condition: "always"
+  expected: "Observable result after completing 'Write every reading you can find, including the one you did not intend'"
+}
+steps {
+  instruction: "Name the word that creates the second reading: a pronoun, a modifier, a missing referent, or a rare term."
+  condition: "always"
+  expected: "Observable result after completing 'Name the word that creates the second reading: a pronoun, a modifier, a missing referent, or a rare term'"
+}
+steps {
+  instruction: "Replace it with the plain word, add the referent, or split the sentence."
+  condition: "always"
+  expected: "Observable result after completing 'Replace it with the plain word, add the referent, or split the sentence'"
+}
+steps {
+  instruction: "Ask a reader who does not know the offer to state what the line means."
+  condition: "always"
+  expected: "Observable result after completing 'Ask a reader who does not know the offer to state what the line means'"
+}
+pitfalls: "Save 20% today leaves the price, the product, and the deadline open."
+pitfalls: "It works with your stack leaves it and stack open."
+pitfalls: "A modifier attaches to the wrong noun: the damaged box in the photo."
+verify {
+  method: "observation"
+  pass_condition: "Each line has one reading for the target reader."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every pronoun has one clear referent."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A new reader states the intended meaning."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "case-save-20"
+sources: "plain-writing-act"

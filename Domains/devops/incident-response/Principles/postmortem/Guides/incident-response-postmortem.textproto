@@ -1,0 +1,32 @@
+id: "incident-response-postmortem"
+principle_id: "postmortem"
+title: "Ask what made the mistake easy and give every action an owner and a date."
+when: "When working on incident response and the rule 'Postmortem' applies. A postmortem without an owned change is a document."
+when_not: "The scope of 'Postmortem' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Ask what made the mistake easy and give every action an owner and a date."
+  condition: "always"
+  expected: "Observable result after completing 'Ask what made the mistake easy and give every action an owner and a date'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a postmortem without an owned change is a document."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a postmortem without an owned change is a document'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Naming a person produces a lesson about caution rather than a guardrail."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a postmortem without an owned change is a document."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "sre-book"

@@ -3,7 +3,25 @@ name: "Shared Pool"
 law: "One pool for every dependency lets the slowest set the throughput of all."
 why: "Search waiting on threads takes the ones checkout needs."
 how: "Isolate with bulkheads, a separate pool or queue per dependency."
-deliberate_break: "A single, uniform dependency may share a pool. The slowest dependency setting everyone's throughput is the defect."
-practitioner_notes: "aws-backoff"
-practitioner_notes: "aws-queue-backlogs-pool"
-practitioner_notes: "wikipedia-fallacies-distributed"
+scope: "Situations in Failure Modes that involve shared pool."
+break_allowed: true
+deliberate_break {
+  condition: "A single, uniform dependency may share a pool. The slowest dependency setting everyone's throughput is the defect."
+  justification: "In the stated situation the trade-off for 'Shared Pool' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-backoff"
+  relevance: "Source supports principle 'Shared Pool' (shared-pool) of Failure Modes: One pool for every dependency lets the slowest set the throughput of all."
+}
+evidence {
+  source_id: "aws-queue-backlogs-pool"
+  relevance: "Source supports principle 'Shared Pool' (shared-pool) of Failure Modes: One pool for every dependency lets the slowest set the throughput of all."
+}
+evidence {
+  source_id: "wikipedia-fallacies-distributed"
+  relevance: "Source supports principle 'Shared Pool' (shared-pool) of Failure Modes: One pool for every dependency lets the slowest set the throughput of all."
+}
+related_guides: "failure-modes-abort-condition"
+related_guides: "failure-modes-distributed-fallacies"
+related_guides: "failure-modes-graceful-degradation"

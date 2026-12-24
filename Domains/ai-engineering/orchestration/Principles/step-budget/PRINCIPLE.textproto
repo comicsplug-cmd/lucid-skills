@@ -3,7 +3,25 @@ name: "Step Budget"
 law: "Each run enforces a maximum step, token, and wall-clock budget in code."
 why: "Stopping conditions such as a maximum iteration count keep agent loops controllable and stop runaway cost."
 how: "Track steps, tokens, and elapsed time against hard caps and fail or checkpoint when a cap is reached."
-deliberate_break: "A run may continue indefinitely. Having no enforced step, token or time cap is the defect."
-standards: "temporal-durable-execution"
-practitioner_notes: "anthropic-building-effective-agents"
-practitioner_notes: "langgraph"
+scope: "Situations in Orchestration that involve step budget."
+break_allowed: true
+deliberate_break {
+  condition: "A run may continue indefinitely. Having no enforced step, token or time cap is the defect."
+  justification: "In the stated situation the trade-off for 'Step Budget' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-building-effective-agents"
+  relevance: "Source supports principle 'Step Budget' (step-budget) of Orchestration: Each run enforces a maximum step, token, and wall-clock budget in code."
+}
+evidence {
+  source_id: "langgraph"
+  relevance: "Source supports principle 'Step Budget' (step-budget) of Orchestration: Each run enforces a maximum step, token, and wall-clock budget in code."
+}
+evidence {
+  source_id: "temporal-durable-execution"
+  relevance: "Source supports principle 'Step Budget' (step-budget) of Orchestration: Each run enforces a maximum step, token, and wall-clock budget in code."
+}
+related_guides: "agent-safety-instruction-boundary"
+related_guides: "agent-safety-least-privilege"
+related_guides: "agent-safety-safety-bounds"

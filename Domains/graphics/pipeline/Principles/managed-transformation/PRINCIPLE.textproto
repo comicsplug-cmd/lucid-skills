@@ -3,6 +3,21 @@ name: "Managed Transformation"
 law: "Transforming 3D coordinates to 2D pixels is managed by the graphics pipeline, stage by stage."
 why: "The process is managed by the pipeline, not by the application drawing pixels itself. The app supplies vertices and shaders, the pipeline does the transforming."
 how: "Feed the pipeline vertices and shaders. Never hand-rasterize pixels the pipeline owns."
-deliberate_break: "A post-process or debug overlay that composites pixels in a full-screen pass is still pipeline work. Hand-rasterising in application loops is the defect."
-practitioner_notes: "learnopengl-depth-testing"
-practitioner_notes: "learnopengl-hello-triangle"
+scope: "Situations in Pipeline that involve managed transformation."
+break_allowed: true
+deliberate_break {
+  condition: "A post-process or debug overlay that composites pixels in a full-screen pass is still pipeline work. Hand-rasterising in application loops is the defect."
+  justification: "In the stated situation the trade-off for 'Managed Transformation' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "learnopengl-depth-testing"
+  relevance: "Source supports principle 'Managed Transformation' (managed-transformation) of Pipeline: Transforming 3D coordinates to 2D pixels is managed by the graphics pipeline, stage by stage."
+}
+evidence {
+  source_id: "learnopengl-hello-triangle"
+  relevance: "Source supports principle 'Managed Transformation' (managed-transformation) of Pipeline: Transforming 3D coordinates to 2D pixels is managed by the graphics pipeline, stage by stage."
+}
+related_guides: "geometry-draw-triangles-from-a-vertex-buffer"
+related_guides: "geometry-organization-specified"
+related_guides: "geometry-primitives-drawn"

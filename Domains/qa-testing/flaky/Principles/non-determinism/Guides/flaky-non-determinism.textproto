@@ -1,0 +1,33 @@
+id: "flaky-non-determinism"
+principle_id: "non-determinism"
+title: "Quarantine with an owner and a date rather than deleting outright."
+when: "When working on flaky and the rule 'Non-determinism' applies. A flaky test is evidence of non-determinism in the system."
+when_not: "The scope of 'Non-determinism' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Quarantine with an owner and a date rather than deleting outright."
+  condition: "always"
+  expected: "Observable result after completing 'Quarantine with an owner and a date rather than deleting outright'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a flaky test may be deleted silently."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a flaky test may be deleted silently'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The race or shared state it found exists in production too, so deleting the test deletes the evidence."
+pitfalls: "Deleting evidence instead of investigating is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a flaky test is evidence of non-determinism in the system."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: deleting evidence instead of investigating does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "flaky-tests-google"

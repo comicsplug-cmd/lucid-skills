@@ -1,0 +1,35 @@
+id: "resources-opaque-identifier"
+principle_id: "opaque-identifier"
+title: "Keep ids opaque strings in the path regardless of the storage type."
+when: "When working on resources and the rule 'Opaque Identifier' applies. An identifier that looks like a number becomes one to the client."
+when_not: "The scope of 'Opaque Identifier' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Keep ids opaque strings in the path regardless of the storage type."
+  condition: "always"
+  expected: "Observable result after completing 'Keep ids opaque strings in the path regardless of the storage type'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an integer id may be stored as one internally."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an integer id may be stored as one internally'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Clients do arithmetic on integers and assume the next one exists."
+pitfalls: "Clients doing arithmetic on path identifiers are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an identifier that looks like a number becomes one to the client."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: clients doing arithmetic on path identifiers does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "gcp-custom-methods"
+sources: "gcp-naming"
+sources: "gcp-resources"

@@ -3,5 +3,16 @@ name: "Output Note"
 law: "What was tested and what was not must be recorded."
 why: "Without notes, a session's findings cannot be reviewed, reproduced, or acted on."
 how: "Write down the charter, what was covered, what was skipped, and what was found."
-deliberate_break: "A session's findings may go unrecorded. Not writing down what was tested is the defect."
-practitioner_notes: "wikipedia-exploratory-testing"
+scope: "Situations in Exploratory that involve output note."
+break_allowed: true
+deliberate_break {
+  condition: "A session's findings may go unrecorded. Not writing down what was tested is the defect."
+  justification: "In the stated situation the trade-off for 'Output Note' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "wikipedia-exploratory-testing"
+  relevance: "Source supports principle 'Output Note' (output-note) of Exploratory: What was tested and what was not must be recorded."
+}
+related_guides: "exploratory-charter"
+related_guides: "exploratory-charter-every-session"

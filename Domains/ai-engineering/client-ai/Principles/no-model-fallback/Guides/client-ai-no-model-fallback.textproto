@@ -1,0 +1,36 @@
+id: "client-ai-no-model-fallback"
+principle_id: "no-model-fallback"
+title: "Detect capability first, then degrade gracefully or route to a cloud fallback."
+when: "When working on client ai and the rule 'No-Model Fallback' applies. Client AI defines a fallback for when the model is missing, downloading, or unsupported."
+when_not: "The scope of 'No-Model Fallback' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Detect capability first, then degrade gracefully or route to a cloud fallback with user consent."
+  condition: "always"
+  expected: "Observable result after completing 'Detect capability first, then degrade gracefully or route to a cloud fallback with user consent'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: the feature may assume a model is present."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: the feature may assume a model is present'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Hardware capability, download state, and browser support vary."
+pitfalls: "A feature that assumes a model is present breaks for many users."
+pitfalls: "Offering no degraded path when unavailable is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that client AI defines a fallback for when the model is missing, downloading, or unsupported."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: offering no degraded path when unavailable does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "chrome-built-in-ai"
+sources: "ollama"
+sources: "web-llm"

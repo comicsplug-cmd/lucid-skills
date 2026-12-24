@@ -3,7 +3,25 @@ name: "Contract Test"
 law: "A contract between independent teams is checked by tests on both sides."
 why: "Each side's assumption about the other's behaviour is otherwise discovered in production, where the fix costs an incident."
 how: "Run consumer-driven contract tests in both pipelines before release."
-deliberate_break: "A contract with one in-repo consumer may be tested together. Cross-team contracts without contract tests are the defect."
-standards: "json-schema-object"
-standards: "semver"
-practitioner_notes: "fowler-consumer-driven-contracts"
+scope: "Situations in Contracts that involve contract test."
+break_allowed: true
+deliberate_break {
+  condition: "A contract with one in-repo consumer may be tested together. Cross-team contracts without contract tests are the defect."
+  justification: "In the stated situation the trade-off for 'Contract Test' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-consumer-driven-contracts"
+  relevance: "Source supports principle 'Contract Test' (contract-test) of Contracts: A contract between independent teams is checked by tests on both sides."
+}
+evidence {
+  source_id: "json-schema-object"
+  relevance: "Source supports principle 'Contract Test' (contract-test) of Contracts: A contract between independent teams is checked by tests on both sides."
+}
+evidence {
+  source_id: "semver"
+  relevance: "Source supports principle 'Contract Test' (contract-test) of Contracts: A contract between independent teams is checked by tests on both sides."
+}
+related_guides: "contracts-compatibility-rule"
+related_guides: "contracts-presence-rule"
+related_guides: "contracts-stated-failure"

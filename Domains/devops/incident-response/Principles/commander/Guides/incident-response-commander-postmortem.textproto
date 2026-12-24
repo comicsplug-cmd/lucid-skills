@@ -1,0 +1,51 @@
+id: "incident-response-commander-postmortem"
+principle_id: "commander"
+title: "Declare early, name a commander, own every postmortem action."
+when: "An incident has no declared commander. A postmortem has no owned actions. A runbook is never read during incidents."
+when_not: "The scope of 'Commander' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Empower any engineer to declare an incident and name a commander."
+  condition: "always"
+  expected: "Observable result after completing 'Empower any engineer to declare an incident and name a commander'"
+}
+steps {
+  instruction: "Separate the coordinating role from the operating one."
+  condition: "always"
+  expected: "Observable result after completing 'Separate the coordinating role from the operating one'"
+}
+steps {
+  instruction: "Ask what made the mistake easy and give every action an owner and date."
+  condition: "always"
+  expected: "Observable result after completing 'Ask what made the mistake easy and give every action an owner and date'"
+}
+steps {
+  instruction: "Name an owner for every recovery step in the runbook."
+  condition: "always"
+  expected: "Observable result after completing 'Name an owner for every recovery step in the runbook'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Commander code artifact 1"
+  language: "python"
+  body: "incident = {'commander': 'alice', 'status': 'declared', 'actions': []}\nincident['actions'].append({'owner': 'bob', 'task': 'add circuit breaker', 'due': '2026-12-20'})\nprint(incident)"
+}
+pitfalls: "The commander who debugs stops holding the whole picture."
+pitfalls: "Declaring an incident too late converts a small failure into an outage."
+pitfalls: "A postmortem without an owned change is a document."
+pitfalls: "A runbook that no one reads during an incident is decoration."
+verify {
+  method: "observation"
+  pass_condition: "Every incident has a named commander separate from operators."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every postmortem action has an owner and a date."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Runbooks are short, task-focused and tested in drills."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "sre-book"

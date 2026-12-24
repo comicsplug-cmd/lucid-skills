@@ -1,0 +1,36 @@
+id: "orchestration-stopping-rule"
+principle_id: "stopping-rule"
+title: "Name terminal states and success checks, checkpoint progress, and pause for."
+when: "When working on orchestration and the rule 'Stopping Rule' applies. Runs stop on explicit success, failure, or human checkpoints, not model intuition."
+when_not: "The scope of 'Stopping Rule' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name terminal states and success checks, checkpoint progress, and pause for approvals."
+  condition: "always"
+  expected: "Observable result after completing 'Name terminal states and success checks, checkpoint progress, and pause for approvals'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a run may end when the model says done."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a run may end when the model says done'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Agents hit blockers or pause for humans."
+pitfalls: "Durable execution resumes saved state, so terminal states belong in code."
+pitfalls: "Relying on intuition instead of explicit terminal states is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that runs stop on explicit success, failure, or human checkpoints, not model intuition."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: relying on intuition instead of explicit terminal states does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "anthropic-building-effective-agents"
+sources: "langgraph"
+sources: "temporal-durable-execution"

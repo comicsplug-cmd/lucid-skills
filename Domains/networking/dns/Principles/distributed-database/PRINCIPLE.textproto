@@ -3,5 +3,16 @@ name: "Distributed Database"
 law: "DNS is maintained by a distributed database using the client-server model."
 why: "Authority is distributed per domain. A wrong answer is located in a specific zone's database, not in 'the DNS' as a whole."
 how: "Debug the authoritative server for the zone before blaming resolvers or caches in between."
-deliberate_break: "A hosts-file override or local resolver may deliberately bypass the distributed database for one machine. Shipping that as the fleet configuration is the defect."
-practitioner_notes: "wikipedia-dns"
+scope: "Situations in Dns that involve distributed database."
+break_allowed: true
+deliberate_break {
+  condition: "A hosts-file override or local resolver may deliberately bypass the distributed database for one machine. Shipping that as the fleet configuration is the defect."
+  justification: "In the stated situation the trade-off for 'Distributed Database' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "wikipedia-dns"
+  relevance: "Source supports principle 'Distributed Database' (distributed-database) of Dns: DNS is maintained by a distributed database using the client-server model."
+}
+related_guides: "dns-debug-authoritative-answer"
+related_guides: "dns-names-to-addresses"

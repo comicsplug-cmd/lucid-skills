@@ -3,8 +3,29 @@ name: "Text Sink"
 law: "Rendering user content as text removes the sink."
 why: "Interpolation and textContent cannot produce executable markup, while innerHTML and insertAdjacentHTML are the places an injection becomes code."
 how: "Reserve HTML rendering for content that has been sanitised against an allowlist."
-deliberate_break: "Sanitised, allowlisted markup may be rendered as HTML. Interpolating untrusted content into innerHTML is the defect."
-standards: "mdn-csp"
-standards: "mdn-postmessage"
-standards: "mdn-textcontent"
-practitioner_notes: "owasp-html5"
+scope: "Situations in Client Security that involve text sink."
+break_allowed: true
+deliberate_break {
+  condition: "Sanitised, allowlisted markup may be rendered as HTML. Interpolating untrusted content into innerHTML is the defect."
+  justification: "In the stated situation the trade-off for 'Text Sink' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-csp"
+  relevance: "Source supports principle 'Text Sink' (text-sink) of Client Security: Rendering user content as text removes the sink."
+}
+evidence {
+  source_id: "mdn-postmessage"
+  relevance: "Source supports principle 'Text Sink' (text-sink) of Client Security: Rendering user content as text removes the sink."
+}
+evidence {
+  source_id: "mdn-textcontent"
+  relevance: "Source supports principle 'Text Sink' (text-sink) of Client Security: Rendering user content as text removes the sink."
+}
+evidence {
+  source_id: "owasp-html5"
+  relevance: "Source supports principle 'Text Sink' (text-sink) of Client Security: Rendering user content as text removes the sink."
+}
+related_guides: "client-security-header-policy"
+related_guides: "client-security-inline-policy"
+related_guides: "client-security-origin-check"

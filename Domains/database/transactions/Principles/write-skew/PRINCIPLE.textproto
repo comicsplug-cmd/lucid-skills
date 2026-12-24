@@ -3,7 +3,25 @@ name: "Write Skew"
 law: "Write skew comes from two valid snapshots, not from bad code."
 why: "Each transaction reads a state that is true when it reads it, and both commit a combination that is false."
 how: "Use SERIALIZABLE or an explicit lock when an invariant spans rows."
-deliberate_break: "An invariant enforced by constraint or lock may let snapshots. Accepting write skew unknowingly is the defect."
-standards: "pg-isolation"
-standards: "pg-locking"
-standards: "pg-serializable"
+scope: "Situations in Transactions that involve write skew."
+break_allowed: true
+deliberate_break {
+  condition: "An invariant enforced by constraint or lock may let snapshots. Accepting write skew unknowingly is the defect."
+  justification: "In the stated situation the trade-off for 'Write Skew' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "pg-isolation"
+  relevance: "Source supports principle 'Write Skew' (write-skew) of Transactions: Write skew comes from two valid snapshots, not from bad code."
+}
+evidence {
+  source_id: "pg-locking"
+  relevance: "Source supports principle 'Write Skew' (write-skew) of Transactions: Write skew comes from two valid snapshots, not from bad code."
+}
+evidence {
+  source_id: "pg-serializable"
+  relevance: "Source supports principle 'Write Skew' (write-skew) of Transactions: Write skew comes from two valid snapshots, not from bad code."
+}
+related_guides: "transactions-choose-the-anomalies"
+related_guides: "transactions-isolation-boundary"
+related_guides: "transactions-lock-latency"

@@ -1,0 +1,40 @@
+id: "http-robustness-principle"
+principle_id: "robustness-principle"
+title: "Emit strictly conforming messages."
+when: "When working on http and the rule 'Robustness Principle' applies. Be conservative in what you send, liberal in what you accept."
+when_not: "The scope of 'Robustness Principle' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Emit strictly conforming messages."
+  condition: "always"
+  expected: "Observable result after completing 'Emit strictly conforming messages'"
+}
+steps {
+  instruction: "Parse leniently and ignore unknown fields on receipt."
+  condition: "always"
+  expected: "Observable result after completing 'Parse leniently and ignore unknown fields on receipt'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: lenient acceptance is how ambiguity becomes a security hole."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: lenient acceptance is how ambiguity becomes a security hole'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Interoperation survives imperfect peers when senders emit only well-formed messages and receivers tolerate what peers actually send."
+pitfalls: "Lenient parsing everywhere is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that be conservative in what you send, liberal in what you accept."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: lenient parsing everywhere does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-http-overview"
+sources: "wikipedia-http2"
+sources: "wikipedia-robustness-principle"

@@ -1,0 +1,69 @@
+id: "consistency-models-name-the-guarantee-per-operation"
+principle_id: "cap-tradeoff"
+title: "Name the guarantee per operation and dedupe consumers."
+when: "A replica is read after a write. A consumer may receive duplicates. Ordering is assumed from the broker."
+when_not: "The scope of 'CAP Tradeoff' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Decide CAP for the store explicitly rather than assuming all three."
+  condition: "always"
+  expected: "Observable result after completing 'Decide CAP for the store explicitly rather than assuming all three'"
+}
+steps {
+  instruction: "State the consistency guarantee per operation, not per system."
+  condition: "always"
+  expected: "Observable result after completing 'State the consistency guarantee per operation, not per system'"
+}
+steps {
+  instruction: "Give consumers a dedupe key so at-least-once delivery is safe."
+  condition: "always"
+  expected: "Observable result after completing 'Give consumers a dedupe key so at-least-once delivery is safe'"
+}
+steps {
+  instruction: "Carry the sequence in the message so ordering survives transport."
+  condition: "always"
+  expected: "Observable result after completing 'Carry the sequence in the message so ordering survives transport'"
+}
+steps {
+  instruction: "Measure convergence and publish from the committed log."
+  condition: "always"
+  expected: "Observable result after completing 'Measure convergence and publish from the committed log'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "CAP Tradeoff code artifact 1"
+  language: "python"
+  body: "import hashlib\n\ndef dedupe(message_id, payload, seen):\n    fingerprint = hashlib.sha256(str(sorted(payload.items())).encode()).hexdigest()\n    if message_id in seen:\n        return 'duplicate'                      # at-least-once means consumers dedupe\n    seen.add(message_id)\n    return f'applied {fingerprint[:8]}'\n\nseen = set()\nprint(dedupe('m1', {'order': 'o1'}, seen))\nprint(dedupe('m1', {'order': 'o1'}, seen))\n\n# Self-sequencing: the message carries its position, not the transport's order.\nmessages = [{'seq': 1, 'body': 'created'}, {'seq': 2, 'body': 'paid'}]\nstate = None\nfor message in sorted(messages, key=lambda m: m['seq']):\n    state = message['body']\nprint('state after ordered replay:', state)\nprint('per-operation guarantee: read-your-writes on /orders/{id}, eventual on /reports')"
+}
+pitfalls: "CAP treated as three simultaneous claims → strong consistency and availability assumed together."
+pitfalls: "Consistency demanded everywhere → either unavailable or expensive."
+pitfalls: "Exactly-once assumed → a duplicate write on every retry."
+pitfalls: "Ordering expected from transport → a partitioned consumer applies them wrongly."
+pitfalls: "Publish inside the request → a rollback silently drops the event."
+verify {
+  method: "observation"
+  pass_condition: "Each operation's consistency guarantee is written down."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Consumers dedupe by key and are idempotent."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Messages carry their own sequence."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Convergence is measured, not assumed."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Events publish from the committed log."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-idempotent-apis"
+sources: "kleppmann-locking"
+sources: "wikipedia-cap-theorem"

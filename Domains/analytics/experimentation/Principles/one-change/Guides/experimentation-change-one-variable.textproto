@@ -1,0 +1,33 @@
+id: "experimentation-change-one-variable"
+principle_id: "one-change"
+title: "Change one variable per test."
+when: "A test changes the layout and the copy at the same time."
+when_not: "The scope of 'One Change' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the one variable."
+  condition: "always"
+  expected: "Observable result after completing 'Name the one variable'"
+}
+steps {
+  instruction: "Keep all other conditions equal."
+  condition: "always"
+  expected: "Observable result after completing 'Keep all other conditions equal'"
+}
+steps {
+  instruction: "Record the variable in the test record."
+  condition: "always"
+  expected: "Observable result after completing 'Record the variable in the test record'"
+}
+pitfalls: "The layout and the copy change together."
+pitfalls: "The test cannot name the cause."
+verify {
+  method: "observation"
+  pass_condition: "The test record names one variable."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The result names that variable as the cause."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "web-analytics-ab"

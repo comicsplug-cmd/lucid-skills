@@ -1,0 +1,33 @@
+id: "rollout-rollout-gate"
+principle_id: "rollout-gate"
+title: "Add automated checks and manual approval gates between rollout stages."
+when: "When working on rollout and the rule 'Rollout Gate' applies. Every rollout needs a gate that can stop progression on failure."
+when_not: "The scope of 'Rollout Gate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add automated checks and manual approval gates between rollout stages."
+  condition: "always"
+  expected: "Observable result after completing 'Add automated checks and manual approval gates between rollout stages'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a rollout with no gate lets a bad change proceed to all customers."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a rollout with no gate lets a bad change proceed to all customers'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Without a gate, a bad change proceeds to all customers before anyone notices."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that every rollout needs a gate that can stop progression on failure."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "k8s-docs"
+sources: "sre-book"

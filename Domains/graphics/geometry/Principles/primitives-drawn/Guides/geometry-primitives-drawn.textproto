@@ -1,0 +1,36 @@
+id: "geometry-primitives-drawn"
+principle_id: "primitives-drawn"
+title: "Choose the primitive type that matches the assembled shape, not the buffer's raw."
+when: "When working on geometry and the rule 'Primitives Drawn' applies. Geometry is drawn as points, triangles, and line strips from vertex data."
+when_not: "The scope of 'Primitives Drawn' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Choose the primitive type that matches the assembled shape, not the buffer's raw order."
+  condition: "always"
+  expected: "Observable result after completing 'Choose the primitive type that matches the assembled shape, not the buffer's raw order'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a topology that deliberately assembles vertices into a strip for debugging or wireframe display is valid when that shape is intended."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a topology that deliberately assembles vertices into a strip for debugging or wireframe display is valid when that shape is intended'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Draw calls name their primitive topology."
+pitfalls: "GL_POINTS, GL_TRIANGLES, GL_LINE_STRIP."
+pitfalls: "A wrong topology assembles right vertices into the wrong shapes."
+pitfalls: "A wrong topology for the intended surface is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that geometry is drawn as points, triangles, and line strips from vertex data."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a wrong topology for the intended surface does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-hello-triangle"
+sources: "learnopengl-shaders"

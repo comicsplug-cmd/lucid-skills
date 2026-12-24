@@ -1,0 +1,39 @@
+id: "probability-no-memory-in-chance"
+principle_id: "no-memory-in-chance"
+title: "Treat each independent trial as fresh."
+when: "When working on probability and the rule 'No Memory in Chance' applies. Independent events do not remember previous outcomes."
+when_not: "The scope of 'No Memory in Chance' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Treat each independent trial as fresh."
+  condition: "always"
+  expected: "Observable result after completing 'Treat each independent trial as fresh'"
+}
+steps {
+  instruction: "Streaks change nothing about the next trial's chances."
+  condition: "always"
+  expected: "Observable result after completing 'Streaks change nothing about the next trial's chances'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: chance is not memoryless when the process is sampling without replacement or the trials are physically dependent."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: chance is not memoryless when the process is sampling without replacement or the trials are physically dependent'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The gambler's fallacy prices a debt chance does not owe: after streaks, independent trials remain exactly as likely as before."
+pitfalls: "Treating independent and dependent draws alike is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that independent events do not remember previous outcomes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: treating independent and dependent draws alike does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-probability"
+sources: "sdw-p-value"

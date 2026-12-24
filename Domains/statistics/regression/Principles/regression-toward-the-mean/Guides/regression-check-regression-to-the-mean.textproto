@@ -1,0 +1,63 @@
+id: "regression-check-regression-to-the-mean"
+principle_id: "regression-toward-the-mean"
+title: "Separate regression to the mean from a real effect."
+when: "An intervention targets the worst-performing units or patients. Before/after numbers improve after selecting extreme cases. Fitting and interpreting a regression line."
+when_not: "The scope of 'Regression Toward the Mean' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Describe the bivariate relationship before fitting a line or making a prediction."
+  condition: "always"
+  expected: "Observable result after completing 'Describe the bivariate relationship before fitting a line or making a prediction'"
+}
+steps {
+  instruction: "When units were selected for being extreme, re-measure them and a comparable control group."
+  condition: "always"
+  expected: "Observable result after completing 'When units were selected for being extreme, re-measure them and a comparable control group'"
+}
+steps {
+  instruction: "Predict only inside the range of the fitted data. State that range with the line."
+  condition: "always"
+  expected: "Observable result after completing 'Predict only inside the range of the fitted data. State that range with the line'"
+}
+steps {
+  instruction: "Credit an intervention only with improvement beyond the control group's own softening."
+  condition: "always"
+  expected: "Observable result after completing 'Credit an intervention only with improvement beyond the control group's own softening'"
+}
+steps {
+  instruction: "Use the regression line for description or prediction. A mechanism needs a separate design."
+  condition: "always"
+  expected: "Observable result after completing 'Use the regression line for description or prediction. A mechanism needs a separate design'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Regression Toward the Mean code artifact 1"
+  language: "python"
+  body: "import numpy as np\n\nrng = np.random.default_rng(3)\ntrue_score = rng.normal(50, 10, 10_000)\nfirst = true_score + rng.normal(0, 8, 10_000)\nsecond = true_score + rng.normal(0, 8, 10_000)   # no intervention at all\n\nselected = first < 30                              # worst performers on measurement 1\nprint(\"first mean (selected):\", round(float(first[selected].mean()), 1))\nprint(\"second mean, no treatment:\", round(float(second[selected].mean()), 1))  # rises toward 50\ncontrol = first >= 30\nprint(\"control change:\", round(float(second[control].mean() - first[control].mean()), 1))"
+}
+pitfalls: "Before/after on the worst cases with no control → the softening looks like a cure."
+pitfalls: "Extrapolating the line past the observed range → a linear fit describes only where it was fitted."
+pitfalls: "Reading a regression coefficient as a mechanism → it describes association, not cause."
+pitfalls: "Ignoring a confounder that predicts group membership → the pooled line mixes two relationships."
+verify {
+  method: "observation"
+  pass_condition: "A control group is re-measured alongside the selected group."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The fitted line is plotted over its data range. Predictions outside it are flagged."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The report states whether the design supports description, prediction or causation. One of them."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The before/after change is compared with the control's change, not with zero."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-bivariate"
+sources: "ose-regression"
+sources: "sdw-stopping-rules"

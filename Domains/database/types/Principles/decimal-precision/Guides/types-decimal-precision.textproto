@@ -1,0 +1,36 @@
+id: "types-decimal-precision"
+principle_id: "decimal-precision"
+title: "Store money as an exact numeric or an integer count of minor units."
+when: "When working on types and the rule 'Decimal Precision' applies. Binary floating point cannot represent a decimal cent."
+when_not: "The scope of 'Decimal Precision' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Store money as an exact numeric or an integer count of minor units."
+  condition: "always"
+  expected: "Observable result after completing 'Store money as an exact numeric or an integer count of minor units'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: measurements and estimates may use floats."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: measurements and estimates may use floats'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "0."
+pitfalls: "10 has no exact representation, and the error compounds across a sum until it reaches the invoice."
+pitfalls: "Money stored in binary floating point is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that binary floating point cannot represent a decimal cent."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: money stored in binary floating point does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-datetime"
+sources: "pg-expression-indexes"
+sources: "pg-numeric-types"

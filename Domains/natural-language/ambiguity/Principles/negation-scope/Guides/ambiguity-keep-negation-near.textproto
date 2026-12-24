@@ -1,0 +1,33 @@
+id: "ambiguity-keep-negation-near"
+principle_id: "negation-scope"
+title: "Put the negation next to its target."
+when: "A sentence has a negation that can attach to two parts."
+when_not: "The scope of 'Negation Scope' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the negation."
+  condition: "always"
+  expected: "Observable result after completing 'Find the negation'"
+}
+steps {
+  instruction: "Find the words that the negation changes."
+  condition: "always"
+  expected: "Observable result after completing 'Find the words that the negation changes'"
+}
+steps {
+  instruction: "Move the negation next to those words."
+  condition: "always"
+  expected: "Observable result after completing 'Move the negation next to those words'"
+}
+pitfalls: "The command does not run the test after the build."
+pitfalls: "The reader cannot tell what the negation changes."
+verify {
+  method: "observation"
+  pass_condition: "The negation sits next to the words it changes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The sentence has one reading."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "wikipedia-gricean-maxims"

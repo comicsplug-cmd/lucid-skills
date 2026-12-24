@@ -3,7 +3,25 @@ name: "Immutable Servers"
 law: "Servers are replaced, never repaired in place."
 why: "An immutable server is never modified, merely replaced with a new updated instance."
 how: "Build images, replace instances wholesale, and patch nothing by hand."
-deliberate_break: "Servers are replaced, never repaired in place."
-practitioner_notes: "fowler-immutable-server"
-practitioner_notes: "lastweekinaws"
-practitioner_notes: "terraform-docs"
+scope: "Situations in Iac that involve immutable servers."
+break_allowed: true
+deliberate_break {
+  condition: "Servers are replaced, never repaired in place."
+  justification: "In the stated situation the trade-off for 'Immutable Servers' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-immutable-server"
+  relevance: "Source supports principle 'Immutable Servers' (immutable-servers) of Iac: Servers are replaced, never repaired in place."
+}
+evidence {
+  source_id: "lastweekinaws"
+  relevance: "Source supports principle 'Immutable Servers' (immutable-servers) of Iac: Servers are replaced, never repaired in place."
+}
+evidence {
+  source_id: "terraform-docs"
+  relevance: "Source supports principle 'Immutable Servers' (immutable-servers) of Iac: Servers are replaced, never repaired in place."
+}
+related_guides: "cloud-cost-halts"
+related_guides: "cloud-cost-second-largest"
+related_guides: "cloud-cost-tag"

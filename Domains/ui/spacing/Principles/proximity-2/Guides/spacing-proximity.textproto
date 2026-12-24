@@ -1,0 +1,42 @@
+id: "spacing-proximity"
+principle_id: "proximity-2"
+title: "Make the two gaps different steps with a visible ratio."
+when: "When working on spacing and the rule 'Proximity' applies. Proximity is the cheapest way to say what belongs together."
+when_not: "The scope of 'Proximity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Make the two gaps different steps with a visible ratio."
+  condition: "always"
+  expected: "Observable result after completing 'Make the two gaps different steps with a visible ratio'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: deliberate separation may signal a break."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: deliberate separation may signal a break'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The eye groups by distance before it reads a border, so a small gap inside and a large gap between states the grouping for free."
+pitfalls: "Equal spacing that hides grouping is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that proximity is the cheapest way to say what belongs together."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: equal spacing that hides grouping does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "carbon-spacing"
+sources: "nng-flat-design"
+sources: "nng-visual-hierarchy"
+sources: "smashing-flow"
+sources: "uswds-spacing"
+sources: "uxlaw-common-region"
+sources: "uxlaw-proximity"
+sources: "webtypography-rhythm"
+sources: "wikipedia-gestalt"
+sources: "wikipedia-von-restorff"

@@ -1,0 +1,35 @@
+id: "visual-hierarchy-restraint"
+principle_id: "restraint"
+title: "De-emphasise secondary text, borders and icons before adding weight anywhere."
+when: "When working on visual hierarchy and the rule 'Restraint' applies. A flat screen is too loud, not too quiet."
+when_not: "The scope of 'Restraint' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "De-emphasise secondary text, borders and icons before adding weight anywhere."
+  condition: "always"
+  expected: "Observable result after completing 'De-emphasise secondary text, borders and icons before adding weight anywhere'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a marketing splash may go loud once."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a marketing splash may go loud once'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "When every element is bold, emphasis has nowhere to go, so the fix is to lower the secondary elements rather than raise the primary."
+pitfalls: "Every element shouting on a working screen is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a flat screen is too loud, not too quiet."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: every element shouting on a working screen does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-flat-design"
+sources: "nng-visual-hierarchy"
+sources: "wikipedia-von-restorff"

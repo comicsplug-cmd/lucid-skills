@@ -1,0 +1,57 @@
+id: "security-testing-test-authorization-per-object"
+principle_id: "malformed-input"
+title: "Test authorization per role and per object. Send malformed input."
+when: "A new role is added. An endpoint returns user data. A security review is due."
+when_not: "The scope of 'Malformed Input' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Test the role-object matrix: each role against each object type."
+  condition: "always"
+  expected: "Observable result after completing 'Test the role-object matrix: each role against each object type'"
+}
+steps {
+  instruction: "Send malformed, oversized, and unexpected input to every input boundary."
+  condition: "always"
+  expected: "Observable result after completing 'Send malformed, oversized, and unexpected input to every input boundary'"
+}
+steps {
+  instruction: "Test authorization through the system boundary, not only at the endpoint."
+  condition: "always"
+  expected: "Observable result after completing 'Test authorization through the system boundary, not only at the endpoint'"
+}
+steps {
+  instruction: "Verify that guessing an object id does not grant access."
+  condition: "always"
+  expected: "Observable result after completing 'Verify that guessing an object id does not grant access'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Malformed Input code artifact 1"
+  language: "python"
+  body: "def can_access(user_role, object_owner, object_id):\n    # Authorization check: user can access own objects, admins can access all.\n    if user_role == 'admin':\n        return True\n    return object_owner == user_role\n\nmatrix = {\n    ('user', 'user', 'obj-1'): True,\n    ('user', 'admin', 'obj-2'): False,\n    ('admin', 'user', 'obj-1'): True,\n}\n\nfor (role, owner, oid), expected in matrix.items():\n    actual = can_access(role, owner, oid)\n    assert actual == expected, f'{role} accessing {oid}: expected {expected}, got {actual}'\nprint('authorization matrix passes')\n\n# Malformed input at the boundary\ndef validate_input(data):\n    if not isinstance(data, dict):\n        return 400, 'expected object'\n    if 'id' not in data:\n        return 400, 'missing id'\n    return 200, 'ok'\n\nprint(validate_input(None))\nprint(validate_input({'id': 1}))"
+}
+pitfalls: "Endpoint-only testing → object-level authorization gaps are missed."
+pitfalls: "No malformed input → injection and parsing failures reach production."
+pitfalls: "Trusted boundary → external systems are assumed safe."
+pitfalls: "One role tested → other roles' access is unverified."
+verify {
+  method: "observation"
+  pass_condition: "Every role can access its own objects and not others."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Malformed input is rejected at every boundary."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Authorization is tested through the system boundary."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Object guessing does not grant access."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "owasp-authz"
+sources: "owasp-input-validation"

@@ -1,0 +1,36 @@
+id: "boundaries-mirroring-cost"
+principle_id: "mirroring-cost"
+title: "Measure the copy's lag and rebuild cost before choosing it over a direct read."
+when: "When working on boundaries and the rule 'Mirroring Cost' applies. A mirrored copy costs lag, rebuild time and a second thing to keep correct."
+when_not: "The scope of 'Mirroring Cost' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure the copy's lag and rebuild cost before choosing it over a direct read."
+  condition: "always"
+  expected: "Observable result after completing 'Measure the copy's lag and rebuild cost before choosing it over a direct read'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a derived copy whose lag and rebuild cost are accepted may exist."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a derived copy whose lag and rebuild cost are accepted may exist'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A copy made to avoid a join or a call quietly becomes a second system whose divergence nobody budgeted for."
+pitfalls: "Mirroring without measuring that cost is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a mirrored copy costs lag, rebuild time and a second thing to keep correct."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: mirroring without measuring that cost does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-bounded-context"
+sources: "fowler-integration-database"
+sources: "fowler-reporting-database"
+sources: "wikipedia-end-to-end"

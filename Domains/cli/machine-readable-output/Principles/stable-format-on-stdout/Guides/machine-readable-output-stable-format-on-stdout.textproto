@@ -1,0 +1,33 @@
+id: "machine-readable-output-stable-format-on-stdout"
+principle_id: "stable-format-on-stdout"
+title: "Document the machine format as an interface and version it like one."
+when: "When working on machine readable output and the rule 'Stable Format on Stdout' applies. Machine-readable output goes to stdout in a stable, documented format."
+when_not: "The scope of 'Stable Format on Stdout' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Document the machine format as an interface and version it like one."
+  condition: "always"
+  expected: "Observable result after completing 'Document the machine format as an interface and version it like one'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a breaking format change is allowed only with a version bump (--json=v2 or a schema field)."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a breaking format change is allowed only with a version bump (--json=v2 or a schema field)'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Scripts parse what the tool emits today."
+pitfalls: "A format that drifts with decoration changes breaks callers silently."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that machine-readable output goes to stdout in a stable, documented format."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "clig"

@@ -1,0 +1,35 @@
+id: "lists-profile-first"
+principle_id: "profile-first"
+title: "Record a profile of the slow interaction and fix the hottest work it names."
+when: "When working on lists and the rule 'Profile First' applies. Slow lists are profiled with Time Profiler before they are optimised by guess."
+when_not: "The scope of 'Profile First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Record a profile of the slow interaction and fix the hottest work it names."
+  condition: "always"
+  expected: "Observable result after completing 'Record a profile of the slow interaction and fix the hottest work it names'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a known hot path may skip a first profile when a trace already records it."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a known hot path may skip a first profile when a trace already records it'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Time Profiler reports what the code was doing while it was running."
+pitfalls: "Guesswork optimises the code the reader imagines was slow."
+pitfalls: "Guessing without profiling is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that slow lists are profiled with Time Profiler before they are optimised by guess."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: guessing without profiling does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "apple-swiftui-list"
+sources: "hws-list-updates"

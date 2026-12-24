@@ -3,8 +3,29 @@ name: "Normalization"
 law: "Each fact is stored once. Redundancy is where anomalies breed."
 why: "Storing a fact twice invites update, insertion and deletion anomalies that never exist when it is stored once."
 how: "Normalize by default and denormalise only with a written reason."
-deliberate_break: "A deliberate, documented denormalisation for reads may duplicate facts. Accidental redundancy is the defect."
-standards: "pg-constraints"
-standards: "pg-domains"
-standards: "pg-exclude-constraints"
-practitioner_notes: "wikipedia-database-normalization"
+scope: "Situations in Schema Design that involve normalization."
+break_allowed: true
+deliberate_break {
+  condition: "A deliberate, documented denormalisation for reads may duplicate facts. Accidental redundancy is the defect."
+  justification: "In the stated situation the trade-off for 'Normalization' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "pg-constraints"
+  relevance: "Source supports principle 'Normalization' (normalization) of Schema Design: Each fact is stored once. Redundancy is where anomalies breed."
+}
+evidence {
+  source_id: "pg-domains"
+  relevance: "Source supports principle 'Normalization' (normalization) of Schema Design: Each fact is stored once. Redundancy is where anomalies breed."
+}
+evidence {
+  source_id: "pg-exclude-constraints"
+  relevance: "Source supports principle 'Normalization' (normalization) of Schema Design: Each fact is stored once. Redundancy is where anomalies breed."
+}
+evidence {
+  source_id: "wikipedia-database-normalization"
+  relevance: "Source supports principle 'Normalization' (normalization) of Schema Design: Each fact is stored once. Redundancy is where anomalies breed."
+}
+related_guides: "schema-design-admitted-value"
+related_guides: "schema-design-constraints-not-conventions"
+related_guides: "schema-design-foreign-key"

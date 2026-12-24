@@ -3,7 +3,25 @@ name: "Everywhere"
 law: "A key that works everywhere is worth stealing everywhere."
 why: "A shared long-lived credential gives a compromise of one process the reach of all of them."
 how: "Give each workload its own identity and scope the role to the resources it touches."
-deliberate_break: "A local throwaway credential may be broad. One key reused across accounts, regions and services is the defect."
-standards: "aws-access-analyzer"
-standards: "aws-iam-least-privilege"
-standards: "aws-iam-trust"
+scope: "Situations in Cloud Identity that involve everywhere."
+break_allowed: true
+deliberate_break {
+  condition: "A local throwaway credential may be broad. One key reused across accounts, regions and services is the defect."
+  justification: "In the stated situation the trade-off for 'Everywhere' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-access-analyzer"
+  relevance: "Source supports principle 'Everywhere' (everywhere) of Cloud Identity: A key that works everywhere is worth stealing everywhere."
+}
+evidence {
+  source_id: "aws-iam-least-privilege"
+  relevance: "Source supports principle 'Everywhere' (everywhere) of Cloud Identity: A key that works everywhere is worth stealing everywhere."
+}
+evidence {
+  source_id: "aws-iam-trust"
+  relevance: "Source supports principle 'Everywhere' (everywhere) of Cloud Identity: A key that works everywhere is worth stealing everywhere."
+}
+related_guides: "authorization-least-privilege"
+related_guides: "cloud-identity-permissions"
+related_guides: "cloud-identity-trust-and-least-privilege"

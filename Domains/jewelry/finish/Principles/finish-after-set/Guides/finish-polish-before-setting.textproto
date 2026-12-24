@@ -1,0 +1,39 @@
+id: "finish-polish-before-setting"
+principle_id: "finish-after-set"
+title: "Polish the metal before you set a fragile stone"
+when: "A pearl is pulled out by the buffing wheel."
+when_not: "The scope of 'Finish After Set' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Polish the metal first"
+  condition: "always"
+  expected: "Observable result after completing 'Polish the metal first'"
+}
+steps {
+  instruction: "Set the stone after"
+  condition: "always"
+  expected: "Observable result after completing 'Set the stone after'"
+}
+steps {
+  instruction: "Touch up only by hand"
+  condition: "always"
+  expected: "Observable result after completing 'Touch up only by hand'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Finish After Set code artifact 1"
+  language: "rust"
+  body: "pub fn order_ok(polished_first: bool) -> bool { polished_first }"
+}
+pitfalls: "The pearl leaves the setting"
+pitfalls: "The prong bends on the wheel"
+verify {
+  method: "observation"
+  pass_condition: "The metal is polished before the set"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The touch-up stays by hand"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-jewelry"

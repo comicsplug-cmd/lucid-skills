@@ -1,0 +1,36 @@
+id: "iconography-source-grid"
+principle_id: "source-grid"
+title: "Draw on the source grid and export SVG with currentColor."
+when: "When working on iconography and the rule 'Source Grid' applies. An icon scaled from a raster source loses its geometry."
+when_not: "The scope of 'Source Grid' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Draw on the source grid and export SVG with currentColor."
+  condition: "always"
+  expected: "Observable result after completing 'Draw on the source grid and export SVG with currentColor'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a purely decorative illustration may ignore the grid."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a purely decorative illustration may ignore the grid'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "The stroke blurs and the alignment breaks, so the icon stops matching its neighbours."
+pitfalls: "Icons stretched from raster or off-grid sources are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that an icon scaled from a raster source loses its geometry."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: icons stretched from raster or off-grid sources does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ibm-icons"
+sources: "morningstar-icons"
+sources: "nng-icon-usability"
+sources: "uswds-icons"

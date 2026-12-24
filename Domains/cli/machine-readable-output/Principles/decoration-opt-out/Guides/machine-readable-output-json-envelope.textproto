@@ -1,0 +1,67 @@
+id: "machine-readable-output-json-envelope"
+principle_id: "decoration-opt-out"
+title: "Print one JSON envelope for --json."
+when: "A CLI's output is consumed by scripts or agents. Structured output is needed alongside human text. A --json flag exists or is being added."
+when_not: "The scope of 'Decoration Opt-Out' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Default to plain line-based text. Add --json for structured output."
+  condition: "always"
+  expected: "Observable result after completing 'Default to plain line-based text. Add --json for structured output'"
+}
+steps {
+  instruction: "--json prints exactly one JSON object on stdout. Progress, warnings, logs stay on stderr."
+  condition: "always"
+  expected: "Observable result after completing '--json prints exactly one JSON object on stdout. Progress, warnings, logs stay on stderr'"
+}
+steps {
+  instruction: "Stable envelope: {\"ok\":true,\"command\":\". \",\"data\":{. }} or {\"ok\":false,\"error\":{\"code\":\". \",\"message\":\". \"}}. Errors also exit non-zero."
+  condition: "always"
+  expected: "Observable result after completing 'Stable envelope: {\"ok\":true,\"command\":\". \",\"data\":{. }} or {\"ok\":false,\"error\":{\"code\":\". \",\"message\":\". \"}}. Errors also exit non-zero'"
+}
+steps {
+  instruction: "Never mix JSON and prose on stdout. Keep it one line. Make pretty-printing opt-in (--pretty)."
+  condition: "always"
+  expected: "Observable result after completing 'Never mix JSON and prose on stdout. Keep it one line. Make pretty-printing opt-in (--pretty)'"
+}
+steps {
+  instruction: "Document the schema and version breaking changes (--json=v2 or a schema field)."
+  condition: "always"
+  expected: "Observable result after completing 'Document the schema and version breaking changes (--json=v2 or a schema field)'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Decoration Opt-Out code artifact 1"
+  language: "rust"
+  body: "use serde_json::{json, Value};\n\nfn main() {\n    let args: Vec<String> = std::env::args().skip(1).collect();\n    let json_mode = args.iter().any(|a| a == \"--json\");\n\n    let result: Result<Value, (&str, String)> = match args.first().map(String::as_str) {\n        Some(\"list\") => Ok(json!([\"alpha\", \"beta\"])),\n        Some(other) => Err((\"unknown_command\", format!(\"no such command: {other}\"))),\n        None => Err((\"usage\", \"usage: tool list [--json]\".into())),\n    };\n\n    match result {\n        Ok(data) => {\n            if json_mode {\n                // exactly one JSON object on stdout; nothing else\n                println!(\"{}\", json!({\"ok\": true, \"command\": \"list\", \"data\": data}));\n            } else {\n                for item in data.as_array().into_iter().flatten() {\n                    println!(\"{}\", item.as_str().unwrap_or(\"\"));\n                }\n            }\n        }\n        Err((code, message)) => {\n            if json_mode {\n                println!(\"{}\", json!({\"ok\": false, \"error\": {\"code\": code, \"message\": message}}));\n            } else {\n                eprintln!(\"error: {message}\");\n            }\n            std::process::exit(2);\n        }\n    }\n}"
+}
+pitfalls: "Human text mixed into --json stdout → jq fails."
+pitfalls: "A JSON error printed with exit 0 → scripts must parse to know it failed."
+pitfalls: "Pretty-printed multi-line JSON by default → harder to pipe line by line. Opt in."
+pitfalls: "Unstable field names or shape between versions → document and version the schema."
+pitfalls: "Logs on stdout in JSON mode → one stray line breaks the document."
+verify {
+  method: "observation"
+  pass_condition: "Bin list --json | jq -e. Ok returns true."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Bin nope --json | jq -e. Ok returns false and echo $. Is non-zero."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Bin list --json | jq -e. Data returns the array."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Bin list --json >out 2>err: out is exactly one line. Err has no JSON."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Bin list --json | grep -c $'\\e' returns 0."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "clig"

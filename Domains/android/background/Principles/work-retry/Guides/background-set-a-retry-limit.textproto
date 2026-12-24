@@ -1,0 +1,33 @@
+id: "background-set-a-retry-limit"
+principle_id: "work-retry"
+title: "Set a retry rule and a limit."
+when: "A background task retries with no end."
+when_not: "The scope of 'Work Retry' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Set the retry rule."
+  condition: "always"
+  expected: "Observable result after completing 'Set the retry rule'"
+}
+steps {
+  instruction: "Set the limit."
+  condition: "always"
+  expected: "Observable result after completing 'Set the limit'"
+}
+steps {
+  instruction: "Report the failure after the limit."
+  condition: "always"
+  expected: "Observable result after completing 'Report the failure after the limit'"
+}
+pitfalls: "The task retries forever."
+pitfalls: "A failure shows no message."
+verify {
+  method: "observation"
+  pass_condition: "Each task has a retry rule."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each task has a retry limit."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "android-manifest"

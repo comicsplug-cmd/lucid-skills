@@ -1,0 +1,36 @@
+id: "authentication-session"
+principle_id: "session"
+title: "Keep a revocable record, rotate on privilege change and set an absolute expiry."
+when: "When working on authentication and the rule 'Session' applies. A session without a server-side record cannot be ended."
+when_not: "The scope of 'Session' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Keep a revocable record, rotate on privilege change and set an absolute expiry."
+  condition: "always"
+  expected: "Observable result after completing 'Keep a revocable record, rotate on privilege change and set an absolute expiry'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a stateless public read needs no session."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a stateless public read needs no session'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A signed token stays valid until it expires no matter what the user did."
+pitfalls: "A session the server cannot invalidate is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a session without a server-side record cannot be ended."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a session the server cannot invalidate does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nist-800-63b"
+sources: "owasp-authentication"
+sources: "owasp-password-storage"
+sources: "owasp-session-management"

@@ -3,6 +3,21 @@ name: "Diverging Curves"
 law: "Overfitting shows as training and validation loss curves diverging."
 why: "Training loss alone improves right up to the point of failure. The divergence between the curves is the early warning training loss cannot give."
 how: "Plot training and validation loss every run. Treat divergence as the stop signal."
-deliberate_break: "Divergence is expected and acceptable during a brief fine-tune of a pretrained model. Shipping the diverged checkpoint is the defect."
-standards: "mlcc-overfitting-lesson"
-practitioner_notes: "wikipedia-no-free-lunch"
+scope: "Situations in Generalization And Overfitting that involve diverging curves."
+break_allowed: true
+deliberate_break {
+  condition: "Divergence is expected and acceptable during a brief fine-tune of a pretrained model. Shipping the diverged checkpoint is the defect."
+  justification: "In the stated situation the trade-off for 'Diverging Curves' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mlcc-overfitting-lesson"
+  relevance: "Source supports principle 'Diverging Curves' (diverging-curves) of Generalization And Overfitting: Overfitting shows as training and validation loss curves diverging."
+}
+evidence {
+  source_id: "wikipedia-no-free-lunch"
+  relevance: "Source supports principle 'Diverging Curves' (diverging-curves) of Generalization And Overfitting: Overfitting shows as training and validation loss curves diverging."
+}
+related_guides: "datasets-and-splits-split-before-fitting"
+related_guides: "datasets-and-splits-three-subsets"
+related_guides: "datasets-and-splits-unseen-test"

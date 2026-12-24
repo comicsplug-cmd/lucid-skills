@@ -1,0 +1,39 @@
+id: "mass-test-in-a-maquette"
+principle_id: "maquette-first"
+title: "Test the form in a small maquette"
+when: "The full size form looks wrong from the side."
+when_not: "The scope of 'Maquette First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Build a maquette"
+  condition: "always"
+  expected: "Observable result after completing 'Build a maquette'"
+}
+steps {
+  instruction: "Check each side"
+  condition: "always"
+  expected: "Observable result after completing 'Check each side'"
+}
+steps {
+  instruction: "Correct the mass"
+  condition: "always"
+  expected: "Observable result after completing 'Correct the mass'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Maquette First code artifact 1"
+  language: "rust"
+  body: "pub fn scale_ok(maquette: f32, final_size: f32) -> bool { maquette < final_size }"
+}
+pitfalls: "The full size form is too thin"
+pitfalls: "The balance fails at scale"
+verify {
+  method: "observation"
+  pass_condition: "A maquette exists before the build"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each side is checked"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-sculpture"

@@ -1,0 +1,33 @@
+id: "measurement-split-by-segment"
+principle_id: "segment-first"
+title: "Split the result by segment."
+when: "A result shows one overall number."
+when_not: "The scope of 'Segment First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the segments that can change the action."
+  condition: "always"
+  expected: "Observable result after completing 'List the segments that can change the action'"
+}
+steps {
+  instruction: "Compute the result in each segment."
+  condition: "always"
+  expected: "Observable result after completing 'Compute the result in each segment'"
+}
+steps {
+  instruction: "Compare the segments before the conclusion."
+  condition: "always"
+  expected: "Observable result after completing 'Compare the segments before the conclusion'"
+}
+pitfalls: "One average hides two opposite results."
+pitfalls: "The segment has no link to the action."
+verify {
+  method: "observation"
+  pass_condition: "Each conclusion names the segment."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The total and the segment results agree."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "web-analytics-segment"

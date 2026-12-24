@@ -1,0 +1,35 @@
+id: "delivery-transform-in-the-browser"
+principle_id: "transform-in-the-browser"
+title: "Push chunk-to-frame transforms to the client where the frames are consumed."
+when: "When working on delivery and the rule 'Transform in the Browser' applies. Browser pipelines transform encoded chunks into frames entirely in the page."
+when_not: "The scope of 'Transform in the Browser' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Push chunk-to-frame transforms to the client where the frames are consumed."
+  condition: "always"
+  expected: "Observable result after completing 'Push chunk-to-frame transforms to the client where the frames are consumed'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: server-side transforms remain right when the client is too weak, the result must be watermarked centrally, or the source must stay hidden."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: server-side transforms remain right when the client is too weak, the result must be watermarked centrally, or the source must stay hidden'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "VideoDecoder and VideoEncoder transform chunks to frames and back inside the browser."
+pitfalls: "Delivery no longer implies a server round trip."
+pitfalls: "Moving them to the client anyway is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that browser pipelines transform encoded chunks into frames entirely in the page."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: moving them to the client anyway does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ffmpeg-documentation"
+sources: "mdn-webcodecs"

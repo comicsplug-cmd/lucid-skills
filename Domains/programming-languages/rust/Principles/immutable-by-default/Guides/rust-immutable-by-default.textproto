@@ -1,0 +1,41 @@
+id: "rust-immutable-by-default"
+principle_id: "immutable-by-default"
+title: "Grant mut where mutation earns its place."
+when: "When working on rust and the rule 'Immutable by Default' applies. Variables are immutable by default. Mutation is granted deliberately."
+when_not: "The scope of 'Immutable by Default' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Grant mut where mutation earns its place."
+  condition: "always"
+  expected: "Observable result after completing 'Grant mut where mutation earns its place'"
+}
+steps {
+  instruction: "Leave every other binding immutable."
+  condition: "always"
+  expected: "Observable result after completing 'Leave every other binding immutable'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: mutate in place only when the mutation is the point."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: mutate in place only when the mutation is the point'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Default immutability is a nudge toward the safety and easy concurrency Rust offers."
+pitfalls: "Every mut is a decision a reader can audit."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that variables are immutable by default. Mutation is granted deliberately."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "rust-borrowing"
+sources: "rust-drop"
+sources: "rust-ownership"
+sources: "rust-variables"

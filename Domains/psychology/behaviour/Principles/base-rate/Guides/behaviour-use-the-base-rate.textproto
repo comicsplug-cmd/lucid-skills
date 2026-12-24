@@ -1,0 +1,39 @@
+id: "behaviour-use-the-base-rate"
+principle_id: "base-rate"
+title: "Combine the base rate with the test result"
+when: "A positive test for a rare condition is called certain."
+when_not: "The scope of 'Base Rate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "State the base rate"
+  condition: "always"
+  expected: "Observable result after completing 'State the base rate'"
+}
+steps {
+  instruction: "State the test accuracy"
+  condition: "always"
+  expected: "Observable result after completing 'State the test accuracy'"
+}
+steps {
+  instruction: "Compute the posterior"
+  condition: "always"
+  expected: "Observable result after completing 'Compute the posterior'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Base Rate code artifact 1"
+  language: "rust"
+  body: "pub fn posterior(prior: f32, sensitivity: f32) -> f32 { prior * sensitivity }"
+}
+pitfalls: "The rare condition looks common"
+pitfalls: "The test result is taken as proof"
+verify {
+  method: "observation"
+  pass_condition: "The base rate is stated"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The posterior follows the base rate"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-psychology"

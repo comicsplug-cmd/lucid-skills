@@ -3,7 +3,25 @@ name: "Failure Boundary"
 law: "A boundary contains a failure. It cannot repair the content."
 why: "An error boundary swaps a crashed region for a fallback. A successful response with a malformed shape renders a broken region that no boundary recognises as failed."
 how: "Treat validation as the fallback for data failures."
-deliberate_break: "A boundary may log and report as well as contain. Expecting it to repair malformed data or a broken payload is the defect."
-standards: "mdn-abortsignal-timeout"
-standards: "react-error-boundary"
-standards: "rfc9110"
+scope: "Situations in Client Resilience that involve failure boundary."
+break_allowed: true
+deliberate_break {
+  condition: "A boundary may log and report as well as contain. Expecting it to repair malformed data or a broken payload is the defect."
+  justification: "In the stated situation the trade-off for 'Failure Boundary' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-abortsignal-timeout"
+  relevance: "Source supports principle 'Failure Boundary' (failure-boundary) of Client Resilience: A boundary contains a failure. It cannot repair the content."
+}
+evidence {
+  source_id: "react-error-boundary"
+  relevance: "Source supports principle 'Failure Boundary' (failure-boundary) of Client Resilience: A boundary contains a failure. It cannot repair the content."
+}
+evidence {
+  source_id: "rfc9110"
+  relevance: "Source supports principle 'Failure Boundary' (failure-boundary) of Client Resilience: A boundary contains a failure. It cannot repair the content."
+}
+related_guides: "client-resilience-deadline"
+related_guides: "client-resilience-failing-region"
+related_guides: "client-resilience-idempotent-retry"

@@ -1,0 +1,41 @@
+id: "licensing-copyleft-boundary"
+principle_id: "copyleft-boundary"
+title: "Choose copyleft when derivatives must stay free."
+when: "When working on licensing and the rule 'Copyleft Boundary' applies. A copyleft license guarantees the freedom to share and change survives in every version of the work."
+when_not: "The scope of 'Copyleft Boundary' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Choose copyleft when derivatives must stay free."
+  condition: "always"
+  expected: "Observable result after completing 'Choose copyleft when derivatives must stay free'"
+}
+steps {
+  instruction: "Choose permissive when adoption matters more than enclosure."
+  condition: "always"
+  expected: "Observable result after completing 'Choose permissive when adoption matters more than enclosure'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a company may choose permissive for a library it wants embedded everywhere and copyleft for the product built on it."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a company may choose permissive for a library it wants embedded everywhere and copyleft for the product built on it'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Permissive and copyleft licenses draw the enclosure line in different places."
+pitfalls: "The choice decides whether derivatives can close the work off."
+pitfalls: "Confusing the two boundaries is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a copyleft license guarantees the freedom to share and change survives in every version of the work."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: confusing the two boundaries does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "gnu-gpl3"
+sources: "mit-license"
+sources: "starting-a-project"

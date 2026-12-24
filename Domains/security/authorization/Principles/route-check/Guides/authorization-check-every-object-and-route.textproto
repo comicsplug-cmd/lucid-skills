@@ -1,0 +1,68 @@
+id: "authorization-check-every-object-and-route"
+principle_id: "route-check"
+title: "Deny by default and check every object and route."
+when: "An endpoint serves another tenant's object. A new method is added to a route. A button is hidden for unauthorized users."
+when_not: "The scope of 'Route Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Deny by default and grant only what each subject needs."
+  condition: "always"
+  expected: "Observable result after completing 'Deny by default and grant only what each subject needs'"
+}
+steps {
+  instruction: "Check the subject's right to the specific object on every read and write."
+  condition: "always"
+  expected: "Observable result after completing 'Check the subject's right to the specific object on every read and write'"
+}
+steps {
+  instruction: "Apply the policy to every method and route variant."
+  condition: "always"
+  expected: "Observable result after completing 'Apply the policy to every method and route variant'"
+}
+steps {
+  instruction: "Treat any undefined rule as a denial, not a grant."
+  condition: "always"
+  expected: "Observable result after completing 'Treat any undefined rule as a denial, not a grant'"
+}
+steps {
+  instruction: "Enforce everything on the server. Client-side checks are usability only."
+  condition: "always"
+  expected: "Observable result after completing 'Enforce everything on the server. Client-side checks are usability only'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Route Check code artifact 1"
+  language: "python"
+  body: "POLICY = {'ann': {'role': 'reader', 'tenant': 'a'}, 'bob': {'role': 'admin', 'tenant': 'b'}}\nREPORTS = {7: {'tenant': 'a'}, 8: {'tenant': 'b'}}\n\ndef authorize(user, method, report_id):\n    subject = POLICY.get(user)\n    if subject is None:\n        return 403, 'no rule means no grant'\n    report = REPORTS.get(report_id)\n    if report is None:\n        return 404, 'not found'\n    if method not in ('GET', 'PUT', 'DELETE'):     # every verb is decided, not just GET\n        return 405, 'method not allowed'\n    if subject['role'] != 'admin' and report['tenant'] != subject['tenant']:\n        return 404, 'not found'                    # per-object check, without existence disclosure\n    return 200, 'allowed'\n\nprint(authorize('ann', 'GET', 7))\nprint(authorize('ann', 'GET', 8))      # same route, another tenant's object\nprint(authorize('ann', 'DELETE', 7))   # the write path is decided too\nprint(authorize('mallory', 'GET', 7))"
+}
+pitfalls: "Route allowed, object unchecked → another tenant's record is served."
+pitfalls: "GET guarded, POST forgotten → the write path is open while the read is protected."
+pitfalls: "Undefined rule read as let → absence becomes a grant by accident."
+pitfalls: "Hidden button as enforcement → anyone can call the endpoint directly."
+verify {
+  method: "observation"
+  pass_condition: "Default is deny, with each grant explicit and minimal."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every object access is checked against the subject."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every method and variant is covered by the policy."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Undefined rules resolve to denial."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "No authorization decision is made in the browser."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "owasp-authorization"
+sources: "owasp-idor"
+sources: "wikipedia-least-privilege"

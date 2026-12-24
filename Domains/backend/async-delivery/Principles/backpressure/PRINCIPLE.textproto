@@ -3,8 +3,29 @@ name: "Backpressure"
 law: "Producers are paced by consumers: flow control prevents a fast sender overwhelming a slow receiver."
 why: "An unbounded buffer converts a producer-consumer rate mismatch into memory pressure and then collapse."
 how: "Bound every queue edge, propagate consumer demand and decide the shed policy before the flood."
-deliberate_break: "A bounded, monitored buffer may smooth short bursts. An unbounded queue between a fast producer and a slow consumer is the defect."
-standards: "aws-sqs-delivery"
-standards: "aws-sqs-dlq"
-practitioner_notes: "outbox-pattern"
-practitioner_notes: "wikipedia-flow-control"
+scope: "Situations in Async Delivery that involve backpressure."
+break_allowed: true
+deliberate_break {
+  condition: "A bounded, monitored buffer may smooth short bursts. An unbounded queue between a fast producer and a slow consumer is the defect."
+  justification: "In the stated situation the trade-off for 'Backpressure' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-sqs-delivery"
+  relevance: "Source supports principle 'Backpressure' (backpressure) of Async Delivery: Producers are paced by consumers: flow control prevents a fast sender overwhelming a slow receiver."
+}
+evidence {
+  source_id: "aws-sqs-dlq"
+  relevance: "Source supports principle 'Backpressure' (backpressure) of Async Delivery: Producers are paced by consumers: flow control prevents a fast sender overwhelming a slow receiver."
+}
+evidence {
+  source_id: "outbox-pattern"
+  relevance: "Source supports principle 'Backpressure' (backpressure) of Async Delivery: Producers are paced by consumers: flow control prevents a fast sender overwhelming a slow receiver."
+}
+evidence {
+  source_id: "wikipedia-flow-control"
+  relevance: "Source supports principle 'Backpressure' (backpressure) of Async Delivery: Producers are paced by consumers: flow control prevents a fast sender overwhelming a slow receiver."
+}
+related_guides: "async-delivery-dead-letter"
+related_guides: "async-delivery-delivery-semantics"
+related_guides: "async-delivery-dual-write"

@@ -1,0 +1,56 @@
+id: "performance-testing-model-traffic-and-set-thresholds"
+principle_id: "threshold"
+title: "Model production traffic and set pass/fail thresholds."
+when: "A new feature is released. Performance regressions are suspected. A service is approaching capacity."
+when_not: "The scope of 'Threshold' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Build the load model from production traffic, not synthetic patterns."
+  condition: "always"
+  expected: "Observable result after completing 'Build the load model from production traffic, not synthetic patterns'"
+}
+steps {
+  instruction: "Set thresholds as pass/fail conditions in the test script."
+  condition: "always"
+  expected: "Observable result after completing 'Set thresholds as pass/fail conditions in the test script'"
+}
+steps {
+  instruction: "Name the bottleneck behind every threshold breach."
+  condition: "always"
+  expected: "Observable result after completing 'Name the bottleneck behind every threshold breach'"
+}
+steps {
+  instruction: "Distinguish test traffic volume from system capacity."
+  condition: "always"
+  expected: "Observable result after completing 'Distinguish test traffic volume from system capacity'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Threshold code artifact 1"
+  language: "python"
+  body: "import json\n\nTRAFFIC_MODEL = {\n    'requests_per_second': 50,\n    'request_mix': {'browse': 0.7, 'checkout': 0.2, 'search': 0.1},\n    'data_volume_gb': 5,\n}\n\nTHRESHOLDS = {\n    'p95_response_ms': 400,\n    'error_rate_percent': 1.0,\n}\n\ndef evaluate(result):\n    passed = (\n        result['p95_ms'] <= THRESHOLDS['p95_response_ms']\n        and result['error_rate'] <= THRESHOLDS['error_rate_percent']\n    )\n    return passed, {\n        'traffic_model': TRAFFIC_MODEL,\n        'bottleneck': 'database connection pool' if not passed else None,\n    }\n\nresult = {'p95_ms': 520, 'error_rate': 0.5}\npassed, info = evaluate(result)\nprint(f'passed: {passed}, bottleneck: {info[\"bottleneck\"]}')"
+}
+pitfalls: "Synthetic traffic → finds the wrong bottleneck."
+pitfalls: "No pass condition → results are a conversation, not a decision."
+pitfalls: "Throughput mistaken for capacity → test traffic is read as system limit."
+pitfalls: "No bottleneck named → the breach cannot be acted on."
+verify {
+  method: "observation"
+  pass_condition: "The load model matches production traffic patterns."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every run has pass/fail thresholds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every threshold breach names a bottleneck."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Test traffic and system capacity are reported separately."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "k6"

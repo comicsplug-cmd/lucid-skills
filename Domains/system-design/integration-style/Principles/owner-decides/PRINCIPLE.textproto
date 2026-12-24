@@ -3,8 +3,29 @@ name: "Owner Decides"
 law: "The owner of the data decides its model. Consumers negotiate the contract, not the internals."
 why: "A consumer that dictates the owner's schema turns its convenience into the owner's constraint, and the next consumer gets a veto too."
 how: "Let the owner shape the model and agree the exposed contract together."
-deliberate_break: "A consumer-driven contract may shape the API. The consumer dictating the owner's model is the defect."
-practitioner_notes: "fowler-bounded-context"
-practitioner_notes: "fowler-consumer-driven-contracts"
-practitioner_notes: "fowler-event-driven"
-practitioner_notes: "fowler-microservices"
+scope: "Situations in Integration Style that involve owner decides."
+break_allowed: true
+deliberate_break {
+  condition: "A consumer-driven contract may shape the API. The consumer dictating the owner's model is the defect."
+  justification: "In the stated situation the trade-off for 'Owner Decides' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "fowler-bounded-context"
+  relevance: "Source supports principle 'Owner Decides' (owner-decides) of Integration Style: The owner of the data decides its model. Consumers negotiate the contract, not the internals."
+}
+evidence {
+  source_id: "fowler-consumer-driven-contracts"
+  relevance: "Source supports principle 'Owner Decides' (owner-decides) of Integration Style: The owner of the data decides its model. Consumers negotiate the contract, not the internals."
+}
+evidence {
+  source_id: "fowler-event-driven"
+  relevance: "Source supports principle 'Owner Decides' (owner-decides) of Integration Style: The owner of the data decides its model. Consumers negotiate the contract, not the internals."
+}
+evidence {
+  source_id: "fowler-microservices"
+  relevance: "Source supports principle 'Owner Decides' (owner-decides) of Integration Style: The owner of the data decides its model. Consumers negotiate the contract, not the internals."
+}
+related_guides: "boundaries-enforcement"
+related_guides: "boundaries-mirroring-cost"
+related_guides: "boundaries-own-every-flow-end-to-end"

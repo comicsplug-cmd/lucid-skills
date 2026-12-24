@@ -1,0 +1,33 @@
+id: "automation-force-flags-for-danger"
+principle_id: "force-flags-for-danger"
+title: "Accept -f or --force as the non-interactive confirmation for dangerous actions."
+when: "When working on automation and the rule 'Force Flags for Danger' applies. Dangerous actions confirm by flag when non-interactive, by prompt when interactive."
+when_not: "The scope of 'Force Flags for Danger' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Accept -f or --force as the non-interactive confirmation for dangerous actions."
+  condition: "always"
+  expected: "Observable result after completing 'Accept -f or --force as the non-interactive confirmation for dangerous actions'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a truly irreversible action may refuse --force and require an explicit typed confirmation (--confirm <name>)."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a truly irreversible action may refuse --force and require an explicit typed confirmation (--confirm <name>)'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Confirmation that only a terminal can give makes dangerous operations unautomatable."
+pitfalls: "Confirmation by flag makes them deliberate in both worlds."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that dangerous actions confirm by flag when non-interactive, by prompt when interactive."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "clig"

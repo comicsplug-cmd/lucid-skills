@@ -3,6 +3,21 @@ name: "Mixed Strategy"
 law: "A route with two strategies has both sets of failures."
 why: "Statically generated HTML that also fetches per-user data on mount inherits stale-cache bugs and hydration mismatches at once."
 how: "Keep one explicit strategy per route."
-deliberate_break: "A documented islands architecture may mix strategies per island instead of per route. An accidental mix on one route is the defect."
-standards: "mdn-cachecontrol"
-standards: "webdev-rendering"
+scope: "Situations in Rendering Strategy that involve mixed strategy."
+break_allowed: true
+deliberate_break {
+  condition: "A documented islands architecture may mix strategies per island instead of per route. An accidental mix on one route is the defect."
+  justification: "In the stated situation the trade-off for 'Mixed Strategy' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-cachecontrol"
+  relevance: "Source supports principle 'Mixed Strategy' (mixed-strategy) of Rendering Strategy: A route with two strategies has both sets of failures."
+}
+evidence {
+  source_id: "webdev-rendering"
+  relevance: "Source supports principle 'Mixed Strategy' (mixed-strategy) of Rendering Strategy: A route with two strategies has both sets of failures."
+}
+related_guides: "rendering-strategy-double-paint"
+related_guides: "rendering-strategy-personalised-page"
+related_guides: "rendering-strategy-strategy-choice"

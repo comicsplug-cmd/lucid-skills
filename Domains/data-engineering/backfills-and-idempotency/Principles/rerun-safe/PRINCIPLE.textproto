@@ -3,5 +3,17 @@ name: "Rerun Safe"
 law: "Running a load twice produces the same warehouse as running it once."
 why: "A load that appends on every run turns each retry into duplicate rows, and the retry is exactly what happens after a failure."
 how: "Key every load so a rerun merges or replaces its rows. Never append blindly."
-deliberate_break: "A one-shot exploratory load into a scratch table may append when the table is dropped first. Appending to a production table on retry is the defect."
-practitioner_notes: "dbt-incremental"
+scope: "Situations in Backfills And Idempotency that involve rerun safe."
+break_allowed: true
+deliberate_break {
+  condition: "A one-shot exploratory load into a scratch table may append when the table is dropped first. Appending to a production table on retry is the defect."
+  justification: "In the stated situation the trade-off for 'Rerun Safe' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "dbt-incremental"
+  relevance: "Source supports principle 'Rerun Safe' (rerun-safe) of Backfills And Idempotency: Running a load twice produces the same warehouse as running it once."
+}
+related_guides: "backfills-and-idempotency-bounded-backfill"
+related_guides: "backfills-and-idempotency-processed-window"
+related_guides: "batch-and-streaming-incremental-by-default"

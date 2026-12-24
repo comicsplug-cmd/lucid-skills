@@ -1,0 +1,36 @@
+id: "concurrency-control-little-s-law"
+principle_id: "little-s-law"
+title: "Size concurrency limits from measured throughput times latency."
+when: "When working on concurrency control and the rule 'Little's Law' applies. In-flight work equals arrival rate multiplied by time in system."
+when_not: "The scope of 'Little's Law' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Size concurrency limits from measured throughput times latency."
+  condition: "always"
+  expected: "Observable result after completing 'Size concurrency limits from measured throughput times latency'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a hard platform cap may set a lower bound than the formula."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a hard platform cap may set a lower bound than the formula'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "L = rate x time-in-system holds regardless of arrival or service distributions, so concurrency is a measured product, not a dial."
+pitfalls: "Sizing concurrency by guesswork instead of measured rate and latency is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that in-flight work equals arrival rate multiplied by time in system."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: sizing concurrency by guesswork instead of measured rate and latency does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "kleppmann-locking"
+sources: "mdn-409"
+sources: "mdn-if-match"
+sources: "wikipedia-littles-law"

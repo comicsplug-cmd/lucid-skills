@@ -1,0 +1,49 @@
+id: "components-target-size"
+principle_id: "target-size"
+title: "Give every target at least 24×24 CSS pixels."
+when: "When working on components and the rule 'Target Size' applies. Pointer targets are sized for human movement, not for the layout's convenience."
+when_not: "The scope of 'Target Size' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Give every target at least 24×24 CSS pixels."
+  condition: "always"
+  expected: "Observable result after completing 'Give every target at least 24×24 CSS pixels'"
+}
+steps {
+  instruction: "44px where platform guidance applies."
+  condition: "always"
+  expected: "Observable result after completing '44px where platform guidance applies'"
+}
+steps {
+  instruction: "Or the required spacing."
+  condition: "always"
+  expected: "Observable result after completing 'Or the required spacing'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: inline sentence links may stay small."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: inline sentence links may stay small'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Fitts's law makes small, far targets slow and error-prone."
+pitfalls: "WCAG 2."
+pitfalls: "2 sets the floor at 24 by 24 CSS pixels with a spacing exception."
+pitfalls: "Shrinking primary controls to fit the layout is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that pointer targets are sized for human movement, not for the layout's convenience."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: shrinking primary controls to fit the layout does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-real-content"
+sources: "nng-states"
+sources: "wcag-focus-visible"
+sources: "wcag-target-size-minimum"
+sources: "wikipedia-fitts-law"

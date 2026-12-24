@@ -1,0 +1,35 @@
+id: "migrations-batch"
+principle_id: "batch"
+title: "Backfill in batches with commits between them."
+when: "When working on migrations and the rule 'Batch' applies. A batch is a unit of reversibility."
+when_not: "The scope of 'Batch' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Backfill in batches with commits between them."
+  condition: "always"
+  expected: "Observable result after completing 'Backfill in batches with commits between them'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a small table may be migrated in one statement."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a small table may be migrated in one statement'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "One UPDATE over ten million rows cannot be stopped, rolled back cheaply, or resumed after a failure."
+pitfalls: "A giant irreversible batch is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a batch is a unit of reversibility."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a giant irreversible batch does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-alter-table"
+sources: "pg-vacuum"
+sources: "prisma-expand-contract"

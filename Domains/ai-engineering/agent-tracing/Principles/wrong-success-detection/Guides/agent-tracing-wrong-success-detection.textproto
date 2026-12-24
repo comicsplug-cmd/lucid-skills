@@ -1,0 +1,36 @@
+id: "agent-tracing-wrong-success-detection"
+principle_id: "wrong-success-detection"
+title: "Attach correctness or user-feedback labels to traces and alert on confident."
+when: "When working on agent tracing and the rule 'Wrong-Success Detection' applies. Traces record task outcome so confident but wrong answers can be found."
+when_not: "The scope of 'Wrong-Success Detection' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Attach correctness or user-feedback labels to traces and alert on confident failures."
+  condition: "always"
+  expected: "Observable result after completing 'Attach correctness or user-feedback labels to traces and alert on confident failures'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a confident answer may be logged as success."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a confident answer may be logged as success'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A fluent response can be logged as success while the task failed."
+pitfalls: "Explicit outcome fields make wrong-success visible."
+pitfalls: "Not recording task outcome is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that traces record task outcome so confident but wrong answers can be found."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: not recording task outcome does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "langfuse-docs"
+sources: "otel-genai-semconv"
+sources: "otel-semantic-conventions"

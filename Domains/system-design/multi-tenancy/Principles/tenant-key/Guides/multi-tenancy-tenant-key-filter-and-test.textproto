@@ -1,0 +1,64 @@
+id: "multi-tenancy-tenant-key-filter-and-test"
+principle_id: "tenant-key"
+title: "Carry the tenant key, filter and test every path."
+when: "A cache key or query is written. One tenant's batch job slows everyone. An isolation level is chosen."
+when_not: "The scope of 'Tenant Key' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put the tenant in every cache key and every query filter."
+  condition: "always"
+  expected: "Observable result after completing 'Put the tenant in every cache key and every query filter'"
+}
+steps {
+  instruction: "Limit each tenant so one batch job cannot starve the rest."
+  condition: "always"
+  expected: "Observable result after completing 'Limit each tenant so one batch job cannot starve the rest'"
+}
+steps {
+  instruction: "Choose isolation by measured operational cost and requirement."
+  condition: "always"
+  expected: "Observable result after completing 'Choose isolation by measured operational cost and requirement'"
+}
+steps {
+  instruction: "Test with more than one tenant to catch the missing filter."
+  condition: "always"
+  expected: "Observable result after completing 'Test with more than one tenant to catch the missing filter'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Tenant Key code artifact 1"
+  language: "python"
+  body: "CACHE = {}\nROWS = [{'tenant': 'a', 'report': 'r1'}, {'tenant': 'b', 'report': 'r2'}]\nQUOTA = {'a': {'batch_rows': 5}, 'b': {'batch_rows': 5}}\n\nCROSS_TENANT = []\nfor row in ROWS:\n    key = (row['tenant'], 'reports')                 # tenant is part of the key\n    CACHE.setdefault(key, []).append(row['report'])\n\nprint(CACHE[('a', 'reports')], CACHE[('b', 'reports')])\n\n# No tenant in the filter: the leak this test exists to catch.\nfor row in ROWS:\n    if row['tenant'] not in ('a',):\n        CROSS_TENANT.append(row)\nprint('without a tenant filter, cross-tenant rows appear:', bool(CROSS_TENANT))\nprint('per-tenant quota:', QUOTA['a']['batch_rows'], 'rows of batch work')"
+}
+pitfalls: "Cache key without tenant → one customer is served another's record."
+pitfalls: "Forgotten WHERE clause → a leak waiting for a support ticket."
+pitfalls: "One tenant's batch job unlimited → every other customer starves."
+pitfalls: "Isolation chosen without measuring cost → operational cost with no requirement."
+pitfalls: "Single-tenant test suite → the missing filter ships unnoticed."
+verify {
+  method: "observation"
+  pass_condition: "Every cache key includes the tenant."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every query filters by tenant, with tests proving it."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Per-tenant limits bound noisy neighbours."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Isolation is chosen against measured cost."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Tests run with more than one tenant."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "azure-multitenant-overview"
+sources: "azure-noisy-neighbor"
+sources: "azure-tenancy-models"

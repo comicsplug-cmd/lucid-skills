@@ -1,0 +1,41 @@
+id: "agent-tracing-trace-storage"
+principle_id: "trace-storage"
+title: "Persist trace payloads, token usage, cost, and stage timings."
+when: "When working on agent tracing and the rule 'Trace Storage' applies. Traces retain inputs, outputs, cost, and latency for later diagnosis."
+when_not: "The scope of 'Trace Storage' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Persist trace payloads, token usage, cost, and stage timings."
+  condition: "always"
+  expected: "Observable result after completing 'Persist trace payloads, token usage, cost, and stage timings'"
+}
+steps {
+  instruction: "Query them by session and version."
+  condition: "always"
+  expected: "Observable result after completing 'Query them by session and version'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: traces may be dropped after debugging."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: traces may be dropped after debugging'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Traces cover LLM, retrieval, embedding, and API calls."
+pitfalls: "Without stored cost and latency, regressions cannot be attributed."
+pitfalls: "Not retaining inputs, outputs, cost and latency is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that traces retain inputs, outputs, cost, and latency for later diagnosis."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: not retaining inputs, outputs, cost and latency does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "langfuse-docs"
+sources: "otel-genai-semconv"
+sources: "otel-semantic-conventions"

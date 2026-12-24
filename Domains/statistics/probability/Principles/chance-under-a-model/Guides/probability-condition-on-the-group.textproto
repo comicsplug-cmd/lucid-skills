@@ -1,0 +1,62 @@
+id: "probability-condition-on-the-group"
+principle_id: "chance-under-a-model"
+title: "Condition probabilities on the group the decision faces."
+when: "A base rate or risk figure is quoted for a subgroup. A positive test result is being interpreted. Someone invokes a streak or a 'due' outcome."
+when_not: "The scope of 'Chance Under a Model' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "State the chance model. Null hypothesis, sampling scheme, independence. Before any probability."
+  condition: "always"
+  expected: "Observable result after completing 'State the chance model. Null hypothesis, sampling scheme, independence. Before any probability'"
+}
+steps {
+  instruction: "Condition on the group the decision faces: a whole-population rate misleads every subgroup."
+  condition: "always"
+  expected: "Observable result after completing 'Condition on the group the decision faces: a whole-population rate misleads every subgroup'"
+}
+steps {
+  instruction: "For a positive test, compute P(condition | positive) from sensitivity, specificity and base rate."
+  condition: "always"
+  expected: "Observable result after completing 'For a positive test, compute P(condition | positive) from sensitivity, specificity and base rate'"
+}
+steps {
+  instruction: "Treat independent trials as fresh. A streak changes nothing about the next draw."
+  condition: "always"
+  expected: "Observable result after completing 'Treat independent trials as fresh. A streak changes nothing about the next draw'"
+}
+steps {
+  instruction: "Check the independence assumption first. Sampling without replacement is not memoryless."
+  condition: "always"
+  expected: "Observable result after completing 'Check the independence assumption first. Sampling without replacement is not memoryless'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Chance Under a Model code artifact 1"
+  language: "python"
+  body: "def posterior(prior: float, sensitivity: float, specificity: float) -> float:\n    \"\"\"P(condition | positive test) from the base rate and test accuracy.\"\"\"\n    p_pos_given_cond = sensitivity\n    p_pos_given_well = 1 - specificity\n    p_pos = prior * p_pos_given_cond + (1 - prior) * p_pos_given_well\n    return prior * p_pos_given_cond / p_pos\n\nprint(round(posterior(prior=0.01, sensitivity=0.99, specificity=0.95), 3))  # 0.167, not 0.99"
+}
+pitfalls: "Reading P(positive | condition) as P(condition | positive) → the base rate decides the difference."
+pitfalls: "Quoting a population rate for a subgroup → condition on the group the decision faces."
+pitfalls: "Believing a streak makes an outcome due → independent trials have no memory."
+pitfalls: "Using a probability without naming its model → the assumptions stay hidden."
+verify {
+  method: "observation"
+  pass_condition: "The chance model is stated before the first probability in the write-up."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Subgroup claims use rates conditioned on that subgroup."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A test interpretation shows the base rate, sensitivity and specificity."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Independence or dependence of trials is stated and justified."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ose-probability"
+sources: "sdw-p-value"

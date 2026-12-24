@@ -1,0 +1,34 @@
+id: "adr-supersession"
+principle_id: "supersession"
+title: "Supersede with a new entry and change only the old record's status."
+when: "When working on adr and the rule 'Supersession' applies. Reversal is a new decision, not an edit."
+when_not: "The scope of 'Supersession' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Supersede with a new entry and change only the old record's status."
+  condition: "always"
+  expected: "Observable result after completing 'Supersede with a new entry and change only the old record's status'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a typo or clarification that changes nothing may be edited."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a typo or clarification that changes nothing may be edited'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Rewriting the old record destroys the evidence of what the team once believed and why."
+pitfalls: "Reversing a decision by editing the old record is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that reversal is a new decision, not an edit."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: reversing a decision by editing the old record does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "adr-home"
+sources: "nygard-adrs"

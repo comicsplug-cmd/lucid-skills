@@ -1,0 +1,39 @@
+id: "interpretation-name-a-second-reading"
+principle_id: "other-reading"
+title: "Name a second reading and reject it with a reason"
+when: "The review offers one meaning as the only one."
+when_not: "The scope of 'Other Reading' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "State a second reading"
+  condition: "always"
+  expected: "Observable result after completing 'State a second reading'"
+}
+steps {
+  instruction: "State why you reject it"
+  condition: "always"
+  expected: "Observable result after completing 'State why you reject it'"
+}
+steps {
+  instruction: "Keep the better reading"
+  condition: "always"
+  expected: "Observable result after completing 'Keep the better reading'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Other Reading code artifact 1"
+  language: "rust"
+  body: "pub fn has_rival(rival: &str) -> bool { !rival.is_empty() }"
+}
+pitfalls: "The reading looks final with no rival"
+pitfalls: "The critic hides the doubt"
+verify {
+  method: "observation"
+  pass_condition: "A second reading is named"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The rejection has a reason"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-criticism"

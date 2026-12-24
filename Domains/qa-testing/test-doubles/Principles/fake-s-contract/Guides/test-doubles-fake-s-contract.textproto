@@ -1,0 +1,33 @@
+id: "test-doubles-fake-s-contract"
+principle_id: "fake-s-contract"
+title: "Review doubles whenever the real component's contract changes."
+when: "When working on test doubles and the rule 'Fake's Contract' applies. A test double's contract stays in sync with the real implementation."
+when_not: "The scope of 'Fake's Contract' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Review doubles whenever the real component's contract changes."
+  condition: "always"
+  expected: "Observable result after completing 'Review doubles whenever the real component's contract changes'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a double may drift from the real implementation."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a double may drift from the real implementation'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A stub that diverges from the real component passes tests while production fails."
+pitfalls: "Not keeping the double's contract in sync is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a test double's contract stays in sync with the real implementation."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: not keeping the double's contract in sync does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "martin-fowler-mocks"

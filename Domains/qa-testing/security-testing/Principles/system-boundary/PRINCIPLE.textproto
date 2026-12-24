@@ -3,6 +3,20 @@ name: "System Boundary"
 law: "Security tests cross the system boundary, not just the endpoint."
 why: "An endpoint check can pass while the object-level authorization is broken."
 how: "Test authorization per role and per object, not only per endpoint."
-deliberate_break: "An external system may be trusted implicitly. Not testing the system boundary is the defect."
-standards: "owasp-authz"
-practitioner_notes: "owasp-input-validation"
+scope: "Situations in Security Testing that involve system boundary."
+break_allowed: true
+deliberate_break {
+  condition: "An external system may be trusted implicitly. Not testing the system boundary is the defect."
+  justification: "In the stated situation the trade-off for 'System Boundary' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "owasp-authz"
+  relevance: "Source supports principle 'System Boundary' (system-boundary) of Security Testing: Security tests cross the system boundary, not just the endpoint."
+}
+evidence {
+  source_id: "owasp-input-validation"
+  relevance: "Source supports principle 'System Boundary' (system-boundary) of Security Testing: Security tests cross the system boundary, not just the endpoint."
+}
+related_guides: "security-testing-authorization"
+related_guides: "security-testing-test-authorization-per-object"

@@ -3,8 +3,29 @@ name: "Contract"
 law: "The prompt states role, task, constraints, and output format explicitly rather than implying them."
 why: "Models respond well to clear, explicit instructions, and telling them what to do beats only listing what to avoid."
 how: "Write role, task, allowed inputs, and output contract as direct positive instructions."
-deliberate_break: "Role, task and format may be left implicit. Hoping the model infers constraints is the defect."
-standards: "anthropic-prompt-eng-overview"
-standards: "anthropic-prompting-best-practices"
-standards: "openai-prompt-engineering"
-practitioner_notes: "lost-in-the-middle"
+scope: "Situations in Prompt Structure that involve contract."
+break_allowed: true
+deliberate_break {
+  condition: "Role, task and format may be left implicit. Hoping the model infers constraints is the defect."
+  justification: "In the stated situation the trade-off for 'Contract' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-prompt-eng-overview"
+  relevance: "Source supports principle 'Contract' (contract) of Prompt Structure: The prompt states role, task, constraints, and output format explicitly rather than implying them."
+}
+evidence {
+  source_id: "anthropic-prompting-best-practices"
+  relevance: "Source supports principle 'Contract' (contract) of Prompt Structure: The prompt states role, task, constraints, and output format explicitly rather than implying them."
+}
+evidence {
+  source_id: "lost-in-the-middle"
+  relevance: "Source supports principle 'Contract' (contract) of Prompt Structure: The prompt states role, task, constraints, and output format explicitly rather than implying them."
+}
+evidence {
+  source_id: "openai-prompt-engineering"
+  relevance: "Source supports principle 'Contract' (contract) of Prompt Structure: The prompt states role, task, constraints, and output format explicitly rather than implying them."
+}
+related_guides: "context-budget-context-scope"
+related_guides: "context-budget-lost-in-the-middle"
+related_guides: "context-budget-prefix-reuse"

@@ -1,0 +1,37 @@
+id: "layout-similarity"
+principle_id: "similarity"
+title: "Give members of a set the same treatment and differentiate non-members."
+when: "When working on layout and the rule 'Similarity' applies. Elements that share a visual property are read as one group."
+when_not: "The scope of 'Similarity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Give members of a set the same treatment and differentiate non-members deliberately."
+  condition: "always"
+  expected: "Observable result after completing 'Give members of a set the same treatment and differentiate non-members deliberately'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a deliberate outlier may break similarity to draw attention."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a deliberate outlier may break similarity to draw attention'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Colour, shape and size group without any borders, so inconsistent styling splits a set that belongs together."
+pitfalls: "Random variation within one set is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that elements that share a visual property are read as one group."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: random variation within one set does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "smashing-flow"
+sources: "uxlaw-common-region"
+sources: "uxlaw-proximity"
+sources: "uxlaw-similarity"
+sources: "wikipedia-gestalt-grouping"

@@ -3,5 +3,17 @@ name: "Browser Support"
 law: "WebGL is supported in all modern browsers, but availability still depends on the device and its GPU."
 why: "Browser support is broad. A missing context on a specific device is still a reachable state that must be handled."
 how: "Create the context defensively and give a message or fallback when it cannot be created."
-deliberate_break: "An internal tool with a fixed browser and hardware baseline may omit the fallback. A public page that crashes without a context is the defect."
-standards: "mdn-webgl-api"
+scope: "Situations in Webgl that involve browser support."
+break_allowed: true
+deliberate_break {
+  condition: "An internal tool with a fixed browser and hardware baseline may omit the fallback. A public page that crashes without a context is the defect."
+  justification: "In the stated situation the trade-off for 'Browser Support' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-webgl-api"
+  relevance: "Source supports principle 'Browser Support' (browser-support) of Webgl: WebGL is supported in all modern browsers, but availability still depends on the device and its GPU."
+}
+related_guides: "context-hardware-acceleration"
+related_guides: "webgl-hardware-decides"
+related_guides: "webgl-query-capabilities-and-fall-back"

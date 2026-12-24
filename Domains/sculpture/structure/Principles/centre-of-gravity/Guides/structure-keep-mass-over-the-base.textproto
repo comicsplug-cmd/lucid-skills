@@ -1,0 +1,39 @@
+id: "structure-keep-mass-over-the-base"
+principle_id: "centre-of-gravity"
+title: "Keep the centre of gravity over the base"
+when: "The work tips forward on its base."
+when_not: "The scope of 'Centre of Gravity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the centre of gravity"
+  condition: "always"
+  expected: "Observable result after completing 'Find the centre of gravity'"
+}
+steps {
+  instruction: "Move it over the base"
+  condition: "always"
+  expected: "Observable result after completing 'Move it over the base'"
+}
+steps {
+  instruction: "Widen the base if needed"
+  condition: "always"
+  expected: "Observable result after completing 'Widen the base if needed'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Centre of Gravity code artifact 1"
+  language: "rust"
+  body: "pub fn stable(centre: f32, base: f32) -> bool { centre >= 0.0 && centre <= base }"
+}
+pitfalls: "The work tips forward"
+pitfalls: "The base is too narrow"
+verify {
+  method: "observation"
+  pass_condition: "The centre sits over the base"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The work stands with no prop"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-sculpture"

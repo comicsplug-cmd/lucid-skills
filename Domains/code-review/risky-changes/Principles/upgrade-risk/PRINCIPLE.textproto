@@ -3,5 +3,17 @@ name: "Upgrade Risk"
 law: "Dependency upgrades are code changes. Review them like code."
 why: "A dependency upgrade can introduce breaking changes, vulnerabilities or new behaviour."
 how: "Review the changelog, diff and migration notes for every dependency upgrade."
-deliberate_break: "Dependency upgrades carry hidden risk. Review them like code changes."
-practitioner_notes: "google-review"
+scope: "Situations in Risky Changes that involve upgrade risk."
+break_allowed: true
+deliberate_break {
+  condition: "Dependency upgrades carry hidden risk. Review them like code changes."
+  justification: "In the stated situation the trade-off for 'Upgrade Risk' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "google-review"
+  relevance: "Source supports principle 'Upgrade Risk' (upgrade-risk) of Risky Changes: Dependency upgrades are code changes. Review them like code."
+}
+related_guides: "author-attention-budget"
+related_guides: "author-diff-scope"
+related_guides: "author-self-review-first"

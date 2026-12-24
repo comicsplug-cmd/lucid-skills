@@ -1,0 +1,39 @@
+id: "datasets-and-splits-three-subsets"
+principle_id: "three-subsets"
+title: "Split into training, validation and test sets before fitting."
+when: "When working on datasets and splits and the rule 'Three Subsets' applies. Training, validation, and test sets are three subsets with three different jobs."
+when_not: "The scope of 'Three Subsets' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Split into training, validation and test sets before fitting."
+  condition: "always"
+  expected: "Observable result after completing 'Split into training, validation and test sets before fitting'"
+}
+steps {
+  instruction: "Validation guides choices, the test set judges once."
+  condition: "always"
+  expected: "Observable result after completing 'Validation guides choices, the test set judges once'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a final one-shot holdout is enough for a small project where no tuning happens after evaluation."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a final one-shot holdout is enough for a small project where no tuning happens after evaluation'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "One subset doing two jobs corrupts both: a test set used for tuning stops measuring anything but the tuning."
+pitfalls: "Using the test set to choose anything is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that training, validation, and test sets are three subsets with three different jobs."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: using the test set to choose anything does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mlcc-dividing"
+sources: "mlcc-overfitting-lesson"

@@ -1,0 +1,33 @@
+id: "maintenance-link-code-and-tracker"
+principle_id: "code-link"
+title: "Link the code and the issue tracker."
+when: "A document has no link to the source or the issue tracker."
+when_not: "The scope of 'Code Link' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Add the source link."
+  condition: "always"
+  expected: "Observable result after completing 'Add the source link'"
+}
+steps {
+  instruction: "Add the issue tracker link."
+  condition: "always"
+  expected: "Observable result after completing 'Add the issue tracker link'"
+}
+steps {
+  instruction: "Check the links on each release."
+  condition: "always"
+  expected: "Observable result after completing 'Check the links on each release'"
+}
+pitfalls: "The source link points to an old repository."
+pitfalls: "The issue link is missing."
+verify {
+  method: "observation"
+  pass_condition: "Both links resolve."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The links are checked on release."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "writethedocs-guide-6"

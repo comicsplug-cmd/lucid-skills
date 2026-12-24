@@ -3,5 +3,14 @@ name: "Focus Visible"
 law: "Give each focused item a visible indicator."
 why: "A keyboard user must see where the focus is before they act."
 how: "Add a focus style with a clear outline. Do not remove the outline without a replacement."
-deliberate_break: "Remove the default outline only when a stronger focus indicator replaces it."
-standards: "wcag-focus-visible"
+scope: "Situations in Inclusive Design that involve focus visible."
+break_allowed: true
+deliberate_break {
+  condition: "Remove the default outline only when a stronger focus indicator replaces it."
+  justification: "In the stated situation the trade-off for 'Focus Visible' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "wcag-focus-visible"
+  relevance: "Source supports principle 'Focus Visible' (focus-visible) of Inclusive Design: Give each focused item a visible indicator."
+}

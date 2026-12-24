@@ -3,7 +3,25 @@ name: "Outline Headings"
 law: "Headings form one outline, not a set of sizes."
 why: "Screen reader users jump by level, so a level chosen for font size produces an outline describing nothing."
 how: "Set level by nesting and style the level you need."
-deliberate_break: "A document with one heading level may stay flat. Choosing levels for visual size is the defect."
-standards: "mdn-anchor"
-standards: "mdn-headings"
-standards: "mdn-html-a11y"
+scope: "Situations in Semantics that involve outline headings."
+break_allowed: true
+deliberate_break {
+  condition: "A document with one heading level may stay flat. Choosing levels for visual size is the defect."
+  justification: "In the stated situation the trade-off for 'Outline Headings' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-anchor"
+  relevance: "Source supports principle 'Outline Headings' (outline-headings) of Semantics: Headings form one outline, not a set of sizes."
+}
+evidence {
+  source_id: "mdn-headings"
+  relevance: "Source supports principle 'Outline Headings' (outline-headings) of Semantics: Headings form one outline, not a set of sizes."
+}
+evidence {
+  source_id: "mdn-html-a11y"
+  relevance: "Source supports principle 'Outline Headings' (outline-headings) of Semantics: Headings form one outline, not a set of sizes."
+}
+related_guides: "semantics-control-role"
+related_guides: "semantics-element"
+related_guides: "semantics-meaning-first"

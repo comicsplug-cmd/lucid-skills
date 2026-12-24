@@ -1,0 +1,39 @@
+id: "energy-account-for-each-loss"
+principle_id: "energy-conserved"
+title: "Account for each input and loss of energy"
+when: "A motor outputs more work than the power it takes."
+when_not: "The scope of 'Energy Conserved' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the inputs"
+  condition: "always"
+  expected: "Observable result after completing 'List the inputs'"
+}
+steps {
+  instruction: "List outputs and losses"
+  condition: "always"
+  expected: "Observable result after completing 'List outputs and losses'"
+}
+steps {
+  instruction: "Balance the sum"
+  condition: "always"
+  expected: "Observable result after completing 'Balance the sum'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Energy Conserved code artifact 1"
+  language: "rust"
+  body: "pub fn balance(input: f32, output: f32, loss: f32) -> bool { (input - output - loss).abs() < 0.05 * input }"
+}
+pitfalls: "The machine makes free energy"
+pitfalls: "The heat loss is missing"
+verify {
+  method: "observation"
+  pass_condition: "Inputs balance outputs and losses"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Each loss has a value"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-physics"

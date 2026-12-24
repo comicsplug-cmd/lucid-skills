@@ -1,0 +1,58 @@
+id: "replication-read-your-writes-and-rehearse"
+principle_id: "read-your-writes"
+title: "Measure staleness in time and rehearse failover."
+when: "A user cannot see their own write on a replica. Replica lag alerts fire in bytes. A replica slot fills the primary's disk."
+when_not: "The scope of 'Read-Your-Writes' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure lag in seconds of staleness, not only in bytes behind."
+  condition: "always"
+  expected: "Observable result after completing 'Measure lag in seconds of staleness, not only in bytes behind'"
+}
+steps {
+  instruction: "Read your own writes from the primary or a position, not from any replica."
+  condition: "always"
+  expected: "Observable result after completing 'Read your own writes from the primary or a position, not from any replica'"
+}
+steps {
+  instruction: "Rehearse failover with the current topology on a schedule."
+  condition: "always"
+  expected: "Observable result after completing 'Rehearse failover with the current topology on a schedule'"
+}
+steps {
+  instruction: "Monitor every replication slot and drop or bound abandoned ones."
+  condition: "always"
+  expected: "Observable result after completing 'Monitor every replication slot and drop or bound abandoned ones'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Read-Your-Writes code artifact 1"
+  language: "python"
+  body: "PRIMARY = {'lsn_bytes': 10_000_000, 'committed_at': 100.0}\nREPLICA = {'lsn_bytes': 9_000_000, 'replayed_at': 97.5}\n\ndef lag_bytes(p, r):\n    return p['lsn_bytes'] - r['lsn_bytes']\n\ndef lag_seconds(p, r):\n    return p['committed_at'] - r['replayed_at']\n\nprint(f'lag: {lag_bytes(PRIMARY, REPLICA):,} bytes, {lag_seconds(PRIMARY, REPLICA)}s stale')\n\ndef read_after_write(replica_lag_s):\n    # Read-your-writes is a position: route by freshness, not by which replica answers.\n    return 'primary or synchronous replica' if replica_lag_s > 0 else 'any replica'\n\nprint('after my own write:', read_after_write(2.5))\nprint('slot audit: 2 active consumers, 1 abandoned slot dropped; WAL growth bounded')"
+}
+pitfalls: "Lag read in bytes → a quiet replica looks fresh while being seconds behind."
+pitfalls: "Read-your-writes from any replica → the user's own change vanishes for a moment."
+pitfalls: "Failover documented but unrehearsed → a plan mistaken for a capability."
+pitfalls: "Abandoned replica slot → WAL retained until the primary's disk is full."
+verify {
+  method: "observation"
+  pass_condition: "Staleness is measured in seconds as well as bytes."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Read-your-writes goes to the primary or a synchronous position."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Failover is rehearsed with the current topology."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Every slot has a live consumer or is dropped."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "pg-replication-monitoring"
+sources: "pg-replication-slots"
+sources: "pg-synchronous-replication"

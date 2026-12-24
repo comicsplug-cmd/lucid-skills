@@ -1,0 +1,38 @@
+id: "rust-two-variants-handled"
+principle_id: "two-variants-handled"
+title: "Match both variants at every Result."
+when: "When working on rust and the rule 'Two Variants Handled' applies. Result has two variants, Ok and Err, and the caller handles both."
+when_not: "The scope of 'Two Variants Handled' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Match both variants at every Result."
+  condition: "always"
+  expected: "Observable result after completing 'Match both variants at every Result'"
+}
+steps {
+  instruction: "Unwrap only where failure is genuinely impossible here."
+  condition: "always"
+  expected: "Observable result after completing 'Unwrap only where failure is genuinely impossible here'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: unwrap() is a deliberate break where failure is provably impossible (\"5\"."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: unwrap() is a deliberate break where failure is provably impossible (\"5\"'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Handling only Ok is the unwrap habit in disguise: the Err case exists in the type whether the call site admits it or not."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that result has two variants, Ok and Err, and the caller handles both."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "rust-enums"
+sources: "rust-result"

@@ -1,0 +1,39 @@
+id: "light-move-light-to-shape-form"
+principle_id: "direction-shapes"
+title: "Move the light to show the form"
+when: "A frontal flash flattens the face."
+when_not: "The scope of 'Direction Shapes' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Move the light to the side"
+  condition: "always"
+  expected: "Observable result after completing 'Move the light to the side'"
+}
+steps {
+  instruction: "Check the shadow on the form"
+  condition: "always"
+  expected: "Observable result after completing 'Check the shadow on the form'"
+}
+steps {
+  instruction: "Move until the form reads"
+  condition: "always"
+  expected: "Observable result after completing 'Move until the form reads'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Direction Shapes code artifact 1"
+  language: "rust"
+  body: "pub fn angle_deg(x: f32) -> f32 { x.abs() }"
+}
+pitfalls: "The face looks flat"
+pitfalls: "The object has no shape"
+verify {
+  method: "observation"
+  pass_condition: "The shadow shows the form"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The light is off the lens axis"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-photography"

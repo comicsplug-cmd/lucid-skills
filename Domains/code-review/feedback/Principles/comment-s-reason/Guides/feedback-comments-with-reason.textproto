@@ -1,0 +1,52 @@
+id: "feedback-comments-with-reason"
+principle_id: "comment-s-reason"
+title: "Every review comment states its reason."
+when: "You are writing review comments. Your comments are being ignored. Review feedback is vague."
+when_not: "The scope of 'Comment's Reason' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "State the reason behind every comment."
+  condition: "always"
+  expected: "Observable result after completing 'State the reason behind every comment'"
+}
+steps {
+  instruction: "Show your reasoning, not only your conclusions."
+  condition: "always"
+  expected: "Observable result after completing 'Show your reasoning, not only your conclusions'"
+}
+steps {
+  instruction: "Ask for something specific in every review request."
+  condition: "always"
+  expected: "Observable result after completing 'Ask for something specific in every review request'"
+}
+steps {
+  instruction: "Read a baffling diff as an honest mistake first."
+  condition: "always"
+  expected: "Observable result after completing 'Read a baffling diff as an honest mistake first'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Comment's Reason code artifact 1"
+  language: "python"
+  body: "ask = 'Extract into a helper.'\nprint(ask)"
+}
+pitfalls: "A review comment without a reason is just an opinion."
+pitfalls: "Conclusions without reasoning teach nothing and invite argument."
+pitfalls: "A vague review request gets vague feedback or none at all."
+verify {
+  method: "observation"
+  pass_condition: "Every comment states why it matters."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Reasoning is shown, not only conclusions."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Review requests ask for something specific."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "google-review"
+sources: "google-reviewer"
+sources: "wikipedia-hanlons-razor"

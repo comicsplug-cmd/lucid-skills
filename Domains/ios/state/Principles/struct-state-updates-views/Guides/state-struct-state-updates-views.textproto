@@ -1,0 +1,35 @@
+id: "state-struct-state-updates-views"
+principle_id: "struct-state-updates-views"
+title: "Hold view-local state in @State structs and let changes redraw the view."
+when: "When working on state and the rule 'Struct State Updates Views' applies. When @State on a struct changes, SwiftUI updates the view automatically."
+when_not: "The scope of 'Struct State Updates Views' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Hold view-local state in @State structs and let changes redraw the view."
+  condition: "always"
+  expected: "Observable result after completing 'Hold view-local state in @State structs and let changes redraw the view'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a shared value may live in an @Observable model instead of a view's @State."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a shared value may live in an @Observable model instead of a view's @State'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Struct state carries its own observation."
+pitfalls: "Manual view refresh duplicates what the framework already does on change."
+pitfalls: "Imperatively poking views is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that when @State on a struct changes, SwiftUI updates the view automatically."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: imperatively poking views does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "apple-swiftui-state"
+sources: "hws-state-observable"

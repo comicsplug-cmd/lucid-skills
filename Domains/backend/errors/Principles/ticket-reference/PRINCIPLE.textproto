@@ -3,6 +3,21 @@ name: "Ticket Reference"
 law: "A failure the user can report carries an identifier the operator can find."
 why: "A user quoting 'it failed' gives support nothing to search. A correlation id turns the report into one log or trace lookup."
 how: "Return a request or trace identifier on failures and print it where the user reports the problem."
-deliberate_break: "A client-side validation error with no server work may omit the identifier. A server failure the user cannot quote to support is the defect."
-standards: "rfc9457"
-standards: "w3c-trace-context"
+scope: "Situations in Errors that involve ticket reference."
+break_allowed: true
+deliberate_break {
+  condition: "A client-side validation error with no server work may omit the identifier. A server failure the user cannot quote to support is the defect."
+  justification: "In the stated situation the trade-off for 'Ticket Reference' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "rfc9457"
+  relevance: "Source supports principle 'Ticket Reference' (ticket-reference) of Errors: A failure the user can report carries an identifier the operator can find."
+}
+evidence {
+  source_id: "w3c-trace-context"
+  relevance: "Source supports principle 'Ticket Reference' (ticket-reference) of Errors: A failure the user can report carries an identifier the operator can find."
+}
+related_guides: "errors-error-contract"
+related_guides: "errors-stable-code"
+related_guides: "errors-status-line"

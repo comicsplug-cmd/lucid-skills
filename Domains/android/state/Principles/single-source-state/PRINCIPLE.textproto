@@ -3,5 +3,17 @@ name: "Single Source State"
 law: "Keep one source of truth for each piece of state."
 why: "Two copies of one state show two different values after a change."
 how: "Name the owner of the state. Read the value from that owner only."
-deliberate_break: "Keep a second copy only as a derived value. Recompute it from the owner."
-practitioner_notes: "android-lifecycle"
+scope: "Situations in State that involve single source state."
+break_allowed: true
+deliberate_break {
+  condition: "Keep a second copy only as a derived value. Recompute it from the owner."
+  justification: "In the stated situation the trade-off for 'Single Source State' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "android-lifecycle"
+  relevance: "Source supports principle 'Single Source State' (single-source-state) of State: Keep one source of truth for each piece of state."
+}
+related_guides: "activity-release-on-destroy"
+related_guides: "background-save-across-process-death"
+related_guides: "state-hoist-to-common-owner"

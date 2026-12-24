@@ -1,0 +1,35 @@
+id: "deployment-and-monitoring-skew-monitored"
+principle_id: "skew-monitored"
+title: "Compare serving-time feature values against their training distributions."
+when: "When working on deployment and monitoring and the rule 'Skew Monitored' applies. Training-serving skew is monitored as a first-class production signal."
+when_not: "The scope of 'Skew Monitored' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Compare serving-time feature values against their training distributions continuously."
+  condition: "always"
+  expected: "Observable result after completing 'Compare serving-time feature values against their training distributions continuously'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a feature computed identically in both places needs no skew alarm."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a feature computed identically in both places needs no skew alarm'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A feature computed one way in training and another in serving silently changes the model users get."
+pitfalls: "Nothing in training metrics can see it."
+pitfalls: "Skipping monitoring because 'it is the same code' is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that training-serving skew is monitored as a first-class production signal."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: skipping monitoring because 'it is the same code' does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "madewithml-monitoring"
+sources: "mlcc-monitoring"

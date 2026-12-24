@@ -3,6 +3,21 @@ name: "Label Every Edge"
 law: "Every edge names its direction and its protocol or meaning."
 why: "An unlabelled arrow can be read as a call, an event or a dependency in either direction, and readers implement the wrong one."
 how: "Label each arrow with who initiates it and what travels across it."
-deliberate_break: "An obvious request-response arrow may stay plain. Edges whose protocol or direction is unstated are the defect."
-standards: "c4model"
-practitioner_notes: "fowler-continuous-integration"
+scope: "Situations in Diagrams that involve label every edge."
+break_allowed: true
+deliberate_break {
+  condition: "An obvious request-response arrow may stay plain. Edges whose protocol or direction is unstated are the defect."
+  justification: "In the stated situation the trade-off for 'Label Every Edge' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "c4model"
+  relevance: "Source supports principle 'Label Every Edge' (label-every-edge) of Diagrams: Every edge names its direction and its protocol or meaning."
+}
+evidence {
+  source_id: "fowler-continuous-integration"
+  relevance: "Source supports principle 'Label Every Edge' (label-every-edge) of Diagrams: Every edge names its direction and its protocol or meaning."
+}
+related_guides: "diagrams-boundary-first"
+related_guides: "diagrams-model-the-tool"
+related_guides: "diagrams-one-question-per-diagram"

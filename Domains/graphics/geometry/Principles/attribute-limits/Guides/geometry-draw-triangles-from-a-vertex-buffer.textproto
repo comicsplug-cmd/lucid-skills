@@ -1,0 +1,62 @@
+id: "geometry-draw-triangles-from-a-vertex-buffer"
+principle_id: "attribute-limits"
+title: "Match the primitive topology and attribute layout to the vertex buffer."
+when: "Setting up a vertex buffer and attribute pointers. A mesh renders as scattered points or the wrong shape. Adding a new attribute to an existing vertex layout."
+when_not: "The scope of 'Attribute Limits' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Define the vertex struct and write its stride and attribute offsets down together."
+  condition: "always"
+  expected: "Observable result after completing 'Define the vertex struct and write its stride and attribute offsets down together'"
+}
+steps {
+  instruction: "Pack the buffer in that layout and keep the shader declarations identical to it."
+  condition: "always"
+  expected: "Observable result after completing 'Pack the buffer in that layout and keep the shader declarations identical to it'"
+}
+steps {
+  instruction: "Pick the primitive topology for the shape: triangles for surfaces, strips for lines."
+  condition: "always"
+  expected: "Observable result after completing 'Pick the primitive topology for the shape: triangles for surfaces, strips for lines'"
+}
+steps {
+  instruction: "Stay within the guaranteed attribute count by packing data into vec4s."
+  condition: "always"
+  expected: "Observable result after completing 'Stay within the guaranteed attribute count by packing data into vec4s'"
+}
+steps {
+  instruction: "Draw with the vertex count derived from the buffer size and stride."
+  condition: "always"
+  expected: "Observable result after completing 'Draw with the vertex count derived from the buffer size and stride'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Attribute Limits code artifact 1"
+  language: "python"
+  body: "import struct\n\n# Interleaved vertex: position (3 floats) + colour (3 floats) = 6 floats = 24 bytes\nVERTEX = struct.Struct(\"6f\")\nvertices = [\n    (0.0, 0.5, 0.0, 1.0, 0.0, 0.0),\n    (-0.5, -0.5, 0.0, 0.0, 1.0, 0.0),\n    (0.5, -0.5, 0.0, 0.0, 0.0, 1.0),\n]\nbuffer = b\"\".join(VERTEX.pack(*v) for v in vertices)\n\nattributes = [(\"aPos\", 3, 0), (\"aColor\", 3, 3 * 4)]   # name, components, offset in bytes\nstride = VERTEX.size\nprint(\"bytes:\", len(buffer), \"| stride:\", stride, \"| vertices:\", len(buffer) // stride)\nprint(\"attributes:\", attributes, \"| topology: GL_TRIANGLES (3 vertices per triangle)\")"
+}
+pitfalls: "Offset in floats instead of bytes → attributes read from the middle of other fields."
+pitfalls: "Stride missing the colour fields → every second vertex is garbage."
+pitfalls: "Line-strip topology for a closed triangle → a missing closing edge."
+pitfalls: "Buffer layout changed without updating shader declarations → silent wrong geometry."
+verify {
+  method: "observation"
+  pass_condition: "The attribute offsets plus their sizes add up to the stride."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Vertex count equals buffer byte length divided by stride."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The topology matches the assembled shape in the rendered frame."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The shader's input declarations match the attribute names and component counts."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "learnopengl-hello-triangle"
+sources: "learnopengl-shaders"

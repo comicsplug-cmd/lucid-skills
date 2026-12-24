@@ -1,0 +1,35 @@
+id: "contracts-presence-rule"
+principle_id: "presence-rule"
+title: "Declare which fields are required and which are optional and read accordingly."
+when: "When working on contracts and the rule 'Presence Rule' applies. A field's presence is part of the contract, declared explicitly."
+when_not: "The scope of 'Presence Rule' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Declare which fields are required and which are optional and read accordingly."
+  condition: "always"
+  expected: "Observable result after completing 'Declare which fields are required and which are optional and read accordingly'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an explicitly optional field may be absent."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an explicitly optional field may be absent'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A reader that assumes a field always exists crashes on its first absence, and a writer that drops it silently creates that absence."
+pitfalls: "Readers assuming every field exists are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a field's presence is part of the contract, declared explicitly."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: readers assuming every field exists does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "fowler-consumer-driven-contracts"
+sources: "json-schema-object"
+sources: "semver"

@@ -3,5 +3,17 @@ name: "Postmortem"
 law: "A postmortem without an owned change is a document."
 why: "Naming a person produces a lesson about caution rather than a guardrail."
 how: "Ask what made the mistake easy and give every action an owner and a date."
-deliberate_break: "A postmortem without an owned change is a document."
-practitioner_notes: "sre-book"
+scope: "Situations in Incident Response that involve postmortem."
+break_allowed: true
+deliberate_break {
+  condition: "A postmortem without an owned change is a document."
+  justification: "In the stated situation the trade-off for 'Postmortem' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "sre-book"
+  relevance: "Source supports principle 'Postmortem' (postmortem) of Incident Response: A postmortem without an owned change is a document."
+}
+related_guides: "disaster-recovery-failover-half"
+related_guides: "disaster-recovery-path-recovery"
+related_guides: "disaster-recovery-rto"

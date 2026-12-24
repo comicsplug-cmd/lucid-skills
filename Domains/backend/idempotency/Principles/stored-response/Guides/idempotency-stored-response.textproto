@@ -1,0 +1,34 @@
+id: "idempotency-stored-response"
+principle_id: "stored-response"
+title: "Store the status and body after completion and return 409 while it is in flight."
+when: "When working on idempotency and the rule 'Stored Response' applies. The response is part of the idempotency record."
+when_not: "The scope of 'Stored Response' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Store the status and body after completion and return 409 while it is in flight."
+  condition: "always"
+  expected: "Observable result after completing 'Store the status and body after completion and return 409 while it is in flight'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: an operation whose result is trivially recomputable may skip the body."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an operation whose result is trivially recomputable may skip the body'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A retry that arrives before the first has finished is a duplicate execution in progress."
+pitfalls: "Returning a fresh or conflicting result to a retry is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that the response is part of the idempotency record."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: returning a fresh or conflicting result to a retry does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "rfc9110"
+sources: "stripe-idempotency"

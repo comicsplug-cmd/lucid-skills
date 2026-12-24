@@ -1,0 +1,39 @@
+id: "surface-show-the-material"
+principle_id: "material-honest"
+title: "Let the surface show the material"
+when: "A plastic coat makes bronze look like plastic."
+when_not: "The scope of 'Material Honest' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Choose a finish for the material"
+  condition: "always"
+  expected: "Observable result after completing 'Choose a finish for the material'"
+}
+steps {
+  instruction: "Test it on a sample"
+  condition: "always"
+  expected: "Observable result after completing 'Test it on a sample'"
+}
+steps {
+  instruction: "Check it in the site light"
+  condition: "always"
+  expected: "Observable result after completing 'Check it in the site light'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Material Honest code artifact 1"
+  language: "rust"
+  body: "pub fn sample_ok(test: bool) -> bool { test }"
+}
+pitfalls: "The finish hides the material"
+pitfalls: "The surface looks false"
+verify {
+  method: "observation"
+  pass_condition: "The finish shows the material"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The sample passes in site light"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-sculpture"

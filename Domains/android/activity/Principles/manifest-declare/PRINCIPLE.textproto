@@ -3,5 +3,15 @@ name: "Manifest Declare"
 law: "Declare each activity and its attributes in the manifest."
 why: "An activity with no manifest entry cannot start."
 how: "Add the activity element to the manifest. Set the exported value and the intent filter."
-deliberate_break: "Export an activity only when another app must start it. State the caller."
-practitioner_notes: "android-manifest"
+scope: "Situations in Activity that involve manifest declare."
+break_allowed: true
+deliberate_break {
+  condition: "Export an activity only when another app must start it. State the caller."
+  justification: "In the stated situation the trade-off for 'Manifest Declare' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "android-manifest"
+  relevance: "Source supports principle 'Manifest Declare' (manifest-declare) of Activity: Declare each activity and its attributes in the manifest."
+}
+related_guides: "background-set-a-retry-limit"

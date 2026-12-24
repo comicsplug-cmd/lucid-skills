@@ -1,0 +1,39 @@
+id: "evidence-do-not-claim-cause-from-correlation"
+principle_id: "correlation-limit"
+title: "Do not claim cause from correlation alone"
+when: "Ice cream sales correlate with drowning and the text claims cause."
+when_not: "The scope of 'Correlation Limit' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name the correlation"
+  condition: "always"
+  expected: "Observable result after completing 'Name the correlation'"
+}
+steps {
+  instruction: "Name a third factor"
+  condition: "always"
+  expected: "Observable result after completing 'Name a third factor'"
+}
+steps {
+  instruction: "State the limit"
+  condition: "always"
+  expected: "Observable result after completing 'State the limit'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Correlation Limit code artifact 1"
+  language: "rust"
+  body: "pub fn cause_ok(design: &str) -> bool { design == \"experiment\" }"
+}
+pitfalls: "The claim says ice cream causes drowning"
+pitfalls: "The third factor is ignored"
+verify {
+  method: "observation"
+  pass_condition: "The correlation is stated as a correlation"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Cause claims name the design"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-psychology"

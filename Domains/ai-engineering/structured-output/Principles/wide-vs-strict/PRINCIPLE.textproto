@@ -3,9 +3,33 @@ name: "Wide vs Strict"
 law: "Strict schemas reject missing and extra fields and list every required property."
 why: "Strict mode with additionalProperties false catches drift. Permissive schemas hide unexpected keys."
 how: "Set additionalProperties false, mark required properties, and test extra and missing fields."
-deliberate_break: "Extra fields may be silently accepted. A permissive schema that ignores boundary violations is the defect."
-standards: "anthropic-structured-outputs"
-standards: "json-schema"
-standards: "openai-structured-outputs"
-practitioner_notes: "guidance"
-practitioner_notes: "outlines"
+scope: "Situations in Structured Output that involve wide vs strict."
+break_allowed: true
+deliberate_break {
+  condition: "Extra fields may be silently accepted. A permissive schema that ignores boundary violations is the defect."
+  justification: "In the stated situation the trade-off for 'Wide vs Strict' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "anthropic-structured-outputs"
+  relevance: "Source supports principle 'Wide vs Strict' (wide-vs-strict) of Structured Output: Strict schemas reject missing and extra fields and list every required property."
+}
+evidence {
+  source_id: "guidance"
+  relevance: "Source supports principle 'Wide vs Strict' (wide-vs-strict) of Structured Output: Strict schemas reject missing and extra fields and list every required property."
+}
+evidence {
+  source_id: "json-schema"
+  relevance: "Source supports principle 'Wide vs Strict' (wide-vs-strict) of Structured Output: Strict schemas reject missing and extra fields and list every required property."
+}
+evidence {
+  source_id: "openai-structured-outputs"
+  relevance: "Source supports principle 'Wide vs Strict' (wide-vs-strict) of Structured Output: Strict schemas reject missing and extra fields and list every required property."
+}
+evidence {
+  source_id: "outlines"
+  relevance: "Source supports principle 'Wide vs Strict' (wide-vs-strict) of Structured Output: Strict schemas reject missing and extra fields and list every required property."
+}
+related_guides: "structured-output-constrained-decoding"
+related_guides: "structured-output-json-mode-limits"
+related_guides: "structured-output-schema-strict"

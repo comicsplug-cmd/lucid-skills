@@ -1,0 +1,57 @@
+id: "swift-separate-language-from-toolkit"
+principle_id: "language-vs-toolkit"
+title: "Keep logic in plain Swift and interface code in the toolkit."
+when: "Deciding where logic belongs in a Swift app. Sharing code between iOS and macOS targets. Choosing between let and var or between Swift and SwiftUI types."
+when_not: "The scope of 'Language vs Toolkit' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write models, validation and business rules in plain Swift with no UI imports."
+  condition: "always"
+  expected: "Observable result after completing 'Write models, validation and business rules in plain Swift with no UI imports'"
+}
+steps {
+  instruction: "Render that logic with SwiftUI on each platform rather than splitting the logic."
+  condition: "always"
+  expected: "Observable result after completing 'Render that logic with SwiftUI on each platform rather than splitting the logic'"
+}
+steps {
+  instruction: "Default to let constants and switch to var only where a value truly changes."
+  condition: "always"
+  expected: "Observable result after completing 'Default to let constants and switch to var only where a value truly changes'"
+}
+steps {
+  instruction: "Keep view code in views and logic out of view bodies."
+  condition: "always"
+  expected: "Observable result after completing 'Keep view code in views and logic out of view bodies'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Language vs Toolkit code artifact 1"
+  language: "swift"
+  body: "// Plain Swift: shared across iOS, macOS and tests.\nstruct PriceCalculator {\n    let rate: Double\n\n    func total(for quantity: Int) -> Double {\n        Double(quantity) * rate\n    }\n}\n\n// Constants by default; var only when the value must change.\nlet calculator = PriceCalculator(rate: 4.5)\nvar quantity = 2\nquantity += 1\nprint(calculator.total(for: quantity))  // 13.5"
+}
+pitfalls: "Importing SwiftUI in a logic file → the model layer couples to one toolkit."
+pitfalls: "Duplicating shared logic per platform → two behaviours drift apart."
+pitfalls: "Declaring everything var by default → writes the design never intended."
+pitfalls: "Pushing interface styling into plain Swift models → platform code becomes untestable."
+verify {
+  method: "observation"
+  pass_condition: "Models and business rules compile without importing SwiftUI or UIKit."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Platform-specific views render the shared plain-Swift logic."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Values that never change are declared with let."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "View bodies contain display logic, not business rules."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "hws-swift-overview"
+sources: "hws-variables-constants"

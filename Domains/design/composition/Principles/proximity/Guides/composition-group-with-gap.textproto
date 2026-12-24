@@ -1,0 +1,33 @@
+id: "composition-group-with-gap"
+principle_id: "proximity"
+title: "Group related elements with the gap."
+when: "A layout uses borders or cards to show groups of related elements."
+when_not: "The scope of 'Proximity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the groups of related elements."
+  condition: "always"
+  expected: "Observable result after completing 'List the groups of related elements'"
+}
+steps {
+  instruction: "Set the gap inside each group smaller than the gap between groups."
+  condition: "always"
+  expected: "Observable result after completing 'Set the gap inside each group smaller than the gap between groups'"
+}
+steps {
+  instruction: "Remove a border or card when the gap shows the group."
+  condition: "always"
+  expected: "Observable result after completing 'Remove a border or card when the gap shows the group'"
+}
+pitfalls: "The gap inside a group is larger than the gap between groups."
+pitfalls: "A border repeats the group that the gap already shows."
+verify {
+  method: "observation"
+  pass_condition: "The gap inside each group is smaller than the gap between groups."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A reader can name the groups with the labels hidden."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "uxlaw-proximity"

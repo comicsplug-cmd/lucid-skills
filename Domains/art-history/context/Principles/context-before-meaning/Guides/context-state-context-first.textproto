@@ -1,0 +1,39 @@
+id: "context-state-context-first"
+principle_id: "context-before-meaning"
+title: "State the context before the meaning"
+when: "The work is read as a modern statement with no date or use."
+when_not: "The scope of 'Context Before Meaning' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Name date and place"
+  condition: "always"
+  expected: "Observable result after completing 'Name date and place'"
+}
+steps {
+  instruction: "Name maker and use"
+  condition: "always"
+  expected: "Observable result after completing 'Name maker and use'"
+}
+steps {
+  instruction: "Write meaning after context"
+  condition: "always"
+  expected: "Observable result after completing 'Write meaning after context'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Context Before Meaning code artifact 1"
+  language: "rust"
+  body: "pub fn context_fields(date: bool, place: bool, use_: bool) -> bool { date && place && use_ }"
+}
+pitfalls: "The meaning ignores the patron"
+pitfalls: "The date is missing from the entry"
+verify {
+  method: "observation"
+  pass_condition: "The context is stated"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The meaning cites the context"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-art-history"

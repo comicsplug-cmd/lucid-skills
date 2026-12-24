@@ -1,0 +1,33 @@
+id: "default-choice-choose-the-remaining-option"
+principle_id: "remaining-choice"
+title: "Choose the remaining option from the facts of the case."
+when: "The obvious design and the opposing design are both rejected."
+when_not: "The scope of 'Remaining Choice' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "List the facts of the case in one place."
+  condition: "always"
+  expected: "Observable result after completing 'List the facts of the case in one place'"
+}
+steps {
+  instruction: "List the options that remain after both defaults are rejected."
+  condition: "always"
+  expected: "Observable result after completing 'List the options that remain after both defaults are rejected'"
+}
+steps {
+  instruction: "Pick the option that satisfies the most facts. State the reason."
+  condition: "always"
+  expected: "Observable result after completing 'Pick the option that satisfies the most facts. State the reason'"
+}
+pitfalls: "The team chooses a default again because the case facts are not written down."
+pitfalls: "The choice has no reason from the case."
+verify {
+  method: "observation"
+  pass_condition: "The decision record lists the facts and the remaining option."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The reason for the choice cites at least one fact of the case."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "nng-real-content"

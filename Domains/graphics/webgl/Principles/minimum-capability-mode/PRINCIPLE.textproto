@@ -3,5 +3,17 @@ name: "Minimum Capability Mode"
 law: "Minimum capability mode ensures WebGL code works on any device regardless of capabilities."
 why: "Configured to only the bare minimum feature set, the mode lets code run anywhere. It is the conservative floor under a broad audience."
 how: "Offer a minimum-capability path where reach matters more than features."
-deliberate_break: "A flagship experience may require extensions when a simpler fallback is offered beside it. Offering only the minimum where the audience expects more is a product choice, not a default."
-standards: "mdn-webgl-api"
+scope: "Situations in Webgl that involve minimum capability mode."
+break_allowed: true
+deliberate_break {
+  condition: "A flagship experience may require extensions when a simpler fallback is offered beside it. Offering only the minimum where the audience expects more is a product choice, not a default."
+  justification: "In the stated situation the trade-off for 'Minimum Capability Mode' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mdn-webgl-api"
+  relevance: "Source supports principle 'Minimum Capability Mode' (minimum-capability-mode) of Webgl: Minimum capability mode ensures WebGL code works on any device regardless of capabilities."
+}
+related_guides: "context-hardware-acceleration"
+related_guides: "webgl-browser-support"
+related_guides: "webgl-hardware-decides"

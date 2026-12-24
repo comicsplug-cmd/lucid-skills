@@ -1,0 +1,39 @@
+id: "typography-rank"
+principle_id: "rank"
+title: "Rank with weight and colour before reaching for a larger size."
+when: "When working on typography and the rule 'Rank' applies. Emphasis by weight beats emphasis by size."
+when_not: "The scope of 'Rank' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Rank with weight and colour before reaching for a larger size."
+  condition: "always"
+  expected: "Observable result after completing 'Rank with weight and colour before reaching for a larger size'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a page where everything is intentionally loud may use size everywhere."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a page where everything is intentionally loud may use size everywhere'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A darker, heavier label at 14px outranks a lighter grey one at 18px, so size is the last and crudest lever."
+pitfalls: "Size used as the only ranking signal is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that emphasis by weight beats emphasis by size."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: size used as the only ranking signal does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "butterick-emphasis"
+sources: "butterick-line-length"
+sources: "butterick-line-spacing"
+sources: "carbon-typography"
+sources: "nng-flat-design"
+sources: "nng-visual-hierarchy"
+sources: "wikipedia-von-restorff"

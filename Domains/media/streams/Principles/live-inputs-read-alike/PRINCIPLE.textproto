@@ -3,6 +3,21 @@ name: "Live Inputs Read Alike"
 law: "A media converter reads live grabbing and recording devices through the same input path as files."
 why: "Ffmpeg reads a wide variety of inputs including live devices. Live capture must not become a special pipeline architecture of its own."
 how: "Route live and file inputs through the same pipeline shape. Differ only at the source."
-deliberate_break: "A live input may need its own clock or buffer settings. Differ in parameters, not in pipeline shape. A second architecture for live input is the defect."
-standards: "ffmpeg-documentation"
-standards: "gstreamer-elements"
+scope: "Situations in Streams that involve live inputs read alike."
+break_allowed: true
+deliberate_break {
+  condition: "A live input may need its own clock or buffer settings. Differ in parameters, not in pipeline shape. A second architecture for live input is the defect."
+  justification: "In the stated situation the trade-off for 'Live Inputs Read Alike' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "ffmpeg-documentation"
+  relevance: "Source supports principle 'Live Inputs Read Alike' (live-inputs-read-alike) of Streams: A media converter reads live grabbing and recording devices through the same input path as files."
+}
+evidence {
+  source_id: "gstreamer-elements"
+  relevance: "Source supports principle 'Live Inputs Read Alike' (live-inputs-read-alike) of Streams: A media converter reads live grabbing and recording devices through the same input path as files."
+}
+related_guides: "codecs-chunks-to-frames"
+related_guides: "codecs-transcode-by-default"
+related_guides: "codecs-transcode-or-copy-per-stream"

@@ -1,0 +1,39 @@
+id: "drapery-hang-cloth-from-anchors"
+principle_id: "cloth-hangs-from-anchors"
+title: "Hang the cloth from the body anchors"
+when: "A loose sleeve floats with no shoulder under it."
+when_not: "The scope of 'Cloth Hangs From Anchors' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the anchor points"
+  condition: "always"
+  expected: "Observable result after completing 'Find the anchor points'"
+}
+steps {
+  instruction: "Let the cloth hang from them"
+  condition: "always"
+  expected: "Observable result after completing 'Let the cloth hang from them'"
+}
+steps {
+  instruction: "Draw folds along the pull"
+  condition: "always"
+  expected: "Observable result after completing 'Draw folds along the pull'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Cloth Hangs From Anchors code artifact 1"
+  language: "rust"
+  body: "pub fn hangs(tension: f32) -> bool { tension > 0.0 }"
+}
+pitfalls: "The sleeve has no shoulder inside"
+pitfalls: "The cloth looks like a flat shape"
+verify {
+  method: "observation"
+  pass_condition: "The cloth hangs from anchors"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The folds follow the pull"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-figure-anatomy"

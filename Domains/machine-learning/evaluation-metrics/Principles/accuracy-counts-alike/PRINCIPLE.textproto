@@ -3,6 +3,20 @@ name: "Accuracy Counts Alike"
 law: "Accuracy counts every correct classification alike, positive or negative."
 why: "On a skewed data set, accuracy rewards predicting the majority class and hides every failure on the rare class that usually carries the cost."
 how: "Report accuracy beside the class balance. On skewed data, judge by precision and recall."
-deliberate_break: "Accuracy is the right metric on balanced data with equal costs. Quoting it on skewed data without the class balance is the defect."
-standards: "mlcc-accuracy"
-practitioner_notes: "mlcc-thresholding"
+scope: "Situations in Evaluation Metrics that involve accuracy counts alike."
+break_allowed: true
+deliberate_break {
+  condition: "Accuracy is the right metric on balanced data with equal costs. Quoting it on skewed data without the class balance is the defect."
+  justification: "In the stated situation the trade-off for 'Accuracy Counts Alike' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "mlcc-accuracy"
+  relevance: "Source supports principle 'Accuracy Counts Alike' (accuracy-counts-alike) of Evaluation Metrics: Accuracy counts every correct classification alike, positive or negative."
+}
+evidence {
+  source_id: "mlcc-thresholding"
+  relevance: "Source supports principle 'Accuracy Counts Alike' (accuracy-counts-alike) of Evaluation Metrics: Accuracy counts every correct classification alike, positive or negative."
+}
+related_guides: "evaluation-metrics-price-errors-with-a-threshold"
+related_guides: "evaluation-metrics-threshold-trades-errors"

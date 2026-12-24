@@ -1,0 +1,35 @@
+id: "failure-modes-slow-failure"
+principle_id: "slow-failure"
+title: "Enumerate down, slow, erroring and wrong separately and bound each call with a."
+when: "When working on failure modes and the rule 'Slow Failure' applies. Slow holds resources while fast fails cleanly."
+when_not: "The scope of 'Slow Failure' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Enumerate down, slow, erroring and wrong separately and bound each call with a timeout and concurrency limit."
+  condition: "always"
+  expected: "Observable result after completing 'Enumerate down, slow, erroring and wrong separately and bound each call with a timeout and concurrency limit'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a batch job with its own outer deadline may wait."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a batch job with its own outer deadline may wait'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "A dependency that never answers consumes every thread and turns a partial problem into a full outage."
+pitfalls: "Unbounded waits in a request path are the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that slow holds resources while fast fails cleanly."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: unbounded waits in a request path does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-backoff"
+sources: "aws-queue-backlogs-pool"
+sources: "wikipedia-fallacies-distributed"

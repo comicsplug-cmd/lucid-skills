@@ -1,0 +1,62 @@
+id: "connections-reuse-connections-and-count-handshakes"
+principle_id: "connection-first"
+title: "Count handshakes in the latency budget and reuse connections."
+when: "A client makes many short requests to the same host. First-byte latency is much larger than the response time suggests. Sizing a latency budget for an API call or page load."
+when_not: "The scope of 'Connection First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Measure one request on a fresh connection and on a reused connection separately."
+  condition: "always"
+  expected: "Observable result after completing 'Measure one request on a fresh connection and on a reused connection separately'"
+}
+steps {
+  instruction: "Count TCP and TLS handshakes as round trips in the latency budget before the first byte."
+  condition: "always"
+  expected: "Observable result after completing 'Count TCP and TLS handshakes as round trips in the latency budget before the first byte'"
+}
+steps {
+  instruction: "Reuse connections with keep-alive or a pool keyed by host and port."
+  condition: "always"
+  expected: "Observable result after completing 'Reuse connections with keep-alive or a pool keyed by host and port'"
+}
+steps {
+  instruction: "Verify the connection is established before blaming the payload when requests fail."
+  condition: "always"
+  expected: "Observable result after completing 'Verify the connection is established before blaming the payload when requests fail'"
+}
+steps {
+  instruction: "Keep handshakes out of hot loops. A one-shot diagnostic call may still open a fresh one."
+  condition: "always"
+  expected: "Observable result after completing 'Keep handshakes out of hot loops. A one-shot diagnostic call may still open a fresh one'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Connection First code artifact 1"
+  language: "python"
+  body: "import http.client\nimport time\n\ndef timed(fn):\n    t0 = time.perf_counter()\n    out = fn()\n    return out, round((time.perf_counter() - t0) * 1000, 1)\n\n# New connection per request: DNS + TCP + TLS handshake paid every time.\nfresh = []\nfor _ in range(3):\n    conn = http.client.HTTPSConnection(\"example.com\", timeout=10)\n    _, ms = timed(lambda: conn.request(\"GET\", \"/\"))\n    conn.getresponse().read()\n    conn.close()\n    fresh.append(ms)\n\n# One connection, three requests: the handshake is paid once.\nconn = http.client.HTTPSConnection(\"example.com\", timeout=10)\nreused = []\nfor _ in range(3):\n    _, ms = timed(lambda: conn.request(\"GET\", \"/\"))\n    conn.getresponse().read()\n    reused.append(ms)\nconn.close()\nprint(\"fresh connection per request (ms):\", fresh)\nprint(\"reused connection (ms):\", reused)"
+}
+pitfalls: "A new client per request → every call pays TCP and TLS handshakes before any data moves."
+pitfalls: "Debugging the payload before the connection is established → arguing with a phantom."
+pitfalls: "Pooling without a host/port key → requests land on the wrong service or leak connections."
+pitfalls: "Ignoring the TLS handshake in the budget → the first request costs two round trips more than the rest."
+verify {
+  method: "observation"
+  pass_condition: "Timings for fresh versus reused connections are recorded and differ by the handshake cost."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "A connection pool or keep-alive setting is configured for repeated calls."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The latency budget names both handshakes explicitly."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Failed requests are checked at connection establishment before payload inspection."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "mdn-http-overview"
+sources: "wikipedia-tcp"

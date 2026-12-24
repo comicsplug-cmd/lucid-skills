@@ -1,0 +1,35 @@
+id: "pooling-long-lived-process"
+principle_id: "long-lived-process"
+title: "Put a shared pooler in front and treat its size as the real concurrency limit."
+when: "When working on pooling and the rule 'Long-Lived Process' applies. Serverless breaks the assumption of a long-lived process."
+when_not: "The scope of 'Long-Lived Process' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put a shared pooler in front and treat its size as the real concurrency limit."
+  condition: "always"
+  expected: "Observable result after completing 'Put a shared pooler in front and treat its size as the real concurrency limit'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a persistent worker may hold connections."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a persistent worker may hold connections'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Each invocation arrives with its own connection and no per-process pool survives to the next."
+pitfalls: "Assuming long-lived clients behind serverless scale-out is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that serverless breaks the assumption of a long-lived process."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: assuming long-lived clients behind serverless scale-out does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "aws-rds-proxy"
+sources: "pg-max-connections"
+sources: "pgbouncer-config"

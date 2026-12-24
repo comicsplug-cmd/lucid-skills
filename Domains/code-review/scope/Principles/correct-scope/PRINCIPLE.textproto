@@ -3,5 +3,17 @@ name: "Correct Scope"
 law: "Review the change in scope. Do not review what is not there."
 why: "Reviewing out of scope leads to nitpicking or missing the actual problem."
 how: "Stay within the scope of the change under review."
-deliberate_break: "A review out of scope misses the point or nitpicks the irrelevant."
-practitioner_notes: "google-reviewer"
+scope: "Situations in Scope that involve correct scope."
+break_allowed: true
+deliberate_break {
+  condition: "A review out of scope misses the point or nitpicks the irrelevant."
+  justification: "In the stated situation the trade-off for 'Correct Scope' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "google-reviewer"
+  relevance: "Source supports principle 'Correct Scope' (correct-scope) of Scope: Review the change in scope. Do not review what is not there."
+}
+related_guides: "author-attention-budget"
+related_guides: "author-diff-scope"
+related_guides: "author-self-review-first"

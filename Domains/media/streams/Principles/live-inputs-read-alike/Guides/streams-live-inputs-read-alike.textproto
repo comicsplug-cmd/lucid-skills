@@ -1,0 +1,40 @@
+id: "streams-live-inputs-read-alike"
+principle_id: "live-inputs-read-alike"
+title: "Route live and file inputs through the same pipeline shape."
+when: "When working on streams and the rule 'Live Inputs Read Alike' applies. A media converter reads live grabbing and recording devices through the same input path as files."
+when_not: "The scope of 'Live Inputs Read Alike' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Route live and file inputs through the same pipeline shape."
+  condition: "always"
+  expected: "Observable result after completing 'Route live and file inputs through the same pipeline shape'"
+}
+steps {
+  instruction: "Differ only at the source."
+  condition: "always"
+  expected: "Observable result after completing 'Differ only at the source'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: a live input may need its own clock or buffer settings."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a live input may need its own clock or buffer settings'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Ffmpeg reads a wide variety of inputs including live devices."
+pitfalls: "Live capture must not become a special pipeline architecture of its own."
+pitfalls: "A second architecture for live input is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a media converter reads live grabbing and recording devices through the same input path as files."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: a second architecture for live input does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "ffmpeg-documentation"
+sources: "gstreamer-elements"

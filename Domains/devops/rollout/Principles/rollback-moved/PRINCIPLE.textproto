@@ -3,6 +3,21 @@ name: "Rollback Moved"
 law: "Rollback restores the previous digest, not a reconstruction from current source."
 why: "Rebuilding from current source may not reproduce what was running before."
 how: "Keep the previous artifact digest and automate rollback to it."
-deliberate_break: "Rollback from a moved branch is a rebuild, not a revert."
-practitioner_notes: "k8s-docs"
-practitioner_notes: "sre-book"
+scope: "Situations in Rollout that involve rollback moved."
+break_allowed: true
+deliberate_break {
+  condition: "Rollback from a moved branch is a rebuild, not a revert."
+  justification: "In the stated situation the trade-off for 'Rollback Moved' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "k8s-docs"
+  relevance: "Source supports principle 'Rollback Moved' (rollback-moved) of Rollout: Rollback restores the previous digest, not a reconstruction from current source."
+}
+evidence {
+  source_id: "sre-book"
+  relevance: "Source supports principle 'Rollback Moved' (rollback-moved) of Rollout: Rollback restores the previous digest, not a reconstruction from current source."
+}
+related_guides: "cloud-cost-halts"
+related_guides: "cloud-cost-second-largest"
+related_guides: "cloud-cost-tag"

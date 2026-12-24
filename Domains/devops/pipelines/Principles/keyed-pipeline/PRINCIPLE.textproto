@@ -3,7 +3,25 @@ name: "Keyed Pipeline"
 law: "Trigger pipelines by content key, not by branch name."
 why: "A branch-name trigger can run stale code if the branch was rebased or force-pushed."
 how: "Key pipelines to content hashes or immutable refs."
-deliberate_break: "A pipeline triggered by a branch name rather than a content key can run stale code."
-standards: "dora-metrics"
-standards: "slsa"
-practitioner_notes: "sre-book"
+scope: "Situations in Pipelines that involve keyed pipeline."
+break_allowed: true
+deliberate_break {
+  condition: "A pipeline triggered by a branch name rather than a content key can run stale code."
+  justification: "In the stated situation the trade-off for 'Keyed Pipeline' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "dora-metrics"
+  relevance: "Source supports principle 'Keyed Pipeline' (keyed-pipeline) of Pipelines: Trigger pipelines by content key, not by branch name."
+}
+evidence {
+  source_id: "slsa"
+  relevance: "Source supports principle 'Keyed Pipeline' (keyed-pipeline) of Pipelines: Trigger pipelines by content key, not by branch name."
+}
+evidence {
+  source_id: "sre-book"
+  relevance: "Source supports principle 'Keyed Pipeline' (keyed-pipeline) of Pipelines: Trigger pipelines by content key, not by branch name."
+}
+related_guides: "disaster-recovery-failover-half"
+related_guides: "disaster-recovery-path-recovery"
+related_guides: "disaster-recovery-rto"

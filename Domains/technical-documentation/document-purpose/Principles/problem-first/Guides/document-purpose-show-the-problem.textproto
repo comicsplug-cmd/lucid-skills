@@ -1,0 +1,33 @@
+id: "document-purpose-show-the-problem"
+principle_id: "problem-first"
+title: "Open with the problem."
+when: "A document starts with installation or code before the problem."
+when_not: "The scope of 'Problem First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Write the problem in one or two sentences."
+  condition: "always"
+  expected: "Observable result after completing 'Write the problem in one or two sentences'"
+}
+steps {
+  instruction: "Show who has the problem."
+  condition: "always"
+  expected: "Observable result after completing 'Show who has the problem'"
+}
+steps {
+  instruction: "Put the code and the install steps after the problem."
+  condition: "always"
+  expected: "Observable result after completing 'Put the code and the install steps after the problem'"
+}
+pitfalls: "The first screen shows flags with no problem."
+pitfalls: "The reader cannot tell if the tool fits the task."
+verify {
+  method: "observation"
+  pass_condition: "The first section names the problem."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The code follows the problem."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "writethedocs-guide-3"

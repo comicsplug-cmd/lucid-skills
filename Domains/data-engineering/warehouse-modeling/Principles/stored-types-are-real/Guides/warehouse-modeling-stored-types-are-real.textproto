@@ -1,0 +1,40 @@
+id: "warehouse-modeling-stored-types-are-real"
+principle_id: "stored-types-are-real"
+title: "Store numbers as numbers."
+when: "When working on warehouse modeling and the rule 'Stored Types Are Real' applies. A warehouse column's stored type is part of its meaning, not a display detail."
+when_not: "The scope of 'Stored Types Are Real' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Store numbers as numbers."
+  condition: "always"
+  expected: "Observable result after completing 'Store numbers as numbers'"
+}
+steps {
+  instruction: "Text that merely looks numeric is a defect to fix at ingestion."
+  condition: "always"
+  expected: "Observable result after completing 'Text that merely looks numeric is a defect to fix at ingestion'"
+}
+steps {
+  instruction: "If the deliberate break applies, record the reason: identifiers that look numeric (ZIP codes, phone numbers) are legitimately text."
+  condition: "always"
+  expected: "Observable result after completing 'If the deliberate break applies, record the reason: identifiers that look numeric (ZIP codes, phone numbers) are legitimately text'"
+}
+steps {
+  instruction: "Run the checks below on the result before you ship it."
+  condition: "always"
+  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+}
+pitfalls: "Numbers stored as text look correct and aggregate wrong."
+pitfalls: "The warehouse holds the stored form, so the stored form is the truth."
+pitfalls: "Storing measures as text is the defect."
+verify {
+  method: "observation"
+  pass_condition: "Confirm that a warehouse column's stored type is part of its meaning, not a display detail."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The defect is absent: storing measures as text does not occur."
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "dbt-snapshots"
+sources: "mode-sql-data-types"

@@ -1,0 +1,39 @@
+id: "narrative-set-the-reading-path"
+principle_id: "reading-path"
+title: "Set the reading path through the image"
+when: "The eye enters at an empty corner and leaves."
+when_not: "The scope of 'Reading Path' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Place contrast at the entry"
+  condition: "always"
+  expected: "Observable result after completing 'Place contrast at the entry'"
+}
+steps {
+  instruction: "Lead the eye to the subject"
+  condition: "always"
+  expected: "Observable result after completing 'Lead the eye to the subject'"
+}
+steps {
+  instruction: "Check from a distance"
+  condition: "always"
+  expected: "Observable result after completing 'Check from a distance'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Reading Path code artifact 1"
+  language: "rust"
+  body: "pub fn entry_contrast(entry: f32, others: f32) -> bool { entry >= others }"
+}
+pitfalls: "The eye enters at the border"
+pitfalls: "The subject is the last thing the eye finds"
+verify {
+  method: "observation"
+  pass_condition: "The eye enters at the entry point"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The path ends at the subject"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-illustration"

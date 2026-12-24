@@ -1,0 +1,39 @@
+id: "proportion-extrapolate-from-visible-anchors"
+principle_id: "anchor-extrapolate"
+title: "Extrapolate the hidden body from visible anchors"
+when: "A baggy coat hides the body and the figure looks like a bag."
+when_not: "The scope of 'Anchor Extrapolate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Find the visible anchors"
+  condition: "always"
+  expected: "Observable result after completing 'Find the visible anchors'"
+}
+steps {
+  instruction: "Construct the hidden skeleton"
+  condition: "always"
+  expected: "Observable result after completing 'Construct the hidden skeleton'"
+}
+steps {
+  instruction: "Hang the cloth from the skeleton"
+  condition: "always"
+  expected: "Observable result after completing 'Hang the cloth from the skeleton'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Anchor Extrapolate code artifact 1"
+  language: "rust"
+  body: "pub fn anchor_scale(head: f32, wrist: f32) -> f32 { head / wrist }"
+}
+pitfalls: "The figure has no body under the coat"
+pitfalls: "The wrist sits at the wrong height"
+verify {
+  method: "observation"
+  pass_condition: "Visible anchors set the scale"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "The hidden body follows the canon"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-figure-anatomy"

@@ -1,0 +1,39 @@
+id: "stress-check-stress-with-polarised-light"
+principle_id: "cold-check"
+title: "Check the piece for stress with polarised light"
+when: "A clear plate shows strong colour bands before sale."
+when_not: "The scope of 'Cold Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+steps {
+  instruction: "Put the piece between crossed polarisers"
+  condition: "always"
+  expected: "Observable result after completing 'Put the piece between crossed polarisers'"
+}
+steps {
+  instruction: "Check the bands"
+  condition: "always"
+  expected: "Observable result after completing 'Check the bands'"
+}
+steps {
+  instruction: "Re-anneal if strong"
+  condition: "always"
+  expected: "Observable result after completing 'Re-anneal if strong'"
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Cold Check code artifact 1"
+  language: "rust"
+  body: "pub fn stressed(bands: u32) -> bool { bands == 0 }"
+}
+pitfalls: "The plate cracks in the buyer car"
+pitfalls: "No one checked the stress"
+verify {
+  method: "observation"
+  pass_condition: "Each clear piece has a stress check"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+verify {
+  method: "observation"
+  pass_condition: "Strong bands trigger a re-anneal"
+  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+}
+sources: "example-glass"

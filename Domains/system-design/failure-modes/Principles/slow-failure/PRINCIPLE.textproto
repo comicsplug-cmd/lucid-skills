@@ -3,7 +3,25 @@ name: "Slow Failure"
 law: "Slow holds resources while fast fails cleanly."
 why: "A dependency that never answers consumes every thread and turns a partial problem into a full outage."
 how: "Enumerate down, slow, erroring and wrong separately and bound each call with a timeout and concurrency limit."
-deliberate_break: "A batch job with its own outer deadline may wait. Unbounded waits in a request path are the defect."
-practitioner_notes: "aws-backoff"
-practitioner_notes: "aws-queue-backlogs-pool"
-practitioner_notes: "wikipedia-fallacies-distributed"
+scope: "Situations in Failure Modes that involve slow failure."
+break_allowed: true
+deliberate_break {
+  condition: "A batch job with its own outer deadline may wait. Unbounded waits in a request path are the defect."
+  justification: "In the stated situation the trade-off for 'Slow Failure' changes so the exception is justified."
+  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+}
+evidence {
+  source_id: "aws-backoff"
+  relevance: "Source supports principle 'Slow Failure' (slow-failure) of Failure Modes: Slow holds resources while fast fails cleanly."
+}
+evidence {
+  source_id: "aws-queue-backlogs-pool"
+  relevance: "Source supports principle 'Slow Failure' (slow-failure) of Failure Modes: Slow holds resources while fast fails cleanly."
+}
+evidence {
+  source_id: "wikipedia-fallacies-distributed"
+  relevance: "Source supports principle 'Slow Failure' (slow-failure) of Failure Modes: Slow holds resources while fast fails cleanly."
+}
+related_guides: "failure-modes-abort-condition"
+related_guides: "failure-modes-distributed-fallacies"
+related_guides: "failure-modes-graceful-degradation"
