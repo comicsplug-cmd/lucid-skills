@@ -11,13 +11,13 @@ gates, deterministic per-domain `skill.pb` compiler, v5→v6 migration), and L3
 `SKILL.md` rendering, domain-first installer, fetching updater with atomic
 rollback, pure-Rust `check`, pack-delivery installers and CI) are merged. Legacy
 v5 modules and `route`/`find`/`brief` commands are removed.
-`Domains/` is flat v6 (`DOMAIN.textproto` per domain; 6 `active` domains —
-`ai-engineering`, `design`, `natural-language`, `programming`, `rust` (renamed
-from the Rust-only `programming-languages` per section 8.4), and `system-design`
-— and 53 `draft` domains per L4.4 until domains pass L3/L4 and record `Evals/`
-suites; local source HTML lives in `Assets/` with pinned `sha256`). L4 foundation
-content is complete; L5 archetype pilots are in progress (`ai-engineering` done,
-non-code pilot next).
+`Domains/` is flat v6 (`DOMAIN.textproto` per domain; 7 `active` domains —
+`ai-engineering`, `art-history` (non-code pilot), `design`, `natural-language`,
+`programming`, `rust` (renamed from the Rust-only `programming-languages` per
+section 8.4), and `system-design` — and 52 `draft` domains per L4.4 until domains
+pass L3/L4 and record `Evals/` suites; local source HTML lives in `Assets/` with
+pinned `sha256`). L4 foundation content is complete and L5 archetype pilots are
+complete (`system-design`, `ai-engineering`, and non-code pilot `art-history`).
 
 ## 1. Model
 
@@ -531,10 +531,13 @@ Layers merge and push in this strict order. Never push a layer that breaks
    executed or specimen artifacts, golden routing sets, and paired task evals.
    `programming-languages` taxonomy is resolved (renamed to `rust` and promoted
    to `active`). Pushed per completed domain.
-6. **L5 Archetype pilots**: complete standalone `system-design`, `ai-engineering`,
-   and one non-code domain (`art-history` or `ceramics`) to full L3/L4 standards
-   with medium-native artifacts, real sources, zero placeholder stubs. Run
-   with/without-skill task evals. Push per pilot.
+6. **L5 Archetype pilots (Done)**: standalone `system-design`, `ai-engineering`,
+   and the non-code pilot `art-history` are complete and `active` at full L1–L4
+   standards with medium-native artifacts (Python CODE in `ai-engineering`;
+   specimens, worked examples, diagrams and checklist specs in `art-history`),
+   live-verified external sources, zero placeholder stubs, golden routing suites
+   (55/58 and 24/24 Top-5 respectively), and paired blind/guided task evals.
+   Pushed per pilot.
 7. **L6 Scale and release**: complete remaining domains in authoring waves and
    theme bundles as standalone packs; publish versioned per-domain `.skill.pb`
    release assets with SHA-256 on Codeberg. Push per theme wave.

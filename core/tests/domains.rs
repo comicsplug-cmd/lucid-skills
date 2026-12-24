@@ -22,7 +22,7 @@ fn all_domains_load_from_flat_v6_store_and_pass_l1_l2() {
     assert_eq!(
         domains.len(),
         59,
-        "expected 59 flat domains (ai-engineering, design, natural-language, programming, rust, system-design active after L3/L4, remaining draft)"
+        "expected 59 flat domains (ai-engineering, art-history, design, natural-language, programming, rust, system-design active after L5, remaining draft)"
     );
     assert_eq!(dirs.len(), domains.len());
 
@@ -41,8 +41,8 @@ fn all_domains_load_from_flat_v6_store_and_pass_l1_l2() {
         .iter()
         .filter(|d| d.status == DomainStatus::Draft)
         .count();
-    assert_eq!(active, 6);
-    assert_eq!(draft, 53);
+    assert_eq!(active, 7);
+    assert_eq!(draft, 52);
 }
 
 #[test]

@@ -1,9 +1,24 @@
 id: "art-history"
 title: "Art History"
-description: "Art history craft: analyse works, read context, and trace provenance and attribution."
+description: "Art history craft: formal and visual analysis before interpretation, naming formal elements, like-for-like comparison, historical context and patronage before meaning, evidence-based attribution, and dated provenance chains with explicit gaps. Use when writing museum labels, catalogue entries, visual analysis essays, iconographic readings, attribution memos, or provenance histories for paintings, sculpture, prints, drawings, and decorative arts. Trigger for describe before interpret, formal elements, line colour composition analysis, compare like with like, patronage and context, iconography and vanitas meaning, connoisseurship, attribution evidence, workshop of vs attributed to, provenance chain of ownership, 1933-1945 gaps, and catalogue raisonne entries. DO NOT trigger for aesthetic value judgments and criticism of living artists (art-criticism), cleaning/restoration/condition treatment (art-conservation), or exhibition logistics and gallery layout (curation)."
 theme: "art"
-status: DOMAIN_STATUS_DRAFT
+status: DOMAIN_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
-workflow: "Name the default answer. Name its opposite. Then move to the third answer that comes from a fact of this case. Break a law only on purpose, with a reason from this case. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
-primary_medium: MEDIUM_CODE
+workflow: "1. Inspect and record the object physically (medium, support, dimensions, condition) and write a neutral visual inventory of figures, positions, space, light, and value before any interpretive or mood claim. 2. Name the specific formal elements (line, value contrast, colour temperature/saturation, spatial depth, scale, texture) that carry any asserted effect, replacing vague evaluative adjectives. 3. Establish historical context before meaning: numeric date, place of production, original site and viewing position, patron or commissioner, intended function, and period iconographic codes; run comparisons only between works of matching kind, medium, scale class, and date window. 4. For authorship and history, separate evidence buckets (documentary, technical-scientific, stylistic, provenance) from calibrated attribution qualifiers, and record every owner with date, source citation, and identity bridge while marking undocumented intervals as numbered GAPs with 1933-1945 risk flags."
+primary_medium: MEDIUM_TEXT
 schema_version: "6"
+exclusions {
+  topic: "aesthetic value judgments, evaluative criticism, and critique of contemporary living artists"
+  redirect_domain: "art-criticism"
+}
+exclusions {
+  topic: "cleaning, varnish removal, structural restoration, and conservation treatment proposals"
+  redirect_domain: "art-conservation"
+}
+exclusions {
+  topic: "exhibition planning, gallery layout, hanging schemes, and loan logistics"
+  redirect_domain: "curation"
+}
+related_domains: "art-criticism"
+related_domains: "art-conservation"
+related_domains: "curation"

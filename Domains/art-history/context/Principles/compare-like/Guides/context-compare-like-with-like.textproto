@@ -1,39 +1,71 @@
 id: "context-compare-like-with-like"
 principle_id: "compare-like"
 title: "Compare the work with works of the same kind"
-when: "A fresco is compared with an oil painting with no note."
-when_not: "The scope of 'Compare Like' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "When building a comparative table, workshop comparison, or connoisseurship argument about stylistic similarity or difference between works."
+when_not: "When comparing two market prices, auction estimates, or insurance valuations (an economic valuation task) or physical conservation treatment methods (art-conservation)."
+prerequisites: "Object record (medium, support, dimensions, and condition notes) and a clear calibrated image or direct access to the work"
+prerequisites: "Museum catalogue raisonne, archival, or technical reports relevant to the specific principle and the work under study"
 steps {
-  instruction: "Pick works of the same kind"
-  condition: "always"
-  expected: "Observable result after completing 'Pick works of the same kind'"
+  instruction: "State the comparison question in one sentence: attribution to one hand, differentiation of two hands, change over time, or diffusion of a motif."
+  condition: "First, before selecting comparanda"
+  expected: "The question names whether medium, date, function, and size are being held constant or deliberately varied."
 }
 steps {
-  instruction: "Compare one element at a time"
-  condition: "always"
-  expected: "Observable result after completing 'Compare one element at a time'"
+  instruction: "Build a control line for each candidate comparandum: object class (altarpiece, portrait bust, cabinet miniature, architectural capital), support and medium, date window, original function, and dimensions."
+  condition: "Before placing images side by side"
+  expected: "Comparanda share the same object class and medium, or any mismatch is flagged in bold at the top of the comparison."
 }
 steps {
-  instruction: "State the basis"
-  condition: "always"
-  expected: "Observable result after completing 'State the basis'"
+  instruction: "Align date windows explicitly and label sub-periods: group works from within one generation or workshop activity span before comparing across wider period boundaries."
+  condition: "After establishing object class and medium"
+  expected: "Date ranges are stated numerically for each work, and comparisons outside a shared window are labelled chronological comparisons, not direct workshop peers."
+}
+steps {
+  instruction: "Compare one formal variable at a time across all comparanda (for example underdrawing line weight, then drapery fold geometry, then hand proportions) using the same metric."
+  condition: "Once the baseline and date windows are fixed"
+  expected: "Each matrix row measures the identical feature across every work with parallel descriptions and no switching criteria mid-row."
+}
+steps {
+  instruction: "Conclude with a bounded finding that separates shared period conventions from individual habits: state what belongs to the workshop norm and what differs."
+  condition: "At the end of the comparison"
+  expected: "The conclusion names at least one feature shared because of period convention and at least one feature that differs within that shared baseline."
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Compare Like code artifact 1"
-  language: "rust"
-  body: "pub fn same_kind(a: &str, b: &str) -> bool { a == b }"
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Comparative paragraph: cross-kind mismatch corrected to like-for-like"
+  body: "Before:\nAn equestrian bronze over life size and a small carved ivory devotional plaque show two very different approaches to form: the bronze is commanding and three-dimensional, while the ivory is cramped, miniature, and lacking in spatial power.\n\nAfter:\nComparison baseline: two Italian marble portrait busts, both life-size (height 62 cm and 66 cm), carved c. 1515-1525 for domestic palace niches (medium, scale, function, and date held constant). Compare drill work first: Bust A uses deep undercutting along the hair curls and beard locks, leaving dark shadow channels that articulate each curl at two metres' viewing distance. Bust B uses shallow surface chiselling and engraved line for hair strands, keeping shadow intervals shallow and continuous across the cheek. Compare truncation next: A cuts horizontally at mid-chest with a plain socle transition, whereas B bevels the lower edge outward and inserts a fictive tasselled border. note: Holding medium (marble), scale (c. 65 cm), function (palace portrait bust), and date window (c. 1515-1525) constant makes deep drill undercutting versus shallow chiselling a meaningful difference between makers rather than a trivial consequence of bronze casting versus ivory carving."
 }
-pitfalls: "The comparison mixes media"
-pitfalls: "The difference comes from the material"
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Controlled comparison matrix template (same kind, period, medium)"
+  body: "CONTROL LINE (must match or be flagged):\n  Object class: [e.g. half-length panel portrait, 45-65 cm on oak]\n  Medium & support: [oil on oak panel / marble / bronze / tempera on poplar]\n  Date window: [e.g. c. 1525-1545]\n  Original function & setting: [domestic portrait / votive chapel altarpiece / choir stall]\n\nROW VARIABLES (one variable per row, same observation wording pattern):\n  Row 1 - Preparation / underdrawing: visible ground colour; underdrawing line density and medium.\n  Row 2 - Contour handling: continuous sharp contour vs broken or soft transition at silhouette.\n  Row 3 - Drapery or surface structure: fold construction logic (engraving-like parallel hatching, broad sculptural facets, or fluid brush modulation).\n  Row 4 - Hands and extremities: proportion ratio of hand length to head length (measure on image in pixels and convert).\n  Row 5 - Background and depth: gold ground, architectural niche, landscape view, or flat curtain.\n  Row 6 - Attribution-relevant diagnostic: feature repeated identically across documented autograph works.\nnote: Measure ratios on calibrated orthographic photographs of the objects, not on angled auction-house perspective shots where vertical compression skews hand-to-head ratios."
+}
+fallbacks {
+  condition: "Only one securely documented comparison work survives for a proposed group attribution."
+  strategy: "Compare the candidate work against a dated workshop norm reconstructed from several documented examples, and state explicitly that single-object control is weak evidence."
+}
+fallbacks {
+  condition: "Comparanda have very different states of preservation (heavy overpaint versus clean surface)."
+  strategy: "Restrict comparison to underlying structure, drawing, or infrared-reflectography underdrawing evidence, and exclude surface colour nuance from the argument until conservation records are checked."
+}
+pitfalls: "Comparing a preparatory pen sketch with a finished oil painting and citing loose sketch lines as proof of a looser personal style."
+pitfalls: "Using modern photographic scale as if all reproduced images were life size (a miniature printed larger than a monumental fresco)."
+pitfalls: "Mixing workshop-period norms with individual hand traits, so standard period features (such as gold tooling patterns in a whole century) are treated as one master's signature."
+pitfalls: "Selecting only confirming comparanda (cherry-picking) while ignoring dated works that share the proposed master's name but contradict the stylistic habit."
 verify {
-  method: "observation"
-  pass_condition: "The compared works share a kind"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "baseline equality check"
+  pass_condition: "Every comparandum has object class, medium/support, numeric date window, and dimensions listed; any mismatch is explicitly flagged and excluded from stylistic inference."
+  limit: "Formal matching of labels cannot verify physical measurements unless catalogue or measured dimensions are cited."
 }
 verify {
-  method: "observation"
-  pass_condition: "Each comparison states its basis"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "one-variable row check"
+  pass_condition: "Each comparison row applies the identical measurement or feature description to all comparanda before moving to the next feature."
+  limit: "The matrix verifies methodical procedure, not whether the chosen features are diagnostic of authorship."
 }
-sources: "example-art-history"
+verify {
+  method: "counter-example check"
+  pass_condition: "At least one documented counter-example or alternative comparandum is addressed or its absence from the literature is noted."
+  limit: "Finding counter-examples depends on available catalogue raisonne and museum corpus access."
+}
+sources: "wikipedia-art-history-comparison"
+sources: "wikipedia-art-history-peers"

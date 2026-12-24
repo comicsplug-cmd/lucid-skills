@@ -24,30 +24,30 @@ We build and push in strict dependency order defined in `SYSTEM.md` section 9:
 | L2 | Canonical store loader, L1/L2 gates, per-domain `skill.pb` compiler, v5→v6 migration | Done |
 | L3 | Binary-only runtime CLI, L3/L4 gates, domain-first installer, real updater | Done |
 | L4 | Standalone foundation domains (`natural-language`, `design`, `system-design`, `programming`) + `programming-languages` -> `rust` taxonomy | Done |
-| L5 | Archetype pilots (`ai-engineering` Done, `system-design` already active; non-code pilot next) | In progress |
+| L5 | Archetype pilots (`ai-engineering` Done, `system-design` already active; non-code pilot `art-history` Done) | Done |
 | L6 | Remaining domain waves and per-domain binary release packs | Pending |
 
-### Corpus status after L3
+### Corpus status after L5
 
-`Domains/` is the flat v6 canonical store with **5 `active` domains (`design`,
-`natural-language`, `programming`, `rust`, and `system-design`) and 54 `draft`
-domains**. L4 foundation content is complete: `programming-languages` (Rust-only)
-was renamed back to `rust` per `SYSTEM.md` 8.4; `natural-language`, `design`,
-`system-design`, `programming`, and `rust` are active L1–L4 with live-verified
-sources, substantive artifacts (specimens, HTML/CSS, 26 executed Python artifacts
-in `programming`, 20 in `system-design`, tested Rust snippets in `rust`), 100%
-Top-5 golden routing on their golden sets, and paired deterministic task evals.
-Next is L5 archetype pilots (`ai-engineering`, non-code pilot; `system-design`
-is already active).
-Under L4.4, remaining migrated domains stay `draft` until the L4–L6 authoring
+`Domains/` is the flat v6 canonical store with **7 `active` domains (`ai-engineering`,
+`art-history`, `design`, `natural-language`, `programming`, `rust`, and
+`system-design`) and 52 `draft` domains**. L4 foundation content and L5 archetype
+pilots are complete: `programming-languages` (Rust-only) was renamed back to
+`rust` per `SYSTEM.md` 8.4; `ai-engineering` (58 principles, 29 executed Python
+artifacts, 55/58 Top-5 routing) and the non-code pilot `art-history` (6 principles,
+12 specimen/worked-example/diagram/checklist artifacts, 13 live-verified external
+quotes, 24/24 Top-5 routing) are active L1–L4 alongside `natural-language`,
+`design`, `system-design`, `programming`, and `rust`. All active domains carry
+paired blind/guided deterministic task evals showing guided improvement.
+Under L4.4, remaining migrated domains stay `draft` until the L6 authoring
 waves bring them through L3/L4 with substantive artifacts and `Evals/` records. Legacy
 v5 modules, commands (`route`/`find`/`brief`), and the `~/.local/share/lucid/Domains`
 source-store runtime dependency are removed.
 
-Consequences while the corpus is `draft`:
+Consequences while 52 domains remain `draft`:
 
-- `lucid gate` (default) checks L1+L2 on all 59 domains and L3+L4 on `active` ones
-  (0 today). `lucid gate --tier L3,L4` explicitly evaluates every domain's readiness.
+- `lucid gate` (default) checks L1+L2 on all 59 domains and L3+L4 on the 7 `active` ones.
+  `lucid gate --tier L3,L4` explicitly evaluates every domain's readiness.
 - `lucid install --all`, `lucid install --theme ...`, and default runtime search
   exclude drafts. Pass `--include-draft` to opt into a draft domain or pack.
 - `--pack FILE` with `search`/`retrieve`/`list`/`show` reads that exact pack.

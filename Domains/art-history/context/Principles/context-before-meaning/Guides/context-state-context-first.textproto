@@ -1,39 +1,71 @@
 id: "context-state-context-first"
 principle_id: "context-before-meaning"
 title: "State the context before the meaning"
-when: "The work is read as a modern statement with no date or use."
-when_not: "The scope of 'Context Before Meaning' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "When interpreting subject matter, symbols, inscriptions, gestures, or narrative choice in a historical work whose patron, site, audience, or ritual use can be investigated."
+when_not: "When the task is formal colour or line description alone with no meaning claim (use formal-vocabulary) or modern graphic design semiotics for contemporary commercial packaging."
+prerequisites: "Object record (medium, support, dimensions, and condition notes) and a clear calibrated image or direct access to the work"
+prerequisites: "Museum catalogue raisonne, archival, or technical reports relevant to the specific principle and the work under study"
 steps {
-  instruction: "Name date and place"
-  condition: "always"
-  expected: "Observable result after completing 'Name date and place'"
+  instruction: "Establish object date, place of production, and original location or building type: church chapel, guild hall, funerary monument, domestic studiolo, public square, or portable devotional object."
+  condition: "Before proposing any symbolic meaning"
+  expected: "A context header gives numeric date or range, production city/region, and original setting (or explicitly states that original location is unknown)."
 }
 steps {
-  instruction: "Name maker and use"
-  condition: "always"
-  expected: "Observable result after completing 'Name maker and use'"
+  instruction: "Identify patron or commissioner, workshop structure, and audience: who paid, who owned or displayed it, what institution governed it, and from what physical viewing position it was seen."
+  condition: "After dating and placing the work"
+  expected: "Patron or patron group, expected viewer group, and viewing distance/height are named with documentary source or labelled inference."
 }
 steps {
-  instruction: "Write meaning after context"
-  condition: "always"
-  expected: "Observable result after completing 'Write meaning after context'"
+  instruction: "Record intended function: liturgical action, votive donation, civic commemoration, dynastic marriage gift, private devotion, tomb commemoration, or commercial sale on the open market."
+  condition: "Before reading iconographic details as personal expression"
+  expected: "Function is stated in concrete activity terms (e.g. mass celebrated on the altar in front of it, donor commemoration, private hours of prayer)."
+}
+steps {
+  instruction: "Match iconographic motifs and inscriptions to period textual and visual conventions: scripture passages, saints' legends, sermon themes, emblem books, heraldry, classical quotations known to the patron's milieu."
+  condition: "When interpreting specific attributes, gestures, or text"
+  expected: "Every symbolic reading cites a period source, parallel motif from the same milieu, or documented liturgical practice rather than modern intuition alone."
+}
+steps {
+  instruction: "State the meaning hypothesis in bounded form with alternative period-plausible readings and evidence that would disprove it."
+  condition: "After context and convention evidence are assembled"
+  expected: "The interpretation sentence cites patron, setting, and convention, and names at least one constraint or open question."
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Context Before Meaning code artifact 1"
-  language: "rust"
-  body: "pub fn context_fields(date: bool, place: bool, use_: bool) -> bool { date && place && use_ }"
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Iconographic interpretation: modern psychological reading corrected by period context"
+  body: "Before:\nThe human skull on the table in this seventeenth-century Dutch still life reveals the painter's morbid obsession with death and personal psychological despair. The extinguished candle beside it shows his own creativity had been snuffed out by depression.\n\nContext block (placed before interpretation):\nDate and place: oil on panel, Netherlands, c. 1640-1650 (Leiden or Haarlem school circle). Setting and audience: bourgeois domestic interior or scholarly cabinet; buyers in a Protestant urban mercantile culture familiar with devotional literature and Latin mottoes. Function and convention: the still life belongs to the vanitas / memento mori genre; skull, burning or extinguished candle, hourglass, soap bubble, and books are conventional reminders of bodily transience and the passing of earthly study.\n\nAfter (meaning grounded in context):\nWithin the vanitas convention, the skull and spent candle address the viewer directly as a memento mori - a call to reflect on the brevity of life and the limits of scholarly or worldly attainment, rather than serving as a coded confession of clinical despair. The juxtaposition with books and scholarly instruments sharpens the moral point that learning alone cannot secure permanence. note: Context (date, region, domestic scholarly audience, Protestant memento mori convention) precedes meaning and replaces anachronistic psychoanalysis with a documented period code."
 }
-pitfalls: "The meaning ignores the patron"
-pitfalls: "The date is missing from the entry"
+artifacts {
+  kind: ARTIFACT_KIND_DIAGRAM
+  label: "Context dossier structure required before an iconographic claim"
+  body: "+---------------------------------------------------------------+\n| 1. OBJECT & DATE: medium, dimensions, numeric date/range       |\n|    (documented record vs stylistic estimate stated)           |\n+------------------------------+--------------------------------+\n                               v\n+---------------------------------------------------------------+\n| 2. ORIGINAL SITE & VIEWING POSITION: chapel, tomb, palace,     |\n|    street, private study; height from floor; distance viewed   |\n+------------------------------+--------------------------------+\n                               v\n+---------------------------------------------------------------+\n| 3. PATRON, WORKSHOP & MARKET: commissioner or guild/altar      |\n|    fraternity; contract, payment record, or open-market sale   |\n+------------------------------+--------------------------------+\n                               v\n+---------------------------------------------------------------+\n| 4. FUNCTION & ICONOGRAPHIC CODE: ritual use; period texts,     |\n|    inscriptions, heraldry, parallel works from same milieu     |\n+------------------------------+--------------------------------+\n                               v\n+---------------------------------------------------------------+\n| 5. MEANING HYPOTHESIS: bounded claim + rival reading +         |\n|    disconfirming evidence (what find would overturn claim)     |\n+---------------------------------------------------------------+\nnote: Steps 1-4 must be non-empty (or explicitly marked 'unknown - gap') before Step 5 may assert a historical meaning."
+}
+fallbacks {
+  condition: "Patron and original location are completely unknown (for example an unprovenanced antiquities-market object)."
+  strategy: "State patronage and original site as unknown, narrow context only to securely dated parallels from excavated contexts, and lower confidence language for all iconographic claims."
+}
+fallbacks {
+  condition: "Original polychromy, gilding, or inscription has been overpainted, erased, or cleaned away."
+  strategy: "Use conservation imaging, early photographs, or engraved reproductions made before the alteration, and explicitly mark which contextual readings depend on reconstructed appearance."
+}
+pitfalls: "Applying Freudian or Jungian archetypes directly to pre-modern workshop production without evidence that the patron or artist's milieu shared that conceptual framework."
+pitfalls: "Assuming every object on a table is a coded symbol when feast, banquet, or flower pieces also belong to display, abundance, and botanical recording traditions."
+pitfalls: "Treating an artist's biography (tragic life, exile, illness) as the default key to a work that was painted to a patron's explicit contractual specification."
+pitfalls: "Reading a view of a building as topographically faithful when decorative urban vedute routinely rearranged landmarks for flattery or composition."
 verify {
-  method: "observation"
-  pass_condition: "The context is stated"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "context-block completeness check"
+  pass_condition: "Context header states numeric date/range, production region, setting (or unknown flag), and function before the first interpretive paragraph."
+  limit: "Completeness of a context header checks method order, not the truth of uncertain patron dates."
 }
 verify {
-  method: "observation"
-  pass_condition: "The meaning cites the context"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "period-source citation check"
+  pass_condition: "Every specific symbolic reading cites at least one pre-1900 text, inscription, contract, inventory, or same-period parallel motif."
+  limit: "Citing a period text shows contemporaneous availability of the idea, not proof that this specific patron intended it."
 }
-sources: "example-art-history"
+verify {
+  method: "viewing-condition check"
+  pass_condition: "Interpretation accounts for original viewing distance and height (e.g. high choir-stall relief or low devotional panel) rather than close-up museum lighting alone."
+  limit: "Original placement reconstructions are sometimes approximate when altarpiece frames or architectural settings are lost."
+}
+sources: "wikipedia-art-history-context"
+sources: "wikipedia-art-history-patrons"
