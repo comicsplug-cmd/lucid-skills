@@ -22,7 +22,7 @@ fn all_domains_load_from_flat_v6_store_and_pass_l1_l2() {
     assert_eq!(
         domains.len(),
         59,
-        "expected 59 flat domains (natural-language and rust active after L3/L4, remaining draft)"
+        "expected 59 flat domains (design, natural-language, rust active after L3/L4, remaining draft)"
     );
     assert_eq!(dirs.len(), domains.len());
 
@@ -41,8 +41,8 @@ fn all_domains_load_from_flat_v6_store_and_pass_l1_l2() {
         .iter()
         .filter(|d| d.status == DomainStatus::Draft)
         .count();
-    assert_eq!(active, 2);
-    assert_eq!(draft, 57);
+    assert_eq!(active, 3);
+    assert_eq!(draft, 56);
 }
 
 #[test]
@@ -70,7 +70,7 @@ fn migrated_corpus_preserves_evidence_and_artifacts() {
         .iter()
         .find(|d| d.id == "design")
         .expect("design domain present");
-    assert_eq!(active.status, DomainStatus::Draft);
+    assert_eq!(active.status, DomainStatus::Active);
     assert!(!active.components.is_empty());
     assert!(!active.standards.is_empty() || !active.practitioner_notes.is_empty());
     for d in &domains {

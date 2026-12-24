@@ -1,39 +1,52 @@
 id: "necessity-remove-the-useless-element"
 principle_id: "no-useless-element"
-title: "Remove every element without a use."
+title: "Remove elements that carry no task purpose"
 when: "A screen, a page, or a component has elements with no clear job."
-when_not: "The scope of 'No Useless Element' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when_not: "Element carries orientation or brand meaning that measurably aids user trust or wayfinding (such as a single clear brand mark at top of a form). Never remove accessibility labels, legal notices, or safety warnings merely to reduce element count."
+prerequisites: "Exact measurements, real content strings, or user task facts for the case"
+prerequisites: "Target medium context and audience constraints"
 steps {
-  instruction: "List every element on the screen."
+  instruction: "Number every distinct visual container, divider, badge, and control on a screenshot of the view."
   condition: "always"
-  expected: "Observable result after completing 'List every element on the screen'"
+  expected: "Inventory lists every element with a unique ID."
 }
 steps {
-  instruction: "Write the job of each element in one sentence."
+  instruction: "Write one sentence per element answering: what task job or fact does this element provide that no other element provides?"
   condition: "always"
-  expected: "Observable result after completing 'Write the job of each element in one sentence'"
+  expected: "Each element has a stated job or is marked `none stated`."
 }
 steps {
-  instruction: "Remove each element with no job."
-  condition: "always"
-  expected: "Observable result after completing 'Remove each element with no job'"
+  instruction: "Remove elements with no stated job, starting with decorative wrappers and duplicate labels."
+  condition: "job field is `none stated`"
+  expected: "Count of elements decreases and layout gap absorbs their space cleanly."
 }
 steps {
-  instruction: "Check the screen again after each removal."
+  instruction: "Test core task completion after each batch of removals; restore an element only if task completion or comprehension measurably worsens."
   condition: "always"
-  expected: "Observable result after completing 'Check the screen again after each removal'"
+  expected: "Task completion time and error count do not regress after removals."
 }
-pitfalls: "A status badge shows Live on a static site."
-pitfalls: "An element stays because it looks good in a mockup."
-pitfalls: "A decorative icon repeats a label that is already clear."
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Remove elements that carry no task purpose specimen"
+  language: "text"
+  body: "Before (7 containers around one form): Hero gradient banner with generic illustration (job: none) -> Card with title 'Form section' + subtitle 'Fill out the fields below' (job: redundant label) -> Horizontal divider -> Form fields -> Decorative divider -> Secondary 'More info' button opening empty modal (job: none) -> Submit.\nAfter (2 meaningful zones): Grouped field labels with clear section heading naming what form does -> Primary Submit button. Removed banner, redundant subtitle card, two dividers, and empty modal button (5 non-signal elements removed)."
+}
+fallbacks {
+  condition: "Stakeholder insists on keeping an unproven banner"
+  strategy: "Hide element behind feature flag and measure task completion or click-through with vs without it (A/B or usability session)."
+}
+pitfalls: "Removing error help text or field hints as 'useless words' when they prevent submission mistakes."
+pitfalls: "Keeping unused placeholder panels on dashboards (`Widget coming soon`) — empty space is better than dead chrome."
+pitfalls: "Collapsing everything into a single ungrouped list so useful structure disappears along with decoration."
+pitfalls: "Over-correction: stripping navigation breadcrumbs from deep nested hierarchies where users lose location context."
 verify {
-  method: "observation"
-  pass_condition: "Each element on the screen has a job written in one sentence."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "element job audit"
+  pass_condition: "100% of remaining visual elements have a one-sentence task or orientation job recorded"
+  limit: "Recorded job is author claim; validate claims in user observation."
 }
 verify {
-  method: "observation"
-  pass_condition: "No element shows a state that the system does not have."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "before/after task test"
+  pass_condition: "Representative users complete the view's main task with equal or fewer errors after removals"
+  limit: "Small sample may not catch rare edge-case navigation losses."
 }
 sources: "nng-empty-states"

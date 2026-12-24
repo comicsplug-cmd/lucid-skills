@@ -1,33 +1,52 @@
 id: "necessity-make-every-element-signal"
 principle_id: "signal-not-ornament"
-title: "Give every visual element a signal."
+title: "Make every visual element carry meaning or remove it"
 when: "A design adds colour, borders, shadows, or icons without a stated purpose."
-when_not: "The scope of 'Signal Not Ornament' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when_not: "Element establishes consistent brand identity that aids recognition across product touchpoints while not competing with functional hierarchy. Keep semantic status colors and focus rings because they carry state and keyboard-navigation signals."
+prerequisites: "Exact measurements, real content strings, or user task facts for the case"
+prerequisites: "Target medium context and audience constraints"
 steps {
-  instruction: "For each visual element, write the signal that it carries."
+  instruction: "Inventory every distinct visual treatment (tints, borders, shadows, badge colors, icon styles) on the view."
   condition: "always"
-  expected: "Observable result after completing 'For each visual element, write the signal that it carries'"
+  expected: "Inventory table lists all treatments with frequency counts."
 }
 steps {
-  instruction: "Remove the element if the signal is absent."
+  instruction: "Write the exact information signal each treatment encodes (`error only`, `clickable`, `disabled`, `selected`)."
   condition: "always"
-  expected: "Observable result after completing 'Remove the element if the signal is absent'"
+  expected: "Every treatment maps to one consistent semantic meaning."
 }
 steps {
-  instruction: "Make sure a clickable element still shows that it is clickable."
+  instruction: "Unify elements encoding the same meaning onto one token and remove treatments with no assigned signal."
   condition: "always"
-  expected: "Observable result after completing 'Make sure a clickable element still shows that it is clickable'"
+  expected: "Token count drops and duplicate meanings share a single style."
 }
-pitfalls: "Flat styling removes the signifier from a button."
-pitfalls: "A colour carries meaning with no text or shape backup."
+steps {
+  instruction: "Verify signal holds in grayscale or color-blind simulation by pairing color signals with shape, text, or position."
+  condition: "always"
+  expected: "Meaning remains distinguishable without relying solely on hue."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Make every visual element carry meaning or remove it specimen"
+  language: "text"
+  body: "Before: Card uses 3 border colors (blue, purple, teal), 2 shadow strengths, and 5 pill badge colors (orange, pink, cyan, yellow, gray) with no legend — badges encode nothing consistent.\nAfter token map: Border neutral gray #D1D5DB for all cards; shadow reserved ONLY for floating menus/modals (elevation signal); badge styles reduced to 3 semantic states — Success (green tint + 'Active' text), Warning (amber tint + 'At risk' text), Neutral (gray + 'Draft' text).\nnote: 11 decorative treatments collapsed to 4 meaningful tokens; every color change carries a named state."
+}
+fallbacks {
+  condition: "Brand guidelines require decorative brand motif background"
+  strategy: "Confine motif to masthead or non-content footer area and keep content surfaces flat neutral so motif never interferes with reading."
+}
+pitfalls: "Inventing a legend for arbitrary colors after the fact — if users don't naturally decode it without reading a manual, cut it."
+pitfalls: "Using shadows on static cards and modals identically so elevation hierarchy means nothing."
+pitfalls: "Removing functional focus outlines or link underlines thinking they are ornament — link underline and focus ring ARE signal."
+pitfalls: "Over-correction: stripping icons from icon+label toolbar buttons where icon speeds expert scanning — keep when pair aids recognition."
 verify {
-  method: "observation"
-  pass_condition: "Each visual element has a named signal."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "token-to-signal table audit"
+  pass_condition: "Every distinct color/border/shadow token on view maps to at least one consistent semantic meaning in a written table"
+  limit: "Audit table is author-curated; run user recall test for critical states."
 }
 verify {
-  method: "observation"
-  pass_condition: "Each control shows that it is a control."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "grayscale legibility check"
+  pass_condition: "Converting screenshot to grayscale preserves all state distinctions because non-color text/icon cues exist"
+  limit: "Grayscale approximates achromatopsia, not all color-vision deficiencies; check deuteranopia simulation for red/green."
 }
 sources: "nng-flat-design"

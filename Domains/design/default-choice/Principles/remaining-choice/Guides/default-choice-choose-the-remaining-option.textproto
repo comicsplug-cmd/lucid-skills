@@ -1,33 +1,52 @@
 id: "default-choice-choose-the-remaining-option"
 principle_id: "remaining-choice"
-title: "Choose the remaining option from the facts of the case."
+title: "Choose the option selected by case facts after defaults fall"
 when: "The obvious design and the opposing design are both rejected."
-when_not: "The scope of 'Remaining Choice' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when_not: "Only one option remains after screening against hard constraints — do not invent a third weak option just to hold a three-way comparison. Do not choose among survivors before real content samples and hard constraints exist."
+prerequisites: "Exact measurements, real content strings, or user task facts for the case"
+prerequisites: "Target medium context and audience constraints"
 steps {
-  instruction: "List the facts of the case in one place."
+  instruction: "List surviving candidates in a comparison table against hard constraints first (pass/fail) and soft preferences second."
   condition: "always"
-  expected: "Observable result after completing 'List the facts of the case in one place'"
+  expected: "Every hard constraint has an explicit pass/fail mark per candidate."
 }
 steps {
-  instruction: "List the options that remain after both defaults are rejected."
+  instruction: "Eliminate candidates that fail any hard constraint (legal, safety, accessibility, budget, core task requirement) regardless of visual appeal."
   condition: "always"
-  expected: "Observable result after completing 'List the options that remain after both defaults are rejected'"
+  expected: "Only candidates passing 100% of hard constraints remain."
 }
 steps {
-  instruction: "Pick the option that satisfies the most facts. State the reason."
+  instruction: "Score remaining candidates against top-ranked soft preferences using real content samples, not lorem ipsum."
   condition: "always"
-  expected: "Observable result after completing 'Pick the option that satisfies the most facts. State the reason'"
+  expected: "Scores cite concrete sample content performance such as fit, scan speed, or error rate."
 }
-pitfalls: "The team chooses a default again because the case facts are not written down."
-pitfalls: "The choice has no reason from the case."
+steps {
+  instruction: "Record the chosen option, the decisive facts that selected it, and which rejected alternatives were weaker and why."
+  condition: "always"
+  expected: "Short decision record (5–10 lines) exists alongside final design spec."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Choose the option selected by case facts after defaults fall specimen"
+  language: "text"
+  body: "Before: Decision rationale says 'Option C feels cleaner and more modern than A or B' with no link to task facts.\nAfter decision table (hard constraints: fits longest real SKU name 'INV-2026-908172-NORTH-EU-REPL' on 360px width without truncation; keyboard reachable):\n- Option A (3-column compact grid): fails — truncates SKU at 24 characters.\n- Option B (horizontal scroll strip): fails — requires horizontal drag to find primary action.\n- Option C (vertical label-above-value rows): passes both hard constraints and highest on scan-time preference.\nChoice: Option C, selected by long-SKU fit and single-thumb task flow facts."
+}
+fallbacks {
+  condition: "Two survivors tie on all hard and top soft criteria"
+  strategy: "Prototype both at medium fidelity and run a quick 5-user task test on the tied criteria to break the tie empirically."
+}
+pitfalls: "Weighting preferences so vaguely (`modern = 5`) that whichever option you wanted wins."
+pitfalls: "Adding fake alternatives into the matrix that obviously fail to make the winner look inevitable."
+pitfalls: "Treating soft preferences (color style) as equal to hard constraints (accessibility or task success)."
+pitfalls: "Over-correction: analysis paralysis where 8 options get 20 weighted columns and nobody decides."
 verify {
-  method: "observation"
-  pass_condition: "The decision record lists the facts and the remaining option."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "constraint matrix completeness"
+  pass_condition: "Every hard constraint has pass/fail filled for every candidate and the winner has zero hard-constraint failures"
+  limit: "Matrix verifies recorded scores, not whether untested scenarios could fail."
 }
 verify {
-  method: "observation"
-  pass_condition: "The reason for the choice cites at least one fact of the case."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "decision record presence"
+  pass_condition: "Design notes state the chosen option and at least two concrete case facts that eliminated the runner-up"
+  limit: "Does not guarantee future user acceptance."
 }
 sources: "nng-real-content"

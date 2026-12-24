@@ -23,18 +23,19 @@ We build and push in strict dependency order defined in `SYSTEM.md` section 9:
 | L1 | `lucid.proto` v6 + pure-Rust codegen, generated model/wire/textproto, SHA-256 | Done |
 | L2 | Canonical store loader, L1/L2 gates, per-domain `skill.pb` compiler, v5→v6 migration | Done |
 | L3 | Binary-only runtime CLI, L3/L4 gates, domain-first installer, real updater | Done |
-| L4 | Standalone foundation domains (`natural-language` Done; `design`, `system-design`, `programming` next) | In progress |
+| L4 | Standalone foundation domains (`natural-language` Done, `design` Done; `system-design`, `programming` next) | In progress |
 | L5 | Archetype pilots (`system-design`, `ai-engineering`, non-code pilot) | Pending |
 | L6 | Remaining domain waves and per-domain binary release packs | Pending |
 
 ### Corpus status after L3
 
-`Domains/` is the flat v6 canonical store with **2 `active` domains (`rust` and
-`natural-language`) and 57 `draft` domains**. `programming-languages` (Rust-only)
-was renamed back to `rust` per `SYSTEM.md` 8.4 and upgraded to active L1–L4 with
-verified citations, tested Rust code artifacts, and golden routing (95.5% Top-5).
-`natural-language` is active L1–L4 with live-verified quotes, Before/After
-specimens, 100% Top-5 golden routing on its golden set, and paired task evals.
+`Domains/` is the flat v6 canonical store with **3 `active` domains (`design`,
+`natural-language`, and `rust`) and 56 `draft` domains**. `programming-languages`
+(Rust-only) was renamed back to `rust` per `SYSTEM.md` 8.4 and upgraded to active
+L1–L4 with verified citations and tested Rust code artifacts. Both
+`natural-language` and `design` are active L1–L4 with live-verified sources,
+Before/After specimens or HTML/CSS artifacts, 100% Top-5 golden routing on their
+golden sets, and paired deterministic task evals.
 Under L4.4, remaining migrated domains stay `draft` until the L4–L6 authoring
 waves bring them through L3/L4 with substantive artifacts and `Evals/` records. Legacy
 v5 modules, commands (`route`/`find`/`brief`), and the `~/.local/share/lucid/Domains`

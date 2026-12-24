@@ -1,33 +1,52 @@
 id: "default-choice-reject-the-opposing-default"
 principle_id: "opposing-default"
-title: "Reject the opposing design too."
+title: "Reject the reflexive opposite of a default just as hard"
 when: "The first design is rejected and the opposite option looks fresh."
-when_not: "The scope of 'Opposing Default' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when_not: "Facts of the case independently favor the opposing pattern after comparison against middle-ground alternatives. Do not keep an opposing minimalist pattern solely because it looks modern when case data shows low discoverability."
+prerequisites: "Exact measurements, real content strings, or user task facts for the case"
+prerequisites: "Target medium context and audience constraints"
 steps {
-  instruction: "Write the most opposing design in one sentence."
+  instruction: "Write the opposite design proposal in one sentence and underline where it mirrors the rejected default in reverse."
   condition: "always"
-  expected: "Observable result after completing 'Write the most opposing design in one sentence'"
+  expected: "Mirror relationship (too much vs too little, all visible vs all hidden) is named."
 }
 steps {
-  instruction: "List the facts of the case that the opposing design ignores."
+  instruction: "List what the opposite proposal breaks: discoverability, feedback speed, error recovery, or context visibility."
   condition: "always"
-  expected: "Observable result after completing 'List the facts of the case that the opposing design ignores'"
+  expected: "At least two concrete failure costs of the opposite option are stated."
 }
 steps {
-  instruction: "Reject the opposing design unless a fact of the case selects it."
+  instruction: "Test the opposite proposal with real task content and user paths rather than a static pretty mockup."
   condition: "always"
-  expected: "Observable result after completing 'Reject the opposing design unless a fact of the case selects it'"
+  expected: "Prototype is exercised with at least one realistic task flow and failure case."
 }
-pitfalls: "The team uses the opposite choice as a shortcut to look original."
-pitfalls: "The choice breaks a user expectation without a reason from the case."
+steps {
+  instruction: "Keep the opposite option only if case facts or test evidence justify its trade-offs; otherwise seek a non-polar option."
+  condition: "always"
+  expected: "Selection cites evidence or recorded case facts, never novelty or aesthetics alone."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Reject the reflexive opposite of a default just as hard specimen"
+  language: "text"
+  body: "Before: Rejected a 14-link top navigation bar for being cluttered -> immediate opposite proposal: hide ALL navigation in a single hamburger icon even on a wide 1440px desktop layout.\nEvidence check: NN/g found hiding main navigation cuts discoverability almost in half.\nAfter: Reject full hamburger hiding for desktop. Choose non-polar middle ground: group 14 links into 4 task-labeled visible top-level menus with a 'More' overflow only for low-frequency items."
+}
+fallbacks {
+  condition: "No middle-ground structure fits width or screen budget"
+  strategy: "Use explicit progressive disclosure: show top 4–5 critical actions visibly with clear labels and group the rest under a labeled 'More actions' control (never an unlabeled icon)."
+}
+pitfalls: "Equating minimalism with removing labels — icon-only bars without labels tank discoverability for infrequent tools."
+pitfalls: "Thinking rejecting default #1 makes the opposite automatically 'brave' or 'modern'."
+pitfalls: "Testing minimalist alternatives only on ideal mock data where every label fits."
+pitfalls: "Over-correction: refusing to ever simplify or hide advanced options even when 95% of users never touch them."
 verify {
-  method: "observation"
-  pass_condition: "The decision record names the opposing design and the reason to reject it."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "discoverability task check"
+  pass_condition: "Representative users can find secondary settings/navigation within 30 seconds without guessing unlabeled icons"
+  limit: "Find time depends on information scent of labels, not only menu visibility."
 }
 verify {
-  method: "observation"
-  pass_condition: "No choice rests only on the wish to be different."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "trade-off checklist"
+  pass_condition: "Document states known weakness of chosen opposite option and names the mitigation included in design"
+  limit: "Documented mitigations require verification in prototype tests."
 }
 sources: "nng-hamburger-menus"

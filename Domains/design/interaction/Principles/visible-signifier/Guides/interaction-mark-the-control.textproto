@@ -1,33 +1,52 @@
 id: "interaction-mark-the-control"
 principle_id: "visible-signifier"
-title: "Mark each control as a control."
+title: "Mark interactive controls with clear visible signifiers"
 when: "A clickable element has no visible sign of its function."
-when_not: "The scope of 'Visible Signifier' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when_not: "Control is revealed directly by user-initiated context interaction (e.g., explicit context menu or edit mode where surrounding mode banner states actions are active). Standard underlined body-text links already carry valid signifiers and need no extra border."
+prerequisites: "Exact measurements, real content strings, or user task facts for the case"
+prerequisites: "Target medium context and audience constraints"
 steps {
-  instruction: "List each clickable element."
+  instruction: "List every clickable element on the view and compare its default visual style with non-clickable sibling text."
   condition: "always"
-  expected: "Observable result after completing 'List each clickable element'"
+  expected: "Any clickable element styled identically to static text is flagged."
 }
 steps {
-  instruction: "Add a sign that shows the element is clickable."
-  condition: "always"
-  expected: "Observable result after completing 'Add a sign that shows the element is clickable'"
+  instruction: "Add at least two non-color signifiers from shape, border, background fill, underline, or affordance icon (chevron, grip, external-link)."
+  condition: "clickable element lacks signifier"
+  expected: "Control differs from static text by shape/border/underline as well as color."
 }
 steps {
-  instruction: "Test the sign without colour."
+  instruction: "Define distinct hover and keyboard `:focus-visible` outlines (>=2px contrast outline) so discoverability works without mouse hover."
   condition: "always"
-  expected: "Observable result after completing 'Test the sign without colour'"
+  expected: "Keyboard tab focus shows a clearly visible outline around every actionable control."
 }
-pitfalls: "Flat design removes the border from a button."
-pitfalls: "A link uses the same colour and weight as body text."
+steps {
+  instruction: "Test on touch device (no hover state) by showing screen to a user and asking which items they can tap."
+  condition: "always"
+  expected: "User identifies >=90% of actionable controls without trial-and-error tapping."
+}
+artifacts {
+  kind: ARTIFACT_KIND_MARKUP
+  label: "Buttons, underlined links, and chevron row signifiers with focus rings"
+  language: "html"
+  body: "<style>\n.action-link { color: #1D4ED8; text-decoration: underline; text-underline-offset: 3px; }\n.action-button { background: #FFFFFF; color: #111827; border: 1px solid #374151; border-radius: 6px; padding: 8px 14px; }\n.expand-row { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #D1D5DB; padding: 10px; cursor: pointer; }\n.action-button:focus-visible, .action-link:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }\n</style>\n<button class=\"action-button\" type=\"button\">Export CSV</button>\n<a class=\"action-link\" href=\"/docs/export\">Export format guide</a>\n<div class=\"expand-row\" role=\"button\" tabindex=\"0\" aria-expanded=\"false\">Order #4821 <span aria-hidden=\"true\">&#9656;</span></div>"
+}
+fallbacks {
+  condition: "Brand style forbids boxy button borders on secondary actions"
+  strategy: "Use underlined text links with arrow glyph for navigation actions and reserve filled/outlined buttons for committing actions."
+}
+pitfalls: "Blue text without underline on a page full of blue non-clickable headings: color alone fails signifier test."
+pitfalls: "Icon-only buttons with abstract glyphs (`⋮` or custom symbols) and no tooltip or label — signifier tells clickability, not function."
+pitfalls: "Removing focus outlines in CSS (`outline: none`) for visual neatness — kills keyboard signifiers."
+pitfalls: "Over-correction: turning every text phrase into heavy boxed buttons, creating button fatigue where links work better."
 verify {
-  method: "observation"
-  pass_condition: "Each clickable element has a visible sign."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "keyboard focus traversal test"
+  pass_condition: "Tabbing through page shows visible 2px focus ring on 100% of interactive elements"
+  limit: "Manual tab test checks focus visibility; screen reader announcement checked separately."
 }
 verify {
-  method: "observation"
-  pass_condition: "The sign stays visible without colour."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "affordance identification test"
+  pass_condition: "5 first-time users correctly identify clickable vs non-clickable elements on screenshot without clicking"
+  limit: "Static screenshot test measures perceived affordance, not actual hit target size."
 }
 sources: "nng-flat-design"

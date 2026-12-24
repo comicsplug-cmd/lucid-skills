@@ -3,16 +3,16 @@ name: "Visible Signifier"
 law: "A control must show that it is a control."
 why: "A control without a signifier makes the reader guess where to click."
 how: "Give each control a visible sign: shape, border, underline, or icon with a label."
-scope: "Situations in Interaction that involve visible signifier."
+scope: "Buttons, toggles, expandable rows, draggable handles, links, and clickable surfaces that users must recognize as actionable."
 break_allowed: true
 deliberate_break {
-  condition: "Hide a control only when the interaction itself shows it, such as a row action on hover. Keep the control reachable by keyboard."
-  justification: "In the stated situation the trade-off for 'Visible Signifier' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "Control is revealed directly by user-initiated context interaction (e.g., explicit context menu or edit mode where surrounding mode banner states actions are active)."
+  justification: "Temporarily revealing contextual actions inside a clearly signaled edit mode reduces permanent chrome without leaving users guessing about persistent interface capabilities."
+  cost_or_risk: "Actions available only on hover or inside modes are still missed by touch users or keyboard users unless focus states reveal them too."
 }
 evidence {
   source_id: "nng-flat-design"
-  relevance: "Source supports principle 'Visible Signifier' (visible-signifier) of Interaction: A control must show that it is a control."
+  relevance: "NN/g flat design research identifies lack of signifiers on clickable elements as one of the biggest usability issues introduced by flat design, directly grounding visible signifier requirements."
 }
 related_guides: "default-choice-reject-the-obvious-default"
 related_guides: "necessity-make-every-element-signal"

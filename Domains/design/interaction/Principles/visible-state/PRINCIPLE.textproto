@@ -3,14 +3,14 @@ name: "Visible State"
 law: "The system must show its current state."
 why: "A reader who cannot see the state cannot know what the system does now or what to do next."
 how: "Show loading, empty, error, and success states. Keep the state text near the element that changed."
-scope: "Situations in Interaction that involve visible state."
+scope: "Interactive actions with delay, background processing, loading, empty results, failure, or completed outcomes."
 break_allowed: true
 deliberate_break {
-  condition: "Hide a state only when the state changes with no delay and the result is visible in place."
-  justification: "In the stated situation the trade-off for 'Visible State' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+  condition: "State change completes synchronously in under ~100ms and the result itself is immediately and visibly updated in place."
+  justification: "Instant visible feedback IS state visibility — adding a flash of 'Saving...' spinner for a 10ms toggle creates unnecessary flicker."
+  cost_or_risk: "Threshold of ~100ms is an estimate; on slower networks or background tabs an unlabeled delay can exceed perception."
 }
 evidence {
   source_id: "nng-states"
-  relevance: "Source supports principle 'Visible State' (visible-state) of Interaction: The system must show its current state."
+  relevance: "NN/g Visibility of System Status heuristic states communicating current state lets users feel in control, take appropriate actions, and trust the system."
 }

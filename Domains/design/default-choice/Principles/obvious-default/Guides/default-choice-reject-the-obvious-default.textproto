@@ -1,33 +1,52 @@
 id: "default-choice-reject-the-obvious-default"
 principle_id: "obvious-default"
-title: "Reject the obvious design before you choose."
+title: "Treat the first obvious design answer as a hypothesis"
 when: "You start a design and the first answer is already clear."
-when_not: "The scope of 'Obvious Default' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when_not: "A well-established convention is the exact pattern users already know from daily tools and deviating from it imposes real learning cost. Keep proven conventions without heavy exploration when case constraints match the convention's standard context."
+prerequisites: "Exact measurements, real content strings, or user task facts for the case"
+prerequisites: "Target medium context and audience constraints"
 steps {
-  instruction: "Write the obvious design in one sentence."
+  instruction: "Write down the obvious default design in one plain sentence without defending it yet."
   condition: "always"
-  expected: "Observable result after completing 'Write the obvious design in one sentence'"
+  expected: "Default hypothesis is stated explicitly on the page."
 }
 steps {
-  instruction: "Name the fact of the case that the obvious design ignores."
+  instruction: "List three concrete facts of this case that the obvious default does not fit (content shape, user frequency, environment, error cost)."
   condition: "always"
-  expected: "Observable result after completing 'Name the fact of the case that the obvious design ignores'"
+  expected: "At least three case-specific facts are written with sources or observations."
 }
 steps {
-  instruction: "Reject the obvious design and record the reason."
+  instruction: "Generate two structurally different alternatives that address those specific facts (not mere color swaps)."
   condition: "always"
-  expected: "Observable result after completing 'Reject the obvious design and record the reason'"
+  expected: "Two alternatives differ in structure or interaction model, not decoration."
 }
-pitfalls: "The team picks the first answer and calls it simple."
-pitfalls: "The reason for the choice is missing from the record."
+steps {
+  instruction: "Compare default and alternatives against case facts and record which option wins and why."
+  condition: "always"
+  expected: "Decision record names winning option and exact facts that selected it."
+}
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Treat the first obvious design answer as a hypothesis specimen"
+  language: "text"
+  body: "Before: Default choice = put 12 settings inside a single tabbed modal dialog because 'settings open in modals'.\nCase facts: Users edit 2 settings weekly but compare 8 related values side-by-side before saving; a modal hides the underlying values being tuned.\nAlternatives generated: (1) Inline inspector panel beside preview so edits stay visible against live preview; (2) Dedicated settings page with grouped sections and sticky live summary.\nAfter: Choose inline inspector panel because the deciding fact is simultaneous comparison of settings and live output — a fact modal structure violates."
+}
+fallbacks {
+  condition: "No alternative survives initial case-fact screening"
+  strategy: "Keep the obvious default, write down the exact facts that justify it, and test with 3 representative users before release."
+}
+pitfalls: "Calling a default 'obvious best practice' without citing a case constraint it satisfies."
+pitfalls: "Replacing one default with another fashionable default (e.g., modal -> full-screen wizard) without testing case fit."
+pitfalls: "Brainstorming 20 cosmetic variations of the same card grid instead of structural alternatives."
+pitfalls: "Over-correction: rejecting a proven conventional pattern purely to appear original, hurting user learnability."
 verify {
-  method: "observation"
-  pass_condition: "The decision record names the obvious design and the reason to reject it."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "decision rationale audit"
+  pass_condition: "Design rationale cites >=3 specific case facts and records comparison with at least 2 structurally distinct alternatives"
+  limit: "Quality of facts still depends on accuracy of problem framing and user evidence."
 }
 verify {
-  method: "observation"
-  pass_condition: "A reader can point to the fact of the case that changed the choice."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+  method: "pattern-blind sketch review"
+  pass_condition: "Alternative sketches use different layouts/interaction structures when logos and labels are covered"
+  limit: "Visual comparison alone cannot measure task completion speed."
 }
 sources: "nng-flat-design"
