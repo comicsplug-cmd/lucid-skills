@@ -1,0 +1,23 @@
+id: "absence-encoded"
+name: "Absence Encoded"
+law: "Option encodes something-or-nothing as a type-level case, not a sentinel."
+why: "Nothing is a case the type states. A sentinel value is a case the type hides and every reader must rediscover."
+how: "Return Option for absence and handle nothing in the same match as something."
+scope: "Return types of lookups, parses, and optional fields where a value may legitimately be missing and callers must distinguish None from Some."
+break_allowed: true
+deliberate_break {
+  condition: "Fixed-size numeric sentinel types like NonZeroU32 or NonNull<T> already use niche optimization to represent absence inside the bit pattern."
+  justification: "The Rust standard library packs the None discriminant into a bit pattern the niche reserves, so Option<NonZeroU32> costs zero extra bytes and stays type-safe."
+  cost_or_risk: "Callers still handle Option explicitly, and non-zero niche types restrict the values constructors can accept."
+}
+evidence {
+  source_id: "rust-enums"
+  relevance: "Chapter 6.1 shows Option<T> as an enum with Some(T) and None variants carrying optional payloads, so absence is represented as a variant rather than an invalid value."
+}
+evidence {
+  source_id: "rust-result"
+  relevance: "Chapter 9.2 contrasts recoverable absence handled as values with panicking shortcuts, supporting Option for missing lookups that callers resolve explicitly."
+}
+related_guides: "errors-result-and-question-mark"
+related_guides: "rust-exhaustive-matching"
+related_guides: "rust-interpretable-failures"

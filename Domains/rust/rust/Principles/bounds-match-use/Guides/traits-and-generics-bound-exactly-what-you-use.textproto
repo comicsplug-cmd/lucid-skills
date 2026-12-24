@@ -1,0 +1,59 @@
+id: "traits-and-generics-bound-exactly-what-you-use"
+principle_id: "bounds-match-use"
+title: "Place exact trait bounds on functions and impl blocks"
+when: "Writing generic functions over T, seeing trait bound E0277 errors, choosing between impl Trait, explicit generics with where clauses, and dyn Trait."
+when_not: "A function uses only a concrete type with no second implementation: write the concrete parameter type and skip generics entirely."
+prerequisites: "Function body drafted so required operations on T are known"
+prerequisites: "List of candidate caller types to keep supported"
+steps {
+  instruction: "List every method or operator the body calls on T and map each one to its exact trait."
+  condition: "always"
+  expected: "Each bound on T corresponds to at least one operation in the body or signature."
+}
+steps {
+  instruction: "Place bounds on the specific function or impl block that uses them rather than on the struct definition."
+  condition: "when the type stores T without constraining it"
+  expected: "Constructors and field accessors compile for any T, and only bounded methods require the trait."
+}
+steps {
+  instruction: "Use impl Trait in parameter position for single-use bounds and `impl Trait` return position for opaque iterators or closures."
+  condition: "when no turbofish or explicit type naming is needed"
+  expected: "Signatures stay concise and callers pass any matching type without naming anonymous types."
+}
+steps {
+  instruction: "Switch to dyn Trait only when one value must hold heterogeneous implementations chosen at runtime."
+  condition: "when heterogeneous types are stored together"
+  expected: "A Vec<Box<dyn Trait>> or &dyn Trait compiles and dynamic dispatch is documented."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Place exact trait bounds on functions and impl blocks (compilable Rust)"
+  language: "rust"
+  body: "use std::fmt::Display;\n\nstruct Summary<T> {\n    item: T,\n}\n\nimpl<T> Summary<T> {\n    fn new(item: T) -> Self {\n        Self { item }\n    }\n}\n\nimpl<T: Display> Summary<T> {\n    fn label(&self) -> String {\n        format!(\"<{}>\", self.item)\n    }\n}\n\nfn largest<T: PartialOrd>(list: &[T]) -> Option<&T> {\n    let mut best: Option<&T> = None;\n    for candidate in list {\n        if best.map_or(true, |b| candidate > b) {\n            best = Some(candidate);\n        }\n    }\n    best\n}\n\nfn all_lengths<I: IntoIterator<Item = impl AsRef<str>>>(items: I) -> Vec<usize> {\n    items.into_iter().map(|s| s.as_ref().len()).collect()\n}\n\nfn main() {\n    let numbers = [3, 9, 4];\n    assert_eq!(largest(&numbers), Some(&9));\n    assert_eq!(largest(&[] as &[i32]), None);\n    assert_eq!(Summary::new(42_u32).label(), \"<42>\");\n    assert_eq!(all_lengths([\"ab\", \"rust\"]), vec![2, 4]);\n}"
+}
+fallbacks {
+  condition: "Generic function body grows complex with deeply nested associated types"
+  strategy: "Name a domain trait or associated type bound and add a where clause to keep signatures readable."
+}
+fallbacks {
+  condition: "Trait object needed because plugins are loaded dynamically"
+  strategy: "Define an object-safe trait (no generic methods, no Self by value returns) and use Box<dyn Trait> explicitly."
+}
+pitfalls: "Adding `T: Clone + Debug + Display` by habit: rejects custom types that only implement PartialOrd."
+pitfalls: "Putting every bound on the struct declaration: makes unrelated field getters unavailable unless bounds are repeated."
+pitfalls: "Boxing with dyn Trait by default: adds heap allocation and indirection when monomorphization is simpler."
+pitfalls: "Over-correction: refusing bounds on public return contracts so callers lose promised Debug or Clone guarantees."
+verify {
+  method: "compiler instantiation test"
+  pass_condition: "cargo check compiles generic calls for both standard library types and a custom struct implementing only the required traits"
+  limit: "Only checks types included in test instantiations."
+  command: "cargo test"
+}
+verify {
+  method: "clippy style check"
+  pass_condition: "clippy::trait_duplication_in_bounds and clippy::needless_borrow checks pass clean"
+  limit: "Does not measure whether bounds are overly broad in public API design."
+  command: "cargo clippy --all-targets -- -D warnings"
+}
+sources: "rust-generics"
+sources: "rust-traits"

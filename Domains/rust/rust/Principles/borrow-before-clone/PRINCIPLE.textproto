@@ -1,0 +1,27 @@
+id: "borrow-before-clone"
+name: "Borrow Before Clone"
+law: "Borrowing shares access without sharing ownership, and cloning shares neither cheaply."
+why: "Cloning to satisfy the checker pays memory and time for what a reference states for free. The clone forks the value's story."
+how: "Reach for a reference first. Clone only where a second owner is the design."
+scope: "Function signatures, iterator passes, and helper calls that read data owned by a caller and do not need to keep it after returning."
+break_allowed: true
+deliberate_break {
+  condition: "A returned or stored value must outlive the borrowed source, cross an ownership boundary into a spawned thread, or belong to a second independent container."
+  justification: "A borrow cannot outlive its referent; once the output is retained past the caller's borrow scope, owned storage or an explicit clone creates a valid independent owner."
+  cost_or_risk: "Each owned allocation duplicates heap bytes and separates later mutations of the copy from the original."
+}
+evidence {
+  source_id: "rust-borrowing"
+  relevance: "Chapter 4.2 explains that passing &T borrows a value for a bounded scope instead of transferring ownership and running drop at function end."
+}
+evidence {
+  source_id: "rust-ownership"
+  relevance: "Chapter 4.1 states that moving a String into a function transfers ownership and drops the value at the callee's scope end unless returned."
+}
+evidence {
+  source_id: "rust-variables"
+  relevance: "Chapter 3.1 covers binding scope and mutability, supporting immutable reference parameters by default until ownership transfer is justified."
+}
+related_guides: "borrowing-resolve-conflicting-borrows"
+related_guides: "concurrency-spawn-independent-work"
+related_guides: "lifetimes-annotate-only-what-inference-cannot"

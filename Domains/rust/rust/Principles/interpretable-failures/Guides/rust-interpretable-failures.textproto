@@ -1,0 +1,59 @@
+id: "rust-interpretable-failures"
+principle_id: "interpretable-failures"
+title: "Return recoverable failure reasons with Result instead of panicking"
+when: "Returning errors from library or domain functions, designing error enums, replacing panic! / unwrap() on external input."
+when_not: "Unit-test assertions or internal programmer-contract checks on compile-time constants where panic on failure is intended."
+prerequisites: "List of failure causes callers can distinguish or repair"
+prerequisites: "Existing error type conventions in the crate (std::io::Error, custom enum, or thiserror)"
+steps {
+  instruction: "Classify each failure site as caller-recoverable (input, I/O, timeout) versus programmer-bug invariant."
+  condition: "always"
+  expected: "Recoverable failures map to Result<T, E> and only broken invariants use panic."
+}
+steps {
+  instruction: "Define an error enum with specific variants (NotFound, PermissionDenied, InvalidFormat { detail }) implementing Display and std::error::Error."
+  condition: "for domain error types"
+  expected: "Callers can match on specific variants to repair, retry, or report."
+}
+steps {
+  instruction: "Implement From<LowerLevelError> for your error enum so `?` converts I/O or parse errors with context."
+  condition: "when propagating multiple error sources"
+  expected: "Functions use `?` cleanly while preserving underlying cause chain via `source()`."
+}
+steps {
+  instruction: "Avoid `.unwrap()` in non-test code; use `.expect(\"specific invariant that cannot fail here\")` only for proven constants."
+  condition: "always"
+  expected: "Failure messages explain the broken invariant rather than bare Option unwrap."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Return recoverable failure reasons with Result instead of panicking (compilable Rust)"
+  language: "rust"
+  body: "use std::fmt;\n\n#[derive(Debug, PartialEq)]\nenum ParsePortError {\n    Empty,\n    NotANumber,\n    OutOfRange(u32),\n}\n\nimpl fmt::Display for ParsePortError {\n    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n        match self {\n            Self::Empty => write!(f, \"port string is empty\"),\n            Self::NotANumber => write!(f, \"port is not an unsigned integer\"),\n            Self::OutOfRange(n) => write!(f, \"port {n} exceeds 65535\"),\n        }\n    }\n}\nimpl std::error::Error for ParsePortError {}\n\nfn parse_port(input: &str) -> Result<u16, ParsePortError> {\n    let trimmed = input.trim();\n    if trimmed.is_empty() {\n        return Err(ParsePortError::Empty);\n    }\n    let raw: u32 = trimmed.parse().map_err(|_| ParsePortError::NotANumber)?;\n    u16::try_from(raw).map_err(|_| ParsePortError::OutOfRange(raw))\n}\n\nfn main() {\n    assert_eq!(parse_port(\" 8080 \"), Ok(8080));\n    assert_eq!(parse_port(\"\"), Err(ParsePortError::Empty));\n    assert_eq!(parse_port(\"http\"), Err(ParsePortError::NotANumber));\n    assert_eq!(parse_port(\"70000\"), Err(ParsePortError::OutOfRange(70000)));\n    assert!(ParsePortError::Empty.to_string().contains(\"empty\"));\n}"
+}
+fallbacks {
+  condition: "Error enum variants multiply across many modules"
+  strategy: "Use a top-level crate error enum with `#[from]` or thiserror conversions per module, or Box<dyn Error> in binary `main` return types."
+}
+fallbacks {
+  condition: "Legacy API only offers panicking methods"
+  strategy: "Isolate panicking calls at the boundary behind a checked wrapper or document panic conditions in rustdoc `# Panics` section."
+}
+pitfalls: "Panicking inside library functions on user file or network errors: forces every library consumer to catch_unwind."
+pitfalls: "Erasing error reasons into `Result<T, String>`: callers cannot reliably match on localized or formatted strings to branch recovery."
+pitfalls: "Swallowing errors with `let _ = fallible();`: silently ignores failed writes, flushes, or commits."
+pitfalls: "Over-correction: inventing error variants for pure logic bugs that should simply be fixed so dead error-handling paths proliferate."
+verify {
+  method: "clippy unwrap lint"
+  pass_condition: "cargo clippy -- -D clippy::unwrap_used passes on library modules (allow in tests via clippy.toml or test cfg)"
+  limit: "unwrap_used flags deliberate expect sites unless configured separately; does not prove error messages helpful."
+  command: "cargo clippy --all-targets -- -W clippy::unwrap_used"
+}
+verify {
+  method: "error source chain test"
+  pass_condition: "Unit tests match specific error variants and verify std::error::Error::source chain is preserved"
+  limit: "Only covers error conversions explicitly tested."
+  command: "cargo test"
+}
+sources: "rust-result"
+sources: "rust-enums"

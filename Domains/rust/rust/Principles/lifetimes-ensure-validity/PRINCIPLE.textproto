@@ -1,0 +1,23 @@
+id: "lifetimes-ensure-validity"
+name: "Lifetimes Ensure Validity"
+law: "Lifetimes make sure references stay valid as long as they are needed."
+why: "The guarantee is constructive: references valid as long as needed, by the checker's proof rather than the programmer's vigilance."
+how: "Let lifetime parameters state the relationship. Do not clone to silence a lifetime error."
+scope: "Function and struct definitions returning or storing borrowed references, and callers keeping borrows alive."
+break_allowed: true
+deliberate_break {
+  condition: "An owned snapshot of borrowed bytes is cheap, small, and the value genuinely needs to live longer than the lender's scope."
+  justification: "Owning the small buffer or string removes the borrow relationship entirely so no lifetime dependency ties the output to the input."
+  cost_or_risk: "Copies heap or stack bytes; repeatedly owning large buffers to avoid one lifetime annotation can degrade performance."
+}
+evidence {
+  source_id: "rust-borrowing"
+  relevance: "Chapter 4.2 demonstrates compiler errors when a reference outlives the variable it borrows from (dangling reference prevention)."
+}
+evidence {
+  source_id: "rust-lifetimes"
+  relevance: "Chapter 10.3 shows lifetimes naming the relationship between input and output reference scopes and structs holding references."
+}
+related_guides: "borrowing-resolve-conflicting-borrows"
+related_guides: "ownership-borrow-or-clone"
+related_guides: "rust-immutable-by-default"

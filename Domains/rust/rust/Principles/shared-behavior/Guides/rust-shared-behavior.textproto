@@ -1,0 +1,59 @@
+id: "rust-shared-behavior"
+principle_id: "shared-behavior"
+title: "Define traits for shared behavior across multiple implementors"
+when: "Two or more structs implement the same method logic pattern, or tests and production code need interchangeable implementations behind one trait contract."
+when_not: "Only one type exists and methods are not shared — write `impl MyStruct` methods directly without inventing a single-implementor trait."
+prerequisites: "Concrete types and method signatures they must share"
+prerequisites: "Decision between generics (static dispatch) and dyn Trait (dynamic dispatch)"
+steps {
+  instruction: "Identify the smallest set of methods callers actually invoke across the two types and write `trait Name { ... }` with those methods."
+  condition: "always"
+  expected: "Trait declares only shared contract methods and compiles standalone."
+}
+steps {
+  instruction: "Implement the trait (`impl Trait for TypeA` and `impl Trait for TypeB`) using each type's fields."
+  condition: "always"
+  expected: "Each type provides its own concrete behavior for required methods."
+}
+steps {
+  instruction: "Provide a default method body in the trait only for behavior derived from required methods shared by all implementors."
+  condition: "when default implementation is identical"
+  expected: "Types can use or override the default without duplicating logic."
+}
+steps {
+  instruction: "Accept `impl Trait` / `&impl Trait` when types are fixed at compile time per call, and `&dyn Trait` or `Vec<Box<dyn Trait>>` when heterogeneous collections are needed."
+  condition: "always"
+  expected: "Generic function monomorphizes per concrete type; dyn slice compiles heterogeneous values."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Define traits for shared behavior across multiple implementors (compilable Rust)"
+  language: "rust"
+  body: "trait Summarize {\n    fn title(&self) -> &str;\n    fn lines(&self) -> usize;\n    fn summary_line(&self) -> String {\n        format!(\"{} ({} lines)\", self.title(), self.lines())\n    }\n}\n\nstruct Note {\n    heading: String,\n    body: String,\n}\nimpl Summarize for Note {\n    fn title(&self) -> &str { &self.heading }\n    fn lines(&self) -> usize { self.body.lines().count() }\n}\n\nstruct CommandSpec {\n    name: String,\n    flags: Vec<String>,\n}\nimpl Summarize for CommandSpec {\n    fn title(&self) -> &str { &self.name }\n    fn lines(&self) -> usize { self.flags.len().max(1) }\n}\n\nfn render_item<S: Summarize>(item: &S) -> String {\n    item.summary_line()\n}\n\nfn main() {\n    let note = Note { heading: \"Ownership\".into(), body: \"one owner\\nmoves cleanly\".into() };\n    let cmd = CommandSpec { name: \"cargo-check\".into(), flags: vec![\"--all-targets\".into()] };\n    assert_eq!(render_item(&note), \"Ownership (2 lines)\");\n    assert_eq!(render_item(&cmd), \"cargo-check (1 lines)\");\n    let items: Vec<&dyn Summarize> = vec![&note, &cmd];\n    assert_eq!(items.len(), 2);\n}"
+}
+fallbacks {
+  condition: "Trait method needs `Self` return type for builder chaining"
+  strategy: "Add `where Self: Sized` to that method so the rest of the trait remains object-safe for dyn dispatch."
+}
+fallbacks {
+  condition: "Need trait implemented for a type from another crate"
+  strategy: "Wrap the external type in a local newtype struct `struct MyWrap(ExternalType);` and implement your trait for the local wrapper."
+}
+pitfalls: "Premature trait extraction with a single implementation named `FooTrait` or `FooImpl`: adds indirection with zero polymorphic benefit."
+pitfalls: "Putting trait definitions inside domain modules where they belong to another crate (orphan rule violation E0117 when implementing foreign trait on foreign type)."
+pitfalls: "Adding generic methods to a trait you later need as `dyn Trait` — generic methods make the trait not object-safe unless `where Self: Sized`."
+pitfalls: "Over-correction: forcing every struct method into a trait just to satisfy dependency injection fashion."
+verify {
+  method: "object-safety compile check"
+  pass_condition: "cargo check compiles `&dyn Trait` coercion where dynamic dispatch is used"
+  limit: "Fails compile if trait has non-Sized generic methods without Sized bound, which is a clear compiler catch."
+  command: "cargo check"
+}
+verify {
+  method: "shared contract unit tests"
+  pass_condition: "Tests call the same trait function with at least two different implementor types and assert expected outputs"
+  limit: "Does not test implementations outside the test list."
+  command: "cargo test"
+}
+sources: "rust-traits"
+sources: "rust-generics"

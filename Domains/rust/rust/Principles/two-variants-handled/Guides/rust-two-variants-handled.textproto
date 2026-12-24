@@ -1,0 +1,59 @@
+id: "rust-two-variants-handled"
+principle_id: "two-variants-handled"
+title: "Handle both Ok and Err at Result call sites"
+when: "Handling `Result` returned from `.parse()`, file I/O, lock guards, or domain operations where input comes from outside the program."
+when_not: "Tests or examples asserting expected success where `.unwrap()` is idiomatic and concise for brevity."
+prerequisites: "Type and variants of the error E returned by the fallible expression"
+prerequisites: "Appropriate action on Err at this layer (recover, fallback, propagate with ?, or report)"
+steps {
+  instruction: "Handle both `Ok(value)` and `Err(error)` in `match` or propagate Err upward immediately with `?` when this function returns Result."
+  condition: "always"
+  expected: "Err path either executes concrete recovery code or returns from function with error."
+}
+steps {
+  instruction: "Use `unwrap_or(default)` or `unwrap_or_else(|e| fallback)` for simple values only when a documented default is safe."
+  condition: "when safe default exists"
+  expected: "Default value is explicit at call site and no thread panic occurs on Err."
+}
+steps {
+  instruction: "Chain transformations with `.map(...)` and `.and_then(...)` on Result so intermediate errors short-circuit without unwrapping."
+  condition: "always"
+  expected: "Each transformation only runs on Ok and errors pass through untouched."
+}
+steps {
+  instruction: "Use `.expect(\"reason this cannot fail\")` only for compile-time literals or invariants verified by tests, never on untrusted input."
+  condition: "always"
+  expected: "Every expect message states a concrete invariant rather than `expect(\"failed\")`."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Handle both Ok and Err at Result call sites (compilable Rust)"
+  language: "rust"
+  body: "fn classify_numbers(input: &str) -> (Vec<u32>, usize) {\n    let mut ok_values = Vec::new();\n    let mut failures = 0_usize;\n    for token in input.split_whitespace() {\n        match token.parse::<u32>() {\n            Ok(n) => ok_values.push(n),\n            Err(_) => failures += 1,\n        }\n    }\n    (ok_values, failures)\n}\n\nfn scaled_sum(values: &[u32]) -> Result<u32, &'static str> {\n    values\n        .iter()\n        .try_fold(0_u32, |acc, n| acc.checked_add(n.saturating_mul(2)).ok_or(\"overflow\"))\n}\n\nfn main() {\n    let (nums, errs) = classify_numbers(\"10 bad 20 -3 30\");\n    assert_eq!(nums, vec![10, 20, 30]);\n    assert_eq!(errs, 2);\n    assert_eq!(scaled_sum(&nums), Ok(120));\n    assert_eq!(scaled_sum(&[u32::MAX, 1]), Err(\"overflow\"));\n    let static_port: u16 = \"8080\".parse().expect(\"literal 8080 fits in u16\");\n    assert_eq!(static_port, 8080);\n}"
+}
+fallbacks {
+  condition: "Large codebase still uses unwrap on previously infallible calls"
+  strategy: "Run `cargo clippy -- -W clippy::unwrap_used` to list sites and convert untrusted-input ones to Result first."
+}
+fallbacks {
+  condition: "Legacy synchronous callback requires returning () instead of Result"
+  strategy: "Log or record the error into a passed-in `&mut Vec<Error>` inside the callback and inspect errors after iteration."
+}
+pitfalls: "Writing `.unwrap()` on user-supplied `.parse::<T>()`: allows one malformed request line to panic the server thread."
+pitfalls: "Ignoring `Result` with `let _ = fs::write(...)` marked `#[must_use]`: compiler warns and write failure silently disappears."
+pitfalls: "Matching only `Ok(x)` with `if let Ok(x) = ...` and doing nothing on Err without a comment: silent drop of failure reason."
+pitfalls: "Over-correction: writing nested 5-level match pyramids instead of propagating intermediate `?` to a single outer match handler."
+verify {
+  method: "clippy Result usage check"
+  pass_condition: "cargo clippy with `unwrap_used` lint reports zero unchecked unwraps in production code"
+  limit: "Does not flag `.unwrap_or_default()` which can still silently discard errors."
+  command: "cargo clippy --all-targets -- -W clippy::unwrap_used"
+}
+verify {
+  method: "both-variant unit test"
+  pass_condition: "Unit tests cover at least one Ok input and one Err input for each public fallible function"
+  limit: "Only tests error cases explicitly included in test inputs."
+  command: "cargo test"
+}
+sources: "rust-result"
+sources: "rust-enums"

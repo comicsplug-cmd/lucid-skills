@@ -29,13 +29,14 @@ We build and push in strict dependency order defined in `SYSTEM.md` section 9:
 
 ### Corpus status after L3
 
-`Domains/` is the flat v6 canonical store with **59 `draft` domains and 0 `active`
-domains**. Under L4.4, a domain is only `active` after passing L1–L4 (substance
-gates plus golden `Evals/routing.textproto` and paired `TaskEvalReport` records).
-Migrated domains currently fail L3/L4 on legacy artifacts, missing task evals,
-and global boilerplate, so all 59 stay `draft` until the L4–L6 authoring waves
-promote them. Legacy v5 modules, commands (`route`/`find`/`brief`), and the
-`~/.local/share/lucid/Domains` source-store runtime dependency are removed.
+`Domains/` is the flat v6 canonical store with **1 `active` domain (`rust`) and 58
+`draft` domains**. `programming-languages` (Rust-only) was renamed back to `rust`
+per `SYSTEM.md` 8.4 and upgraded to active L1–L4 with verified citations, tested
+Rust code artifacts, golden routing (95.5% Top-5 hit rate), and paired task evals.
+Under L4.4, other migrated domains stay `draft` until the L4–L6 authoring waves
+bring them through L3/L4 with substantive artifacts and `Evals/` records. Legacy
+v5 modules, commands (`route`/`find`/`brief`), and the `~/.local/share/lucid/Domains`
+source-store runtime dependency are removed.
 
 Consequences while the corpus is `draft`:
 

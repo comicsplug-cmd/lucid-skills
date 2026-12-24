@@ -1,0 +1,55 @@
+id: "rust-one-variant"
+principle_id: "one-variant"
+title: "Model mutually exclusive states with one enum"
+when: "Structs with multiple boolean flags (`is_draft`, `is_published`, `is_archived`) or nullable fields where only one combination is legal."
+when_not: "Flags genuinely represent independent toggles that combine (e.g., feature toggles for a compiler target); use a set or bitflags."
+prerequisites: "List of legal entity states and the data fields each state requires"
+prerequisites: "Transitions allowed between those states"
+steps {
+  instruction: "List every legal state of the entity and replace the state booleans and status strings with one `enum` type."
+  condition: "always"
+  expected: "Only one variant of the enum can be held by a value at any moment."
+}
+steps {
+  instruction: "Move state-specific fields (such as `receipt` or `error_message`) inside the variant that owns them."
+  condition: "when a field is only valid in one state"
+  expected: "Code accessing `receipt` must first match or bind the variant carrying it, eliminating null dereferences."
+}
+steps {
+  instruction: "Implement transition methods on the enum that return `Result<NewState, TransitionError>` or `Option` when invalid transitions fail."
+  condition: "always"
+  expected: "State transitions compile only for declared source variants."
+}
+steps {
+  instruction: "Write unit tests covering legal transitions and rejected illegal transitions."
+  condition: "always"
+  expected: "Tests prove that invalid state combinations cannot be constructed through the public API."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Model mutually exclusive states with one enum (compilable Rust)"
+  language: "rust"
+  body: "#[derive(Debug, PartialEq)]\nenum Connection {\n    Disconnected,\n    Connecting { attempt: u32 },\n    Connected { session_id: String },\n}\n\nfn on_handshake(conn: Connection) -> Connection {\n    match conn {\n        Connection::Connecting { attempt } => Connection::Connected { session_id: format!(\"s-{attempt}\") },\n        other => other,\n    }\n}\n\nfn on_disconnect() -> fn(Connection) -> Connection {\n    |conn| match conn {\n        Connection::Connecting { .. } | Connection::Connected { .. } => Connection::Disconnected,\n        Connection::Disconnected => Connection::Disconnected,\n    }\n}\n\nfn main() {\n    let c = Connection::Connecting { attempt: 2 };\n    let c2 = on_handshake(c);\n    assert_eq!(c2, Connection::Connected { session_id: \"s-2\".into() });\n    let c3 = on_disconnect()(c2);\n    assert_eq!(c3, Connection::Disconnected);\n}"
+}
+fallbacks {
+  condition: "Serialized persistence format expects flat status strings"
+  strategy: "Add `#[derive(Serialize, Deserialize)]` with serde tag/rename attributes at the serialization boundary, or write a `FromStr` adapter."
+}
+pitfalls: "Leaving `state: String` beside legacy boolean flags during migration: two sources of truth still disagree."
+pitfalls: "Encoding data shared by all variants twice inside each variant when a wrapper struct `struct Session { id, state }` is cleaner — duplicate fields only when ownership truly differs."
+pitfalls: "Using stringly-typed status codes from external JSON directly inside domain logic instead of parsing once into the enum at the boundary."
+pitfalls: "Over-correction: inventing twenty enum variants for orthogonal settings combinations instead of a struct with two simple enum fields."
+verify {
+  method: "compiler field access check"
+  pass_condition: "Code accessing variant-specific fields only compiles inside match arms or if let bindings of that variant"
+  limit: "Compiler proves shape per variant, not business validity of transitions unless encoded in transition functions."
+  command: "cargo check"
+}
+verify {
+  method: "state transition unit tests"
+  pass_condition: "cargo test covers each allowed transition and at least one rejected transition per state"
+  limit: "Only tests transitions explicitly written in test suite."
+  command: "cargo test"
+}
+sources: "rust-enums"
+sources: "rust-result"

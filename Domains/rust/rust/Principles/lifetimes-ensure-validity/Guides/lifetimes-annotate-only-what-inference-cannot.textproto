@@ -1,0 +1,55 @@
+id: "lifetimes-annotate-only-what-inference-cannot"
+principle_id: "lifetimes-ensure-validity"
+title: "Tie references to owner scopes that outlive every borrow"
+when: "Borrow checker error E0597 (does not live long enough), E0382 (use of moved value due to reference drop), or struct reference lifetime mismatch."
+when_not: "The borrowed data must be kept in a `'static` global cache without leaking memory: `'static` lifetime extension is wrong; use owned Arc or scoped threads."
+prerequisites: "Stack and heap ownership layout of the value being referenced"
+prerequisites: "Scope in which the borrowed reference is used"
+steps {
+  instruction: "Trace the owner binding's scope and the reference's last use; shorten the reference scope with a block so it ends before owner mutation or drop."
+  condition: "when owner must outlive reference"
+  expected: "Reference last use precedes owner move or drop and cargo check succeeds."
+}
+steps {
+  instruction: "Move the owner declaration above the borrow when borrow extends further than owner's declaration scope."
+  condition: "when two locals have wrong declaration order"
+  expected: "Owner is dropped after all borrows of it because local variables drop in reverse declaration order."
+}
+steps {
+  instruction: "Use lifetime parameter names on structs (`struct View<'a> { slice: &'a str }`) to tie stored borrows to caller data."
+  condition: "when a type stores references"
+  expected: "View instance cannot outlive the string slice passed into its constructor."
+}
+steps {
+  instruction: "Return owned `String` or `Vec` from constructors when the returned value must live past the source buffer."
+  condition: "when returned value must outlive source owner"
+  expected: "Return type contains no reference lifetime and caller can keep it independently."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Tie references to owner scopes that outlive every borrow (compilable Rust)"
+  language: "rust"
+  body: "struct LineView<'a> {\n    raw: &'a str,\n}\n\nimpl<'a> LineView<'a> {\n    fn field(&self, index: usize) -> &'a str {\n        self.raw.split(',').nth(index).unwrap_or(\"\")\n    }\n}\n\nfn make_owned_label(input: &str) -> String {\n    format!(\"label:{input}\")\n}\n\nfn main() {\n    let line = String::from(\"north,42,open\");\n    let owned_label = make_owned_label(&line);\n    let first_and_len = {\n        let view = LineView { raw: &line };\n        (view.field(0).to_string(), view.field(1).len())\n    };\n    assert_eq!(first_and_len, (\"north\".to_string(), 2));\n    assert_eq!(line, \"north,42,open\");\n    assert_eq!(owned_label, \"label:north,42,open\");\n}"
+}
+fallbacks {
+  condition: "Borrowed graph nodes reference each other cyclically"
+  strategy: "Use arena allocation with indices (`usize` node IDs into a Vec) or Rc/Arc with Weak for back-references."
+}
+pitfalls: "Trying to return a reference to a function-local String: impossible to make valid; change return type to String."
+pitfalls: "Adding lifetime bounds `'a: 'b` when `'b: 'a` is needed: inverts subtyping relationship and rejects valid callers."
+pitfalls: "Using Rc/Arc for data only needed for a few lines: adds refcounts to hide a scope-ordering mistake."
+pitfalls: "Over-correction: returning String everywhere by default on hot lookup paths just to avoid two-character lifetime annotations."
+verify {
+  method: "compiler lifetime proof"
+  pass_condition: "cargo check compiles code including the caller scopes that previously produced E0597 or E0593"
+  limit: "Only checks tested scopes; callers with shorter owners still rightly fail."
+  command: "cargo check"
+}
+verify {
+  method: "clippy lifetime lint"
+  pass_condition: "clippy::needless_lifetimes reports no unnecessary explicit lifetimes introduced by the fix"
+  limit: "Lint only checks elision-equivalent annotations, not ownership structure quality."
+  command: "cargo clippy --all-targets -- -W clippy::needless_lifetimes"
+}
+sources: "rust-borrowing"
+sources: "rust-lifetimes"

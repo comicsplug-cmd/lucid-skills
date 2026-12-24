@@ -1,0 +1,23 @@
+id: "one-variant"
+name: "One Variant"
+law: "An enum value can only be one of its variants at a time."
+why: "A version four or a version six address, not both: the enum makes the exclusive case structural instead of a flag pair that can disagree."
+how: "Model exclusive cases as variants of one enum, never as parallel booleans."
+scope: "Modeling mutually exclusive states or categories of one entity, such as network address families, order status, or account state."
+break_allowed: true
+deliberate_break {
+  condition: "Independent orthogonal capabilities are being represented, such as read/write/execute permission bits that combine freely."
+  justification: "Orthogonal flags combine independently (an object can be readable and writable at once), which is what bitflags or separate boolean capabilities model accurately."
+  cost_or_risk: "Bit combinations must be validated so undefined bit patterns do not pass as valid states."
+}
+evidence {
+  source_id: "rust-enums"
+  relevance: "Chapter 6.1 uses IpAddrKind V4 versus V6 to show an enum value can hold either variant and never both simultaneously."
+}
+evidence {
+  source_id: "rust-result"
+  relevance: "Chapter 9.2 presents Result<T, E> as an enum where an operation result is either Ok or Err, never both at once."
+}
+related_guides: "enums-and-matching-make-illegal-states-unrepresentable"
+related_guides: "errors-result-and-question-mark"
+related_guides: "rust-exhaustive-matching"

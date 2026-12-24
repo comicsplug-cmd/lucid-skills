@@ -1,0 +1,23 @@
+id: "repairable-returns"
+name: "Repairable Returns"
+law: "Most errors are not serious enough to require the program to stop entirely."
+why: "A missing file is a reason to create it, not to stop. Stopping over repairable failures trades local repairs for total outages."
+how: "Return recoverable failures as Result values to the caller holding the repair."
+scope: "Operations that can fail for environmental reasons such as missing files, invalid user input, network timeouts, or permission errors."
+break_allowed: true
+deliberate_break {
+  condition: "Program startup encounters an unrecoverable configuration error that makes every subsequent operation meaningless or unsafe."
+  justification: "Exiting `main` with a non-zero code and clear stderr message prevents running with broken configuration (e.g., wrong database schema version)."
+  cost_or_risk: "Process terminates immediately; callers cannot embed and reuse that code as a library function without refactoring to Result."
+}
+evidence {
+  source_id: "rust-result"
+  relevance: "Chapter 9.2 explains most errors are recoverable and `Result<T, E>` lets programs handle failures without stopping, contrasting with unrecoverable `panic!`."
+}
+evidence {
+  source_id: "rust-enums"
+  relevance: "Chapter 6.1 models the two possibilities of a fallible operation (`Ok` and `Err`) via enum variants that carry either value or error details."
+}
+related_guides: "enums-and-matching-make-illegal-states-unrepresentable"
+related_guides: "rust-exhaustive-matching"
+related_guides: "rust-interpretable-failures"

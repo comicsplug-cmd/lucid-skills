@@ -1,0 +1,22 @@
+id: "shared-behavior"
+name: "Shared Behavior"
+law: "A trait defines functionality a type has and can share with other types."
+why: "Shared behaviour stated as a trait is written once and bounded everywhere. Copied behaviour drifts per type."
+how: "Define the trait when two types must share behaviour. Implement it per type."
+scope: "Common methods or contracts shared by two or more distinct types in a domain that callers handle uniformly."
+break_allowed: true
+deliberate_break {
+  condition: "Only one concrete type uses the behavior today and there is no second implementor or mocking requirement."
+  justification: "Concrete methods on one struct avoid premature abstraction; extracting a trait when a second implementor arrives produces cleaner method names and bounds."
+  cost_or_risk: "Refactoring concrete call sites to generic or trait-object parameters later requires touching signatures once."
+}
+evidence {
+  source_id: "rust-traits"
+  relevance: "Chapter 10.2 defines a trait as functionality a particular type has and can share with other types, and shows implementing traits per type."
+}
+evidence {
+  source_id: "rust-generics"
+  relevance: "Chapter 10.1 and trait bounds show functions operating on generic T constrained by a shared trait instead of one concrete struct."
+}
+related_guides: "rust-restricted-parameters"
+related_guides: "traits-and-generics-bound-exactly-what-you-use"

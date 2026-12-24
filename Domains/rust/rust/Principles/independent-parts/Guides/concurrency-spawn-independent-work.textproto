@@ -1,0 +1,61 @@
+id: "concurrency-spawn-independent-work"
+principle_id: "independent-parts"
+title: "Partition independent work into parallel threads or scoped tasks"
+when: "CPU-bound batch processing, parallel file hashing or transformation, moving blocking jobs off an async runtime thread."
+when_not: "Steps have strict sequential data dependencies or work is tiny per item where thread spawn overhead exceeds computation time."
+prerequisites: "Work items that can be partitioned with minimal shared state"
+prerequisites: "Decision on bounded worker pool size versus one thread per item"
+steps {
+  instruction: "Measure or estimate per-item compute cost and confirm total work exceeds OS thread spawn and join overhead."
+  condition: "always"
+  expected: "A rough work-per-thread estimate justifies parallel execution."
+}
+steps {
+  instruction: "Partition input into independent chunks and move owned or Arc-shared input into each worker closure."
+  condition: "always"
+  expected: "Each closure captures disjoint data or Arc handles and satisfies `'static + Send`."
+}
+steps {
+  instruction: "Collect JoinHandles and call join() on every handle so panics and partial results are observed."
+  condition: "always"
+  expected: "join() returns Ok results from all workers or surfaces a thread panic to the caller."
+}
+steps {
+  instruction: "Send partial results over mpsc when result order differs from spawn order, and bound in-flight jobs."
+  condition: "when work is streamed"
+  expected: "Caller consumes results as they finish without unbounded memory growth."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Partition independent work into parallel threads or scoped tasks (compilable Rust)"
+  language: "rust"
+  body: "use std::thread;\n\nfn hash_like_sum(data: &[u8]) -> u64 {\n    data.iter().map(|b| *b as u64).sum()\n}\n\nfn parallel_chunk_sum(data: &[u8]) -> u64 {\n    if data.len() < 4096 {\n        return data.iter().map(|b| *b as u64).sum();\n    }\n    let mid = data.len() / 2;\n    let (left, right) = data.split_at(mid);\n    thread::scope(|s| {\n        let h1 = s.spawn(move || hash_like_sum(left));\n        let h2 = s.spawn(move || hash_like_sum(right));\n        h1.join().unwrap().wrapping_add(h2.join().unwrap())\n    })\n}\n\nfn main() {\n    let mut small = vec![1_u8; 100];\n    assert_eq!(parallel_chunk_sum(&small), 100);\n    small.push(2);\n    let large = vec![7_u8; 10_000];\n    let expected: u64 = large.iter().map(|b| *b as u64).sum();\n    assert_eq!(large.len(), 10_000);\n    assert_eq!(parallel_chunk_sum(&large), expected);\n}"
+}
+fallbacks {
+  condition: "Workers must borrow stack data non-'static"
+  strategy: "Use std::thread::scope so scoped threads join before borrowed data leaves scope."
+}
+fallbacks {
+  condition: "Work is already running inside an async runtime"
+  strategy: "Use tokio::task::spawn_blocking or rayon thread pools for CPU-heavy jobs rather than raw blocking OS thread spawn per task."
+}
+pitfalls: "Spawning one OS thread per item for 100,000 items: exhausts memory and thrashes context switches."
+pitfalls: "Dropping JoinHandle without joining: detaches threads that may still write to shared outputs after main exits."
+pitfalls: "Sharing mutable Vec behind Arc<Mutex> for read-mostly jobs: serializes parallel workers on one lock."
+pitfalls: "Over-correction: moving CPU-bound heavy loops directly onto a single async executor worker without spawn_blocking, stalling timers and I/O."
+verify {
+  method: "scoped join and result check"
+  pass_condition: "Tests verify all spawned results are collected and worker panics propagate instead of silently dropping"
+  limit: "Tests on small inputs may not reveal thread contention under peak load."
+  command: "cargo test"
+}
+verify {
+  method: "Send/Sync compiler proof"
+  pass_condition: "cargo check passes with non-Send types excluded from cross-thread captures"
+  limit: "Compiler enforces memory thread-safety but not logical task independence."
+  command: "cargo check"
+}
+sources: "rust-threads"
+sources: "rust-channels"
+sources: "rust-shared-state"
+sources: "rust-variables"

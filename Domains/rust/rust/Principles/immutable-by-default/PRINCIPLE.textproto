@@ -1,0 +1,31 @@
+id: "immutable-by-default"
+name: "Immutable by Default"
+law: "Variables are immutable by default. Mutation is granted deliberately."
+why: "Default immutability is a nudge toward the safety and easy concurrency Rust offers. Every mut is a decision a reader can audit."
+how: "Grant mut where mutation earns its place. Leave every other binding immutable."
+scope: "Local bindings, function parameters, and struct fields where in-place mutation is not required by an algorithm."
+break_allowed: true
+deliberate_break {
+  condition: "Accumulators, builders, buffers, or state-machine structs change in place across loop iterations or API calls."
+  justification: "Rebinding or reallocating on every push is slower and obscures that the same logical value is evolving; `let mut` marks the one binding allowed to change."
+  cost_or_risk: "Readers must track every reassignment of that mutable binding between its declaration and its last use."
+}
+evidence {
+  source_id: "rust-variables"
+  relevance: "Chapter 3.1 states variables are immutable by default and shows shadowing plus `mut` for deliberate mutability."
+}
+evidence {
+  source_id: "rust-borrowing"
+  relevance: "Chapter 4.2 explains that `&mut` requires exclusive access and restricting mutation prevents conflicting references."
+}
+evidence {
+  source_id: "rust-ownership"
+  relevance: "Chapter 4.1 ties binding scope to drop behavior, showing values move or drop without silent mutation of other bindings."
+}
+evidence {
+  source_id: "rust-drop"
+  relevance: "Chapter 15.3 notes Drop cleans up owned resources deterministically at scope end, which is predictable when bindings are not repeatedly repurposed."
+}
+related_guides: "borrowing-resolve-conflicting-borrows"
+related_guides: "concurrency-spawn-independent-work"
+related_guides: "lifetimes-annotate-only-what-inference-cannot"

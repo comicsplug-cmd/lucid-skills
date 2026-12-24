@@ -1,0 +1,22 @@
+id: "bounds-match-use"
+name: "Bounds Match Use"
+law: "Trait bounds specify that a generic type can be any type with certain behavior."
+why: "A bound wider than the behaviour used admits types the function cannot handle as intended and hides the real requirement."
+how: "Bound generics by exactly the behaviour the function uses, nothing more."
+scope: "Generic function signatures, impl blocks, and public API bounds where type parameter T must be constrained to exactly the operations used."
+break_allowed: true
+deliberate_break {
+  condition: "A public trait implementation or generic type invariant requires an extra bound (such as Clone or Debug) that downstream wrapper types must satisfy as part of the documented contract."
+  justification: "Putting a bound on a specific impl block rather than the struct keeps the type constructible for all T while making only the capability-specific methods conditional."
+  cost_or_risk: "Method resolution fails on types lacking the extra bound, and callers must read rustdoc to learn which impl blocks apply."
+}
+evidence {
+  source_id: "rust-generics"
+  relevance: "Chapter 10.1 demonstrates constraining T with PartialOrd so functions only instantiate for types implementing comparison behavior."
+}
+evidence {
+  source_id: "rust-traits"
+  relevance: "Chapter 10.2 defines traits as shared behavior contracts and shows trait bounds specifying which types can be used with generic code."
+}
+related_guides: "rust-restricted-parameters"
+related_guides: "rust-shared-behavior"

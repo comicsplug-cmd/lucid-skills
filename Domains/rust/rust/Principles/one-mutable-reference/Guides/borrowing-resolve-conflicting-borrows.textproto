@@ -1,0 +1,60 @@
+id: "borrowing-resolve-conflicting-borrows"
+principle_id: "one-mutable-reference"
+title: "Resolve conflicting borrows with NLL, field splitting, or slice splits"
+when: "Compiler errors E0499 (cannot borrow as mutable more than once) or E0502 (cannot borrow as mutable because it is also borrowed as immutable)."
+when_not: "Two references to disjoint struct fields or non-overlapping slice halves — borrow each field or split the slice instead of giving up on borrows."
+prerequisites: "Compiler error note showing the exact spans of the conflicting shared and mutable borrows"
+prerequisites: "Struct field layout or slice range boundaries"
+steps {
+  instruction: "Identify the last actual use of the shared borrow and place the mutable operation after it so NLL ends the shared borrow first."
+  condition: "when shared borrow is not used after mutation"
+  expected: "Compiler accepts sequence because borrow lifetimes no longer overlap."
+}
+steps {
+  instruction: "Destructure structs (`let Store { items, log } = store;`) to borrow fields disjointly instead of borrowing the whole struct twice."
+  condition: "when conflicting fields belong to one struct"
+  expected: "cargo check accepts simultaneous `&mut items` and `&mut log`."
+}
+steps {
+  instruction: "Use `split_at_mut`, `iter_mut`, or `chunks_mut` to divide a single slice into non-overlapping mutable borrows."
+  condition: "when one slice is split into disjoint ranges"
+  expected: "Each loop iteration mutates disjoint elements with safe compiler-checked borrows."
+}
+steps {
+  instruction: "Reach for RefCell or Mutex only when borrow lifetimes cannot be scoped statically (callbacks, shared object graphs)."
+  condition: "when static borrow splitting is impossible"
+  expected: "Borrowed checks run at runtime without cloning the data."
+}
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Resolve conflicting borrows with NLL, field splitting, or slice splits (compilable Rust)"
+  language: "rust"
+  body: "struct Inventory {\n    stock: Vec<u32>,\n    audit: Vec<String>,\n}\n\nimpl Inventory {\n    fn adjust_and_log(&mut self, sku: usize, delta: u32) -> bool {\n        let stock = &mut self.stock;\n        let audit = &mut self.audit;\n        if sku >= stock.len() {\n            audit.push(format!(\"miss sku={sku}\"));\n            return false;\n        }\n        stock[sku] += delta;\n        audit.push(format!(\"add {delta} to {sku}\"));\n        true\n    }\n}\n\nfn pairwise_swap_pairs(values: &mut [u32]) {\n    for pair in values.chunks_exact_mut(2) {\n        pair.swap(0, 1);\n    }\n}\n\nfn main() {\n    let mut inv = Inventory { stock: vec![10, 20], audit: Vec::new() };\n    assert!(inv.adjust_and_log(1, 5));\n    assert!(!inv.adjust_and_log(9, 1));\n    assert_eq!(inv.stock, vec![10, 25]);\n    assert_eq!(inv.audit.len(), 2);\n\n    let mut nums = [1, 2, 3, 4];\n    pairwise_swap_pairs(&mut nums);\n    assert_eq!(nums, [2, 1, 4, 3]);\n}"
+}
+fallbacks {
+  condition: "Borrow spans a callback that also needs the collection"
+  strategy: "Collect mutations into a Vec of commands during iteration and apply them after the shared iteration borrow ends."
+}
+fallbacks {
+  condition: "Mutating while iterating a Vec by index"
+  strategy: "Iterate with `.iter_mut().enumerate()` for single-element mutation, or drain/filter via `.retain()` / `drain(..)` APIs."
+}
+pitfalls: "Calling `.clone()` on the borrowed collection to dodge E0502: mutates the clone and discards it, so caller sees no change."
+pitfalls: "Using RefCell everywhere to avoid thinking about borrows: moves compile errors into runtime borrow_mut panics."
+pitfalls: "Holding `let guard = mutex.lock()` across another `.lock()` on the same Mutex: deadlocks the thread."
+pitfalls: "Over-correction: splitting one coherent method into ten tiny `&mut field` helpers that obscure an invariant spanning two fields."
+verify {
+  method: "compiler borrow check"
+  pass_condition: "cargo check compiles without E0499 or E0502 on the target module"
+  limit: "Compiler verifies aliasing safety only, not algorithm correctness."
+  command: "cargo check"
+}
+verify {
+  method: "clippy borrow lint"
+  pass_condition: "clippy::mut_range_loop and needless borrow warnings are clean"
+  limit: "Style lints only; logic correctness requires tests."
+  command: "cargo clippy --all-targets -- -D warnings"
+}
+sources: "rust-borrowing"
+sources: "rust-ownership"
+sources: "rust-variables"

@@ -1,0 +1,31 @@
+id: "independent-parts"
+name: "Independent Parts"
+law: "Within a program, independent parts that run simultaneously are threads."
+why: "Threads are the features that run independent parts simultaneously under operating-system management. Independence is the design question to settle first."
+how: "Split work into independent parts before spawning threads. Dependent parts belong in one thread."
+scope: "Decomposing CPU-bound workloads or background jobs into units of work that can execute concurrently."
+break_allowed: true
+deliberate_break {
+  condition: "The workload is I/O-bound with thousands of concurrent waits where OS threads would waste megabytes of stack memory per idle task."
+  justification: "Async tasks multiplex many network or timer waits onto a small thread pool without blocking an OS thread per pending request."
+  cost_or_risk: "Async Rust adds executor dependency, Future pinning and Send bounds, and complicates stack traces compared with plain threads."
+}
+evidence {
+  source_id: "rust-threads"
+  relevance: "Chapter 16.1 defines threads as independent parts of a program running simultaneously and contrasts single-threaded sequential execution."
+}
+evidence {
+  source_id: "rust-channels"
+  relevance: "Chapter 16.2 demonstrates passing results back from spawned threads via mpsc channels."
+}
+evidence {
+  source_id: "rust-shared-state"
+  relevance: "Chapter 16.3 shows constraints of sharing mutable state between independent threads and Mutex coordination."
+}
+evidence {
+  source_id: "rust-variables"
+  relevance: "Chapter 3.1 frames Rust's concurrency safety nudges starting from immutable bindings."
+}
+related_guides: "borrowing-resolve-conflicting-borrows"
+related_guides: "ownership-borrow-or-clone"
+related_guides: "ownership-shadow-to-transform"

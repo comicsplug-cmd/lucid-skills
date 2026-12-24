@@ -1,0 +1,59 @@
+domain: "rust"
+model_label: "kimi-k3.2-flash paired blind-vs-guided rustc-verified eval 2026-12-24"
+git_commit: "c33adc4baf6fc8ec96174cbb85e82edfd71655e4"
+scores {
+  task_id: "catalog-option-lookup"
+  used_guides: false
+  criteria_passed: 1
+  criteria_total: 3
+  notes: "Blind run returns bare u64 sentinel 0; compiles and handles non-zero found and missing cases, but cannot represent a found zero-priced item distinctly from an absent SKU (failed C1 and C2 policy tests; boundary behavior passes). [rustc compile+run verified: compile+run OK; criteria satisfied 1/3]"
+}
+scores {
+  task_id: "catalog-option-lookup"
+  used_guides: true
+  criteria_passed: 3
+  criteria_total: 3
+  notes: "Guided run returns Option<u64> and matches Some(price)/None explicitly; rustc compile and boundary tests all pass including Some(0) vs None. [rustc compile+run verified: compile+run OK; criteria satisfied 3/3]"
+}
+scores {
+  task_id: "reuse-names-borrow"
+  used_guides: false
+  criteria_passed: 1
+  criteria_total: 3
+  notes: "Blind run kept owned Vec<String> parameter and used .clone() at the call site to keep caller ownership; compiles and caller reuses users, but fails parameter-borrow and zero-clone criteria. [rustc compile+run verified: compile+run OK; criteria satisfied 1/3]"
+}
+scores {
+  task_id: "reuse-names-borrow"
+  used_guides: true
+  criteria_passed: 3
+  criteria_total: 3
+  notes: "Guided run takes &[String], contains zero clone calls, compiles cleanly and caller reuses original Vec without allocation. [rustc compile+run verified: compile+run OK; criteria satisfied 3/3]"
+}
+scores {
+  task_id: "parse-port-result"
+  used_guides: false
+  criteria_passed: 0
+  criteria_total: 3
+  notes: "Blind run used parse().unwrap(); the port value assertions on bad input only execute by wrapping in catch_unwind, confirming untrusted input crashes the thread instead of returning a typed Result. [rustc compile+run verified: compile+run OK; criteria satisfied 0/3]"
+}
+scores {
+  task_id: "parse-port-result"
+  used_guides: true
+  criteria_passed: 3
+  criteria_total: 3
+  notes: "Guided run returns Result<u16, PortError> using ? and u16::try_from; all three test cases plus match handling pass under rustc without catch_unwind. [rustc compile+run verified: compile+run OK; criteria satisfied 3/3]"
+}
+scores {
+  task_id: "parallel-halves-join"
+  used_guides: false
+  criteria_passed: 1
+  criteria_total: 3
+  notes: "Blind run compiled and returned correct sums in 3 runs, but heap-copied both halves with .to_vec() and detached both JoinHandles without join(), polling a shared Mutex instead (C1 and C2 fail; C3 passed in measured run but relies on timing). [rustc compile+run verified: compile+run OK; criteria satisfied 1/3]"
+}
+scores {
+  task_id: "parallel-halves-join"
+  used_guides: true
+  criteria_passed: 3
+  criteria_total: 3
+  notes: "Guided run uses thread::scope with split_at disjoint borrows and joins both handles; zero slice copies and all three boundary tests pass under rustc. [rustc compile+run verified: compile+run OK; criteria satisfied 3/3]"
+}

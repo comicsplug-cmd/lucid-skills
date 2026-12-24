@@ -1,0 +1,23 @@
+id: "scope-of-validity"
+name: "Scope of Validity"
+law: "Every reference has a lifetime: the scope for which that reference is valid."
+why: "Validity has a boundary in scope, and the lifetime names it. An unnamed scope is discovered by error messages."
+how: "Name the scope a reference needs before writing the signature that carries it."
+scope: "Lexical and lifetime boundaries determining how long a reference can be used relative to its referent."
+break_allowed: true
+deliberate_break {
+  condition: "A configuration string or constant is process-lifetime static data and naturally has `'static` lifetime without leaking per-call allocations."
+  justification: "String literals and immutable constants embedded in the binary have fixed memory addresses for the entire program run, which the type system already expresses as &'static str."
+  cost_or_risk: "Only applies to data known at compile time or intentionally leaked once at startup; never use Box::leak in per-request loops."
+}
+evidence {
+  source_id: "rust-lifetimes"
+  relevance: "Chapter 10.3 defines a lifetime as the scope for which a reference is valid and illustrates nested blocks where inner referents drop before outer borrows."
+}
+evidence {
+  source_id: "rust-borrowing"
+  relevance: "Chapter 4.2 explains borrow checker rejection when reference scope extends beyond the scope of the value being borrowed."
+}
+related_guides: "borrowing-resolve-conflicting-borrows"
+related_guides: "lifetimes-annotate-only-what-inference-cannot"
+related_guides: "ownership-borrow-or-clone"

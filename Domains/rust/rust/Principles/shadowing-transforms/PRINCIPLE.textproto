@@ -1,0 +1,19 @@
+id: "shadowing-transforms"
+name: "Shadowing Transforms"
+law: "Shadowing declares a new variable of the same name, transforming its type and meaning."
+why: "The compiler sees the second variable. Shadowing converts a value in the open instead of mutating it under a stale type."
+how: "Shadow to transform a value's type or meaning instead of mutating it in place."
+scope: "Sequential transformations of one logical input through parsing, validation, trimming, and conversion stages."
+break_allowed: true
+deliberate_break {
+  condition: "Loop accumulators, incrementing counters, and in-place buffers repeatedly mutate the same logical quantity."
+  justification: "Counters and buffers represent an evolving sum or state rather than a new type or identity per stage, so mutation with `mut` is clearer than shadowing."
+  cost_or_risk: "Reassigning `x = ...` inside a large scope keeps stale values alive in readers' minds and risks forgetting an update on one branch."
+}
+evidence {
+  source_id: "rust-variables"
+  relevance: "Chapter 3.1 shows that shadowing is used to convert types (for example str to numeric length via .len()) where mutable variables cannot change type."
+}
+related_guides: "borrowing-resolve-conflicting-borrows"
+related_guides: "concurrency-spawn-independent-work"
+related_guides: "ownership-borrow-or-clone"

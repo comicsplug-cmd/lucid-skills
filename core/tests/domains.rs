@@ -22,7 +22,7 @@ fn all_domains_load_from_flat_v6_store_and_pass_l1_l2() {
     assert_eq!(
         domains.len(),
         59,
-        "expected 59 flat draft domains (all draft until L3/L4 pass)"
+        "expected 59 flat domains (rust active after L3/L4, remaining draft)"
     );
     assert_eq!(dirs.len(), domains.len());
 
@@ -41,8 +41,8 @@ fn all_domains_load_from_flat_v6_store_and_pass_l1_l2() {
         .iter()
         .filter(|d| d.status == DomainStatus::Draft)
         .count();
-    assert_eq!(active, 0);
-    assert_eq!(draft, 59);
+    assert_eq!(active, 1);
+    assert_eq!(draft, 58);
 }
 
 #[test]

@@ -116,6 +116,7 @@ pub fn theme_for_domain(id: &str) -> &'static str {
         | "open-source"
         | "programming"
         | "programming-languages"
+        | "rust"
         | "qa-testing"
         | "reverse-engineering"
         | "security"

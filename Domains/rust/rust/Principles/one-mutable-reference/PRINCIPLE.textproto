@@ -1,0 +1,27 @@
+id: "one-mutable-reference"
+name: "One Mutable Reference"
+law: "At any given time there is one mutable reference or any number of immutable references."
+why: "The rule outlaws the data race at compile time: writers exclude readers, readers exclude writers, by construction."
+how: "Choose the reference kind the access needs. Never hold both kinds of one value at once."
+scope: "Mutable references (`&mut T`) to the same variable, struct, or slice while other references are still live."
+break_allowed: true
+deliberate_break {
+  condition: "Interior mutability types (RefCell, Mutex, Cell) or lock-free atomic counters manage sharing and mutation through runtime checks or hardware primitives."
+  justification: "RefCell moves borrow-conflict checks from compile time to runtime, and Mutex serializes cross-thread access so aliasing rules are enforced dynamically."
+  cost_or_risk: "RefCell panics on conflicting borrow_mut calls; Mutex adds locking overhead and deadlock risk if lock order is inconsistent."
+}
+evidence {
+  source_id: "rust-borrowing"
+  relevance: "Chapter 4.2 states the borrow rules directly: either one mutable reference or any number of immutable references in a scope, preventing data races and dangling writes."
+}
+evidence {
+  source_id: "rust-ownership"
+  relevance: "Chapter 4.1 covers exclusive ownership of values as the base rule from which exclusive mutable borrows are derived."
+}
+evidence {
+  source_id: "rust-variables"
+  relevance: "Chapter 3.1 introduces mutable bindings and mutability rules before borrow combinations are layered on top."
+}
+related_guides: "concurrency-spawn-independent-work"
+related_guides: "lifetimes-annotate-only-what-inference-cannot"
+related_guides: "ownership-borrow-or-clone"
