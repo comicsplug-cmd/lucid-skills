@@ -1,37 +1,43 @@
 id: "theming-persistence"
 principle_id: "persistence"
 title: "Default to the system scheme and persist any explicit choice."
-when: "When working on theming and the rule 'Persistence' applies. A choice that is not remembered is a promise broken."
-when_not: "The scope of 'Persistence' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Implementing a light/dark/system theme switcher so the user's explicit choice survives page reloads and first paint does not flash the wrong theme."
+when_not: "When the bounded break condition holds: A session-only preview may skip persistence. A user choice lost on every visit is the defect."
+prerequisites: "Current theming artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Default to the system scheme and persist any explicit choice."
-  condition: "always"
-  expected: "Observable result after completing 'Default to the system scheme and persist any explicit choice'"
+    instruction: "Default to `prefers-color-scheme` media query when user has never made an explicit choice and also listen for OS theme change events"
+    condition: "During application of this principle"
+    expected: "Fresh visitor gets OS-matched theme automatically"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a session-only preview may skip persistence."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a session-only preview may skip persistence'"
+    instruction: "Persist explicit choice (\"light\" or \"dark\") to localStorage (wrapped in try/catch for blocked storage modes) and apply `data-theme` attribute on `<html>` before first paint via tiny inline head script"
+    condition: "During application of this principle"
+    expected: "Reload restores chosen theme with zero flash of wrong theme (FOUC)"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Provide a \"Use system setting\" option in theme menu that removes localStorage override key and returns to live OS tracking"
+    condition: "During application of this principle"
+    expected: "Clearing explicit override resumes automatic OS scheme following immediately"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Inline pre-paint theme bootstrap script preventing flash and persisting choice"
+    language: "javascript"
+    body: "(function applySavedTheme() {\n  var stored = null;\n  try { stored = localStorage.getItem('ui-theme'); } catch (e) { /* storage blocked: fallback */ }\n  var root = document.documentElement;\n  if (stored === 'light' || stored === 'dark') {\n    root.setAttribute('data-theme', stored);\n  } else {\n    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;\n    root.setAttribute('data-theme', prefersDark ? 'dark' : 'light');\n  }\n})();\n\nfunction setExplicitTheme(choice) {\n  try {\n    if (choice === 'system') localStorage.removeItem('ui-theme');\n    else localStorage.setItem('ui-theme', choice);\n  } catch (e) { /* session-only fallback still applies to DOM */ }\n  document.documentElement.dispatchEvent(new CustomEvent('themechange', { detail: choice }));\n}"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A session-only preview may skip persistence. A user choice lost on every visit"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to theming rules before proceeding."
 }
 pitfalls: "A toggle that resets on reload tells the user a setting was kept when it was not, which is worse than offering no choice."
-pitfalls: "A user choice lost on every visit is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A session-only preview may skip persistence. A use...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a choice that is not remembered is a promise broken."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: a user choice lost on every visit does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Playwright reload test with localStorage ui-theme=dark under light OS emulation shows data-theme=dark on initial document response (no light frame paint)"
+    limit: "Private-browsing localStorage throw must be caught — test with storage disabled context"
 }
 sources: "carbon-themes"
 sources: "mdn-custom-props"
 sources: "mdn-localstorage"
 sources: "mdn-prefers-scheme"
-sources: "nng-dark-mode"

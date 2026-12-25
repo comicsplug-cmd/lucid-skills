@@ -29,20 +29,14 @@ We build and push in strict dependency order defined in `SYSTEM.md` section 9:
 
 ### Corpus status after L5
 
-`Domains/` is the flat v6 canonical store with **7 `active` domains (`ai-engineering`,
-`art-history`, `design`, `natural-language`, `programming`, `rust`, and
-`system-design`) and 52 `draft` domains**. L4 foundation content and L5 archetype
-pilots are complete: `programming-languages` (Rust-only) was renamed back to
-`rust` per `SYSTEM.md` 8.4; `ai-engineering` (58 principles, 29 executed Python
-artifacts, 55/58 Top-5 routing) and the non-code pilot `art-history` (6 principles,
-12 specimen/worked-example/diagram/checklist artifacts, 13 live-verified external
-quotes, 24/24 Top-5 routing) are active L1–L4 alongside `natural-language`,
-`design`, `system-design`, `programming`, and `rust`. All active domains carry
-paired blind/guided deterministic task evals showing guided improvement.
-Under L4.4, remaining migrated domains stay `draft` until the L6 authoring
-waves bring them through L3/L4 with substantive artifacts and `Evals/` records. Legacy
-v5 modules, commands (`route`/`find`/`brief`), and the `~/.local/share/lucid/Domains`
-source-store runtime dependency are removed.
+`Domains/` is the flat v6 canonical store with **10 `active` domains** (`ai-engineering`, `art-history`, `design`, `graphics`, `natural-language`, `programming`, `rust`, `system-design`, `ui`, `ux`)
+and **49 `draft` domains**. L4 foundations, L5 pilots, and L6 theme waves promote
+domains one by one to `active` at full L1–L4 standards with verbatim live-verified external
+sources, medium-native artifacts, golden routing suites (`Evals/routing.textproto`),
+and paired blind/guided task eval reports (`Evals/task-eval.textproto`).
+Under L4.4, remaining domains stay `draft` until promoted through L3/L4 with substantive
+artifacts and `Evals/` records. Legacy v5 modules, commands (`route`/`find`/`brief`), and the
+`~/.local/share/lucid/Domains` source-store runtime dependency are removed.
 
 Consequences while 52 domains remain `draft`:
 

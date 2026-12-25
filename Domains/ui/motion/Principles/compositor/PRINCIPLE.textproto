@@ -3,24 +3,16 @@ name: "Compositor"
 law: "What animates decides whether the frame is free."
 why: "Width, height, top and left force layout on every frame, while transform and opacity stay on the compositor."
 how: "Animate only properties the compositor can handle so the explanation does not cost frames."
-scope: "Situations in Motion that involve compositor."
+scope: "Applies to motion work in UI when animating height, width, top/left, margin, or box-shadow on large lists and seeing frame drops or layout recalculation warnings. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A one-off, tiny transition may animate another property. Animating layout or paint properties every frame is the defect."
-  justification: "In the stated situation the trade-off for 'Compositor' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A one-off, tiny transition may animate another property. Animating layout or paint properties every frame is the defect."
+    justification: "This exception is permitted only for the stated motion situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Width, height, top and left force layout on every frame, while transform and opacity stay on the compositor. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "carbon-motion"
-  relevance: "Source supports principle 'Compositor' (compositor) of Motion: What animates decides whether the frame is free."
-}
-evidence {
-  source_id: "mdn-reduced-motion"
-  relevance: "Source supports principle 'Compositor' (compositor) of Motion: What animates decides whether the frame is free."
-}
-evidence {
-  source_id: "webdev-animations"
-  relevance: "Source supports principle 'Compositor' (compositor) of Motion: What animates decides whether the frame is free."
+    source_id: "webdev-animations"
+    relevance: "Provides the source basis for motion practice on motion: the cited passage informs how to animate only properties the compositor can handle so the explanation does not cost frames."
 }
 related_guides: "motion-duration"
 related_guides: "motion-easing"

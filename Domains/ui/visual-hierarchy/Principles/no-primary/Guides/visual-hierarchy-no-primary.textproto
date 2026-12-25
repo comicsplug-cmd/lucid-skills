@@ -1,36 +1,40 @@
 id: "visual-hierarchy-no-primary"
 principle_id: "no-primary"
 title: "Let hierarchy come from alignment and column weight instead of inventing a winner."
-when: "When working on visual hierarchy and the rule 'No Primary' applies. Some screens have no primary by design."
-when_not: "The scope of 'No Primary' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Designing a comparison dashboard, multi-column settings overview, or comparison matrix where users must weigh peers equally rather than being pushed toward one dominant action."
+when_not: "When the bounded break condition holds: A screen with one job may have one primary. A primary action invented just to fill the slot is the defect."
+prerequisites: "Current visual hierarchy artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Let hierarchy come from alignment and column weight instead of inventing a winner."
-  condition: "always"
-  expected: "Observable result after completing 'Let hierarchy come from alignment and column weight instead of inventing a winner'"
+    instruction: "Confirm explicitly in task brief that user goal is comparison or browsing among peers, not completing one primary transaction"
+    condition: "During application of this principle"
+    expected: "No-primary goal stated and agreed with product owner"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a screen with one job may have one primary."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a screen with one job may have one primary'"
+    instruction: "Structure order through stable alignment, consistent column widths, grid spacing, and typographic rank of labels rather than inventing a coloured winner card"
+    condition: "During application of this principle"
+    expected: "All peer options share identical visual weight so eye scans evenly"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Allow emphasis only for temporary user-driven state (selected/hovered comparison column or user-sorted column highlight) that resets cleanly"
+    condition: "During application of this principle"
+    expected: "Static resting state treats all peers neutrally"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Comparison view layout rules without artificial primary winner"
+    body: "Scenario: 3 pricing tiers (Starter, Team, Enterprise) for an internal procurement comparison matrix (not a checkout page).\n\nHierarchy treatment when NO primary winner is intended:\n- All 3 cards share identical white background, identical 1px neutral border, identical border-radius (8px), identical title font size (20px semibold) and identical button style (secondary outline button).\n- Order set by logical neutral sequence (price ascending) and columns given equal width (1fr 1fr 1fr).\n- Comparison rows aligned on shared horizontal grid lines with tabular numerals so eyes scan down columns effortlessly.\n- Emphasis reserved for user-triggered filter/sort highlight (e.g. matching selected feature checkmarks tinted soft neutral-blue).\n\nAnti-pattern -> Putting a bright blue \"Recommended!\" ribbon on Team just to make page \"pop\" when no recommendation exists.\nnote: Inventing a primary on a peer-comparison screen biases user judgment."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A screen with one job may have one primary. A primary action invented just to"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to visual-hierarchy rules before proceeding."
 }
 pitfalls: "An alert console or audit log is a set of equally urgent rows."
 pitfalls: "Forcing one to the top hides the very rows the screen exists to show."
-pitfalls: "A primary action invented just to fill the slot is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A screen with one job may have one primary. A prim...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that some screens have no primary by design."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Resting-state screenshot has no element with higher saturation or larger card area than peer elements and user test ranks comparison ease above pushed-choice variant"
+    limit: "User preference test measures stated ease, which can conflict with conversion goals — document product intent explicitly"
 }
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: a primary action invented just to fill the slot does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "nng-flat-design"
 sources: "nng-visual-hierarchy"
-sources: "wikipedia-von-restorff"

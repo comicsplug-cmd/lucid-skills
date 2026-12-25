@@ -1,35 +1,40 @@
 id: "motion-reduced-motion"
 principle_id: "reduced-motion"
 title: "Replace travel with a fade or an instant change and keep the communication."
-when: "When working on motion and the rule 'Reduced Motion' applies. Reduced motion removes travel, not information."
-when_not: "The scope of 'Reduced Motion' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Designing slide-ins, parallax scroll effects, scale zooms, or shake animations that trigger vestibular discomfort in motion-sensitive users."
+when_not: "When the bounded break condition holds: Essential motion that carries the information itself may remain. Travel and parallax with no reduced alternative are the defect."
+prerequisites: "Current motion artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Replace travel with a fade or an instant change and keep the communication."
-  condition: "always"
-  expected: "Observable result after completing 'Replace travel with a fade or an instant change and keep the communication'"
+    instruction: "Author every non-trivial motion rule inside media query default or override it inside @media (prefers-reduced-motion: reduce)"
+    condition: "During application of this principle"
+    expected: "Stylesheet has complete reduced-motion alternative path for every moving component"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: essential motion that carries the information itself may remain."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: essential motion that carries the information itself may remain'"
+    instruction: "Replace spatial travel, scale zoom, and parallax with simple opacity cross-fade (<= 150ms) or instant state swap"
+    condition: "During application of this principle"
+    expected: "Reduced-motion version communicates the exact same state change without movement across screen"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Test with OS-level reduce motion setting enabled (macOS/iOS Reduce Motion or Windows Animation Effects off) and verify information is never lost"
+    condition: "During application of this principle"
+    expected: "Users receive identical content, feedback, and end-state with motion reduced"
+}
+artifacts {
+    kind: ARTIFACT_KIND_MARKUP
+    label: "CSS reduced-motion override replacing travel with gentle fade"
+    language: "css"
+    body: "/* Default motion: spatial travel */\n.drawer {\n  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms linear;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  /* Remove large travel and scale zooms; keep brief opacity feedback (or 0.01ms instant) */\n  .drawer {\n    transition: opacity 120ms linear;\n  }\n  .toast, .modal, .card-enter {\n    animation: none !important;\n    transform: none !important;\n  }\n}\n\n/* JS guard for WAAPI/JS-driven parallax: */\n/* const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; */\nnote: Do NOT blanket-set * { animation-duration: 0.01ms !important } blindly — it also kills essential loading spinners; target specific motion classes."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Essential motion that carries the information itself may remain. Travel and"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to motion rules before proceeding."
 }
 pitfalls: "For a vestibular-sensitive user the movement is the hazard, but the state change still needs to be signalled."
-pitfalls: "Travel and parallax with no reduced alternative are the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Essential motion that carries the information itse...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that reduced motion removes travel, not information."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Playwright test with reducedMotion: \"reduce\" verifies drawer/modal computed transition-property contains no transform and final visible state identical"
+    limit: "Testing media query emulation does not verify WebGL/canvas custom animations — handle matchMedia in JS loop too"
 }
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: travel and parallax with no reduced alternative does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "carbon-motion"
 sources: "mdn-reduced-motion"
-sources: "webdev-animations"

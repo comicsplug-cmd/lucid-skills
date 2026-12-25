@@ -1,39 +1,44 @@
 id: "colour-elevation"
 principle_id: "elevation"
 title: "Dark mode raises surfaces by lightening them, not by reversing the palette."
-when: "When working on colour and the rule 'Elevation' applies. Depth is read as lightness before it is read as shadow."
-when_not: "The scope of 'Elevation' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Building dark-mode surface tokens (page background, card, popover, modal) and deciding how higher stacking layers separate from the canvas."
+when_not: "When the bounded break condition holds: A deliberately flat interface may skip depth cues. Relying on shadow alone where lightness carries the cue is the defect."
+prerequisites: "Current colour artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Dark mode raises surfaces by lightening them, not by reversing the palette."
-  condition: "always"
-  expected: "Observable result after completing 'Dark mode raises surfaces by lightening them, not by reversing the palette'"
+    instruction: "Define surface lightness steps where background is darkest (e.g. #121417) and elevated cards/panels step progressively lighter (#1B1E23, #24282F, #2E333B)"
+    condition: "During application of this principle"
+    expected: "Elevation order readable even with shadows disabled"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a deliberately flat interface may skip depth cues."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a deliberately flat interface may skip depth cues'"
+    instruction: "Reserve shadow opacity and blur for light-theme depth cues and pair with a 1px low-alpha border in dark mode"
+    condition: "During application of this principle"
+    expected: "Dark cards have crisp edges without muddy grey drop shadows"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Test modal-over-card-over-page nesting in dark mode to confirm 3 distinct lightness tiers"
+    condition: "During application of this principle"
+    expected: "Viewer identifies stacking order in greyscale screenshot"
+}
+artifacts {
+    kind: ARTIFACT_KIND_MARKUP
+    label: "Dark theme surface elevation scale via CSS custom properties"
+    language: "css"
+    body: ":root[data-theme='dark'] {\n  --surface-0: #121417;  /* page canvas */\n  --surface-1: #1b1e23;  /* resting card (+4% lightness) */\n  --surface-2: #24282f;  /* dropdown / sticky bar (+8%) */\n  --surface-3: #2e333b;  /* modal / popover (+12%) */\n  --border-subtle: rgba(255, 255, 255, 0.10);\n  --shadow-elevated: none; /* lightness + border carry depth */\n}\n.card { background: var(--surface-1); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-elevated); }\nnote: Light mode uses shadow instead; never invert shadows onto dark surfaces without lightening the surface itself."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A deliberately flat interface may skip depth cues. Relying on shadow alone"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to colour rules before proceeding."
 }
 pitfalls: "Surfaces that rise get lighter."
 pitfalls: "Inversion destroys the cue and the screen reads as a photo negative."
-pitfalls: "Relying on shadow alone where lightness carries the cue is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A deliberately flat interface may skip depth cues....)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that depth is read as lightness before it is read as shadow."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: relying on shadow alone where lightness carries the cue does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Computed surface background lightness increases monotonically from level 0 to level 3 in dark theme"
+    limit: "Monotonic lightness cannot prove sufficient perceived separation under low-contrast projectors"
 }
 sources: "carbon-themes"
 sources: "mdn-custom-props"
 sources: "nng-dark-mode"
 sources: "uswds-color"
-sources: "wcag-contrast-minimum"
-sources: "wcag-use-of-color"

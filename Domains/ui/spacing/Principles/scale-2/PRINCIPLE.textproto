@@ -3,36 +3,28 @@ name: "Scale"
 law: "Type and space scale fluidly between bounds rather than jumping at breakpoints."
 why: "A stepped size is wrong between steps, while a clamped fluid value stays proportionate at every width."
 how: "Use clamp with a minimum, a fluid preferred value and a maximum for sizes that must scale."
-scope: "Situations in Spacing that involve scale."
+scope: "Applies to spacing work in UI when applying fluid spacing tokens to section padding and component gaps so whitespace scales proportionally between mobile and. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A one-off optical adjustment may leave the scale with a note. Arbitrary pixel values throughout a product are the defect."
-  justification: "In the stated situation the trade-off for 'Scale' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A one-off optical adjustment may leave the scale with a note. Arbitrary pixel values throughout a product are the defect."
+    justification: "This exception is permitted only for the stated spacing situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A stepped size is wrong between steps, while a clamped fluid value stays proportionate at every width. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "carbon-spacing"
-  relevance: "Source supports principle 'Scale' (scale-2) of Spacing: Type and space scale fluidly between bounds rather than jumping at breakpoints."
+    source_id: "carbon-spacing"
+    relevance: "Provides the source basis for spacing practice on scale: the cited passage informs how to use clamp with a minimum, a fluid preferred value and a maximum for sizes that must scale."
 }
 evidence {
-  source_id: "mdn-clamp"
-  relevance: "Source supports principle 'Scale' (scale-2) of Spacing: Type and space scale fluidly between bounds rather than jumping at breakpoints."
+    source_id: "mdn-clamp"
+    relevance: "Provides the source basis for spacing practice on clamp, maximum, minimum, value: the cited passage informs how to use clamp with a minimum, a fluid preferred value and a maximum for sizes that must scale."
 }
 evidence {
-  source_id: "mdn-media-queries"
-  relevance: "Source supports principle 'Scale' (scale-2) of Spacing: Type and space scale fluidly between bounds rather than jumping at breakpoints."
+    source_id: "mdn-media-queries"
+    relevance: "Provides the source basis for spacing practice on spacing: the cited passage informs how to use clamp with a minimum, a fluid preferred value and a maximum for sizes that must scale."
 }
 evidence {
-  source_id: "uswds-grid"
-  relevance: "Source supports principle 'Scale' (scale-2) of Spacing: Type and space scale fluidly between bounds rather than jumping at breakpoints."
-}
-evidence {
-  source_id: "uswds-spacing"
-  relevance: "Source supports principle 'Scale' (scale-2) of Spacing: Type and space scale fluidly between bounds rather than jumping at breakpoints."
-}
-evidence {
-  source_id: "webtypography-rhythm"
-  relevance: "Source supports principle 'Scale' (scale-2) of Spacing: Type and space scale fluidly between bounds rather than jumping at breakpoints."
+    source_id: "uswds-grid"
+    relevance: "Provides the source basis for spacing practice on spacing: the cited passage informs how to use clamp with a minimum, a fluid preferred value and a maximum for sizes that must scale."
 }
 related_guides: "layout-proximity"
 related_guides: "responsive-layout-breakpoints"

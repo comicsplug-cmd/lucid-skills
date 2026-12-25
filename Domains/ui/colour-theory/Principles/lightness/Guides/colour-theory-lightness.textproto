@@ -1,37 +1,40 @@
 id: "colour-theory-lightness"
 principle_id: "lightness"
 title: "Build the lightness hierarchy first and check it in greyscale before fixing hues."
-when: "When working on colour theory and the rule 'Lightness' applies. Lightness contrast carries legibility regardless of hue."
-when_not: "The scope of 'Lightness' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Designing light and dark UI surfaces where colours look vivid in full colour but body text becomes unreadable in sunlight, greyscale, or colour-vision deficiency."
+when_not: "When the bounded break condition holds: Adjacent hues with deliberately equal lightness may blend for decoration. Expecting hue alone to keep text legible is the defect."
+prerequisites: "Current colour theory artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Build the lightness hierarchy first and check it in greyscale before fixing hues."
-  condition: "always"
-  expected: "Observable result after completing 'Build the lightness hierarchy first and check it in greyscale before fixing hues'"
+    instruction: "Convert palette and a full-screen mockup to greyscale (luminance-only view) before finalizing hues"
+    condition: "During application of this principle"
+    expected: "Hierarchy of background, card, text, and primary button survives greyscale"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: adjacent hues with deliberately equal lightness may blend for decoration."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: adjacent hues with deliberately equal lightness may blend for decoration'"
+    instruction: "Compute relative luminance contrast (0.2126 R + 0.7152 G + 0.0722 B with linearized sRGB channels) for key text/background pairs"
+    condition: "During application of this principle"
+    expected: "Lightness ratios pass 4.5:1 regardless of hue saturation"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Build dark-surface hierarchy by raising surface luminance for elevated cards and lowering text contrast slightly from pure white (e.g. #E6E8EB at 12:1, not glaring 21:1)"
+    condition: "During application of this principle"
+    expected: "Dark theme retains readable order without halation glare"
+}
+artifacts {
+    kind: ARTIFACT_KIND_FORMULA
+    label: "WCAG relative luminance and lightness-first hierarchy check"
+    body: "Relative luminance L of an sRGB colour:\n  For each channel c in {R, G, B} scaled to [0,1]:\n    c_lin = c / 12.92                     if c <= 0.04045\n          = ((c + 0.055) / 1.055)^2.4    otherwise\n  L = 0.2126 * R_lin + 0.7152 * G_lin + 0.0722 * B_lin\nContrast ratio = (L_lighter + 0.05) / (L_darker + 0.05).\n\nWorked pair check:\n- Pure blue #0000FF: R=0, G=0, B_lin=1 -> L = 0.0722 -> on white L=1.0 gives 8.59:1 (passes text), but blue border on white looks thin because blue chroma is high and lightness L is very low.\n- Light yellow #FFFF00: L = 0.928 -> on white 1.07:1 (illegible text even though yellow looks bright).\nnote: Brightness impression in HSB/HSL (B=100%) is NOT relative luminance; compute luminance, never eyeball HSB."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Adjacent hues with deliberately equal lightness may blend for decoration."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to colour-theory rules before proceeding."
 }
 pitfalls: "Hue and saturation have little effect on reading performance."
 pitfalls: "The light-dark contrast between text and background must hold for every reader."
-pitfalls: "Expecting hue alone to keep text legible is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Adjacent hues with deliberately equal lightness ma...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that lightness contrast carries legibility regardless of hue."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Greyscale screenshot test plus WCAG luminance ratio script confirms hierarchy and >= 4.5:1 body contrast"
+    limit: "Luminance formula ignores simultaneous colour contrast (simultaneous contrast illusions between complements)"
 }
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: expecting hue alone to keep text legible does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "mdn-oklch"
 sources: "wcag-contrast-minimum"
-sources: "webaim-colorblind"
-sources: "wikipedia-color-theory"

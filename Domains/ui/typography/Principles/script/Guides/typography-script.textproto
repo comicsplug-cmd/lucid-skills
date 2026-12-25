@@ -1,34 +1,40 @@
 id: "typography-script"
 principle_id: "script"
 title: "Recalibrate all three with real content in the target script."
-when: "When working on typography and the rule 'Script' applies. Latin calibration does not transfer to other scripts."
-when_not: "The scope of 'Script' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Extending a Latin-calibrated type system to Arabic, Chinese/Japanese/Korean (CJK), Devanagari, or Cyrillic interfaces where metrics do not transfer."
+when_not: "When the bounded break condition holds: A Latin-only product may calibrate for Latin. Applying Latin metrics to every script is the defect."
+prerequisites: "Current typography artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Recalibrate all three with real content in the target script."
-  condition: "always"
-  expected: "Observable result after completing 'Recalibrate all three with real content in the target script'"
+    instruction: "Specify a native font stack for target script (e.g. Noto Sans SC / Noto Sans JP for CJK, system Arabic fonts for Arabic) rather than letting Latin font fall back unpredictably glyph-by-glyph"
+    condition: "During application of this principle"
+    expected: "Font stack renders uniform glyph style with fallback coverage for all script characters"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a Latin-only product may calibrate for Latin."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a Latin-only product may calibrate for Latin'"
+    instruction: "Recalibrate font-size, line-height, and measure in target script using real representative content: CJK needs larger line-height (~1.6-1.8 for body) and shorter line length (~30-40 CJK characters); scripts with tall ascenders/descenders need more vertical room"
+    condition: "During application of this principle"
+    expected: "Metrics tuned to script glyph geometry, not Latin 1.4 defaults"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Adjust letter-spacing and uppercase rules per script: remove letter-spacing on connected Arabic script, use CJK-appropriate tracking, and never force text-transform: uppercase on scripts without case"
+    condition: "During application of this principle"
+    expected: "No CSS text-transform or letter-spacing breaks connected script shaping"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Script-specific typography calibration matrix (Latin vs CJK vs Arabic)"
+    body: "Dimension -> Latin (English) -> CJK (Simplified Chinese / Japanese) -> Arabic:\n  Body size -> 16px base -> 16px (CJK ideographs denser, keep >=14px min) -> 16-17px (Arabic x-height optically smaller at same px)\n  Line-height -> 1.45-1.6 -> 1.65-1.8 (full-width square glyphs need vertical breathing room) -> 1.7-1.9 (ascenders, dots above/below, diacritics need clearance)\n  Line measure -> 45-75 ch (~30-40em px) -> 25-40 characters per line (~22-32em) -> 45-65 characters\n  Letter-spacing -> 0 to 0.02em -> 0 to 0.04em (generous CJK tracking possible) -> NEVER letter-spacing (breaks cursive joining/ligatures)\n  Text-transform -> small-caps/caps optional -> not applicable -> never uppercase\n\nTest string -> Include mixed Latin+CJK digits (\"2026年12月25日 SKU-409\") for baseline alignment check.\nnote: Verify text shaping with OpenType features (liga, calt) enabled — never disable default ligatures for Arabic."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A Latin-only product may calibrate for Latin. Applying Latin metrics to every"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to typography rules before proceeding."
 }
 pitfalls: "Devanagari and CJK carry different glyph heights and densities, so the line height, measure and scale tuned for Latin lowercase are wrong for them."
-pitfalls: "Applying Latin metrics to every script is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A Latin-only product may calibrate for Latin. Appl...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that latin calibration does not transfer to other scripts."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: applying Latin metrics to every script does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Rendered line-height for Arabic/CJK body computed >= 1.6 and CSS letter-spacing == normal for Arabic containers"
+    limit: "Automated CSS check does not verify OpenType shaping engine rendering — inspect joined glyph screenshots in Arabic"
 }
 sources: "butterick-line-length"
 sources: "butterick-line-spacing"

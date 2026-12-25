@@ -1,37 +1,42 @@
 id: "components-composition"
 principle_id: "composition"
 title: "Define the content rules alongside the state list so the composition has a."
-when: "When working on components and the rule 'Composition' applies. A consumer composes states you did not design."
-when_not: "The scope of 'Composition' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Publishing a reusable card, modal, or table component specification to a team that will combine loading, empty, long-text, and error states in ways you did not sketch."
+when_not: "When the bounded break condition holds: A component with a deliberately narrow, documented contract may restrict states. A component that breaks on any consumer composition is the defect."
+prerequisites: "Current components artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Define the content rules alongside the state list so the composition has a contract."
-  condition: "always"
-  expected: "Observable result after completing 'Define the content rules alongside the state list so the composition has a contract'"
+    instruction: "Write explicit content-slot contracts alongside the visual state matrix (max line count, overflow policy, min/max child count, required vs optional slots)"
+    condition: "During application of this principle"
+    expected: "Spec states behaviour for multi-badge, zero-icon, and long-title combinations"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a component with a deliberately narrow, documented contract may restrict states."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a component with a deliberately narrow, documented contract may restrict states'"
+    instruction: "Define layout priority when slots overflow (which slot truncates first, which wraps, which pushes footer down)"
+    condition: "During application of this principle"
+    expected: "Combined states resolve deterministically without overlapping content"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Test composite stress cases (loading + stale data, empty search + permission notice, long German title + two-line badge)"
+    condition: "During application of this principle"
+    expected: "Component handles unanticipated state intersections cleanly"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Reusable card component slot contract for unanticipated compositions"
+    body: "Slots and rules:\n- media (optional, 16:9 fixed aspect box; absent -> collapse height to 0, never leave blank grey hole)\n- eyebrow / badge (0-2 badges max visible; extra badges collapse into \"+N\" counter chip with tooltip)\n- title (required, 1-2 lines, overflow line-clamp with full title in accessible name/tooltip)\n- body (0-3 lines, line-clamp: 3; footer stays pinned by flex margin-top: auto)\n- footer actions (1 primary + up to 2 secondary icon/text buttons; wrap vertically below 320px width)\n- overlay states (loading skeleton replaces text slots ONLY, never hides error banner).\n\nComposite rule: error state + loading state simultaneously -> render error banner over retained previous content (never flash empty skeleton).\nnote: Document forbidden combinations explicitly rather than leaving them undefined."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A component with a deliberately narrow, documented contract may restrict"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to components rules before proceeding."
 }
 pitfalls: "Placing your component in a new context creates loading, empty and overflow cases belonging to neither of you."
-pitfalls: "A component that breaks on any consumer composition is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A component with a deliberately narrow, documented...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a consumer composes states you did not design."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: a component that breaks on any consumer composition does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Component Storybook/matrix includes combined multi-flag fixtures and passes layout overlap assertions"
+    limit: "Visual matrix can grow combinatorially; prioritize top-frequency combinations from production telemetry"
 }
 sources: "atomic-design"
 sources: "nng-design-systems"
 sources: "nng-real-content"
 sources: "nng-states"
-sources: "wcag-focus-visible"

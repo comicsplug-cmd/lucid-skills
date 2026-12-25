@@ -1,69 +1,42 @@
 id: "typography-scale-measure-leading"
 principle_id: "type-scale"
 title: "Set a modular type scale with measure and leading."
-when: "Font sizes are chosen per screen. Body text runs the full width. One line height is used everywhere."
-when_not: "The scope of 'Type Scale' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Reviewing a stylesheet or Figma file containing 18 different font-size values and deciding to consolidate into a short reusable scale with semantic names."
+when_not: "When the bounded break condition holds: A single document may set sizes once. Arbitrary one-off sizes across a product are the defect."
+prerequisites: "Current typography artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Generate sizes from one ratio and reuse the steps."
-  condition: "always"
-  expected: "Observable result after completing 'Generate sizes from one ratio and reuse the steps'"
+    instruction: "Audit all existing font-size declarations across stylesheets and cluster near-duplicates (13px, 14px, 14.5px -> one body-sm token)"
+    condition: "During application of this principle"
+    expected: "Frequency histogram exposes redundant off-scale sizes"
 }
 steps {
-  instruction: "Keep body measure between 45 and 90 characters."
-  condition: "always"
-  expected: "Observable result after completing 'Keep body measure between 45 and 90 characters'"
+    instruction: "Publish a short fixed set of 5-8 named scale tokens (e.g. 12, 14, 16, 20, 24, 32, 40px) with paired line-heights and stated UI roles"
+    condition: "During application of this principle"
+    expected: "Scale token list small enough that choosing a role is deterministic"
 }
 steps {
-  instruction: "Set leading as a function of size: tighter for display, looser for body."
-  condition: "always"
-  expected: "Observable result after completing 'Set leading as a function of size: tighter for display, looser for body'"
-}
-steps {
-  instruction: "Rank with weight before enlarging size."
-  condition: "always"
-  expected: "Observable result after completing 'Rank with weight before enlarging size'"
-}
-steps {
-  instruction: "Recalibrate scale and leading for each script rather than reusing Latin metrics."
-  condition: "always"
-  expected: "Observable result after completing 'Recalibrate scale and leading for each script rather than reusing Latin metrics'"
+    instruction: "Add stylelint declaration-property-value-disallowed-list rule banning px/rem font-size literals outside token definition file"
+    condition: "During application of this principle"
+    expected: "CI blocks introducing new arbitrary font sizes in components"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Type Scale code artifact 1"
-  language: "python"
-  body: "BASE, RATIO = 16.0, 1.25\n\ndef type_scale(steps):\n    return {step: round(BASE * RATIO ** step, 1) for step in steps}\n\ndef leading(size_px):\n    # Leading is a function of size, not a constant: display tightens, body opens.\n    return round(size_px * (1.2 if size_px >= 32 else 1.45), 1)\n\nfor step, size in type_scale([-1, 0, 1, 2, 3]).items():\n    print(f'step {step:+}: {size}px / {leading(size)}px')\n\nMEASURE_CH = 62\nprint(f'body measure: {MEASURE_CH}ch (45-90 allowed)')\nprint('h3 rank: weight 600 at the same size before reaching for step +1')"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Consolidated 7-step named type scale specification"
+    body: "Allowed font-size tokens (paired with line-height tokens):\n  --text-xs: 0.75rem (12px)   -> caption, legal footnote, badge label\n  --text-sm: 0.875rem (14px)  -> secondary UI text, table cells, form hints\n  --text-md: 1rem (16px)      -> body base, button labels, form inputs\n  --text-lg: 1.25rem (20px)   -> card titles, H4, small modal headings\n  --text-xl: 1.5rem (24px)    -> section H3, dashboard KPI value\n  --text-2xl: 2rem (32px)     -> page H2, hero subhead\n  --text-3xl: 2.5rem (40px)   -> page H1 (use clamp for fluid display scaling)\n\nRule -> A designer needing a new size must justify why 2 adjacent scale steps fail for the role and propose a documented scale revision rather than a one-off class.\nnote: Never create `.title-18`, `.title-19`, `.title-21` micro-variants."
 }
-pitfalls: "Eyeballed sizes → every screen invents its own hierarchy."
-pitfalls: "Full-width paragraphs → lines the reader cannot track back to the start."
-pitfalls: "One line-height constant → display text floats and body text suffocates."
-pitfalls: "Size as the only rank signal → a page of shouting headlines."
-pitfalls: "Latin metrics everywhere → other scripts clip or sprawl."
-verify {
-  method: "observation"
-  pass_condition: "Every size is a step of the shared ratio."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: A single document may set sizes once. Arbitrary one-off sizes across a product"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to typography rules before proceeding."
 }
+pitfalls: "An arbitrary 17px cannot be named or reused, while a role on a modular scale carries the same intent everywhere."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A single document may set sizes once. Arbitrary on...)."
 verify {
-  method: "observation"
-  pass_condition: "Body measure stays within 45–90 characters."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Leading varies with size and purpose."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Weight ranks before size."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Each script has its own calibrated scale and leading."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Stylelint report over components finds zero font-size declarations using literal lengths (only var(--text-*) tokens)"
+    limit: "Token enforcement covers CSS files — audit inline style fontSize in JS components too"
 }
 sources: "butterick-line-length"
 sources: "butterick-line-spacing"
 sources: "carbon-typography"
+sources: "uswds-typesetting"

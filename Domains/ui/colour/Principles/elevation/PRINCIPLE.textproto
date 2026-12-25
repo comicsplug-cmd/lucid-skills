@@ -3,36 +3,28 @@ name: "Elevation"
 law: "Depth is read as lightness before it is read as shadow."
 why: "Surfaces that rise get lighter. Inversion destroys the cue and the screen reads as a photo negative."
 how: "Dark mode raises surfaces by lightening them, not by reversing the palette."
-scope: "Situations in Colour that involve elevation."
+scope: "Applies to colour work in UI when building dark-mode surface tokens (page background, card, popover, modal) and deciding how higher stacking layers separate from. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A deliberately flat interface may skip depth cues. Relying on shadow alone where lightness carries the cue is the defect."
-  justification: "In the stated situation the trade-off for 'Elevation' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A deliberately flat interface may skip depth cues. Relying on shadow alone where lightness carries the cue is the defect."
+    justification: "This exception is permitted only for the stated colour situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Surfaces that rise get lighter. Inversion destroys the cue and the screen reads as a photo negative. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "carbon-themes"
-  relevance: "Source supports principle 'Elevation' (elevation) of Colour: Depth is read as lightness before it is read as shadow."
+    source_id: "carbon-themes"
+    relevance: "Provides the source basis for colour practice on colour: the cited passage informs how to dark mode raises surfaces by lightening them, not by reversing the palette."
 }
 evidence {
-  source_id: "mdn-custom-props"
-  relevance: "Source supports principle 'Elevation' (elevation) of Colour: Depth is read as lightness before it is read as shadow."
+    source_id: "mdn-custom-props"
+    relevance: "Provides the source basis for colour practice on colour: the cited passage informs how to dark mode raises surfaces by lightening them, not by reversing the palette."
 }
 evidence {
-  source_id: "nng-dark-mode"
-  relevance: "Source supports principle 'Elevation' (elevation) of Colour: Depth is read as lightness before it is read as shadow."
+    source_id: "nng-dark-mode"
+    relevance: "Provides the source basis for colour practice on dark, mode: the cited passage informs how to dark mode raises surfaces by lightening them, not by reversing the palette."
 }
 evidence {
-  source_id: "uswds-color"
-  relevance: "Source supports principle 'Elevation' (elevation) of Colour: Depth is read as lightness before it is read as shadow."
-}
-evidence {
-  source_id: "wcag-contrast-minimum"
-  relevance: "Source supports principle 'Elevation' (elevation) of Colour: Depth is read as lightness before it is read as shadow."
-}
-evidence {
-  source_id: "wcag-use-of-color"
-  relevance: "Source supports principle 'Elevation' (elevation) of Colour: Depth is read as lightness before it is read as shadow."
+    source_id: "uswds-color"
+    relevance: "Provides the source basis for colour practice on palette: the cited passage informs how to dark mode raises surfaces by lightening them, not by reversing the palette."
 }
 related_guides: "colour-accessible-palette"
 related_guides: "colour-naming"

@@ -1,36 +1,42 @@
 id: "theming-remapping"
 principle_id: "remapping"
 title: "Keep primitives and semantics in separate layers and let components consume only."
-when: "When working on theming and the rule 'Remapping' applies. A theme is a remapping, not a second stylesheet."
-when_not: "The scope of 'Remapping' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Supporting a second brand theme or high-contrast theme and feeling tempted to duplicate the entire component CSS stylesheet."
+when_not: "When the bounded break condition holds: A third genuinely different product may fork styles. A second stylesheet for what is only a theme is the defect."
+prerequisites: "Current theming artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Keep primitives and semantics in separate layers and let components consume only semantics."
-  condition: "always"
-  expected: "Observable result after completing 'Keep primitives and semantics in separate layers and let components consume only semantics'"
+    instruction: "Keep component rules written only against semantic token variables (background: var(--btn-bg); color: var(--btn-fg)) with zero theme-specific class selectors like .dark-theme .btn"
+    condition: "During application of this principle"
+    expected: "Component stylesheet contains zero duplicated theme forks"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a third genuinely different product may fork styles."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a third genuinely different product may fork styles'"
+    instruction: "Define each theme as a token-value remap on a root scope selector ([data-theme=\"high-contrast\"]) overriding only semantic token values"
+    condition: "During application of this principle"
+    expected: "Adding a new theme requires only one token map block"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Run a source grep check on component CSS confirming every component consumes semantic tokens and never primitive palette hexes or theme-scoped selectors"
+    condition: "During application of this principle"
+    expected: "Component CSS diff count between themes is zero lines"
+}
+artifacts {
+    kind: ARTIFACT_KIND_MARKUP
+    label: "Single component stylesheet remapped by high-contrast token override"
+    language: "css"
+    body: "/* Component stylesheet — ONE file for all themes, never forked */\n.action-button {\n  background-color: var(--btn-primary-bg);\n  color: var(--btn-primary-fg);\n  border: 2px solid var(--btn-primary-border);\n}\n\n/* Theme maps — pure value remapping on semantic tokens */\n:root {\n  --btn-primary-bg: #2563eb;\n  --btn-primary-fg: #ffffff;\n  --btn-primary-border: #2563eb;\n}\n[data-theme=\"high-contrast\"] {\n  --btn-primary-bg: #000000;\n  --btn-primary-fg: #ffff00;\n  --btn-primary-border: #ffff00; /* border thickens contrast boundary in HC theme */\n}\nnote: Only if a theme genuinely changes layout geometry (border-width 2px) should component reference a --btn-border-width token — still no duplicate stylesheet."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A third genuinely different product may fork styles. A second stylesheet for"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to theming rules before proceeding."
 }
 pitfalls: "When a component names a primitive it hard-codes one theme."
 pitfalls: "When it names a meaning the theme is one block of values elsewhere."
-pitfalls: "A second stylesheet for what is only a theme is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A third genuinely different product may fork style...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a theme is a remapping, not a second stylesheet."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: a second stylesheet for what is only a theme does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Component stylesheet contains zero `[data-theme=` descendant rules and all color/border values reference var(--*) semantic tokens"
+    limit: "Token-only check assumes geometry differences also routed through variables if needed"
 }
 sources: "carbon-themes"
 sources: "mdn-custom-props"
-sources: "nng-dark-mode"

@@ -1,37 +1,41 @@
 id: "typography-measure"
 principle_id: "measure"
 title: "Constrain measure with ch units rather than pixels."
-when: "When working on typography and the rule 'Measure' applies. A line has a comfortable length measured in characters."
-when_not: "The scope of 'Measure' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Setting paragraph text blocks in wide desktop containers where lines run 120-180 characters per line and readers lose their place tracking back to line start."
+when_not: "When the bounded break condition holds: A caption or label may run short by design. Body text at 150 characters a line is the defect."
+prerequisites: "Current typography artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Constrain measure with ch units rather than pixels."
-  condition: "always"
-  expected: "Observable result after completing 'Constrain measure with ch units rather than pixels'"
+    instruction: "Measure character count per line on longest average English paragraph and target 45-75 characters per line (optimal ~60-66 CPL) for Latin body prose"
+    condition: "During application of this principle"
+    expected: "Rendered prose line length lands within 45-75 ch band"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a caption or label may run short by design."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a caption or label may run short by design'"
+    instruction: "Constrain text container width in `ch` units (e.g. max-width: 62ch or 65ch) relative to body font size rather than fixed px that ignores font metrics"
+    condition: "During application of this principle"
+    expected: "Changing body font size automatically keeps character count constant"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Keep exception containers (captions, form helper text, narrow sidebars) explicitly narrower and avoid full-width measure stretching on ultrawide monitors"
+    condition: "During application of this principle"
+    expected: "Body prose measure stays in comfortable band at 2560px screen width"
+}
+artifacts {
+    kind: ARTIFACT_KIND_MARKUP
+    label: "Readable prose measure constraint in ch units"
+    language: "css"
+    body: ".prose {\n  max-width: 62ch; /* 62 average glyph widths ~ 60-68 English characters per line */\n  font-size: 1.125rem; /* 18px body for long-form reading */\n  line-height: 1.6;\n}\n.prose p + p {\n  margin-block-start: 1em;\n}\n.prose figure {\n  /* Allow wide diagrams/images to break out of narrow text measure intentionally */\n  width: min(100%, 62ch); /* or wider breakout class for data figures */\n}\n\n/* Anti-pattern: .article-body { width: 100%; } on 1600px container with 18px font\n   -> ~150+ characters per line, eye loses line return. */\nnote: Verify ch width with real loaded web font, because 1ch equals width of character \"0\" which varies by typeface."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A caption or label may run short by design. Body text at 150 characters a line"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to typography rules before proceeding."
 }
 pitfalls: "Prose beyond roughly 75 characters makes the eye lose the start of the next line."
 pitfalls: "The limit is a reading fact rather than a style choice."
-pitfalls: "Body text at 150 characters a line is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A caption or label may run short by design. Body t...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a line has a comfortable length measured in characters."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: body text at 150 characters a line does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Measured max line character count on rendered article body stays between 45 and 75 characters at 1440px and 1920px viewports"
+    limit: "ch unit approximation is based on digit width — actual proportional prose CPL can differ by +/-8%"
 }
 sources: "butterick-line-length"
-sources: "butterick-line-spacing"
-sources: "carbon-typography"
-sources: "uswds-typesetting"

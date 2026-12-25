@@ -3,24 +3,16 @@ name: "One Grid"
 law: "Every page shares one grid of columns and gutters."
 why: "A second grid for a special page makes the product read as two products and doubles the layout decisions."
 how: "Place every page on the shared grid and vary spans, not the grid."
-scope: "Situations in Responsive Layout that involve one grid."
+scope: "Applies to responsive layout work in UI when different pages of one product each inventing their own column count, container max-width, and gutter spacing so layout jumps. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A genuinely separate product may have its own grid. A special page inventing a second grid is the defect."
-  justification: "In the stated situation the trade-off for 'One Grid' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A genuinely separate product may have its own grid. A special page inventing a second grid is the defect."
+    justification: "This exception is permitted only for the stated responsive-layout situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A second grid for a special page makes the product read as two products and doubles the layout decisions. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "mdn-clamp"
-  relevance: "Source supports principle 'One Grid' (one-grid) of Responsive Layout: Every page shares one grid of columns and gutters."
-}
-evidence {
-  source_id: "mdn-media-queries"
-  relevance: "Source supports principle 'One Grid' (one-grid) of Responsive Layout: Every page shares one grid of columns and gutters."
-}
-evidence {
-  source_id: "uswds-grid"
-  relevance: "Source supports principle 'One Grid' (one-grid) of Responsive Layout: Every page shares one grid of columns and gutters."
+    source_id: "uswds-grid"
+    relevance: "Provides the source basis for responsive-layout practice on grid: the cited passage informs how to place every page on the shared grid and vary spans, not the grid."
 }
 related_guides: "responsive-layout-breakpoints"
 related_guides: "responsive-layout-chrome-budget"

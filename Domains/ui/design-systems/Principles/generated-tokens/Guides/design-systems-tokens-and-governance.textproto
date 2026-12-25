@@ -1,69 +1,40 @@
 id: "design-systems-tokens-and-governance"
 principle_id: "generated-tokens"
 title: "Generate tokens, layer by change rate, version and govern."
-when: "Design decisions live only in a style guide PDF. A token change breaks consumers. Teams fork the system to get work done."
-when_not: "The scope of 'Generated Tokens' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Maintaining colour, spacing, and typography tokens in a wiki page or Figma-only library while web (CSS), iOS (Swift), and Android (XML/Kotlin) drift apart."
+when_not: "When the bounded break condition holds: A spike with no consumers may keep values inline. Tokens that live only in documentation are the defect."
+prerequisites: "Current design systems artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Generate every platform's values from one machine-readable token source."
-  condition: "always"
-  expected: "Observable result after completing 'Generate every platform's values from one machine-readable token source'"
+    instruction: "Store canonical token definitions in one machine-readable source using W3C Design Tokens format ($value, $type)"
+    condition: "During application of this principle"
+    expected: "Single source holds primitive and semantic token values and types"
 }
 steps {
-  instruction: "Split tokens into layers by how often they change: primitive, semantic, component."
-  condition: "always"
-  expected: "Observable result after completing 'Split tokens into layers by how often they change: primitive, semantic, component'"
+    instruction: "Write build script that transforms canonical tokens into CSS custom properties, iOS Swift enums, and Android resource XML deterministically in CI"
+    condition: "During application of this principle"
+    expected: "Every platform file regenerates from source with zero manual edits"
 }
 steps {
-  instruction: "Build the system only when future replicable work justifies its cost."
-  condition: "always"
-  expected: "Observable result after completing 'Build the system only when future replicable work justifies its cost'"
-}
-steps {
-  instruction: "Version releases so consumers choose when to absorb breaking changes."
-  condition: "always"
-  expected: "Observable result after completing 'Version releases so consumers choose when to absorb breaking changes'"
-}
-steps {
-  instruction: "Publish the extension and contribution path before consumers are forced to fork."
-  condition: "always"
-  expected: "Observable result after completing 'Publish the extension and contribution path before consumers are forced to fork'"
+    instruction: "Add CI check that rebuilds platform outputs and fails on any uncommitted diff (drift detection)"
+    condition: "During application of this principle"
+    expected: "Manual edits to generated platform token files fail the build immediately"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Generated Tokens code artifact 1"
-  language: "python"
-  body: "import json\n\nTOKENS = {\n    'primitive': {'blue-60': {'$value': '#0f62fe', '$type': 'color'}},\n    'semantic': {'action-primary': {'$value': '{primitive.blue-60}', '$type': 'color'}},\n    'component': {'button-bg': {'$value': '{semantic.action-primary}', '$type': 'color'}},\n}\n\ndef to_css(tokens):\n    # One source generates the platform artifact; the PDF is never the source.\n    def flatten(layer, values):\n        for name, token in values.items():\n            yield f'  --{layer}-{name}: {token[\"$value\"]};'\n    lines = [':root {']\n    for layer, values in tokens.items():\n        lines.extend(flatten(layer, values))\n    return '\\n'.join(lines + ['}'])\n\nprint(to_css(TOKENS))\nprint(json.dumps({'release': '2.4.0', 'change': 'new token', 'bump': 'minor'}))\nprint(json.dumps({'release': '3.0.0', 'change': 'token renamed', 'bump': 'major',\n                  'migration': 'codemod + 3-month deprecation window'}))"
+    kind: ARTIFACT_KIND_CODE
+    label: "Deterministic token generation from W3C-format source to CSS and JSON outputs"
+    language: "python"
+    body: "import json\n\ndef generate_css_from_tokens(token_doc: dict) -> str:\n    \"\"\"Emit deterministic CSS custom properties from W3C Design Tokens ($value/$type).\"\"\"\n    lines = [':root {']\n    for group, entries in sorted(token_doc.items()):\n        for name, rec in sorted(entries.items()):\n            if not isinstance(rec, dict) or '$value' not in rec:\n                continue\n            type_name = rec.get('$type', 'color')\n            val = rec['$value']\n            if type_name == 'dimension' and isinstance(val, dict):\n                css_val = f\"{val['value']}{val['unit']}\"\n            else:\n                css_val = str(val)\n            lines.append(f'  --{group}-{name}: {css_val};')\n    lines.append('}')\n    return '\\n'.join(lines) + '\\n'\n\n# Guard: callers must never append hand-edited overrides below generated output.\nassert generate_css_from_tokens({'space': {'sm': {'$value': {'value': 8, 'unit': 'px'}, '$type': 'dimension'}}}).startswith(':root {')"
 }
-pitfalls: "Tokens only in documentation → each platform re-types the values and they drift."
-pitfalls: "One flat token layer → a rebrand and a component fix force the same release."
-pitfalls: "A system built for one prototype → governance cost with no consumers to repay it."
-pitfalls: "Unversioned changes → consumers either never update or break without warning."
-pitfalls: "No extension path → consumers hack styles or abandon the system."
+fallbacks {
+    condition: "When the bounded break condition holds: A spike with no consumers may keep values inline. Tokens that live only in"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to design-systems rules before proceeding."
+}
+pitfalls: "Three platforms reading the same written rule implement three slightly different values."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A spike with no consumers may keep values inline. ...)."
 verify {
-  method: "observation"
-  pass_condition: "Every platform's tokens are generated from one machine-readable source."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "CI drift check regenerates platform token files from canonical token doc and diffs clean (exit code 0)"
+    limit: "Generator script itself must be tested with unit fixtures to catch unit conversion bugs (px vs pt vs dp)"
 }
-verify {
-  method: "observation"
-  pass_condition: "Token layers reflect different change rates."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The system's consumer count justifies its cost."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Breaking changes ship with versions and migration paths."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "A documented extension path exists and is used."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "bradfrost-governance"
 sources: "design-tokens-format"
-sources: "nng-design-systems"

@@ -3,28 +3,16 @@ name: "Units"
 law: "A number without a unit is a riddle."
 why: "The reader supplies the unit from memory, which is how milliseconds become seconds."
 how: "Put the unit on the axis."
-scope: "Situations in Data Display that involve units."
+scope: "Applies to data display work in UI when labelling axes, kpi cards, tooltips, and table headers showing measurements, currency, percentages, ratios, or durations. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A purely relative, unitless index may omit units if labelled as such. Bare numbers whose unit the reader must guess are the defect."
-  justification: "In the stated situation the trade-off for 'Units' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A purely relative, unitless index may omit units if labelled as such. Bare numbers whose unit the reader must guess are the defect."
+    justification: "This exception is permitted only for the stated data-display situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: The reader supplies the unit from memory, which is how milliseconds become seconds. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "gov-analysis-charts"
-  relevance: "Source supports principle 'Units' (units) of Data Display: A number without a unit is a riddle."
-}
-evidence {
-  source_id: "nng-empty-states"
-  relevance: "Source supports principle 'Units' (units) of Data Display: A number without a unit is a riddle."
-}
-evidence {
-  source_id: "wikipedia-graphical-perception"
-  relevance: "Source supports principle 'Units' (units) of Data Display: A number without a unit is a riddle."
-}
-evidence {
-  source_id: "wikipedia-misleading-graph"
-  relevance: "Source supports principle 'Units' (units) of Data Display: A number without a unit is a riddle."
+    source_id: "gov-analysis-charts"
+    relevance: "Provides the source basis for data-display practice on data display: the cited passage informs how to put the unit on the axis."
 }
 related_guides: "data-display-choose-the-encoding"
 related_guides: "data-display-empty-state"

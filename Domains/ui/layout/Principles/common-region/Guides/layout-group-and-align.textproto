@@ -1,69 +1,39 @@
 id: "layout-group-and-align"
 principle_id: "common-region"
 title: "Group with proximity, similarity and regions on one axis."
-when: "A screen reads as unrelated fragments. Borders are added to force grouping. Edges do not line up."
-when_not: "The scope of 'Common Region' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Displaying related fields or toolbar controls close to unrelated items so proximity alone groups them with the wrong neighbour."
+when_not: "When the bounded break condition holds: An intentionally open, borderless layout may group by proximity alone. Boundaries enclosing unrelated items are the defect."
+prerequisites: "Current layout artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Put related items closer together than unrelated ones before drawing any border."
-  condition: "always"
-  expected: "Observable result after completing 'Put related items closer together than unrelated ones before drawing any border'"
+    instruction: "Identify sets of items that must be read as one logical unit even when spatially near another unit"
+    condition: "During application of this principle"
+    expected: "Units enumerated from task logic not just pixel distance"
 }
 steps {
-  instruction: "Give members of a set one visual treatment and vary only deliberate outliers."
-  condition: "always"
-  expected: "Observable result after completing 'Give members of a set one visual treatment and vary only deliberate outliers'"
+    instruction: "Draw one shared boundary or distinct background surface enclosing the set (card container, section header band, bordered group box)"
+    condition: "During application of this principle"
+    expected: "Boundary encloses all and only members of the set"
 }
 steps {
-  instruction: "Use a common region where the grouping must survive uneven spacing."
-  condition: "always"
-  expected: "Observable result after completing 'Use a common region where the grouping must survive uneven spacing'"
-}
-steps {
-  instruction: "Keep sequences on one continuous axis and let the outline close itself."
-  condition: "always"
-  expected: "Observable result after completing 'Keep sequences on one continuous axis and let the outline close itself'"
-}
-steps {
-  instruction: "Align every edge to the chosen axis and let only deliberate exceptions."
-  condition: "always"
-  expected: "Observable result after completing 'Align every edge to the chosen axis and let only deliberate exceptions'"
+    instruction: "Check boundary never cuts through a label/control pair and header label sits inside or on the top boundary consistently"
+    condition: "During application of this principle"
+    expected: "Every member visibly inside its correct common region"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Common Region code artifact 1"
-  language: "html"
-  body: "<style>\n  .report { max-inline-size: 60ch; }\n  .report section { padding-block: 12px; }\n  .report h2, .report p, .report .actions { margin-inline-start: 24px; } /* one axis */\n  .filters { display: flex; gap: 8px; }        /* proximity groups the controls */\n  .filters .chip { border-radius: 12px; padding: 2px 10px; background: #edf5ff; }\n  .summary { border-block-start: 1px solid #ccc; } /* a suggested boundary, not a box */\n</style>\n\n<main class=\"report\">\n  <section>\n    <h2>Quarterly report</h2>\n    <div class=\"filters\">\n      <span class=\"chip\">Revenue</span><span class=\"chip\">Costs</span><span class=\"chip\">Region</span>\n    </div>\n  </section>\n  <section class=\"summary\">\n    <p>Totals and the primary action share the same left edge as the heading.</p>\n    <div class=\"actions\"><button>Download</button></div>\n  </section>\n</main>"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Common-region container assignment for dense settings layout"
+    body: "Region grouping rules:\n- Region A (\"Payment method\") encloses card radio options, card number field, expiry and CVC — one shared bordered surface containing all 5 items.\n- Region B (\"Billing address\") starts after 32px gap inside its own surface with visible H3 title inside top-left of region.\n- Never place a section H3 outside and above a card while its first row of inputs straddles outside card bottom padding.\nPadding spec inside common region: min 20px around inner content so no control touches or crosses the boundary line.\nnote: Shared boundary is the strongest grouping cue; once drawn, align interior spacing to respect it."
 }
-pitfalls: "Even spacing everywhere → grouping exists only in the designer's head."
-pitfalls: "Random variation within a set → one group reads as several."
-pitfalls: "Boxes around everything → ink where proximity or a hairline would do."
-pitfalls: "Sequence broken by an unrelated element → the reader loses the path."
-pitfalls: "Almost-aligned edges → the eye searches for structure that is not there."
+fallbacks {
+    condition: "When the bounded break condition holds: An intentionally open, borderless layout may group by proximity alone."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to layout rules before proceeding."
+}
+pitfalls: "A card or panel tells the reader its contents belong together even when the spacing is uneven."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: An intentionally open, borderless layout may group...)."
 verify {
-  method: "observation"
-  pass_condition: "Grouping is readable with all borders removed."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Geometry check verifies every child control bounding box lies strictly inside its group container bounds with >= 12px inset padding"
+    limit: "Spatial containment check does not verify that boundary label text matches group contents"
 }
-verify {
-  method: "observation"
-  pass_condition: "Set members share one treatment. Outliers are deliberate."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Strong sets use a common region. Light sets need none."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Sequences run on one continuous axis."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Every edge aligns to the chosen axis or is an intentional outlier."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "smashing-flow"
 sources: "uxlaw-common-region"
-sources: "uxlaw-proximity"

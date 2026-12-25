@@ -1,35 +1,39 @@
 id: "iconography-labels"
 principle_id: "labels"
 title: "Label the action and let the icon decorate it."
-when: "When working on iconography and the rule 'Labels' applies. Where a concept has no picture, the label carries the meaning."
-when_not: "The scope of 'Labels' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Designing icon-only toolbars, settings rows, filter buttons, or sidebar navigation where icons represent abstract actions (export, sync, permissions)."
+when_not: "When the bounded break condition holds: Home, print and search may stand alone once proven with the audience. Unlabelled novel icons are the defect."
+prerequisites: "Current iconography artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Label the action and let the icon decorate it."
-  condition: "always"
-  expected: "Observable result after completing 'Label the action and let the icon decorate it'"
+    instruction: "Classify each icon as universally learned (home, search magnifier, print, close X, settings gear) vs abstract/unfamiliar (export arrow, webhook link, role permission badge)"
+    condition: "During application of this principle"
+    expected: "Classification flags abstract icons that need visible text labels"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: home, print and search may stand alone once proven with the audience."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: home, print and search may stand alone once proven with the audience'"
+    instruction: "Give abstract or business-specific actions a visible text label next to the icon (icon as visual anchor, text as meaning carrier)"
+    condition: "During application of this principle"
+    expected: "Button reads icon + \"Export CSV\" or icon + \"Sync now\" rather than icon alone"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Where space forces icon-only button (mobile row actions), supply aria-label AND tooltip on hover/focus and confirm recognition in user test"
+    condition: "During application of this principle"
+    expected: "Screen readers and mouse users both get clear action names"
+}
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Action toolbar icon labels: unfamiliar metaphors before/after"
+    body: "Before:\nToolbar row of 5 bare icons with no text: a box with up-arrow, two curved arrows, a shield with gear, a lightning bolt, three sliders. 4 of 5 users in hallway test hover waiting for tooltip; mobile users tap wrong icon 30% of time.\n\nAfter:\n- Export icon + visible text \"Export\" (outline button, 12px icon-text gap, 14px label).\n- Refresh/sync icon + visible text \"Sync\" (only compact on narrow mobile via labeled overflow menu).\n- Permissions: shield icon + visible text \"Permissions\".\n- Automations: lightning icon + visible text \"Automations\".\n- Display settings: sliders icon + visible text \"Filters\".\nOnly universally recognized icon allowed icon-only with accessible name: Search (magnifier) with aria-label=\"Search\" and tooltip.\nnote: Keep label phrasing verb-first and <= 2 words for toolbar buttons."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Home, print and search may stand alone once proven with the audience."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to iconography rules before proceeding."
 }
 pitfalls: "Every candidate glyph is a metaphor borrowed from another domain, and readers hover to discover which one you chose."
-pitfalls: "Unlabelled novel icons are the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Home, print and search may stand alone once proven...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that where a concept has no picture, the label carries the meaning."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Every icon-only button in DOM has non-empty accessible name (aria-label or aria-labelledby) and abstract concepts have visible text labels"
+    limit: "Automated DOM accessible-name check cannot judge whether a visible label text is semantically clear"
 }
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: unlabelled novel icons does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "ibm-icons"
 sources: "nng-icon-usability"
-sources: "uswds-icons"

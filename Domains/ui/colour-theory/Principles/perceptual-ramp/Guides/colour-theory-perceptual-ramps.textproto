@@ -1,58 +1,40 @@
 id: "colour-theory-perceptual-ramps"
 principle_id: "perceptual-ramp"
 title: "Step ramps perceptually and spend chroma on emphasis."
-when: "A colour ramp looks uneven despite even steps. Every element is saturated. A palette mixes unrelated hues."
-when_not: "The scope of 'Perceptual Ramp' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Generating a 10-step brand colour ramp for tokens and finding that equal HSL lightness numbers produce huge jumps between yellow/blue or a muddy middle."
+when_not: "When the bounded break condition holds: A deliberately non-uniform ramp for a special effect may exist. An HSL-stepped ramp presented as even is the defect."
+prerequisites: "Current colour theory artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Step lightness in a perceptually uniform space such as Oklch, not in HSL."
-  condition: "always"
-  expected: "Observable result after completing 'Step lightness in a perceptually uniform space such as Oklch, not in HSL'"
+    instruction: "Choose OKLCH (or CIELAB) as ramp generation space and fix target perceived lightness L values evenly spaced (e.g. L = 0.97, 0.93, 0.86, 0.78, 0.70, 0.61, 0.52, 0.43, 0.34, 0.24)"
+    condition: "During application of this principle"
+    expected: "L steps are perceptually uniform to human eye"
 }
 steps {
-  instruction: "Build the palette from one hue relationship and document the convention for the audience."
-  condition: "always"
-  expected: "Observable result after completing 'Build the palette from one hue relationship and document the convention for the audience'"
+    instruction: "Set hue H and chroma C per step (reducing C at extreme light and dark ends so colours stay inside sRGB gamut without clipping)"
+    condition: "During application of this principle"
+    expected: "Converted ramp stays in-gamut with no neon-gamut-clipped step"
 }
 steps {
-  instruction: "Reserve high chroma for the elements that must advance and grey the rest."
-  condition: "always"
-  expected: "Observable result after completing 'Reserve high chroma for the elements that must advance and grey the rest'"
-}
-steps {
-  instruction: "Verify every red-green distinction survives a colour-blindness check with a second channel."
-  condition: "always"
-  expected: "Observable result after completing 'Verify every red-green distinction survives a colour-blindness check with a second channel'"
+    instruction: "Inspect adjacent step deltas visually and compute ΔE2000 or OKLab distance to confirm no step is twice as large as its neighbour"
+    condition: "During application of this principle"
+    expected: "Perceived jumps between adjacent swatches are even across the ramp"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Perceptual Ramp code artifact 1"
-  language: "python"
-  body: "# Even lightness steps in Oklch: L is perceptual, so equal steps look equal.\ndef ramp(hue, chroma, steps=6):\n    start, end = 0.97, 0.35\n    return [f'oklch({start - i * (start - end) / (steps - 1):.3f} {chroma:.3f} {hue})'\n            for i in range(steps)]\n\nfor css in ramp(hue=250, chroma=0.12):\n    print(css)\n\n# Emphasis budget: one saturated accent, everything else greyed.\nACCENT = 'oklch(0.62 0.19 250)'\nMUTED = 'oklch(0.65 0.02 250)'\nprint('primary action:', ACCENT, '| secondary text:', MUTED)\n\n# A hue relationship, not favourites: analogous neighbours of 250.\nprint('analogous palette hues:', [230, 250, 270])"
+    kind: ARTIFACT_KIND_MARKUP
+    label: "OKLCH perceptual ramp tokens with in-gamut chroma tapering"
+    language: "css"
+    body: ":root {\n  --blue-50:  oklch(0.97 0.02 250);  /* lightest tint surface */\n  --blue-100: oklch(0.93 0.04 250);\n  --blue-200: oklch(0.86 0.07 250);  /* selected row background */\n  --blue-300: oklch(0.78 0.11 250);\n  --blue-400: oklch(0.70 0.14 250);\n  --blue-500: oklch(0.61 0.17 250);  /* mid accent */\n  --blue-600: oklch(0.52 0.19 250);  /* primary button (contrast check) */\n  --blue-700: oklch(0.43 0.17 250);  /* hover button */\n  --blue-800: oklch(0.34 0.13 250);  /* dark text accent */\n  --blue-900: oklch(0.24 0.09 250);  /* deepest ink accent */\n}\nnote: Chroma tapers at both ends to avoid out-of-sRGB-gamut clipping which shifts lightness unpredictably."
 }
-pitfalls: "HSL lightness steps → some steps invisible, others huge, because the space is not perceptual."
-pitfalls: "Saturated everything → nothing advances and the accent budget is spent."
-pitfalls: "Unrelated hues per section → a palette with no relationship holding it together."
-pitfalls: "Red-green as the only signal → a distinction that vanishes for colour-blind readers."
-verify {
-  method: "observation"
-  pass_condition: "Ramp steps are computed in a perceptually uniform space."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: A deliberately non-uniform ramp for a special effect may exist. An HSL-stepped"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to colour-theory rules before proceeding."
 }
+pitfalls: "Oklch's L is perceived lightness while HSL's L is relative to other colours, so equal HSL steps land as unequal perceived jumps."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A deliberately non-uniform ramp for a special effe...)."
 verify {
-  method: "observation"
-  pass_condition: "The palette follows one documented hue relationship."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Only the elements that must advance carry high chroma."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Every red-green distinction has a non-hue channel."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "All generated oklch() values convert to sRGB inside [0,1] without gamut clipping and adjacent OKLab ΔL stays within +/-0.03 of target step"
+    limit: "Perceptual uniformity of OKLCH still varies for saturated yellow-blue transitions (blue lightness illusion)"
 }
 sources: "mdn-oklch"
-sources: "webaim-colorblind"
-sources: "wikipedia-color-theory"

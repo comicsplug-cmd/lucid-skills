@@ -1,36 +1,39 @@
 id: "responsive-layout-overflow"
 principle_id: "overflow"
 title: "Choose per component whether overflow clips, scrolls or wraps, and test with long."
-when: "When working on responsive layout and the rule 'Overflow' applies. Overflow is a designed behaviour, not an accident to discover."
-when_not: "The scope of 'Overflow' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Testing components with long text, wide data tables, code blocks, or zoomed text at 200-400% and seeing content clip or break page width."
+when_not: "When the bounded break condition holds: Content that must never scroll may wrap or reflow instead. Clipping or page-wide scrolling by default is the defect."
+prerequisites: "Current responsive layout artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Choose per component whether overflow clips, scrolls or wraps, and test with long content."
-  condition: "always"
-  expected: "Observable result after completing 'Choose per component whether overflow clips, scrolls or wraps, and test with long content'"
+    instruction: "Declare overflow behaviour explicitly per component type: text wraps (overflow-wrap: anywhere for unbroken IDs), tables scroll horizontally in own container (overflow-x: auto), decorative art clips"
+    condition: "During application of this principle"
+    expected: "Every component has a stated overflow policy, not browser default accident"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: content that must never scroll may wrap or reflow instead."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: content that must never scroll may wrap or reflow instead'"
+    instruction: "Test with pathological content (120-char URL without spaces, 40-char German compound word, 20-column table, 200% browser zoom)"
+    condition: "During application of this principle"
+    expected: "Page body never scrolls horizontally and no data cell content becomes unreachable"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Ensure scrollable overflow regions are keyboard focusable (tabindex=\"0\" with accessible label/role=\"region\" on scroll containers where needed)"
+    condition: "During application of this principle"
+    expected: "Keyboard-only user can scroll horizontal table region"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Component overflow policy table (wrap vs scroll vs clip)"
+    body: "Content type -> Policy -> Exact CSS/spec:\n- Body paragraphs & labels -> WRAP -> overflow-wrap: break-word; line-height >= 1.4. Never truncate without tooltip/expansion.\n- Long machine IDs / URLs (hashes, slugs) -> WRAP anywhere -> overflow-wrap: anywhere; word-break: break-all ONLY for 32+ char hex strings, never words.\n- Data tables wider than card -> SCROLL inside container -> .table-scroll { overflow-x: auto; max-width: 100%; } + tabindex=\"0\" + aria-label=\"Scrollable transactions table\" (never overflow: hidden on table card).\n- Code blocks / preformatted logs -> SCROLL horizontally -> pre { overflow-x: auto; } (preserves code alignment rather than wrapping mid-token).\n- Decorative background illustration -> CLIP -> overflow: hidden on purely decorative wrapper (aria-hidden).\nnote: overflow: hidden is a common cause of inaccessible cut-off focus rings and text at 400% zoom."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Content that must never scroll may wrap or reflow instead. Clipping or"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to responsive-layout rules before proceeding."
 }
 pitfalls: "Content wider than its box either clips silently or forces the whole page to scroll, and both are defaults, not decisions."
-pitfalls: "Clipping or page-wide scrolling by default is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Content that must never scroll may wrap or reflow ...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that overflow is a designed behaviour, not an accident to discover."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Playwright at 320px viewport and 400% zoom asserts document.documentElement.scrollWidth <= innerWidth and scrollable tables have tabindex=0"
+    limit: "Scroll width assertion does not confirm whether a clipped element inside overflow:hidden lost content"
 }
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: clipping or page-wide scrolling by default does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "mdn-clamp"
-sources: "mdn-media-queries"
 sources: "mdn-overflow"
-sources: "uswds-grid"

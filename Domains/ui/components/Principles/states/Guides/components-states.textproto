@@ -1,37 +1,40 @@
 id: "components-states"
 principle_id: "states"
 title: "Enumerate the states before drawing and design them together."
-when: "When working on components and the rule 'States' applies. A component is the set of its states, not its default screenshot."
-when_not: "The scope of 'States' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Handing a component to engineering from a single default screenshot or reviewing a component spec that omits loading, error, disabled, and focus states."
+when_not: "When the bounded break condition holds: A static display-only element may have one state. A component shipped as its default screenshot is the defect."
+prerequisites: "Current components artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Enumerate the states before drawing and design them together."
-  condition: "always"
-  expected: "Observable result after completing 'Enumerate the states before drawing and design them together'"
+    instruction: "List the complete state set for the component (default, hover, focus-visible, active/pressed, disabled, loading, empty, error, selected, read-only where applicable)"
+    condition: "During application of this principle"
+    expected: "State checklist covers interactive and data-driven variants"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a static display-only element may have one state."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a static display-only element may have one state'"
+    instruction: "Draw or spec each state side by side in one matrix using identical viewport size so reviewers can compare differences"
+    condition: "During application of this principle"
+    expected: "Visual diff between states is clear and intentional"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Define keyboard and screen-reader announcement behaviour per state (aria-disabled vs disabled, aria-busy during loading, aria-invalid on error)"
+    condition: "During application of this principle"
+    expected: "Accessibility tree state matches visual state at every point"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CHECKLIST_SPEC
+    label: "Interactive button state matrix specification (10 states)"
+    body: "Button state checklist (all verified before \"done\"):\n[ ] default: filled bg, 4.5:1 text contrast, cursor: pointer\n[ ] hover: bg darkens 8-12%, no border/position jump\n[ ] focus-visible: 2px outline ring, 2px offset (keyboard only)\n[ ] active/pressed: slight darken or scale(0.98) on non-essential motion, no text reflow\n[ ] disabled: aria-disabled + native disabled attr, cursor: not-allowed, no pointer events\n[ ] loading: spinner replaces leading icon, label stays (\"Saving...\" or fixed-width label) so button width never jumps\n[ ] success (if inline submit): transient check icon + confirmation message adjacent\n[ ] error (if action failed): button re-enabled + error text near button\n[ ] icon-only variant: aria-label required + 40px min hit box\n[ ] dark-theme equivalent of all 9 states measured for contrast\nnote: Omit a state ONLY by writing \"not applicable because...\" in spec, never by leaving it blank."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A static display-only element may have one state. A component shipped as its"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to components rules before proceeding."
 }
 pitfalls: "The default is the one state a consumer rarely sees."
 pitfalls: "Hover, focus, loading, empty and overflow are where the interface lives."
-pitfalls: "A component shipped as its default screenshot is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A static display-only element may have one state. ...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a component is the set of its states, not its default screenshot."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Component spec document has non-empty row for every applicable state and links to rendered preview for each"
+    limit: "Spec completeness check confirms existence, not quality of micro-interaction timing"
 }
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: a component shipped as its default screenshot does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "nng-design-systems"
-sources: "nng-real-content"
 sources: "nng-states"
-sources: "wcag-focus-visible"

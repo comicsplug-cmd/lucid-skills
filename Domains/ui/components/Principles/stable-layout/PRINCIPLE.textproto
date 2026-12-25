@@ -3,28 +3,16 @@ name: "Stable Layout"
 law: "A state that changes the layout is a state the reader feels."
 why: "A spinner replacing a label without locking the width moves the row every time a request starts."
 how: "Reserve the space in the default state."
-scope: "Situations in Components that involve stable layout."
+scope: "Applies to components work in UI when designing banners, async images, late-loading fonts, or accordions whose appearance or state change shifts surrounding content. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A layout shift in direct response to the user's own action is expected. Content that moves while the reader is reading is the defect."
-  justification: "In the stated situation the trade-off for 'Stable Layout' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A layout shift in direct response to the user's own action is expected. Content that moves while the reader is reading is the defect."
+    justification: "This exception is permitted only for the stated components situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A spinner replacing a label without locking the width moves the row every time a request starts. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "nng-real-content"
-  relevance: "Source supports principle 'Stable Layout' (stable-layout) of Components: A state that changes the layout is a state the reader feels."
-}
-evidence {
-  source_id: "nng-states"
-  relevance: "Source supports principle 'Stable Layout' (stable-layout) of Components: A state that changes the layout is a state the reader feels."
-}
-evidence {
-  source_id: "wcag-focus-visible"
-  relevance: "Source supports principle 'Stable Layout' (stable-layout) of Components: A state that changes the layout is a state the reader feels."
-}
-evidence {
-  source_id: "webdev-cls"
-  relevance: "Source supports principle 'Stable Layout' (stable-layout) of Components: A state that changes the layout is a state the reader feels."
+    source_id: "webdev-cls"
+    relevance: "Provides the source basis for components practice on layout: the cited passage informs how to reserve the space in the default state."
 }
 related_guides: "components-composition"
 related_guides: "components-focus"

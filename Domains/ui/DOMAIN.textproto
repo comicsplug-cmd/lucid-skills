@@ -1,39 +1,55 @@
 id: "ui"
 title: "UI"
-description: "Visual design of screens: hierarchy, typography and type scale, colour and contrast. Spacing, grid and responsive layout, components and their states, iconography, data display, motion, theming and design tokens. MANDATORY: consult before choosing how a screen looks. Palette, ramp, measure, leading, spacing scale, breakpoints, elevation, icon family, chart encoding or dark theme. Trigger immediately for: contrast ratios and WCAG use of colour, perceptual ramps and oklch. Target sizes and focus indicators, design tokens and theming, empty states, charts and axes. Modular type scales, line length and line height, Gestalt grouping, grid and overflow, z-index stacking, animation duration and easing, reduced motion, design-system governance and versioning. DO NOT trigger for: user flows and research (ux), browser implementation details such as hydration. Service workers or Core Web Vitals mechanics (web), API contracts (backend), native mobile patterns (ios/android)."
+description: "Visual design of screens: hierarchy, typography and type scale, colour and contrast. Spacing, grid and responsive layout, components and their states, iconography, data display, motion, theming and design tokens. Palette, ramp, measure, leading, spacing scale, breakpoints, elevation, icon family, chart encoding or dark theme. Trigger immediately for: contrast ratios and WCAG use of colour, perceptual ramps and oklch. Target sizes and focus indicators, design tokens and theming, empty states, charts and axes. Modular type scales, line length and line height, Gestalt grouping, grid and overflow, z-index stacking, animation duration and easing, reduced motion, design-system governance and versioning. DO NOT trigger for: user flows and research (ux), browser implementation details such as hydration. Service workers or Core Web Vitals mechanics (web), API contracts (backend), native mobile patterns (ios/android)."
 theme: "design"
-status: DOMAIN_STATUS_DRAFT
+status: DOMAIN_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
-workflow: "Name the default answer, name its opposite, then move to the third answer that comes from a fact of this case. Laws apply by default. Breaking one on purpose is a design decision. State the reason. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+workflow: "1. Establish shared tokens and grids first: semantic role tokens (named by role, never hex value), one spacing and type scale, and one page grid. 2. Build component state contracts before screens: default, focus-visible, hover, active, disabled, loading, empty, and error states drawn with real longest/shortest/missing content. 3. Compose layout hierarchy in order: proximity and alignment first, then common region or closure with least ink, then typography weight and ink contrast, and chroma or colour accents reserved for what must be found first. 4. Verify across themes, viewports, and user abilities: every foreground-background pair measured per theme (4.5:1 text, 3:1 non-text), pointer targets >= 24px, motion on compositor properties with prefers-reduced-motion fallback, and bar axes starting at zero."
 primary_medium: MEDIUM_MIXED
+schema_version: "6"
+triggers: "UI design"
+triggers: "design tokens"
+triggers: "colour contrast"
+triggers: "typography scale"
+triggers: "spacing system"
+triggers: "Gestalt layout"
+triggers: "dark mode theme"
+triggers: "component states"
+triggers: "motion duration"
+triggers: "responsive grid"
+triggers: "data visualization UI"
 triggers: "contrast ratios and WCAG use of colour"
-triggers: "perceptual ramps and oklch. Target sizes and focus indicators"
 triggers: "design tokens and theming"
 triggers: "empty states"
-triggers: "charts and axes. Modular type scales"
 triggers: "line length and line height"
 triggers: "Gestalt grouping"
-triggers: "grid and overflow"
-triggers: "z-index stacking"
-triggers: "animation duration and easing"
-triggers: "reduced motion"
-triggers: "design-system governance and versioning"
 exclusions {
-  topic: "user flows and research"
-  redirect_domain: "ux"
+    topic: "user research interview recruiting and survey logistics"
+    redirect_domain: "ux"
 }
 exclusions {
-  topic: "browser implementation details such as hydration. Service workers or Core Web Vitals mechanics"
-  redirect_domain: "web"
+    topic: "HTTP server routing and REST status code contracts"
+    redirect_domain: "backend"
 }
 exclusions {
-  topic: "API contracts"
-  redirect_domain: "backend"
+    topic: "GLSL shader math and WebGL buffer layouts"
+    redirect_domain: "graphics"
 }
 exclusions {
-  topic: "native mobile patterns"
+    topic: "physical colour pigment mixing in oil painting"
+    redirect_domain: "painting"
 }
-related_domains: "backend"
+exclusions {
+    topic: "marketing funnel acquisition and ad bidding strategy"
+    redirect_domain: "marketing"
+}
+exclusions {
+    topic: "database query planner indexing"
+    redirect_domain: "database"
+}
 related_domains: "ux"
-related_domains: "web"
-schema_version: "6"
+related_domains: "backend"
+related_domains: "graphics"
+related_domains: "painting"
+related_domains: "marketing"
+related_domains: "database"

@@ -1,36 +1,43 @@
 id: "colour-theory-chroma"
 principle_id: "chroma"
 title: "Spend chroma on elements that must be found first and grey the rest."
-when: "When working on colour theory and the rule 'Chroma' applies. Chroma is emphasis: saturated colour advances while greyed colour recedes."
-when_not: "The scope of 'Chroma' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Building a dashboard or form palette where bright saturated accent colours appear on dozens of non-priority elements and drown out the primary action."
+when_not: "When the bounded break condition holds: A fully muted, quiet palette may be the design intent. Saturating everything so nothing advances is the defect."
+prerequisites: "Current colour theory artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Spend chroma on elements that must be found first and grey the rest."
-  condition: "always"
-  expected: "Observable result after completing 'Spend chroma on elements that must be found first and grey the rest'"
+    instruction: "Count saturated elements on the screen (chroma high enough to pull attention within 2 seconds)"
+    condition: "During application of this principle"
+    expected: "Count shows how many elements currently compete for first look"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a fully muted, quiet palette may be the design intent."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a fully muted, quiet palette may be the design intent'"
+    instruction: "Desaturate background containers, dividers, and secondary buttons toward low-chroma neutrals (C < 0.04 in OKLCH)"
+    condition: "During application of this principle"
+    expected: "Secondary UI recedes visually and frame feels calm"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Reserve high-chroma accent (C >= 0.15) for the single primary action and critical live alerts"
+    condition: "During application of this principle"
+    expected: "Primary action and urgent alert are the highest-chroma objects on screen"
+}
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Dashboard chroma allocation before/after saturation budget"
+    body: "Before:\nHeader buttons bright blue #2563EB, filter cards lavender #C4B5FD fill, sidebar links teal #14B8A6 fill, export button orange #F97316 fill, and primary Save button bright blue. All five regions have high chroma; squint test shows uniform visual noise.\n\nAfter:\n- Page background neutral warm grey (chroma ~0.006), cards pure white with 1px neutral border (chroma 0).\n- Sidebar links neutral slate text; active link indicated by low-chroma tint background + 3px left indicator bar.\n- Filter cards plain white with small muted grey labels (secondary text OKLCH L=0.48, C=0.01).\n- Primary \"Save\" button keeps saturated blue accent; urgent alert badge alone keeps red chroma.\nnote: One saturated focal region per view state beats saturating every component to prove branding."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A fully muted, quiet palette may be the design intent. Saturating everything so"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to colour-theory rules before proceeding."
 }
 pitfalls: "Raising chroma makes an element louder against the neutral ground and lowering pushes it back."
 pitfalls: "A fully saturated palette has no emphasis left to spend."
-pitfalls: "Saturating everything so nothing advances is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A fully muted, quiet palette may be the design int...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that chroma is emphasis: saturated colour advances while greyed colour recedes."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: saturating everything so nothing advances does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Screenshot audit confirms high-chroma accent occupies < 10% of screen pixels and belongs to primary action or alert"
+    limit: "Pixel-area percentage cannot measure whether accent placement itself attracts correct attention"
 }
 sources: "mdn-oklch"
 sources: "webaim-colorblind"
 sources: "wikipedia-color-theory"
+sources: "nng-visual-hierarchy"

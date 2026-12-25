@@ -3,28 +3,16 @@ name: "States"
 law: "A component is the set of its states, not its default screenshot."
 why: "The default is the one state a consumer rarely sees. Hover, focus, loading, empty and overflow are where the interface lives."
 how: "Enumerate the states before drawing and design them together."
-scope: "Situations in Components that involve states."
+scope: "Applies to components work in UI when handing a component to engineering from a single default screenshot or reviewing a component spec that omits loading, error,. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A static display-only element may have one state. A component shipped as its default screenshot is the defect."
-  justification: "In the stated situation the trade-off for 'States' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A static display-only element may have one state. A component shipped as its default screenshot is the defect."
+    justification: "This exception is permitted only for the stated components situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: The default is the one state a consumer rarely sees. Hover, focus, loading, empty and overflow are where the i. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "nng-design-systems"
-  relevance: "Source supports principle 'States' (states) of Components: A component is the set of its states, not its default screenshot."
-}
-evidence {
-  source_id: "nng-real-content"
-  relevance: "Source supports principle 'States' (states) of Components: A component is the set of its states, not its default screenshot."
-}
-evidence {
-  source_id: "nng-states"
-  relevance: "Source supports principle 'States' (states) of Components: A component is the set of its states, not its default screenshot."
-}
-evidence {
-  source_id: "wcag-focus-visible"
-  relevance: "Source supports principle 'States' (states) of Components: A component is the set of its states, not its default screenshot."
+    source_id: "nng-states"
+    relevance: "Provides the source basis for components practice on components: the cited passage informs how to enumerate the states before drawing and design them together."
 }
 related_guides: "components-composition"
 related_guides: "components-focus"

@@ -1,69 +1,42 @@
 id: "visual-hierarchy-rank-by-weight"
 principle_id: "rank-2"
 title: "Rank by weight and restraint, break the norm once."
-when: "Everything on the screen is bold. A dashboard has five primary buttons. A quiet screen feels unfinished."
-when_not: "The scope of 'Rank' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Ordering elements in a card, dashboard KPI block, or action footer and deciding between size enlargement vs weight/colour contrast to establish rank."
+when_not: "When the bounded break condition holds: A page where everything is intentionally loud may use size everywhere. Size used as the only ranking signal is the defect."
+prerequisites: "Current visual hierarchy artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Establish the norm first, then rank by weight and colour before size."
-  condition: "always"
-  expected: "Observable result after completing 'Establish the norm first, then rank by weight and colour before size'"
+    instruction: "Rank elements by task importance into 3 tiers (primary focal, supporting context, tertiary metadata)"
+    condition: "During application of this principle"
+    expected: "Rank tier list assigns every visible element to one tier"
 }
 steps {
-  instruction: "Group related elements so hierarchy comes from structure, not more ink."
-  condition: "always"
-  expected: "Observable result after completing 'Group related elements so hierarchy comes from structure, not more ink'"
+    instruction: "Apply weight and ink-contrast changes inside primary/supporting tiers first (semibold dark ink vs regular muted ink) and enlarge size only for main structural headline or key numeric KPI"
+    condition: "During application of this principle"
+    expected: "2 of 3 tiers differentiated without adding new font sizes"
 }
 steps {
-  instruction: "Restrain the loud elements: a working screen is usually too loud, not too quiet."
-  condition: "always"
-  expected: "Observable result after completing 'Restrain the loud elements: a working screen is usually too loud, not too quiet'"
-}
-steps {
-  instruction: "Break the norm exactly once for the element that must be remembered."
-  condition: "always"
-  expected: "Observable result after completing 'Break the norm exactly once for the element that must be remembered'"
-}
-steps {
-  instruction: "Accept screens with no primary action and do not invent one to fill the slot."
-  condition: "always"
-  expected: "Observable result after completing 'Accept screens with no primary action and do not invent one to fill the slot'"
+    instruction: "Check that the highest-ranked element has BOTH strong ink contrast and high placement/weight while tertiary metadata uses reduced contrast and smaller size token"
+    condition: "During application of this principle"
+    expected: "Focal point wins in greyscale squint test"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Rank code artifact 1"
-  language: "html"
-  body: "<style>\n  .metric { font-weight: 400; color: #525252; }      /* the norm: quiet, uniform */\n  .metric--primary { font-weight: 600; color: #161616; } /* weight ranks before size */\n  .metric--alert { color: #da1e28; font-weight: 600; }   /* the one norm break */\n  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }\n  .group { border-block-start: 1px solid #ddd; padding-block: 12px; }\n</style>\n\n<section class=\"group\">\n  <div class=\"metrics\">\n    <p class=\"metric\">Open: 12</p>\n    <p class=\"metric metric--primary\">Due today: 4</p>\n    <p class=\"metric metric--alert\">Overdue: 1</p>\n  </div>\n  <!-- No primary action on this screen: it is for scanning, not for one job. -->\n</section>"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Three-tier rank ladder combining weight, ink tone, and size budget"
+    body: "Tier -> Weight -> Ink colour (on #FFFFFF) -> Size budget -> Example:\n  Tier 1 (focal) -> 600 semibold (or 700 on KPI numeral) -> ink-primary #111827 (17.7:1) -> structural headline token (e.g. 20-24px) -> \"Monthly active users\" KPI value 48,210 or page primary action.\n  Tier 2 (supporting) -> 400 regular (500 for compact labels) -> ink-secondary #4B5563 (7.5:1) -> body token (14-16px) -> subtitle, explanatory sentence, secondary link.\n  Tier 3 (metadata) -> 400 regular -> ink-tertiary #6B7280 (4.83:1 min) -> caption token (12-13px) -> timestamp, version tag, category footnote.\n\nRule -> Never escalate Tier 2 or Tier 3 to larger size than Tier 1. In dark theme use equivalent contrast ratios on dark surface.\nnote: Weight and ink contrast create clean rank while preserving compact grid rhythm."
 }
-pitfalls: "Everything bold → nothing ranks, because the norm itself is shouting."
-pitfalls: "Five primary buttons → the Von Restorff effect is spent on all of them at once."
-pitfalls: "Flat design without signifiers → hierarchy removed along with the decoration."
-pitfalls: "A primary invented per screen → users trained to click the wrong thing."
-pitfalls: "Hierarchy claimed in isolation → no norm for the accent to deviate from."
+fallbacks {
+    condition: "When the bounded break condition holds: A page where everything is intentionally loud may use size everywhere. Size"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to visual-hierarchy rules before proceeding."
+}
+pitfalls: "Weight and contrast are read before size, so a heavier label outranks a larger but lighter one."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A page where everything is intentionally loud may ...)."
 verify {
-  method: "observation"
-  pass_condition: "The norm is established before any accent is added."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Computed styles show Tier 1 font-weight >= Tier 2 font-weight and Tier 1 contrast ratio >= Tier 2 contrast ratio >= Tier 3 contrast ratio (and all >= 4.5:1 for text)"
+    limit: "Contrast ordering can make Tier 3 text below 4.5:1 if Tier 3 contrast stepped down carelessly — clamp minimum at 4.5:1"
 }
-verify {
-  method: "observation"
-  pass_condition: "Weight and colour rank before size."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Grouping carries structure without extra ink."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Exactly one element breaks the norm per screen."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "No-primary screens are accepted as a deliberate design."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "nng-flat-design"
-sources: "nng-visual-hierarchy"
-sources: "wikipedia-von-restorff"
+sources: "butterick-emphasis"
+sources: "butterick-line-length"
+sources: "butterick-line-spacing"
+sources: "carbon-typography"

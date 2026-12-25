@@ -1,36 +1,40 @@
 id: "typography-modular-ratio"
 principle_id: "modular-ratio"
 title: "Pick a base size and one ratio, generate the scale geometrically and name each."
-when: "When working on typography and the rule 'Modular Ratio' applies. Type sizes grow by a constant ratio, because perceived size steps are multiplicative."
-when_not: "The scope of 'Modular Ratio' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Building a type scale where font sizes are arbitrary numbers (13px, 15px, 17px, 22px, 29px, 41px) with uneven perceptual steps between heading ranks."
+when_not: "When the bounded break condition holds: A display face with its own optical sizes may ignore the ratio. Additive, eyeballed size steps are the defect."
+prerequisites: "Current typography artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Pick a base size and one ratio, generate the scale geometrically and name each step's role."
-  condition: "always"
-  expected: "Observable result after completing 'Pick a base size and one ratio, generate the scale geometrically and name each step's role'"
+    instruction: "Choose base body font size for context (16px dense UI, 18-20px long-form reading) and one modular ratio appropriate to scale range (minor third 1.2 for dense UI, major third 1.25 for balanced web, perfect fourth 1.333 for expressive editorial)"
+    condition: "During application of this principle"
+    expected: "Base and ratio stated explicitly"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a display face with its own optical sizes may ignore the ratio."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a display face with its own optical sizes may ignore the ratio'"
+    instruction: "Generate sizes geometrically (base * ratio^n for n = -1, 0, 1, 2, 3, 4) and round to clean pixel/rem values without altering ratio relationships"
+    condition: "During application of this principle"
+    expected: "Every scale step equals previous step multiplied by same ratio"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Name each generated step by role (caption, body-sm, body, heading-sm, heading-md, heading-lg, display) and use tokens rather than ad-hoc px sizes in components"
+    condition: "During application of this principle"
+    expected: "Component styles consume named scale tokens exclusively"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Modular type scale generator with ratio 1.25 (major third)"
+    language: "python"
+    body: "def modular_scale(base_px: float, ratio: float, steps: int = 6) -> list:\n    if base_px <= 0 or ratio <= 1.0:\n        raise ValueError('base_px must be > 0 and ratio > 1')\n    names = ['caption', 'body-sm', 'body', 'heading-sm', 'heading-md', 'heading-lg', 'display'][:steps]\n    out = []\n    for i, name in enumerate(names):\n        exponent = i - 2  # body (index 2) sits at exponent 0 == base_px\n        px = round(base_px * (ratio ** exponent), 2)\n        rem = round(px / 16, 4)\n        out.append({'role': name, 'px': px, 'rem': rem})\n    return out\n\nscale = modular_scale(16, 1.25, 7)\n# caption 10.24->optically floor to 12px min for legibility (note optical floor explicitly!)\nassert scale[2]['px'] == 16.0"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A display face with its own optical sizes may ignore the ratio. Additive,"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to typography rules before proceeding."
 }
 pitfalls: "Weber–Fechner: equal ratios feel like equal steps at every size, while equal additions crowd small text and leap at large sizes."
-pitfalls: "Additive, eyeballed size steps are the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A display face with its own optical sizes may igno...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that type sizes grow by a constant ratio, because perceived size steps are multiplicative."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Type scale token list contains 5-8 named roles generated from one base and ratio (no orphan 15px/19px sizes in component CSS lint)"
+    limit: "Ratio geometry ignores optical legibility floor — small scale steps below 12px must be clamped manually and noted"
 }
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: additive, eyeballed size steps does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "butterick-line-length"
-sources: "butterick-line-spacing"
-sources: "carbon-typography"
 sources: "tim-brown-modular-typography"

@@ -1,49 +1,44 @@
 id: "components-target-size"
 principle_id: "target-size"
 title: "Give every target at least 24×24 CSS pixels."
-when: "When working on components and the rule 'Target Size' applies. Pointer targets are sized for human movement, not for the layout's convenience."
-when_not: "The scope of 'Target Size' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Placing dense icon actions, table row controls, chips, or pagination controls and balancing visual compactness with human pointer accuracy (Fitts's law)."
+when_not: "When the bounded break condition holds: Inline sentence links may stay small. Shrinking primary controls to fit the layout is the defect."
+prerequisites: "Current components artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Give every target at least 24×24 CSS pixels."
-  condition: "always"
-  expected: "Observable result after completing 'Give every target at least 24×24 CSS pixels'"
+    instruction: "Calculate index of difficulty / movement cost for small closely packed targets and recognize shrink penalty on touch or motor-impaired users"
+    condition: "During application of this principle"
+    expected: "Dense control clusters flagged for size audit"
 }
 steps {
-  instruction: "44px where platform guidance applies."
-  condition: "always"
-  expected: "Observable result after completing '44px where platform guidance applies'"
+    instruction: "Set minimum interactive box to 24x24 CSS px (WCAG floor) and 40-48 CSS px for primary touch controls and high-frequency actions"
+    condition: "During application of this principle"
+    expected: "Measured bounding boxes meet minimums without enlarging icons themselves (icon can stay 16-20px inside padded button)"
 }
 steps {
-  instruction: "Or the required spacing."
-  condition: "always"
-  expected: "Observable result after completing 'Or the required spacing'"
+    instruction: "Verify spacing between adjacent destructive and non-destructive targets (minimum 8px gap and >=24px centre spacing for inline links exception check)"
+    condition: "During application of this principle"
+    expected: "Mis-tap rate in thumb testing drops and delete sits away from edit"
 }
-steps {
-  instruction: "If the deliberate break applies, record the reason: inline sentence links may stay small."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: inline sentence links may stay small'"
+artifacts {
+    kind: ARTIFACT_KIND_MARKUP
+    label: "Large hit area around a small visual icon via padding (Fitts-compliant)"
+    language: "css"
+    body: "/* Visual icon is 18px, pointer hit target is 44x44 CSS px */\n.row-action {\n  inline-size: 44px;\n  block-size: 44px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 8px;\n  background: transparent;\n  border: none;\n  cursor: pointer;\n}\n.row-action:hover { background: rgba(0, 0, 0, 0.06); }\n.row-actions { display: flex; gap: 4px; }\n/* Destructive action separated visually and spatially from edit */\n.row-action-danger { margin-inline-start: 8px; }\nnote: Never use transform: scale() to grow hit area — transforms can distort layout neighbours; size the box directly."
 }
-steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+fallbacks {
+    condition: "When the bounded break condition holds: Inline sentence links may stay small. Shrinking primary controls to fit the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to components rules before proceeding."
 }
 pitfalls: "Fitts's law makes small, far targets slow and error-prone."
 pitfalls: "WCAG 2."
-pitfalls: "2 sets the floor at 24 by 24 CSS pixels with a spacing exception."
-pitfalls: "Shrinking primary controls to fit the layout is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Inline sentence links may stay small. Shrinking pr...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that pointer targets are sized for human movement, not for the layout's convenience."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: shrinking primary controls to fit the layout does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Browser script measures getBoundingClientRect().width and height >= 24 on every button and link outside text paragraphs"
+    limit: "Bounding box check does not catch invisible overlays covering part of a target"
 }
 sources: "nng-real-content"
 sources: "nng-states"
 sources: "wcag-focus-visible"
 sources: "wcag-target-size-minimum"
-sources: "wikipedia-fitts-law"

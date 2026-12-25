@@ -3,28 +3,16 @@ name: "Contrast"
 law: "Contrast is a relation, not a property."
 why: "A foreground has no ratio until a background is named, so checking a colour in isolation checks nothing that will appear on screen."
 how: "Every ink token declares its surface, and each pair is measured rather than eyeballed."
-scope: "Situations in Colour that involve contrast."
+scope: "Applies to colour work in UI when defining foreground text tokens (body, muted, link, inverse) and checking that designers test ink against the specific surfaces. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Decorative elements with no information may ignore contrast. Text or controls below the required ratio are the defect."
-  justification: "In the stated situation the trade-off for 'Contrast' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Decorative elements with no information may ignore contrast. Text or controls below the required ratio are the defect."
+    justification: "This exception is permitted only for the stated colour situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A foreground has no ratio until a background is named, so checking a colour in isolation checks nothing that w. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "uswds-color"
-  relevance: "Source supports principle 'Contrast' (contrast) of Colour: Contrast is a relation, not a property."
-}
-evidence {
-  source_id: "wcag-contrast-minimum"
-  relevance: "Source supports principle 'Contrast' (contrast) of Colour: Contrast is a relation, not a property."
-}
-evidence {
-  source_id: "wcag-non-text-contrast"
-  relevance: "Source supports principle 'Contrast' (contrast) of Colour: Contrast is a relation, not a property."
-}
-evidence {
-  source_id: "wcag-use-of-color"
-  relevance: "Source supports principle 'Contrast' (contrast) of Colour: Contrast is a relation, not a property."
+    source_id: "wcag-contrast-minimum"
+    relevance: "Provides the source basis for colour practice on contrast: the cited passage informs how to every ink token declares its surface, and each pair is measured rather than eyeballed."
 }
 related_guides: "colour-elevation"
 related_guides: "colour-naming"

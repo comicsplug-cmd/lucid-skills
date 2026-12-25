@@ -1,34 +1,40 @@
 id: "typography-leading"
 principle_id: "leading"
 title: "Set leading per size band instead of once globally."
-when: "When working on typography and the rule 'Leading' applies. Line height is a function of size, not a constant."
-when_not: "The scope of 'Leading' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Setting line-height globally to a single value (like 1.5 or fixed 24px) across tiny captions, body paragraphs, and large display headings."
+when_not: "When the bounded break condition holds: A large display heading may tighten deliberately. One fixed line height for every size is the defect."
+prerequisites: "Current typography artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Set leading per size band instead of once globally."
-  condition: "always"
-  expected: "Observable result after completing 'Set leading per size band instead of once globally'"
+    instruction: "Split font sizes into size bands (display 32px+, heading 20-32px, body 14-18px, caption 12-13px) and set line-height ratio per band"
+    condition: "During application of this principle"
+    expected: "Size band table pairs each font-size token with its own line-height token"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a large display heading may tighten deliberately."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a large display heading may tighten deliberately'"
+    instruction: "Tighten leading as font size increases (display 1.1-1.2, headings 1.25-1.3, body 1.45-1.6) because larger glyphs need less relative line gap"
+    condition: "During application of this principle"
+    expected: "Multi-line headings do not look disconnected and body text does not feel cramped"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Prefer unitless line-height multipliers (or rem-matched px pair tokens) over fixed px line-height alone so inherited font-size changes scale leading proportionally"
+    condition: "During application of this principle"
+    expected: "Line spacing scales with user font size override without overlap"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Typography size band to leading pair specification"
+    body: "Size band -> font-size -> line-height (unitless ratio & computed px at default root):\n  Display XL -> 48px (3rem)   -> line-height: 1.08 (~52px)  [tight display setting]\n  Heading H1 -> 36px (2.25rem)-> line-height: 1.15 (~41px)\n  Heading H2 -> 28px (1.75rem)-> line-height: 1.22 (~34px)\n  Heading H3 -> 22px (1.375rem)-> line-height: 1.3 (~28.6px)\n  Body base  -> 16px (1rem)    -> line-height: 1.5 (24px)\n  Body small -> 14px (0.875rem)-> line-height: 1.5 (21px)\n  Caption    -> 12px (0.75rem) -> line-height: 1.45 (~17.4px)\n\nContrast failure -> Global line-height: 24px on 36px heading gives cramped overlapping ascenders (0.67 ratio); global 1.8 on 48px display gives loose 86px gaps.\nnote: CJK text may need +0.1 line-height above Latin for same size band — calibrate per script."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A large display heading may tighten deliberately. One fixed line height for"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to typography rules before proceeding."
 }
 pitfalls: "Large type carries proportionally less leading than body text, so one value across the scale is wrong somewhere."
-pitfalls: "One fixed line height for every size is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A large display heading may tighten deliberately. ...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that line height is a function of size, not a constant."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: one fixed line height for every size does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Every type scale token defines paired --font-size-* and --line-height-* variables and unitless multiplier stays within 1.05-1.65 band table"
+    limit: "Unitless multiplier check passes even if wrong pairing assigned (e.g. 1.6 on display) — verify band table mapping"
 }
 sources: "butterick-line-length"
 sources: "butterick-line-spacing"

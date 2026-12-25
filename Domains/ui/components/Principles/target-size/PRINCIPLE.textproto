@@ -3,32 +3,28 @@ name: "Target Size"
 law: "Pointer targets are sized for human movement, not for the layout's convenience."
 why: "Fitts's law makes small, far targets slow and error-prone. WCAG 2. 2 sets the floor at 24 by 24 CSS pixels with a spacing exception."
 how: "Give every target at least 24×24 CSS pixels. 44px where platform guidance applies. Or the required spacing."
-scope: "Situations in Components that involve target size."
+scope: "Applies to components work in UI when placing dense icon actions, table row controls, chips, or pagination controls and balancing visual compactness with human pointer. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Inline sentence links may stay small. Shrinking primary controls to fit the layout is the defect."
-  justification: "In the stated situation the trade-off for 'Target Size' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Inline sentence links may stay small. Shrinking primary controls to fit the layout is the defect."
+    justification: "This exception is permitted only for the stated components situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Fitts's law makes small, far targets slow and error-prone. WCAG 2. 2 sets the floor at 24 by 24 CSS pixels wit. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "nng-real-content"
-  relevance: "Source supports principle 'Target Size' (target-size) of Components: Pointer targets are sized for human movement, not for the layout's convenience."
+    source_id: "nng-real-content"
+    relevance: "Provides the source basis for components practice on components: the cited passage informs how to give every target at least 24×24 css pixels. 44px where platform guidance applies. or the required spacing."
 }
 evidence {
-  source_id: "nng-states"
-  relevance: "Source supports principle 'Target Size' (target-size) of Components: Pointer targets are sized for human movement, not for the layout's convenience."
+    source_id: "nng-states"
+    relevance: "Provides the source basis for components practice on components: the cited passage informs how to give every target at least 24×24 css pixels. 44px where platform guidance applies. or the required spacing."
 }
 evidence {
-  source_id: "wcag-focus-visible"
-  relevance: "Source supports principle 'Target Size' (target-size) of Components: Pointer targets are sized for human movement, not for the layout's convenience."
+    source_id: "wcag-focus-visible"
+    relevance: "Provides the source basis for components practice on components: the cited passage informs how to give every target at least 24×24 css pixels. 44px where platform guidance applies. or the required spacing."
 }
 evidence {
-  source_id: "wcag-target-size-minimum"
-  relevance: "Source supports principle 'Target Size' (target-size) of Components: Pointer targets are sized for human movement, not for the layout's convenience."
-}
-evidence {
-  source_id: "wikipedia-fitts-law"
-  relevance: "Source supports principle 'Target Size' (target-size) of Components: Pointer targets are sized for human movement, not for the layout's convenience."
+    source_id: "wcag-target-size-minimum"
+    relevance: "Provides the source basis for components practice on least, pixels, size, target: the cited passage informs how to give every target at least 24×24 css pixels. 44px where platform guidance applies. or the required spacing."
 }
 related_guides: "components-composition"
 related_guides: "components-focus"

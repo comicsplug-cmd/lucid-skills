@@ -1,36 +1,43 @@
 id: "design-systems-layers"
 principle_id: "layers"
 title: "Layer primitives, semantics and components, and lint the boundaries."
-when: "When working on design systems and the rule 'Layers' applies. A token layer is a contract between things that change at different rates."
-when_not: "The scope of 'Layers' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Scaling a token system where changing a brand blue accidentally recolours disabled text or semantic error backgrounds."
+when_not: "When the bounded break condition holds: A small system may start with one flat token set. Values that change at different rates sharing one layer are the defect."
+prerequisites: "Current design systems artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Layer primitives, semantics and components, and lint the boundaries."
-  condition: "always"
-  expected: "Observable result after completing 'Layer primitives, semantics and components, and lint the boundaries'"
+    instruction: "Separate tokens into three layers: primitives (raw palette scale values), semantic tokens (purpose aliases like surface-canvas, text-danger), and component tokens (component-specific overrides like button-primary-bg)"
+    condition: "During application of this principle"
+    expected: "Each token lives in exactly one layer"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a small system may start with one flat token set."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a small system may start with one flat token set'"
+    instruction: "Enforce direction of reference: primitives -> semantic -> component; semantic never points to component and components never reference primitives directly"
+    condition: "During application of this principle"
+    expected: "Dependency graph of token references is a strict DAG by layer"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Add token-lint test that parses references and fails if layer boundaries are crossed"
+    condition: "During application of this principle"
+    expected: "Violations such as component using --blue-600 or --button-bg pointing to --card-bg fail CI"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Three-layer token architecture and allowed reference direction"
+    body: "Layer 1 PRIMITIVES (change rarely: palette/scale names only)\n  color.blue.600 = #2563EB | color.gray.50 = #F9FAFB | space.4 = 16px\n        | referenced by v\nLayer 2 SEMANTIC (role meaning per theme: color.text.primary, color.bg.canvas)\n  semantic.text.primary = color.gray.900 (light) / gray.100 (dark)\n  semantic.action.primary.bg = color.blue.600\n        | referenced by v\nLayer 3 COMPONENT (component-specific role binding, optional thin layer)\n  component.button.primary.bg = semantic.action.primary.bg\n  component.button.primary.text = semantic.text.on-action\n\nLint rule -> component CSS references ONLY Layer 2/3 tokens; Layer 2 never references Layer 3.\nnote: Change brand blue in Layer 1 and all Layer 2/3 consumers update coherently without touching component files."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A small system may start with one flat token set. Values that change at"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to design-systems rules before proceeding."
 }
 pitfalls: "Palettes rebrand, roles shift meaning, and components are rebuilt."
 pitfalls: "Letting one read another directly couples all three."
-pitfalls: "Values that change at different rates sharing one layer are the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A small system may start with one flat token set. ...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a token layer is a contract between things that change at different rates."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: values that change at different rates sharing one layer does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Automated token graph parser confirms zero semantic->component and zero component->primitive direct edges"
+    limit: "Lint checks declared token references only; local CSS overrides outside token system still possible unless linted"
 }
 sources: "bradfrost-governance"
 sources: "design-tokens-format"
 sources: "nng-design-systems"
+sources: "atomic-design"

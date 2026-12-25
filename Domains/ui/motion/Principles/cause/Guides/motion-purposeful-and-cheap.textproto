@@ -1,68 +1,41 @@
 id: "motion-purposeful-and-cheap"
 principle_id: "cause"
 title: "Animate with cause, on the compositor, briefly."
-when: "An animation plays on every interaction. A transition stutters. A user asks for less motion."
-when_not: "The scope of 'Cause' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Animating UI transitions and distinguishing purposeful motion that explains spatial cause-and-effect from decorative bouncing entrances."
+when_not: "When the bounded break condition holds: Purely ambient motion with no claim may exist for delight. Motion that contradicts what just happened is the defect."
+prerequisites: "Current motion artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Give each animation a cause it explains, or remove it."
-  condition: "always"
-  expected: "Observable result after completing 'Give each animation a cause it explains, or remove it'"
+    instruction: "Name the spatial relationship the motion must explain (panel slid in from left edge, modal expanded from clicked card, item moved from list A to list B)"
+    condition: "During application of this principle"
+    expected: "Motion cause written in one spatial statement before picking duration/easing"
 }
 steps {
-  instruction: "Animate transform and opacity so frames stay off layout and paint."
-  condition: "always"
-  expected: "Observable result after completing 'Animate transform and opacity so frames stay off layout and paint'"
+    instruction: "Animate along the actual direction of travel (drawer from left translates from x=-100% to x=0; modal scale grows from trigger card position)"
+    condition: "During application of this principle"
+    expected: "Direction of motion matches user mental model of object origin"
 }
 steps {
-  instruction: "Scale duration to distance and keep repeated interactions short."
-  condition: "always"
-  expected: "Observable result after completing 'Scale duration to distance and keep repeated interactions short'"
-}
-steps {
-  instruction: "Ease with a physical story: quick acceleration, smooth deceleration."
-  condition: "always"
-  expected: "Observable result after completing 'Ease with a physical story: quick acceleration, smooth deceleration'"
-}
-steps {
-  instruction: "Replace travel with an instant state change under prefers-reduced-motion, keeping the information."
-  condition: "always"
-  expected: "Observable result after completing 'Replace travel with an instant state change under prefers-reduced-motion, keeping the information'"
+    instruction: "Remove entrance animations on static page-load headers or tables that carry no spatial cause"
+    condition: "During application of this principle"
+    expected: "Only state transitions with spatial meaning animate"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Cause code artifact 1"
-  language: "html"
-  body: "<style>\n  .toast {\n    transition: transform 140ms cubic-bezier(0.2, 0, 0.38, 0.9),\n                opacity 120ms linear;      /* compositor properties only */\n    transform: translateY(0);\n  }\n  .toast--enter { transform: translateY(8px); opacity: 0; }\n  /* The toast enters from where the action happened: motion as cause, not decoration. */\n  @media (prefers-reduced-motion: reduce) {\n    .toast, .toast--enter {\n      transition: none;\n      transform: none;                    /* travel removed, the message still arrives */\n    }\n  }\n</style>\n<div class=\"toast\" role=\"status\">Report saved</div>"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Drawer panel transition motion with spatial cause vs decorative bounce"
+    body: "Before:\nClicking \"Filters\" opens right-side drawer. Drawer appears with generic fade + bounce scale(0.8 -> 1.06 -> 1.0) and all filter chips cascade-stagger up 16px one by one (total 900ms). Motion suggests elements popped from nowhere and delays interaction.\n\nAfter:\nDrawer physically travels from its docking edge (right side of viewport):\n  keyframes: from { transform: translateX(100%); } to { transform: translateX(0); } — explains that panel lived off-canvas to the right and returned.\n  Duration: 240ms ease-out (decelerating arrival); scrim opacity 0 -> 0.4 linear over 200ms.\n  Closing: ease-in 200ms translateX(0 -> 100%) — accelerates away along reverse path.\n  Inner filter controls do NOT stagger; they are already static and ready inside drawer.\nnote: Motion direction (from right vs from bottom) is information about where UI lives."
 }
-pitfalls: "Motion for its own sake → attention spent on nothing the user did."
-pitfalls: "Animating width, height or top → layout and paint on every frame."
-pitfalls: "One long duration for everything → the reader pays the wait on every occurrence."
-pitfalls: "Linear easing → movement that reads as mechanical rather than physical."
-pitfalls: "Reduced-motion hiding content → travel removed along with the information."
-verify {
-  method: "observation"
-  pass_condition: "Every animation names the cause it explains."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: Purely ambient motion with no claim may exist for delight. Motion that"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to motion rules before proceeding."
 }
+pitfalls: "A panel that enters from the edge it came from tells the eye where the layout changed."
+pitfalls: "A card that fades in on scroll has no cause to point at."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Purely ambient motion with no claim may exist for ...)."
 verify {
-  method: "observation"
-  pass_condition: "Only transform and opacity animate."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Durations scale with distance and stay short for repeated actions."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Easing accelerates quickly and decelerates smoothly."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Reduced motion keeps the information and drops the travel."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Motion spec names origin/docking edge for every animated element and animation keyframes travel along that axis"
+    limit: "Spatial logic check is qualitative; verify with 5-user \"where did this panel come from?\" comprehension test"
 }
 sources: "carbon-motion"
 sources: "mdn-reduced-motion"

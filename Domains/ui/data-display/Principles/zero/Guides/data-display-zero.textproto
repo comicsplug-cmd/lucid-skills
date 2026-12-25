@@ -1,35 +1,39 @@
 id: "data-display-zero"
 principle_id: "zero"
 title: "Start bar axes at zero and label any crop on a line chart."
-when: "When working on data display and the rule 'Zero' applies. An axis without a zero is a claim about magnitude."
-when_not: "The scope of 'Zero' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Plotting bar charts of quantities or line charts whose values span a narrow range far from zero (e.g. test scores 92-95 or prices $80-$86)."
+when_not: "When the bounded break condition holds: A chart of deviations or small movements may truncate with the break shown. A truncated axis used to magnify change is the defect."
+prerequisites: "Current data display artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Start bar axes at zero and label any crop on a line chart."
-  condition: "always"
-  expected: "Observable result after completing 'Start bar axes at zero and label any crop on a line chart'"
+    instruction: "Start y-axis of bar/column charts at zero unconditionally because bar length encodes magnitude"
+    condition: "During application of this principle"
+    expected: "Bar heights proportional to true quantity ratios"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a chart of deviations or small movements may truncate with the break shown."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a chart of deviations or small movements may truncate with the break shown'"
+    instruction: "For line charts of narrow-range non-zero quantities, either include zero or use a cropped axis with explicit axis-break mark and clear axis min label"
+    condition: "During application of this principle"
+    expected: "Cropped scale cannot be mistaken for zero baseline"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Disclose baseline range in chart subtitle/caption when zero is omitted (e.g. \"Y-axis starts at 80 to show weekly price movement\")"
+    condition: "During application of this principle"
+    expected: "Reader immediately sees scale crop without hunting tiny axis labels"
+}
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Bar chart magnitude distortion vs honest zero baseline"
+    body: "Before:\nBar chart comparing Product A ($84.20) and Product B ($81.90) weekly price. Y-axis starts at $80. Bar A drawn height 4.2 units, bar B drawn height 1.9 units -> A bar looks 2.2x taller than B and suggests A costs \"more than double\" B, when A is only 2.8% more expensive.\n\nAfter:\nVertical bar chart y-axis starts at $0 (ticks 0, 25, 50, 75, 100); bars for $81.90 and $84.20 are nearly equal height, truthfully reflecting 2.8% price difference.\nIf the task is to show small week-to-week fluctuations, use a LINE chart with clearly labelled y-axis range \"$80–$86\" and subtitle \"Y-axis starts at $80 (not zero) to show weekly movement\" + axis break symbol on y baseline.\nnote: Never use a truncated bar chart baseline even with an axis break mark."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A chart of deviations or small movements may truncate with the break shown. A"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to data-display rules before proceeding."
 }
 pitfalls: "Cropping a bar axis turns a two-percent change into a cliff."
-pitfalls: "A truncated axis used to magnify change is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A chart of deviations or small movements may trunc...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that an axis without a zero is a claim about magnitude."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Bar chart config yAxis.min === 0 (or auto-startAtZero=true); any line chart with non-zero y-min includes explicit non-zero baseline caption"
+    limit: "Config flag check does not inspect rasterized or third-party exported chart images"
 }
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: a truncated axis used to magnify change does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "nng-empty-states"
-sources: "wikipedia-graphical-perception"
 sources: "wikipedia-misleading-graph"

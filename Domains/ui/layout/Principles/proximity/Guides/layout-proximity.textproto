@@ -1,42 +1,39 @@
 id: "layout-proximity"
 principle_id: "proximity"
 title: "Make the two jobs different steps on the scale."
-when: "When working on layout and the rule 'Proximity' applies. Proximity is the cheapest grouping cue."
-when_not: "The scope of 'Proximity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Grouping form labels and inputs, filter controls, or settings options where users pair the wrong label with the wrong control."
+when_not: "When the bounded break condition holds: Deliberate separation may signal a break. Equal spacing that hides grouping is the defect."
+prerequisites: "Current layout artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Make the two jobs different steps on the scale."
-  condition: "always"
-  expected: "Observable result after completing 'Make the two jobs different steps on the scale'"
+    instruction: "Measure current horizontal and vertical gaps between a label and its own input vs that label and the previous input"
+    condition: "During application of this principle"
+    expected: "Ratio shows whether inner gap is clearly smaller than between-group gap"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: deliberate separation may signal a break."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: deliberate separation may signal a break'"
+    instruction: "Set inner label-to-control gap small (e.g. 6-8px) and between-field-group gap distinctly larger (e.g. 24-32px, at least 3x inner gap)"
+    condition: "During application of this principle"
+    expected: "Visual spacing alone pairs each label with its own field before reading text"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Test grouping without drawing container boxes first (proximity-only wireframe)"
+    condition: "During application of this principle"
+    expected: "Users match label to input with 100% accuracy in 5-second test"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Label-input proximity spacing scale (3x separation ratio)"
+    body: "Spacing tokens applied to vertical form layout:\n  --space-label-to-field: 6px    (label bottom -> input top)\n  --space-field-to-field: 28px   (input bottom -> next label top)\n  Ratio = 28 / 6 = 4.67x (>= 3x minimum rule).\n\nEffect -> Eye groups label N with input N automatically; adding fieldset borders is unnecessary unless fieldsets have semantic group names.\nCommon failure -> label margin-bottom: 16px with form-item margin-bottom: 16px -> label floats midway between two inputs and binds ambiguously.\nnote: Proximity is tested by hiding boxes/borders and checking pairing from whitespace alone."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Deliberate separation may signal a break. Equal spacing that hides grouping is"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to layout rules before proceeding."
 }
 pitfalls: "A smaller gap inside a group and a larger one between groups says what belongs together without a border."
-pitfalls: "Equal spacing that hides grouping is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Deliberate separation may signal a break. Equal sp...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that proximity is the cheapest grouping cue."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Computed CSS margins show between-group gap >= 3x inner-group gap in every form section"
+    limit: "Ratio math on margins cannot prove grouping when background cards or borders cut across the proximity group"
 }
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: equal spacing that hides grouping does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "carbon-spacing"
-sources: "nng-flat-design"
-sources: "nng-visual-hierarchy"
-sources: "smashing-flow"
-sources: "uswds-spacing"
-sources: "uxlaw-common-region"
 sources: "uxlaw-proximity"
-sources: "webtypography-rhythm"
-sources: "wikipedia-gestalt"
-sources: "wikipedia-von-restorff"

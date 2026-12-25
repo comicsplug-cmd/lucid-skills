@@ -1,40 +1,42 @@
 id: "colour-redundancy"
 principle_id: "redundancy"
 title: "Meaning carried by colour is paired with text, icon, shape, or position."
-when: "When working on colour and the rule 'Redundancy' applies. A channel that can fail needs a second one."
-when_not: "The scope of 'Redundancy' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Designing status indicators, charts with colour-coded series, severity badges, or required-field markers where colour is doing informational work."
+when_not: "When the bounded break condition holds: Purely decorative colour may stand alone. Colour as the only carrier of a distinction is the defect."
+prerequisites: "Current colour artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Meaning carried by colour is paired with text, icon, shape, or position."
-  condition: "always"
-  expected: "Observable result after completing 'Meaning carried by colour is paired with text, icon, shape, or position'"
+    instruction: "Identify what each colour encodes (pass/fail, series identity, required state, category)"
+    condition: "During application of this principle"
+    expected: "Encoding list exposes any place where hue is the sole carrier of a fact"
 }
 steps {
-  instruction: "The semantic name survives the loss of the colour it was named for."
-  condition: "always"
-  expected: "Observable result after completing 'The semantic name survives the loss of the colour it was named for'"
+    instruction: "Pair each encoded colour with a non-colour channel: shape (circle/triangle/square marker), text label, icon glyph, dash pattern, or spatial position"
+    condition: "During application of this principle"
+    expected: "Removing colour still leaves 100% of state distinctions intact"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: purely decorative colour may stand alone."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: purely decorative colour may stand alone'"
+    instruction: "Run deuteranopia/protanopia simulation and verify series labels sit adjacent to or directly on data marks"
+    condition: "During application of this principle"
+    expected: "Colour-vision-deficient viewer distinguishes series without a colour key alone"
 }
-steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Line chart series distinction: colour-only vs multi-channel encoding"
+    body: "Before:\nThree overlapping revenue lines: blue solid, red solid, green solid. Legend swatches on right use matching blue/red/green dots. Under deuteranopia, red and green lines converge to near-identical olive tones; tracing lines back to legend fails.\n\nAfter:\nSeries A (\"Direct sales\") -> solid line with circle markers + direct label \"Direct\" at right endpoint.\nSeries B (\"Partner sales\") -> dashed line (stroke-dasharray: 6 3) with square markers + direct label \"Partner\".\nSeries C (\"Marketplace\") -> dotted line (stroke-dasharray: 2 3) with triangle markers + direct label \"Marketplace\".\nEach also retains a distinct hue, now redundant rather than sole.\nnote: Direct end-labels also remove eye-travel to a separate legend box."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Purely decorative colour may stand alone. Colour as the only carrier of a"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to colour rules before proceeding."
 }
 pitfalls: "Hue disappears in monochrome, forced colours, sunlight, and for roughly one man in twelve."
-pitfalls: "Colour as the only carrier of a distinction is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Purely decorative colour may stand alone. Colour a...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a channel that can fail needs a second one."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: colour as the only carrier of a distinction does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Greyscale print/render test of chart or table keeps every series and status state uniquely identifiable"
+    limit: "Synthetic desaturation reduces chroma but may keep luminance differences that red-green blind users still confuse"
 }
 sources: "uswds-color"
 sources: "wcag-contrast-minimum"
 sources: "wcag-use-of-color"
+sources: "webaim-colorblind"

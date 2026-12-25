@@ -1,38 +1,43 @@
 id: "responsive-layout-scale"
 principle_id: "scale"
 title: "Use clamp with a minimum, a fluid preferred value and a maximum for sizes that."
-when: "When working on responsive layout and the rule 'Scale' applies. Type and space scale fluidly between bounds rather than jumping at breakpoints."
-when_not: "The scope of 'Scale' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Scaling headings, hero text, or container spacing across fluid viewport widths without abrupt jumps at fixed breakpoint steps."
+when_not: "When the bounded break condition holds: A one-off optical adjustment may leave the scale with a note. Arbitrary pixel values throughout a product are the defect."
+prerequisites: "Current responsive layout artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Use clamp with a minimum, a fluid preferred value and a maximum for sizes that must scale."
-  condition: "always"
-  expected: "Observable result after completing 'Use clamp with a minimum, a fluid preferred value and a maximum for sizes that must scale'"
+    instruction: "Identify values that should interpolate fluidly (display headings, hero spacing, section padding) vs values that should stay fixed (body font size, input heights, icon sizes)"
+    condition: "During application of this principle"
+    expected: "Fluid candidate list excludes readability-sensitive body copy"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a one-off optical adjustment may leave the scale with a note."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a one-off optical adjustment may leave the scale with a note'"
+    instruction: "Compute CSS clamp(MIN, PREFERRED, MAX) where PREFERRED combines vw slope + base offset (e.g. clamp(1.75rem, 1.2rem + 2vw, 3rem))"
+    condition: "During application of this principle"
+    expected: "Value interpolates linearly between min at narrow width and max at wide width"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Solve viewport endpoints algebraically to verify min reached at intended lower bound and max reached at upper bound without overflowing mid-viewport"
+    condition: "During application of this principle"
+    expected: "Evaluated px value matches target at 360px and 1440px with smooth curve between"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Python helper computing exact clamp() vw slope and verifying endpoints"
+    language: "python"
+    body: "def fluid_clamp(min_px: float, max_px: float, vw_min_px: float = 375, vw_max_px: float = 1440) -> str:\n    if not (min_px <= max_px and vw_min_px < vw_max_px):\n        raise ValueError('Require min_px <= max_px and vw_min_px < vw_max_px')\n    slope = (max_px - min_px) / (vw_max_px - vw_min_px)\n    intercept_px = min_px - slope * vw_min_px\n    # Linear formula y = m*x + b => m*100vw + b px\n    preferred = f'calc({slope * 100:.3f}vw + {intercept_px:.2f}px)'\n    # Convert px to rem at 16px root for user font-size scaling\n    lo_rem = round(min_px / 16, 4)\n    hi_rem = round(max_px / 16, 4)\n    mid_vw = round(min_px * 0 + (vw_min_px + vw_max_px) / 2 * slope + intercept_px, 2)\n    assert round((vw_min_px * slope + intercept_px), 2) == min_px\n    assert round((vw_max_px * slope + intercept_px), 2) == max_px\n    return f'clamp({lo_rem}rem, {preferred}, {hi_rem}rem)'"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A one-off optical adjustment may leave the scale with a note. Arbitrary pixel"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to responsive-layout rules before proceeding."
 }
 pitfalls: "A stepped size is wrong between steps, while a clamped fluid value stays proportionate at every width."
-pitfalls: "Arbitrary pixel values throughout a product are the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A one-off optical adjustment may leave the scale w...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that type and space scale fluidly between bounds rather than jumping at breakpoints."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: arbitrary pixel values throughout a product does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Computed style font-size at 375px and 1440px matches declared min and max rem values and midpoint is linearly interpolated"
+    limit: "Preferring rem min/max still lets preferred calc vw term respond to viewport — test zoomed text at 200%"
 }
 sources: "carbon-spacing"
 sources: "mdn-clamp"
 sources: "mdn-media-queries"
 sources: "uswds-grid"
-sources: "uswds-spacing"
-sources: "webtypography-rhythm"

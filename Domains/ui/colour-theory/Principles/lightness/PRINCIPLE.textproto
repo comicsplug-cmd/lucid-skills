@@ -3,28 +3,16 @@ name: "Lightness"
 law: "Lightness contrast carries legibility regardless of hue."
 why: "Hue and saturation have little effect on reading performance. The light-dark contrast between text and background must hold for every reader."
 how: "Build the lightness hierarchy first and check it in greyscale before fixing hues."
-scope: "Situations in Colour Theory that involve lightness."
+scope: "Applies to colour theory work in UI when designing light and dark ui surfaces where colours look vivid in full colour but body text becomes unreadable in sunlight,. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Adjacent hues with deliberately equal lightness may blend for decoration. Expecting hue alone to keep text legible is the defect."
-  justification: "In the stated situation the trade-off for 'Lightness' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Adjacent hues with deliberately equal lightness may blend for decoration. Expecting hue alone to keep text legible is the defect."
+    justification: "This exception is permitted only for the stated colour-theory situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Hue and saturation have little effect on reading performance. The light-dark contrast between text and backgro. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "mdn-oklch"
-  relevance: "Source supports principle 'Lightness' (lightness) of Colour Theory: Lightness contrast carries legibility regardless of hue."
-}
-evidence {
-  source_id: "wcag-contrast-minimum"
-  relevance: "Source supports principle 'Lightness' (lightness) of Colour Theory: Lightness contrast carries legibility regardless of hue."
-}
-evidence {
-  source_id: "webaim-colorblind"
-  relevance: "Source supports principle 'Lightness' (lightness) of Colour Theory: Lightness contrast carries legibility regardless of hue."
-}
-evidence {
-  source_id: "wikipedia-color-theory"
-  relevance: "Source supports principle 'Lightness' (lightness) of Colour Theory: Lightness contrast carries legibility regardless of hue."
+    source_id: "wcag-contrast-minimum"
+    relevance: "Provides the source basis for colour-theory practice on colour theory: the cited passage informs how to build the lightness hierarchy first and check it in greyscale before fixing hues."
 }
 related_guides: "colour-accessible-palette"
 related_guides: "colour-elevation"

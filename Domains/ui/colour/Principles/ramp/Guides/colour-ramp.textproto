@@ -1,40 +1,41 @@
 id: "colour-ramp"
 principle_id: "ramp"
 title: "Build the ramp first, then choose from it."
-when: "When working on colour and the rule 'Ramp' applies. A ramp is a system. A pile is a set."
-when_not: "The scope of 'Ramp' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Constructing neutral greyscale steps and brand accent shades for a UI library instead of adding ad-hoc shades whenever a designer asks for one."
+when_not: "When the bounded break condition holds: A single accent colour needs no ramp. Shipping an unordered pile of swatches as a system is the defect."
+prerequisites: "Current colour artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Build the ramp first, then choose from it."
-  condition: "always"
-  expected: "Observable result after completing 'Build the ramp first, then choose from it'"
+    instruction: "Build neutral ramp with perceptually ordered steps from 0 (white) to 1000 (near-black) using fixed lightness intervals"
+    condition: "During application of this principle"
+    expected: "Ramp provides 10 ordered neutral stops for text, borders, and surfaces"
 }
 steps {
-  instruction: "The neutral ramp and semantic accents are part of the same system."
-  condition: "always"
-  expected: "Observable result after completing 'The neutral ramp and semantic accents are part of the same system'"
+    instruction: "Build accent ramp (50-900) with 50 lightest tint for tint backgrounds and 600/700 for interactive contrast on white"
+    condition: "During application of this principle"
+    expected: "Accent ramp has verified >=4.5:1 step for text on white (600 or 700)"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a single accent colour needs no ramp."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a single accent colour needs no ramp'"
+    instruction: "Assign semantic roles from ramp stops (surface-hover <- neutral-100, border-strong <- neutral-300, text <- neutral-800) and ban stops outside ramps in lint"
+    condition: "During application of this principle"
+    expected: "Every UI colour traces back to a documented ramp stop"
 }
-steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Neutral and accent colour ramp roles (10-step system)"
+    body: "Neutral ramp: 0 #FFFFFF (canvas) -> 50 #F9FAFB (subtle fill) -> 100 #F3F4F6 (hover surface) -> 200 #E5E7EB (hairline) -> 300 #D1D5DB (input border >=3:1 check) -> 400 #9CA3AF (disabled icon only) -> 500 #6B7280 (check contrast!) -> 600 #4B5563 (secondary text) -> 700 #374151 (strong border/text) -> 800 #1F2937 (body) -> 900 #111827 (heading).\n\nAccent blue ramp: 50 #EFF6FF (selected row tint) -> 100 #DBEAFE (badge bg) -> 500 #3B82F6 (graphic accent only) -> 600 #2563EB (primary button bg on white text 5.17:1) -> 700 #1D4ED8 (hover).\nnote: Every stop name describes its ramp position; semantic tokens map roles to stops per theme."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A single accent colour needs no ramp. Shipping an unordered pile of swatches as"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to colour rules before proceeding."
 }
 pitfalls: "Eight steps of one hue give every step a neighbour and a direction."
 pitfalls: "One-off colours give neither, so each new shade becomes another decision."
-pitfalls: "Shipping an unordered pile of swatches as a system is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A single accent colour needs no ramp. Shipping an ...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a ramp is a system. A pile is a set."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: shipping an unordered pile of swatches as a system does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Token linter rejects any color value outside the declared ramp stops in component styles"
+    limit: "Passing tokens through opacity modifiers (rgba) bypasses stop-level lint unless alpha tokens also constrained"
 }
 sources: "mdn-oklch"
 sources: "uswds-color"

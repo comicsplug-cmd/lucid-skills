@@ -3,24 +3,16 @@ name: "Duration"
 law: "Duration is a budget the reader pays on every occurrence."
 why: "A 600ms transition felt once is charming. The same transition on a control opened twenty times a day is 600ms of waiting each time."
 how: "Keep durations in a few short steps and pick by how often the motion repeats."
-scope: "Situations in Motion that involve duration."
+scope: "Applies to motion work in UI when setting animation durations across menus, tooltips, modals, and page transitions so frequent micro-interactions do not slow down. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A significant, expressive moment may run longer. Making the reader wait through the same long animation every time is the defect."
-  justification: "In the stated situation the trade-off for 'Duration' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A significant, expressive moment may run longer. Making the reader wait through the same long animation every time is the defect."
+    justification: "This exception is permitted only for the stated motion situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A 600ms transition felt once is charming. The same transition on a control opened twenty times a day is 600ms . Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "carbon-motion"
-  relevance: "Source supports principle 'Duration' (duration) of Motion: Duration is a budget the reader pays on every occurrence."
-}
-evidence {
-  source_id: "mdn-reduced-motion"
-  relevance: "Source supports principle 'Duration' (duration) of Motion: Duration is a budget the reader pays on every occurrence."
-}
-evidence {
-  source_id: "webdev-animations"
-  relevance: "Source supports principle 'Duration' (duration) of Motion: Duration is a budget the reader pays on every occurrence."
+    source_id: "carbon-motion"
+    relevance: "Provides the source basis for motion practice on motion: the cited passage informs how to keep durations in a few short steps and pick by how often the motion repeats."
 }
 related_guides: "motion-compositor"
 related_guides: "motion-easing"

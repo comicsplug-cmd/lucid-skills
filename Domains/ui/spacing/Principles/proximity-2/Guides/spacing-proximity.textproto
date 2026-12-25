@@ -1,42 +1,39 @@
 id: "spacing-proximity"
 principle_id: "proximity-2"
 title: "Make the two gaps different steps with a visible ratio."
-when: "When working on spacing and the rule 'Proximity' applies. Proximity is the cheapest way to say what belongs together."
-when_not: "The scope of 'Proximity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Applying spacing tokens to headlines, body paragraphs, and sections where equal vertical gaps make it unclear which body paragraph belongs to which heading."
+when_not: "When the bounded break condition holds: Deliberate separation may signal a break. Equal spacing that hides grouping is the defect."
+prerequisites: "Current spacing artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Make the two gaps different steps with a visible ratio."
-  condition: "always"
-  expected: "Observable result after completing 'Make the two gaps different steps with a visible ratio'"
+    instruction: "Identify hierarchical levels of grouping (inline label/value, card sub-block, content section, major page region)"
+    condition: "During application of this principle"
+    expected: "Hierarchy levels listed top-down before assigning token steps"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: deliberate separation may signal a break."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: deliberate separation may signal a break'"
+    instruction: "Assign progressively larger spacing steps from a geometric scale to deeper nesting boundaries (label->input 4px, card internal 12-16px, card-to-card 24px, section-to-section 48-64px)"
+    condition: "During application of this principle"
+    expected: "Spacing magnitude encodes nesting level directly"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Verify heading is always closer to the content it introduces than to the preceding section's trailing text"
+    condition: "During application of this principle"
+    expected: "\"keep-with-next\" spacing rule holds (space above H2 > space below H2 by at least 2:1)"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Typographic spacing scale by nesting level (keep-with-next rule)"
+    body: "Vertical spacing pairs from spacing scale tokens:\n- Eyebrow label -> Title: 4px (space-1)\n- Section H2 -> first paragraph: 12px (space-3) vs paragraph after previous section -> next H2: 40px (space-8)  [40 > 12 by 3.3x]\n- Paragraph -> next paragraph: 16px (space-4)\n- Card block -> next card block: 24px (space-6)\n- Major page region -> next major page region: 64px (space-12)\n\nHeading \"keep-with-next\" check -> margin-bottom of H2 (12px) must be strictly smaller than margin-top of H2 (40px, collapsed margins rule considers max not sum — set explicit padding/margin context).\nnote: Never set uniform margin: 20px 0 on all headings and paragraphs."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Deliberate separation may signal a break. Equal spacing that hides grouping is"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to spacing rules before proceeding."
 }
 pitfalls: "The eye groups by distance before it reads a border, so a small gap inside and a large gap between states the grouping for free."
-pitfalls: "Equal spacing that hides grouping is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Deliberate separation may signal a break. Equal sp...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that proximity is the cheapest way to say what belongs together."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Computed margin-bottom of every heading is <= 0.5x margin-top of the same heading (heading closer to following block)"
+    limit: "Margin collapsing between adjacent siblings can merge margins unpredictably — inspect computed layout gap via bounding rects"
 }
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: equal spacing that hides grouping does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "carbon-spacing"
-sources: "nng-flat-design"
-sources: "nng-visual-hierarchy"
-sources: "smashing-flow"
-sources: "uswds-spacing"
-sources: "uxlaw-common-region"
 sources: "uxlaw-proximity"
-sources: "webtypography-rhythm"
-sources: "wikipedia-gestalt"
-sources: "wikipedia-von-restorff"

@@ -1,34 +1,41 @@
 id: "iconography-source-grid"
 principle_id: "source-grid"
 title: "Draw on the source grid and export SVG with currentColor."
-when: "When working on iconography and the rule 'Source Grid' applies. An icon scaled from a raster source loses its geometry."
-when_not: "The scope of 'Source Grid' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Scaling raster PNG icons or drawing SVG icons off-grid and serving them with hard-coded fill colours instead of currentColor."
+when_not: "When the bounded break condition holds: A purely decorative illustration may ignore the grid. Icons stretched from raster or off-grid sources are the defect."
+prerequisites: "Current iconography artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ui"
 steps {
-  instruction: "Draw on the source grid and export SVG with currentColor."
-  condition: "always"
-  expected: "Observable result after completing 'Draw on the source grid and export SVG with currentColor'"
+    instruction: "Draw or redraw icon paths on exact integer/half-pixel source grid (24x24 or 32x32 viewBox) aligned to multiples of 2px keylines"
+    condition: "During application of this principle"
+    expected: "Path coordinates snap cleanly to grid nodes"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a purely decorative illustration may ignore the grid."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a purely decorative illustration may ignore the grid'"
+    instruction: "Export clean vector SVG with fill=\"currentColor\" (or stroke=\"currentColor\") and remove fixed #hex fills, unused editor metadata, and raster base64 embeds"
+    condition: "During application of this principle"
+    expected: "One SVG inherits parent colour across normal, hover, disabled, and dark states"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Never embed upscaled raster bitmaps inside icon SVGs; optimize SVG path data via SVGO config preserving viewBox"
+    condition: "During application of this principle"
+    expected: "Exported icon file stays tiny and sharp at any resolution"
+}
+artifacts {
+    kind: ARTIFACT_KIND_MARKUP
+    label: "Clean grid-aligned SVG icon with currentColor fill and viewBox"
+    language: "markup"
+    body: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"\n     xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <!-- Rounded square keyline on 2px grid, stroke snapped cleanly -->\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"\n        stroke=\"currentColor\" stroke-width=\"2\"/>\n  <!-- Horizontal rule on 2px grid (integer y + half-stroke alignment) -->\n  <path d=\"M7 10H17M7 14H13\" stroke=\"currentColor\" stroke-width=\"2\"\n        stroke-linecap=\"round\"/>\n</svg>\nnote: If path coordinates land on fractional decimals like x=\"3.47829\", scale grid cleanly; never embed a PNG data URI inside <image> tag for UI icons."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A purely decorative illustration may ignore the grid. Icons stretched from"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to iconography rules before proceeding."
 }
 pitfalls: "The stroke blurs and the alignment breaks, so the icon stops matching its neighbours."
-pitfalls: "Icons stretched from raster or off-grid sources are the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A purely decorative illustration may ignore the gr...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that an icon scaled from a raster source loses its geometry."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: icons stretched from raster or off-grid sources does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "SVG audit finds viewBox=\"0 0 24 24\", zero <image> raster tags, and fill/stroke using currentColor instead of hard-coded #hex"
+    limit: "currentColor works only when parent CSS color token meets contrast requirement itself"
 }
 sources: "ibm-icons"
 sources: "morningstar-icons"
