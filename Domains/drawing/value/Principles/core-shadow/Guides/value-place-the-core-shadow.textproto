@@ -1,39 +1,50 @@
 id: "value-place-the-core-shadow"
 principle_id: "core-shadow"
 title: "Put the darkest value at the turn of the form"
-when: "The darkest line sits on the outer outline."
-when_not: "The scope of 'Core Shadow' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Shading shadow side with uniform flat grey wash or making reflected light on shadow side darker than core shadow, so sphere reads like flat disc with grey band."
+when_not: "When the bounded break condition holds: Keep an even dark tone only for a flat silhouette. State the style."
+prerequisites: "Current value artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for drawing"
 steps {
-  instruction: "Find the turn of the form"
-  condition: "always"
-  expected: "Observable result after completing 'Find the turn of the form'"
+    instruction: "Locate form shadow boundary (terminator) and place core shadow band just inside form shadow at turning point where surface normal turns perpendicular to light rays"
+    condition: "During application of this principle"
+    expected: "Darkest form-shadow accent placed along core band"
 }
 steps {
-  instruction: "Put the dark value there"
-  condition: "always"
-  expected: "Observable result after completing 'Put the dark value there'"
+    instruction: "Model core shadow shape by form geometry: narrow crisp band on sharp box-like corner or small cylinder, wider softer gradient band on large sphere"
+    condition: "During application of this principle"
+    expected: "Core shadow width and softness matched to radius of curvature"
 }
 steps {
-  instruction: "Keep reflected light lighter"
-  condition: "always"
-  expected: "Observable result after completing 'Keep reflected light lighter'"
+    instruction: "Keep reflected light inside shadow core (bounce from floor/table/sky) clearly LIGHTER in value than core shadow band (e.g. 5-value scale: light 1, half-tone 2-3, terminator/core 5, reflected light 3.5-4, cast shadow 4.5-5 darkest at contact)"
+    condition: "During application of this principle"
+    expected: "Reflected light value kept 1–2 value steps lighter than core"
+}
+steps {
+    instruction: "Unify cast shadow separate from form core shadow, with cast shadow darkest right where object touches ground (ambient occlusion contact) and softening as it extends away"
+    condition: "During application of this principle"
+    expected: "Cast shadow connected to object at contact point with darkest value at root"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Core Shadow code artifact 1"
-  language: "rust"
-  body: "pub fn darkest_at_turn(turn: f32, outline: f32) -> bool { turn < outline }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "5-value sphere lighting value map (scale 1=white paper, 10=soft 6B black)"
+    body: "Light source: single window left-above, white paper ground plane below (bounce source).\n\nZone                     | Value (1–10 scale) | Width / edge character\n-------------------------+--------------------+-------------------------------\nHighlight (specular)     | 1 (bare paper)      | tiny ellipse upper-left, hard halo edge\nLight (center light)     | 1.5–2               | soft area upper-left quadrant\nHalf-tone                | 3–4.5               | gradual transition band across equator\nTerminator / core shadow | 8–9                 | 8 mm crescent band just inside shadow side — DARKEST on form itself\nReflected light (bounce) | 5.5–6               | lower-right inner edge inside shadow — NOTICE 5.5 < 8.5 (lighter than core!)\nCast shadow near contact | 9–10                | darkest 1 cm right under bottom contact point, softens to 6 at far tip\nTable plane foreground   | 2                   | even paper wash under light\n\nBefore error -> shade lower-right bounce to value 9.5 ('edge darker than middle') -> sphere turns into hollow crescent.\nAfter fix -> core 8.5 sits interior of shadow turn, bounce 5.5 sits between core and outer silhouette -> solid rounded volume."
 }
-pitfalls: "The outline is the darkest mark"
-pitfalls: "The form has no turn in light"
+fallbacks {
+    condition: "When the bounded break condition holds: Keep an even dark tone only for a flat silhouette. State the style."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to value rules before proceeding."
+}
+pitfalls: "The darkest value sits at the form's turn, not at the outline."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Keep an even dark tone only for a flat silhouette....)."
 verify {
-  method: "observation"
-  pass_condition: "The darkest value sits at the turn"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (5-value sphere lighting value map (scale 1=white paper, 10=s)"
+    pass_condition: "Produced output satisfies the rule: Put the darkest value at the turn into shadow"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Reflected light stays lighter"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Darkest form-shadow accent placed along core band (and subsequent step outcome 'Core shadow width and softness matched to radius of curvature') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-drawing"
+sources: "ref-wikipedia-chiaroscuro-3-2"
+sources: "ref-wikipedia-shading"

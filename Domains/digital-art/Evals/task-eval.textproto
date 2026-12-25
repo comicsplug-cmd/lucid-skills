@@ -1,0 +1,45 @@
+domain: "digital-art"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "4a740f6d8e2ced8a56b5c584c2a38b0e3878e2c5"
+scores {
+    task_id: "digital-seed-repro-mess"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (seeded local RNG + deterministic per-index seed: absent [seed.{0,40}(local|hash|seed|random)|Math\\.ran]); C2=FAIL (manifest records params and version: absent [(seed|version).{0,80}(param|JSON|manifest)|(m]); C3=FAIL (named parameters with clamp min epsilon: absent [(clamp|min).{0,30}(range|min|max)|divisor.{0,])"
+}
+scores {
+    task_id: "digital-seed-repro-mess"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (seeded local RNG + deterministic per-index seed: matched [seed.{0,40}(local|hash|seed|random)|Math\\.ran]); C2=PASS (manifest records params and version: matched [(seed|version).{0,80}(param|JSON|manifest)|(m]); C3=PASS (named parameters with clamp min epsilon: matched [(clamp|min).{0,30}(range|min|max)|divisor.{0,])"
+}
+scores {
+    task_id: "digital-pixel-soup"
+    used_guides: false
+    criteria_passed: 2
+    criteria_total: 3
+    notes: "C1=FAIL (anti-alias off and integer native grid: absent [anti-alias.{0,20}off|nearest neighbour|intege]); C2=PASS (rotation handled by re-pixelling not smooth rotate: matched [27°|27 deg|rotat.{0,30}(re-pixel|hand-pixel|j]); C3=PASS (filled shape / expanded stroke for icon: matched [(fill|compound|outline).{0,40}(stroke|shape|p])"
+}
+scores {
+    task_id: "digital-pixel-soup"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (anti-alias off and integer native grid: matched [anti-alias.{0,20}off|nearest neighbour|intege]); C2=PASS (rotation handled by re-pixelling not smooth rotate: matched [27°|27 deg|rotat.{0,30}(re-pixel|hand-pixel|j]); C3=PASS (filled shape / expanded stroke for icon: matched [(fill|compound|outline).{0,40}(stroke|shape|p])"
+}
+scores {
+    task_id: "digital-vector-node-spaghetti"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (node reduction at extrema with C1 handles: absent [(extrem|fewest|delete|simplif).{0,40}(node|an]); C2=FAIL (corner handles vs sharp tips: absent [(corner|broken handle|miter).{0,40}(sharp|tip]); C3=FAIL (vector deliverable for large print + compound fills: absent [(SVG|PDF|EPS|vector master).{0,40}(print|scal])"
+}
+scores {
+    task_id: "digital-vector-node-spaghetti"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (node reduction at extrema with C1 handles: matched [(extrem|fewest|delete|simplif).{0,40}(node|an]); C2=PASS (corner handles vs sharp tips: matched [(corner|broken handle|miter).{0,40}(sharp|tip]); C3=PASS (vector deliverable for large print + compound fills: matched [(SVG|PDF|EPS|vector master).{0,40}(print|scal])"
+}

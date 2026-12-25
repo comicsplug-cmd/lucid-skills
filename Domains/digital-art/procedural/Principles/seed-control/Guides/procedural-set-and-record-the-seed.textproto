@@ -1,39 +1,51 @@
 id: "procedural-set-and-record-the-seed"
 principle_id: "seed-control"
 title: "Set and record the random seed"
-when: "The good variant cannot be made again."
-when_not: "The scope of 'Seed Control' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Generating procedural environment artwork or character variations with unseeded global random() calls — client loves variation #47 and asks for 'that exact one with slightly bigger eyes' but generator can never reproduce #47."
+when_not: "When the bounded break condition holds: Use a new seed for each variant only when you record each seed. State the list."
+prerequisites: "Current procedural artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for digital-art"
 steps {
-  instruction: "Set the seed"
-  condition: "always"
-  expected: "Observable result after completing 'Set the seed'"
+    instruction: "Use explicit seedable local PRNG instance (e.g. Python random.Random(seed) or numpy default_rng(seed) or mulberry32(seed) in JS — never global shared Math.random which other code calls advance state)"
+    condition: "During application of this principle"
+    expected: "Dedicated seeded RNG object isolated per generation job"
 }
 steps {
-  instruction: "Record it with the output"
-  condition: "always"
-  expected: "Observable result after completing 'Record it with the output'"
+    instruction: "Derive every random decision inside generation from that single RNG stream in deterministic call order (sort sets/dicts deterministically before iterating, avoid time-of-day or thread-race randomness)"
+    condition: "During application of this principle"
+    expected: "Same seed produces bit-identical outputs across runs"
 }
 steps {
-  instruction: "Re-run with the same seed"
-  condition: "always"
-  expected: "Observable result after completing 'Re-run with the same seed'"
+    instruction: "Record seed, PRNG algorithm name, code/asset generator version, and full resolved parameter dictionary in sidecar manifest and asset metadata"
+    condition: "During application of this principle"
+    expected: "Manifest saved alongside output PNG/EXR file"
+}
+steps {
+    instruction: "Verify reproducibility by running same config twice into two output buffers and asserting byte-for-byte or pixel-for-pixel equality (hash match)"
+    condition: "During application of this principle"
+    expected: "Reproducibility check hash match PASS"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Seed Control code artifact 1"
-  language: "rust"
-  body: "pub fn reproducible(seed_a: u64, seed_b: u64) -> bool { seed_a == seed_b }"
+    kind: ARTIFACT_KIND_CODE
+    label: "Seeded procedural starfield with hash-verified reproducibility (Python)"
+    language: "python"
+    body: "import random, hashlib\n\ndef gen_stars(seed, count, width=256, height=256, jitter=1.0):\n    rng = random.Random(seed)  # local seeded PRNG instance\n    pts = []\n    for i in range(count):\n        x = rng.randrange(0, width)\n        y = rng.randrange(0, height)\n        jx = (rng.random() - 0.5) * 2 * jitter\n        jy = (rng.random() - 0.5) * 2 * jitter\n        r = round(rng.choice([0.5, 0.8, 1.2, 2.0]), 2)\n        pts.append((round(x + jx, 3), round(y + jy, 3), r))\n    return pts\n\nmanifest = {'seed': 47, 'prng': 'python-random-MT19937', 'count': 60, 'jitter': 1.0}\na = gen_stars(manifest['seed'], manifest['count'])\nb = gen_stars(manifest['seed'], manifest['count'])\nassert a == b, 'seed not reproducible!'\nprint('Seed 47 hash:', hashlib.sha256(repr(a).encode()).hexdigest()[:16], 'stars[0:3]=', a[:3])"
 }
-pitfalls: "The output changes each run"
-pitfalls: "No one knows which seed made the art"
+fallbacks {
+    condition: "When the bounded break condition holds: Use a new seed for each variant only when you record each seed. State the list."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to procedural rules before proceeding."
+}
+pitfalls: "A random run that no one can repeat cannot be fixed or shipped."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a new seed for each variant only when you reco...)."
 verify {
-  method: "observation"
-  pass_condition: "Each output has a seed"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Seeded procedural starfield with hash-verified reproducibili)"
+    pass_condition: "Produced output satisfies the rule: Set the random seed for each procedural output"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The same seed gives the same output"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Dedicated seeded RNG object isolated per generation job (and subsequent step outcome 'Same seed produces bit-identical outputs across runs') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-digital-art"
+sources: "ref-wikipedia-random-number-generation"
+sources: "ref-wikipedia-pseudorandom-number-generato"

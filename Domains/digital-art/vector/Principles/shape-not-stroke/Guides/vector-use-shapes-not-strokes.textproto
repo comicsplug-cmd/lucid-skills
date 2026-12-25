@@ -1,39 +1,51 @@
 id: "vector-use-shapes-not-strokes"
 principle_id: "shape-not-stroke"
 title: "Use a filled shape for a closed form"
-when: "The outline gets thick when the icon scales."
-when_not: "The scope of 'Shape Not Stroke' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Building logo or icon body from 2px open strokes on paths in Figma/Illustrator and exporting for scaling from 16px favicon to 10m billboard — stroke caps misalign at joins, variable width outlines impossible, stroke scaling behaviour inconsistent."
+when_not: "When the bounded break condition holds: Use a stroke only for an open line. State the open path."
+prerequisites: "Current vector artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for digital-art"
 steps {
-  instruction: "Draw the shape as a fill"
-  condition: "always"
-  expected: "Observable result after completing 'Draw the shape as a fill'"
+    instruction: "Convert every closed form (icon body, badge, leaf silhouette, letterform bowl) to closed FILLED shape path with winding rule fill (nonzero or evenodd for holes/counters) rather than thick stroked line representing its outline"
+    condition: "During application of this principle"
+    expected: "Closed forms authored as fill paths"
 }
 steps {
-  instruction: "Add the outline as a shape"
-  condition: "always"
-  expected: "Observable result after completing 'Add the outline as a shape'"
+    instruction: "Represent outline/border explicitly as separate compound shape (outer shape MINUS inner shape via Pathfinder/Boolean subtract -> exact concentric border ring) instead of stroke attribute when border must scale geometrically or expand cleanly"
+    condition: "During application of this principle"
+    expected: "Border ring is boolean outer-minus-inner closed compound path"
 }
 steps {
-  instruction: "Check the scale"
-  condition: "always"
-  expected: "Observable result after completing 'Check the scale'"
+    instruction: "Control cap and join geometry explicitly by converting terminal ends into vector geometry (round cap tip drawn as semicircle arc integrated in path; miter joins guarded against sharp-point spikes by bevel join or miter-limit)"
+    condition: "During application of this principle"
+    expected: "Zero spiky miter overshoot on acute angles; clean rounded terminals"
+}
+steps {
+    instruction: "Test shape at 16px, 64px, and 1024px render sizes (and scale icon 2000% then rasterize) confirming hairline gaps and overlaps disappear because adjacent shapes overlap by small 0.5px underlap to avoid anti-alias seams"
+    condition: "During application of this principle"
+    expected: "Raster render at multiple sizes free of seam cracks and cap mismatches"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Shape Not Stroke code artifact 1"
-  language: "rust"
-  body: "pub fn closed_fill(path_closed: bool) -> bool { path_closed }"
+    kind: ARTIFACT_KIND_MARKUP
+    label: "Compound fill ring vs stroke ring SVG specimen"
+    language: "xml"
+    body: "<!-- BEFORE: stroked open-ish path depends on stroke-width; resizing non-uniformly distorts border thickness -->\n<circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"#ffffff\" stroke=\"#d04020\" stroke-width=\"10\" />\n\n<!-- AFTER: explicit closed filled compound ring (evenodd cutout), scales cleanly at any size and exports to cutters/CNC -->\n<path fill=\"#d04020\" fill-rule=\"evenodd\"\n      d=\"M50,10 a40,40 0 1,0 0.001,0 Z M50,20 a30,30 0 1,1 -0.001,0 Z\" />\n<!-- Outer circle r=40 + inner circle r=30 subtracted via fill-rule -> exact 10-unit border ring as pure geometry. -->\n\n<!-- Variable-width ribbon tip (impossible with uniform stroke, trivial as closed fill): -->\n<path d=\"M80,20 C95,30 110,32 125,24 C110,42 95,45 80,36 Z\" fill=\"#243447\" />\n<!-- Note: closed fill path can taper from 16px width down to 0px sharp tail without constant stroke-width limitation. -->"
 }
-pitfalls: "The icon outline grows at small size"
-pitfalls: "The stroke width changes with scale"
+fallbacks {
+    condition: "When the bounded break condition holds: Use a stroke only for an open line. State the open path."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to vector rules before proceeding."
+}
+pitfalls: "A stroke that scales changes the width and breaks the shape."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a stroke only for an open line. State the open...)."
 verify {
-  method: "observation"
-  pass_condition: "Each closed form is a fill"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Compound fill ring vs stroke ring SVG specimen)"
+    pass_condition: "Produced output satisfies the rule: Use a filled shape, not a thin stroke, for a closed form"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The outline scales with the shape"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Closed forms authored as fill paths (and subsequent step outcome 'Border ring is boolean outer-minus-inner closed compound path') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-digital-art"
+sources: "ref-wikipedia-vector-graphics"
+sources: "ref-wikipedia-scalable-vector-graphics"

@@ -1,39 +1,50 @@
 id: "structure-place-landmarks-before-muscle"
 principle_id: "landmark-first"
 title: "Place the bony landmarks before the muscle"
-when: "The shoulder and elbow sit at guessed positions."
-when_not: "The scope of 'Landmark First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Puffing out bodybuilder biceps, abs, and calves from memory without joint positions, producing swollen blobs whose elbows point sideways and whose muscles cross empty air."
+when_not: "When the bounded break condition holds: Draw muscle first only for an écorché study. State the study goal."
+prerequisites: "Current structure artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for figure-anatomy"
 steps {
-  instruction: "Mark the joints and bony points"
-  condition: "always"
-  expected: "Observable result after completing 'Mark the joints and bony points'"
+    instruction: "Plot skeletal joint positions first as connected three-dimensional points in perspective (shoulder sockets, elbow centres, wrist centres, hip sockets, knee centres, ankle malleoli) using simple stick-and-bone diagram"
+    condition: "During application of this principle"
+    expected: "Joint centre positions fixed and linked with accurate bone segment lengths"
 }
 steps {
-  instruction: "Connect them with the skeleton"
-  condition: "always"
-  expected: "Observable result after completing 'Connect them with the skeleton'"
+    instruction: "Mark bony surface landmarks that muscles attach between or wrap around (clavicle shaft from sternum to acromion, scapula medial border, greater trochanter, patella box, tibial shin ridge, medial/lateral malleoli ankle bumps — inner malleolus higher than outer malleolus!)"
+    condition: "During application of this principle"
+    expected: "Bony landmarks placed relative to joints"
 }
 steps {
-  instruction: "Add muscle after"
-  condition: "always"
-  expected: "Observable result after completing 'Add muscle after'"
+    instruction: "Connect joint axes with underlying muscle masses oriented along their true origin-to-insertion line of pull (e.g. biceps from coracoid/humerus to radial tuberosity below elbow — crosses front of elbow, never from mid-humerus to wrist; deltoid from clavicle/scapular spine cap down to lateral humerus mid-shaft)"
+    condition: "During application of this principle"
+    expected: "Each muscle mass bridges correct bony attachment points"
+}
+steps {
+    instruction: "Draw cross-section contour wrap lines (cross-contours) around limb cylinder to verify limb volume turns in correct perspective before surface detail"
+    condition: "During application of this principle"
+    expected: "Cross-contour ellipses align perpendicular to limb axis"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Landmark First code artifact 1"
-  language: "rust"
-  body: "pub fn joint_ok(x: f32, y: f32) -> bool { x >= 0.0 && y >= 0.0 }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Bony landmark coordinates and muscle attachment map (anterior view, units H)"
+    body: "Skeleton axes and landmarks (standing neutral, slight weight shift right):\n  Sternum top notch: x=0.00, y=1.35 H -> clavicles angle gently upward from sternum to acromions (x=±1.05 H, y=1.50 H) -> clavicles form shallow S curve, NOT straight horizontal bar.\n  Ribcage bottom costal arch: centre (0, 2.55 H), lowest rib tips at (±0.65 H, 2.6 H).\n  Pelvis ASIS (front hip bony points): left (+0.48 H, 3.55 H), right (-0.42 H, 3.62 H) -> note ASIS line tilts 2° because right leg bears weight (left hip lower due to slight contrapposto!).\n  Patella centres: knees at (±0.46 H, 5.45 H).\n  Ankle malleoli: inner bump HIGHER (y=7.15 H) than outer ankle bump (y=7.25 H) — inner ankle higher than outer is universal human landmark!\n\nMuscles bridged on bony points:\n  - Pectoralis major: from clavicle inner half + sternum ribs -> converges to humerus groove (lateral upper arm), forming armpit anterior wall.\n  - Deltoid: originates clavicle lateral third + acromion -> inserts deltoid tuberosity on outer humerus (~halfway down upper arm), cap wraps shoulder ball.\n  - Sartorius: longest strap from ASIS (front outer hip point) diagonally across thigh down to medial knee -> draws diagonal line across inner quadriceps.\n\nBefore -> drawing six-pack as square chocolate bar boxes floating above pelvis with navel in random spot -> muscle blobs without bone skeleton.\nAfter -> every muscle mass originates and inserts on plotted bone landmarks."
 }
-pitfalls: "The elbow bends at the wrong point"
-pitfalls: "The shoulder has no joint"
+fallbacks {
+    condition: "When the bounded break condition holds: Draw muscle first only for an écorché study. State the study goal."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to structure rules before proceeding."
+}
+pitfalls: "Muscle drawn before the landmark hides the joint and the structure."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Draw muscle first only for an écorché study. State...)."
 verify {
-  method: "observation"
-  pass_condition: "Each joint has a landmark"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Bony landmark coordinates and muscle attachment map (anterio)"
+    pass_condition: "Produced output satisfies the rule: Place the bony landmarks before the muscle"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The skeleton sits under the muscle"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Joint centre positions fixed and linked with accurate bone segment lengths (and subsequent step outcome 'Bony landmarks placed relative to joints') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-figure-anatomy"
+sources: "ref-wikipedia-human-skeleton"
+sources: "ref-wikipedia-human-skeleton-2-2"

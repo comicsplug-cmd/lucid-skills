@@ -1,39 +1,50 @@
 id: "concept-show-the-metaphor"
 principle_id: "visual-metaphor"
 title: "Show the idea with a visual metaphor"
-when: "The image writes the idea as a caption and adds no scene."
-when_not: "The scope of 'Visual Metaphor' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Drawing a giant capital letter 'L' or text bubble saying 'LONELY' next to a person sitting alone to illustrate loneliness, explaining the idea in labels instead of making the viewer feel or see it visually."
+when_not: "When the bounded break condition holds: Use a label only when the concept has no visible form. State the limit."
+prerequisites: "Current concept artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for illustration"
 steps {
-  instruction: "Find an object for the idea"
-  condition: "always"
-  expected: "Observable result after completing 'Find an object for the idea'"
+    instruction: "Decompose abstract concept into concrete sensory mechanisms: what physical action, juxtaposition, scale distortion, material substitution, or object transformation embodies that feeling or mechanism?"
+    condition: "During application of this principle"
+    expected: "Abstract noun converted into visible physical verb or object relation"
 }
 steps {
-  instruction: "Draw the scene"
-  condition: "always"
-  expected: "Observable result after completing 'Draw the scene'"
+    instruction: "Generate visual metaphors from 3 mechanic families: substitution (object A replaces object B to reveal similarity), scale/context distortion (object placed at wrong scale or impossible setting), juxtaposition (two clashing objects placed in one scene revealing tension)"
+    condition: "During application of this principle"
+    expected: "At least 3 candidate metaphors across >=2 mechanic families"
 }
 steps {
-  instruction: "Remove the label"
-  condition: "always"
-  expected: "Observable result after completing 'Remove the label'"
+    instruction: "Draw scene so relationship between objects IS the statement without requiring caption text to decode meaning (avoid clichés like lightbulb for idea, puzzle pieces for teamwork unless twisted with fresh specific angle)"
+    condition: "During application of this principle"
+    expected: "Metaphor avoids stale stock cliché without specific twist"
+}
+steps {
+    instruction: "Remove any text labels inside artwork and run stranger test: viewer without article text states what scene suggests in own words"
+    condition: "During application of this principle"
+    expected: "Metaphor decodes without printed labels"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Visual Metaphor code artifact 1"
-  language: "rust"
-  body: "pub fn has_metaphor(object: &str) -> bool { !object.is_empty() }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Cliché label vs fresh visual metaphor board"
+    body: "Concept: 'Data privacy erosion' (tech feature illustration).\n\nWeak approaches (label or cliché):\n  - Labelled lock icon with text 'PRIVACY' stamped on it (poster label, not illustration).\n  - Generic padlock cracked in half surrounded by binary code 0101 (stock-photo cliché, zero viewpoint).\n\nMetaphor explorations across 3 mechanic families:\n  1. Substitution: Front door of a cosy home made out of paper-blind window blinds — outside passersby on street holding up phones effortlessly see through wall into private living room (metaphor: home walls are transparent paper).\n  2. Scale/context distortion: A person whispering a secret into a smartphone whose microphone horn grows 20 feet tall like a megaphone aimed out a bedroom window into city square (metaphor: private whisper broadcast to crowd).\n  3. Juxtaposition: Family photo album lying open on coffee table — every face in printed photographs is covered by identical tiny barcode stickers (metaphor: private identities reduced to machine-readable inventory).\n\nClarity test (no caption given to 8 viewers):\n  Family photo + barcode: 8/8 describe 'personal/private things being turned into data scanned by someone else'. Strongest compact concept.\n\nCut from final image -> no binary background texture wallpaper, no padlock icons, no 'DATA' text anywhere. Let barcodes on faces carry the single idea."
 }
-pitfalls: "The image is a text label with no scene"
-pitfalls: "The metaphor needs a caption to read"
+fallbacks {
+    condition: "When the bounded break condition holds: Use a label only when the concept has no visible form. State the limit."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to concept rules before proceeding."
+}
+pitfalls: "A label tells the idea and stops the image from working."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a label only when the concept has no visible f...)."
 verify {
-  method: "observation"
-  pass_condition: "The object carries the idea"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Cliché label vs fresh visual metaphor board)"
+    pass_condition: "Produced output satisfies the rule: Show the idea as an object or a scene, not as a label"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "No label explains the image"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Abstract noun converted into visible physical verb or object relation (and subsequent step outcome 'At least 3 candidate metaphors across >=2 mechanic families') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-illustration"
+sources: "ref-wikipedia-metaphor"
+sources: "ref-wikipedia-metaphor-2-2"

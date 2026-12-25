@@ -1,39 +1,50 @@
 id: "line-break-the-lost-edge"
 principle_id: "lost-edge"
 title: "Break the line at a turning form"
-when: "A hard outline circles the whole form."
-when_not: "The scope of 'Lost Edge' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Tracing hard dark outline all the way around the shadow side of a cheek, apple, or cylinder so the form stops at a cut-paper silhouette instead of turning into space."
+when_not: "When the bounded break condition holds: Keep a hard edge on a graphic outline drawing. State the style."
+prerequisites: "Current line artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for drawing"
 steps {
-  instruction: "Find the edge in shadow"
-  condition: "always"
-  expected: "Observable result after completing 'Find the edge in shadow'"
+    instruction: "Trace light path across object surface to locate terminator (line where light stops reaching form directly, transitioning form light to form shadow)"
+    condition: "During application of this principle"
+    expected: "Terminator path marked lightly as turning zone, not drawn as hard line"
 }
 steps {
-  instruction: "Break the line there"
-  condition: "always"
-  expected: "Observable result after completing 'Break the line there'"
+    instruction: "Identify shadow-edge zone adjacent to darker background vs lighter background (where form shadow value merges with background value)"
+    condition: "During application of this principle"
+    expected: "Shadow-on-similar-value-edge candidates selected for loss"
 }
 steps {
-  instruction: "Let the value show the form"
-  condition: "always"
-  expected: "Observable result after completing 'Let the value show the form'"
+    instruction: "Soften, smudge, lift, or omit contour line along shadow turn so transition happens by value gradient alone over 3–8 mm band"
+    condition: "During application of this principle"
+    expected: "Shadow-side edge transitions via value merge without dark wire"
+}
+steps {
+    instruction: "Contrast with hard kept edges (occluding overlaps, lit cast-shadow edges, sharp plane changes facing light) and sharpen those selectively"
+    condition: "During application of this principle"
+    expected: "2–4 focal hard edges retained, remaining edges graduated soft-to-lost"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Lost Edge code artifact 1"
-  language: "rust"
-  body: "pub fn keep_edge(light: f32, threshold: f32) -> bool { light >= threshold }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Edge classification pass on portrait head study"
+    body: "Subject: head lit from left at 90° (Rembrandt-like side light), background value mid-dark grey (~40% black).\n\nEdge map before vs after:\n  Feature                       | Before (contour tracing) | After (edge hierarchy)\n  ------------------------------+-------------------------+---------------------------------\n  Left lit forehead against sky | 0.8 mm black contour    | Lost/broken soft edge — forehead half-tone merges into light wall\n  Left cheek turn into shadow   | Continuous hard circle  | Lost over 15 mm soft gradient (core shadow edge fades into dark cheek)\n  Cast shadow under nose -> cheek | Sharp dark outline    | KEPT sharp & crisp — real cast-shadow edge, high value contrast\n  Right jaw overlap against dark background | Hard dark line | Half-lost (shadow value close to bg value, only slight value separation)\n  Chin overlap under lower lip  | Thin faint line         | Short crisp dark accent (form change plane + reflected light above)\n  Hair outer silhouette lit     | Fuzzy outline wire      | Lost by value merge where highlight meets bright background\n\nResult -> eye rests on crisp nose cast shadow and chin overlap; face turns three-dimensionally into atmosphere.\nnote: Lost edge happens when two adjacent values meet at near-equal value OR soft focus — never by erasing a hole to white."
 }
-pitfalls: "The outline is hard on every edge"
-pitfalls: "The form looks cut out"
+fallbacks {
+    condition: "When the bounded break condition holds: Keep a hard edge on a graphic outline drawing. State the style."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to line rules before proceeding."
+}
+pitfalls: "A hard outline around the whole form removes volume and light."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Keep a hard edge on a graphic outline drawing. Sta...)."
 verify {
-  method: "observation"
-  pass_condition: "Shadow edges are broken"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Edge classification pass on portrait head study)"
+    pass_condition: "Produced output satisfies the rule: Break a line where the form turns away from the light"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Light edges stay clear"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Terminator path marked lightly as turning zone, not drawn as hard line (and subsequent step outcome 'Shadow-on-similar-value-edge candidates selected for loss') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-drawing"
+sources: "ref-wikipedia-chiaroscuro"
+sources: "ref-wikipedia-chiaroscuro-2-2"

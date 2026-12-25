@@ -1,0 +1,45 @@
+domain: "painting"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "4a740f6d8e2ced8a56b5c584c2a38b0e3878e2c5"
+scores {
+    task_id: "paint-muddy-portrait-shadows"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=FAIL (limited palette ratios specified: absent [(5|six|4–6|limited) pigment|Yellow Ochre.*Ult]); C2=PASS (cool-warm value + temperature split: matched [(cool|warm).{0,40}(shadow|light).{0,40}(value]); C3=FAIL (fat over lean sequence reversed: absent [(fat over lean|lean.*under|oil.*top|lean firs])"
+}
+scores {
+    task_id: "paint-muddy-portrait-shadows"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (limited palette ratios specified: matched [(5|six|4–6|limited) pigment|Yellow Ochre.*Ult]); C2=PASS (cool-warm value + temperature split: matched [(cool|warm).{0,40}(shadow|light).{0,40}(value]); C3=PASS (fat over lean sequence reversed: matched [(fat over lean|lean.*under|oil.*top|lean firs])"
+}
+scores {
+    task_id: "paint-block-in-glaze-timing"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=PASS (gesso priming on raw canvas required: matched [gesso|size.{0,30}prime|prim]); C2=FAIL (tack-free and fat-over-lean glaze check: absent [tack[- ]?(free|y)|margin test|48–?72h|fat]); C3=FAIL (whole-canvas block before eye detail: absent [(whole canvas|block[- ]in|big (colour|value) ])"
+}
+scores {
+    task_id: "paint-block-in-glaze-timing"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (gesso priming on raw canvas required: matched [gesso|size.{0,30}prime|prim]); C2=PASS (tack-free and fat-over-lean glaze check: matched [tack[- ]?(free|y)|margin test|48–?72h|fat]); C3=PASS (whole-canvas block before eye detail: matched [(whole canvas|block[- ]in|big (colour|value) ])"
+}
+scores {
+    task_id: "paint-scumble-vs-glaze-tooth"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (scumble tooth and lean medium contrast: absent [scumble.{0,50}(tooth|peak|lean)|tooth.{0,30}p]); C2=FAIL (glaze smooth fat distinction: absent [glaze.{0,50}(smooth|thin|fat|transparent)]); C3=FAIL (foliage palette mixing ratios: absent [(Yellow Ochre|YO).{0,30}(Ultramarine|UB)|limi])"
+}
+scores {
+    task_id: "paint-scumble-vs-glaze-tooth"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (scumble tooth and lean medium contrast: matched [scumble.{0,50}(tooth|peak|lean)|tooth.{0,30}p]); C2=PASS (glaze smooth fat distinction: matched [glaze.{0,50}(smooth|thin|fat|transparent)]); C3=PASS (foliage palette mixing ratios: matched [(Yellow Ochre|YO).{0,30}(Ultramarine|UB)|limi])"
+}

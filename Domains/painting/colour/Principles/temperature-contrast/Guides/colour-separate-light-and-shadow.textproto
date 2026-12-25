@@ -1,39 +1,50 @@
 id: "colour-separate-light-and-shadow"
 principle_id: "temperature-contrast"
 title: "Separate light and shadow by temperature"
-when: "Light and shadow share one temperature and blend together."
-when_not: "The scope of 'Temperature Contrast' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Darkening sunlit orange or skin tone shadows by mixing tube black straight in, making shadows muddy, dull, lifeless, and the same temperature as light so form stops turning in space."
+when_not: "When the bounded break condition holds: Keep one temperature for a monochrome study. State the study goal."
+prerequisites: "Current colour artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for painting"
 steps {
-  instruction: "Name the light temperature"
-  condition: "always"
-  expected: "Observable result after completing 'Name the light temperature'"
+    instruction: "Name dominant light source temperature before painting (warm sunlight ~3200–4500K orange-gold, overcast sky cool diffuse 6500K blue-grey, warm studio tungsten vs cool north window)"
+    condition: "During application of this principle"
+    expected: "Light source temperature label and shadow fill source written on colour script"
 }
 steps {
-  instruction: "Name the shadow temperature"
-  condition: "always"
-  expected: "Observable result after completing 'Name the shadow temperature'"
+    instruction: "Set opposite temperature on shadow fill: if light is warm sunlit orange-gold, shadow fill comes from cool blue sky/violet-grey ambient bounce (add Ultramarine/Cobalt + cool neutral to halftone/shadow, not black alone)"
+    condition: "During application of this principle"
+    expected: "Light mixes warm bias, shadow mixes cool bias"
 }
 steps {
-  instruction: "Keep the two opposite"
-  condition: "always"
-  expected: "Observable result after completing 'Keep the two opposite'"
+    instruction: "Keep value structure primary — temperature contrast supports value contrast, never replaces value separation (a warm dark and warm mid must still differ in value to model form)"
+    condition: "During application of this principle"
+    expected: "Value contrast and temperature contrast checked independently by squint and greyscale test"
+}
+steps {
+    instruction: "Repeat warm-cool vibration in reflected light and transitions (e.g. skin shadow edge shifts slightly warm red-orange where light penetrates/thins skin before cool shadow plane)"
+    condition: "During application of this principle"
+    expected: "Transitions modulate temperature subtly rather than two flat cut blocks"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Temperature Contrast code artifact 1"
-  language: "rust"
-  body: "pub fn warm(c: f32) -> bool { c > 0.0 }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Shadow colour mixing without tube black (sunlit face study)"
+    body: "Lighting: warm late-afternoon sunlight (~3800K golden warm) from upper-left + open blue sky cool fill from front-right.\n\nBefore (adding black to local colour):\n  - Sunlit cheek mix = Cadmium Red + Yellow Ochre + White (value 3, warm).\n  - Shadow cheek mix = same mix + tube Ivory Black (value 6, brownish-dead warm-dark) -> cheek reads dirty brown flat, no sense of blue sky light entering shadow.\n\nAfter (temperature-opposed mixing on shared pigments):\n  - Sunlit warm cheek: 6 TW + 2.5 YO + 1 CRL (warm peach-coral, value 3).\n  - Halftone turning band: 3 TW + 2 YO + 0.6 CRL + 0.25 UB (neutral-warm middle, value 4.5).\n  - Cool shadow plane (lit by blue sky fill, not sun): 2.5 TW + 1 UB + 0.5 YO + 0.3 CRL + trace BU -> soft cool violet-rose grey (value 6), noticeably COOLER hue than sunlit light while value drops from 3 to 6!\n  - Reflected warm bounce inside shadow from warm wooden floor: touch more YO into shadow mix (value 5.5 — slightly warmer and lighter than core shadow 6.5, still cooler than sunlit cheek 3).\n\nTest -> photograph or mix tiny sample swatches, squint, or convert phone photo to grayscale: value contrast clear (3 vs 6) AND colour wheel shows warm-orange light vs cool-blue/violet shadow (temperature angle separation ~90–150°).\nnote: Cool shadow is not 'add blue everywhere' — it is relative temperature shift against warm light on shared muted mixes."
 }
-pitfalls: "Warm light sits on warm shadow"
-pitfalls: "The form loses its light"
+fallbacks {
+    condition: "When the bounded break condition holds: Keep one temperature for a monochrome study. State the study goal."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to colour rules before proceeding."
+}
+pitfalls: "Warm and cool contrast separates light from shadow without a value change."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Keep one temperature for a monochrome study. State...)."
 verify {
-  method: "observation"
-  pass_condition: "Light and shadow differ in temperature"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Shadow colour mixing without tube black (sunlit face study))"
+    pass_condition: "Produced output satisfies the rule: Set warm against cool to separate light and shadow"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The form reads from a distance"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Light source temperature label and shadow fill source written on colour script (and subsequent step outcome 'Light mixes warm bias, shadow mixes cool bias') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-painting"
+sources: "ref-wikipedia-color-theory-2-2"
+sources: "ref-wikipedia-color-temperature"

@@ -1,0 +1,45 @@
+domain: "photography"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "4a740f6d8e2ced8a56b5c584c2a38b0e3878e2c5"
+scores {
+    task_id: "photo-backlit-wedding"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (subject metering and ambient window plan: absent [(spot meter|manual exposure|shutter speed|amb]); C2=FAIL (flash moved off-axis with ratio: absent [(off-camera|off-axis|45°|bounce).{0,40}(flash]); C3=FAIL (RGB clipping and lace non-recovery stated: absent [(RGB|Red channel).{0,30}(255|clipping)|blinki])"
+}
+scores {
+    task_id: "photo-backlit-wedding"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (subject metering and ambient window plan: matched [(spot meter|manual exposure|shutter speed|amb]); C2=PASS (flash moved off-axis with ratio: matched [(off-camera|off-axis|45°|bounce).{0,40}(flash]); C3=PASS (RGB clipping and lace non-recovery stated: matched [(RGB|Red channel).{0,30}(255|clipping)|blinki])"
+}
+scores {
+    task_id: "photo-flat-portrait-pole-head"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=FAIL (45° directional light replaces front lamp: absent [45°|side.{0,20}light|Rembrandt|loop lighting]); C2=FAIL (camera parallax move removes pole tangent: absent [(camera|parallax).{0,40}(move|step|shift|posi]); C3=PASS (four-edge scan explicit: matched [(four edges|top.*bottom.*left.*right|T.*B.*L.])"
+}
+scores {
+    task_id: "photo-flat-portrait-pole-head"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (45° directional light replaces front lamp: matched [45°|side.{0,20}light|Rembrandt|loop lighting]); C2=PASS (camera parallax move removes pole tangent: matched [(camera|parallax).{0,40}(move|step|shift|posi]); C3=PASS (four-edge scan explicit: matched [(four edges|top.*bottom.*left.*right|T.*B.*L.])"
+}
+scores {
+    task_id: "photo-bird-crop-and-dof"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=FAIL (optical magnification with telephoto/approach: absent [(telephoto|400|600|approach).{0,40}(fill|65%|]); C2=PASS (dark background separation + edge scan: matched [(dark water|background).{0,40}(separat|contra]); C3=FAIL (white plumage highlight protection under noon sun: absent [(-0\\.[3-9]|expose.*protect|RGB histogram|blin])"
+}
+scores {
+    task_id: "photo-bird-crop-and-dof"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (optical magnification with telephoto/approach: matched [(telephoto|400|600|approach).{0,40}(fill|65%|]); C2=PASS (dark background separation + edge scan: matched [(dark water|background).{0,40}(separat|contra]); C3=PASS (white plumage highlight protection under noon sun: matched [(-0\\.[3-9]|expose.*protect|RGB histogram|blin])"
+}

@@ -1,39 +1,50 @@
 id: "drapery-construct-the-hidden-body"
 principle_id: "occlusion-check"
 title: "Show the hidden body with a light construction"
-when: "The baggy trousers hide legs that do not connect to the hips."
-when_not: "The scope of 'Occlusion Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Drawing voluminous coat or wide trousers and forgetting what limb pose is underneath, so drawn legs emerge out of cloth at wrong angles disconnected from hip joints."
+when_not: "When the bounded break condition holds: Leave the construction visible only for a teaching plate. State the plate goal."
+prerequisites: "Current drapery artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for figure-anatomy"
 steps {
-  instruction: "Construct the body under the cloth"
-  condition: "always"
-  expected: "Observable result after completing 'Construct the body under the cloth'"
+    instruction: "Draw bare skeleton/figure pose in light construction line FIRST (skull/head unit, spine line of action, pelvis tilt, shoulder line, femur and tibia axes, arm humerus/radius-ulna axes) with 3D joint spheres"
+    condition: "During application of this principle"
+    expected: "Complete underlying pose skeleton drawn on page before clothing"
 }
 steps {
-  instruction: "Draw the folds over it"
-  condition: "always"
-  expected: "Observable result after completing 'Draw the folds over it'"
+    instruction: "Dress that constructed body by offsetting cloth envelope outward from skin/muscle surface by material thickness and looseness (skintight cycling jersey offset ~2–3 mm visual; loose coat sleeves offset 3–6 cm wider than upper arm cylinder, heavier drape columns below waist)"
+    condition: "During application of this principle"
+    expected: "Cloth envelope follows and surrounds underlying body masses"
 }
 steps {
-  instruction: "Erase the construction"
-  condition: "always"
-  expected: "Observable result after completing 'Erase the construction'"
+    instruction: "Place all tension creases relative to hidden elbow, knee, hip, and shoulder joint positions rather than outer garment outline"
+    condition: "During application of this principle"
+    expected: "Fold apexes align with hidden joint landmarks"
+}
+steps {
+    instruction: "Redraw overlapping garment boundaries with clear overlap logic (lapel folds over chest cylinder, trouser leg hem hangs past hidden ankle bone) and lighten or erase interior body construction lines after folds sit right"
+    condition: "During application of this principle"
+    expected: "No limb angle contradiction inside garment envelope"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Occlusion Check code artifact 1"
-  language: "rust"
-  body: "pub fn hidden_ok(constructed: bool) -> bool { constructed }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Clothed figure construction sequence (coat and trousers)"
+    body: "Pose: figure leaning against doorway, weight on right leg, left knee bent forward slightly with left foot flat further forward (contrapposto stance), heavy trench coat open.\n\nStep 1 — Bare underlying construction (light H pencil, full body first):\n  - Line of action S-curve from head to planted right foot.\n  - Pelvis bucket tilted: right hip (standing leg) HIGHER than left hip by ~0.35 head unit; shoulder line tilts OPPOSITE way (left shoulder higher than right — contrapposto counter-tilt).\n  - Hidden knee positions: right knee nearly straight directly below right hip; left knee pushed forward in depth and higher than right knee in 2D plane.\n  - Humerus/forearm axes placed inside future coat sleeves.\n\nStep 2 — Drape envelope over construction:\n  - Trousers: envelope around hidden femur cylinder (width = thigh mass + 3 cm ease); knee tension fold pulls toward LEFT hidden knee (higher position!) while right trouser leg hangs straighter from right hip.\n  - Coat shoulders: pad seam sits slightly outside deltoid anchor; open front edges drop from sternum/clavicle toward hip, pulled asymmetric because torso twists 15° left.\n  - Hem: gravity vertical drape from highest hip support points; left hem lifts slightly over forward knee mass.\n\nStep 3 — Overlap verification -> trace left trouser crease up to hip socket: lands on hidden femur axis, NOT 10 cm off to left of skeleton. Then lighten H construction lines to faint grey."
 }
-pitfalls: "The legs do not connect to the hips"
-pitfalls: "The folds point to no body part"
+fallbacks {
+    condition: "When the bounded break condition holds: Leave the construction visible only for a teaching plate. State the plate goal."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to drapery rules before proceeding."
+}
+pitfalls: "A hidden body that is never constructed shows in the cloth folds."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Leave the construction visible only for a teaching...)."
 verify {
-  method: "observation"
-  pass_condition: "The hidden body is constructed"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Clothed figure construction sequence (coat and trousers))"
+    pass_condition: "Produced output satisfies the rule: Show what the cloth hides with a light construction line"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The folds follow the body under the cloth"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Complete underlying pose skeleton drawn on page before clothing (and subsequent step outcome 'Cloth envelope follows and surrounds underlying body masses') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-figure-anatomy"
+sources: "ref-wikipedia-figure-drawing"
+sources: "ref-wikipedia-figure-drawing-2-2"

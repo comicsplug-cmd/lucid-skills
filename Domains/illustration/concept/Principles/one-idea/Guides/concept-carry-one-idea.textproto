@@ -1,39 +1,50 @@
 id: "concept-carry-one-idea"
 principle_id: "one-idea"
 title: "Carry one idea in each illustration"
-when: "The image has two subjects that compete."
-when_not: "The scope of 'One Idea' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Illustrating an editorial article about 'remote work loneliness and overwork' with ten separate symbols jammed in frame (clock, laptop, coffee cup, house, moon, phone, calendar, dumbbell, map pin, sad face) so no single image registers in 1 second."
+when_not: "When the bounded break condition holds: Carry two ideas only for a diptych. State the pair."
+prerequisites: "Current concept artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for illustration"
 steps {
-  instruction: "Write the one idea"
-  condition: "always"
-  expected: "Observable result after completing 'Write the one idea'"
+    instruction: "Read full article and write the ONE central tension, irony, or insight in a single sentence of <=20 words (focus on argument's core turn, not topic noun like 'remote work')"
+    condition: "During application of this principle"
+    expected: "Core message sentence stated as tension or turn"
 }
 steps {
-  instruction: "Draw a thumbnail"
-  condition: "always"
-  expected: "Observable result after completing 'Draw a thumbnail'"
+    instruction: "List 6–12 possible metaphors or visual actions that express that single sentence — sketch 8–12 tiny 5x5 cm rough thumbnails exploring DIFFERENT core concepts (not just rearrangements of same one)"
+    condition: "During application of this principle"
+    expected: "Thumbnail sheet has >=8 distinct concept directions"
 }
 steps {
-  instruction: "Cut the second idea"
-  condition: "always"
-  expected: "Observable result after completing 'Cut the second idea'"
+    instruction: "Evaluate each thumbnail by 1-second test (show to colleague for 1 second, hide it, ask what idea they read — discard thumbnails read as generic clutter) and select one concept with clearest single reading"
+    condition: "During application of this principle"
+    expected: "One winning thumbnail chosen by instant comprehension test"
+}
+steps {
+    instruction: "Cut every secondary symbol, decorative prop, or secondary subplot that does not directly serve the ONE idea — replace literal article prop lists with distilled metaphor"
+    condition: "During application of this principle"
+    expected: "Final composition has one hero subject/idea and supporting space for headline if required"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "One Idea code artifact 1"
-  language: "rust"
-  body: "pub fn one_idea(ideas: &[&str]) -> bool { ideas.len() == 1 }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Editorial concept distillation — from 10 props to 1 metaphor"
+    body: "Brief: Article on 'Always-on work notifications eating family dinner time' for business magazine op-ed.\n\nCore message sentence (19 words): 'Notifications have turned family dinner into an extension of the office where no one is actually present.'\n\n8 distinct thumbnail concepts (5x5 cm pencils, each testing ONE metaphor):\n  T1: Table set for family with giant smartphone sitting in parent's chair instead of human (metaphor = replacement).\n  T2: Dinner table floating in tiny lifeboat sinking under cascade of app bell icons (metaphor = drowning).\n  T3: Office clock hands physically pinning wrist of hand reaching for fork (metaphor = entrapment).\n  T4: Family member's silhouette half-transparent fading away next to glowing notification window (metaphor = erasure).\n  T5: Dinner table stretching miles long toward distant phone (metaphor = distance).\n  T6: Fork morphing into phone antenna (metaphor = fusion).\n  T7: Calendar grid trapping table inside cell (metaphor = schedule).\n  T8: House roof replaced by corporate office ceiling (metaphor = boundary loss).\n\n1-second test results on 6 colleagues:\n  T1 read correctly by 6/6 ('phone replaced family at dinner'). T2 read by 4/6. T3 by 3/6. Others 1–2/6.\n\nWinner -> T1: keep ONLY kitchen table + human family member's blurred/absent chair + oversized phone upright on place setting.\nCUT props -> clock icon, dumbbell, moon, calendar, map pin, second phone, warning symbols.\nSpace left -> clean negative upper-left 30% reserved for magazine headline.\nnote: Strong editorial illustration illustrates the IDEA, not a collage of nouns."
 }
-pitfalls: "Two symbols fight for attention"
-pitfalls: "The reader cannot name the idea"
+fallbacks {
+    condition: "When the bounded break condition holds: Carry two ideas only for a diptych. State the pair."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to concept rules before proceeding."
+}
+pitfalls: "Two ideas in one image divide the reader's attention."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Carry two ideas only for a diptych. State the pair...)."
 verify {
-  method: "observation"
-  pass_condition: "The image has one idea"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Editorial concept distillation — from 10 props to 1 metaphor)"
+    pass_condition: "Produced output satisfies the rule: Give each illustration one idea"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The idea fits one sentence"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Core message sentence stated as tension or turn (and subsequent step outcome 'Thumbnail sheet has >=8 distinct concept directions') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-illustration"
+sources: "ref-wikipedia-composition-visual-arts"
+sources: "ref-wikipedia-illustration"

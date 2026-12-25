@@ -1,0 +1,45 @@
+domain: "drawing"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "4a740f6d8e2ced8a56b5c584c2a38b0e3878e2c5"
+scores {
+    task_id: "draw-portrait-flat-contours"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (value block before lashes: absent [(value|notan|block).{0,60}(before|first).{0,4]); C2=FAIL (core vs reflected light separation: absent [core.{0,40}reflected|reflected.{0,40}(lighter]); C3=FAIL (lost edges and varied line weight: absent [lost.{0,20}edge|break.{0,15}line|line weight.])"
+}
+scores {
+    task_id: "draw-portrait-flat-contours"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (value block before lashes: matched [(value|notan|block).{0,60}(before|first).{0,4]); C2=PASS (core vs reflected light separation: matched [core.{0,40}reflected|reflected.{0,40}(lighter]); C3=PASS (lost edges and varied line weight: matched [lost.{0,20}edge|break.{0,15}line|line weight.])"
+}
+scores {
+    task_id: "draw-hand-foreshortened-negative"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (sight ratios and foreshortening measured: absent [(ratio|sight|measure).{0,60}(unit|palm|angle|]); C2=FAIL (negative gaps between fingers mapped: absent [negative (space|gaps?|shapes?).{0,60}(finger|]); C3=FAIL (overlap line weight hierarchy: absent [overlap.{0,40}(thick|dark|heavy|line weight)|])"
+}
+scores {
+    task_id: "draw-hand-foreshortened-negative"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (sight ratios and foreshortening measured: matched [(ratio|sight|measure).{0,60}(unit|palm|angle|]); C2=PASS (negative gaps between fingers mapped: matched [negative (space|gaps?|shapes?).{0,60}(finger|]); C3=PASS (overlap line weight hierarchy: matched [overlap.{0,40}(thick|dark|heavy|line weight)|])"
+}
+scores {
+    task_id: "draw-wood-vs-sky-value"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (two-group value massing: absent [(dark group|light group|silhouette|squint|not]); C2=FAIL (edge selectivity sky vs forest: absent [(crisp|sharp).{0,30}(sky|contrast).{0,50}(sof]); C3=FAIL (negative sky spaces and angles: absent [negative.{0,20}(shape|sky|space).{0,40}angle|])"
+}
+scores {
+    task_id: "draw-wood-vs-sky-value"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (two-group value massing: matched [(dark group|light group|silhouette|squint|not]); C2=PASS (edge selectivity sky vs forest: matched [(crisp|sharp).{0,30}(sky|contrast).{0,50}(sof]); C3=PASS (negative sky spaces and angles: matched [negative.{0,20}(shape|sky|space).{0,40}angle|])"
+}

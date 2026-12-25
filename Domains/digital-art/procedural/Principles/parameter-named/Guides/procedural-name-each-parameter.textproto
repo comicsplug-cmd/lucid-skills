@@ -1,39 +1,51 @@
 id: "procedural-name-each-parameter"
 principle_id: "parameter-named"
 title: "Give each procedural parameter a name and range"
-when: "A slider called amount changes the whole image."
-when_not: "The scope of 'Parameter Named' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Shipping procedural shader or generator exposed to user as sliders labelled 'Value 1' through 'Value 12' where one slider accepts -999 to 1e9 causing NaN, division-by-zero, or instant crash."
+when_not: "When the bounded break condition holds: Use a raw number only in a throwaway test. State the test."
+prerequisites: "Current procedural artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for digital-art"
 steps {
-  instruction: "Name the parameter for its effect"
-  condition: "always"
-  expected: "Observable result after completing 'Name the parameter for its effect'"
+    instruction: "Name each parameter by observable visual effect in domain language (edge_softness_px, branch_angle_deg, grain_density_per_cm2, offset_jitter_amt) rather than implementation internals"
+    condition: "During application of this principle"
+    expected: "Parameter names state visible effect + unit"
 }
 steps {
-  instruction: "Set the range"
-  condition: "always"
-  expected: "Observable result after completing 'Set the range'"
+    instruction: "Define explicit min, max, default, and unit for every parameter derived from valid domain range (negative scale, zero frequency, radius > half image size crash bounds forbidden)"
+    condition: "During application of this principle"
+    expected: "Min/max/default/unit table documented for all parameters"
 }
 steps {
-  instruction: "Clamp the input"
-  condition: "always"
-  expected: "Observable result after completing 'Clamp the input'"
+    instruction: "Clamp input values at API boundary and validate before generation (clamp with range check or reject invalid config with clear error — never silently let NaN/Inf propagate into trig/exp/noise math)"
+    condition: "During application of this principle"
+    expected: "Out-of-range inputs clamped or rejected cleanly, zero NaN/Inf in output"
+}
+steps {
+    instruction: "Provide preset combinations of coherent parameter bundles (e.g. 'Coarse Sandstone', 'Fine Paper Grain') so non-technical users start from tuned presets rather than 20 blind sliders"
+    condition: "During application of this principle"
+    expected: "Preset JSON/config tested produces intended look out of box"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Parameter Named code artifact 1"
-  language: "rust"
-  body: "pub fn clamped(x: f32, low: f32, high: f32) -> f32 { x.max(low).min(high) }"
+    kind: ARTIFACT_KIND_CODE
+    label: "Procedural grain parameter schema and safe generator (Python)"
+    language: "python"
+    body: "def make_grain_params(raw):\n    schema = {\n        'grain_density_per_cm2': (1.0, 500.0, 80.0, 'count/cm^2'),\n        'contrast_strength':     (0.0,   1.0,  0.25, 'ratio 0..1'),\n        'cell_size_px':          (0.5,  64.0,   2.5, 'pixels'),\n    }\n    out = {}\n    for name, (lo, hi, default, unit) in schema.items():\n        v = raw.get(name, default)\n        try:\n            v = float(v)\n        except (TypeError, ValueError):\n            v = default\n        if v != v or v in (float('inf'), float('-inf')):  # NaN / inf guard\n            v = default\n        out[name] = max(lo, min(hi, v))  # explicit clamp\n    return out\n\nparams = make_grain_params({'grain_density_per_cm2': 99999, 'contrast_strength': -4, 'cell_size_px': 'nan'})\nprint(params)\n# grain_density_per_cm2 clamped to 500.0, contrast_strength to 0.0, NaN cell_size_px reset to 2.5 default"
 }
-pitfalls: "No one knows what amount does"
-pitfalls: "The parameter breaks the image"
+fallbacks {
+    condition: "When the bounded break condition holds: Use a raw number only in a throwaway test. State the test."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to procedural rules before proceeding."
+}
+pitfalls: "A parameter named value with no range is hard to tune and to review."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a raw number only in a throwaway test. State t...)."
 verify {
-  method: "observation"
-  pass_condition: "Each parameter has a name and a range"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Procedural grain parameter schema and safe generator (Python)"
+    pass_condition: "Produced output satisfies the rule: Give each procedural parameter a clear name and range"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The input is clamped"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Parameter names state visible effect + unit (and subsequent step outcome 'Min/max/default/unit table documented for all parameters') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-digital-art"
+sources: "ref-wikipedia-parameter-computer-programmi"
+sources: "ref-wikipedia-parameter-computer-programmi-2-2"

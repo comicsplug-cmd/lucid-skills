@@ -1,39 +1,50 @@
 id: "value-block-values-first"
 principle_id: "value-first"
 title: "Block the large values before detail"
-when: "Detail covers the drawing while the light reads wrong."
-when_not: "The scope of 'Value First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Starting drawing by rendering individual eyelashes, leaf veins, or wood grain in sharp detail before checking whether the big head block or dark shadow group reads correctly at distance."
+when_not: "When the bounded break condition holds: Add detail first only for a detail study. State the study scope."
+prerequisites: "Current value artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for drawing"
 steps {
-  instruction: "Squint at the subject"
-  condition: "always"
-  expected: "Observable result after completing 'Squint at the subject'"
+    instruction: "Squint hard (or view subject through 2-stop dark lens / photo thumbnail 2 cm wide) until fine details disappear and only 3–4 big light/dark masses remain visible"
+    condition: "During application of this principle"
+    expected: "Detail-free big value masses identified by squint"
 }
 steps {
-  instruction: "Block the main dark shape"
-  condition: "always"
-  expected: "Observable result after completing 'Block the main dark shape'"
+    instruction: "Sketch light compositional placement lines and reduce scene into 2 or 3 flat value groups (light group, dark group, optional mid-tone group) — link scattered small darks into one connected big dark shape when possible"
+    condition: "During application of this principle"
+    expected: "Two-to-three value notan thumbnail fits in 10–15 cm box with coherent connected masses"
 }
 steps {
-  instruction: "Add detail after the value holds"
-  condition: "always"
-  expected: "Observable result after completing 'Add detail after the value holds'"
+    instruction: "Block those large flat value masses across ENTIRE sheet first (no area more finished than any other) and step back 3 metres to verify readability"
+    condition: "During application of this principle"
+    expected: "Whole-sheet big value structure complete before half-tones"
+}
+steps {
+    instruction: "Verify big masses relate correctly in value proportion (lights vs darks area ratio, value separation between subject and ground) before subdividing into 4–6 half-tones and local detail"
+    condition: "During application of this principle"
+    expected: "Value range of major masses fixed before detail pass"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Value First code artifact 1"
-  language: "rust"
-  body: "pub fn contrast(light: f32, dark: f32) -> f32 { (light - dark).abs() }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Two-value notan blocking for still-life study (30-minute value block-in)"
+    body: "Subject: dark stoneware jug beside white ceramic cup on grey cloth, window left.\n\nStep 1 — Two-value notan thumbnail (4 x 5 cm, 3 min, 4B pencil flat blocks):\n  - Light group (white): window-lit wall behind jug, left side of jug rim, top of white cup.\n  - Dark group (solid flat 85% dark): jug body + its cast shadow on table merged into ONE connected L-shaped dark mass + dark corner of background right.\n  Check at 2 m distance -> jug silhouette instantly recognizable against light wall; cup separates by value inversion against dark jug mass (light cup overlaps dark jug, dark cast shadow touches light cloth).\n\nBefore error -> drawing leaf veins and stippling highlights on cup handle first (20 min on 2 cm area) while jug body left outline-only pale grey -> picture falls apart into disconnected outlines.\n\nStep 2 — Big mass block on 30x40 cm sheet (15 min):\n  - Fill jug body + cast shadow with uniform 6B flat 70% tone (ignore glaze reflection spots inside it).\n  - Keep white cup + lit wall clean paper white.\n  - Step back 3 m: verify dark mass occupies ~45% of canvas and connects from jug base through cast shadow.\n  - Only after 3 m squint passes, add half-tone 3 (jug lit turn), core shadow 5, and then single sharp reflection accent on cup rim last."
 }
-pitfalls: "A drawing has detail and no clear light"
-pitfalls: "The eye cannot find the light source"
+fallbacks {
+    condition: "When the bounded break condition holds: Add detail first only for a detail study. State the study scope."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to value rules before proceeding."
+}
+pitfalls: "Detail before value hides the light structure of the subject."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Add detail first only for a detail study. State th...)."
 verify {
-  method: "observation"
-  pass_condition: "The large values read from a distance"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Two-value notan blocking for still-life study (30-minute val)"
+    pass_condition: "Produced output satisfies the rule: Block the large light and dark shapes before any detail"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Detail sits inside the value shape"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Detail-free big value masses identified by squint (and subsequent step outcome 'Two-to-three value notan thumbnail fits in 10–15 cm box with coherent ') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-drawing"
+sources: "ref-wikipedia-value-colorimetry"
+sources: "ref-wikipedia-value-colorimetry-2-2"

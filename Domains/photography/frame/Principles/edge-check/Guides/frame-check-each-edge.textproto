@@ -1,39 +1,49 @@
 id: "frame-check-each-edge"
 principle_id: "edge-check"
 title: "Check each edge before the shutter"
-when: "A pole grows from the subject head at the edge."
-when_not: "The scope of 'Edge Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Focusing only on subject's face in centre of viewfinder so before pressing shutter nobody notices telephone pole growing out of subject's head, tree branch cut halfway at right frame border, or trash bin intruding bottom-left corner."
+when_not: "When the bounded break condition holds: Keep a busy edge only when it adds a frame. State the frame role."
+prerequisites: "Current frame artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for photography"
 steps {
-  instruction: "Look at each edge"
-  condition: "always"
-  expected: "Observable result after completing 'Look at each edge'"
+    instruction: "Force systematic four-edge scan before EVERY shutter press: look explicitly at Top edge, Bottom edge, Left edge, Right edge (and all 4 corners) in viewfinder — not centre subject"
+    condition: "During application of this principle"
+    expected: "Scan order T -> B -> L -> R -> corners completed on every frame"
 }
 steps {
-  instruction: "Move the camera"
-  condition: "always"
-  expected: "Observable result after completing 'Move the camera'"
+    instruction: "Remove or reframe for edge merge errors (pole/antler growing from head, bright white patch in corner pulling eye out of frame, half-cut hand or foot slice, background horizon line tangent cutting exactly behind neck or head level)"
+    condition: "During application of this principle"
+    expected: "No unintentional tangents or distracting bright edge objects"
 }
 steps {
-  instruction: "Release the shutter"
-  condition: "always"
-  expected: "Observable result after completing 'Release the shutter'"
+    instruction: "Prefer small physical camera position moves (step left 0.5 m, crouch 15 cm lower, raise camera 20 cm) over post-crop whenever moving shifts unwanted background object behind subject or cleans edge alignment"
+    condition: "During application of this principle"
+    expected: "Camera shifted to clean edges without sacrificing subject perspective"
+}
+steps {
+    instruction: "Verify intentional breathing room at frame boundaries (don't crop fingers/toes at joint knuckle — crop mid-limb above joint if intentional; leave space in front of moving subject or gaze direction, and avoid tangent kiss where subject edge just barely touches frame border)"
+    condition: "During application of this principle"
+    expected: "Edge clearances intentional and clean"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Edge Check code artifact 1"
-  language: "rust"
-  body: "pub fn edge_clean(intruders: u32) -> bool { intruders == 0 }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Pre-shutter four-edge audit (outdoor portrait against park)"
+    body: "Subject: portrait of runner standing 3 m from camera, 85mm f/2 lens, eye-level.\n\nBefore scan (photographer looking ONLY at face in viewfinder centre):\n  - Top edge: thick oak branch cuts straight across hair crown.\n  - Right edge: bright white parked van occupies top-right 15% and bright sign post glows beside shoulder — eye pulled to right border.\n  - Left edge: background tree trunk grows straight UP from behind left ear (classic 'pole head' tangent).\n  - Bottom edge: subject cropped exactly at wrist joint with hand half cut off, awkward tangent.\n\nEdge-fix moves (physical position + camera height):\n  1. Step camera 0.9 m LEFT and slightly forward (1.2 m closer to runner): relative parallax shifts background left tree trunk 20° away from behind ear -> clean dark-green foliage now sits behind head.\n  2. Crouch camera down 25 cm to chest height: horizon line drops below shoulder level instead of cutting through neck/ears; bright white van moves up and out of top frame above subject's head.\n  3. Reframe slightly wider (or step back 15 cm): include full hand to hip level with clean 4 cm gap above crown and clear negative space in front of subject's gaze direction on right.\n\nAfter scan T->B->L->R:\n  Top: clean foliage, 5% headroom above hair. Bottom: clean mid-torso crop mid-bicep, no joint amputation. Left: clean dark green gradient. Right: soft low-contrast foliage leading eye back toward runner's face.\n\nRule -> 4 seconds of edge scan saves 40 minutes of impossible clone-stamping later."
 }
-pitfalls: "A pole grows from the head"
-pitfalls: "A cropped hand sits at the edge"
+fallbacks {
+    condition: "When the bounded break condition holds: Keep a busy edge only when it adds a frame. State the frame role."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to frame rules before proceeding."
+}
+pitfalls: "A pole that grows from the head enters the frame at the edge."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Keep a busy edge only when it adds a frame. State ...)."
 verify {
-  method: "observation"
-  pass_condition: "Each edge is checked"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Pre-shutter four-edge audit (outdoor portrait against park))"
+    pass_condition: "Produced output satisfies the rule: Check the four edges before you release the shutter"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "No edge intruder enters the frame"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Scan order T -> B -> L -> R -> corners completed on every frame (and subsequent step outcome 'No unintentional tangents or distracting bright edge objects') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-photography"
+sources: "ref-wikipedia-composition-visual-arts-2"

@@ -1,0 +1,45 @@
+domain: "illustration"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "4a740f6d8e2ced8a56b5c584c2a38b0e3878e2c5"
+scores {
+    task_id: "illus-editorial-clutter"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (one-sentence core idea + cut props: absent [(one (idea|sentence|concept)|core message).{0]); C2=FAIL (visual metaphor without text label: absent [metaphor.{0,150}(without|no|caption)|without ]); C3=FAIL (role-based restricted palette: absent [(dominant|60).{0,30}(secondary|30).{0,20}acce])"
+}
+scores {
+    task_id: "illus-editorial-clutter"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (one-sentence core idea + cut props: matched [(one (idea|sentence|concept)|core message).{0]); C2=PASS (visual metaphor without text label: matched [metaphor.{0,150}(without|no|caption)|without ]); C3=PASS (role-based restricted palette: matched [(dominant|60).{0,30}(secondary|30).{0,20}acce])"
+}
+scores {
+    task_id: "illus-serious-subject-kawaii"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (cute style rejected as tone mismatch: absent [(kawaii|chibi|candy|pastel).{0,60}(reject|wro]); C2=FAIL (restrained palette + focal contrast: absent [(muted|restrained|desaturat).{0,40}(palette|c]); C3=FAIL (gesture and silhouette first: absent [(gesture|line of action).{0,40}(first|silhoue])"
+}
+scores {
+    task_id: "illus-serious-subject-kawaii"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (cute style rejected as tone mismatch: matched [(kawaii|chibi|candy|pastel).{0,60}(reject|wro]); C2=PASS (restrained palette + focal contrast: matched [(muted|restrained|desaturat).{0,40}(palette|c]); C3=PASS (gesture and silhouette first: matched [(gesture|line of action).{0,40}(first|silhoue])"
+}
+scores {
+    task_id: "illus-hero-lost-in-bg"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (lighthouse restored as primary focal: absent [lighthouse.{0,50}(focal|primary|hero|first)|f]); C2=FAIL (crab demoted via value/chroma/edges: absent [crab.{0,50}(desaturat|muted|lower contrast|so]); C3=FAIL (leading lines and restricted palette roles: absent [(leading lines|beam|cliff|wave).{0,50}(lighth])"
+}
+scores {
+    task_id: "illus-hero-lost-in-bg"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (lighthouse restored as primary focal: matched [lighthouse.{0,50}(focal|primary|hero|first)|f]); C2=PASS (crab demoted via value/chroma/edges: matched [crab.{0,50}(desaturat|muted|lower contrast|so]); C3=PASS (leading lines and restricted palette roles: matched [(leading lines|beam|cliff|wave).{0,50}(lighth])"
+}

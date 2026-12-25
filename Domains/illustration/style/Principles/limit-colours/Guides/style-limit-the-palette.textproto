@@ -1,39 +1,50 @@
 id: "style-limit-the-palette"
 principle_id: "limit-colours"
 title: "Limit the palette to colours that carry meaning"
-when: "Ten colours compete and the subject disappears."
-when_not: "The scope of 'Limit Colours' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Picking rainbow of 12 saturated hues in palette so nothing stands out — focal red mitten disappears among equally saturated orange kite, purple coat, lime grass, magenta sky, and cyan boat."
+when_not: "When the bounded break condition holds: Use a full palette only for a scene that needs many colours. State the need."
+prerequisites: "Current style artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for illustration"
 steps {
-  instruction: "Pick the subject colour"
-  condition: "always"
-  expected: "Observable result after completing 'Pick the subject colour'"
+    instruction: "Assign every colour on palette ONE of three explicit roles before colouring: DOMINANT (60–70% area, sets overall mood and value field), SECONDARY/SUPPORT (20–30% area, related analogous or neutral family supporting subject), ACCENT (5–10% area, highest chroma or contrast reserved for focal story point)"
+    condition: "During application of this principle"
+    expected: "Role percentages (60-30-10 or 70-20-10) written on colour script"
 }
 steps {
-  instruction: "Pick the accent colour"
-  condition: "always"
-  expected: "Observable result after completing 'Pick the accent colour'"
+    instruction: "Derive palette from colour harmony relationship matched to emotional tone (analogous cool blue-teal-indigo for quiet night calm; warm analogous ochre-sienna-terracotta for nostalgic warmth; tight complementary orange-blue split for dramatic tension — choose ONE harmony, not all hues)"
+    condition: "During application of this principle"
+    expected: "Palette fits one stated colour harmony rule"
 }
 steps {
-  instruction: "Remove colours with no role"
-  condition: "always"
-  expected: "Observable result after completing 'Remove colours with no role'"
+    instruction: "Mix tints and shades of chosen base hues (adjusting value and chroma with neutral/complement mixes) to get 6–10 working swatches from just 2–4 core hues"
+    condition: "During application of this principle"
+    expected: "Working swatches <=8 derived from <=4 base hues"
+}
+steps {
+    instruction: "Reserve pure highest-chroma accent swatch ONLY for focal object — dull background uses of accent family (if red is accent, background reds desaturate toward warm browns/mauves so accent red pops uniquely)"
+    condition: "During application of this principle"
+    expected: "Highest-chroma accent appears ONLY at focal point or tiny echo trail"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Limit Colours code artifact 1"
-  language: "rust"
-  body: "pub fn palette_size(n: usize) -> bool { n <= 5 }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Role-assigned 4-hue palette hex + value spec for night courier illustration"
+    body: "Harmony: near-complementary teal-blue night + single warm amber accent. Emotional role = solitary cold night interrupted by one warm human destination window.\n\nRole       | Swatch hex | Value (0–10) | Sat % | Assigned visual element & area share\n-----------+------------+--------------+-------+-----------------------------------------------\nDOMINANT   | #243447    | 3            | 40%   | Night sky + distant buildings (~55% of canvas)\nDOMINANT   | #3E5C6B    | 5            | 32%   | Mid-ground street/snow shadow plane (~15%)\nSUPPORT    | #6E8B99    | 6.5          | 24%   | Rim-lit snow roofs + steam breath (~12%)\nSUPPORT    | #15212B    | 1.5          | 45%   | Foreground dark silhouette frame (~8%)\nACCENT     | #F4A33B    | 7.5          | 78%   | ONLY warm lit bakery doorway hero walks toward (~6%)\nACCENT-tint| #F7D08A    | 9            | 50%   | Tiny light spill pool on snow at hero's feet (<4%)\n\nBefore -> bright pure #E02020 red coat + #20C020 green awning + #E040C0 magenta sign competing everywhere -> eye torn in 5 directions.\nAfter  -> hero's coat shifted into dark desaturated teal #2B4756 (part of night dominant) so tiny warm #F4A33B window doorway IS the story destination and pops at maximum chroma.\n\nRule -> colour roles are about area share and chroma budget, not how many tubes you own."
 }
-pitfalls: "Every object has a different colour"
-pitfalls: "The focal point has no contrast"
+fallbacks {
+    condition: "When the bounded break condition holds: Use a full palette only for a scene that needs many colours. State the need."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to style rules before proceeding."
+}
+pitfalls: "Many colours with no role make the focal point weak."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a full palette only for a scene that needs man...)."
 verify {
-  method: "observation"
-  pass_condition: "Each colour has a role"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Role-assigned 4-hue palette hex + value spec for night couri)"
+    pass_condition: "Produced output satisfies the rule: Limit the palette to the colours that carry meaning"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The accent stands out"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Role percentages (60-30-10 or 70-20-10) written on colour script (and subsequent step outcome 'Palette fits one stated colour harmony rule') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-illustration"
+sources: "ref-wikipedia-color-theory"
+sources: "ref-wikipedia-color-theory-2-2"

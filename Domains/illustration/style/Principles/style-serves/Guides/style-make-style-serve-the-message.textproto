@@ -1,39 +1,50 @@
 id: "style-make-style-serve-the-message"
 principle_id: "style-serves"
 title: "Make the style serve the message"
-when: "A playful style illustrates a serious safety warning."
-when_not: "The scope of 'Style Serves' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Using trendy cute pastel kawaii chibi style for a serious investigative report on workplace injury fatalities — reader feels tone mismatch, trivializing the subject."
+when_not: "When the bounded break condition holds: Use a style that contrasts the message only for satire. State the satire."
+prerequisites: "Current style artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for illustration"
 steps {
-  instruction: "Name the message"
-  condition: "always"
-  expected: "Observable result after completing 'Name the message'"
+    instruction: "Read publication brief for audience, publication personality, emotional register, and ethical weight (children's picture book, medical patient leaflet, political satire, technical manual cover, tragedy documentary)"
+    condition: "During application of this principle"
+    expected: "Audience, context, and emotional register stated in one line"
 }
 steps {
-  instruction: "Name the style effect"
-  condition: "always"
-  expected: "Observable result after completing 'Name the style effect'"
+    instruction: "Map style parameters to message effect: outline weight and edge softness (hard crisp geometric = clinical/urgent/industrial; loose expressive ink = human/warm/immediate), proportion realism (stylized distortion = humour/poetic distance; accurate anatomy = gravity/empathy), texture (clean flat vector = clarity/fast read; grain/charcoal = tactile/serious/historical)"
+    condition: "During application of this principle"
+    expected: "Style parameters explicitly mapped to emotional goals"
 }
 steps {
-  instruction: "Change the style if it fights"
-  condition: "always"
-  expected: "Observable result after completing 'Change the style if it fights'"
+    instruction: "Build 3 small style samples of SAME subject in 3 different rendering approaches and test against brief keywords (serious/reassuring/urgent) with 3 target readers or editor"
+    condition: "During application of this principle"
+    expected: "Style sample that best matches brief chosen, others discarded"
+}
+steps {
+    instruction: "Edit out favourite signature flourishes that fight this specific story — discipline to put message first over showcasing a pet technique"
+    condition: "During application of this principle"
+    expected: "Self-check lists what was removed because it served ego/style instead of story"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Style Serves code artifact 1"
-  language: "rust"
-  body: "pub fn aligned(message: &str, effect: &str) -> bool { !message.is_empty() && !effect.is_empty() }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Style parameter matching for medical explainer vs comic strip"
+    body: "Subject: explaining how inhaler delivers asthma medication to airways.\n\nCase A — Patient-facing hospital leaflet for anxious parents (audience 8–45, goal = calm trust and clear comprehension):\n  Message tone: reassuring, safe, non-alarming.\n  Style parameters:\n    - Line: clean medium-weight rounded dark-slate lines (avoid harsh black horror outlines).\n    - Colour: soft muted blue-green clinical calm palette with gentle peach accents (avoid blood reds and chaotic neon).\n    - Rendering: simplified clean flat shapes + soft single-step shadow, NO visceral mucus photorealism (prevents disgust/anxiety).\n    - Composition: uncluttered white background, one step per panel, generous breathing room.\n  Why it works -> style lowers anxiety and makes mechanical action easy to follow.\n\nCase B — Personal essay memoir illustration about childhood asthma attack (literary magazine, goal = felt memory and vulnerability):\n  Message tone: tense, subjective, physical memory.\n  Style parameters:\n    - Line: scratchy broken ink brush strokes varying wildly in pressure (breath instability).\n    - Colour: tight oppressive palette of bruised slate-purple, chalky bone white, narrow warm window strip.\n    - Rendering: high grain/charcoal texture, heavy negative-space darkness closing around small figure, loose anatomy exaggeration on constricted chest posture.\n\nMistake to cut -> rendering Case A with glossy dark heavy crosshatching and red bronchial closeups just because artist likes gritty ink style: fights 'reassure anxious parent' brief -> wrong style for job."
 }
-pitfalls: "The style makes the warning look like a joke"
-pitfalls: "The decoration hides the point"
+fallbacks {
+    condition: "When the bounded break condition holds: Use a style that contrasts the message only for satire. State the satire."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to style rules before proceeding."
+}
+pitfalls: "A style that fights the message makes the reader work."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a style that contrasts the message only for sa...)."
 verify {
-  method: "observation"
-  pass_condition: "The style supports the message"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Style parameter matching for medical explainer vs comic stri)"
+    pass_condition: "Produced output satisfies the rule: Use style to support the message, not to decorate it"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The effect matches the tone"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Audience, context, and emotional register stated in one line (and subsequent step outcome 'Style parameters explicitly mapped to emotional goals') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-illustration"
+sources: "ref-wikipedia-style-visual-arts"
+sources: "ref-wikipedia-style-visual-arts-2-2"

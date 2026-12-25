@@ -1,39 +1,50 @@
 id: "colour-mix-from-a-limited-palette"
 principle_id: "limited-palette"
 title: "Mix from a limited palette"
-when: "Each area uses a different unrelated colour."
-when_not: "The scope of 'Limited Palette' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Squeezing 18 tubes of pure chromatic tube colour onto palette and applying them straight out of tube so canvas looks like disjointed patchwork of unrelated saturated hues with no shared light atmosphere."
+when_not: "When the bounded break condition holds: Add a pigment only when the subject needs a colour that the set cannot make. State the colour."
+prerequisites: "Current colour artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for painting"
 steps {
-  instruction: "Pick a small pigment set"
-  condition: "always"
-  expected: "Observable result after completing 'Pick a small pigment set'"
+    instruction: "Choose small primary plus earth palette of 4–6 pigments before starting (e.g. Titanium White, Yellow Ochre, Cadmium Yellow Light or Napthol Red, Ultramarine Blue, Burnt Umber — Zorn palette Ivory Black + Yellow Ochre + Vermilion/Red Ochre + White as ultra-restrained variant)"
+    condition: "During application of this principle"
+    expected: "Fixed pigment list written on palette card with swatches"
 }
 steps {
-  instruction: "Mix each colour from the set"
-  condition: "always"
-  expected: "Observable result after completing 'Mix each colour from the set'"
+    instruction: "Pre-mix 4–6 value strings (light to dark) of key colour families (skin/string of flesh halftones, warm light string, cool shadow string) with palette knife and record pigment ratio parts for each step"
+    condition: "During application of this principle"
+    expected: "Ratio table written in parts (e.g. 4W : 2 YO : 0.5 R)"
 }
 steps {
-  instruction: "Record the mix"
-  condition: "always"
-  expected: "Observable result after completing 'Record the mix'"
+    instruction: "Match colour value first (squint to compare mixture value against subject's light/mid/dark value) and chroma second — desaturate chromatic mixes with small amounts of complement or earth (Burnt Umber/Raw Umber) rather than only adding white which cools and chalks colour"
+    condition: "During application of this principle"
+    expected: "Mixed swatch matches subject value at squint"
+}
+steps {
+    instruction: "Label every mixture position on palette or in palette knife puddle grid so same mixture can be reproduced consistently hours later"
+    condition: "During application of this principle"
+    expected: "Identical swatch re-mixed later matches earlier batch within tolerance"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Limited Palette code artifact 1"
-  language: "rust"
-  body: "pub fn mix_count(base: u32, added: u32) -> u32 { base + added }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Limited 5-pigment palette mix log (parts by volume)"
+    body: "Palette layout: [Titanium White TW] [Yellow Ochre YO] [Cadmium Red Light CRL] [Ultramarine Blue UB] [Burnt Umber BU] (optional Ivory Black IB instead of part of darks).\n\nPre-mixed value strings (written ratio recipes, W=white parts):\n  Warm skin light string (5 steps light -> mid):\n    L1 highlight : 8 TW + 1.5 YO + 0.3 CRL\n    L2 light     : 6 TW + 2.0 YO + 0.5 CRL\n    L3 halftone  : 4 TW + 2.0 YO + 0.6 CRL + tiny touch BU (grays slightly)\n  Shadow family strings:\n    Warm reflected shadow : 2 YO + 1 BU + 0.4 CRL (no blue — stays warm)\n    Cool core shadow mix  : 2 UB + 1 BU + 0.2 CRL + 1 TW (cooler dark, value ~7/10, NOT pure blue-black)\n\nUniversal greying agent: mix equal YO+CRL+UB (warm-neutral triad) -> add tiny dabs to chromatic mixes to lower chroma while keeping warm or cool bias.\n\nBefore -> painting leaf tree directly from Phthalo Green tube -> neon acid green patches unrelated to warm sunlight.\nAfter  -> tree foliage in sunlight = YO + tiny UB + touch BU (yellow-ochre olive green, value 3); foliage in shadow = UB + BU + tiny YO (cool blue-grey green, value 6.5). All colours share the same three pigments -> unified atmospheric light.\nnote: Record ratios in parts so mixes are repeatable and canvas shares common pigment family."
 }
-pitfalls: "Ten unrelated hues sit on one canvas"
-pitfalls: "No mix can be repeated"
+fallbacks {
+    condition: "When the bounded break condition holds: Add a pigment only when the subject needs a colour that the set cannot make."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to colour rules before proceeding."
+}
+pitfalls: "A large palette splits colour harmony and makes each mix hard to repeat."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Add a pigment only when the subject needs a colour...)."
 verify {
-  method: "observation"
-  pass_condition: "Each colour comes from the set"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Limited 5-pigment palette mix log (parts by volume))"
+    pass_condition: "Produced output satisfies the rule: Unify every passage of colour by mixing from a small, fixed set of pigments so the whole canvas shares one"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Each mix has a record"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Fixed pigment list written on palette card with swatches (and subsequent step outcome 'Ratio table written in parts (e.g. 4W : 2 YO : 0.5 R)') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-painting"
+sources: "ref-wikipedia-color"
+sources: "ref-wikipedia-color-theory-3"

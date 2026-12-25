@@ -1,39 +1,50 @@
 id: "light-start-with-one-source"
 principle_id: "one-source"
 title: "Start with one light source"
-when: "Two shadows cross the face with no control."
-when_not: "The scope of 'One Source' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Turning on key light, fill light, background light, two rim lights, and hair light all at equal brightness on first try — lighting looks flat, directionless, and casts 4 confusing crossing shadows on wall behind subject."
+when_not: "When the bounded break condition holds: Use two lights first only for a studio test. State the test goal."
+prerequisites: "Current light artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for photography"
 steps {
-  instruction: "Place one light"
-  condition: "always"
-  expected: "Observable result after completing 'Place one light'"
+    instruction: "Turn OFF every light in scene except one key light and black out ambient room light (or shoot ambient low by shutter/ISO) — establish key light position, softness, and exposure on subject first with ONE source"
+    condition: "During application of this principle"
+    expected: "Key light alone produces clean readable exposure and shadow pattern"
 }
 steps {
-  instruction: "Check the shadow"
-  condition: "always"
-  expected: "Observable result after completing 'Check the shadow'"
+    instruction: "Read single-light shadow pattern and ratios: measure brightness (or meter aperture f-stop) of lit side vs shadow side (key-to-fill contrast ratio: 1:1 flat beauty, 2:1 natural f-stop difference ratio? Correct f-stop ratio: each f-stop doubles light -> 1-stop diff = 2:1 intensity ratio (gentle), 2-stop diff = 4:1 (classic Rembrandt drama), 3-stop diff = 8:1 (moody low-key))"
+    condition: "During application of this principle"
+    expected: "Measured key-to-shadow exposure stops difference recorded"
 }
 steps {
-  instruction: "Add a fill only for a reason"
-  condition: "always"
-  expected: "Observable result after completing 'Add a fill only for a reason'"
+    instruction: "Add second light ONLY for one named deficiency: FILL (raise shadow side brightness without moving shadow direction — place near lens axis so it doesn't cast second shadow), BACKGROUND (separate subject from dark backdrop by lighting backdrop not subject), or RIM/ACCENT (separate dark hair/clothes from dark background)"
+    condition: "During application of this principle"
+    expected: "Every added light has one written job and measured intensity ratio relative to key"
+}
+steps {
+    instruction: "Kill second light test — turn candidate second light off again and compare: if image loses nothing meaningful, leave it off (simpler setup beats extra gear)"
+    condition: "During application of this principle"
+    expected: "Final image free of stray cross-shadows and unmotivated specular reflections"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "One Source code artifact 1"
-  language: "rust"
-  body: "pub fn one_shadow(shadows: u32) -> bool { shadows <= 1 }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Progressive single-light build-up with named ratios (food bottle product shot)"
+    body: "Subject: dark green glass olive oil bottle on slate table, dark grey studio background.\n\nLight 1 (KEY — strip softbox, camera-left behind bottle at 110° side-back position, 1.2 m away):\n  Power set to give key reading f/8 at bottle label plane (1/200 s, ISO 100, f/8).\n  Result with ONLY Light 1 -> gorgeous bright translucent rim through green glass and crisp vertical highlight strip down bottle left side; label right side slightly dark; background pure dark charcoal; ONE clean shadow falling right across table.\n\nShould we add Light 2? Check named need:\n  Deficiency: label typography on front-right shadow side is 2.2 stops darker than key-lit left edge — hard to read product name.\n  Add FILL light (white bounce card OR second softbox at 2 stops BELOW key, i.e. aperture reading f/4 vs f/8 -> intensity ratio key:fill = 4:1 -> effective fill on label brings shadow side up 1 stop from -2.2 to -1.2 relative to key, keeping shape shadows intact).\n  Placement -> fill placed CLOSE TO CAMERA AXIS so it does NOT create second distinct table shadow (its tiny shadow hides directly behind bottle key shadow!).\n\nAdd Light 3? Background separation needed (dark bottle cap against dark charcoal background) -> add small grid spot on background wall ONLY behind cap (f/5.6 on background wall, 0.7 stops below key on subject) creating soft grey halo circle around bottle silhouette.\n\nCheck with ALL lights on vs ONLY Light 1 -> label legible (+1 stop), cap separated cleanly, still ONE dominant directional key shadow on table (no double shadows!).\nnote: Every extra light must earn its keep by a named role and f-stop ratio — never 'turn on all strobes at same power'."
 }
-pitfalls: "Two shadows point two ways"
-pitfalls: "The face has no shape"
+fallbacks {
+    condition: "When the bounded break condition holds: Use two lights first only for a studio test. State the test goal."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to light rules before proceeding."
+}
+pitfalls: "Two lights with no plan make two shadows and a flat face."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use two lights first only for a studio test. State...)."
 verify {
-  method: "observation"
-  pass_condition: "One light shapes the face"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Progressive single-light build-up with named ratios (food bo)"
+    pass_condition: "Produced output satisfies the rule: Start with one light and add a second only for a reason"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Each second light has a reason"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Key light alone produces clean readable exposure and shadow pattern (and subsequent step outcome 'Measured key-to-shadow exposure stops difference recorded') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-photography"
+sources: "ref-wikipedia-lighting"
+sources: "ref-wikipedia-photographic-lighting"

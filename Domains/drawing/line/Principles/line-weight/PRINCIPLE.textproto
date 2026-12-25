@@ -3,16 +3,20 @@ name: "Line Weight"
 law: "Use line weight to show which edge is near and which edge turns away."
 why: "One line weight flattens a form and hides overlap."
 how: "Use a heavier line on the near edge. Use a lighter line on the far edge. Break the line at a light edge."
-scope: "Situations in Line that involve line weight."
+scope: "Applies to line work in Drawing when drawing every contour with one uniform 0.5 mm fineliner weight around light-facing and shadow-facing edges alike, flattening a. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Keep one weight for a flat diagram. State that the drawing is a diagram."
-  justification: "In the stated situation the trade-off for 'Line Weight' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Keep one weight for a flat diagram. State that the drawing is a diagram."
+    justification: "This exception is permitted only for the stated line situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: One line weight flattens a form and hides overlap. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "example-drawing"
-  relevance: "Source supports principle 'Line Weight' (line-weight) of Line: Use line weight to show which edge is near and which edge turns away."
+    source_id: "ref-wikipedia-line-art"
+    relevance: "Reference 'Line art' (passage on edge, line) informs 'Line Weight' in line by supplying the underlying principle for this procedure: Use a heavier line on the near edge. Use a lighter line on the far edge. Break the line at a li."
+}
+evidence {
+    source_id: "ref-wikipedia-hatching"
+    relevance: "Reference 'Hatching' (passage on line) informs 'Line Weight' in line by supplying the underlying principle for this procedure: Use a heavier line on the near edge. Use a lighter line on the far edge. Break the line at a li."
 }
 related_guides: "line-break-the-lost-edge"
 related_guides: "observation-measure-negative-space"
