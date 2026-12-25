@@ -1,39 +1,44 @@
 id: "medium-rebuild-the-scene-for-the-medium"
 principle_id: "medium-change"
 title: "Change the scene to fit the new medium"
-when: "A film scene explains the plot in a long voiceover."
-when_not: "The scope of 'Medium Change' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Moving a story from prose to stage, radio, graphic novel, or interactive game and copying novelistic scenes that fight the new medium's grammar."
+when_not: "When the bounded break condition holds: Copy the scene as is only for a radio play that keeps the narration. State the form."
+prerequisites: "Current medium artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for adaptation"
 steps {
-  instruction: "Name the medium"
-  condition: "always"
-  expected: "Observable result after completing 'Name the medium'"
+    instruction: "Name the target medium and list its 3 native strengths (stage: live bodies in shared space and set pieces; radio: sound, voice, and imagination; interactive: player choice and consequence; comics: juxtaposition of panel image and gutter)"
+    condition: "During application of this principle"
+    expected: "Native-strength list drives scene reconstruction"
 }
 steps {
-  instruction: "Name its strength"
-  condition: "always"
-  expected: "Observable result after completing 'Name its strength'"
+    instruction: "Identify source scenes that rely on invisible interiority or descriptions the medium cannot render directly and find the medium-native equivalent (stage space action, sound motif, player dilemma, visual panel contrast)"
+    condition: "During application of this principle"
+    expected: "Every scene exploits a named medium strength"
 }
 steps {
-  instruction: "Rebuild the scene for that strength"
-  condition: "always"
-  expected: "Observable result after completing 'Rebuild the scene for that strength'"
+    instruction: "Cut or convert narration that explains what the medium can show directly"
+    condition: "During application of this principle"
+    expected: "Target script format uses native conventions (INT./EXT. slugs, stage directions, panel descriptions, or audio cues)"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Medium Change code artifact 1"
-  language: "rust"
-  body: "pub fn fits_medium(form: &str) -> bool { !form.is_empty() }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Medium-strength conversion table (novel -> stage vs radio)"
+    body: "Source beat: Protagonist secretly listens to parents arguing about her debt while pretending to read upstairs.\n\nStage conversion (live bodies, shared room, tension of presence):\n  Living room scene. Girl sits at staircase half-landing in view of audience (parents below unaware of exact angle). She holds book upside-down; her stillness and hand grip sell listening. Parents speak in guarded half-sentences; pause when floorboard creaks. -> Uses audience's visual access (dramatic irony) and live tension.\n\nRadio drama conversion (sound carries space and POV):\n  Close mic on girl's breathing over open book pages; muffled voices from downstairs separated by filter (door at distance); floorboard creaks in sharp close perspective; kettle whistle cuts argument off abruptly. -> Uses close/far acoustic perspective.\n\nComic conversion (panel + gutter):\n  Panel 1 wide two-shot parents at table; Panel 2 tight close on girl's eyes above page edge (no text); Panel 3 wordless gutter beat then caption of single overheard phrase.\nnote: Medium strength determines scene architecture, not just screenplay formatting."
 }
-pitfalls: "The film stops for a page of dialogue"
-pitfalls: "The stage has a camera close-up"
+fallbacks {
+    condition: "When the bounded break condition holds: Copy the scene as is only for a radio play that keeps the narration. State the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to medium rules before proceeding."
+}
+pitfalls: "A scene copied word for word from a novel drags in film."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Copy the scene as is only for a radio play that ke...)."
 verify {
-  method: "observation"
-  pass_condition: "The scene uses the new medium"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Medium-strength conversion table (novel -> stage vs radio))"
+    pass_condition: "Produced output satisfies the rule: Change the scene to fit the new medium"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The strengths of the medium carry the beat"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Native-strength list drives scene reconstruction (and subsequent step outcome 'Every scene exploits a named medium strength') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-adaptation"
+sources: "syn-medium-change"

@@ -1,39 +1,44 @@
 id: "voice-vary-sentence-length"
 principle_id: "sentence-rhythm"
 title: "Vary sentence length to control pace"
-when: "The chase reads at the same speed as the calm scene."
-when_not: "The scope of 'Sentence Rhythm' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "A paragraph reads monotonously in your mouth because every sentence is 18–24 words joined by \"and\" or starts with \"He/She\" plus subject-verb-object."
+when_not: "When the bounded break condition holds: Incantatory litanies, manifesto passages, or hypnotic trance sequences may repeat uniform sentence lengths intentionally for incantation effect; keep surrounding narrative prose varied to frame the pattern."
+prerequisites: "Current voice artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for creative-writing"
 steps {
-  instruction: "Read the paragraph aloud"
-  condition: "always"
-  expected: "Observable result after completing 'Read the paragraph aloud'"
+    instruction: "Count words per sentence across a paragraph and write numbers in margin (e.g. 19, 21, 18, 23) to see mechanical uniformity"
+    condition: "During application of this principle"
+    expected: "Length pattern exposed numerically"
 }
 steps {
-  instruction: "Mark sentence lengths"
-  condition: "always"
-  expected: "Observable result after completing 'Mark sentence lengths'"
+    instruction: "Group related long ideas and cut subordinating chains (and then... and then...) into one crisp short sentence at the point of impact or revelation"
+    condition: "During application of this principle"
+    expected: "Paragraph contains at least one sentence <= 8 words and one longer flowing sentence 20-35 words"
 }
 steps {
-  instruction: "Change where the pace lags"
-  condition: "always"
-  expected: "Observable result after completing 'Change where the pace lags'"
+    instruction: "Vary sentence openings (prepositional phrase, participial clause used sparingly, dialogue beat, object-first emphasis) and read paragraph aloud at natural breath rate"
+    condition: "During application of this principle"
+    expected: "No three consecutive sentences begin with same pronoun and cadence matches scene tension"
+}
+steps {
+    instruction: "Use fragments deliberately only at high-impact beats where short syntax mirrors perception, never as lazy default punctuation"
+    condition: "During application of this principle"
+    expected: "Fragment earns emphasis by surrounding sentence contrast"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Sentence Rhythm code artifact 1"
-  language: "rust"
-  body: "pub fn varies(lengths: &[usize]) -> bool { if lengths.len() < 2 { true } else { lengths[0] != lengths[1] } }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Monotonous cadence reshaped for tension release and punch"
+    body: "Before (lengths 21, 19, 21, 20 words, all starting with subject):\nThe key turned in the lock with a dry metallic scrape that echoed down the corridor and she froze on the stairs. Her hand tightened around the rail while the door below began to swing slowly inward and she looked for a place to hide. The light from the hallway spilled across the landing and touched the hem of her coat as she pressed against the wall. She could hear him breathing on the other side of the banister and she knew that he was already looking up.\n\nAfter (lengths 21, 5, 17, 3, 12 words):\nThe key turned with a dry metallic scrape that echoed down the corridor, and she froze on the stairs. The door swung inward. Yellow hallway light spilled across the landing, reaching her coat hem while she pressed into the narrow gap behind the banister. He was breathing below her. Looking up.\n\nnote: Short sentences placed at shock beats accelerate pulse; longer sentences carry setup and physical detail."
 }
-pitfalls: "The tense scene has no speed"
-pitfalls: "The paragraph drones"
+fallbacks {
+    condition: "When the bounded break condition holds: Incantatory litanies, manifesto passages, or hypnotic trance sequences may"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to voice rules before proceeding."
+}
+pitfalls: "One sentence length flattens the rhythm and the tension."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Incantatory litanies, manifesto passages, or hypno...)."
 verify {
-  method: "observation"
-  pass_condition: "Short sentences carry the fast beat"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Target paragraph contains sentences spanning at least 3 distinct length buckets (<8, 8-20, >20 words) unless deliberate monotone is the stated stylistic device"
+    limit: "Metric monotony fix works for narrative prose; incantatory or procedural repetition intentionally keeps lengths even"
 }
-verify {
-  method: "observation"
-  pass_condition: "Long sentences carry the slow beat"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "example-creative-writing"
+sources: "syn-sentence-rhythm"

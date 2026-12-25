@@ -1,39 +1,45 @@
 id: "magic-keep-a-rule-ledger"
 principle_id: "rule-ledger"
 title: "Write the magic rules in one ledger"
-when: "The hero uses a power that the rules banned last chapter."
-when_not: "The scope of 'Rule Ledger' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Writing a multi-book series or long campaign setting where magic or technology rules change between chapters to suit scenes."
+when_not: "When the bounded break condition holds: Add a rule in the story only when the ledger records it. State the scene."
+prerequisites: "Current magic artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for worldbuilding"
 steps {
-  instruction: "List each rule"
-  condition: "always"
-  expected: "Observable result after completing 'List each rule'"
+    instruction: "Create a canonical rule ledger table with columns: Rule ID, Name, Source, Trigger, Effect, Limit, Cost, Known Exceptions"
+    condition: "During application of this principle"
+    expected: "Every magical or technological capability maps to one ledger row ID"
 }
 steps {
-  instruction: "List each exception"
-  condition: "always"
-  expected: "Observable result after completing 'List each exception'"
+    instruction: "Record exceptions explicitly as separate rows with required conditions (bloodline, relic, sacrifice, weather window) rather than unrecorded plot exemptions"
+    condition: "During application of this principle"
+    expected: "Exceptions carry their own cost or narrow trigger condition"
 }
 steps {
-  instruction: "Check each scene"
-  condition: "always"
-  expected: "Observable result after completing 'Check each scene'"
+    instruction: "Run scene continuity pass against ledger before drafting and during revision, flagging every use of power without ledger reference"
+    condition: "During application of this principle"
+    expected: "Continuity checklist catches power inflation before publication"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Rule Ledger code artifact 1"
-  language: "rust"
-  body: "pub fn in_ledger(rule: &str, ledger: &[&str]) -> bool { ledger.contains(&rule) }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Canonical magic rule ledger format with exception rows"
+    body: "| Rule ID | Name | Source & Mechanism | Effect & Range | Hard Limit | Cost / Waste | Exception (narrow) |\n|---|---|---|---|---|---|---|\n| R-01 | Emberbind | Stored heat in volcanic glass drawn along carved runes | Ignites up to 2 kg wood within 5 m line-of-sight | Cannot ignite living tissue or water; max 3 charges per tablet | Rune tablet cracks after 3 uses; residual heat burns caster's palm if held | Glass bathed in temple spring water gains +1 charge (R-01a) |\n| R-01a | Spring-tempered glass | Mineral quench in blessed spring water | Raises charge cap from 3 to 4 on tablets | Works only on first firing cycle; cannot recharge spent glass | Spring water batch degrades after 30 days (efficacy halves every 10 days) | None recorded |\n| R-02 | Ashspeech | Vibration of cooled ash in enclosed space | Carries voice 30 m through air to marked listener | Blocked by moving water wall > 1 m thick; cannot carry images | Drains warmth from speaker's breath (frostbite risk in cold rooms) | Speaker in fever ignores 20% range penalty at double fatigue cost |\n\nLedger audit rule -> If a scene shows magic not in ledger, add row and cost BEFORE manuscript continues, then check earlier scenes for retroactive contradictions.\nnote: Keep one single source of truth ledger per series, versioned alongside manuscript drafts."
 }
-pitfalls: "A new power appears with no rule"
-pitfalls: "The climax breaks the ledger"
+fallbacks {
+    condition: "When the bounded break condition holds: Add a rule in the story only when the ledger records it. State the scene."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to magic rules before proceeding."
+}
+pitfalls: "A rule that lives only in the author head breaks in chapter twenty."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Add a rule in the story only when the ledger recor...)."
 verify {
-  method: "observation"
-  pass_condition: "Each rule is in the ledger"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Canonical magic rule ledger format with exception rows)"
+    pass_condition: "Produced output satisfies the rule: Write the rules of the magic in one ledger"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Each scene follows the ledger"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Every magical or technological capability maps to one ledger row ID (and subsequent step outcome 'Exceptions carry their own cost or narrow trigger condition') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-worldbuilding"
+sources: "ref-wikipedia-magic-in-fiction-2"
+sources: "ref-wikipedia-magic-in-fiction-2-2"

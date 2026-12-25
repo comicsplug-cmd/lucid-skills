@@ -1,33 +1,44 @@
 id: "document-purpose-show-the-problem"
 principle_id: "problem-first"
-title: "Open with the problem."
-when: "A document starts with installation or code before the problem."
-when_not: "The scope of 'Problem First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Open with the problem"
+when: "Writing an API reference page, library README, or code snippet section that starts immediately with class definitions and parameters without saying what problem it solves."
+when_not: "When the bounded break condition holds: Open with the code only when the reader already knows the problem and looks for a reference entry."
+prerequisites: "Current document purpose artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for technical-documentation"
 steps {
-  instruction: "Write the problem in one or two sentences."
-  condition: "always"
-  expected: "Observable result after completing 'Write the problem in one or two sentences'"
+    instruction: "State the concrete problem and when reader needs this API in first 2 sentences (who uses it, for what outcome, under what constraint)"
+    condition: "During application of this principle"
+    expected: "Problem statement names trigger situation and outcome"
 }
 steps {
-  instruction: "Show who has the problem."
-  condition: "always"
-  expected: "Observable result after completing 'Show who has the problem'"
+    instruction: "State briefly what this tool or API does not do if boundary confusion is common"
+    condition: "During application of this principle"
+    expected: "Scope boundary prevents wrong-library selection"
 }
 steps {
-  instruction: "Put the code and the install steps after the problem."
-  condition: "always"
-  expected: "Observable result after completing 'Put the code and the install steps after the problem'"
+    instruction: "Present code example and parameters AFTER problem statement and before deep implementation detail"
+    condition: "During application of this principle"
+    expected: "Reader understands why to read code before seeing signature"
 }
-pitfalls: "The first screen shows flags with no problem."
-pitfalls: "The reader cannot tell if the tool fits the task."
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "API section rewrite from class-first to problem-first"
+    body: "Before:\nclass RetrySession(BaseSession, HTTPAdapter): ...\nParameters: retries (int), backoff_factor (float), status_forcelist (Iterable[int]).\n\nAfter:\nWhen a network call fails because of a brief gateway timeout (502/503) or connection reset, manual retry loops clutter every endpoint in your code. `RetrySession` is a small HTTP session wrapper that retries transient failures with exponential backoff automatically. It does not retry non-idempotent POST requests by default, to avoid duplicating orders.\n\nUse it when you call third-party REST APIs that return temporary 503s:\n```python\nfrom acme.http import RetrySession\nsession = RetrySession(max_retries=3, backoff_seconds=0.5)\nresp = session.get(\"https://api.example.com/status\")\nprint(resp.status_code)  # 200 (after 1 retry)\n```\n\n## Parameters\n- max_retries (int, default 3): Maximum retry attempts after initial request.\n- backoff_seconds (float, default 0.5): Initial sleep duration; doubles each attempt (0.5s, 1s, 2s)."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Open with the code only when the reader already knows the problem and looks for"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to document-purpose rules before proceeding."
+}
+pitfalls: "A reader who does not see the problem cannot judge if the code is the answer."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Open with the code only when the reader already kn...)."
 verify {
-  method: "observation"
-  pass_condition: "The first section names the problem."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (API section rewrite from class-first to problem-first)"
+    pass_condition: "Produced output satisfies the rule: Show what problem the code solves before you show the code"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The code follows the problem."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Problem statement names trigger situation and outcome (and subsequent step outcome 'Scope boundary prevents wrong-library selection') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "writethedocs-guide-3"

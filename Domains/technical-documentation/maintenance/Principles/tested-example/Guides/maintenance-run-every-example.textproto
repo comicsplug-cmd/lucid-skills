@@ -1,33 +1,45 @@
 id: "maintenance-run-every-example"
 principle_id: "tested-example"
-title: "Run every example before release."
-when: "A document has code examples that no one runs."
-when_not: "The scope of 'Tested Example' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Run every example before release"
+when: "Publishing docs with code examples that were pasted from an old blog post, edited by hand for brevity, and never executed against the current release."
+when_not: "When the bounded break condition holds: Skip the run only for an example that needs hardware you do not have. Mark it as untested."
+prerequisites: "Current maintenance artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for technical-documentation"
 steps {
-  instruction: "Run each example in a clean environment."
-  condition: "always"
-  expected: "Observable result after completing 'Run each example in a clean environment'"
+    instruction: "Extract every code block from markdown docs into executable test files via a doc-test runner or script that strips output annotations"
+    condition: "During application of this principle"
+    expected: "Each documented snippet becomes executable test artifact in CI"
 }
 steps {
-  instruction: "Compare the output with the text."
-  condition: "always"
-  expected: "Observable result after completing 'Compare the output with the text'"
+    instruction: "Run snippets in a fresh clean environment (fresh container or new virtualenv with only documented dependencies installed)"
+    condition: "During application of this principle"
+    expected: "Tests prove snippet needs only stated prerequisites"
 }
 steps {
-  instruction: "Fix or remove each example that fails."
-  condition: "always"
-  expected: "Observable result after completing 'Fix or remove each example that fails'"
+    instruction: "Compare actual stdout or return value against the Expected output block in the doc and fail CI on any mismatch"
+    condition: "During application of this principle"
+    expected: "Docs cannot merge when example output drifts from actual library output"
 }
-pitfalls: "The example needs an env var that the text does not name."
-pitfalls: "The output changed in a new release."
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Python script to execute extracted doc code blocks and verify expected output"
+    language: "python"
+    body: "import subprocess, sys, re\n\ndef check_snippets(markdown_text: str) -> int:\n    \"\"\"Execute python code blocks carrying '# EXPECTED:' and compare stdout.\"\"\"\n    blocks = re.findall(r'```python\\n(.*?)```', markdown_text, re.S)\n    failures = 0\n    for idx, block in enumerate(blocks, 1):\n        m = re.search(r'^# EXPECTED: (.*)$', block, re.M)\n        code = re.sub(r'^# EXPECTED: .*(?:\\n|$)', '', block, flags=re.M)\n        proc = subprocess.run([sys.executable, '-I', '-c', code], capture_output=True, text=True, timeout=15)\n        actual = proc.stdout.strip()\n        expected = m.group(1).strip() if m else None\n        ok = (proc.returncode == 0) and (expected is None or actual == expected)\n        print(f'snippet {idx}: {\"PASS\" if ok else \"FAIL\"} (stdout={actual!r})')\n        if not ok:\n            failures += 1\n    return failures\n\nsample_doc = '''Example:\\n```python\\nprint(2 + 3)\\n# EXPECTED: 5\\n```'''\nif check_snippets(sample_doc) != 0:\n    raise SystemExit(1)"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Skip the run only for an example that needs hardware you do not have. Mark it"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to maintenance rules before proceeding."
+}
+pitfalls: "An example that fails costs more trust than no example."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Skip the run only for an example that needs hardwa...)."
 verify {
-  method: "observation"
-  pass_condition: "Each example runs in a clean environment."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Python script to execute extracted doc code blocks and verif)"
+    pass_condition: "Produced output satisfies the rule: Run each example before you publish it"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Each shown output matches the real output."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Each documented snippet becomes executable test artifact in CI (and subsequent step outcome 'Tests prove snippet needs only stated prerequisites') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "writethedocs-guide-4"

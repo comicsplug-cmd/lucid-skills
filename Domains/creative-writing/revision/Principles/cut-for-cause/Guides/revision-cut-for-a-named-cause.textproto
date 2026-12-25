@@ -1,39 +1,44 @@
 id: "revision-cut-for-a-named-cause"
 principle_id: "cut-for-cause"
 title: "Cut a line only for a named cause"
-when: "A good line is cut because the editor was tired."
-when_not: "The scope of 'Cut For Cause' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Line-editing a draft by deleting favourite sentences at random or trimming adjectives mechanically without diagnosing what is broken in the passage."
+when_not: "When the bounded break condition holds: When cutting for a strict external word-count ceiling (contest cap, magazine commission), priority function beats cause preference only after duplicate and off-voice cuts are exhausted; log any remaining loss of texture."
+prerequisites: "Current revision artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for creative-writing"
 steps {
-  instruction: "Name the cause"
-  condition: "always"
-  expected: "Observable result after completing 'Name the cause'"
+    instruction: "Tag the specific failure cause before deleting anything: slow pacing, repetition of known fact, voice mismatch, redundant gesture, or scene with zero function"
+    condition: "During application of this principle"
+    expected: "Every proposed cut has one named diagnosis tag"
 }
 steps {
-  instruction: "Cut the line"
-  condition: "always"
-  expected: "Observable result after completing 'Cut the line'"
+    instruction: "For repeated information, identify which instance carries the stronger image or emotional turn and delete the weaker duplicate"
+    condition: "During application of this principle"
+    expected: "Only one version of each fact remains and the kept one is the best-written"
 }
 steps {
-  instruction: "Check the scene still works"
-  condition: "always"
-  expected: "Observable result after completing 'Check the scene still works'"
+    instruction: "For voice mismatch, compare offending words against character POV vocabulary and education level and rewrite in-voice rather than just shortening"
+    condition: "During application of this principle"
+    expected: "Remaining line sounds like viewpoint character rather than generic narrator"
+}
+steps {
+    instruction: "Re-read 3 paragraphs before and after cut to confirm cause-and-effect transitions and pronoun references still connect"
+    condition: "During application of this principle"
+    expected: "Cut leaves zero orphan pronouns or missing causal links"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Cut For Cause code artifact 1"
-  language: "rust"
-  body: "pub fn has_cause(cause: &str) -> bool { !cause.is_empty() }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Paragraph trim with named cut causes instead of blind adjective removal"
+    body: "Original:\nNora slowly walked across the small cramped room to the old wooden door. Her heart beat very fast inside her chest and she felt extremely scared because she remembered that the man with the gun was in the hallway behind the door. She reached out her hand and put her fingers on the cold brass handle of the old wooden door.\n\nEdited (causes named):\n- Cut \"across the small cramped room to the old wooden door\" (repetition — door repeated 3 times; establish once).\n- Cut \"slowly\" and \"extremely scared / heart beat very fast\" (redundant emotion label replaced by specific physical behaviour).\n- Cut second handle description repetition (same-object re-introduction).\nResult:\nNora crossed the room and pressed two fingers against the cold brass handle. Gunman behind it. She held her breath and counted to three.\n\nnote: Cause-tagged edits preserve concrete nouns (cold brass handle) and cut duplicated framing."
 }
-pitfalls: "The cut removes a needed clue"
-pitfalls: "The scene loses its turn"
+fallbacks {
+    condition: "When the bounded break condition holds: When cutting for a strict external word-count ceiling (contest cap, magazine"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to revision rules before proceeding."
+}
+pitfalls: "A cut with no cause removes a line that may carry the scene."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: When cutting for a strict external word-count ceil...)."
 verify {
-  method: "observation"
-  pass_condition: "Each cut has a named cause"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Each deleted passage has a one-line cut cause logged in edit notes and zero deleted lines removed solely because of length target"
+    limit: "Named-cause log proves author reasoning, not that an outside reader agrees with the diagnosis"
 }
-verify {
-  method: "observation"
-  pass_condition: "The scene works after the cut"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "example-creative-writing"
+sources: "syn-cut-for-cause"

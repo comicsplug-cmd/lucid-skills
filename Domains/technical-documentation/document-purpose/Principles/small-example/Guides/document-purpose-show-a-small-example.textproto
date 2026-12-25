@@ -1,33 +1,50 @@
 id: "document-purpose-show-a-small-example"
 principle_id: "small-example"
-title: "Show a small example that runs."
-when: "A document lists features but shows no code."
-when_not: "The scope of 'Small Example' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Show a small example that runs"
+when: "Adding code examples to docs where \"Hello world\" is a 120-line enterprise setup with 4 imports, config files, and mocked databases unrelated to the concept."
+when_not: "When the bounded break condition holds: Give a longer example only when the task needs more than one step. Keep each step small."
+prerequisites: "Current document purpose artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for technical-documentation"
 steps {
-  instruction: "Write the smallest code that runs."
-  condition: "always"
-  expected: "Observable result after completing 'Write the smallest code that runs'"
+    instruction: "Write the smallest runnable example that exercises the single concept being explained and nothing else (one concept per snippet, <= 15 lines typical)"
+    condition: "During application of this principle"
+    expected: "Example fits on one screen without scrolling"
 }
 steps {
-  instruction: "Show the input and the output."
-  condition: "always"
-  expected: "Observable result after completing 'Show the input and the output'"
+    instruction: "Use realistic meaningful values instead of placeholder variables where domain clarity helps"
+    condition: "During application of this principle"
+    expected: "Inputs demonstrate real usage pattern"
 }
 steps {
-  instruction: "Run the example before you publish it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the example before you publish it'"
+    instruction: "Show exact input and exact printed or returned output immediately below or beside snippet in output block"
+    condition: "During application of this principle"
+    expected: "Reader knows what correct execution looks like before running"
 }
-pitfalls: "The example needs a hidden setup step."
-pitfalls: "The output in the text differs from the real output."
+steps {
+    instruction: "Delete any imports or setup lines not needed to run the example in a fresh interpreter"
+    condition: "During application of this principle"
+    expected: "Example runs as-is without hidden missing lines"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Minimal runnable Python example demonstrating retry backoff"
+    language: "python"
+    body: "import time\n\ndef retry_on_timeout(fn, attempts: int = 3):\n    for attempt in range(1, attempts + 1):\n        try:\n            return fn()\n        except TimeoutError:\n            if attempt == attempts:\n                raise\n            time.sleep(0.5 * (2 ** (attempt - 1)))\n\n# Demo with a function that fails twice, then succeeds\nstate = {'calls': 0}\ndef flaky_api() -> str:\n    state['calls'] += 1\n    if state['calls'] < 3:\n        raise TimeoutError('gateway timeout')\n    return 'OK: fetched'\n\nprint(retry_on_timeout(flaky_api))\n# Output:\n# OK: fetched"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Give a longer example only when the task needs more than one step. Keep each"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to document-purpose rules before proceeding."
+}
+pitfalls: "A reader trusts a complete example more than a list of features."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Give a longer example only when the task needs mor...)."
 verify {
-  method: "observation"
-  pass_condition: "The example runs as written."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Minimal runnable Python example demonstrating retry backoff)"
+    pass_condition: "Produced output satisfies the rule: Give one small code example that runs"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The output in the text matches the real output."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Example fits on one screen without scrolling (and subsequent step outcome 'Inputs demonstrate real usage pattern') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "writethedocs-guide-4"

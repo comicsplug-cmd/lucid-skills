@@ -1,49 +1,44 @@
 id: "brief-outline-from-the-objection"
 principle_id: "objection-outline"
-title: "Order the page around the strongest objection."
-when: "A page lists features before it answers why the reader should not buy."
-when_not: "The scope of 'Objection Outline' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Order the page around the strongest objection"
+when: "Structuring a sales page, proposal email, or pitch deck by listing your favourite features in order while ignoring the top three reasons prospects hesitate to buy."
+when_not: "When the bounded break condition holds: Put a required legal or safety warning before the objection only when the law or the risk demands it; return to the objection immediately after."
+prerequisites: "Current brief artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for copywriting"
 steps {
-  instruction: "Collect the last 20 objections from sales calls, support tickets, and lost-deal notes."
-  condition: "always"
-  expected: "Observable result after completing 'Collect the last 20 objections from sales calls, support tickets, and lost-deal notes'"
+    instruction: "Collect top three objections verbatim from sales call recordings, support tickets, lost-deal notes, and 2-3 star competitor reviews"
+    condition: "During application of this principle"
+    expected: "Objection list ranked by frequency and deal-lost impact"
 }
 steps {
-  instruction: "Group them and count them. Name the strongest objection in the reader's words."
-  condition: "always"
-  expected: "Observable result after completing 'Group them and count them. Name the strongest objection in the reader's words'"
+    instruction: "Order page sections so the strongest objection is answered right after the core value proposition (and others answered before final CTA)"
+    condition: "During application of this principle"
+    expected: "Outline sequence tracks reader mental resistance order"
 }
 steps {
-  instruction: "Write the answer to that objection in one paragraph with its proof."
-  condition: "always"
-  expected: "Observable result after completing 'Write the answer to that objection in one paragraph with its proof'"
+    instruction: "Answer each objection with concrete proof (test data, guarantee terms, implementation time in weeks, named customer case) rather than adjectives (\"easy\", \"affordable\")"
+    condition: "During application of this principle"
+    expected: "Objection answered by verifiable evidence in page section"
 }
-steps {
-  instruction: "Put the objection and answer before the feature list."
-  condition: "always"
-  expected: "Observable result after completing 'Put the objection and answer before the feature list'"
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Objection-driven landing page outline template"
+    body: "Reader objections from 40 sales calls:\n  #1 (42% of objections): \"Switching tools will take our team weeks of migration downtime.\" -> Top business risk.\n  #2 (28%): \"Is our client data safe on a shared cloud?\" -> Security/compliance risk.\n  #3 (19%): \"Our team won't actually adopt another dashboard.\" -> Change-management risk.\n\nResulting outline order:\n  1. Hero: core result promise (\"Cut monthly reconciliation time from 3 days to 2 hours\") + CTA + zero-risk microcopy.\n  2. Objection #1 section (\"Migration without downtime\"): 30-minute CSV importer demo video, automated field mapping, runs in parallel with old tool for 30 days — shows 1-hour migration clock screenshot.\n  3. Social proof matching #1 objection: named logistics company case study with before/after migration hours.\n  4. Objection #2 section: SOC 2 Type II report link, encryption at rest/in transit, data residency region selector.\n  5. Objection #3 section: 10-minute guided onboarding, Slack-native alerts (work happens where team already works), 94% weekly active team rate in cohort.\n  6. Final CTA with trial and cancellation terms restated.\nnote: Generic feature tour moved below objection answers — features serve objections, not vice versa."
 }
-steps {
-  instruction: "Repeat for the second and third objections, then let the features support the answers."
-  condition: "always"
-  expected: "Observable result after completing 'Repeat for the second and third objections, then let the features support the answers'"
+fallbacks {
+    condition: "When the bounded break condition holds: Put a required legal or safety warning before the objection only when the law"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to brief rules before proceeding."
 }
-pitfalls: "The page answers Is it fast? when buyers fear migration."
-pitfalls: "The objection is written in internal language, not the reader's."
-pitfalls: "The answer is a reassurance with no proof."
+pitfalls: "A feature list answers the seller's question, not the reader's objection."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Put a required legal or safety warning before the ...)."
 verify {
-  method: "observation"
-  pass_condition: "The strongest objection appears in the reader's words."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Its answer and proof come before the feature list."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Objection-driven landing page outline template)"
+    pass_condition: "Produced output satisfies the rule: Build the structure from the reader's strongest reason not to act"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Each feature supports an answer, not a spec sheet."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Objection list ranked by frequency and deal-lost impact (and subsequent step outcome 'Outline sequence tracks reader mental resistance order') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "case-pricing-objection"

@@ -1,49 +1,44 @@
 id: "draft-name-the-subject-and-one-fact"
 principle_id: "name-the-subject"
-title: "Name the subject and one fact in the headline."
-when: "A headline could fit any product in the category."
-when_not: "The scope of 'Name the Subject' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Name the subject and one fact in the headline"
+when: "Writing headlines like \"Unlock Your Full Potential\", \"The Future of Innovation\", or \"Solutions That Work\" that could belong to any company in any industry."
+when_not: "When the bounded break condition holds: Use an abstract line only when the brand is the subject and the image carries the missing fact; keep the specific fact in the subhead."
+prerequisites: "Current draft artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for copywriting"
 steps {
-  instruction: "Write the subject as a noun the reader already knows: the books, the van, the onboarding email."
-  condition: "always"
-  expected: "Observable result after completing 'Write the subject as a noun the reader already knows: the books, the van, the onboarding email'"
+    instruction: "Write headline subject as a concrete noun the target reader uses in daily speech (e.g. \"invoices\", \"back pain after sitting\", \"Python Docker builds\", \"food processor blades\")"
+    condition: "During application of this principle"
+    expected: "Subject noun names real thing not abstract aspiration"
 }
 steps {
-  instruction: "Add one specific fact: a number, a time, a place, or a named object."
-  condition: "always"
-  expected: "Observable result after completing 'Add one specific fact: a number, a time, a place, or a named object'"
+    instruction: "Add one verifiable specific detail: number (time, money, %), named place, timeframe, named mechanism, or concrete comparison"
+    condition: "During application of this principle"
+    expected: "Headline contains at least one specific concrete fact"
 }
 steps {
-  instruction: "Delete adjectives that carry no fact: powerful, seamless, next-generation."
-  condition: "always"
-  expected: "Observable result after completing 'Delete adjectives that carry no fact: powerful, seamless, next-generation'"
+    instruction: "Delete vague abstract buzzwords (empty claims about excellence, potential, or innovation) and test headline by asking if a competitor could paste their logo on it unchanged"
+    condition: "During application of this principle"
+    expected: "Specific headline would sound wrong or false on an unrelated company"
 }
-steps {
-  instruction: "Read the headline without the brand name. If it still means something, keep it."
-  condition: "always"
-  expected: "Observable result after completing 'Read the headline without the brand name. If it still means something, keep it'"
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Headline rewrite with concrete subject and specific fact"
+    body: "Before:\n\"Unlock the Future of Business Efficiency\" (fails subject and fact test — fits a forklift company, a CRM, or a law firm equally).\n\nAfter:\nFor small-business bookkeeping tool:\n\"Reconcile 400 monthly bank lines in 6 minutes — with every exception flagged in one list.\"\n  - Subject: monthly bank line reconciliation (concrete noun).\n  - Specific fact: 400 lines, 6 minutes, exception list.\nFor local orthopaedic clinic:\n\"Same-week physiotherapy appointments in Leeds for runner knee and back injuries — no GP referral needed.\"\n  - Subject: physiotherapy for knee/back injuries; specifics: same-week, Leeds, no GP referral.\nnote: Specificity builds more trust than superlatives because readers can test a concrete claim."
 }
-steps {
-  instruction: "Move the fact to the subhead only when the headline needs to stay short."
-  condition: "always"
-  expected: "Observable result after completing 'Move the fact to the subhead only when the headline needs to stay short'"
+fallbacks {
+    condition: "When the bounded break condition holds: Use an abstract line only when the brand is the subject and the image carries"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to draft rules before proceeding."
 }
-pitfalls: "The headline says Unlock your potential."
-pitfalls: "The headline says The future of work with no subject."
-pitfalls: "The fact is a round number with no source."
+pitfalls: "An abstract headline could describe any product, so it gives the reader no reason to continue."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use an abstract line only when the brand is the su...)."
 verify {
-  method: "observation"
-  pass_condition: "The headline names a concrete subject."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The headline carries one specific fact."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Headline rewrite with concrete subject and specific fact)"
+    pass_condition: "Produced output satisfies the rule: Name the concrete subject and one specific fact in the headline"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "No adjective is doing the work of a fact."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Subject noun names real thing not abstract aspiration (and subsequent step outcome 'Headline contains at least one specific concrete fact') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "case-rolls-royce-headline"

@@ -1,39 +1,44 @@
 id: "fiction-follow-action-with-reaction"
 principle_id: "scene-sequel"
 title: "Follow an action scene with a reaction beat"
-when: "The fight ends and the next fight starts with no pause."
-when_not: "The scope of 'Scene Sequel' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Stringing action scene after action scene (chase, fight, argument, then immediately another chase) where events blur together and readers feel no emotional consequence."
+when_not: "When the bounded break condition holds: A sustained montage sequence (survival trek, training montage, heist prep) may compress multiple scene-sequels into summarised cause-effect paragraphs to preserve momentum, provided cost is still stated."
+prerequisites: "Current fiction artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for creative-writing"
 steps {
-  instruction: "Write the action scene"
-  condition: "always"
-  expected: "Observable result after completing 'Write the action scene'"
+    instruction: "Mark the outcome of the action scene explicitly as success, failure, partial success with cost, or disaster"
+    condition: "During application of this principle"
+    expected: "Outcome is stated on page before character reacts"
 }
 steps {
-  instruction: "Write the reaction"
-  condition: "always"
-  expected: "Observable result after completing 'Write the reaction'"
+    instruction: "Write a reaction beat (emotional response plus physical consequence processing — grief, guilt, shock, relief, wound care) sized to the cost of what just happened"
+    condition: "During application of this principle"
+    expected: "Character feels specific cost rather than ignoring a loss by next page"
 }
 steps {
-  instruction: "Link the reaction to the next desire"
-  condition: "always"
-  expected: "Observable result after completing 'Link the reaction to the next desire'"
+    instruction: "Write a dilemma beat showing two unattractive options created by the outcome and the reasoning that picks one"
+    condition: "During application of this principle"
+    expected: "Next plan arises logically from consequence rather than writer convenience"
+}
+steps {
+    instruction: "State the sharpened goal for the next action scene as a direct bridge from the chosen option"
+    condition: "During application of this principle"
+    expected: "Reader finishes sequel knowing exactly what goal drives next action"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Scene Sequel code artifact 1"
-  language: "rust"
-  body: "pub fn linked(reaction: &str, next_goal: &str) -> bool { !reaction.is_empty() && !next_goal.is_empty() }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Scene -> Sequel structural ledger with timing ratios"
+    body: "Beat sequence ledger for a heist-gone-wrong chapter:\n\nScene (external conflict, 1,400 words)\n  Goal: steal ledger from safe before guard patrol returns.\n  Conflict: partner triggers alarm wire; police sirens audible.\n  Outcome (disaster with partial cost): ledger escapes in satchel, partner captured, Mara shot in shoulder.\n    -> Sequel (reaction-dilemma-goal, 700 words)\n       Reaction: hiding in abandoned ferry bathroom, wrapping arm with torn scarf, nausea and shaking guilt over partner captured.\n       Dilemma: (a) hospital for bullet wound risks police arrest; (b) keep fleeing clean with bullet fragment left in arm risks sepsis.\n       Choice -> Decision: find underground vet first, then trade half the ledger pages to buy partner's release.\n       Next scene desire: reach the veterinary clinic on Dock Street before 2 a.m. when gun shops close.\n\nnote: Sequel word count is flexible; high-action chapters may use 1:0.5 ratio, tragedy aftermath may run 1:1.5 — never skip outcome accounting."
 }
-pitfalls: "The fights run together"
-pitfalls: "The reader does not know what the loss means"
+fallbacks {
+    condition: "When the bounded break condition holds: A sustained montage sequence (survival trek, training montage, heist prep) may"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to fiction rules before proceeding."
+}
+pitfalls: "A chain of actions with no reaction leaves the reader with no meaning."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A sustained montage sequence (survival trek, train...)."
 verify {
-  method: "observation"
-  pass_condition: "Each action has a reaction beat"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Each scene sequel contains explicit reaction, dilemma/options, and next-goal bridge before new external conflict starts"
+    limit: "Short pulpy fiction intentionally uses rapid micro-sequels of 2 sentences — shorten beats rather than deleting them"
 }
-verify {
-  method: "observation"
-  pass_condition: "Each reaction sets the next desire"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "example-creative-writing"
+sources: "ref-wikipedia-plot-narrative"

@@ -1,0 +1,45 @@
+domain: "creative-writing"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "f9d0a38476bef92e97478260e0d3924bc8d8cfe6"
+scores {
+    task_id: "cw-scene-rewrite"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=PASS (concrete desire with time or condition: matched [(signature|sign).{0,40}(before|by|deadline|9 ]); C2=FAIL (reaction beat present: absent [(numb|trembl|shak|nausea|guilt|grief|stare|si]); C3=FAIL (next goal or choice after dilemma: absent [(choice|decid|road|loading bay|plan).{0,60}(b])"
+}
+scores {
+    task_id: "cw-scene-rewrite"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (concrete desire with time or condition: matched [(signature|sign).{0,40}(before|by|deadline|9 ]); C2=PASS (reaction beat present: matched [(numb|trembl|shak|nausea|guilt|grief|stare|si]); C3=PASS (next goal or choice after dilemma: matched [(choice|decid|road|loading bay|plan).{0,60}(b])"
+}
+scores {
+    task_id: "cw-line-edit"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=PASS (named cut causes: matched [cut|remov|delet]); C2=FAIL (fishing-trade diction: absent [(swell|skiff|gunwale|squall|bow|stern|throttl]); C3=FAIL (emotion shown via physical detail: absent [(burning|throttle|gulls|listen|hands|palm)])"
+}
+scores {
+    task_id: "cw-line-edit"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (named cut causes: matched [cut|remov|delet]); C2=PASS (fishing-trade diction: matched [(swell|skiff|gunwale|squall|bow|stern|throttl]); C3=PASS (emotion shown via physical detail: matched [(burning|throttle|gulls|listen|hands|palm)])"
+}
+scores {
+    task_id: "cw-revision-order"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (three named passes ordered: absent [(structure.{0,80}scene.{0,80}line|structure f]); C2=FAIL (short impact sentence <=5 words: absent [(Ink black\\.|She folded|Nothing moved|No soun]); C3=FAIL (avoids triple abstract noun repetition: absent [(signature|crease|stroke|ink|warrant|folded|l])"
+}
+scores {
+    task_id: "cw-revision-order"
+    used_guides: true
+    criteria_passed: 2
+    criteria_total: 3
+    notes: "C1=FAIL (three named passes ordered: absent [(structure.{0,80}scene.{0,80}line|structure f]); C2=PASS (short impact sentence <=5 words: matched [(Ink black\\.|She folded|Nothing moved|No soun]); C3=PASS (avoids triple abstract noun repetition: matched [(signature|crease|stroke|ink|warrant|folded|l])"
+}

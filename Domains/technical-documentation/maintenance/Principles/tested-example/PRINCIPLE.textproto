@@ -3,15 +3,15 @@ name: "Tested Example"
 law: "Run each example before you publish it."
 why: "An example that fails costs more trust than no example."
 how: "Run the example in a clean environment. Compare the output with the text."
-scope: "Situations in Maintenance that involve tested example."
+scope: "Applies to maintenance work in Technical Documentation when publishing docs with code examples that were pasted from an old blog post, edited by hand for brevity, and never executed against. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Skip the run only for an example that needs hardware you do not have. Mark it as untested."
-  justification: "In the stated situation the trade-off for 'Tested Example' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Skip the run only for an example that needs hardware you do not have. Mark it as untested."
+    justification: "This exception is permitted only for the stated maintenance situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: An example that fails costs more trust than no example. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "writethedocs-guide-4"
-  relevance: "Source supports principle 'Tested Example' (tested-example) of Maintenance: Run each example before you publish it."
+    source_id: "writethedocs-guide-4"
+    relevance: "Reference 'Write the Docs: How to write software documentation' (passage on example) informs 'Tested Example' in maintenance by supplying the underlying principle for this procedure: Run the example in a clean environment. Compare the output with the text."
 }
 related_guides: "document-purpose-show-a-small-example"

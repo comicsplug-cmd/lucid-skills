@@ -1,33 +1,44 @@
 id: "doc-types-choose-the-form"
 principle_id: "four-forms"
-title: "Choose the form from the need."
-when: "A document mixes a tutorial, a reference, and an explanation."
-when_not: "The scope of 'Four Forms' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Choose the form from the need"
+when: "Organising software documentation where beginner tutorials, task recipes, API parameter lists, and architecture theory are mixed into long unstructured READMEs."
+when_not: "When the bounded break condition holds: Combine two forms only when a short page needs both. State the form of each section."
+prerequisites: "Current doc types artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for technical-documentation"
 steps {
-  instruction: "Name the need of the reader."
-  condition: "always"
-  expected: "Observable result after completing 'Name the need of the reader'"
+    instruction: "Diagnose reader's immediate need: learning by doing (tutorial), achieving a specific work goal (how-to), looking up exact facts/types (reference), or understanding concepts and trade-offs (explanation)"
+    condition: "During application of this principle"
+    expected: "Each document assigned to exactly one primary form"
 }
 steps {
-  instruction: "Pick the matching form: tutorial, how-to, reference, or explanation."
-  condition: "always"
-  expected: "Observable result after completing 'Pick the matching form: tutorial, how-to, reference, or explanation'"
+    instruction: "Move mixed sections out into four separate linked documents (Tutorial, How-to guides, Reference, Explanation) with clear titles signalling form"
+    condition: "During application of this principle"
+    expected: "Reader knows whether they will follow steps or look up signatures"
 }
 steps {
-  instruction: "Move the other content to its own document."
-  condition: "always"
-  expected: "Observable result after completing 'Move the other content to its own document'"
+    instruction: "Link between forms explicitly at natural boundaries (end of tutorial links to related how-to and full reference) without embedding a tutorial inside reference tables"
+    condition: "During application of this principle"
+    expected: "Cross-links separate cleanly without form-mixing inside pages"
 }
-pitfalls: "A reference page turns into a tutorial."
-pitfalls: "A tutorial stops to explain the theory."
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Diataxis four-form mapping and anti-mixing table for a library"
+    body: "Form | Reader question | Writing rules | Example page in \"Acme CLI\" docs:\n  Tutorial (learning-oriented) | \"Teach me to use this from zero\" | Guided steps, predictable output, no deep theory detours | \"Tutorial: Build your first sync job in 10 minutes\"\n  How-to guide (task-oriented) | \"How do I achieve X in my real work?\" | Specific goal heading, numbered steps, brief context | \"How to sync an S3 bucket to a local folder\"\n  Reference (information-oriented) | \"What exact flags, types, and defaults exist?\" | Structured factual tables, complete parameter lists, no narrative opinion | \"--flag reference and config.toml schema\"\n  Explanation (understanding-oriented) | \"Why does it work this way? What trade-offs exist?\" | Concepts, design history, trade-offs, mental models | \"Explanation: Why sync uses content hashes over timestamps\"\n\nAnti-mixing check -> Never put 40-line story of how sync works inside middle of --flag reference table; move to Explanation page and link.\nnote: Four-form model follows the Diataxis documentation framework."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Combine two forms only when a short page needs both. State the form of each"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to doc-types rules before proceeding."
+}
+pitfalls: "A tutorial, a how-to guide, a reference, and an explanation each answer a different need."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Combine two forms only when a short page needs bot...)."
 verify {
-  method: "observation"
-  pass_condition: "Each document has one form."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Diataxis four-form mapping and anti-mixing table for a libra)"
+    pass_condition: "Produced output satisfies the rule: Match the document form to the need of the reader"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The form matches the need of the reader."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Each document assigned to exactly one primary form (and subsequent step outcome 'Reader knows whether they will follow steps or look up signatures') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "diataxis"

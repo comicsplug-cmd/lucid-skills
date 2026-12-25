@@ -1,50 +1,45 @@
 id: "brief-name-the-reader-and-the-action"
 principle_id: "one-reader-one-action"
-title: "Write the reader-action pair before the draft."
-when: "A page, email, or ad has no single reader or no single action."
-when_not: "The scope of 'One Reader, One Action' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Write the reader-action pair before the draft"
+when: "Writing copy addressed vaguely to \"everyone\" or mixing messaging for CFO, developer, and end-user inside one homepage paragraph."
+when_not: "When the bounded break condition holds: A page may carry a second low-commitment action only when it stays visually and verbally subordinate to the first."
+prerequisites: "Current brief artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for copywriting"
 steps {
-  instruction: "Write the reader as a role in a situation: a freelance designer who has just lost a client."
-  condition: "always"
-  expected: "Observable result after completing 'Write the reader as a role in a situation: a freelance designer who has just lost a client'"
+    instruction: "Write reader profile as a specific role in a specific situation (e.g. \"operations manager at a 200-person logistics firm drowning in manual Excel reconciliation\")"
+    condition: "During application of this principle"
+    expected: "Reader sentence names role, context, and pain moment"
 }
 steps {
-  instruction: "Write the action as a verb and an object: book a 20-minute portfolio review."
-  condition: "always"
-  expected: "Observable result after completing 'Write the action as a verb and an object: book a 20-minute portfolio review'"
+    instruction: "Write desired action as a single verb + object (e.g. \"book a 15-minute technical walkthrough\")"
+    condition: "During application of this principle"
+    expected: "One measurable action selected"
 }
 steps {
-  instruction: "Read every line and mark the reader or action it serves."
-  condition: "always"
-  expected: "Observable result after completing 'Read every line and mark the reader or action it serves'"
+    instruction: "Read each drafted sentence and cut or relocate any sentence that speaks only to a different reader or pitches a different action"
+    condition: "During application of this principle"
+    expected: "Every paragraph serves the named reader's journey toward the one action"
 }
-steps {
-  instruction: "Cut or move every line that serves a different reader or action."
-  condition: "always"
-  expected: "Observable result after completing 'Cut or move every line that serves a different reader or action'"
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Homepage opening rewritten for one reader and one action"
+    body: "Before (three audiences in one paragraph):\nWelcome to FlowStack, the all-in-one platform for developers, finance leaders, students, and enterprises! Automate anything with our flexible APIs, robust balance sheets, and fun templates. Try it free, schedule an enterprise demo, or explore our open-source SDK!\n\nAfter (brief: reader = finance operations lead at mid-market B2B firm; action = book 15-minute workflow audit call):\nManual invoice matching is eating 12 hours of your finance team's week. FlowStack matches invoices, POs, and bank lines automatically — with audit trails your controller will actually sign off on. Book a 15-minute workflow audit: bring one messy reconciliation file, and we'll map exactly where your team can cut close time this quarter.\n\nnote: Developer API pitch moves to a dedicated developer page reached by top nav \"Developers\" link."
 }
-steps {
-  instruction: "Put the pair above the draft and check the final copy against it."
-  condition: "always"
-  expected: "Observable result after completing 'Put the pair above the draft and check the final copy against it'"
+fallbacks {
+    condition: "When the bounded break condition holds: A page may carry a second low-commitment action only when it stays visually and"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to brief rules before proceeding."
 }
-pitfalls: "The reader is everyone who wants to grow."
-pitfalls: "The page asks for a demo and a newsletter signup with equal weight."
-pitfalls: "The action is learn more, which names no result."
+pitfalls: "Copy that addresses everyone and asks for everything moves no one."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A page may carry a second low-commitment action on...)."
 verify {
-  method: "observation"
-  pass_condition: "One reader is named in a role and situation."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "One action is named as a verb and object."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Homepage opening rewritten for one reader and one action)"
+    pass_condition: "Produced output satisfies the rule: Name one reader and one action before you write a sentence"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Every line serves that pair."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Reader sentence names role, context, and pain moment (and subsequent step outcome 'One measurable action selected') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "case-two-ctas"
 sources: "govuk-user-needs"

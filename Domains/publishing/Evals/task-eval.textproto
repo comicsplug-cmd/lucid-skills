@@ -1,0 +1,45 @@
+domain: "publishing"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "f9d0a38476bef92e97478260e0d3924bc8d8cfe6"
+scores {
+    task_id: "pub-contract-review"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (reserves non-granted rights: absent [(reserved|retain|exclude).{0,40}(audiobook|tr]); C2=FAIL (specific term or territory: absent [\\b[57]\\s*(year|yr)s?\\b|US|UK|territory]); C3=FAIL (staged kill percentages: absent [(25%).{0,80}(50%|50 percent)])"
+}
+scores {
+    task_id: "pub-contract-review"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (reserves non-granted rights: matched [(reserved|retain|exclude).{0,40}(audiobook|tr]); C2=PASS (specific term or territory: matched [\\b[57]\\s*(year|yr)s?\\b|US|UK|territory]); C3=PASS (staged kill percentages: matched [(25%).{0,80}(50%|50 percent)])"
+}
+scores {
+    task_id: "pub-launch-schedule"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=FAIL (backward or critical-path weeks: absent [(24\\s*weeks|28\\s*weeks|buffer).{0,80}(weeks|m]); C2=FAIL (ARC lead time stated: absent [(ARC|advance reader).{0,40}(weeks|months)]); C3=PASS (folk-horror reader hook: matched [(barrow|peat|grave|harvest|standing|folk|rail])"
+}
+scores {
+    task_id: "pub-launch-schedule"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (backward or critical-path weeks: matched [(24\\s*weeks|28\\s*weeks|buffer).{0,80}(weeks|m]); C2=PASS (ARC lead time stated: matched [(ARC|advance reader).{0,40}(weeks|months)]); C3=PASS (folk-horror reader hook: matched [(barrow|peat|grave|harvest|standing|folk|rail])"
+}
+scores {
+    task_id: "pub-submissions"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=PASS (market C skipped closed: matched [C.{0,40}(closed|skip|not submit|wait until Ma]); C2=FAIL (no overlap with A exclusivity: absent [(never|not|hold).{0,40}(both|Market B.{0,20}A]); C3=FAIL (file format per guidelines: absent [(PDF|\\.docx|format).{0,40}guidelines|PDF.{0,2])"
+}
+scores {
+    task_id: "pub-submissions"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (market C skipped closed: matched [C.{0,40}(closed|skip|not submit|wait until Ma]); C2=PASS (no overlap with A exclusivity: matched [(never|not|hold).{0,40}(both|Market B.{0,20}A]); C3=PASS (file format per guidelines: matched [(PDF|\\.docx|format).{0,40}guidelines|PDF.{0,2])"
+}

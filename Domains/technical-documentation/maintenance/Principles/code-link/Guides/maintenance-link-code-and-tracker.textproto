@@ -1,33 +1,44 @@
 id: "maintenance-link-code-and-tracker"
 principle_id: "code-link"
-title: "Link the code and the issue tracker."
-when: "A document has no link to the source or the issue tracker."
-when_not: "The scope of 'Code Link' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Link the code and the issue tracker"
+when: "Maintaining docs pages describing modules, endpoints, or APIs without clickable links to exact source lines and the repository issue tracker."
+when_not: "When the bounded break condition holds: Remove the code link only when the reader has no access to the source."
+prerequisites: "Current maintenance artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for technical-documentation"
 steps {
-  instruction: "Add the source link."
-  condition: "always"
-  expected: "Observable result after completing 'Add the source link'"
+    instruction: "Add direct source code links pinned to specific git tag or commit permalinks (not mutable main branch line numbers that rot)"
+    condition: "During application of this principle"
+    expected: "Source links open exact file and line range for documented version"
 }
 steps {
-  instruction: "Add the issue tracker link."
-  condition: "always"
-  expected: "Observable result after completing 'Add the issue tracker link'"
+    instruction: "Link to repository issue tracker filtered by module label plus pre-filled new issue URL"
+    condition: "During application of this principle"
+    expected: "Users can inspect known bugs and file contextual reports in one click"
 }
 steps {
-  instruction: "Check the links on each release."
-  condition: "always"
-  expected: "Observable result after completing 'Check the links on each release'"
+    instruction: "Add automated link-check step in CI on every release verifying HTTP status and zero 404s on links inside documentation"
+    condition: "During application of this principle"
+    expected: "Broken source links block release build"
 }
-pitfalls: "The source link points to an old repository."
-pitfalls: "The issue link is missing."
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Source and tracker link block template with CI link-check config"
+    body: "At bottom of module doc page (rendered in sidebar/footer of docs):\n- **Source code:** [`src/acme/session.py` L40–L112 (v2.4.1)](https://github.com/example/acme/blob/v2.4.1/src/acme/session.py#L40-L112) — pinned tag permalink, never `/blob/main/` for released version docs.\n- **Configuration schema source:** [`schema/config.json`](https://github.com/example/acme/blob/v2.4.1/schema/config.json)\n- **Known issues for this module:** [Issues labelled `module:http`](https://github.com/example/acme/issues?q=is%3Aissue+label%3Amodule%3Ahttp)\n- **Report a documentation error:** [New issue](https://github.com/example/acme/issues/new?labels=docs&title=Docs%3A+HTTP+Session)\n\nCI release gate (shell config snippet):\n  run: lychee --no-progress --exclude-mail \"docs/**/*.md\" README.md\n  # All external and relative doc links must resolve with HTTP 200 before release tag ships.\nnote: Run link checker in release workflow; record link-check date on page footer."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Remove the code link only when the reader has no access to the source."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to maintenance rules before proceeding."
+}
+pitfalls: "A reader who wants the source or the known faults needs one link."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Remove the code link only when the reader has no a...)."
 verify {
-  method: "observation"
-  pass_condition: "Both links resolve."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Source and tracker link block template with CI link-check co)"
+    pass_condition: "Produced output satisfies the rule: Link the document to the code and the issue tracker"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The links are checked on release."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Source links open exact file and line range for documented version (and subsequent step outcome 'Users can inspect known bugs and file contextual reports in one click') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "writethedocs-guide-6"

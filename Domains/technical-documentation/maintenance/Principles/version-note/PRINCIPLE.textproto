@@ -3,15 +3,15 @@ name: "Version Note"
 law: "State the version that each page applies to."
 why: "A reader on another version follows steps that do not work."
 how: "Add the version to the page header or the first line. Update it on each release."
-scope: "Situations in Maintenance that involve version note."
+scope: "Applies to maintenance work in Technical Documentation when reading or publishing docs that apply to version 2.x while users run 1.8 or 3.0 and apply incompatible flags or broken code. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Omit the version only for a page that applies to every supported version. State that range."
-  justification: "In the stated situation the trade-off for 'Version Note' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Omit the version only for a page that applies to every supported version. State that range."
+    justification: "This exception is permitted only for the stated maintenance situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A reader on another version follows steps that do not work. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "google-style-guide"
-  relevance: "Source supports principle 'Version Note' (version-note) of Maintenance: State the version that each page applies to."
+    source_id: "google-style-guide"
+    relevance: "Reference 'Google developer documentation style guide' (passage on maintenance) informs 'Version Note' in maintenance by supplying the underlying principle for this procedure: Add the version to the page header or the first line. Update it on each release."
 }
 related_guides: "style-consistency-use-one-term"

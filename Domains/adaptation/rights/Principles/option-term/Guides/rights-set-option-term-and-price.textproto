@@ -1,39 +1,49 @@
 id: "rights-set-option-term-and-price"
 principle_id: "option-term"
 title: "Set the option term and the price before work"
-when: "The studio holds the book for ten years with no fee."
-when_not: "The scope of 'Option Term' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Before an adapter or producer invests six months writing a sample screenplay on a property they do not yet control."
+when_not: "When the bounded break condition holds: Hold an option with no fee only for a short spec script. State the term."
+prerequisites: "Current rights artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for adaptation"
 steps {
-  instruction: "Write the option term"
-  condition: "always"
-  expected: "Observable result after completing 'Write the option term'"
+    instruction: "Write initial option term in months from signing date (standard film development option 12 or 18 months) plus extension option terms (number of extensions, length, and higher extension fee amounts)"
+    condition: "During application of this principle"
+    expected: "Dates calculable to exact calendar day"
 }
 steps {
-  instruction: "Write the option fee"
-  condition: "always"
-  expected: "Observable result after completing 'Write the option fee'"
+    instruction: "State option fee amount payable on signing (and per extension) and whether option fee credits against purchase price upon exercise"
+    condition: "During application of this principle"
+    expected: "Payment amounts and offset rule stated numerically"
 }
 steps {
-  instruction: "Set the purchase price"
-  condition: "always"
-  expected: "Observable result after completing 'Set the purchase price'"
+    instruction: "State total purchase price trigger upon exercise (either fixed dollar amount or formula such as fixed percentage of budget subject to floor and cap, payable on commencement of principal photography)"
+    condition: "During application of this principle"
+    expected: "Exercise payment obligation has fixed formula and payment deadline"
+}
+steps {
+    instruction: "Sign agreement before writing starts and calendar expiry and extension notice deadlines with written notice method specified"
+    condition: "During application of this principle"
+    expected: "Parties hold signed executed contract before script work begins"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Option Term code artifact 1"
-  language: "rust"
-  body: "pub fn term_ok(years: u32) -> bool { years <= 2 }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Adaptation option agreement core commercial term sheet"
+    body: "Property: Screen rights to novel \"The Salt Meridian\" (ISBN 978-1-0000-123-4) by Elena Voss.\n\nTerm 1 (Initial Option): 12 months from Effective Date (signing date).\nExtension Option: Licensor's sole option to extend once for 6 additional months upon written notice before Term 1 expiry + payment of Extension Fee.\nOption Fee (Initial): $5,000 USD, due within 10 business days of signing.\nExtension Fee: $7,500 USD (not merely token $1 — priced to reflect value).\nCredit Against Purchase Price: Both Option Fee and Extension Fee ($12,500 total) credited 100% against Purchase Price upon Exercise.\nPurchase Price: $125,000 USD fixed (or formula e.g. 2.5% of final budget with $100,000 floor and $200,000 cap — pick one unambiguous formula), payable upon Exercise/commencement of principal photography per agreement.\nRights reversion: If not exercised by Option Expiry Date, all granted rights revert automatically to Licensor without further payment; adapter may retain agreed compensation for unpaid draft services only if stated.\n\nCheck -> Both parties sign before adapter writes page 1.\nnote: Template figures are illustrative deal terms to negotiate, not legal advice."
 }
-pitfalls: "The book is blocked for ten years"
-pitfalls: "No fee is paid for the option"
+fallbacks {
+    condition: "When the bounded break condition holds: Hold an option with no fee only for a short spec script. State the term."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to rights rules before proceeding."
+}
+pitfalls: "An open-ended option blocks the author for years with no payment."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Hold an option with no fee only for a short spec s...)."
 verify {
-  method: "observation"
-  pass_condition: "The option has a term"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Adaptation option agreement core commercial term sheet)"
+    pass_condition: "Produced output satisfies the rule: Set the option term and the price before the adapter starts"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The option has a fee"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Dates calculable to exact calendar day (and subsequent step outcome 'Payment amounts and offset rule stated numerically') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-adaptation"
+sources: "ref-wikipedia-option-filmmaking"

@@ -1,33 +1,44 @@
 id: "doc-types-give-a-support-path"
 principle_id: "support-path"
-title: "Give the reader a support path."
-when: "A document has no support or issue link."
-when_not: "The scope of 'Support Path' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Give the reader a support path"
+when: "Publishing documentation for an open-source library or internal tool without telling users where to report bugs, ask questions, or check known outages."
+when_not: "When the bounded break condition holds: Remove the support section only for a private document with one known reader."
+prerequisites: "Current doc types artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for technical-documentation"
 steps {
-  instruction: "Add the issue tracker link."
-  condition: "always"
-  expected: "Observable result after completing 'Add the issue tracker link'"
+    instruction: "Separate channels by issue type: bug report (issue tracker with template link), feature proposal (roadmap/discussions link), usage question (forum, community chat invite, or Stack Overflow tag)"
+    condition: "During application of this principle"
+    expected: "Three channel types listed with distinct URLs and purpose"
 }
 steps {
-  instruction: "Add the question channel."
-  condition: "always"
-  expected: "Observable result after completing 'Add the question channel'"
+    instruction: "State expected response expectations honestly and scope limits (community best-effort vs enterprise support SLA)"
+    condition: "During application of this principle"
+    expected: "Users know what response time or channel to expect"
 }
 steps {
-  instruction: "State what to include in a report."
-  condition: "always"
-  expected: "Observable result after completing 'State what to include in a report'"
+    instruction: "Tell reader what diagnostic details to include (version command output, OS, minimal reproduction snippet, full error trace)"
+    condition: "During application of this principle"
+    expected: "Support request section includes copyable diagnostic command"
 }
-pitfalls: "The reader has no place to report a fault."
-pitfalls: "The support link points to a dead page."
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Support and contact section template for open-source docs"
+    body: "## Support and reporting issues\n\n- **Bug reports:** Open an issue at https://github.com/example/acme/issues/new/choose and use the \"Bug report\" template.\n- **Security vulnerabilities:** Report privately via the Security tab (https://github.com/example/acme/security/advisories/new) — disclosure response target within 3 business days.\n- **Usage questions:** Ask on GitHub Discussions (https://github.com/example/acme/discussions) under Q&A or tag questions `acme-cli` on Stack Overflow.\n- **Known incidents / service status:** https://status.acme.example (for hosted cloud features).\n\nBefore opening a bug issue, paste the output of:\n`acme doctor --json` (prints version, OS, runtime version, config path, and last error trace — redact tokens before posting).\n\nSupport scope: Community channels are best-effort with no guaranteed SLA. Commercial support plans: https://acme.example/support.\nnote: Verify every URL returns valid page on every major release."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Remove the support section only for a private document with one known reader."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to doc-types rules before proceeding."
+}
+pitfalls: "A reader who finds a fault needs a known path to report it."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Remove the support section only for a private docu...)."
 verify {
-  method: "observation"
-  pass_condition: "The support section has a live link."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Support and contact section template for open-source docs)"
+    pass_condition: "Produced output satisfies the rule: Tell the reader where to get support"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The report steps are clear."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Three channel types listed with distinct URLs and purpose (and subsequent step outcome 'Users know what response time or channel to expect') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "writethedocs-guide-2"

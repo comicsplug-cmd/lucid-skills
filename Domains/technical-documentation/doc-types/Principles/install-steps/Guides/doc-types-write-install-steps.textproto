@@ -1,33 +1,49 @@
 id: "doc-types-write-install-steps"
 principle_id: "install-steps"
-title: "Write the install steps in order."
-when: "A README has no install section or has steps out of order."
-when_not: "The scope of 'Install Steps' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Write the install steps in order"
+when: "Writing installation documentation for a package, CLI, or SDK where users copy commands and hit missing prerequisites or wrong version assumptions."
+when_not: "When the bounded break condition holds: Link to an install page only when the install has one supported path and the link is easy to find."
+prerequisites: "Current doc types artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for technical-documentation"
 steps {
-  instruction: "List each install command in order."
-  condition: "always"
-  expected: "Observable result after completing 'List each install command in order'"
+    instruction: "List prerequisites with exact minimum versions and OS scope before first command (e.g. Python >= 3.11 on macOS/Linux, git installed)"
+    condition: "During application of this principle"
+    expected: "Prerequisite block includes check command such as python --version"
 }
 steps {
-  instruction: "Show the expected output after the command."
-  condition: "always"
-  expected: "Observable result after completing 'Show the expected output after the command'"
+    instruction: "Order steps strictly in execution order and put one atomic action per numbered step with exact copy-pasteable command in code block"
+    condition: "During application of this principle"
+    expected: "Commands contain no ambiguous placeholders without default example value"
 }
 steps {
-  instruction: "Test the steps on a clean machine."
-  condition: "always"
-  expected: "Observable result after completing 'Test the steps on a clean machine'"
+    instruction: "Show expected observable result after each command (exact CLI output line, \"Successfully installed acme-2.4.1\", or version output)"
+    condition: "During application of this principle"
+    expected: "User can verify each step succeeded before running next step"
 }
-pitfalls: "A step assumes a tool that the reader does not have."
-pitfalls: "The install command fails on a clean machine."
+steps {
+    instruction: "Include first verification command proving installation works (acme --version or hello-world smoke test) plus common error remedy for top 1-2 failures"
+    condition: "During application of this principle"
+    expected: "Reader finishes install section with working verified command"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Ordered install procedure with expected outputs (Python CLI package)"
+    body: "Prerequisites: Python 3.11+ on macOS or Linux (verify with `python3 --version` -> expected: Python 3.11.x or higher).\n\n1. Create isolated virtual environment:\n   $ python3 -m venv .venv\n   Expected result: `.venv/` directory created in current folder with zero error output.\n\n2. Activate virtual environment (macOS/Linux bash/zsh):\n   $ source .venv/bin/activate\n   Expected result: shell prompt starts with `(.venv)`. (Windows PowerShell: `.venv\\Scripts\\Activate.ps1`.)\n\n3. Install pinned stable package from PyPI:\n   $ python -m pip install \"acme-cli==2.4.1\"\n   Expected final lines: `Installing collected packages: acme-cli` and `Successfully installed acme-cli-2.4.1`.\n\n4. Verify installation and binary on PATH:\n   $ acme --version\n   Expected output: `acme 2.4.1`\n   Common failure: `command not found: acme` -> run `python -m acme --version` and confirm step 2 activation ran in this terminal window.\nnote: Never chain three install commands with && inside one block when a novice cannot see which link failed."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Link to an install page only when the install has one supported path and the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to doc-types rules before proceeding."
+}
+pitfalls: "A reader who cannot install the tool cannot use the tool."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Link to an install page only when the install has ...)."
 verify {
-  method: "observation"
-  pass_condition: "Each step has one command."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Ordered install procedure with expected outputs (Python CLI )"
+    pass_condition: "Produced output satisfies the rule: Give the install steps in the order that works"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The steps work on a clean machine."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Prerequisite block includes check command such as python --version (and subsequent step outcome 'Commands contain no ambiguous placeholders without default example val') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "writethedocs-guide"

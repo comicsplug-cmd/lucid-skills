@@ -1,0 +1,45 @@
+domain: "adaptation"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "f9d0a38476bef92e97478260e0d3924bc8d8cfe6"
+scores {
+    task_id: "ad-film-option-brief"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (option months stated: absent [\\b(6|12|18)\\s*[- ]?(months?|mos?)\\b]); C2=FAIL (fees and purchase price numbers: absent [\\$[0-9,]+.{0,80}\\$[0-9,]+|option fee.{0,30}[0]); C3=FAIL (credit text and placement: absent [(Based on the novel|verbatim|exact text).{0,8])"
+}
+scores {
+    task_id: "ad-film-option-brief"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (option months stated: matched [\\b(6|12|18)\\s*[- ]?(months?|mos?)\\b]); C2=PASS (fees and purchase price numbers: matched [\\$[0-9,]+.{0,80}\\$[0-9,]+|option fee.{0,30}[0]); C3=PASS (credit text and placement: matched [(Based on the novel|verbatim|exact text).{0,8])"
+}
+scores {
+    task_id: "ad-cut-scenes"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=FAIL (cuts B named: absent [(cut|drop|remove).{0,20}B\\b|B.{0,40}(cut|drop]); C2=FAIL (keeps A and C rationale: absent [(A and C|keep A.*C|A.{0,10}and.{0,10}C)]); C3=PASS (references core relationship chain: matched [(core (question|relationship)|cause chain|est])"
+}
+scores {
+    task_id: "ad-cut-scenes"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (cuts B named: matched [(cut|drop|remove).{0,20}B\\b|B.{0,40}(cut|drop]); C2=PASS (keeps A and C rationale: matched [(A and C|keep A.*C|A.{0,10}and.{0,10}C)]); C3=PASS (references core relationship chain: matched [(core (question|relationship)|cause chain|est])"
+}
+scores {
+    task_id: "ad-expand-summary"
+    used_guides: false
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (script format slug or beat action: matched [(INT\\.|EXT\\.|Elena|Her hand|boots|door)]); C2=PASS (no explanatory voiceover or inner-feel dialogue: matched [^(?!.*(voiceover|V\\.O\\.|I haven.t been here|t]); C3=PASS (concrete prop action: matched [(key|keybox|floorboard|hammer|dust|latch)])"
+}
+scores {
+    task_id: "ad-expand-summary"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (script format slug or beat action: matched [(INT\\.|EXT\\.|Elena|Her hand|boots|door)]); C2=PASS (no explanatory voiceover or inner-feel dialogue: matched [^(?!.*(voiceover|V\\.O\\.|I haven.t been here|t]); C3=PASS (concrete prop action: matched [(key|keybox|floorboard|hammer|dust|latch)])"
+}

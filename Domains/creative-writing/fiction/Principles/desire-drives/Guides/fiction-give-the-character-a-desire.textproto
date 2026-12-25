@@ -1,39 +1,50 @@
 id: "fiction-give-the-character-a-desire"
 principle_id: "desire-drives"
 title: "Give the character a clear desire in each scene"
-when: "The scene has beautiful prose and nothing at stake."
-when_not: "The scope of 'Desire Drives' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Drafting or revising a scene where characters talk about interesting topics for pages without pursuing a concrete immediate want."
+when_not: "When the bounded break condition holds: In an intentional denouement scene immediately after the climax, character desire may be rest or reconciliation rather than a new conflict, provided the choice closes an emotional arc opened earlier."
+prerequisites: "Current fiction artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for creative-writing"
 steps {
-  instruction: "Name the desire"
-  condition: "always"
-  expected: "Observable result after completing 'Name the desire'"
+    instruction: "Write one sentence stating what the viewpoint character wants in this scene before naming any atmosphere or backstory"
+    condition: "During application of this principle"
+    expected: "Desire sentence names a specific observable goal achievable or blocked within the scene"
 }
 steps {
-  instruction: "Name the obstacle"
-  condition: "always"
-  expected: "Observable result after completing 'Name the obstacle'"
+    instruction: "Place one specific obstacle (another person's competing want, missing object, time limit, or rule) between the character and the desire"
+    condition: "During application of this principle"
+    expected: "Scene conflict comes from opposing intentions rather than coincidence or weather alone"
 }
 steps {
-  instruction: "Show the choice at the end"
-  condition: "always"
-  expected: "Observable result after completing 'Show the choice at the end'"
+    instruction: "End the scene with a choice or irreversible outcome that alters the character's situation or next want"
+    condition: "During application of this principle"
+    expected: "Final beat forces a new action in the following scene instead of resetting status quo"
+}
+steps {
+    instruction: "Remove dialogue exchanges that repeat known facts without advancing desire, obstacle, or choice"
+    condition: "During application of this principle"
+    expected: "Every page changes who holds leverage or what the character tries next"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Desire Drives code artifact 1"
-  language: "rust"
-  body: "pub fn has_desire(desire: &str, obstacle: &str) -> bool { !desire.is_empty() && !obstacle.is_empty() }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Scene beat rewrite from mood conversation to desire-obstacle-choice"
+    body: "Before:\nMara and Jude sit in a bakery drinking tea. They reminisce about childhood summers for four pages and agree they miss the old neighbourhood. Rain starts outside. They go home.\n\nAfter:\nDesire: Mara needs Jude to sign the lease release today so she can sell the bakery before the bank auction at 4 p.m. Obstacle: Jude wants to keep the lease and blames her for their father's death. Choice/turn: When Jude refuses to sign unless she admits fault, Mara signs over her half of their mother's ring as collateral instead — getting his signature but owing him 20,000 dollars by Friday.\n\nnote: Desire (sign today), obstacle (Jude's competing condition), and choice (ring collateral) are named in one chain and create the next scene's deadline."
 }
-pitfalls: "The scene ends where it started"
-pitfalls: "The reader cannot say what the character wants"
+fallbacks {
+    condition: "When the bounded break condition holds: In an intentional denouement scene immediately after the climax, character"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to fiction rules before proceeding."
+}
+pitfalls: "Confusing character backstory or general motivation with a scene-level want"
+pitfalls: "Ending every scene with characters simply agreeing or going to sleep"
+pitfalls: "Using an external interruption to escape a dead scene you never gave stakes"
 verify {
-  method: "observation"
-  pass_condition: "Each scene names a desire"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Scene summary can be written as \"X wants Y, blocked by Z, so chooses W\" in <= 30 words without vague words like \"stuff\" or \"things\""
+    limit: "A clean formula fits goal-driven scenes; deliberate slice-of-life vignettes need this exception stated explicitly"
 }
 verify {
-  method: "observation"
-  pass_condition: "Each scene shows an obstacle"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Final paragraph changes at least one concrete condition (who has object, knowledge, relationship leverage, or deadline)"
+    limit: "Event change alone does not guarantee emotional stakes unless reader understands what character stands to lose"
 }
-sources: "example-creative-writing"
+sources: "ref-wikipedia-character-arts"

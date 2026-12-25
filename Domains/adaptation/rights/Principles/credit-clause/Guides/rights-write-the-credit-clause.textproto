@@ -1,39 +1,39 @@
 id: "rights-write-the-credit-clause"
 principle_id: "credit-clause"
 title: "Write the credit line and its placement"
-when: "The author name is missing from the poster."
-when_not: "The scope of 'Credit Clause' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Drafting or reviewing the credit provisions of an adaptation rights contract before the screenwriter begins work."
+when_not: "When the bounded break condition holds: Accept a shared credit only with a stated reason. State the reason."
+prerequisites: "Current rights artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for adaptation"
 steps {
-  instruction: "Write the credit text"
-  condition: "always"
-  expected: "Observable result after completing 'Write the credit text'"
+    instruction: "Write exact verbatim credit text required by contract (e.g. \"Based on the novel TITLE by AUTHOR\" vs \"Screenplay by ... and ...\") and compare with publisher/author agreement"
+    condition: "During application of this principle"
+    expected: "Credit string quoted character-for-character in clause"
 }
 steps {
-  instruction: "Write placement and size"
-  condition: "always"
-  expected: "Observable result after completing 'Write placement and size'"
+    instruction: "Specify placement in billing order and medium (main titles / end titles / \"Based on\" immediately preceding title card or following director credit) and size relative to producer or director credit (e.g. 100% of director card font size)"
+    condition: "During application of this principle"
+    expected: "Clause states numeric or explicit relative size and position"
 }
 steps {
-  instruction: "Put both in the contract"
-  condition: "always"
-  expected: "Observable result after completing 'Put both in the contract'"
+    instruction: "Add separation rule (single card vs shared card, no more prominent competitor credit unless permitted) and carve-out for legal guild arbitration rules"
+    condition: "During application of this principle"
+    expected: "Contract covers both written text and screen layout placement"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Credit Clause code artifact 1"
-  language: "rust"
-  body: "pub fn credit_set(text: &str, place: &str) -> bool { !text.is_empty() && !place.is_empty() }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Vague credit clause vs enforceable contract credit clause"
+    body: "Before (vague — dispute guaranteed):\n\"Author will receive appropriate credit on the film.\" (Does not say what text, where on screen, or relative to whom — \"appropriate\" is unenforceable in practice.)\n\nAfter (specific and contract-ready):\n'Based-on Credit. Producer shall accord Licensor and Author on-screen credit reading verbatim: \"Based on the novel The Salt Meridian by Elena Voss\". Placement: shared card immediately following the Director credit in main titles and in the end crawl under the heading \"Source Material\", displayed in a font size and style no smaller than 100% (equal size) of the font size and style accorded to the Producer credit. Such credit shall appear on not fewer than three seconds of clear screen time in main titles and shall appear in all paid advertising in which two or more above-the-line credits appear, subject to guild mandatory minimum rules.'\n\nnote: Verify guild collective-bargaining minimums (WGA/DGA/SAG rules) — contract cannot waive statutory or guild floor protections."
 }
-pitfalls: "The poster has no author name"
-pitfalls: "The credit is in the end crawl only"
+fallbacks {
+    condition: "When the bounded break condition holds: Accept a shared credit only with a stated reason. State the reason."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to rights rules before proceeding."
+}
+pitfalls: "A missing credit clause removes the author from the poster."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Accept a shared credit only with a stated reason. ...)."
 verify {
-  method: "observation"
-  pass_condition: "The contract states the credit"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Contract credit clause contains exact quoted credit string, placement order, font-size ratio or explicit specification, and duration or separation term"
+    limit: "Contract review by writer is not legal advice — local entertainment counsel must check guild and jurisdiction rules"
 }
-verify {
-  method: "observation"
-  pass_condition: "The placement is defined"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "example-adaptation"
+sources: "ref-wikipedia-screenwriting"

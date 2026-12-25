@@ -1,33 +1,49 @@
 id: "style-consistency-keep-instructions-short"
 principle_id: "short-doc-sentence"
-title: "Keep each instruction short."
-when: "An instruction has more than 20 words."
-when_not: "The scope of 'Short Doc Sentence' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Keep each instruction short"
+when: "Writing step-by-step instructions containing 45-word sentences with nested clauses, two actions in one sentence, and multiple conditions buried at the end."
+when_not: "When the bounded break condition holds: Write a longer sentence only for an explanation, not for a step. Keep it under 25 words."
+prerequisites: "Current style consistency artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for technical-documentation"
 steps {
-  instruction: "Count the words."
-  condition: "always"
-  expected: "Observable result after completing 'Count the words'"
+    instruction: "Count words in each instruction sentence and flag every instruction sentence exceeding 20 words"
+    condition: "During application of this principle"
+    expected: "Word-count audit lists offending line numbers"
 }
 steps {
-  instruction: "Find the second action."
-  condition: "always"
-  expected: "Observable result after completing 'Find the second action'"
+    instruction: "Split compound action sentences into separate numbered steps — one verb action per numbered instruction"
+    condition: "During application of this principle"
+    expected: "Each numbered step instructs exactly one action and stays <= 20 words"
 }
 steps {
-  instruction: "Split the sentence into two sentences."
-  condition: "always"
-  expected: "Observable result after completing 'Split the sentence into two sentences'"
+    instruction: "Move condition or expected output into separate condition line or note below instruction so instruction itself starts with clear imperative verb"
+    condition: "During application of this principle"
+    expected: "Instruction begins with action verb (Run, Open, Edit, Verify) with condition stated before action"
 }
-pitfalls: "A step holds the action and the reason."
-pitfalls: "The reader loses the step in a long sentence."
+steps {
+    instruction: "Keep descriptive context sentences concise too and remove filler openings (\"In order to\", \"It is important to note that\")"
+    condition: "During application of this principle"
+    expected: "Paragraphs remain scannable at a glance"
+}
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Instruction word-count reduction from 38-word compound sentences to <= 20 words"
+    body: "Before (46-word compound instruction):\nIn order to ensure that your changes take effect properly on the production environment, you will need to open the configuration file located in the /etc/acme directory and then change the port number and after that save your changes and restart the background service using systemd.\n\nAfter (each instruction <= 20 words, one action per step, exact command):\n1. Open `/etc/acme/config.toml` with root privileges: `sudoedit /etc/acme/config.toml` (7 words).\n2. Change the `port` value under `[server]` to your target port (11 words). Example: `port = 8443`.\n3. Save the file and close the editor (7 words).\n4. Restart the background service to load the new port: `sudo systemctl restart acme.service` (11 words).\n5. Verify the service is listening: `sudo ss -ltnp | grep 8443` (10 words). Expected: a line showing `LISTEN` on port `8443`.\n\nnote: Word-count target applies to instruction sentences in numbered steps — never compress technical precision just to save two words."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Write a longer sentence only for an explanation, not for a step. Keep it under"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to style-consistency rules before proceeding."
+}
+pitfalls: "A long instruction hides the step and slows the reader."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Write a longer sentence only for an explanation, n...)."
 verify {
-  method: "observation"
-  pass_condition: "Each instruction has 20 words or fewer."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Instruction word-count reduction from 38-word compound sente)"
+    pass_condition: "Produced output satisfies the rule: Keep instructions at 20 words or fewer"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Each instruction has one action."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Word-count audit lists offending line numbers (and subsequent step outcome 'Each numbered step instructs exactly one action and stays <= 20 words') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "wikipedia-ste"

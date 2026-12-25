@@ -1,39 +1,44 @@
 id: "compression-cut-what-does-not-carry-the-core"
 principle_id: "cut-not-lose"
 title: "Cut scenes that do not carry the core"
-when: "The film cuts the scene that explains the betrayal."
-when_not: "The scope of 'Cut Not Lose' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Condensing a 400-page novel or multi-episode source into a two-hour feature film where beloved side scenes tempt the adapter to keep everything."
+when_not: "When the bounded break condition holds: When adapting an episodic or ensemble source where an ensemble subplot is contractually part of the deal (e.g. co-lead actor's storyline), preserve the subplot only by tying its turns directly to the central question rather than leaving it parallel and unlinked."
+prerequisites: "Current compression artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for adaptation"
 steps {
-  instruction: "List scenes by function"
-  condition: "always"
-  expected: "Observable result after completing 'List scenes by function'"
+    instruction: "Make a scene-function table listing every source chapter or scene with its plot function, character-turn function, and thematic function"
+    condition: "During application of this principle"
+    expected: "Every scene row tagged with at least one concrete function or NONE"
 }
 steps {
-  instruction: "Cut scenes with no core function"
-  condition: "always"
-  expected: "Observable result after completing 'Cut scenes with no core function'"
+    instruction: "Trace the causal chain linking core inciting event, midpoint reversal, and climax and mark which source scenes are load-bearing links in that chain"
+    condition: "During application of this principle"
+    expected: "Load-bearing spine list shows minimum scenes required for cause to reach climax"
 }
 steps {
-  instruction: "Check the cause chain"
-  condition: "always"
-  expected: "Observable result after completing 'Check the cause chain'"
+    instruction: "Cut scenes marked NONE on function even when they contain charming lines, and merge parallel subordinate characters or locations when their functions overlap"
+    condition: "During application of this principle"
+    expected: "Screenplay runtime hits target length with cause chain unbroken"
+}
+steps {
+    instruction: "After cutting, read transitions aloud to verify no cut removes setup needed to pay off a later core scene"
+    condition: "During application of this principle"
+    expected: "Every later payoff still has its setup planted on screen"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Cut Not Lose code artifact 1"
-  language: "rust"
-  body: "pub fn carries(function: &str) -> bool { !function.is_empty() }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Scene-function cut ledger for a 110-page feature adaptation"
+    body: "Core dramatic question: Will estranged sisters save the family orchard before foreclosure? Core relationship: Mara (pragmatic older sister) vs Bea (impulsive younger sister).\n\nFunction ledger (abridged):\n  Ch. 3  Orchard appraisal letter arrives -> INCITING incident -> KEEP\n  Ch. 5  Council meeting on irrigation subsidy (300 words, no sister conflict, no plot turn) -> NONE -> CUT (setting already established in Ch. 4)\n  Ch. 7  Aunt teaches grafting technique -> SETUP for midpoint grafting reveal -> KEEP, compress to 1 scene (merge Aunt into Bea's mentor)\n  Ch. 11 Market fair picnic (atmospheric nostalgia, zero turn on foreclosure) -> NONE for core -> CUT or fold 3-line image into Ch. 12 montage\n  Ch. 14 Bank rejects loan -> REVERSAL on core spine -> KEEP\n\nCut rule -> Cut the NONE scenes, never cut the load-bearing spine scene to protect a favourite scene.\nnote: Every cut preserves setup -> payoff links on the core question."
 }
-pitfalls: "The ending has no cause"
-pitfalls: "The cut removes the clue"
+fallbacks {
+    condition: "When the bounded break condition holds: When adapting an episodic or ensemble source where an ensemble subplot is"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to compression rules before proceeding."
+}
+pitfalls: "A cut for time with no reason removes the cause of the ending."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: When adapting an episodic or ensemble source where...)."
 verify {
-  method: "observation"
-  pass_condition: "Each cut has a function reason"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Scene table shows zero remaining scenes labelled NONE and every climax payoff has a corresponding setup scene earlier in script page order"
+    limit: "Function labels depend on adapter's stated core — two adapters may choose different cores deliberately"
 }
-verify {
-  method: "observation"
-  pass_condition: "The cause chain stays whole"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "example-adaptation"
+sources: "syn-cut-not-lose"

@@ -1,50 +1,45 @@
 id: "action-show-the-cost-and-the-undo"
 principle_id: "reversible"
-title: "Show the cost and the undo path."
-when: "A CTA starts a paid plan, a subscription, or a data-storing account."
-when_not: "The scope of 'Reversible' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Show the cost and the undo path"
+when: "Writing sign-up, checkout, subscription, or data-sharing commitment copy where user hesitates because true cost, auto-renewal terms, or cancellation path is hidden."
+when_not: "When the bounded break condition holds: Remove the undo path only when the law requires a final, irreversible action; state the rule and the consequence before the click."
+prerequisites: "Current action artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for copywriting"
 steps {
-  instruction: "Put the price, the billing period, and the renewal date next to the button."
-  condition: "always"
-  expected: "Observable result after completing 'Put the price, the billing period, and the renewal date next to the button'"
+    instruction: "Place total price, billing interval, and renewal price directly next to commitment button (not in footer terms only)"
+    condition: "During application of this principle"
+    expected: "Reader sees exact recurring cost before clicking"
 }
 steps {
-  instruction: "Name the data the action stores and who can see it."
-  condition: "always"
-  expected: "Observable result after completing 'Name the data the action stores and who can see it'"
+    instruction: "State what data is collected and primary use in one plain sentence near form if personal data involved"
+    condition: "During application of this principle"
+    expected: "Data use expectation clear at point of collection"
 }
 steps {
-  instruction: "Show the cancel or return path in the same flow, before the click."
-  condition: "always"
-  expected: "Observable result after completing 'Show the cancel or return path in the same flow, before the click'"
+    instruction: "Show concrete cancel or return path beside commitment (e.g. \"Cancel anytime in Settings -> Billing in 2 clicks; no cancellation fee\" or \"30-day returns: free return label from order page\")"
+    condition: "During application of this principle"
+    expected: "Undo path specific enough to picture doing it"
 }
-steps {
-  instruction: "Test the exit yourself: cancel, return, or delete the account."
-  condition: "always"
-  expected: "Observable result after completing 'Test the exit yourself: cancel, return, or delete the account'"
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Commitment microcopy checklist beside CTA button"
+    body: "Beside/below CTA block layout:\n[Start 14-day free trial ->] (primary button)\nDirectly underneath, 13-14px legible text (not grey invisible 10px):\n- Cost after trial: \"Then $29/month. First charge on March 1, 2027 (14 days after signup).\" — exact next charge date, not just \"renews monthly\".\n- Cancel path: \"Cancel anytime in Account > Billing — 2 clicks, effective immediately, keeps access until period end.\"\n- Card requirement: \"No card required for trial\" OR \"Card required today; you won't be charged until trial ends — reminder email sent 3 days before.\"\n\nBefore anti-pattern: tiny grey text \"By clicking you agree to T&C\" with auto-billing $29/mo only disclosed in PDF.\nnote: Regulatory consumer-protection rules (e.g. FTC click-to-cancel requirements) may mandate specific pre-contract disclosures."
 }
-steps {
-  instruction: "Keep the exit visible after the click, not buried in a menu."
-  condition: "always"
-  expected: "Observable result after completing 'Keep the exit visible after the click, not buried in a menu'"
+fallbacks {
+    condition: "When the bounded break condition holds: Remove the undo path only when the law requires a final, irreversible action;"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to action rules before proceeding."
 }
-pitfalls: "The price appears only after the account is created."
-pitfalls: "The cancel link is hidden in a help article."
-pitfalls: "The trial converts to a paid plan without a reminder."
+pitfalls: "A reader who cannot see the cost or the exit does not commit, or commits and feels trapped."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Remove the undo path only when the law requires a ...)."
 verify {
-  method: "observation"
-  pass_condition: "The cost and renewal are visible before the click."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The undo path is named and works."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Commitment microcopy checklist beside CTA button)"
+    pass_condition: "Produced output satisfies the rule: Show the cost and the undo path before the reader commits"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The exit is reachable after the click without support."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Reader sees exact recurring cost before clicking (and subsequent step outcome 'Data use expectation clear at point of collection') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "case-cancel-flow"
 sources: "eu-crd-8-2"

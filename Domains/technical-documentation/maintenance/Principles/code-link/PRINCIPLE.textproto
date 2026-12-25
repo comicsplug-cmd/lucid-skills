@@ -3,14 +3,14 @@ name: "Code Link"
 law: "Link the document to the code and the issue tracker."
 why: "A reader who wants the source or the known faults needs one link."
 how: "Add the source link and the issue tracker link. Check the links on each release."
-scope: "Situations in Maintenance that involve code link."
+scope: "Applies to maintenance work in Technical Documentation when maintaining docs pages describing modules, endpoints, or apis without clickable links to exact source lines and the repository. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Remove the code link only when the reader has no access to the source."
-  justification: "In the stated situation the trade-off for 'Code Link' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Remove the code link only when the reader has no access to the source."
+    justification: "This exception is permitted only for the stated maintenance situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A reader who wants the source or the known faults needs one link. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "writethedocs-guide-6"
-  relevance: "Source supports principle 'Code Link' (code-link) of Maintenance: Link the document to the code and the issue tracker."
+    source_id: "writethedocs-guide-6"
+    relevance: "Reference 'Write the Docs: How to write software documentation' (passage on code, issue, link, tracker) informs 'Code Link' in maintenance by supplying the underlying principle for this procedure: Add the source link and the issue tracker link. Check the links on each release."
 }

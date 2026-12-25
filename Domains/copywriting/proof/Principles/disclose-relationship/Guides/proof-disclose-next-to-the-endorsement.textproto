@@ -1,50 +1,45 @@
 id: "proof-disclose-next-to-the-endorsement"
 principle_id: "disclose-relationship"
-title: "Put the disclosure where the endorsement is."
-when: "A review, testimonial, creator post, or affiliate link earns money or receives free product."
-when_not: "The scope of 'Disclose Relationship' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Put the disclosure where the endorsement is"
+when: "Publishing sponsored reviews, affiliate links, influencer posts, or employee/founder endorsements without clear disclosure next to the endorsement."
+when_not: "When the bounded break condition holds: Omit the disclosure only when the connection is obvious from the context and cannot affect weight; record why."
+prerequisites: "Current proof artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for copywriting"
 steps {
-  instruction: "Name the connection in plain words: I earn a commission if you buy through this link."
-  condition: "always"
-  expected: "Observable result after completing 'Name the connection in plain words: I earn a commission if you buy through this link'"
+    instruction: "Identify every material connection (payment, free product, affiliate commission, ownership stake, employment, family relationship) that could affect how reader weighs endorsement"
+    condition: "During application of this principle"
+    expected: "Connection list documented for every campaign or creator partnership"
 }
 steps {
-  instruction: "Place it before the link or claim it affects, not in a footer or a profile."
-  condition: "always"
-  expected: "Observable result after completing 'Place it before the link or claim it affects, not in a footer or a profile'"
+    instruction: "Write disclosure in plain unambiguous language (\"Ad\", \"Paid partnership with [Brand]\", \"Affiliate link — we earn a commission at no extra cost to you\", \"I work at Acme as Head of Engineering\") avoiding buried hashtags or vague \"#sp\""
+    condition: "During application of this principle"
+    expected: "Disclosure intelligible to an ordinary reader without decoding jargon"
 }
 steps {
-  instruction: "Keep it visible without a click, a hover, or an expand."
-  condition: "always"
-  expected: "Observable result after completing 'Keep it visible without a click, a hover, or an expand'"
+    instruction: "Place disclosure immediately before or adjacent to the endorsement, affiliate link, or coupon code and above fold / visible in video itself (not buried in caption line 12 or bio)"
+    condition: "During application of this principle"
+    expected: "Reader encounters disclosure before or with the pitch"
 }
-steps {
-  instruction: "Use the same language the reader uses, not affiliate link alone."
-  condition: "always"
-  expected: "Observable result after completing 'Use the same language the reader uses, not affiliate link alone'"
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Endorsement disclosure placement examples by format"
+    body: "1. Affiliate blog review:\n   Top of article directly above first affiliate link, bold 14px:\n   \"Disclosure: [Brand] sent us this laptop free for review and we earn a commission if you buy through our links. We do not accept payment for review scores.\" Links below.\n\n2. Short-form video (Instagram/TikTok/YouTube):\n   - Video overlay text in first 5 seconds: \"Paid ad with [Brand]\" (text inside video frame, not only caption) PLUS platform built-in paid-partnership label enabled.\n   - Verbal mention if audio-only podcast: spoken disclosure at start of segment, not hidden in show notes.\n\n3. Employee on Reddit/forum recommending product:\n   Signature or first line: \"I'm the founder of [Product] — posting here because people asked about alternatives.\" (Never pretend to be a neutral customer.)\n\nAnti-patterns (non-compliant):\n   - \"#sp\", \"#collab\", \"#ambassador\" without word Ad/Paid.\n   - \"Thanks to [Brand] for the gear!\" at very end after glowing recommendation.\nnote: Follow FTC Endorsement Guides (US) and local advertising standards (ASA CAP, EU UCPD) for jurisdiction."
 }
-steps {
-  instruction: "Check the post on a phone, where the disclosure is easiest to miss."
-  condition: "always"
-  expected: "Observable result after completing 'Check the post on a phone, where the disclosure is easiest to miss'"
+fallbacks {
+    condition: "When the bounded break condition holds: Omit the disclosure only when the connection is obvious from the context and"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to proof rules before proceeding."
 }
-pitfalls: "The disclosure sits below the affiliate link."
-pitfalls: "Affiliate link is used without saying who pays whom."
-pitfalls: "The disclosure is in a profile, not in the post."
+pitfalls: "A hidden payment turns a recommendation into an undisclosed ad."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Omit the disclosure only when the connection is ob...)."
 verify {
-  method: "observation"
-  pass_condition: "The connection is named in plain words."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The disclosure is next to the endorsement."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Endorsement disclosure placement examples by format)"
+    pass_condition: "Produced output satisfies the rule: Disclose any material connection next to the endorsement it could bias"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The disclosure is visible on a phone without interaction."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Connection list documented for every campaign or creator partnership (and subsequent step outcome 'Disclosure intelligible to an ordinary reader without decoding jargon') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "case-affiliate-disclosure"
 sources: "ftc-255-5"

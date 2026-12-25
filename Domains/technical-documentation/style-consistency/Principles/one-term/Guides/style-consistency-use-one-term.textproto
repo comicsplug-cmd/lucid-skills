@@ -1,33 +1,44 @@
 id: "style-consistency-use-one-term"
 principle_id: "one-term"
-title: "Use one term for one thing."
-when: "The same object has two or more names in the docs."
-when_not: "The scope of 'One Term' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Use one term for one thing"
+when: "Documentation calling the same concept a \"workspace\", \"project\", \"tenant\", and \"organisation\" interchangeably across pages and UI strings."
+when_not: "When the bounded break condition holds: Use a second term only when the reader searches for that exact word. Add it as a synonym in the first use."
+prerequisites: "Current style consistency artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for technical-documentation"
 steps {
-  instruction: "List the terms for the object."
-  condition: "always"
-  expected: "Observable result after completing 'List the terms for the object'"
+    instruction: "List all domain nouns appearing across docs and group synonyms referring to the exact same concept or operation"
+    condition: "During application of this principle"
+    expected: "Synonym clusters identified explicitly"
 }
 steps {
-  instruction: "Pick one term."
-  condition: "always"
-  expected: "Observable result after completing 'Pick one term'"
+    instruction: "Choose one canonical term per concept (and one canonical verb for each repeated action, e.g. always \"select\" for UI controls) and document rejected synonyms in a glossary"
+    condition: "During application of this principle"
+    expected: "Terminology table states preferred term and banned synonyms"
 }
 steps {
-  instruction: "Replace the other terms across the docs."
-  condition: "always"
-  expected: "Observable result after completing 'Replace the other terms across the docs'"
+    instruction: "Search-and-replace synonyms across docs after checking edge contexts (quoted API field names or third-party proper nouns that cannot be renamed)"
+    condition: "During application of this principle"
+    expected: "Glossary search finds zero unapproved synonym uses in prose"
 }
-pitfalls: "A guide calls the same field a key in one section and an id in another."
-pitfalls: "The reader thinks the two terms are two fields."
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Canonical terminology glossary and forbidden synonyms table"
+    body: "Concept / Action | Canonical term | Capitalisation / form | Never use (synonyms to replace) | Exception:\n  Workspace container (groups boards & members) | workspace | lowercase \"workspace\", plural \"workspaces\" | project, organisation, org, tenant, team-space | `org_id` in API URLs (quoted exact field) stays `org_id`\n  Member who can edit boards | editor | role name lowercase editor; sentence case Editor only at table header | contributor, collaborator, writer | GitHub contributor context\n  Action of selecting a UI button to run sync | select | select -> selects -> selected | press, tap (on desktop docs), click, hit | Mobile-specific guide uses \"tap\" consistently across entire mobile section\n\nEnforcement -> Vale or prose linter rule flags banned words in prose outside inline code backticks; review glossary every release.\nnote: One-term rule applies to prose; exact API identifiers inside backticks keep exact code spelling."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Use a second term only when the reader searches for that exact word. Add it as"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to style-consistency rules before proceeding."
+}
+pitfalls: "Two terms for one thing make the reader ask if the two things are different."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a second term only when the reader searches fo...)."
 verify {
-  method: "observation"
-  pass_condition: "Each object has one term."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Canonical terminology glossary and forbidden synonyms table)"
+    pass_condition: "Produced output satisfies the rule: Use one term for one thing in every document"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "A search for the old term finds the new term."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Synonym clusters identified explicitly (and subsequent step outcome 'Terminology table states preferred term and banned synonyms') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "google-style-guide"

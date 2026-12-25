@@ -1,39 +1,44 @@
 id: "rights-agree-on-a-kill-fee"
 principle_id: "kill-fee"
 title: "Agree on the fee for a cancelled project before work"
-when: "The publisher cancels the book and pays nothing."
-when_not: "The scope of 'Kill Fee' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Signing a freelance publishing, illustration, or ghostwriting commission that a publisher or client may cancel mid-project before acceptance."
+when_not: "When the bounded break condition holds: Start without a kill fee only for a short piece with a small fee. State the fee."
+prerequisites: "Current rights artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for publishing"
 steps {
-  instruction: "Write the kill fee in the contract"
-  condition: "always"
-  expected: "Observable result after completing 'Write the kill fee in the contract'"
+    instruction: "Write cancellation triggers clearly (editorial rejection after revisions, publisher programme cancellation, or client convenience termination) and distinguish termination for author breach vs non-breach cancellation"
+    condition: "During application of this principle"
+    expected: "Kill fee applies to client-side cancellation without creator breach"
 }
 steps {
-  instruction: "Set the amount by stage"
-  condition: "always"
-  expected: "Observable result after completing 'Set the amount by stage'"
+    instruction: "Set staged kill-fee percentages by stage of work completed at cancellation date (e.g. 25-30% upon signing/first draft stage, 50% on accepted outline or half manuscript, 75-100% after full manuscript delivery)"
+    condition: "During application of this principle"
+    expected: "Contract table gives exact percentage or fixed dollar amount for each milestone"
 }
 steps {
-  instruction: "Sign before work"
-  condition: "always"
-  expected: "Observable result after completing 'Sign before work'"
+    instruction: "Add payment due window (within 15-30 days of written cancellation notice) and rights reversion of delivered unpaid-for-kill material back to creator unless kill fee buyout specified"
+    condition: "During application of this principle"
+    expected: "Creator is paid promptly and retains work rights unless buyout terms explicit"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Kill Fee code artifact 1"
-  language: "rust"
-  body: "pub fn paid(cancelled: bool, fee: f32) -> bool { if cancelled { fee > 0.0 } else { true } }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Staged kill-fee schedule clause template"
+    body: "Clause — Termination for Convenience / Cancellation Fee (non-breach):\nIf Publisher cancels or terminates the Project for any reason other than Creator's material uncured breach (30-day written cure period), Publisher shall pay Creator the following non-refundable fee within 21 days of written notice:\n\n  - Signed agreement executed, work commenced, before Outline approval: 25% of Total Fee ($2,500 on $10,000 fee).\n  - After written approval of Outline and up to first Half of manuscript: 50% of Total Fee ($5,000).\n  - After full manuscript delivered and prior to final acceptance: 75% of Total Fee ($7,500).\n  - After final acceptance (if publication still cancelled by Publisher): 100% of Total Fee.\n\nRights on kill: Upon payment of the applicable cancellation fee, all rights in the cancelled Work revert to Creator (Publisher retains no licence to publish paid-for-kill drafts unless full 100% buyout negotiated).\nKill amounts are minimums and not offset against future royalties unless agreed.\nnote: Local contract law and union/guild minimums vary — confirm jurisdiction rules."
 }
-pitfalls: "The book is cancelled with no payment"
-pitfalls: "The writer works for free for a year"
+fallbacks {
+    condition: "When the bounded break condition holds: Start without a kill fee only for a short piece with a small fee. State the fee."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to rights rules before proceeding."
+}
+pitfalls: "A cancelled book with no kill fee leaves the writer unpaid for months of work."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Start without a kill fee only for a short piece wi...)."
 verify {
-  method: "observation"
-  pass_condition: "The contract has a kill fee"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Staged kill-fee schedule clause template)"
+    pass_condition: "Produced output satisfies the rule: Agree on the fee for a cancelled project before you start"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The fee covers the stage reached"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Kill fee applies to client-side cancellation without creator breach (and subsequent step outcome 'Contract table gives exact percentage or fixed dollar amount for each ') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-publishing"
+sources: "syn-kill-fee"

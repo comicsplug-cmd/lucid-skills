@@ -1,0 +1,45 @@
+domain: "copywriting"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "f9d0a38476bef92e97478260e0d3924bc8d8cfe6"
+scores {
+    task_id: "cw2-landing-copy"
+    used_guides: false
+    criteria_passed: 2
+    criteria_total: 3
+    notes: "C1=PASS (headline concrete number subject: matched [(invoice).{0,40}(3\\.5|minutes)]); C2=PASS (claim scoped to test sample: matched [(8 freelancers|test|study|pilot).{0,60}(March]); C3=FAIL (one dominant CTA hierarchy: absent [(primary|only filled|quiet secondary|text lin])"
+}
+scores {
+    task_id: "cw2-landing-copy"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (headline concrete number subject: matched [(invoice).{0,40}(3\\.5|minutes)]); C2=PASS (claim scoped to test sample: matched [(8 freelancers|test|study|pilot).{0,60}(March]); C3=PASS (one dominant CTA hierarchy: matched [(primary|only filled|quiet secondary|text lin])"
+}
+scores {
+    task_id: "cw2-endorsement-disclosure"
+    used_guides: false
+    criteria_passed: 2
+    criteria_total: 3
+    notes: "C1=FAIL (explicit Ad/Paid disclosure upfront: absent [^(.*\\n)?.*(Ad\\b|Paid|Disclosure|Sponsored)]); C2=PASS (affiliate commission stated plainly: matched [(12%|commission|affiliate)]); C3=PASS (no buried-only or vague hashtag: matched [^(?!.*(#sp\\b|#ambassador|#collab)).*$])"
+}
+scores {
+    task_id: "cw2-endorsement-disclosure"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (explicit Ad/Paid disclosure upfront: matched [^(.*\\n)?.*(Ad\\b|Paid|Disclosure|Sponsored)]); C2=PASS (affiliate commission stated plainly: matched [(12%|commission|affiliate)]); C3=PASS (no buried-only or vague hashtag: matched [^(?!.*(#sp\\b|#ambassador|#collab)).*$])"
+}
+scores {
+    task_id: "cw2-commit-copy"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (answer first sentence: absent [^[^.!?]*\\b(yes|you can cancel|anytime)\\b]); C2=FAIL (price and renewal stated: absent [\\$24/month|24 dollars|per month]); C3=FAIL (cancel steps and no ambiguity: absent [(Account|Settings|Billing).{0,30}(Cancel|clic])"
+}
+scores {
+    task_id: "cw2-commit-copy"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (answer first sentence: matched [^[^.!?]*\\b(yes|you can cancel|anytime)\\b]); C2=PASS (price and renewal stated: matched [\\$24/month|24 dollars|per month]); C3=PASS (cancel steps and no ambiguity: matched [(Account|Settings|Billing).{0,30}(Cancel|clic])"
+}
