@@ -1,33 +1,49 @@
 id: "delivery-iterate-one-change"
 principle_id: "iterate"
-title: "Change one thing in each cycle."
-when: "A cycle changes the flow and the copy and the price."
-when_not: "The scope of 'Iterate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Change one thing in each cycle"
+when: "Weekly growth team changes onboarding flow, signup form fields, pricing page copy, and activation emails in the same release and then argues for an hour about why conversion moved 6%."
+when_not: "When the bounded break condition holds: Change more than one thing only when the changes depend on each other. State the link."
+prerequisites: "Current delivery artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for product-management"
 steps {
-  instruction: "Pick one change from the feedback."
-  condition: "always"
-  expected: "Observable result after completing 'Pick one change from the feedback'"
+    instruction: "Define single falsifiable hypothesis per iteration in format: 'Changing X for segment S changes metric M from baseline B to target T within window W because mechanism R'"
+    condition: "During application of this principle"
+    expected: "Hypothesis card written before build"
 }
 steps {
-  instruction: "Ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Ship it'"
+    instruction: "Change one primary variable in the experiment (or isolated product slice with one mechanism) while holding pricing, acquisition mix, and parallel funnel experiments fixed"
+    condition: "During application of this principle"
+    expected: "Experimental control checklist confirms no confounding changes shipped same window"
 }
 steps {
-  instruction: "Measure the result and keep or revert."
-  condition: "always"
-  expected: "Observable result after completing 'Measure the result and keep or revert'"
+    instruction: "Measure against pre-set baseline and minimum sample/duration (full weekly cycles to avoid weekday/weekend bias) before declaring winner"
+    condition: "During application of this principle"
+    expected: "Result read on pre-registered primary metric and guardrails"
 }
-pitfalls: "Five changes land in one cycle."
-pitfalls: "No one knows which change helped."
+steps {
+    instruction: "Decide keep (ship to 100%), iterate (refine same hypothesis with next learning), or revert cleanly with documented learning log entry"
+    condition: "During application of this principle"
+    expected: "Decision and rationale written in experiment log"
+}
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "One-hypothesis iteration log"
+    body: "Iteration #14 — Segment: self-serve workspace creators on trial.\nHypothesis: Showing pre-built sample invoice immediately after signup (vs empty dashboard) lifts 'create first invoice' activation from 22% to >=32% within 7 days because users understand the output before facing a blank form.\n\nHeld constant: ad spend/campaign mix unchanged; pricing page unchanged; email sequence unchanged; no other signup-flow A/B tests running on this cohort.\nSample: 2 weeks (2 full Mon–Sun cycles), 1,840 signups per arm.\n\nResults:\n  Control (empty dashboard): activation 22.4%, day-14 paid conversion 4.1%, refund rate 3.8%.\n  Variant (sample invoice with 'Make your own from this' button): activation 33.7%, day-14 paid conversion 5.0%, refund rate 3.6% (guardrails not harmed).\n\nDecision -> KEEP: roll out variant to 100%, document learning ('concrete artifact preview beats empty canvas for novice freelancers'). Next iteration tests ONLY invoice template picker.\nCounter-example -> if variant lifts activation to 31% but day-14 paid drops to 2.2% (curiosity clicks, not intent), REVERT."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Change more than one thing only when the changes depend on each other. State"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to delivery rules before proceeding."
+}
+pitfalls: "A cycle that changes five things cannot tell which one helped."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Change more than one thing only when the changes d...)."
 verify {
-  method: "observation"
-  pass_condition: "Each cycle has one change."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (One-hypothesis iteration log)"
+    pass_condition: "Produced output satisfies the rule: Change one thing in each cycle from the feedback"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Each change has a result."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Hypothesis card written before build (and subsequent step outcome 'Experimental control checklist confirms no confounding changes shipped') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "mvp-test"

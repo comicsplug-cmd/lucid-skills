@@ -1,62 +1,50 @@
 id: "distributions-describe-shape-before-mean"
 principle_id: "name-the-shape"
-title: "Describe the shape of a distribution before quoting its mean."
-when: "A mean or standard deviation is about to be quoted for a variable. A metric is skewed by outliers or a long tail. Choosing between mean and median for a dashboard or report."
-when_not: "The scope of 'Name the Shape' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Describe the shape of a distribution before quoting its mean"
+when: "Reporting 'mean response time is 120 ms ± SD 80 ms, normally distributed' on bimodal latency data with two modes at 60 ms (cached) and 400 ms (uncached), misleading stakeholders about typical experience."
+when_not: "When the bounded break condition holds: A mean may stand alone when the shape was already established and the decision is known to be insensitive to it. Say so. Quoting the mean into a skewed tail is the defect."
+prerequisites: "Current distributions artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for statistics"
 steps {
-  instruction: "Plot the variable. Histogram or density. Before computing any summary number."
-  condition: "always"
-  expected: "Observable result after completing 'Plot the variable. Histogram or density. Before computing any summary number'"
+    instruction: "Plot histogram (with appropriate bin width sensitivity check — try 3 bin widths), boxplot, or density trace of every numeric variable before computing summary stats"
+    condition: "During application of this principle"
+    expected: "Distribution plot inspected and attached to analysis"
 }
 steps {
-  instruction: "Report n, mean, median, standard deviation and the interquartile range side by side."
-  condition: "always"
-  expected: "Observable result after completing 'Report n, mean, median, standard deviation and the interquartile range side by side'"
+    instruction: "Describe shape explicitly: modality (unimodal/bimodal), skew direction (right/left symmetric), heavy tails, gaps, spikes, and extreme outliers"
+    condition: "During application of this principle"
+    expected: "Shape labelled in plain words alongside summary numbers"
 }
 steps {
-  instruction: "When mean and median diverge by more than a few percent, state that the shape is skewed."
-  condition: "always"
-  expected: "Observable result after completing 'When mean and median diverge by more than a few percent, state that the shape is skewed'"
+    instruction: "Match summary statistics to shape: mean ± SD for roughly symmetric unimodal data; median and IQR (Q1–Q3) or quantiles (p50/p90/p99) for skewed/heavy-tailed/bimodal data"
+    condition: "During application of this principle"
+    expected: "Appropriate central tendency and spread pair chosen"
 }
 steps {
-  instruction: "Convert to standard units before comparing tails or extremes across different scales."
-  condition: "always"
-  expected: "Observable result after completing 'Convert to standard units before comparing tails or extremes across different scales'"
-}
-steps {
-  instruction: "Use a normal approximation only after checking the count or sample is large enough for it."
-  condition: "always"
-  expected: "Observable result after completing 'Use a normal approximation only after checking the count or sample is large enough for it'"
+    instruction: "Report sub-group modes separately when bimodality comes from mixed populations (cached vs uncached requests)"
+    condition: "During application of this principle"
+    expected: "Mixture components separated with their own proportions and medians"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Name the Shape code artifact 1"
-  language: "python"
-  body: "import random\nimport statistics as st\n\nrandom.seed(7)\nwait = sorted(round(random.expovariate(1 / 12), 1) for _ in range(500))\nq = st.quantiles(wait, n=4)\n\nsummary = {\n    \"n\": len(wait), \"mean\": st.mean(wait), \"median\": st.median(wait),\n    \"std\": st.stdev(wait), \"q25\": q[0], \"q75\": q[2],\n}\nprint({k: round(v, 2) for k, v in summary.items()})\nprint(\"mean/median:\", round(st.mean(wait) / st.median(wait), 2))  # > 1.1 -> skewed, report median"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Mean/SD misleading vs shape-aware summary on bimodal data"
+    body: "Dataset: 10,000 API request latencies (ms).\nHistogram bins (50 ms width): 50–100 ms: 6,400 reqs; 100–150: 100; 150–200: 50; ...; 350–450 ms: 3,400 reqs.\n\nBefore (blind mean ± SD):\n  'Latency is 141 ms (SD 112 ms)' — suggests a bell curve centred near 141 ms, yet almost NO requests fall between 141 and 250 ms!\n\nAfter (shape named + distribution quantiles):\n  'Latencies are strongly bimodal (two peaks, not normal): 64% are cache hits centred near 75 ms (median 74 ms, IQR 62–91 ms) and 34% are cache misses centred near 390 ms (median 386 ms, IQR 355–425 ms); 2% exceed 1,000 ms (tail). Overall median = 83 ms, IQR = 68–368 ms; p95 = 422 ms.'\n\nAction implied by shape -> reduce cache-miss penalty separately rather than optimizing the overall mean.\nnote: Skewed distributions pull mean toward tail; median + quantiles resist tail pull."
 }
-pitfalls: "A mean of a skewed variable hides the tail → report the median and quartiles beside it."
-pitfalls: "Standard deviation on a bimodal variable → two peaks average into a valley nobody has."
-pitfalls: "Comparing raw-unit spreads across scales → convert to standard units first."
-pitfalls: "Using the normal approximation for small binomial counts → check the expected counts first."
-verify {
-  method: "observation"
-  pass_condition: "A histogram or density plot sits next to every table of means."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: A mean may stand alone when the shape was already established and the decision"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to distributions rules before proceeding."
 }
+pitfalls: "A mean without a shape hides skew, tails and bimodality that decide whether the mean describes anything at all."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A mean may stand alone when the shape was already ...)."
 verify {
-  method: "observation"
-  pass_condition: "Mean and median are both reported. A gap above 10% is labelled skewed."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Mean/SD misleading vs shape-aware summary on bimodal data)"
+    pass_condition: "Produced output satisfies the rule: A distribution is named and characterised before its summary numbers are quoted"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Standard units are stated whenever distributions on different scales are compared."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Any normal approximation names the count or sample size that justifies it."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Distribution plot inspected and attached to analysis (and subsequent step outcome 'Shape labelled in plain words alongside summary numbers') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "ose-normal-distribution"
-sources: "ose-sampling-distributions"
+sources: "ref-wikipedia-skewness"

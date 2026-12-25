@@ -1,62 +1,53 @@
 id: "synchronization-align-streams-on-one-clock"
 principle_id: "shared-timestamp-clock"
-title: "Convert every stream to one clock before mixing or joining."
-when: "Audio and video drift apart or start offset after muxing. Joining two independently produced streams. A player shows frames for the wrong length."
-when_not: "The scope of 'Shared Timestamp Clock' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Convert every stream to one clock before mixing or joining"
+when: "Mixing webcam frames timestamped from Date.now() epoch milliseconds and microphone audio buffers timestamped from AudioContext.currentTime seconds since context start, producing constant 54-year offset."
+when_not: "When the bounded break condition holds: Arrival order may serve as a tie-breaker for frames with identical timestamps. Using arrival as the clock is the defect."
+prerequisites: "Current synchronization artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for media"
 steps {
-  instruction: "Read each stream's timestamps in microseconds and pick one shared origin."
-  condition: "always"
-  expected: "Observable result after completing 'Read each stream's timestamps in microseconds and pick one shared origin'"
+    instruction: "Normalize all stream timestamps onto ONE pipeline master clock timeline (choose monotonic clock or media running-time origin) by converting units (ms vs us vs sample count) and subtracting start epoch/base_time"
+    condition: "During application of this principle"
+    expected: "Unit conversion table documented for every input source"
 }
 steps {
-  instruction: "Convert every stream's timestamps to that clock before mixing or joining."
-  condition: "always"
-  expected: "Observable result after completing 'Convert every stream's timestamps to that clock before mixing or joining'"
+    instruction: "Convert audio sample-count timestamps via samples * sample_rate reciprocal (exact rational) and video timestamps to microseconds with rounding policy documented"
+    condition: "During application of this principle"
+    expected: "Integer overflow/rounding checked (int64 microseconds max ~292,277 years)"
 }
 steps {
-  instruction: "Align at every join between independently flowing elements and measure drift there."
-  condition: "always"
-  expected: "Observable result after completing 'Align at every join between independently flowing elements and measure drift there'"
+    instruction: "Set pipeline clock explicitly or let GstSystemClock/provided master clock govern all sinks so audio sink and video sink query the same clock"
+    condition: "During application of this principle"
+    expected: "audio sink sync=true and video sink sync=true share clock"
 }
 steps {
-  instruction: "Hold or drop frames by timestamp and duration, never by decode or arrival order."
-  condition: "always"
-  expected: "Observable result after completing 'Hold or drop frames by timestamp and duration, never by decode or arrival order'"
-}
-steps {
-  instruction: "Carry offsets with the media rather than correcting them by eye."
-  condition: "always"
-  expected: "Observable result after completing 'Carry offsets with the media rather than correcting them by eye'"
+    instruction: "Measure lip-sync offset using clapperboard/LED-flash audio beep test and tune initial A/V offset if hardware capture latency differs"
+    condition: "During application of this principle"
+    expected: "Lip-sync error within +-40 ms perceptual threshold"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Shared Timestamp Clock code artifact 1"
-  language: "python"
-  body: "def to_clock(us: int, origin_us: int) -> float:\n    return round((us - origin_us) / 1_000_000, 3)\n\nvideo = [(0, 33_333), (33_333, 33_333), (66_666, 33_333)]   # (timestamp_us, duration_us)\naudio = [0, 21_333, 42_666, 64_000]                         # timestamps in microseconds\norigin = min([t for t, _ in video] + audio)\n\nprint(\"video at\", [to_clock(t, origin) for t, _ in video], \"s\")\nprint(\"audio at\", [to_clock(t, origin) for t in audio], \"s\")\n# Each frame holds for its duration, so streams meet at presentation times."
+    kind: ARTIFACT_KIND_CODE
+    label: "Timestamp unit + epoch normalization onto shared microsecond clock (Python)"
+    language: "python"
+    body: "from fractions import Fraction\n\ndef to_media_clock_us(pts, timebase_num, timebase_den, epoch_us, offset_us=0):\n    \"\"\"Convert (pts * num/den) ticks to int microseconds relative to epoch_us.\"\"\"\n    us = int(Fraction(pts * 1_000_000 * timebase_num, timebase_den)) - epoch_us + offset_us\n    return us\n\ndef audio_frame_ts_us(sample_index, sample_rate, epoch_us, offset_us=0):\n    return to_media_clock_us(sample_index, 1, sample_rate, epoch_us, offset_us)\n\n# WebAudio 48kHz mic starts at context t=0 -> epoch_us=0 ; webcam PTS in ms from epoch_ms\nepoch_us = 1_700_000_000_000_000\nprint('mic sample 48000 ->', audio_frame_ts_us(48000, 48000, 0), 'us (1.0s)')\nprint('cam pts 1000ms   ->', to_media_clock_us(1000, 1, 1000, epoch_us), 'us (aligned if captured at same instant)')"
 }
-pitfalls: "Syncing by arrival → network or decode jitter becomes permanent drift."
-pitfalls: "Mixing streams on different clocks → the offset grows with every frame."
-pitfalls: "Aligning only at the start and never at joins → drift appears mid-stream."
-pitfalls: "Holding frames by decode order → late-decoded frames display at the wrong time."
-verify {
-  method: "observation"
-  pass_condition: "Every stream's timestamps are expressed on the same origin before mixing."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: Arrival order may serve as a tie-breaker for frames with identical timestamps."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to synchronization rules before proceeding."
 }
+pitfalls: "Frames carry timestamps in microseconds and durations."
+pitfalls: "Alignment against one clock is arithmetic, alignment by arrival is hope."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Arrival order may serve as a tie-breaker for frame...)."
 verify {
-  method: "observation"
-  pass_condition: "A drift measurement at the join stays within one frame duration."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Timestamp unit + epoch normalization onto shared microsecond)"
+    pass_condition: "Produced output satisfies the rule: Audio and video synchronize by timestamps on a shared media clock, not by arrival"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Presentation uses timestamp and duration, not decode order."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Audio and video events that should coincide share a presentation time on the shared clock."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Unit conversion table documented for every input source (and subsequent step outcome 'Integer overflow/rounding checked (int64 microseconds max ~292,277 yea') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "gstreamer-elements"
 sources: "mdn-videoframe"
+sources: "ref-wikipedia-webm"

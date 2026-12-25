@@ -1,62 +1,50 @@
 id: "spaced-practice-schedule-spaced-reviews"
 principle_id: "difficulty-sets-frequency"
-title: "Schedule reviews across expanding gaps instead of cramming."
-when: "Planning study time before an exam or deadline. Building a review calendar or spaced-repetition deck. Tempted to cram everything the night before."
-when_not: "The scope of 'Difficulty Sets Frequency' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Schedule reviews across expanding gaps instead of cramming"
+when: "Reviewing all chapters 1–10 in strict textbook order every week regardless of whether chapter 2 is already mastered 100% and chapter 7 keeps failing — wasting half of study time."
+when_not: "When the bounded break condition holds: Mastered material still returns at long intervals to prevent forgetting. Difficulty changes frequency, not whether review happens."
+prerequisites: "Current spaced practice artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for learning"
 steps {
-  instruction: "Start studying early enough to fit at least four review sessions before the deadline."
-  condition: "always"
-  expected: "Observable result after completing 'Start studying early enough to fit at least four review sessions before the deadline'"
+    instruction: "Score each item/topic after retrieval on graded recall quality (e.g. 0 = blackout, 1 = wrong, 2 = hard correct, 3 = good correct, 4 = effortless correct)"
+    condition: "During application of this principle"
+    expected: "Graded performance recorded per item, not binary only"
 }
 steps {
-  instruction: "Schedule reviews on expanding gaps (1, 3, 7, 16, 35 days), not on consecutive nights."
-  condition: "always"
-  expected: "Observable result after completing 'Schedule reviews on expanding gaps (1, 3, 7, 16, 35 days), not on consecutive nights'"
+    instruction: "Route scores to spaced-repetition intervals (Leitner box system or SM-2/FSRS algorithm): fail -> box 1 (review next day); hard correct -> stay or small step; easy correct -> advance to less-frequent box with larger interval"
+    condition: "During application of this principle"
+    expected: "Each item assigned next due date by score"
 }
 steps {
-  instruction: "Let gaps happen. The effort of recalling after forgetting is the training."
-  condition: "always"
-  expected: "Observable result after completing 'Let gaps happen. The effort of recalling after forgetting is the training'"
+    instruction: "Compute new interval from previous interval and ease factor (for SM-2: if quality <3 reset interval to 1 day; if >=3 multiply interval by ease factor E starting 2.5, minimum ease 1.3)"
+    condition: "During application of this principle"
+    expected: "Interval multiplier applied by quality grade, not fixed order"
 }
 steps {
-  instruction: "Review new or difficult material more often than mastered material."
-  condition: "always"
-  expected: "Observable result after completing 'Review new or difficult material more often than mastered material'"
-}
-steps {
-  instruction: "If time is short, compress the intervals proportionally rather than massing one session."
-  condition: "always"
-  expected: "Observable result after completing 'If time is short, compress the intervals proportionally rather than massing one session'"
+    instruction: "Review due items prioritized by overdue ratio and failure streak so oldest/hardest debts clear first"
+    condition: "During application of this principle"
+    expected: "Daily queue sorted by due date and difficulty priority"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Difficulty Sets Frequency code artifact 1"
-  language: "python"
-  body: "from datetime import date, timedelta\n\nINTERVALS = [1, 3, 7, 16, 35]\n\ndef schedule(first_studied: date, intervals: list[int] = INTERVALS) -> list[date]:\n    return [first_studied + timedelta(days=sum(intervals[: i + 1])) for i in range(len(intervals))]\n\nstart = date(2026, 12, 15)\nprint(\"review dates:\", \", \".join(d.isoformat() for d in schedule(start)))"
+    kind: ARTIFACT_KIND_CODE
+    label: "Adaptive review interval scheduler (simplified SM-2 in Python)"
+    language: "python"
+    body: "def schedule_next(card, quality):\n    # quality: 0-5 (>=3 is correct recall; <3 is lapse)\n    ef = card.get('ef', 2.5)\n    iv = card.get('interval', 0)\n    reps = card.get('reps', 0)\n    if quality < 3:\n        return {'reps': 0, 'interval': 1, 'ef': max(1.3, ef - 0.2)}  # lapse: back to daily review\n    reps += 1\n    if reps == 1: iv = 1\n    elif reps == 2: iv = 6\n    else: iv = round(iv * ef)\n    ef = max(1.3, ef + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02)))\n    return {'reps': reps, 'interval': iv, 'ef': round(ef, 2)}\n\nc = {}\nfor q in [5, 5, 2, 4, 5]:\n    c = schedule_next(c, q)\n    print(f'quality={q} -> next interval={c[\"interval\"]}d, reps={c[\"reps\"]}, EF={c[\"ef\"]}')"
 }
-pitfalls: "One long session before the test → fast gains that decay within days."
-pitfalls: "Reviewing everything on the same interval → hard and easy items need different gaps."
-pitfalls: "Treating forgetting between sessions as failure → it is the mechanism that makes recall effortful."
-pitfalls: "Re-reading during the gap instead of recalling → the spacing effect is lost."
-verify {
-  method: "observation"
-  pass_condition: "The plan has at least four sessions spread over different days."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: Mastered material still returns at long intervals to prevent forgetting."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to spaced-practice rules before proceeding."
 }
+pitfalls: "Newly introduced and more difficult flashcards are shown more frequently, while older and less difficult ones are shown less frequently, exploiting the spacing effect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Mastered material still returns at long intervals ...)."
 verify {
-  method: "observation"
-  pass_condition: "Gaps between sessions grow rather than shrink."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Adaptive review interval scheduler (simplified SM-2 in Pytho)"
+    pass_condition: "Produced output satisfies the rule: Newer and harder material is reviewed more frequently than older, mastered material"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Hard or new items appear more often than mastered ones."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Graded performance recorded per item, not binary only (and subsequent step outcome 'Each item assigned next due date by score') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-verify {
-  method: "observation"
-  pass_condition: "A compressed plan shortens gaps proportionally and still keeps them apart."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "ls-six-strategies-posters"
-sources: "wikipedia-spaced-repetition"
+sources: "ref-wikipedia-spaced-repetition-2"

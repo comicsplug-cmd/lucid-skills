@@ -1,38 +1,49 @@
 id: "spaced-practice-space-out-studying"
 principle_id: "space-out-studying"
-title: "Spread study across days in small sessions."
-when: "When working on spaced practice and the rule 'Space Out Studying' applies. Studying is spaced out over time rather than massed in one session."
-when_not: "The scope of 'Space Out Studying' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Spread study across days in small sessions"
+when: "Cramming 6 straight hours the night before exam for 40% shorter retention than spreading four 90-minute sessions across two weeks for the same total study time."
+when_not: "When the bounded break condition holds: A deadline can compress the schedule. Compress the intervals proportionally rather than massing everything into one night."
+prerequisites: "Current spaced practice artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for learning"
 steps {
-  instruction: "Spread study across days in small sessions."
-  condition: "always"
-  expected: "Observable result after completing 'Spread study across days in small sessions'"
+    instruction: "Set target exam or mastery date and work backward to schedule first exposure immediately (minimum 10–14 days ahead for multi-topic material)"
+    condition: "During application of this principle"
+    expected: "Study calendar built backward from test date"
 }
 steps {
-  instruction: "Start planning early."
-  condition: "always"
-  expected: "Observable result after completing 'Start planning early'"
+    instruction: "Divide total study budget into short focused sessions of 25–50 minutes spread across different days rather than one massed block"
+    condition: "During application of this principle"
+    expected: "Session plan has gaps of at least 12–24 hours between repetitions of same material"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a deadline can compress the schedule."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a deadline can compress the schedule'"
+    instruction: "Revisit material at expanding intervals (day 1 learn -> day 2 review -> day 4 -> day 7 -> day 14) adjusting by recall quality"
+    condition: "During application of this principle"
+    expected: "Review dates placed on calendar with specific topic assignments"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Spend cumulative extra session time on weakest topics rather than adding another massed block on strongest topic"
+    condition: "During application of this principle"
+    expected: "Session log shows spaced timestamps and weakest-topic priority"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CHECKLIST_SPEC
+    label: "Two-week spaced study calendar template"
+    body: "Exam date: Friday Week 3 (Day 15). Material: 6 chapters (A–F).\nChecklist rules (verify all boxes):\n  [ ] First contact with all 6 chapters completed by Day 6 (never leave chapter F unseen until night before).\n  [ ] Day 1: Learn A (45m) + retrieval check (10m).\n  [ ] Day 2: Review A (15m) + Learn B (45m).\n  [ ] Day 3: Review A, B (20m) + Learn C (45m) + interleave A/B problems (15m).\n  [ ] Day 4: Review C + Learn D; gap since first A study = 72h.\n  [ ] Day 5: Review B, C + Learn E.\n  [ ] Day 6: Review D + Learn F + mixed retrieval quiz on A–D (20m).\n  [ ] Days 7–11: Second review round A–F at expanding gaps (2–4 days since last retrieval), errors re-tested next day.\n  [ ] Day 12: Full mixed mock exam closed-book (2h).\n  [ ] Day 13: Fix gaps from mock exam ONLY (targeted retrieval on missed items).\n  [ ] Day 14: Light final retrieval pass on weak items + sleep >= 8 hours (no all-night cram).\nVerification -> total study hours roughly equal to cram plan (~28h), distributed across 14 days."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A deadline can compress the schedule. Compress the intervals proportionally"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to spaced-practice rules before proceeding."
 }
 pitfalls: "Space out your studying over time: five hours spread out over two weeks is better than the same five hours all at once."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A deadline can compress the schedule. Compress the...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that studying is spaced out over time rather than massed in one session."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Two-week spaced study calendar template)"
+    pass_condition: "Produced output satisfies the rule: Studying is spaced out over time rather than massed in one session"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Study calendar built backward from test date (and subsequent step outcome 'Session plan has gaps of at least 12–24 hours between repetitions of s') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "ls-six-strategies-posters"
-sources: "wikipedia-spaced-repetition"
+sources: "ref-wikipedia-spaced-repetition"

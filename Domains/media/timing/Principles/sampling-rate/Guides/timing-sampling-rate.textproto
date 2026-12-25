@@ -1,35 +1,53 @@
 id: "timing-sampling-rate"
 principle_id: "sampling-rate"
-title: "Sample at more than twice the highest frequency present, low-pass filtering."
-when: "When working on timing and the rule 'Sampling Rate' applies. A signal with no frequencies above B hertz is determined by samples spaced less than 1/(2B) seconds apart."
-when_not: "The scope of 'Sampling Rate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Sample at more than twice the highest frequency present, low-pass filtering"
+when: "Downsampling a 48 kHz audio signal containing 15 kHz hiss content straight to 16 kHz by dropping 2 of every 3 samples without anti-alias low-pass filtering — 15 kHz folds into 1 kHz whistle."
+when_not: "When the bounded break condition holds: A signal already band-limited below B may skip the anti-alias low-pass. Sampling below 2B without filtering is the defect."
+prerequisites: "Current timing artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for media"
 steps {
-  instruction: "Sample at more than twice the highest frequency present, low-pass filtering before sampling, never after."
-  condition: "always"
-  expected: "Observable result after completing 'Sample at more than twice the highest frequency present, low-pass filtering before sampling, never after'"
+    instruction: "Compute Nyquist limit for target sample rate (f_Nyquist = target_rate / 2; for 16 kHz target f_Nyquist = 8 kHz) and measure peak frequency energy above target Nyquist in source"
+    condition: "During application of this principle"
+    expected: "Spectrum analysis run on source signal"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a signal already band-limited below B may skip the anti-alias low-pass."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a signal already band-limited below B may skip the anti-alias low-pass'"
+    instruction: "Apply brickwall/low-pass anti-alias filter with cutoff below target Nyquist (e.g. passband <= 0.8*f_target/2 = 6.4–7.2 kHz for 16 kHz output) BEFORE decimation"
+    condition: "During application of this principle"
+    expected: "Frequency content above target Nyquist attenuated before sample dropping"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Decimate by integer ratio using rational resampler (ffmpeg aresample=16000 or libsamplerate soxr / speexdsp) rather than naive index slicing"
+    condition: "During application of this principle"
+    expected: "Resampler stage handles anti-alias filtering internally"
+}
+steps {
+    instruction: "Verify output spectrogram shows no mirrored alias tones from original frequencies between 8–24 kHz"
+    condition: "During application of this principle"
+    expected: "Post-resample spectrum free of fold-back artifacts"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Anti-aliased rational downsampling with NumPy + polyphase (scipy.signal.resample_poly)"
+    language: "python"
+    body: "import numpy as np\nfrom scipy.signal import resample_poly\n\ndef downsample_audio(x, sr_in=48000, sr_out=16000):\n    # resample_poly applies Kaiser-windowed FIR anti-alias filter before downsampling\n    from math import gcd\n    g = gcd(sr_in, sr_out)\n    up, down = sr_out // g, sr_in // g\n    return resample_poly(x, up, down)\n\n# Aliasing demo: 9 kHz tone (> 8 kHz Nyquist of 16 kHz) folds to 7 kHz if no low-pass.\nsr = 48000\nt = np.arange(sr) / sr\npure_3k = np.sin(2 * np.pi * 3000 * t)\nnoisy_9k = np.sin(2 * np.pi * 9000 * t)\nprint('Clean 3 kHz downsampled max ~1.0:', np.max(np.abs(downsample_audio(pure_3k))))\n# 9 kHz is above new Nyquist -> anti-alias filter suppresses it instead of folding to 7 kHz\nprint('9 kHz suppressed residual max (should be << 1):', np.max(np.abs(downsample_audio(noisy_9k))))"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A signal already band-limited below B may skip the anti-alias low-pass."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to timing rules before proceeding."
 }
 pitfalls: "Sample slower than twice the highest frequency and excess frequencies fold back as aliases that no later processing can unfold."
-pitfalls: "Sampling below 2B without filtering is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A signal already band-limited below B may skip the...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a signal with no frequencies above B hertz is determined by samples spaced less than 1/(2B) seconds apart."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Anti-aliased rational downsampling with NumPy + polyphase (s)"
+    pass_condition: "Produced output satisfies the rule: A signal with no frequencies above B hertz is determined by samples spaced less than 1/(2B) seconds apart"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: sampling below 2B without filtering does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Spectrum analysis run on source signal (and subsequent step outcome 'Frequency content above target Nyquist attenuated before sample droppi') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "mdn-videoframe"
 sources: "mdn-webcodecs"
 sources: "wikipedia-nyquist-shannon"
+sources: "ref-wikipedia-nyquist-shannon-sampling-theor"

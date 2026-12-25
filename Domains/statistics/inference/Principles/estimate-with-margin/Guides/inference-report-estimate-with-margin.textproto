@@ -1,63 +1,51 @@
 id: "inference-report-estimate-with-margin"
 principle_id: "estimate-with-margin"
-title: "Report every estimate with its margin of error."
-when: "A proportion, mean or lift is quoted as a single number. A result is called significant or not significant. Writing the results section of a study or experiment report."
-when_not: "The scope of 'Estimate With Margin' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Report every estimate with its margin of error"
+when: "Press release announces 'new app is preferred by 54% of voters/users (52% in poll)' with no confidence interval or sample size, hiding that poll had n=180 and 95% margin of error of +/-7.2 points."
+when_not: "When the bounded break condition holds: A point estimate may stand alone in a table whose sampling error is reported in the same row. Cite it. Quoting the point in a decision without its margin is the defect."
+prerequisites: "Current inference artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for statistics"
 steps {
-  instruction: "Report the point estimate and its interval together. Never the point alone in a decision."
-  condition: "always"
-  expected: "Observable result after completing 'Report the point estimate and its interval together. Never the point alone in a decision'"
+    instruction: "Report point estimate alongside confidence interval level (95% CI), interval bounds, and sample size n from which estimate came"
+    condition: "During application of this principle"
+    expected: "Every point estimate paired with interval and n"
 }
 steps {
-  instruction: "Compute the interval from the sampling distribution of the statistic (Wilson for proportions)."
-  condition: "always"
-  expected: "Observable result after completing 'Compute the interval from the sampling distribution of the statistic (Wilson for proportions)'"
+    instruction: "Compute interval from correct sampling distribution of statistic (normal/t distribution for means with SE = s/sqrt(n), Wilson or exact binomial for proportions, bootstrap percentile/BCa when distribution unknown or statistic is ratio/median)"
+    condition: "During application of this principle"
+    expected: "Standard error and method named"
 }
 steps {
-  instruction: "Read a p-value only as P(data at least this extreme | no effect). Never as P(claim is true)."
-  condition: "always"
-  expected: "Observable result after completing 'Read a p-value only as P(data at least this extreme | no effect). Never as P(claim is true)'"
+    instruction: "Separate margin of sampling error from systematic bias (non-response bias, measurement error, model bias are NOT captured by confidence intervals — state limitation explicitly)"
+    condition: "During application of this principle"
+    expected: "Caveat names non-sampling error sources"
 }
 steps {
-  instruction: "Ask what missing cases would have shown before trusting a survivor-only sample."
-  condition: "always"
-  expected: "Observable result after completing 'Ask what missing cases would have shown before trusting a survivor-only sample'"
-}
-steps {
-  instruction: "Bring base rates explicitly when someone asks how likely the claim is to be true."
-  condition: "always"
-  expected: "Observable result after completing 'Bring base rates explicitly when someone asks how likely the claim is to be true'"
+    instruction: "Compare intervals between groups correctly (overlapping 95% CIs do NOT automatically mean non-significant difference; compute CI for the DIFFERENCE)"
+    condition: "During application of this principle"
+    expected: "Comparison claim uses CI of difference or direct contrast test"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Estimate With Margin code artifact 1"
-  language: "python"
-  body: "from math import sqrt\nfrom statistics import NormalDist\n\ndef wilson_interval(successes: int, n: int, confidence: float = 0.95) -> tuple[float, float]:\n    z = NormalDist().inv_cdf(1 - (1 - confidence) / 2)\n    p = successes / n\n    denom = 1 + z * z / n\n    centre = (p + z * z / (2 * n)) / denom\n    half = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom\n    return round(centre - half, 4), round(centre + half, 4)\n\ns, n = 53, 100\nlo, hi = wilson_interval(s, n)\nprint(f\"{s}/{n} = {s/n:.2f} (95% CI {lo:.2f}-{hi:.2f})\")  # 0.53 (0.43-0.62)"
+    kind: ARTIFACT_KIND_CODE
+    label: "Mean 95% t-interval and difference CI (Python stdlib)"
+    language: "python"
+    body: "from math import sqrt\nfrom statistics import mean, stdev\n\n# Critical t values for df=99 (two-sided 95%) approx 1.984; use NormalDist/Student table in production\nfrom statistics import NormalDist\n\ndef mean_ci(xs, z=1.984):\n    n = len(xs)\n    m = mean(xs)\n    se = stdev(xs) / sqrt(n)\n    return round(m, 3), round(se, 3), (round(m - z*se, 3), round(m + z*se, 3))\n\ndef diff_ci(a, b, z=1.98):\n    ma, mb = mean(a), mean(b)\n    se_d = sqrt(stdev(a)**2/len(a) + stdev(b)**2/len(b))\n    d = ma - mb\n    return round(d, 3), (round(d - z*se_d, 3), round(d + z*se_d, 3))\n\na = [12, 15, 11, 14, 13, 16, 12, 15, 13, 14]\nb = [9, 10, 8, 11, 12, 9, 10, 11, 8, 10]\nprint('A mean, SE, 95% CI:', mean_ci(a))\nprint('B mean, SE, 95% CI:', mean_ci(b))\nprint('Difference (A-B), 95% CI:', diff_ci(a, b), '-> CI excludes 0 even though individual intervals may overlap slightly')"
 }
-pitfalls: "A bare 0. 53 with no interval → the margin is about 7 points. The decision may flip inside it."
-pitfalls: "Reading p = 0. 03 as a 97% chance the effect is real → that inverts the conditional."
-pitfalls: "Concluding from survivors only → the selection process is the real subject."
-pitfalls: "Treating p above 0. 05 as proof of no effect → it is not evidence of absence."
-verify {
-  method: "observation"
-  pass_condition: "Every estimate in the report has an interval or margin beside it."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: A point estimate may stand alone in a table whose sampling error is reported in"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to inference rules before proceeding."
 }
+pitfalls: "A sample proportion of 0."
+pitfalls: "53 is a point estimate."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A point estimate may stand alone in a table whose ...)."
 verify {
-  method: "observation"
-  pass_condition: "Each p-value is stated as a probability of the data under the null, not of the hypothesis."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Mean 95% t-interval and difference CI (Python stdlib))"
+    pass_condition: "Produced output satisfies the rule: An estimate is reported with its margin of error, never as a bare point"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The sample's missing or excluded cases are named and their likely effect discussed."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Every point estimate paired with interval and n (and subsequent step outcome 'Standard error and method named') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-verify {
-  method: "observation"
-  pass_condition: "Any 'probability the claim is true' is backed by base rates or a declared prior."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "ose-estimation"
-sources: "sdw-p-value"
-sources: "wikipedia-survivorship"
+sources: "ref-wikipedia-confidence-interval"

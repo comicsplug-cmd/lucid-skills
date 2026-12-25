@@ -1,62 +1,49 @@
 id: "elaboration-ask-how-and-why"
 principle_id: "ask-how-and-why"
-title: "Elaborate each idea with how, why, a link and a worked detail."
-when: "Studying a concept that has a mechanism or a reason. Notes are a bare list of facts that will not stick. Preparing to teach or explain a topic."
-when_not: "The scope of 'Ask How and Why' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Elaborate each idea with how, why, a link and a worked detail"
+when: "Memorizing isolated facts ('enzyme X lowers activation energy') via repeated flashcard drilling of the phrase without ever asking how enzyme lowers barrier or why reaction needs catalyst at all."
+when_not: "When the bounded break condition holds: A factual lookup needs no elaboration. Asking why a date is that date wastes time. Self-questioning is for ideas with a mechanism."
+prerequisites: "Current elaboration artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for learning"
 steps {
-  instruction: "Ask how the idea works and why it is that way, then answer from the material."
-  condition: "always"
-  expected: "Observable result after completing 'Ask how the idea works and why it is that way, then answer from the material'"
+    instruction: "Take every statement of fact and generate a 'How?' mechanism question and a 'Why?' causal/purpose question beside it before rereading"
+    condition: "During application of this principle"
+    expected: "Fact card paired with explicit How and Why prompts"
 }
 steps {
-  instruction: "Add details that connect the new idea to something already known."
-  condition: "always"
-  expected: "Observable result after completing 'Add details that connect the new idea to something already known'"
+    instruction: "Answer How and Why aloud or on paper from existing understanding first (predictive self-explanation attempt), then check answer against source text"
+    condition: "During application of this principle"
+    expected: "Unaided mechanistic answer written before verification"
 }
 steps {
-  instruction: "Write one worked detail or example that shows the mechanism in action."
-  condition: "always"
-  expected: "Observable result after completing 'Write one worked detail or example that shows the mechanism in action'"
+    instruction: "Trace causal chain across at least 2 intermediate steps ('enzyme binds substrate in active site -> stabilizes transition state / strains bonds -> reduces energy of transition state E_a -> larger fraction of molecular collisions exceed E_a at given temperature -> faster rate at equilibrium unchanged')"
+    condition: "During application of this principle"
+    expected: "Explanation specifies intermediate mechanism steps, not just restating fact"
 }
 steps {
-  instruction: "Reject an elaboration note that lacks any of the four parts: how, why, link, example."
-  condition: "always"
-  expected: "Observable result after completing 'Reject an elaboration note that lacks any of the four parts: how, why, link, example'"
-}
-steps {
-  instruction: "Skip elaboration for pure lookups. Dates and names get spaced review instead."
-  condition: "always"
-  expected: "Observable result after completing 'Skip elaboration for pure lookups. Dates and names get spaced review instead'"
+    instruction: "Ask boundary question ('When would this NOT happen?') to find limiting conditions (e.g. catalyst speeds forward and reverse equally, does NOT change equilibrium position or delta-G!)"
+    condition: "During application of this principle"
+    expected: "Condition or non-effect boundary stated in explanation"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Ask How and Why code artifact 1"
-  language: "python"
-  body: "PARTS = (\"how\", \"why\", \"link\", \"example\")\n\ndef elaboration_note(idea: str, how: str, why: str, link: str, example: str) -> dict:\n    note = {\"idea\": idea, \"how\": how, \"why\": why, \"link\": link, \"example\": example}\n    missing = [p for p in PARTS if not note[p].strip()]\n    if missing:\n        raise ValueError(f\"{idea}: elaboration missing {missing}\")\n    return note\n\nnote = elaboration_note(\n    \"Supply and demand\",\n    \"Price moves until quantity supplied equals quantity demanded.\",\n    \"Sellers offer more at higher prices; buyers want less.\",\n    \"Like a tug-of-war settling where both pulls balance.\",\n    \"Concert tickets sell out in minutes at face price.\",\n)\nprint(\"parts present:\", [p for p in PARTS if note[p]])"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Fact memorization vs How/Why mechanistic elaboration"
+    body: "Fact to learn: 'Catalysts increase reaction rate.'\n\nShallow study -> flashcard front 'What do catalysts do?' back 'Increase reaction rate'. Learner answers in 1 second, feels mastered, still answers wrong on exam question 'Does adding catalyst increase yield at equilibrium?'\n\nHow/Why elaboration record:\n  Q-How: How does a catalyst increase reaction rate?\n    A: Provides alternative reaction pathway with lower activation energy E_a; lowers transition-state energy barrier so fraction of collisions with kinetic energy >= E_a rises exponentially (Arrhenius k = A e^(-Ea/RT)). Does not change reactant/product energies.\n  Q-Why: Why does lower E_a increase rate without changing equilibrium constant K?\n    A: Rate constants for BOTH forward (k_f) and reverse (k_r) increase by the same factor because lowering barrier height lowers it for both directions; equilibrium K = k_f/k_r stays unchanged — catalyst reaches equilibrium FASTER, does not shift position.\n  Q-Boundary: When does adding a catalyst NOT increase yield?\n    A: At equilibrium (already reached — no shift in K or yield %), or when reaction rate is diffusion-limited / substrate-saturated at enzyme active sites (V_max plateau).\n\nTransfer test -> learner now answers equilibrium-yield trick question correctly without hesitation."
 }
-pitfalls: "Elaborating a fact that has no mechanism → wasted effort. Use spaced review instead."
-pitfalls: "Copying the textbook sentence → that is restatement, not elaboration."
-pitfalls: "Details that do not link to prior knowledge → isolated trivia."
-pitfalls: "Elaborating instead of practising retrieval → understanding without recall fades."
-verify {
-  method: "observation"
-  pass_condition: "Each note has all four parts: how, why, a link to known material, a worked example."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: A factual lookup needs no elaboration. Asking why a date is that date wastes"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to elaboration rules before proceeding."
 }
+pitfalls: "Ask yourself questions while studying about how things work and why, and then find the answers in the material."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A factual lookup needs no elaboration. Asking why ...)."
 verify {
-  method: "observation"
-  pass_condition: "The how and why answers come from the source material, not from guessing."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Fact memorization vs How/Why mechanistic elaboration)"
+    pass_condition: "Produced output satisfies the rule: Questions about how things work and why drive elaboration during study"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The link names something the learner already knew before this session."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Fact card paired with explicit How and Why prompts (and subsequent step outcome 'Unaided mechanistic answer written before verification') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-verify {
-  method: "observation"
-  pass_condition: "Pure facts were routed to review instead of elaboration."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "ls-six-strategies-posters"
-sources: "wikipedia-elaborative-encoding"
+sources: "ref-wikipedia-elaborative-encoding"

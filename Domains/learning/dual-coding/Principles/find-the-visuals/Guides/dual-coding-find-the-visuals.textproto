@@ -1,34 +1,50 @@
 id: "dual-coding-find-the-visuals"
 principle_id: "find-the-visuals"
-title: "Mine existing materials for visuals before inventing new ones."
-when: "When working on dual coding and the rule 'Find the Visuals' applies. Visuals are found in class materials and studied alongside the words."
-when_not: "The scope of 'Find the Visuals' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Mine existing materials for visuals before inventing new ones"
+when: "Learner creates pretty doodles from scratch before opening assigned lecture slides and textbook figures, ignoring carefully designed labelled figures already in course materials."
+when_not: "When the bounded break condition holds: Generate a new visual when existing materials contain none that show the structure. Mining is the default, not a prohibition."
+prerequisites: "Current dual coding artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for learning"
 steps {
-  instruction: "Mine existing materials for visuals before inventing new ones."
-  condition: "always"
-  expected: "Observable result after completing 'Mine existing materials for visuals before inventing new ones'"
+    instruction: "Mine existing authoritative materials first (textbook figures, lecture slide diagrams, manufacturer schematics, official standard illustrations) and catalogue figure number/page beside concept list"
+    condition: "During application of this principle"
+    expected: "Visual inventory maps each core concept to existing figure source"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: generate a new visual when existing materials contain none that show the structure."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: generate a new visual when existing materials contain none that show the structure'"
+    instruction: "Study existing figure actively by reading caption first then tracing labelled parts without reading labels — cover label column and name parts + function of each arrow/region"
+    condition: "During application of this principle"
+    expected: "Every label and arrow explained from hidden-label view"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Reproduce or simplify the source figure's essential structure from memory (schematic sketch, not artistic copy) and check against original for missing components or swapped flows"
+    condition: "During application of this principle"
+    expected: "Simplified redraw preserves topology of original"
+}
+steps {
+    instruction: "Only add custom sketches where existing materials lack a visual representation of an important concept"
+    condition: "During application of this principle"
+    expected: "Custom visual fills identified gap rather than duplicating source"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CHECKLIST_SPEC
+    label: "Source-figure study worksheet template"
+    body: "Source: Textbook Ch. 9, Fig 9.4 ('Electron transport chain and oxidative phosphorylation', p. 184) + Lecture 6 Slide 14.\nFill in closed-book after initial 5-min study:\n  [ ] 1. Caption gist in one sentence (what process and where it occurs: inner mitochondrial membrane, chemiosmosis).\n  [ ] 2. List all labelled structures in figure from memory (Complex I, II, III, IV; Q/ubiquinone; cyt c; ATP synthase; NADH, FADH2, O2, H2O, ADP, Pi, ATP).\n  [ ] 3. Trace electron entry points: Complex I <- NADH (donates 2 e-); Complex II <- FADH2 via succinate (bypasses Complex I).\n  [ ] 4. Trace proton movement arrows: matrix -> intermembrane space at I, III, IV (NOT II!); protons flow BACK to matrix through ATP synthase.\n  [ ] 5. Cover labels: name each unlabelled box/arrow with page coordinates on blank redraw.\n  [ ] 6. Compare against original in red ink: missing complex II bypass arrow noted and redrawn.\nVerification -> 0 missing carriers and Complex II non-pumping distinction recalled correctly."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Generate a new visual when existing materials contain none that show the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to dual-coding rules before proceeding."
 }
 pitfalls: "Look at your class materials and find visuals."
 pitfalls: "Look over the visuals and combine them with the text."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Generate a new visual when existing materials cont...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that visuals are found in class materials and studied alongside the words."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Source-figure study worksheet template)"
+    pass_condition: "Produced output satisfies the rule: Visuals are found in class materials and studied alongside the words"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Visual inventory maps each core concept to existing figure source (and subsequent step outcome 'Every label and arrow explained from hidden-label view') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "ls-six-strategies-posters"
-sources: "wikipedia-dual-coding"
+sources: "ref-wikipedia-dual-coding-theory"

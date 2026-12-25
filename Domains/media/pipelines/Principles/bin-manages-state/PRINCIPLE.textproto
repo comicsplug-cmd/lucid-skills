@@ -3,20 +3,20 @@ name: "Bin Manages State"
 law: "A bin performs state changes on its elements and forwards their bus messages."
 why: "State changes and bus messages are managed by the bin for its contained elements. Managing N elements from outside is N chances to forget one."
 how: "Let the bin own state transitions and message forwarding for its elements."
-scope: "Situations in Pipelines that involve bin manages state."
+scope: "Applies to pipelines work in Media when setting playing state on 14 gstreamer elements one by one in hand-written loop while ignoring bus eos/error messages from child. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A single element may be driven directly by the application without a bin. Hand-managing a dozen elements that belong together is the defect."
-  justification: "In the stated situation the trade-off for 'Bin Manages State' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A single element may be driven directly by the application without a bin. Hand-managing a dozen elements that belong together is the defect."
+    justification: "This exception is permitted only for the stated pipelines situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: State changes and bus messages are managed by the bin for its contained elements. Managing N elements from outside. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "gstreamer-bins"
-  relevance: "Source supports principle 'Bin Manages State' (bin-manages-state) of Pipelines: A bin performs state changes on its elements and forwards their bus messages."
+    source_id: "gstreamer-bins"
+    relevance: "Reference 'GStreamer: Bins' (passage on elements) informs 'Bin Manages State' in pipelines by supplying the underlying principle for this procedure: Let the bin own state transitions and message forwarding for its elements."
 }
 evidence {
-  source_id: "gstreamer-elements"
-  relevance: "Source supports principle 'Bin Manages State' (bin-manages-state) of Pipelines: A bin performs state changes on its elements and forwards their bus messages."
+    source_id: "gstreamer-elements"
+    relevance: "Reference 'GStreamer: Elements' (passage on pipelines) informs 'Bin Manages State' in pipelines by supplying the underlying principle for this procedure: Let the bin own state transitions and message forwarding for its elements."
 }
 related_guides: "pipelines-bins-make-elements"
 related_guides: "pipelines-building-block-element"

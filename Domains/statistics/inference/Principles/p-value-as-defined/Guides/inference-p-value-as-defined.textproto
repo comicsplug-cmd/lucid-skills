@@ -1,36 +1,50 @@
 id: "inference-p-value-as-defined"
 principle_id: "p-value-as-defined"
-title: "Read p-values exactly as defined: probability of the data given no effect, never."
-when: "When working on inference and the rule 'P-Value as Defined' applies. A p-value is the probability, under no effect, of a result as or more extreme than observed."
-when_not: "The scope of 'P-Value as Defined' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Read p-values exactly as defined: probability of the data given no effect, never"
+when: "Author writes 'p = 0.04 means there is a 4% chance our hypothesis is wrong' or interprets non-significant p = 0.12 as proof the null hypothesis is exactly true."
+when_not: "When the bounded break condition holds: A p-value may be reported one-sided when the direction was pre-specified before the data. Choosing the side after seeing the data is the defect."
+prerequisites: "Current inference artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for statistics"
 steps {
-  instruction: "Read p-values exactly as defined: probability of the data given no effect, never the reverse."
-  condition: "always"
-  expected: "Observable result after completing 'Read p-values exactly as defined: probability of the data given no effect, never the reverse'"
+    instruction: "Write p-value definition as P(T>=T_obs given H0 and sampling/model assumptions) for upper-tail test (or P(abs(T)>=abs(T_obs) given H0) for two-sided test)"
+    condition: "During application of this principle"
+    expected: "Definition stated conditionally on null, not on alternative"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a p-value may be reported one-sided when the direction was pre-specified before the data."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a p-value may be reported one-sided when the direction was pre-specified before the data'"
+    instruction: "Separate statistical significance threshold decision (reject H0 at pre-set alpha) from biological/practical importance (report effect size and CI regardless of p)"
+    condition: "During application of this principle"
+    expected: "Effect size reported alongside p-value"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Explain asymmetric burden: non-rejection at p=0.12 means data do not exceed evidence threshold against H0, NOT that H0 is proven true"
+    condition: "During application of this principle"
+    expected: "Non-significant results phrased 'did not find sufficient evidence against H0'"
+}
+steps {
+    instruction: "Check model assumptions (independence, random sampling, distribution family) before interpreting computed p-value literally"
+    condition: "During application of this principle"
+    expected: "Assumption checks documented alongside test output"
+}
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "p-value interpretation rewrite table"
+    body: "Observed: two-sample test of mean checkout time, difference = -1.4s (95% CI -2.5 to -0.3s), two-sided p = 0.012.\n\nStatement                                                            | Verdict        | Correct reading\n---------------------------------------------------------------------+----------------+------------------------------------------------------\n'p=0.012 means 1.2% chance treatment has no effect'                   | WRONG          | P(H0 | data) is not what p computes\n'p=0.012 means if true mean difference is 0, getting |diff| >= 1.4s   | CORRECT        | exact definition: probability of data this extreme\n by chance is 1.2%'                                                   |                | under null model\n'p=0.012 proves checkout time improved by 10%'                        | WRONG (2 errors)| magnitude 1.4s != '%' and significance != exact effect truth\n\nNon-significant companion:\n  Test 2 gives diff = -0.2s (95% CI -1.8 to +1.4s), p = 0.81 -> 'data compatible with differences from -1.8s improvement to +1.4s worsening; insufficient evidence to reject H0 at alpha=0.05' — NOT 'proven zero effect'.\nnote: p-value is conditional on H0 and sampling scheme; report effect estimate and CI in same sentence."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A p-value may be reported one-sided when the direction was pre-specified before"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to inference rules before proceeding."
 }
 pitfalls: "The definition conditions on the null hypothesis being assumed."
 pitfalls: "Readings that invert the conditional are a different quantity entirely."
-pitfalls: "Choosing the side after seeing the data is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A p-value may be reported one-sided when the direc...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a p-value is the probability, under no effect, of a result as or more extreme than observed."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (p-value interpretation rewrite table)"
+    pass_condition: "Produced output satisfies the rule: A p-value is the probability, under no effect, of a result as or more extreme than observed"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: choosing the side after seeing the data does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Definition stated conditionally on null, not on alternative (and subsequent step outcome 'Effect size reported alongside p-value') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "ose-estimation"
-sources: "sdw-p-value"
-sources: "wikipedia-survivorship"
+sources: "ref-wikipedia-p-value-3"

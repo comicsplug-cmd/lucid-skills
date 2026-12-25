@@ -3,20 +3,24 @@ name: "Live Per-Frame Control"
 law: "Live per-frame control requires processing frames individually as they arrive, not after the file is written."
 why: "Live streaming and browser editing must inspect or replace a frame before the next one is due. File-level tools only see the finished stream."
 how: "Use per-frame APIs or filters when frames must be altered in flight. Keep file-level tools for offline work."
-scope: "Situations in Delivery that involve live per-frame control."
+scope: "Applies to delivery work in Media when trying to apply real-time ar face overlay or live background blur to an rtmp stream by running batch ffmpeg on a file after. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Offline batch jobs may deliberately trade per-frame control for throughput and simplicity. Using a batch pipeline where latency is the requirement is the defect."
-  justification: "In the stated situation the trade-off for 'Live Per-Frame Control' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Offline batch jobs may deliberately trade per-frame control for throughput and simplicity. Using a batch pipeline where latency is the requirement is the defect."
+    justification: "This exception is permitted only for the stated delivery situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Live streaming and browser editing must inspect or replace a frame before the next one is due. File-level tools. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "ffmpeg-documentation"
-  relevance: "Source supports principle 'Live Per-Frame Control' (live-per-frame-control) of Delivery: Live per-frame control requires processing frames individually as they arrive, not after the file is written."
+    source_id: "ffmpeg-documentation"
+    relevance: "Reference 'FFmpeg Documentation' (passage on live) informs 'Live Per-Frame Control' in delivery by supplying the underlying principle for this procedure: Use per-frame APIs or filters when frames must be altered in flight. Keep file-level tools for ."
 }
 evidence {
-  source_id: "mdn-webcodecs"
-  relevance: "Source supports principle 'Live Per-Frame Control' (live-per-frame-control) of Delivery: Live per-frame control requires processing frames individually as they arrive, not after the file is written."
+    source_id: "mdn-webcodecs"
+    relevance: "Reference 'MDN: WebCodecs API' (passage on delivery) informs 'Live Per-Frame Control' in delivery by supplying the underlying principle for this procedure: Use per-frame APIs or filters when frames must be altered in flight. Keep file-level tools for ."
+}
+evidence {
+    source_id: "ref-mdn-api-webcodecs-api-5"
+    relevance: "Reference 'MDN: API › WebCodecs_API' (passage on control, frame, level) informs 'Live Per-Frame Control' in delivery by supplying the underlying principle for this procedure: Use per-frame APIs or filters when frames must be altered in flight. Keep file-level tools for ."
 }
 related_guides: "codecs-chunks-to-frames"
 related_guides: "codecs-transcode-by-default"

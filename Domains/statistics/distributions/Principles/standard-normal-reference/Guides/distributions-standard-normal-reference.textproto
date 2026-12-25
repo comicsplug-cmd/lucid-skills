@@ -1,35 +1,51 @@
 id: "distributions-standard-normal-reference"
 principle_id: "standard-normal-reference"
-title: "Convert to standard units before comparing areas, tails or extremes across."
-when: "When working on distributions and the rule 'Standard Normal Reference' applies. The standard normal is the reference distribution, described in standard units."
-when_not: "The scope of 'Standard Normal Reference' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Convert to standard units before comparing areas, tails or extremes across"
+when: "Comparing a 42% increase in stock A volatility and 3% shift in reaction time B directly in raw units without converting to standard deviations from the mean, so 'extremeness' claims are meaningless."
+when_not: "When the bounded break condition holds: Raw units may be compared directly when both measures share the same scale and unit. Standardising is for comparisons across different scales. Standardising to hide a unit difference is the defect."
+prerequisites: "Current distributions artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for statistics"
 steps {
-  instruction: "Convert to standard units before comparing areas, tails or extremes across distributions."
-  condition: "always"
-  expected: "Observable result after completing 'Convert to standard units before comparing areas, tails or extremes across distributions'"
+    instruction: "State reference mean mu and standard deviation sigma for the reference distribution (sample x_bar and s only when population parameters unknown, labelling z-score vs t/standardized score)"
+    condition: "During application of this principle"
+    expected: "Reference distribution parameters written beside raw value"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: raw units may be compared directly when both measures share the same scale and unit."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: raw units may be compared directly when both measures share the same scale and unit'"
+    instruction: "Compute z = (x - mu) / sigma in standard units for each observation or group mean to compare relative positions"
+    condition: "During application of this principle"
+    expected: "Standardized values computed in common dimensionless units"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Read areas/tails under standard normal N(0,1) consistently (e.g. z = -1.96 to +1.96 encloses ~95% central probability, z = 1.28 one-sided 90th percentile)"
+    condition: "During application of this principle"
+    expected: "Tail area interpretation states one-sided vs two-sided"
+}
+steps {
+    instruction: "Check normality assumption before using normal tail tables for non-normal raw data (or note approximation quality)"
+    condition: "During application of this principle"
+    expected: "Normal reference assumption explicitly stated"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Z-score standardization and empirical vs normal tail comparison (Python)"
+    language: "python"
+    body: "from math import erf, sqrt\n\ndef zscore(x, mu, sigma):\n    if sigma <= 0: raise ValueError('sigma must be positive')\n    return (x - mu) / sigma\n\ndef norm_cdf(z):\n    return 0.5 * (1.0 + erf(z / sqrt(2.0)))\n\ndef two_sided_tail(z):\n    return 2.0 * (1.0 - norm_cdf(abs(z)))\n\n# Exam A mean 70 sd 10 score 85 -> z=1.5 ; Exam B mean 200 sd 40 score 230 -> z=0.75\nfor label, x, mu, s in [('ExamA', 85, 70, 10), ('ExamB', 230, 200, 40)]:\n    z = zscore(x, mu, s)\n    print(f'{label}: raw={x} -> z={z:+.2f}, two-sided tail={two_sided_tail(z):.3f}')\nprint('Central 95% interval on z:', (-1.96, 1.96), 'tail prob=', round(two_sided_tail(1.96), 4))"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Raw units may be compared directly when both measures share the same scale and"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to distributions rules before proceeding."
 }
 pitfalls: "Standardising puts distributions on one comparable scale."
 pitfalls: "Raw-unit comparisons across different scales compare units, not data."
-pitfalls: "Standardising to hide a unit difference is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Raw units may be compared directly when both measu...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that the standard normal is the reference distribution, described in standard units."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Z-score standardization and empirical vs normal tail compari)"
+    pass_condition: "Produced output satisfies the rule: The standard normal is the reference distribution, described in standard units"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: standardising to hide a unit difference does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Reference distribution parameters written beside raw value (and subsequent step outcome 'Standardized values computed in common dimensionless units') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "ose-normal-distribution"
-sources: "ose-sampling-distributions"
+sources: "ref-wikipedia-standard-score"

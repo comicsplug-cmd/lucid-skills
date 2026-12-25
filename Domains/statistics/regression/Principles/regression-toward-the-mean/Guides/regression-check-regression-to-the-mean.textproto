@@ -1,63 +1,49 @@
 id: "regression-check-regression-to-the-mean"
 principle_id: "regression-toward-the-mean"
-title: "Separate regression to the mean from a real effect."
-when: "An intervention targets the worst-performing units or patients. Before/after numbers improve after selecting extreme cases. Fitting and interpreting a regression line."
-when_not: "The scope of 'Regression Toward the Mean' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Separate regression to the mean from a real effect"
+when: "Giving tutoring program only to students who scored in bottom 10% on exam 1, seeing their average score rise 12 points on exam 2, and crediting ALL 12 points to tutoring without control group."
+when_not: "When the bounded break condition holds: An extreme group may be compared over time when a control group is measured in parallel. Crediting the treated group's softening without a control is the defect."
+prerequisites: "Current regression artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for statistics"
 steps {
-  instruction: "Describe the bivariate relationship before fitting a line or making a prediction."
-  condition: "always"
-  expected: "Observable result after completing 'Describe the bivariate relationship before fitting a line or making a prediction'"
+    instruction: "Recognize selection on extreme baseline measurement (selecting lowest test scores, sickest blood pressures, worst-performing stores) guarantees part of group average movement comes from measurement noise reverting toward group mean"
+    condition: "During application of this principle"
+    expected: "Baseline selection mechanism identified"
 }
 steps {
-  instruction: "When units were selected for being extreme, re-measure them and a comparable control group."
-  condition: "always"
-  expected: "Observable result after completing 'When units were selected for being extreme, re-measure them and a comparable control group'"
+    instruction: "Estimate expected regression-to-the-mean component from reliability r of measurement and pre-post correlation: expected mean shift due purely to RTM for selected group ≈ (1 - r) * (mu - mean_selected)"
+    condition: "During application of this principle"
+    expected: "Expected pure-RTM shift estimated from test-retest reliability"
 }
 steps {
-  instruction: "Predict only inside the range of the fitted data. State that range with the line."
-  condition: "always"
-  expected: "Observable result after completing 'Predict only inside the range of the fitted data. State that range with the line'"
+    instruction: "Include untreated control group selected by SAME baseline rule (matched bottom 10% receiving no intervention) or randomized treatment among extremes"
+    condition: "During application of this principle"
+    expected: "Control group drawn from identical extreme selection pool"
 }
 steps {
-  instruction: "Credit an intervention only with improvement beyond the control group's own softening."
-  condition: "always"
-  expected: "Observable result after completing 'Credit an intervention only with improvement beyond the control group's own softening'"
-}
-steps {
-  instruction: "Use the regression line for description or prediction. A mechanism needs a separate design."
-  condition: "always"
-  expected: "Observable result after completing 'Use the regression line for description or prediction. A mechanism needs a separate design'"
+    instruction: "Attribute causal effect to DIFFERENCE between treated group change and control group change (or ANCOVA adjusting for baseline score with correct reliability handling), never pre-post raw change alone"
+    condition: "During application of this principle"
+    expected: "Intervention effect estimated as DiD or ANCOVA contrast"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Regression Toward the Mean code artifact 1"
-  language: "python"
-  body: "import numpy as np\n\nrng = np.random.default_rng(3)\ntrue_score = rng.normal(50, 10, 10_000)\nfirst = true_score + rng.normal(0, 8, 10_000)\nsecond = true_score + rng.normal(0, 8, 10_000)   # no intervention at all\n\nselected = first < 30                              # worst performers on measurement 1\nprint(\"first mean (selected):\", round(float(first[selected].mean()), 1))\nprint(\"second mean, no treatment:\", round(float(second[selected].mean()), 1))  # rises toward 50\ncontrol = first >= 30\nprint(\"control change:\", round(float(second[control].mean() - first[control].mean()), 1))"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Regression to the mean quantified in intervention study"
+    body: "Population: 1,000 students mean = 60, SD = 15. Pre-test reliability r = 0.70 (test-retest correlation). Choose bottom 10% scoring < 40.8 (mean of selected = 36).\n\nExpected WITHOUT any intervention (pure regression toward mean = 60):\n  On retest, selected group expected mean = mu + r * (mean_sel - mu) = 60 + 0.70 * (36 - 60) = 60 - 16.8 = 43.2.\n  Expected improvement from RTM alone = 43.2 - 36 = +7.2 points!\n\nObserved with tutoring program: bottom-10% group mean goes from 36.0 -> 49.5 (+13.5 points).\n\nBefore -> report '+13.5 points gained thanks to tutoring'.\nAfter  -> if untreated bottom-10% control group improved from 35.8 -> 43.5 (+7.7 points, matching RTM prediction ~7.2):\n  Treatment effect (difference-in-differences) = 13.5 - 7.7 = +5.8 points (NOT 13.5).\n  ANCOVA cross-check: regress post score on treatment AND baseline score (accounts for regression to mean cleanly).\nnote: Selecting the extreme tail guarantees regression toward mean under ANY measurement error."
 }
-pitfalls: "Before/after on the worst cases with no control → the softening looks like a cure."
-pitfalls: "Extrapolating the line past the observed range → a linear fit describes only where it was fitted."
-pitfalls: "Reading a regression coefficient as a mechanism → it describes association, not cause."
-pitfalls: "Ignoring a confounder that predicts group membership → the pooled line mixes two relationships."
-verify {
-  method: "observation"
-  pass_condition: "A control group is re-measured alongside the selected group."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: An extreme group may be compared over time when a control group is measured in"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to regression rules before proceeding."
 }
+pitfalls: "An extreme first measurement selected for its extremeness is followed by less extreme ones without any intervention doing anything."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: An extreme group may be compared over time when a ...)."
 verify {
-  method: "observation"
-  pass_condition: "The fitted line is plotted over its data range. Predictions outside it are flagged."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Regression to the mean quantified in intervention study)"
+    pass_condition: "Produced output satisfies the rule: Extreme observations regress toward the mean on remeasurement"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The report states whether the design supports description, prediction or causation. One of them."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Baseline selection mechanism identified (and subsequent step outcome 'Expected pure-RTM shift estimated from test-retest reliability') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-verify {
-  method: "observation"
-  pass_condition: "The before/after change is compared with the control's change, not with zero."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "ose-bivariate"
-sources: "ose-regression"
-sources: "sdw-stopping-rules"
+sources: "ref-wikipedia-regression-toward-the-mean"

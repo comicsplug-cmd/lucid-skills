@@ -3,24 +3,16 @@ name: "Simpson's Paradox"
 law: "A trend present in every group can reverse when the groups are combined."
 why: "A trend that holds in every group can vanish or reverse once groups are pooled through a confounder. The aggregate is not the average of the truths beneath it."
 how: "Stratify before aggregating. Report per-group trends beside any combined number before a causal conclusion."
-scope: "Situations in Causation that involve simpson's paradox."
+scope: "Applies to causation work in Statistics when new drug shows higher recovery rate than old drug in severe patients (60% vs 50%) and in mild patients (95% vs 90%), yet overall. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A pooled number can be the headline when the groups are exchangeable and no confounder differs. Say so. Reporting an aggregate over a known confounded split is the defect."
-  justification: "In the stated situation the trade-off for 'Simpson's Paradox' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A pooled number can be the headline when the groups are exchangeable and no confounder differs. Say so. Reporting an aggregate over a known confounded split is the defect."
+    justification: "This exception is permitted only for the stated causation situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A trend that holds in every group can vanish or reverse once groups are pooled through a confounder. The aggregate. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "ose-bivariate"
-  relevance: "Source supports principle 'Simpson's Paradox' (simpson-s-paradox) of Causation: A trend present in every group can reverse when the groups are combined."
-}
-evidence {
-  source_id: "sdw-introduction"
-  relevance: "Source supports principle 'Simpson's Paradox' (simpson-s-paradox) of Causation: A trend present in every group can reverse when the groups are combined."
-}
-evidence {
-  source_id: "wikipedia-simpson-paradox"
-  relevance: "Source supports principle 'Simpson's Paradox' (simpson-s-paradox) of Causation: A trend present in every group can reverse when the groups are combined."
+    source_id: "ref-wikipedia-simpson-s-paradox"
+    relevance: "Reference 'Simpson's paradox' (passage on combined, paradox, simpson) informs 'Simpson's Paradox' in causation by supplying the underlying principle for this procedure: Stratify before aggregating. Report per-group trends beside any combined number before a causal."
 }
 related_guides: "causation-correlation-found-by-searching"
 related_guides: "causation-false-positives-multiply"

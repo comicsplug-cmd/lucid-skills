@@ -1,33 +1,50 @@
 id: "delivery-measure-real-usage"
 principle_id: "measure-usage"
-title: "Measure what users do, not what they say."
-when: "A team trusts a survey of intent and ships no usage data."
-when_not: "The scope of 'Measure Usage' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Measure what users do, not what they say"
+when: "Prioritizing roadmap from exit-survey answers where 78% of respondents say 'I would use automated weekly reports if we had them', while existing automated report feature sits unused by 94% of accounts."
+when_not: "When the bounded break condition holds: Use a survey only for a question that usage data cannot answer. State the question."
+prerequisites: "Current delivery artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for product-management"
 steps {
-  instruction: "Add the event that shows the action."
-  condition: "always"
-  expected: "Observable result after completing 'Add the event that shows the action'"
+    instruction: "Instrument behavioural events for every critical action in core value loop (feature_discovered, started, completed, repeat_used within N days) with user/account ID and timestamp"
+    condition: "During application of this principle"
+    expected: "Event taxonomy names trigger, completion, and retention events"
 }
 steps {
-  instruction: "Compare usage with the stated intent."
-  condition: "always"
-  expected: "Observable result after completing 'Compare usage with the stated intent'"
+    instruction: "Compare stated survey intent against observed cohort behaviour (e.g. % of feature starters who complete it and use it again in week 2)"
+    condition: "During application of this principle"
+    expected: "Intent-vs-behaviour gap quantified per feature"
 }
 steps {
-  instruction: "Report the difference."
-  condition: "always"
-  expected: "Observable result after completing 'Report the difference'"
+    instruction: "Track retention curve by signup cohort (week 1, 2, 4, 8 active usage on core action) to distinguish novelty spike from durable habit"
+    condition: "During application of this principle"
+    expected: "Cohort retention curve plotted by acquisition week"
 }
-pitfalls: "Only surveys exist."
-pitfalls: "No event shows the action."
+steps {
+    instruction: "Watch activation metric (time-to-first-value, % new users reaching aha-event within session 1) before vanity totals like registered accounts"
+    condition: "During application of this principle"
+    expected: "Weekly review leads with cohort behaviour curves"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Intent vs observed repeat-usage comparison (Python)"
+    language: "python"
+    body: "def compare_intent_vs_usage(users):\n    \"\"\"users: list of dicts {survey_intent, activated, w1_repeat, w4_repeat}.\"\"\"\n    n = len(users)\n    intent = sum(1 for u in users if u['survey_intent']) / n\n    act = sum(1 for u in users if u['activated']) / n\n    repeat_w1 = sum(1 for u in users if u['w1_repeat']) / max(1, sum(1 for u in users if u['activated']))\n    repeat_w4 = sum(1 for u in users if u['w4_repeat']) / max(1, sum(1 for u in users if u['activated']))\n    return {'survey_intent_pct': round(intent*100, 1), 'activation_pct': round(act*100, 1),\n            'w1_repeat_given_active_pct': round(repeat_w1*100, 1), 'w4_repeat_given_active_pct': round(repeat_w4*100, 1)}\n\nsample = [\n    {'survey_intent': True, 'activated': True, 'w1_repeat': True, 'w4_repeat': False},\n    {'survey_intent': True, 'activated': False, 'w1_repeat': False, 'w4_repeat': False},\n] * 50\nprint(compare_intent_vs_usage(sample))\n# Intent 100% but activation 50% and w4 repeat 50% of activated -> behaviour disproves casual stated enthusiasm"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Use a survey only for a question that usage data cannot answer. State the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to delivery rules before proceeding."
+}
+pitfalls: "A survey of intent does not show real use."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a survey only for a question that usage data c...)."
 verify {
-  method: "observation"
-  pass_condition: "Each feature has a usage event."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Intent vs observed repeat-usage comparison (Python))"
+    pass_condition: "Produced output satisfies the rule: Measure what users do, not what they say they will do"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Usage is compared with intent."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Event taxonomy names trigger, completion, and retention events (and subsequent step outcome 'Intent-vs-behaviour gap quantified per feature') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "mvp-def"

@@ -1,63 +1,54 @@
 id: "timing-present-frames-by-timestamp"
 principle_id: "timestamps-present-frames"
-title: "Present frames by timestamp against a media clock."
-when: "A video renderer shows frames early, late or for the wrong length. Audio and video timing disagree at the presentation stage. Choosing a sample rate or checking for aliasing."
-when_not: "The scope of 'Timestamps Present Frames' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Present frames by timestamp against a media clock"
+when: "Rendering video frames as soon as decoder.output fires, assuming decode speed equals playback rate — decoder bursts 8 reference frames in 2 ms then stalls 200 ms on I-frame decode, making motion jerky."
+when_not: "When the bounded break condition holds: A low-latency live view may drop late frames aggressively to stay at the live edge. Holding every late frame to preserve completeness is the defect there."
+prerequisites: "Current timing artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for media"
 steps {
-  instruction: "Carry every frame's timestamp in microseconds and its duration to the renderer."
-  condition: "always"
-  expected: "Observable result after completing 'Carry every frame's timestamp in microseconds and its duration to the renderer'"
+    instruction: "Decouple decode callback thread from display/render loop using a presentation queue ordered by PTS (or VideoFrame callback on HTMLVideoElement / requestVideoFrameCallback)"
+    condition: "During application of this principle"
+    expected: "Decoded frames enter timestamp-keyed presentation queue, not immediate draw"
 }
 steps {
-  instruction: "Present a frame when the media clock reaches its timestamp. Hold it for its duration."
-  condition: "always"
-  expected: "Observable result after completing 'Present a frame when the media clock reaches its timestamp. Hold it for its duration'"
+    instruction: "On each display vsync/rVFC tick compare frame.timestamp against master clock (audio clock preferred for A/V streams, media clock otherwise) to pick frame whose [PTS, PTS+duration) window contains clock"
+    condition: "During application of this principle"
+    expected: "Rendered frame selected by clock position within display window"
 }
 steps {
-  instruction: "Drop a frame that arrives after its presentation time rather than shifting the clock."
-  condition: "always"
-  expected: "Observable result after completing 'Drop a frame that arrives after its presentation time rather than shifting the clock'"
+    instruction: "Drop late frames when queue has next frame already due before clock (do not display stale frame 3 frames late)"
+    condition: "During application of this principle"
+    expected: "Lateness metric (clock - pts_us) stays near 0 without growing queue"
 }
 steps {
-  instruction: "Keep timestamps and durations distinct from decode time and arrival order."
-  condition: "always"
-  expected: "Observable result after completing 'Keep timestamps and durations distinct from decode time and arrival order'"
-}
-steps {
-  instruction: "Sample at more than twice the highest frequency present, low-pass filtering before sampling."
-  condition: "always"
-  expected: "Observable result after completing 'Sample at more than twice the highest frequency present, low-pass filtering before sampling'"
+    instruction: "Return VideoFrame to browser via frame.close() promptly after GPU texture upload/copy so decoder output pool never starves and stalls decode"
+    condition: "During application of this principle"
+    expected: "Decoder queue depth bounded, no 'decoder output starvation' stalls"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Timestamps Present Frames code artifact 1"
-  language: "python"
-  body: "frames = [  # (timestamp_us, duration_us, decoded_at_us)\n    (0, 40_000, 5_000),\n    (40_000, 40_000, 30_000),\n    (80_000, 40_000, 95_000),   # decoded after its presentation time\n]\nclock = 0\nfor ts, dur, decoded in frames:\n    present_at = max(ts, clock)\n    if decoded > present_at:\n        print(f\"ts={ts/1e6:.2f}s DROP (decoded late at {decoded/1e6:.2f}s)\")\n        continue\n    print(f\"ts={ts/1e6:.2f}s show until {(present_at + dur)/1e6:.2f}s\")\n    clock = present_at + dur"
+    kind: ARTIFACT_KIND_CODE
+    label: "Timestamp-driven render loop decoupled from decoder callback (JS)"
+    language: "javascript"
+    body: "const ready = []; // min-heap / sorted array of decoded VideoFrames by .timestamp\nlet lastShown = null;\nfunction onDecoded(vf) {\n  ready.push(vf);\n  ready.sort((a, b) => a.timestamp - b.timestamp);\n  // bound memory: drop oldest if buffer runs > 15 frames ahead of clock\n  while (ready.length > 15) { ready.shift().close(); }\n}\nfunction onVsync(mediaClockUs) {\n  let chosen = lastShown;\n  while (ready.length) {\n    const f = ready[0];\n    const endUs = f.timestamp + (f.duration || 33333);\n    if (mediaClockUs < f.timestamp) break;        // future frame: hold current\n    if (mediaClockUs < endUs) { chosen = f; ready.shift(); break; } // in window\n    // overdue frame: drop it and keep checking newer queued frames\n    if (chosen && chosen !== lastShown) chosen.close();\n    ready.shift().close();\n  }\n  if (chosen && chosen !== lastShown) {\n    drawToScreen(chosen);\n    if (lastShown) lastShown.close();\n    lastShown = chosen;\n  }\n}"
 }
-pitfalls: "Presenting in decode order → frames appear at the decoder's convenience, not the clock's."
-pitfalls: "Holding a late frame and shifting the clock → every later frame drifts."
-pitfalls: "Treating duration as decode time → frames display for the wrong lengths."
-pitfalls: "Sampling below twice the highest frequency without filtering → aliases fold back irreversibly."
-verify {
-  method: "observation"
-  pass_condition: "Each frame is scheduled from its timestamp against one media clock."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: A low-latency live view may drop late frames aggressively to stay at the live"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to timing rules before proceeding."
 }
+pitfalls: "A frame decoded early waits for its timestamp."
+pitfalls: "A frame decoded late is dropped or repeated by the clock, not by the decoder's convenience."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A low-latency live view may drop late frames aggre...)."
 verify {
-  method: "observation"
-  pass_condition: "Late frames are dropped or the drop is logged. The clock does not shift."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Timestamp-driven render loop decoupled from decoder callback)"
+    pass_condition: "Produced output satisfies the rule: Frames are presented when their timestamps say, held for their durations"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Duration is carried separately from decode time to the display step."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Sampling rate is above twice the highest frequency and a low-pass precedes sampling."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Decoded frames enter timestamp-keyed presentation queue, not immediate draw (and subsequent step outcome 'Rendered frame selected by clock position within display window') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "mdn-videoframe"
 sources: "mdn-webcodecs"
 sources: "wikipedia-nyquist-shannon"
+sources: "ref-mdn-api-webcodecs-api-2"

@@ -1,41 +1,51 @@
 id: "regression-describe-the-relationship"
 principle_id: "describe-the-relationship"
-title: "Describe the bivariate relationship first."
-when: "When working on regression and the rule 'Describe the Relationship' applies. Bivariate data describe the relationship between two variables."
-when_not: "The scope of 'Describe the Relationship' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Describe the bivariate relationship first"
+when: "Fitting straight line and reporting R^2 = 0.81 on U-shaped dose-response curve where low and high doses cause low response and mid doses cause high response — straight line slope near 0 misses curve entirely (Anscombe's quartet trap)."
+when_not: "When the bounded break condition holds: A regression may be read as predictive when the goal is forecasting and the fit is validated out of sample. Presenting a prediction as a mechanism is the defect."
+prerequisites: "Current regression artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for statistics"
 steps {
-  instruction: "Describe the bivariate relationship first."
-  condition: "always"
-  expected: "Observable result after completing 'Describe the bivariate relationship first'"
+    instruction: "Plot scatterplot of y vs x (and residual plot after fit) with points labelled by subgroup or time index"
+    condition: "During application of this principle"
+    expected: "Raw scatterplot inspected visually before fitting line"
 }
 steps {
-  instruction: "Fit lines to a relationship already understood."
-  condition: "always"
-  expected: "Observable result after completing 'Fit lines to a relationship already understood'"
+    instruction: "Describe form (linear vs curved/nonlinear, monotonic vs non-monotonic), direction, strength (r or rank correlation Spearman), and spread pattern (homoscedastic funnel vs fan-shaped heteroscedastic)"
+    condition: "During application of this principle"
+    expected: "Verbal description covers form, direction, strength, spread"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a regression may be read as predictive when the goal is forecasting and the fit is validated out of sample."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a regression may be read as predictive when the goal is forecasting and the fit is validated out of sample'"
+    instruction: "Check outliers and influential points (isolated extreme x values) using influence diagnostics (Cook's distance, hat-matrix diagonal values) and resistant median-based fit comparison"
+    condition: "During application of this principle"
+    expected: "Outlier/influence sensitivity of slope reported"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Choose model form matching observed shape (transform log, polynomial term, piecewise/spline, or subgroup-specific fits) only when shape justifies it"
+    condition: "During application of this principle"
+    expected: "Model functional form justified by plotted relationship shape"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Correlation blind to nonlinearity + residual check (Python)"
+    language: "python"
+    body: "import numpy as np\n\nrng = np.random.default_rng(1)\nx = np.linspace(-10, 10, 200)\ny = (x ** 2) / 10.0 + rng.normal(0, 0.5, size=x.shape)  # clear U-shaped relationship\nr = np.corrcoef(x, y)[0, 1]\nslope, intercept = np.polyfit(x, y, 1)\nresid = y - (slope * x + intercept)\n# quadratic fit check\nq2, q1, q0 = np.polyfit(x, y, 2)\nrmse_lin = np.sqrt(np.mean(resid ** 2))\nrmse_quad = np.sqrt(np.mean((y - (q2*x*x + q1*x + q0)) ** 2))\nprint(f'Pearson r on U-curve = {r:.3f} (looks \"no correlation\" despite strong deterministic curve!)')\nprint(f'Linear RMSE = {rmse_lin:.3f} vs quadratic RMSE = {rmse_quad:.3f} -> functional form matters')"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A regression may be read as predictive when the goal is forecasting and the fit"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to regression rules before proceeding."
 }
 pitfalls: "Regression begins as description of how two variables move together."
 pitfalls: "Prediction claims arrive only after that description is honest."
-pitfalls: "Presenting a prediction as a mechanism is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A regression may be read as predictive when the go...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that bivariate data describe the relationship between two variables."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Correlation blind to nonlinearity + residual check (Python))"
+    pass_condition: "Produced output satisfies the rule: Bivariate data describe the relationship between two variables"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: presenting a prediction as a mechanism does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Raw scatterplot inspected visually before fitting line (and subsequent step outcome 'Verbal description covers form, direction, strength, spread') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "ose-bivariate"
-sources: "ose-regression"
-sources: "sdw-stopping-rules"
+sources: "ref-wikipedia-scatter-plot"

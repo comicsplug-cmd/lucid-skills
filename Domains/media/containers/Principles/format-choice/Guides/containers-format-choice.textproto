@@ -1,35 +1,52 @@
 id: "containers-format-choice"
 principle_id: "format-choice"
-title: "Choose container and codecs together from the target player's supported list."
-when: "When working on containers and the rule 'Format Choice' applies. The container is chosen for the consumer's playback path, not for the source file's convenience."
-when_not: "The scope of 'Format Choice' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Choose container and codecs together from the target player's supported list"
+when: "Encoding all deliverables in a single modern format (AV1 in WebM or MKV) because it compresses best, then shipping it to a digital signage box or iOS WebView that only decodes H.264."
+when_not: "When the bounded break condition holds: An archival master may use a container chosen for fidelity and longevity rather than reach, with delivery copies derived from it. Delivering the master format to consumers is the defect."
+prerequisites: "Current containers artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for media"
 steps {
-  instruction: "Choose container and codecs together from the target player's supported list before encoding."
-  condition: "always"
-  expected: "Observable result after completing 'Choose container and codecs together from the target player's supported list before encoding'"
+    instruction: "Inventory every target playback environment (browser engines + versions, native OS players, smart TVs, edit NLE, archive storage) and its minimum supported container/codec/level set"
+    condition: "During application of this principle"
+    expected: "Consumer playback matrix filled with concrete min specs"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: an archival master may use a container chosen for fidelity and longevity rather than reach, with delivery copies derived from it."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an archival master may use a container chosen for fidelity and longevity rather than reach, with delivery copies derived from it'"
+    instruction: "Choose primary delivery format covering 100% of must-hit targets (often MP4/H.264+AAC baseline intersection) and optional enhanced ladder (AV1/VP9 MP4 or WebM) selected via client capability probing"
+    condition: "During application of this principle"
+    expected: "Delivery ladder defined with fallback path"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Match bitrate/resolution ladder to bandwidth and decode capability (do not push 4K HEVC Main 10 Level 5.1 to mobile devices capped at Level 4.2)"
+    condition: "During application of this principle"
+    expected: "Profile/level ceilings respected per tier"
+}
+steps {
+    instruction: "Test actual encoded files on physical representative devices (not only desktop Chrome) and record pass/fail playback table"
+    condition: "During application of this principle"
+    expected: "Playback verification signed off per target class"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Multi-target delivery ladder specification"
+    body: "Target audiences & constraints:\n  - iOS 16+ Safari & iOS WebViews: MP4 + H.264 (<= Level 4.2 for broad support) + AAC-LC (or HEVC hvc1 on newer, keep H.264 fallback).\n  - Chrome/Edge/Firefox desktop & Android Chrome: WebM VP9+Opus or MP4 AV1+Opus optional enhanced stream.\n  - Office conference-room signage (Android AOSP hardware player): strict MP4 H.264 High@L4.0, max 15 Mbps, AAC 48 kHz (proven by device soak test).\n  - Post-production client review in DaVinci Resolve/Premiere: ProRes 422 HQ in MOV (intra-frame mezzanine, NOT H.264 long-GOP).\n\nDecision -> Ship 3 explicit deliverables, each named container+codecs:\n  web-broad.mp4 (H.264 High@L4.1 yuv420p + AAC-LC 160k, +faststart)\n  web-modern.webm (VP9 + Opus, served with <source> order fallback)\n  signage-hd.mp4 (H.264 High@L4.0 + AAC-LC)\nnote: Never assume newest codec wins on embedded/hardware players."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: An archival master may use a container chosen for fidelity and longevity rather"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to containers rules before proceeding."
 }
 pitfalls: "A file that plays everywhere on the editing machine may fail on the target player."
 pitfalls: "The container and codec pair decides who can open it."
-pitfalls: "Delivering the master format to consumers is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: An archival master may use a container chosen for ...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that the container is chosen for the consumer's playback path, not for the source file's convenience."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Multi-target delivery ladder specification)"
+    pass_condition: "Produced output satisfies the rule: The container is chosen for the consumer's playback path, not for the source file's convenience"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: delivering the master format to consumers does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Consumer playback matrix filled with concrete min specs (and subsequent step outcome 'Delivery ladder defined with fallback path') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "ffmpeg-documentation"
 sources: "ffmpeg-formats"
+sources: "ref-wikipedia-opus-audio-format"

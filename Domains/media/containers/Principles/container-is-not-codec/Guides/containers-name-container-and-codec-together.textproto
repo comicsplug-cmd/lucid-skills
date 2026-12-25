@@ -1,62 +1,52 @@
 id: "containers-name-container-and-codec-together"
 principle_id: "container-is-not-codec"
-title: "Name the container and the codecs as separate decisions."
-when: "Choosing an output format for a video or audio file. A file will not play on a target device or browser. Changing extension to make a file compatible."
-when_not: "The scope of 'Container Is Not Codec' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Name the container and the codecs as separate decisions"
+when: "A team specs 'we will ship in MP4' and receives an MP4 muxing AV1 video and FLAC audio that fails on iOS Safari or hardware TVs expecting H.264/H.265 and AAC."
+when_not: "When the bounded break condition holds: Shorthand ('an MP4 stream') is acceptable in conversation once container and codec are named in the specification. Leaving either unnamed in a format decision is the defect."
+prerequisites: "Current containers artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for media"
 steps {
-  instruction: "Identify the container from format_name and the codecs from the streams. They are separate facts."
-  condition: "always"
-  expected: "Observable result after completing 'Identify the container from format_name and the codecs from the streams. They are separate facts'"
+    instruction: "Decompose every format requirement into two lines: container format (MP4, WebM, MKV, MOV) and per-track codec profiles (H.264 High, AV1 Main, VP9 Profile 0, AAC-LC, Opus)"
+    condition: "During application of this principle"
+    expected: "Spec sheet lists container AND codecs separately"
 }
 steps {
-  instruction: "Choose container and codec pair from the target player's supported list."
-  condition: "always"
-  expected: "Observable result after completing 'Choose container and codec pair from the target player's supported list'"
+    instruction: "Query actual decoder capabilities on target client (MediaCapabilities.decodingInfo / VideoDecoder.isConfigSupported in browser, platform codec list on device)"
+    condition: "During application of this principle"
+    expected: "Supported codec+profile+level list verified on target player"
 }
 steps {
-  instruction: "Remux with -c copy when only the container needs to change."
-  condition: "always"
-  expected: "Observable result after completing 'Remux with -c copy when only the container needs to change'"
+    instruction: "Pick intersection of container-supported and player-decodable codecs (e.g. MP4 supports VP9/AV1/H.264/AAC, WebM restricts to VP8/VP9/AV1 and Vorbis/Opus)"
+    condition: "During application of this principle"
+    expected: "Container-codec pairing valid for both container spec and player"
 }
 steps {
-  instruction: "Re-encode only the stream whose codec the target cannot play."
-  condition: "always"
-  expected: "Observable result after completing 'Re-encode only the stream whose codec the target cannot play'"
-}
-steps {
-  instruction: "Check playback order in the container's structure when it surprises you."
-  condition: "always"
-  expected: "Observable result after completing 'Check playback order in the container's structure when it surprises you'"
+    instruction: "Document resolution, profile, level, pix_fmt, and bitrate alongside container/codec in deliverable spec"
+    condition: "During application of this principle"
+    expected: "Delivery manifest lists complete five-part video format tuple"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Container Is Not Codec code artifact 1"
-  language: "bash"
-  body: "# The extension is the container; the codec is inside it.\nffprobe -v error -show_entries format=format_name:stream=codec_name,codec_type -of compact input.mp4\n\n# Delivery for a broad web/player audience: MP4 container, H.264 video, AAC audio.\nffmpeg -i input.mov -c:v libx264 -c:a aac -movflags +faststart delivery.mp4\n\n# Container change only: remux, do not re-encode.\nffmpeg -i delivery.mp4 -c copy delivery.mkv"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Container vs codec compatibility matrix"
+    body: "Container  | Allowed/common video codecs | Allowed/common audio codecs | Typical target\n-----------+-----------------------------+----------------------------+--------------------------------\nMP4/M4V    | H.264, H.265/HEVC, AV1, VP9 | AAC-LC, HE-AAC, MP3, (Opus newer only) | Safari/iOS, Android, Smart TVs, broad web\nWebM       | VP8, VP9, AV1               | Vorbis, Opus               | Chrome/Firefox/Edge web, Android\nMKV        | virtually any (H.264, HEVC, AV1, FFV1, etc.) | any (FLAC, DTS, AC3, AAC, Opus) | archival/desktop playback, NOT iOS Safari native\nMOV        | ProRes, H.264, HEVC         | PCM, AAC                   | post-production NLE edit masters\nOgg (.opus)| (no video)                  | Opus                       | audio-only web voice/music streaming\n\nBefore -> 'Format: MP4' (ambiguous: could be AV1+FLAC inside MP4).\nAfter  -> 'Container: MP4 (+faststart); Video: H.264 High@L4.1 yuv420p; Audio: AAC-LC 48kHz stereo'.\nnote: Extension says container, never the codec or profile inside."
 }
-pitfalls: "Renaming. Mkv to. Mp4 → the container did not change and the player still fails."
-pitfalls: "Re-encoding everything to change container → quality loss for a remux."
-pitfalls: "Naming only 'MP4' → the codec inside decides whether a device can play it."
-pitfalls: "Blaming streams for playback order → the container defines the sequence."
-verify {
-  method: "observation"
-  pass_condition: "Container and codec are both named in the format decision."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: Shorthand ('an MP4 stream') is acceptable in conversation once container and"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to containers rules before proceeding."
 }
+pitfalls: "DVD-Video is not a directly accessible, linear container format in the traditional sense."
+pitfalls: "Naming the container says nothing about the streams inside it."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Shorthand ('an MP4 stream') is acceptable in conve...)."
 verify {
-  method: "observation"
-  pass_condition: "Ffprobe of the output shows the intended format_name and codec_name."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Container vs codec compatibility matrix)"
+    pass_condition: "Produced output satisfies the rule: A container format holds streams. It is not itself the codec that compresses them"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "A container-only change used -c copy and kept stream codecs identical."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The target player's supported list was checked for the pair chosen."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Spec sheet lists container AND codecs separately (and subsequent step outcome 'Supported codec+profile+level list verified on target player') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "ffmpeg-documentation"
 sources: "ffmpeg-formats"
+sources: "ref-wikipedia-mp4"

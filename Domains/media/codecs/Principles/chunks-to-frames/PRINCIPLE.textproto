@@ -3,20 +3,24 @@ name: "Chunks to Frames"
 law: "Codecs transform encoded chunks into frames and frames back into encoded chunks."
 why: "The VideoDecoder and VideoEncoder interfaces transform EncodedVideoChunk objects into VideoFrame objects and vice versa. Encoded data and frames are different worlds with a codec between them."
 how: "Keep encoded chunks and decoded frames in separate types. Convert only at the codec boundary."
-scope: "Situations in Codecs that involve chunks to frames."
+scope: "Applies to codecs work in Media when applying image filters or pixel overlays to encodedvideochunk payloads in a webcodecs pipeline, or writing videoframe handles. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Passing encoded bytes straight through is justified only in a remux or passthrough path. Treating a chunk as a frame in processing is the defect."
-  justification: "In the stated situation the trade-off for 'Chunks to Frames' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Passing encoded bytes straight through is justified only in a remux or passthrough path. Treating a chunk as a frame in processing is the defect."
+    justification: "This exception is permitted only for the stated codecs situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: The VideoDecoder and VideoEncoder interfaces transform EncodedVideoChunk objects into VideoFrame objects and vice. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "ffmpeg-documentation"
-  relevance: "Source supports principle 'Chunks to Frames' (chunks-to-frames) of Codecs: Codecs transform encoded chunks into frames and frames back into encoded chunks."
+    source_id: "ffmpeg-documentation"
+    relevance: "Reference 'FFmpeg Documentation' (passage on codecs) informs 'Chunks to Frames' in codecs by supplying the underlying principle for this procedure: Keep encoded chunks and decoded frames in separate types. Convert only at the codec boundary."
 }
 evidence {
-  source_id: "mdn-webcodecs"
-  relevance: "Source supports principle 'Chunks to Frames' (chunks-to-frames) of Codecs: Codecs transform encoded chunks into frames and frames back into encoded chunks."
+    source_id: "mdn-webcodecs"
+    relevance: "Reference 'MDN: WebCodecs API' (passage on codecs) informs 'Chunks to Frames' in codecs by supplying the underlying principle for this procedure: Keep encoded chunks and decoded frames in separate types. Convert only at the codec boundary."
+}
+evidence {
+    source_id: "ref-mdn-api-webcodecs-api-3"
+    relevance: "Reference 'MDN: API › WebCodecs_API' (passage on chunks, encoded, frames, keep) informs 'Chunks to Frames' in codecs by supplying the underlying principle for this procedure: Keep encoded chunks and decoded frames in separate types. Convert only at the codec boundary."
 }
 related_guides: "codecs-transcode-by-default"
 related_guides: "codecs-transcode-or-copy-per-stream"

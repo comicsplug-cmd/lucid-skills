@@ -1,40 +1,51 @@
 id: "streams-live-inputs-read-alike"
 principle_id: "live-inputs-read-alike"
-title: "Route live and file inputs through the same pipeline shape."
-when: "When working on streams and the rule 'Live Inputs Read Alike' applies. A media converter reads live grabbing and recording devices through the same input path as files."
-when_not: "The scope of 'Live Inputs Read Alike' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Route live and file inputs through the same pipeline shape"
+when: "Building a completely separate playback/transcode service for RTSP/IP-camera live inputs that breaks because HLS segmenter, transcoder, and scaler code assume seekable file input."
+when_not: "When the bounded break condition holds: A live input may need its own clock or buffer settings. Differ in parameters, not in pipeline shape. A second architecture for live input is the defect."
+prerequisites: "Current streams artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for media"
 steps {
-  instruction: "Route live and file inputs through the same pipeline shape."
-  condition: "always"
-  expected: "Observable result after completing 'Route live and file inputs through the same pipeline shape'"
+    instruction: "Abstract input behind standard source interface producing timestamped frames/chunks with EOS/error events (v4l2src, rtspsrc, udpsrc, or filesrc with caps/timestamp normalization)"
+    condition: "During application of this principle"
+    expected: "Source abstraction emits common output stream format regardless of physical origin"
 }
 steps {
-  instruction: "Differ only at the source."
-  condition: "always"
-  expected: "Observable result after completing 'Differ only at the source'"
+    instruction: "Do NOT seek or rely on duration queries on live sources — guard seek/duration logic behind source-type capability check (is_live)"
+    condition: "During application of this principle"
+    expected: "Pipeline branches only on live vs seek capability, not hardcoded device handlers"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a live input may need its own clock or buffer settings."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a live input may need its own clock or buffer settings'"
+    instruction: "Apply jitter buffer / latency handling at live network sources (rtspsrc latency=200 do-retransmission=true) before decoder"
+    condition: "During application of this principle"
+    expected: "Live network source jitter absorbed before frame output"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Test identical downstream transcoder/filter stages against file sample and live test pattern stream to prove downstream stages are source-agnostic"
+    condition: "During application of this principle"
+    expected: "Same downstream graph passes file and live tests"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Unified source normalization diagram"
+    body: "Source-specific adapters (ONLY place where inputs differ):\n  File:   filesrc location=clip.mp4 -> qtdemux  -> h264parse --+\n  Live RTSP: rtspsrc latency=200 location=rtsp://cam/1 -> rtph264depay -> h264parse --+\n  Device: v4l2src device=/dev/video0 -> videoconvert -> videorate -------------------+\n  Synthetic test: videotestsrc pattern=smpte -> videoconvert -------------------------+\n\nShared downstream pipeline (identical for every source):\n  ... -> raw video/x-raw,width=1280,height=720,framerate=30/1 -> x264enc -> sink\n\nRule -> capability queries (is-live, seekable, bitrate-known) go through interface flags, never special-case file vs camera pipelines."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A live input may need its own clock or buffer settings. Differ in parameters,"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to streams rules before proceeding."
 }
 pitfalls: "Ffmpeg reads a wide variety of inputs including live devices."
 pitfalls: "Live capture must not become a special pipeline architecture of its own."
-pitfalls: "A second architecture for live input is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A live input may need its own clock or buffer sett...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a media converter reads live grabbing and recording devices through the same input path as files."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Unified source normalization diagram)"
+    pass_condition: "Produced output satisfies the rule: A media converter reads live grabbing and recording devices through the same input path as files"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: a second architecture for live input does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Source abstraction emits common output stream format regardless of physical origin (and subsequent step outcome 'Pipeline branches only on live vs seek capability, not hardcoded devic') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "ffmpeg-documentation"
 sources: "gstreamer-elements"

@@ -1,35 +1,52 @@
 id: "distributions-binomial-by-normal"
 principle_id: "binomial-by-normal"
-title: "Approximate large binomial counts with the normal, and check the count is large."
-when: "When working on distributions and the rule 'Binomial by Normal' applies. The binomial distribution can be approximated by a normal distribution."
-when_not: "The scope of 'Binomial by Normal' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Approximate large binomial counts with the normal, and check the count is large"
+when: "Using normal approximation z-test for binomial proportion when expected successes np = 1.2 and failures n(1-p) = 28.8 (tiny counts in one tail), producing negative lower CI bounds or wrong p-values."
+when_not: "When the bounded break condition holds: Skip the approximation when the count is small and exact binomial probabilities are computable. The normal shortcut is for large counts. Using it where it fails is the defect."
+prerequisites: "Current distributions artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for statistics"
 steps {
-  instruction: "Approximate large binomial counts with the normal, and check the count is large enough before trusting it."
-  condition: "always"
-  expected: "Observable result after completing 'Approximate large binomial counts with the normal, and check the count is large enough before trusting it'"
+    instruction: "Compute both expected successes np and expected failures n(1-p) before applying normal approximation"
+    condition: "During application of this principle"
+    expected: "Minimum of np and n(1-p) reported"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: skip the approximation when the count is small and exact binomial probabilities are computable."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: skip the approximation when the count is small and exact binomial probabilities are computable'"
+    instruction: "Apply rule of thumb: use normal approximation only when BOTH np >= 10 and n(1-p) >= 10 (some texts >=5 minimum, use >=10 conservative)"
+    condition: "During application of this principle"
+    expected: "Approximation validity condition explicitly checked"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Use exact Binomial test or Wilson score interval for small samples or proportions near 0/1 (never Wald normal interval p_hat +- 1.96*SE which gives negative lower bound when p_hat=0)"
+    condition: "During application of this principle"
+    expected: "Exact or Wilson method selected for small np/n(1-p)"
+}
+steps {
+    instruction: "Apply continuity correction (+/-0.5) when comparing discrete binomial distribution tail to continuous normal integral"
+    condition: "During application of this principle"
+    expected: "Tail continuity correction stated in method note"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Exact binomial vs normal tail comparison and Wilson CI (Python stdlib)"
+    language: "python"
+    body: "from math import comb, sqrt\n\ndef binom_sf_exact(k, n, p):\n    # P(X >= k) exact under Binomial(n, p)\n    return sum(comb(n, i) * (p ** i) * ((1 - p) ** (n - i)) for i in range(k, n + 1))\n\ndef wilson_ci(x, n, z=1.96):\n    if n == 0: return (0.0, 1.0)\n    phat = x / n\n    denom = 1 + z*z/n\n    center = (phat + z*z/(2*n)) / denom\n    half = (z * sqrt(phat*(1-phat)/n + z*z/(4*n*n))) / denom\n    return (round(max(0.0, center - half), 4), round(min(1.0, center + half), 4))\n\nprint('np check n=30 p=0.04 -> np =', 30*0.04, '(<10: do NOT use plain normal approx)')\nprint('Exact P(X>=4 | n=30,p=0.04) =', round(binom_sf_exact(4, 30, 0.04), 4))\nprint('Wilson 95% CI for 0 successes in 20 trials:', wilson_ci(0, 20), '(never [-, negative])')"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Skip the approximation when the count is small and exact binomial probabilities"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to distributions rules before proceeding."
 }
 pitfalls: "Counting successes in repeated trials approaches normality as trials accumulate."
 pitfalls: "The approximation exists to make those probabilities computable."
-pitfalls: "Using it where it fails is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Skip the approximation when the count is small and...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that the binomial distribution can be approximated by a normal distribution."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Exact binomial vs normal tail comparison and Wilson CI (Pyth)"
+    pass_condition: "Produced output satisfies the rule: The binomial distribution can be approximated by a normal distribution"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: using it where it fails does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Minimum of np and n(1-p) reported (and subsequent step outcome 'Approximation validity condition explicitly checked') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "ose-normal-distribution"
-sources: "ose-sampling-distributions"
+sources: "ref-wikipedia-binomial-distribution-2"

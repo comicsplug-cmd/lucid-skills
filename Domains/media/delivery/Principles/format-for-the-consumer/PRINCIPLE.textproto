@@ -3,20 +3,20 @@ name: "Format for the Consumer"
 law: "Delivery format is chosen for the consumer at the end, from the plethora the converter can write."
 why: "Ffmpeg transcodes into a plethora of output formats. The right one is decided by the receiving player or device, not by the source."
 how: "Name the consumer first. Player, device, browser. Then choose container and codec for it."
-scope: "Situations in Delivery that involve format for the consumer."
+scope: "Applies to delivery work in Media when delivering raw prores master or flac audio directly as web download/stream because 'that is what our studio export produced',. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "An archival master may target fidelity and longevity rather than any consumer device, with delivery copies derived from it. Shipping the master format to consumers is the defect."
-  justification: "In the stated situation the trade-off for 'Format for the Consumer' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "An archival master may target fidelity and longevity rather than any consumer device, with delivery copies derived from it. Shipping the master format to consumers is the defect."
+    justification: "This exception is permitted only for the stated delivery situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Ffmpeg transcodes into a plethora of output formats. The right one is decided by the receiving player or device,. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "ffmpeg-documentation"
-  relevance: "Source supports principle 'Format for the Consumer' (format-for-the-consumer) of Delivery: Delivery format is chosen for the consumer at the end, from the plethora the converter can write."
+    source_id: "ffmpeg-documentation"
+    relevance: "Reference 'FFmpeg Documentation' (passage on delivery) informs 'Format for the Consumer' in delivery by supplying the underlying principle for this procedure: Name the consumer first. Player, device, browser. Then choose container and codec for it."
 }
 evidence {
-  source_id: "mdn-webcodecs"
-  relevance: "Source supports principle 'Format for the Consumer' (format-for-the-consumer) of Delivery: Delivery format is chosen for the consumer at the end, from the plethora the converter can write."
+    source_id: "mdn-webcodecs"
+    relevance: "Reference 'MDN: WebCodecs API' (passage on delivery) informs 'Format for the Consumer' in delivery by supplying the underlying principle for this procedure: Name the consumer first. Player, device, browser. Then choose container and codec for it."
 }
 related_guides: "codecs-chunks-to-frames"
 related_guides: "codecs-transcode-by-default"

@@ -1,63 +1,52 @@
 id: "experiments-plan-power-before-collecting"
 principle_id: "stopping-rules-declared"
-title: "Compute power and declare stopping rules before collecting data."
-when: "Designing an A/B test or experiment. Deciding how many subjects or samples a study needs. An underpowered result is about to be reported as no effect."
-when_not: "The scope of 'Stopping Rules Declared' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Compute power and declare stopping rules before collecting data"
+when: "Peeking at conversion dashboard every morning and stopping experiment as soon as p drops below 0.05 on day 4, inflating false positive rate from 5% to over 30% under null."
+when_not: "When the bounded break condition holds: A pre-declared interim analysis with a spending rule is a deliberate early stop and stays valid. Stopping at the first glimpse of significance without a rule is the defect."
+prerequisites: "Current experiments artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for statistics"
 steps {
-  instruction: "State the smallest effect worth detecting and the variation you expect before collecting data."
-  condition: "always"
-  expected: "Observable result after completing 'State the smallest effect worth detecting and the variation you expect before collecting data'"
+    instruction: "Choose fixed-horizon design (fix N in advance, look only once at planned end, ignoring interim p-values) OR formal group-sequential design (O'Brien-Fleming / Pocock alpha-spending function) before start"
+    condition: "During application of this principle"
+    expected: "Design type and alpha spending schedule pre-declared"
 }
 steps {
-  instruction: "Compute the required sample size for the chosen alpha and power (conventionally 0. 80)."
-  condition: "always"
-  expected: "Observable result after completing 'Compute the required sample size for the chosen alpha and power (conventionally 0. 80)'"
+    instruction: "Define exact stopping triggers in advance: efficacy boundary at each planned look k, futility boundary, maximum sample size N_max, and safety stop conditions"
+    condition: "During application of this principle"
+    expected: "Number of looks k, timing information fractions t_k, and critical z thresholds documented"
 }
 steps {
-  instruction: "Write the stopping rule down: fixed n, or an interim analysis with a spending rule."
-  condition: "always"
-  expected: "Observable result after completing 'Write the stopping rule down: fixed n, or an interim analysis with a spending rule'"
+    instruction: "Adjust final reported p-value and confidence intervals using sequential method (repeated confidence intervals / alpha-adjusted boundaries), never naive unadjusted p at early stop"
+    condition: "During application of this principle"
+    expected: "Adjusted p and CI reported on early stopping"
 }
 steps {
-  instruction: "Report the power of the design beside every non-significant result."
-  condition: "always"
-  expected: "Observable result after completing 'Report the power of the design beside every non-significant result'"
-}
-steps {
-  instruction: "Treat an underpowered pilot as variance estimation for the real trial, never as evidence of no effect."
-  condition: "always"
-  expected: "Observable result after completing 'Treat an underpowered pilot as variance estimation for the real trial, never as evidence of no effect'"
+    instruction: "Log every unplanned look at outcome data and treat results from unplanned peeking as exploratory only"
+    condition: "During application of this principle"
+    expected: "Monitoring audit trail records analysis timestamps"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Stopping Rules Declared code artifact 1"
-  language: "python"
-  body: "from math import ceil, sqrt\nfrom statistics import NormalDist\n\ndef sample_size_per_arm(p1: float, p2: float, alpha: float = 0.05, power: float = 0.80) -> int:\n    z_a = NormalDist().inv_cdf(1 - alpha / 2)\n    z_b = NormalDist().inv_cdf(power)\n    pbar = (p1 + p2) / 2\n    num = (z_a * sqrt(2 * pbar * (1 - pbar)) + z_b * sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2\n    return ceil(num / (p1 - p2) ** 2)\n\nprint(sample_size_per_arm(0.10, 0.12))  # baseline 10% vs target 12% -> 3841 per arm\nprint(sample_size_per_arm(0.10, 0.15))  # a 5-point lift needs far fewer"
+    kind: ARTIFACT_KIND_CODE
+    label: "False positive inflation from repeated unadjusted looks (simulation, Python)"
+    language: "python"
+    body: "import numpy as np\n\ndef peeking_fwer(alpha=0.05, max_n=1000, look_every=100, trials=4000, seed=42):\n    rng = np.random.default_rng(seed)\n    false_stops = 0\n    looks = list(range(look_every, max_n + 1, look_every))\n    for _ in range(trials):\n        x = rng.standard_normal(max_n)\n        stopped = False\n        for m in looks:\n            z = x[:m].mean() / (1 / (m ** 0.5))\n            if abs(z) > 1.959964:  # unadjusted z=1.96 threshold\n                false_stops += 1\n                stopped = True\n                break\n    return false_stops / trials\n\nrate = peeking_fwer()\nprint(f'Nominal alpha=0.05 per look, peeking 10 times -> actual false positive rate ~ {rate:.3f} (up to ~2x nominal even at sparse looks!)')\n# Fix: fixed sample N decided up front OR alpha-spending adjusted critical z (e.g. O'Brien-Fleming z_k = z_1alpha * sqrt(K/k))."
 }
-pitfalls: "Skipping the power calculation → an underpowered study cannot tell no effect from no data."
-pitfalls: "Stopping when the result looks significant → early-stopped estimates carry the luck as effect size."
-pitfalls: "Peeking repeatedly without a spending rule → each look inflates the false-positive rate."
-pitfalls: "Reading non-significance as proof of absence → it is absence of evidence at this sample size."
-verify {
-  method: "observation"
-  pass_condition: "The power calculation and its inputs (effect, variation, alpha) are in the plan."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: A pre-declared interim analysis with a spending rule is a deliberate early stop"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to experiments rules before proceeding."
 }
+pitfalls: "Stopping rules that end trials when effects look clear select for lucky moments."
+pitfalls: "The early-stopped estimate wears the luck as effect size."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A pre-declared interim analysis with a spending ru...)."
 verify {
-  method: "observation"
-  pass_condition: "The stopping rule is written before data collection and the analysis follows it."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (False positive inflation from repeated unadjusted looks (sim)"
+    pass_condition: "Produced output satisfies the rule: Stopping a study early on a clear result inflates the evidence that result carries"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Every non-significant result carries the study's power or minimum detectable effect."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Design type and alpha spending schedule pre-declared (and subsequent step outcome 'Number of looks k, timing information fractions t_k, and critical z th') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-verify {
-  method: "observation"
-  pass_condition: "Interim looks, if any, are counted and the threshold is adjusted for them."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "ose-power"
-sources: "sdw-power"
-sources: "sdw-stopping-rules"
+sources: "sdw-p-value"
+sources: "ref-wikipedia-optional-stopping"

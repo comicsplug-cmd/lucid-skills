@@ -3,20 +3,24 @@ name: "Format Choice"
 law: "The container is chosen for the consumer's playback path, not for the source file's convenience."
 why: "A file that plays everywhere on the editing machine may fail on the target player. The container and codec pair decides who can open it."
 how: "Choose container and codecs together from the target player's supported list before encoding."
-scope: "Situations in Containers that involve format choice."
+scope: "Applies to containers work in Media when encoding all deliverables in a single modern format (av1 in webm or mkv) because it compresses best, then shipping it to a. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "An archival master may use a container chosen for fidelity and longevity rather than reach, with delivery copies derived from it. Delivering the master format to consumers is the defect."
-  justification: "In the stated situation the trade-off for 'Format Choice' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "An archival master may use a container chosen for fidelity and longevity rather than reach, with delivery copies derived from it. Delivering the master format to consumers is the defect."
+    justification: "This exception is permitted only for the stated containers situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A file that plays everywhere on the editing machine may fail on the target player. The container and codec pair. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "ffmpeg-documentation"
-  relevance: "Source supports principle 'Format Choice' (format-choice) of Containers: The container is chosen for the consumer's playback path, not for the source file's convenience."
+    source_id: "ffmpeg-documentation"
+    relevance: "Reference 'FFmpeg Documentation' (passage on containers) informs 'Format Choice' in containers by supplying the underlying principle for this procedure: Choose container and codecs together from the target player's supported list before encoding."
 }
 evidence {
-  source_id: "ffmpeg-formats"
-  relevance: "Source supports principle 'Format Choice' (format-choice) of Containers: The container is chosen for the consumer's playback path, not for the source file's convenience."
+    source_id: "ffmpeg-formats"
+    relevance: "Reference 'FFmpeg Formats Documentation' (passage on container, format) informs 'Format Choice' in containers by supplying the underlying principle for this procedure: Choose container and codecs together from the target player's supported list before encoding."
+}
+evidence {
+    source_id: "ref-wikipedia-opus-audio-format"
+    relevance: "Reference 'Opus (audio format)' (passage on container, format) informs 'Format Choice' in containers by supplying the underlying principle for this procedure: Choose container and codecs together from the target player's supported list before encoding."
 }
 related_guides: "codecs-chunks-to-frames"
 related_guides: "codecs-transcode-by-default"

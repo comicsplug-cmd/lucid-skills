@@ -1,39 +1,51 @@
 id: "containers-playback-sequence-defined"
 principle_id: "playback-sequence-defined"
-title: "Inspect the container's structure when playback order surprises."
-when: "When working on containers and the rule 'Playback Sequence Defined' applies. Streams are muxed into a container whose logical playback sequence the container defines."
-when_not: "The scope of 'Playback Sequence Defined' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Inspect the container's structure when playback order surprises"
+when: "Extracted video frames with -vsync 0 look correct in isolation yet play in wrong order or with audio offset because packet decode order (DTS) differs from presentation order (PTS) around B-frames."
+when_not: "When the bounded break condition holds: A player may deliberately ignore container order when it sorts by its own playlist or timestamps. Blaming the streams for an order the container defines is the defect."
+prerequisites: "Current containers artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for media"
 steps {
-  instruction: "Inspect the container's structure when playback order surprises."
-  condition: "always"
-  expected: "Observable result after completing 'Inspect the container's structure when playback order surprises'"
+    instruction: "Inspect stream timing fields separately: DTS (decoding timestamp), PTS (presentation timestamp), keyframe flag, and packet vs frame ordering with ffprobe -show_packets"
+    condition: "During application of this principle"
+    expected: "Packet table shows monotonic DTS and non-monotonic raw PTS with B-frames present"
 }
 steps {
-  instruction: "The streams may be innocent."
-  condition: "always"
-  expected: "Observable result after completing 'The streams may be innocent'"
+    instruction: "Mux with proper interleaving/muxer options that write correct composition time offsets (ctts in MP4) rather than reordering raw packet bytes manually"
+    condition: "During application of this principle"
+    expected: "Muxer produces valid ctts/stts tables"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a player may deliberately ignore container order when it sorts by its own playlist or timestamps."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a player may deliberately ignore container order when it sorts by its own playlist or timestamps'"
+    instruction: "Diagnose playback glitches by checking container index/mux order and timestamp monotonicity before blaming encoder settings"
+    condition: "During application of this principle"
+    expected: "ffprobe packet/frame delta audit localizes container vs codec issue"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Verify playback order by overlaying frame PTS/number burn-in during a short test render and playing start-to-finish"
+    condition: "During application of this principle"
+    expected: "Burned-in display order equals sequential numbers 0,1,2..."
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "DTS vs PTS with B-frames in muxed GOP"
+    body: "GOP structure I B B P B B P (presentation order): frames PTS = 0, 1, 2, 3, 4, 5, 6.\nDecoder dependency order (decode order): I0, P3, B1, B2, P6, B4, B5.\n\nTable of stream order vs timestamps (in frame ticks):\n  decode_idx=0  packet DTS=0  PTS=0  type=I  -> decoder outputs at PTS 0\n  decode_idx=1  packet DTS=1  PTS=3  type=P  -> held by decoder reference queue, NOT shown at tick 1\n  decode_idx=2  packet DTS=2  PTS=1  type=B  -> shown at tick 1\n  decode_idx=3  packet DTS=3  PTS=2  type=B  -> shown at tick 2\n\nBefore -> custom splitter sorted raw packets by byte order or assigned PTS=DTS -> stutter/jerky backward jumps.\nAfter  -> container muxer writes edit/composition offset table; player orders frames by PTS.\nnote: Reading packets in file order is decode order, never presentation order."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A player may deliberately ignore container order when it sorts by its own"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to containers rules before proceeding."
 }
 pitfalls: "Muxed streams play back in the sequence the container structure defines, which is a property of the container, not of the streams alone."
-pitfalls: "Blaming the streams for an order the container defines is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A player may deliberately ignore container order w...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that streams are muxed into a container whose logical playback sequence the container defines."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (DTS vs PTS with B-frames in muxed GOP)"
+    pass_condition: "Produced output satisfies the rule: Streams are muxed into a container whose logical playback sequence the container defines"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: blaming the streams for an order the container defines does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Packet table shows monotonic DTS and non-monotonic raw PTS with B-frames present (and subsequent step outcome 'Muxer produces valid ctts/stts tables') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "ffmpeg-documentation"
 sources: "ffmpeg-formats"
+sources: "ref-mdn-api-webcodecs-api-4"

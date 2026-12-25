@@ -1,40 +1,53 @@
 id: "timing-duration-is-display-time"
 principle_id: "duration-is-display-time"
-title: "Carry duration with every frame from decode to display."
-when: "When working on timing and the rule 'Duration Is Display Time' applies. A frame's duration is how long it displays after aspect-ratio adjustment."
-when_not: "The scope of 'Duration Is Display Time' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Carry duration with every frame from decode to display"
+when: "Rendering SAR-corrected anamorphic 720x576 PAL widescreen video as 720 pixels wide square pixels without adjusting display width/aspect ratio, squashing people narrow."
+when_not: "When the bounded break condition holds: A container may store only timestamps and derive duration from the next frame. The rule binds wherever duration is carried."
+prerequisites: "Current timing artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for media"
 steps {
-  instruction: "Carry duration with every frame from decode to display."
-  condition: "always"
-  expected: "Observable result after completing 'Carry duration with every frame from decode to display'"
+    instruction: "Separate storage pixel dimensions (coded_width x coded_height) from display dimensions after pixel aspect ratio (PAR/SAR) and clean-aperture cropping (displayWidth/displayHeight in VideoFrame)"
+    condition: "During application of this principle"
+    expected: "Storage size and display size stored as distinct fields"
 }
 steps {
-  instruction: "Drop or repeat by timestamp arithmetic."
-  condition: "always"
-  expected: "Observable result after completing 'Drop or repeat by timestamp arithmetic'"
+    instruction: "Compute display_width = round(coded_width * SAR_num / SAR_den) (e.g. 720 * 16/15 -> 768 or PAL 1024 for 16:9) when scaling or sizing canvas"
+    condition: "During application of this principle"
+    expected: "Canvas/player viewport matches display aspect ratio, not coded width"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a container may store only timestamps and derive duration from the next frame."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a container may store only timestamps and derive duration from the next frame'"
+    instruction: "Keep duration independent of aspect ratio — duration is temporal interval from decode/metadata (duration field), distinct from decode timestamp (DTS)"
+    condition: "During application of this principle"
+    expected: "Duration computed from PTS delta or container duration, never from DPB reorder gap"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Apply frame duration on display timeline after timestamp adjustment (start offset/edit list applied to PTS and duration consistently)"
+    condition: "During application of this principle"
+    expected: "Edit-listed MP4 clips trim duration accurately in test player"
+}
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Storage size vs display size and duration fields"
+    body: "Source stream: PAL DV anamorphic, coded width=720, coded height=576, SAR = 16:15 (so display aspect = 720*(16/15):576 = 768:576 = 4:3).\n\nBefore (confusing storage/display and duration):\n  canvas.width = frame.codedWidth (720) -> stretched/squashed aspect; display loop sleeps 40 ms fixed while frame.duration missing.\n\nAfter (correct field separation):\n  displayWidth  = 768  (codedWidth * sarNum / sarDen)\n  displayHeight = 576\n  pts_us        = frame.timestamp          // presentation time (us) after container start offset\n  dur_us        = frame.duration ?? inferFromNextPts(pts_us)  // display lifetime, NOT decode interval\n\nMapping table:\n  Field             Meaning                         NOT to be confused with\n  ------------------+------------------------------+-----------------------------\n  codedWidth/Height  stored pixel array dimensions   displayWidth/Height (PAR-corrected)\n  timestamp (PTS)    when frame must appear          decodeTimeStamp (DTS packet order)\n  duration           how long frame stays on screen  inter-arrival decode delta\n\nnote: VideoFrame.displayWidth in MDN explicitly reflects aspect ratio adjustment."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A container may store only timestamps and derive duration from the next frame."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to timing rules before proceeding."
 }
 pitfalls: "Duration is display time, distinct from decode time."
 pitfalls: "Conflating them shows frames for the wrong lengths."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A container may store only timestamps and derive d...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a frame's duration is how long it displays after aspect-ratio adjustment."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Storage size vs display size and duration fields)"
+    pass_condition: "Produced output satisfies the rule: A frame's duration is how long it displays after aspect-ratio adjustment"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Storage size and display size stored as distinct fields (and subsequent step outcome 'Canvas/player viewport matches display aspect ratio, not coded width') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "mdn-videoframe"
 sources: "mdn-webcodecs"
 sources: "wikipedia-nyquist-shannon"
+sources: "ref-mdn-api-videoframe"

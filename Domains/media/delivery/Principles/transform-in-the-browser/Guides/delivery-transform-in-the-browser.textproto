@@ -1,35 +1,54 @@
 id: "delivery-transform-in-the-browser"
 principle_id: "transform-in-the-browser"
-title: "Push chunk-to-frame transforms to the client where the frames are consumed."
-when: "When working on delivery and the rule 'Transform in the Browser' applies. Browser pipelines transform encoded chunks into frames entirely in the page."
-when_not: "The scope of 'Transform in the Browser' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Push chunk-to-frame transforms to the client where the frames are consumed"
+when: "Uploading 500 MB raw user webcam clips to a server just to trim, blur background, or add a filter before showing a preview, incurring bandwidth cost and multi-second round-trip latency."
+when_not: "When the bounded break condition holds: Server-side transforms remain right when the client is too weak, the result must be watermarked centrally, or the source must stay hidden. Moving them to the client anyway is the defect."
+prerequisites: "Current delivery artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for media"
 steps {
-  instruction: "Push chunk-to-frame transforms to the client where the frames are consumed."
-  condition: "always"
-  expected: "Observable result after completing 'Push chunk-to-frame transforms to the client where the frames are consumed'"
+    instruction: "Check browser support for WebCodecs (VideoDecoder, VideoEncoder) and VideoFrame from MediaStreamTrackProcessor or canvas/ImageBitmap with secure context (HTTPS)"
+    condition: "During application of this principle"
+    expected: "Capability check isConfigSupported run on target browsers"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: server-side transforms remain right when the client is too weak, the result must be watermarked centrally, or the source must stay hidden."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: server-side transforms remain right when the client is too weak, the result must be watermarked centrally, or the source must stay hidden'"
+    instruction: "Demux container locally in JS/WASM (mp4box.js or muxer/demuxer library) to feed EncodedVideoChunks into VideoDecoder — WebCodecs itself does NOT demux MP4/WebM containers"
+    condition: "During application of this principle"
+    expected: "Demuxed chunks carry correct type key/delta and timestamps"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Render or transform decoded VideoFrame on OffscreenCanvas/WebGL/WebGPU or apply custom pixel ops, encode via VideoEncoder, and mux locally to downloadable Blob"
+    condition: "During application of this principle"
+    expected: "Local encode produces valid playable Blob with correct duration"
+}
+steps {
+    instruction: "Fall back gracefully (server transcode or MediaRecorder) when isConfigSupported returns false for hardware codec"
+    condition: "During application of this principle"
+    expected: "Unsupported-codec fallback path tested and user-facing error handled"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Client-side VideoFrame redraw on canvas with transform (JS)"
+    language: "javascript"
+    body: "const canvas = document.getElementById('out');\nconst ctx = canvas.getContext('2d');\nasync function drawFilteredFrame(vf) {\n  try {\n    canvas.width = vf.displayWidth;\n    canvas.height = vf.displayHeight;\n    ctx.save();\n    // flip horizontal for selfie mirror preview; keep aspect ratio via displayWidth/Height\n    ctx.translate(canvas.width, 0);\n    ctx.scale(-1, 1);\n    ctx.filter = 'brightness(1.06) contrast(1.04)';\n    ctx.drawImage(vf, 0, 0, canvas.width, canvas.height);\n    ctx.restore();\n  } finally {\n    vf.close(); // release underlying GPU texture / frame buffer\n  }\n}\n// Input: VideoDecoder output callback -> drawFilteredFrame(vf) -> new VideoFrame(canvas, {timestamp: vf.timestamp}) -> encoder"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Server-side transforms remain right when the client is too weak, the result"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to delivery rules before proceeding."
 }
 pitfalls: "VideoDecoder and VideoEncoder transform chunks to frames and back inside the browser."
 pitfalls: "Delivery no longer implies a server round trip."
-pitfalls: "Moving them to the client anyway is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Server-side transforms remain right when the clien...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that browser pipelines transform encoded chunks into frames entirely in the page."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Client-side VideoFrame redraw on canvas with transform (JS))"
+    pass_condition: "Produced output satisfies the rule: Browser pipelines transform encoded chunks into frames entirely in the page"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: moving them to the client anyway does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Capability check isConfigSupported run on target browsers (and subsequent step outcome 'Demuxed chunks carry correct type key/delta and timestamps') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "ffmpeg-documentation"
 sources: "mdn-webcodecs"
+sources: "mdn-videoframe"
+sources: "ref-mdn-api-webcodecs-api-5"

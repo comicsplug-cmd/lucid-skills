@@ -1,62 +1,49 @@
 id: "dual-coding-combine-words-and-visuals"
 principle_id: "combine-words-and-visuals"
-title: "Pair every key idea with a visual in the same card."
-when: "Designing flashcards or study notes for a process or structure. An explanation is all words and the learner keeps forgetting it. A learner is reviewing material that already contains diagrams."
-when_not: "The scope of 'Combine Words and Visuals' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Pair every key idea with a visual in the same card"
+when: "Copying paragraphs of prose notes word-for-word or staring at complex diagram with tiny legend labels, never linking verbal mechanism and visual structure into one integrated mental model."
+when_not: "When the bounded break condition holds: A purely verbal explanation is right when the material is inherently sequential or abstract (a proof, a legal clause) and a picture would add noise. Forcing decoration is the defect."
+prerequisites: "Current dual coding artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for learning"
 steps {
-  instruction: "State the idea in one verbal sentence first."
-  condition: "always"
-  expected: "Observable result after completing 'State the idea in one verbal sentence first'"
+    instruction: "Write concise verbal explanation (own words, 3–5 sentences) of mechanism and immediately draw complementary diagram showing same structure/flow on one page (arrows for causal direction, boxes for components, spatial layout for parts)"
+    condition: "During application of this principle"
+    expected: "Page contains both prose explanation and labelled diagram side by side"
 }
 steps {
-  instruction: "Draw or find a diagram of the same idea and place it on the card."
-  condition: "always"
-  expected: "Observable result after completing 'Draw or find a diagram of the same idea and place it on the card'"
+    instruction: "Make each code carry non-redundant role: words state condition/quantity/causal rule, visual shows topology, spatial arrangement, or time sequence — avoid verbatim word walls inside image"
+    condition: "During application of this principle"
+    expected: "Visual carries spatial/structural info not duplicated as prose blocks"
 }
 steps {
-  instruction: "Ask the learner to sketch the idea from memory, then check against the source."
-  condition: "always"
-  expected: "Observable result after completing 'Ask the learner to sketch the idea from memory, then check against the source'"
+    instruction: "Cover text side and explain visual out loud in full sentences; then cover visual and redraw it from verbal description"
+    condition: "During application of this principle"
+    expected: "Both directions (text->diagram and diagram->explanation) tested unaided"
 }
 steps {
-  instruction: "Mine existing class materials for visuals before inventing new ones."
-  condition: "always"
-  expected: "Observable result after completing 'Mine existing class materials for visuals before inventing new ones'"
-}
-steps {
-  instruction: "Skip the visual when the content is purely sequential or abstract."
-  condition: "always"
-  expected: "Observable result after completing 'Skip the visual when the content is purely sequential or abstract'"
+    instruction: "Use visual types matched to content (flowchart for processes, timeline for sequences, table/matrix for category comparisons, spatial cross-section for anatomy, graph for quantitative relations)"
+    condition: "During application of this principle"
+    expected: "Diagram type matches conceptual structure"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Combine Words and Visuals code artifact 1"
-  language: "html"
-  body: "<article class=\"card\">\n  <section class=\"draw\">\n    <h2>Sketch it from memory</h2>\n    <p>Draw the water cycle: evaporation, condensation, precipitation, collection.</p>\n    <svg viewBox=\"0 0 120 60\" width=\"240\" height=\"120\" aria-label=\"water cycle sketch\">\n      <circle cx=\"20\" cy=\"14\" r=\"8\" fill=\"none\" stroke=\"currentColor\"/>\n      <path d=\"M20 22 v18 M20 40 l-8 -6 M20 40 l8 -6\" fill=\"none\" stroke=\"currentColor\"/>\n      <path d=\"M60 14 h36 v10 h-36 z\" fill=\"none\" stroke=\"currentColor\"/>\n      <path d=\"M66 34 l-4 8 M78 34 l-4 8 M90 34 l-4 8\" stroke=\"currentColor\"/>\n    </svg>\n  </section>\n  <section class=\"words\">\n    <h2>Say it</h2>\n    <p>Evaporation rises, condenses into clouds, falls as precipitation and collects.</p>\n  </section>\n</article>"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Dual-coded note specimen on negative feedback loop (thermostat/endocrine analogy)"
+    body: "VERBAL ENCODING (mechanism & conditions):\n  'Negative feedback reduces deviation from a set point (S). A sensor measures variable X; comparator computes error e = S - X. If e exceeds deadband, controller drives effector in direction that OPPOSES error: when X > S, effector lowers X; when X < S, effector raises X. Loop stabilizes around S rather than amplifying change (unlike positive feedback, which increases deviation).'\n\nVISUAL ENCODING (topology & signal directions, drawn beside words):\n        Set point S --------> (+)\n                            [Comparator] ---- error e = S - X ---> [Controller] ---> [Effector] ---> [Target process] ---> X\n                                ^(-)                                                               |\n                                |                                                                  v\n                                +---------------------- [Sensor measures X] <----------------------+\n  Labelled arrows: + input = S; - feedback subtracts current X; arrow around loop returns to comparator.\n\nRETRIEVAL TEST -> cover verbal block, trace loop with finger and explain why '+' at S and '-' at feedback keep X stable. Cover diagram and redraw arrows + signs from verbal paragraph alone."
 }
-pitfalls: "Words only on the card → one memory route where there could be two."
-pitfalls: "Decoration that is not the idea → a pretty border adds no second code."
-pitfalls: "Showing the labelled diagram while asking for recall → hide it until after the sketch."
-pitfalls: "A forced visual for a proof or legal clause → noise instead of structure."
-verify {
-  method: "observation"
-  pass_condition: "Every card carries both a verbal statement and a visual of the same idea."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: A purely verbal explanation is right when the material is inherently sequential"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to dual-coding rules before proceeding."
 }
+pitfalls: "Combine words and visuals: two codes for one idea give memory two independent routes back to it."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A purely verbal explanation is right when the mate...)."
 verify {
-  method: "observation"
-  pass_condition: "The sketch prompt appears before the labelled visual is revealed."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Dual-coded note specimen on negative feedback loop (thermost)"
+    pass_condition: "Produced output satisfies the rule: Dual coding combines words and visuals for the same idea"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Existing material visuals were checked before new ones were drawn."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Page contains both prose explanation and labelled diagram side by side (and subsequent step outcome 'Visual carries spatial/structural info not duplicated as prose blocks') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-verify {
-  method: "observation"
-  pass_condition: "The visual shows structure or process, not decoration."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "ls-six-strategies-posters"
-sources: "wikipedia-dual-coding"
+sources: "ref-wikipedia-dual-coding-theory"

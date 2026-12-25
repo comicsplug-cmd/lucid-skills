@@ -1,33 +1,49 @@
 id: "prioritisation-cut-scope-not-quality"
 principle_id: "cut-scope"
-title: "Cut the scope before the date or the quality."
-when: "A deadline arrives and the team ships with open bugs."
-when_not: "The scope of 'Cut Scope' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Cut the scope before the date or the quality"
+when: "Fixed launch date for trade-show demo is in 5 weeks and engineering estimates feature list at 9 weeks; stakeholder says 'cut testing and security review so all 20 features make the date'."
+when_not: "When the bounded break condition holds: Cut the date only when the scope is already at the usable core. State the reason."
+prerequisites: "Current prioritisation artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for product-management"
 steps {
-  instruction: "List the scope by value."
-  condition: "always"
-  expected: "Observable result after completing 'List the scope by value'"
+    instruction: "Rank all planned scope items by contribution to the single core user outcome for this release (MoSCoW with hard limit: MoSCoW must-haves only when truly launch-blocking, not wishlist)"
+    condition: "During application of this principle"
+    expected: "Scope stack-ranked by core value contribution"
 }
 steps {
-  instruction: "Cut the lowest value item."
-  condition: "always"
-  expected: "Observable result after completing 'Cut the lowest value item'"
+    instruction: "Estimate remaining effort with engineering and compute realistic burn-down capacity for remaining weeks"
+    condition: "During application of this principle"
+    expected: "Capacity vs effort gap quantified in person-days"
 }
 steps {
-  instruction: "Keep the date and the quality."
-  condition: "always"
-  expected: "Observable result after completing 'Keep the date and the quality'"
+    instruction: "Cut lowest-value items from bottom of ranked list until scope fits capacity with 15-20% integration/buffer margin"
+    condition: "During application of this principle"
+    expected: "Scope cut restores fit within fixed date"
 }
-pitfalls: "The date holds and the quality drops."
-pitfalls: "The scope grows with no cut."
+steps {
+    instruction: "Explicitly protect quality floor (test coverage on critical paths, data integrity, auth/access control, security review, accessibility basics) and communicate deferred list visibly to stakeholders"
+    condition: "During application of this principle"
+    expected: "Stakeholders sign revised scope list with quality floor intact"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Fixed-date scope trade-off board for launch in 5 weeks"
+    body: "Fixed constraints: launch date = Friday in 5 weeks (non-movable trade-show commitment); team velocity = 30 person-days/week -> ~150 pd gross, minus ceremonies/leave = ~120 pd net capacity.\n\nRanked scope items with estimates:\n  #1 Core live demo loop: scan badge -> save lead -> instant CSV export           28 pd  [MUST — core promise]\n  #2 Offline mode at venue (conference Wi-Fi always fails)                     18 pd  [MUST for context]\n  #3 Auth + org data isolation + encryption of lead PII                        14 pd  [QUALITY/SECURITY FLOOR — untouchable]\n  #4 Automated lead deduplication & validation tests                           12 pd  [QUALITY FLOOR — untouchable]\n  #5 CRM HubSpot 1-way sync                                                     16 pd  [Keep if capacity allows after #1-4]\n  #6 Native badge-printer Bluetooth driver integration                         34 pd  [CUT from date release -> export PDF badge template instead]\n  #7 AI 'conversation summary' sentence rewriting                              22 pd  [CUT -> manual notes field works fine]\n  #8 Custom per-user dashboard colour themes                                   10 pd  [CUT]\n  #9 4-language UI localization                                                20 pd  [CUT -> English for this show]\n\nMath -> Keep #1–#4 + #5 = 28+18+14+12+16 = 88 pd + 18% buffer (~16 pd) = 104 pd <= 120 pd. Cut list = #6, #7, #8, #9 (86 pd removed).\nQuality statement -> test automation on #1–#4, security isolation tests, and offline sync tests unchanged."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Cut the date only when the scope is already at the usable core. State the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to prioritisation rules before proceeding."
+}
+pitfalls: "A fixed date with a fixed scope forces a quality cut."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Cut the date only when the scope is already at the...)."
 verify {
-  method: "observation"
-  pass_condition: "Each deadline has a scope cut."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Fixed-date scope trade-off board for launch in 5 weeks)"
+    pass_condition: "Produced output satisfies the rule: Cut the scope before you cut the date or the quality"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The quality stays at the agreed level."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Scope stack-ranked by core value contribution (and subsequent step outcome 'Capacity vs effort gap quantified in person-days') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "mvp-crit"

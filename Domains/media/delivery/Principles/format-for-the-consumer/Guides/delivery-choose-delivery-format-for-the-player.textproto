@@ -1,62 +1,51 @@
 id: "delivery-choose-delivery-format-for-the-player"
 principle_id: "format-for-the-consumer"
-title: "Choose the delivery format from the consumer backwards."
-when: "Preparing media for a web page, device or streaming target. A file plays locally but fails on the target consumer. Deciding whether a transform belongs on the server or in the browser."
-when_not: "The scope of 'Format for the Consumer' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Choose the delivery format from the consumer backwards"
+when: "Delivering raw ProRes master or FLAC audio directly as web download/stream because 'that is what our studio export produced', causing 40 GB downloads or unsupported browser audio."
+when_not: "When the bounded break condition holds: An archival master may target fidelity and longevity rather than any consumer device, with delivery copies derived from it. Shipping the master format to consumers is the defect."
+prerequisites: "Current delivery artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for media"
 steps {
-  instruction: "Name the consumer. Browser, device, player. Before touching encoder settings."
-  condition: "always"
-  expected: "Observable result after completing 'Name the consumer. Browser, device, player. Before touching encoder settings'"
+    instruction: "Name the exact end consumer and consumption path (in-browser <video> progressive, adaptive HLS/DASH, NLE timeline import, mobile offline download, podcast RSS enclosure)"
+    condition: "During application of this principle"
+    expected: "Consumer and transport named in spec"
 }
 steps {
-  instruction: "List the containers and codecs that consumer supports and pick a pair from it."
-  condition: "always"
-  expected: "Observable result after completing 'List the containers and codecs that consumer supports and pick a pair from it'"
+    instruction: "Pick format for transport mechanics too (e.g. HLS requires segmented fMP4 or TS with consistent GOP alignment and keyframe intervals; podcast MP3 CBR/VBR standard)"
+    condition: "During application of this principle"
+    expected: "Container segmenting or packaging matches transport"
 }
 steps {
-  instruction: "Encode the delivery file for that pair. Keep the master for future derivations."
-  condition: "always"
-  expected: "Observable result after completing 'Encode the delivery file for that pair. Keep the master for future derivations'"
+    instruction: "Choose delivery bitrate/size budget appropriate for consumer connection and device storage (web preview ~1.5-5 Mbps 1080p, archive mezzanine ProRes separate)"
+    condition: "During application of this principle"
+    expected: "File size and bitrate budget stated alongside quality target"
 }
 steps {
-  instruction: "Push chunk-to-frame transforms to the client when the frames are consumed there."
-  condition: "always"
-  expected: "Observable result after completing 'Push chunk-to-frame transforms to the client when the frames are consumed there'"
-}
-steps {
-  instruction: "Keep server-side transforms where the client is weak or the source must stay protected."
-  condition: "always"
-  expected: "Observable result after completing 'Keep server-side transforms where the client is weak or the source must stay protected'"
+    instruction: "Deliver mezzanine master separately from consumer delivery assets so editors get high quality and viewers get efficient streams"
+    condition: "During application of this principle"
+    expected: "Master archive and delivery ladder tracked as separate artifact classes"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Format for the Consumer code artifact 1"
-  language: "bash"
-  body: "# List what this ffmpeg build can write, then pick for the consumer.\nffmpeg -hide_banner -muxers | grep -E ' (mp4|webm|mpegts) '\nffmpeg -hide_banner -encoders | grep -E 'libx264|libvpx-vp9|aac|libopus'\n\n# Web delivery: WebM container, VP9 video, Opus audio.\nffmpeg -i master.mov -c:v libvpx-vp9 -c:a libopus delivery.webm"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Consumer-to-format mapping table"
+    body: "Consumer & path                 -> Delivery format                     -> Why\n--------------------------------+---------------------------------------+---------------------------------\niOS/Android mobile browser HLS  -> HLS fMP4 segments, H.264 + AAC-LC       -> native Safari HLS, broad hardware decode\nDesktop Chrome/Firefox progressive -> MP4 H.264+AAC (+faststart) or VP9 webm fallback | instant start via moov atom at front\nAudio podcast in Apple/Spotify apps -> MP3 (or AAC .m4a) 44.1/48 kHz stereo/mono | guaranteed enclosure compatibility\nArchival / edit timeline import -> MOV ProRes 422 HQ + PCM 24-bit         -> intra-frame seek, lossless mezzanine audio\nVoice note in Telegram/WhatsApp -> Ogg/Opus (.opus / .ogg)               -> native Opus voice pipeline\n\nBefore -> handed clients 18 GB ProRes .mov links for phone viewing.\nAfter  -> ProRes kept in archive bucket; client watches 4 Mbps H.264 MP4 ladder.\nnote: The source file's convenience never outranks the end player's constraint."
 }
-pitfalls: "Choosing the format from the source file → the consumer cannot play it."
-pitfalls: "One delivery format for every device → some consumer is left unsupported."
-pitfalls: "Moving transforms to the browser when the source must stay private → the original is exposed."
-pitfalls: "Encoding a delivery file and discarding the master → every future format costs another lossy generation."
-verify {
-  method: "observation"
-  pass_condition: "The consumer is named in the format decision."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: An archival master may target fidelity and longevity rather than any consumer"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to delivery rules before proceeding."
 }
+pitfalls: "Ffmpeg transcodes into a plethora of output formats."
+pitfalls: "The right one is decided by the receiving player or device, not by the source."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: An archival master may target fidelity and longevi...)."
 verify {
-  method: "observation"
-  pass_condition: "The chosen container and codec pair appears in the consumer's supported list."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Consumer-to-format mapping table)"
+    pass_condition: "Produced output satisfies the rule: Delivery format is chosen for the consumer at the end, from the plethora the converter can write"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The delivery file plays on the named consumer, not only on the build machine."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Client-side transforms are used only where the client is the frame consumer."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Consumer and transport named in spec (and subsequent step outcome 'Container segmenting or packaging matches transport') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "ffmpeg-documentation"
 sources: "mdn-webcodecs"

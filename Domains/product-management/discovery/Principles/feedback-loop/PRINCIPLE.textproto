@@ -3,16 +3,20 @@ name: "Feedback Loop"
 law: "Release to a limited group and use the feedback."
 why: "Feedback that no one collects cannot guide the next version."
 how: "Pick the limited group. Collect feedback on function, use, and value. Record the result."
-scope: "Situations in Discovery that involve feedback loop."
+scope: "Applies to discovery work in Product Management when launching mvp to public app store on day one with no structured feedback channel and no beta cohort, collecting 1-star reviews. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Release to all users only when the cost of a fault is small. State the rollback."
-  justification: "In the stated situation the trade-off for 'Feedback Loop' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Release to all users only when the cost of a fault is small. State the rollback."
+    justification: "This exception is permitted only for the stated discovery situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Feedback that no one collects cannot guide the next version. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "mvp-test"
-  relevance: "Source supports principle 'Feedback Loop' (feedback-loop) of Discovery: Release to a limited group and use the feedback."
+    source_id: "mvp-test"
+    relevance: "Reference 'Minimum viable product' (passage on discovery) informs 'Feedback Loop' in discovery by supplying the underlying principle for this procedure: Pick the limited group. Collect feedback on function, use, and value. Record the result."
+}
+evidence {
+    source_id: "ref-wikipedia-minimum-viable-product-2"
+    relevance: "Reference 'Minimum viable product' (passage on feedback, group, limited, value) informs 'Feedback Loop' in discovery by supplying the underlying principle for this procedure: Pick the limited group. Collect feedback on function, use, and value. Record the result."
 }
 related_guides: "delivery-iterate-one-change"
 related_guides: "delivery-ship-the-smallest-change"

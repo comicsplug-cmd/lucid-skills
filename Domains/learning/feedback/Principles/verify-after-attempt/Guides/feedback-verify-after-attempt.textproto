@@ -1,41 +1,50 @@
 id: "feedback-verify-after-attempt"
 principle_id: "verify-after-attempt"
-title: "Show answers only after a committed attempt."
-when: "When working on feedback and the rule 'Verify After Attempt' applies. Feedback displays the answer only after the attempt, for verification."
-when_not: "The scope of 'Verify After Attempt' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Show answers only after a committed attempt"
+when: "Flipping flashcard over after 2 seconds of uncertainty or showing answer immediately below question in notes app — brain sees answer, says 'I was about to say that', and records false pass."
+when_not: "When the bounded break condition holds: A first exposure may show the worked answer immediately (the worked-example effect for novices). Attempt-before-answer governs practice and testing."
+prerequisites: "Current feedback artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for learning"
 steps {
-  instruction: "Show answers only after a committed attempt."
-  condition: "always"
-  expected: "Observable result after completing 'Show answers only after a committed attempt'"
+    instruction: "Enforce strict UI/card workflow: prompt stays visible alone until learner performs explicit action (types answer, speaks into recorder, or writes on paper) and clicks 'Reveal'"
+    condition: "During application of this principle"
+    expected: "Answer physically unreachable until reveal action"
 }
 steps {
-  instruction: "Verification without an attempt teaches recognition, not recall."
-  condition: "always"
-  expected: "Observable result after completing 'Verification without an attempt teaches recognition, not recall'"
+    instruction: "Set minimum genuine attempt rule: commit answer on paper BEFORE clicking reveal even when unsure ('Answer attempt:' box filled mandatory before reveal button enables)"
+    condition: "During application of this principle"
+    expected: "Non-empty attempt recorded before answer exposure"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a first exposure may show the worked answer immediately (the worked-example effect for novices)."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a first exposure may show the worked answer immediately (the worked-example effect for novices)'"
+    instruction: "Compare committed attempt against reference answer side by side to spot specific partial omissions rather than holistic glow of familiarity"
+    condition: "During application of this principle"
+    expected: "Attempt text saved in review log alongside reference answer"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Score 0 on honesty check when learner writes 'I knew it' without having written/said key component during attempt — mark card as partial/fail and reschedule sooner"
+    condition: "During application of this principle"
+    expected: "Error log differentiates 'unattempted peek' from 'verified pass'"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CHECKLIST_SPEC
+    label: "Retrieval-before-feedback protocol checklist"
+    body: "Pre-flight check before starting deck or practice exam (all MUST be YES):\n  [ ] Answer panel CSS visibility hidden until button press (no answer text visible in DOM initial view or page snippet).\n  [ ] Input field / paper sheet requires typed/spoken attempt before Reveal button activates.\n  [ ] Timer expectation set: at least 10–60 seconds thinking for concept questions (not 1-second flip).\n  [ ] Post-reveal grading rule selected:\n        - Correct unaided (matches all rubric points) -> grade Good/Easy (advance interval).\n        - Correct ONLY after seeing answer or 'tipped' by option list -> grade FAIL/Hard-lapse (reset short interval).\n        - Partial (missed 1 of 3 required terms) -> grade Partial/Fail for high-stakes exam terms.\n  [ ] Wrong answers logged with error type: blank (did not encode) vs wrong association (interference) vs omission (incomplete detail).\nVerification -> audit 10 logged attempts; each has non-empty attempt text timestamped before answer_shown timestamp."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A first exposure may show the worked answer immediately (the worked-example"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to feedback rules before proceeding."
 }
 pitfalls: "First only the question is displayed."
 pitfalls: "Then the answer is displayed too, for verification."
-pitfalls: "The attempt precedes the correction."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A first exposure may show the worked answer immedi...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that feedback displays the answer only after the attempt, for verification."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Retrieval-before-feedback protocol checklist)"
+    pass_condition: "Produced output satisfies the rule: Feedback displays the answer only after the attempt, for verification"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Answer physically unreachable until reveal action (and subsequent step outcome 'Non-empty attempt recorded before answer exposure') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "ls-six-strategies-posters"
-sources: "wikipedia-spaced-repetition"
-sources: "wikipedia-testing-effect"
+sources: "ref-wikipedia-spaced-repetition-3"

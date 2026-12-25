@@ -1,33 +1,51 @@
 id: "discovery-scope-the-usable-core"
 principle_id: "mvp-scope"
-title: "Scope the smallest usable product."
-when: "A first release has twenty features and no user."
-when_not: "The scope of 'MVP Scope' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Scope the smallest usable product"
+when: "Scoping first release as 'MVP' that includes admin role hierarchy, SSO with 4 identity providers, dark mode, 6-language localization, and billing integrations — taking 9 months before any user touches it."
+when_not: "When the bounded break condition holds: Add a feature before the first release only when the product is unusable without it. State why."
+prerequisites: "Current discovery artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for product-management"
 steps {
-  instruction: "List the features that the first customer needs."
-  condition: "always"
-  expected: "Observable result after completing 'List the features that the first customer needs'"
+    instruction: "Map the end-to-end user journey from entry to core value delivery and list every step required for one real user to reach value unassisted"
+    condition: "During application of this principle"
+    expected: "Core value loop mapped step by step"
 }
 steps {
-  instruction: "Cut the rest."
-  condition: "always"
-  expected: "Observable result after completing 'Cut the rest'"
+    instruction: "Split features into must-have-for-value-loop vs enhancers (personalization, integrations, multi-admin, polish extras) and explicitly defer enhancers to post-evidence backlog"
+    condition: "During application of this principle"
+    expected: "Must-have list stripped of nice-to-haves"
 }
 steps {
-  instruction: "Ship the usable core."
-  condition: "always"
-  expected: "Observable result after completing 'Ship the usable core'"
+    instruction: "Verify MVP includes non-negotiable quality floor (data not lost, permissions safe, core flow usable without manual founder intervention at every click)"
+    condition: "During application of this principle"
+    expected: "Reliability floor stated in acceptance criteria"
 }
-pitfalls: "The first release waits for a full feature set."
-pitfalls: "No early customer can use the product."
+steps {
+    instruction: "Pilot MVP with 10-30 early-adopter target users willing to tolerate rough edges in exchange for solving their acute problem and instrument drop-off at every step"
+    condition: "During application of this principle"
+    expected: "Pilot cohort completes core workflow and feedback recorded"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "MVP scope cut list — must vs defer matrix"
+    body: "Product hypothesis: hairdressers want clients to fill consultation + allergy patch-test form BEFORE appointment so no chair time is wasted.\n\nFeature candidates:\n  - Mobile web form link sent by SMS 24h before booking      -> MUST (core value loop: pre-visit info captured)\n  - Automatic SMS reminder & form-save so link reopens      -> MUST (without completion before visit, value fails)\n  - Stylist dashboard of today's flagged allergies          -> MUST (stylist must SEE the info to avoid chair delay)\n  - Native iOS + Android App Store apps                     -> DEFER (mobile web link needs zero app install)\n  - Two-way salon POS sync with 5 vendors                   -> DEFER phase 2 (CSV / manual entry enough for pilot of 5 salons)\n  - Loyalty points, marketplace discovery, review system    -> CUT from MVP (unrelated to problem)\n  - HTTPS, encrypted at rest, PIN-protected stylist view    -> MUST FLOOR (client health data — never cut safety/security)\n\nScope test -> Can 10 pilot salons run 100% of tomorrow's allergy pre-check with ONLY the three MUST items? Yes.\nnote: MVP is smallest COMPLETE value workflow, not a broken half-feature."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Add a feature before the first release only when the product is unusable"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to discovery rules before proceeding."
+}
+pitfalls: "A first version with every feature takes too long to learn anything."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Add a feature before the first release only when t...)."
 verify {
-  method: "observation"
-  pass_condition: "The first version has the usable core."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (MVP scope cut list — must vs defer matrix)"
+    pass_condition: "Produced output satisfies the rule: Give the first version just enough features to be usable"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "No feature waits for a later release with no reason."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Core value loop mapped step by step (and subsequent step outcome 'Must-have list stripped of nice-to-haves') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "mvp-def"
+sources: "mvp-crit"
+sources: "ref-wikipedia-minimum-viable-product"

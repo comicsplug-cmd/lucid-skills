@@ -3,20 +3,24 @@ name: "Sources Generate"
 law: "Source elements generate data for use by a pipeline, from disk, a sound card, or a live device."
 why: "Reading from disk or from a sound card are the same architectural role. Confusing the source's nature with the pipeline's is a category error."
 how: "Treat live devices and files as interchangeable sources behind one interface."
-scope: "Situations in Streams that involve sources generate."
+scope: "Applies to streams work in Media when configuring pipeline clocking assuming source buffers come from disk at read speed while actual microphone input pushes samples. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A source may expose live-specific controls (device choice, timestamps) beyond the file interface. Duplicating the whole pipeline architecture per input type is the defect."
-  justification: "In the stated situation the trade-off for 'Sources Generate' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A source may expose live-specific controls (device choice, timestamps) beyond the file interface. Duplicating the whole pipeline architecture per input type is the defect."
+    justification: "This exception is permitted only for the stated streams situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Reading from disk or from a sound card are the same architectural role. Confusing the source's nature with the. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "ffmpeg-documentation"
-  relevance: "Source supports principle 'Sources Generate' (sources-generate) of Streams: Source elements generate data for use by a pipeline, from disk, a sound card, or a live device."
+    source_id: "ffmpeg-documentation"
+    relevance: "Reference 'FFmpeg Documentation' (passage on devices, live) informs 'Sources Generate' in streams by supplying the underlying principle for this procedure: Treat live devices and files as interchangeable sources behind one interface."
 }
 evidence {
-  source_id: "gstreamer-elements"
-  relevance: "Source supports principle 'Sources Generate' (sources-generate) of Streams: Source elements generate data for use by a pipeline, from disk, a sound card, or a live device."
+    source_id: "gstreamer-elements"
+    relevance: "Reference 'GStreamer: Elements' (passage on streams) informs 'Sources Generate' in streams by supplying the underlying principle for this procedure: Treat live devices and files as interchangeable sources behind one interface."
+}
+evidence {
+    source_id: "gstreamer-bins"
+    relevance: "Reference 'GStreamer: Bins' (passage on streams) informs 'Sources Generate' in streams by supplying the underlying principle for this procedure: Treat live devices and files as interchangeable sources behind one interface."
 }
 related_guides: "codecs-chunks-to-frames"
 related_guides: "codecs-transcode-by-default"

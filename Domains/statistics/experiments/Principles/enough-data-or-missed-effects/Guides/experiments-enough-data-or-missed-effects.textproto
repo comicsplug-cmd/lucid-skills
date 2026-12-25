@@ -1,36 +1,50 @@
 id: "experiments-enough-data-or-missed-effects"
 principle_id: "enough-data-or-missed-effects"
-title: "Size the study to the smallest effect worth detecting before collecting anything."
-when: "When working on experiments and the rule 'Enough Data or Missed Effects' applies. It is possible to miss a real effect simply by not taking enough data."
-when_not: "The scope of 'Enough Data or Missed Effects' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Size the study to the smallest effect worth detecting before collecting anything"
+when: "Running pilot clinical trial with n=15 patients per arm, observing non-significant p=0.21, and concluding 'the treatment has no effect' when study only had 25% power for the 5mmHg target difference."
+when_not: "When the bounded break condition holds: A study may accept low power when the effect sought is large or the cost of a false positive is high. Declare that trade. Reading non-significance as proof of absence is the defect."
+prerequisites: "Current experiments artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for statistics"
 steps {
-  instruction: "Size the study to the smallest effect worth detecting before collecting anything."
-  condition: "always"
-  expected: "Observable result after completing 'Size the study to the smallest effect worth detecting before collecting anything'"
+    instruction: "Compute achieved/planned power for smallest effect size of clinical or practical interest (not just observed noisy effect size after data collection)"
+    condition: "During application of this principle"
+    expected: "Pre-specified minimum worthwhile effect delta_min stated"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a study may accept low power when the effect sought is large or the cost of a false positive is high."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a study may accept low power when the effect sought is large or the cost of a false positive is high'"
+    instruction: "Distinguish absence of evidence from evidence of absence — when power is low and CI is wide, state 'study is inconclusive / underpowered', never 'proven no difference'"
+    condition: "During application of this principle"
+    expected: "Conclusion wording calibrated to CI width and power"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Inspect confidence interval for compatible effect sizes: if CI includes both clinically meaningful benefit and harm, design larger follow-up study sized for delta_min"
+    condition: "During application of this principle"
+    expected: "CI range evaluated for decision relevance"
+}
+steps {
+    instruction: "Only claim practical equivalence when interval lies entirely inside pre-defined equivalence bounds [-delta_eq, +delta_eq] (TOST equivalence test)"
+    condition: "During application of this principle"
+    expected: "Equivalence claim uses equivalence bounds test, not non-significant NHST"
+}
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Underpowered null result vs informative equivalence test"
+    body: "Trial: new blood-pressure drug vs placebo, n=20 per group, mean difference = -1.8 mmHg, p = 0.62.\nUnadjusted CI (approx): [-9.0, +5.4] mmHg.\nTarget effect of interest delta_min = 5 mmHg (smallest clinically meaningful drop).\n\nBefore (misreading p=0.62):\n  'There is no difference between the new drug and placebo.'\n  Problem: data are equally compatible with an 8 mmHg DROP (meaningful benefit!) and 5 mmHg harm — study simply lacked sample size (~25% power for 5 mmHg).\n\nAfter (honest report + correct follow-up):\n  'The effect estimate was -1.8 mmHg (95% CI -9.0 to +5.4), which does not rule out clinically important benefit or harm; the trial is underpowered and inconclusive. Sized for 80% power (alpha=0.05 two-sided) to detect 5 mmHg assuming SD=10 mmHg requires ~64 per group (about 3.2x current n per group).'\n\nEquivalence alternative -> to claim 'equivalent', pre-specify margin +/-2 mmHg and run TOST; here CI [-9, +5.4] is nowhere near inside [-2, +2], so equivalence is NOT supported."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A study may accept low power when the effect sought is large or the cost of a"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to experiments rules before proceeding."
 }
 pitfalls: "Underpowered studies miss viable medicines and important side-effects alike."
 pitfalls: "Absence of significance in a small study is absence of evidence, stated plainly."
-pitfalls: "Reading non-significance as proof of absence is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A study may accept low power when the effect sough...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that it is possible to miss a real effect simply by not taking enough data."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Underpowered null result vs informative equivalence test)"
+    pass_condition: "Produced output satisfies the rule: It is possible to miss a real effect simply by not taking enough data"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: reading non-significance as proof of absence does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Pre-specified minimum worthwhile effect delta_min stated (and subsequent step outcome 'Conclusion wording calibrated to CI width and power') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "ose-power"
-sources: "sdw-power"
-sources: "sdw-stopping-rules"
+sources: "ref-statistical-power-and-underpowered-sta"

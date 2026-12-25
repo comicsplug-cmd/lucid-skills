@@ -1,40 +1,50 @@
 id: "causation-correlation-found-by-searching"
 principle_id: "correlation-found-by-searching"
-title: "Pre-commit the analysis."
-when: "When working on causation and the rule 'Correlation Found by Searching' applies. Flexible data analysis makes it easy to find a correlation where none exists."
-when_not: "The scope of 'Correlation Found by Searching' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Pre-commit the analysis"
+when: "Running 200 correlations on every column pair in a customer spreadsheet, finding 'office snack spend correlates with Q3 churn r=0.31 p=0.04', and pitching a causal snack retention program."
+when_not: "When the bounded break condition holds: An explicit fishing expedition is legitimate when every cast is reported and labelled exploratory. Presenting the catch as a pre-committed finding is the defect."
+prerequisites: "Current causation artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for statistics"
 steps {
-  instruction: "Pre-commit the analysis."
-  condition: "always"
-  expected: "Observable result after completing 'Pre-commit the analysis'"
+    instruction: "Count and disclose total number of hypotheses/tests actually examined (including unreported filters, subgroup slices, and variable transformations)"
+    condition: "During application of this principle"
+    expected: "Search space size recorded next to reported finding"
 }
 steps {
-  instruction: "Treat searched-for correlations as hypotheses until replicated on fresh data."
-  condition: "always"
-  expected: "Observable result after completing 'Treat searched-for correlations as hypotheses until replicated on fresh data'"
+    instruction: "Label post-hoc searched associations explicitly as exploratory hypotheses, never as confirmed findings"
+    condition: "During application of this principle"
+    expected: "Headline uses 'hypothesis-generating' language rather than 'we found that X causes'"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: an explicit fishing expedition is legitimate when every cast is reported and labelled exploratory."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: an explicit fishing expedition is legitimate when every cast is reported and labelled exploratory'"
+    instruction: "Replicate promising association on an independent held-out dataset (different time period, geography, or customers not used in search)"
+    condition: "During application of this principle"
+    expected: "Out-of-sample replication tests pre-specified single hypothesis"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Pre-register primary hypothesis and analysis plan (variables, exclusions, transform, test, alpha) before touching new data"
+    condition: "During application of this principle"
+    expected: "Pre-registration timestamp precedes data pull of replication dataset"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Data-dredging false discovery simulation vs held-out replication (Python)"
+    language: "python"
+    body: "import numpy as np\n\ndef dredge_demo(n=200, k_vars=25, seed=7):\n    rng = np.random.default_rng(seed)\n    # Pure noise: zero true correlations in population\n    X = rng.normal(size=(n, k_vars))\n    pvals = []\n    pairs = []\n    for i in range(k_vars):\n        for j in range(i + 1, k_vars):\n            r = np.corrcoef(X[:, i], X[:, j])[0, 1]\n            from math import sqrt, erf\n            z = 0.5 * np.log((1 + r) / (1 - r)) * sqrt(n - 3)\n            p = 2 * (1 - 0.5 * (1 + erf(abs(z) / sqrt(2))))\n            pvals.append(p); pairs.append((i, j, r))\n    hits = [(pairs[k], round(p, 4)) for k, p in enumerate(pvals) if p < 0.05]\n    return len(pvals), len(hits), hits[:3]\n\nn_tests, n_false, sample = dredge_demo()\nprint(f'{n_tests} tests on pure noise -> {n_false} \"significant\" p<0.05 hits (expected ~15): {sample}')\n# Before: report the top r=0.29 finding as discovery. After: test pre-registered hypothesis on fresh dataset."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: An explicit fishing expedition is legitimate when every cast is reported and"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to causation rules before proceeding."
 }
 pitfalls: "Flexible analysis causes many false positives: searching many relationships guarantees finding some, with none of them real."
-pitfalls: "Presenting the catch as a pre-committed finding is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: An explicit fishing expedition is legitimate when ...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that flexible data analysis makes it easy to find a correlation where none exists."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Data-dredging false discovery simulation vs held-out replica)"
+    pass_condition: "Produced output satisfies the rule: Flexible data analysis makes it easy to find a correlation where none exists"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: presenting the catch as a pre-committed finding does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Search space size recorded next to reported finding (and subsequent step outcome 'Headline uses 'hypothesis-generating' language rather than 'we found t') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "ose-bivariate"
-sources: "sdw-introduction"
-sources: "wikipedia-simpson-paradox"
+sources: "ref-wikipedia-multiple-comparisons-problem-2"

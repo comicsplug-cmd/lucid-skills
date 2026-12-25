@@ -1,34 +1,49 @@
 id: "elaboration-details-link-ideas"
 principle_id: "details-link-ideas"
-title: "Attach each new idea to known ideas explicitly, in the details you add."
-when: "When working on elaboration and the rule 'Details Link Ideas' applies. Elaborated ideas are linked to prior knowledge through the details added to them."
-when_not: "The scope of 'Details Link Ideas' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Attach each new idea to known ideas explicitly, in the details you add"
+when: "Learning new protocol fact ('TCP three-way handshake: SYN, SYN-ACK, ACK') as isolated acronym string with zero hooks to networking concepts learner already knows (connection reliability, sequence numbers, state)."
+when_not: "When the bounded break condition holds: When time is short, a bare fact may be memorised without elaboration. Say so and schedule review instead. Pretending a bare list is understood is the defect."
+prerequisites: "Current elaboration artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for learning"
 steps {
-  instruction: "Attach each new idea to known ideas explicitly, in the details you add."
-  condition: "always"
-  expected: "Observable result after completing 'Attach each new idea to known ideas explicitly, in the details you add'"
+    instruction: "Identify 1–3 anchor concepts learner ALREADY knows well and explicitly link new idea to them ('new concept X is like [known concept] in aspect A, but differs in aspect B')"
+    condition: "During application of this principle"
+    expected: "Explicit anchor-to-new analogy written with similarity and difference"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: when time is short, a bare fact may be memorised without elaboration."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: when time is short, a bare fact may be memorised without elaboration'"
+    instruction: "Add connecting mechanism details (role of each piece, why this step follows previous step, what breaks if step omitted) to raw fact"
+    condition: "During application of this principle"
+    expected: "Details explain role and failure-if-omitted"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Link new facts to concrete personal/experienced example (e.g. handshake to two-person phone call 'Can you hear me?' -> 'Yes I hear you, can you hear me?' -> 'Yes I hear you too — let's talk')"
+    condition: "During application of this principle"
+    expected: "Memorable concrete analogy attached to new fact"
+}
+steps {
+    instruction: "Verify analogy limits — write one way new concept is NOT like anchor so analogy doesn't mislead later"
+    condition: "During application of this principle"
+    expected: "Analogy boundary stated explicitly"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Linking TCP handshake to existing prior knowledge"
+    body: "Prior knowledge learner already owns: two-way phone call etiquette + concept of unreliable mail delivery (packets can get lost or duplicated).\n\nNew concept: TCP connection establishment (3-way handshake).\n\nExplicit link map (similarity + mechanism detail + failure-if-omitted):\n  1. SYN (client -> server): like caller saying 'Can you hear me? Calling from port 54321, my starting sequence number is ISN_c'.\n     Why detail: includes client's initial sequence number ISN_c because IP delivery is unordered/lossy and receiver must know where byte stream starts.\n  2. SYN-ACK (server -> client): like callee replying 'I hear you (ACK your ISN_c with ack=ISN_c+1), and MY starting sequence number is ISN_s — can you hear me back?'\n     Combines server ACK of client + server's own SYN in ONE packet (saves round trip vs 4 messages).\n     Failure if omitted -> client cannot know server is alive or server sequence start.\n  3. ACK (client -> server): like caller replying 'Got yours — my ack confirms ISN_s+1, ready to talk'.\n     Failure if omitted (why NOT 2-way handshake?) -> server could hold half-open state forever for old duplicated SYN packets from crashed/lost network; 3rd packet confirms client's liveness and receipt of server SYN.\n\nAnalogy limit -> TCP handshake also synchronizes byte sequence numbers and allocates kernel buffers, which a phone call doesn't do."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: When time is short, a bare fact may be memorised without elaboration. Say so"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to elaboration rules before proceeding."
 }
 pitfalls: "Detail is the connective tissue: an idea described richly hooks onto what the learner already knows at several points."
-pitfalls: "Pretending a bare list is understood is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: When time is short, a bare fact may be memorised w...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that elaborated ideas are linked to prior knowledge through the details added to them."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Linking TCP handshake to existing prior knowledge)"
+    pass_condition: "Produced output satisfies the rule: Elaborated ideas are linked to prior knowledge through the details added to them"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: pretending a bare list is understood does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Explicit anchor-to-new analogy written with similarity and difference (and subsequent step outcome 'Details explain role and failure-if-omitted') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "ls-six-strategies-posters"
-sources: "wikipedia-elaborative-encoding"
+sources: "ref-wikipedia-elaborative-encoding-2"

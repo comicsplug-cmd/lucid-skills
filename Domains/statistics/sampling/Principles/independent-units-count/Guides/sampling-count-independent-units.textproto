@@ -1,62 +1,50 @@
 id: "sampling-count-independent-units"
 principle_id: "independent-units-count"
-title: "Count independent units, not rows, as your sample size."
-when: "Stating the sample size of a study with repeated measurements. The same subject, batch or cluster is measured many times. A p-value came out significant from a small number of independent units."
-when_not: "The scope of 'Independent Units Count' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Count independent units, not rows, as your sample size"
+when: "Researcher measures blood pressure 10 times each on 10 patients (100 total measurements) and claims n=100 sample size for treatment-vs-control comparison of patient blood pressure."
+when_not: "When the bounded break condition holds: A repeated-measures design may count measurements as the sample when the analysis models within-unit correlation (mixed model, GEE). Then the unit count is the clusters. Counting them as independent is the defect."
+prerequisites: "Current sampling artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for statistics"
 steps {
-  instruction: "Name the independent unit. Patient, batch, cluster. And the level it was assigned at."
-  condition: "always"
-  expected: "Observable result after completing 'Name the independent unit. Patient, batch, cluster. And the level it was assigned at'"
+    instruction: "Name the experimental/inferential unit to which randomization or generalization applies (patient, school, household, clinic) and write it at top of methods section"
+    condition: "During application of this principle"
+    expected: "Independent unit explicitly named"
 }
 steps {
-  instruction: "Count that unit for sample size. Repeated measures of one unit are one sample."
-  condition: "always"
-  expected: "Observable result after completing 'Count that unit for sample size. Repeated measures of one unit are one sample'"
+    instruction: "Count sample size N as number of DISTINCT independent units in each group (10 patients -> n=10, NOT n=100)"
+    condition: "During application of this principle"
+    expected: "Effective N reported as unit count"
 }
 steps {
-  instruction: "If subsamples are used, model the within-unit correlation (mixed model, GEE) or average them first."
-  condition: "always"
-  expected: "Observable result after completing 'If subsamples are used, model the within-unit correlation (mixed model, GEE) or average them first'"
+    instruction: "Separate technical replicates (repeat assays/measurements on same unit reducing measurement noise) from biological/independent replication (distinct units generalizing to population)"
+    condition: "During application of this principle"
+    expected: "Replicate count per unit reported separately from N units"
 }
 steps {
-  instruction: "Judge estimates by the sampling distribution of the statistic, with its standard error attached."
-  condition: "always"
-  expected: "Observable result after completing 'Judge estimates by the sampling distribution of the statistic, with its standard error attached'"
-}
-steps {
-  instruction: "Declare the unit before analysis. Changing it after seeing significance is pseudoreplication."
-  condition: "always"
-  expected: "Observable result after completing 'Declare the unit before analysis. Changing it after seeing significance is pseudoreplication'"
+    instruction: "Model within-unit correlation using mixed-effects/hierarchical model (random intercept per unit) or cluster-robust standard errors (clustered on patient/clinic ID) when multiple observations per unit exist"
+    condition: "During application of this principle"
+    expected: "Standard errors clustered on independent unit"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Independent Units Count code artifact 1"
-  language: "python"
-  body: "import random\nimport statistics as st\n\nrandom.seed(11)\nrows = []\nfor well in range(12):                      # 6 treated + 6 control wells\n    arm = \"treated\" if well < 6 else \"control\"\n    well_effect = random.gauss(10.0 if arm == \"treated\" else 10.8, 0.6)\n    for rep in range(4):                    # 4 technical replicates of the same well\n        rows.append({\"well\": well, \"arm\": arm, \"rep\": rep,\n                     \"value\": well_effect + random.gauss(0, 0.2)})\n\ndef sem(values):\n    return st.stdev(values) / len(values) ** 0.5\n\nunit = {}\nfor r in rows:\n    unit.setdefault((r[\"well\"], r[\"arm\"]), []).append(r[\"value\"])\nunit_means = [{\"arm\": arm, \"value\": st.mean(vals)} for (_, arm), vals in unit.items()]\n\nprint(\"rows:\", len(rows), \"| independent units:\", len(unit))\nprint(\"naive SE:\", round(sem([r[\"value\"] for r in rows if r[\"arm\"] == \"treated\"]), 3),\n      \"| unit-level SE:\", round(sem([u[\"value\"] for u in unit_means if u[\"arm\"] == \"treated\"]), 3))  # about 2x larger"
+    kind: ARTIFACT_KIND_CODE
+    label: "Naive pooled SE vs cluster-mean SE showing pseudoreplication inflation (Python)"
+    language: "python"
+    body: "from math import sqrt\nfrom statistics import mean, stdev\n\n# 10 patients (5 control, 5 treated), 10 readings each with strong patient-level baseline differences\nctrl = [[60 + i, 62 + i, 58 + i, 61 + i, 59 + i] for i in (0, 8, 16, 24, 32)]  # flat-ish patients at different levels\ntrt  = [[64 + i, 66 + i, 62 + i, 65 + i, 63 + i] for i in (0, 8, 16, 24, 32)]\nflat_c = [x for row in ctrl for x in row]; flat_t = [x for row in trt for x in row]\nnaive_se = sqrt(stdev(flat_c)**2/25 + stdev(flat_t)**2/25)\n# Correct unit-level analysis: average per patient first (n=5 per group)\nc_means = [mean(r) for r in ctrl]; t_means = [mean(r) for r in trt]\nunit_se = sqrt(stdev(c_means)**2/5 + stdev(t_means)**2/5)\nprint(f'Patient-level means diff = {mean(t_means)-mean(c_means):.2f}')\nprint(f'Naive n=25/arm SE = {naive_se:.2f} vs correct patient-level n=5/arm SE = {unit_se:.2f} ({unit_se/naive_se:.1f}x wider SE!)')"
 }
-pitfalls: "Treating technical replicates as independent subjects → the p-value is computed on a sample that does not exist."
-pitfalls: "Reporting n = 48 wells when only 12 were independently treated → the real sample is 12."
-pitfalls: "Switching the unit after seeing significance → that is pseudoreplication."
-pitfalls: "Averaging subsamples without saying so → the model should state the unit it counts."
-verify {
-  method: "observation"
-  pass_condition: "The independent unit is named and its count matches the stated sample size."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: A repeated-measures design may count measurements as the sample when the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to sampling rules before proceeding."
 }
+pitfalls: "Data from 1,000 independent patients supports conclusions repeated testing of 100 units cannot, but many times each is measured."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A repeated-measures design may count measurements ...)."
 verify {
-  method: "observation"
-  pass_condition: "Replicates are averaged or modelled with their correlation. Rows ≠ n in the report."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Naive pooled SE vs cluster-mean SE showing pseudoreplication)"
+    pass_condition: "Produced output satisfies the rule: Independent units, not repeated measurements of the same units, are what sample size counts"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The standard error comes from the sampling distribution of the independent-unit statistic."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Independent unit explicitly named (and subsequent step outcome 'Effective N reported as unit count') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-verify {
-  method: "observation"
-  pass_condition: "The unit was declared before the analysis ran (plan, protocol or commit)."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "ose-sampling-distributions"
 sources: "sdw-pseudoreplication"

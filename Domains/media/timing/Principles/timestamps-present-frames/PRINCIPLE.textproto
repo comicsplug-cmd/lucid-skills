@@ -3,24 +3,28 @@ name: "Timestamps Present Frames"
 law: "Frames are presented when their timestamps say, held for their durations."
 why: "A frame decoded early waits for its timestamp. A frame decoded late is dropped or repeated by the clock, not by the decoder's convenience."
 how: "Present by timestamp against a media clock. Let late frames drop rather than drift."
-scope: "Situations in Timing that involve timestamps present frames."
+scope: "Applies to timing work in Media when rendering video frames as soon as decoder.output fires, assuming decode speed equals playback rate — decoder bursts 8 reference. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A low-latency live view may drop late frames aggressively to stay at the live edge. Holding every late frame to preserve completeness is the defect there."
-  justification: "In the stated situation the trade-off for 'Timestamps Present Frames' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A low-latency live view may drop late frames aggressively to stay at the live edge. Holding every late frame to preserve completeness is the defect there."
+    justification: "This exception is permitted only for the stated timing situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A frame decoded early waits for its timestamp. A frame decoded late is dropped or repeated by the clock, not by. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "mdn-videoframe"
-  relevance: "Source supports principle 'Timestamps Present Frames' (timestamps-present-frames) of Timing: Frames are presented when their timestamps say, held for their durations."
+    source_id: "mdn-videoframe"
+    relevance: "Reference 'MDN: VideoFrame' (passage on timestamp) informs 'Timestamps Present Frames' in timing by supplying the underlying principle for this procedure: Present by timestamp against a media clock. Let late frames drop rather than drift."
 }
 evidence {
-  source_id: "mdn-webcodecs"
-  relevance: "Source supports principle 'Timestamps Present Frames' (timestamps-present-frames) of Timing: Frames are presented when their timestamps say, held for their durations."
+    source_id: "mdn-webcodecs"
+    relevance: "Reference 'MDN: WebCodecs API' (passage on timing) informs 'Timestamps Present Frames' in timing by supplying the underlying principle for this procedure: Present by timestamp against a media clock. Let late frames drop rather than drift."
 }
 evidence {
-  source_id: "wikipedia-nyquist-shannon"
-  relevance: "Source supports principle 'Timestamps Present Frames' (timestamps-present-frames) of Timing: Frames are presented when their timestamps say, held for their durations."
+    source_id: "wikipedia-nyquist-shannon"
+    relevance: "Reference 'Nyquist–Shannon Sampling Theorem' (passage on than) informs 'Timestamps Present Frames' in timing by supplying the underlying principle for this procedure: Present by timestamp against a media clock. Let late frames drop rather than drift."
+}
+evidence {
+    source_id: "ref-mdn-api-webcodecs-api-2"
+    relevance: "Reference 'MDN: API › WebCodecs_API' (passage on timestamp) informs 'Timestamps Present Frames' in timing by supplying the underlying principle for this procedure: Present by timestamp against a media clock. Let late frames drop rather than drift."
 }
 related_guides: "codecs-chunks-to-frames"
 related_guides: "codecs-transcode-by-default"

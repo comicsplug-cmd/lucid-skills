@@ -1,35 +1,52 @@
 id: "streams-sources-generate"
 principle_id: "sources-generate"
-title: "Treat live devices and files as interchangeable sources behind one interface."
-when: "When working on streams and the rule 'Sources Generate' applies. Source elements generate data for use by a pipeline, from disk, a sound card, or a live device."
-when_not: "The scope of 'Sources Generate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Treat live devices and files as interchangeable sources behind one interface"
+when: "Configuring pipeline clocking assuming source buffers come from disk at read speed while actual microphone input pushes samples strictly in real-time audio-card clock ticks, causing buffer overruns."
+when_not: "When the bounded break condition holds: A source may expose live-specific controls (device choice, timestamps) beyond the file interface. Duplicating the whole pipeline architecture per input type is the defect."
+prerequisites: "Current streams artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for media"
 steps {
-  instruction: "Treat live devices and files as interchangeable sources behind one interface."
-  condition: "always"
-  expected: "Observable result after completing 'Treat live devices and files as interchangeable sources behind one interface'"
+    instruction: "Check source element clock/latency behaviour (`gst_element_query_latency`, is-live flag on source/sink) and whether downstream sink requires providing clock (`GstClock`)"
+    condition: "During application of this principle"
+    expected: "Live source clock provider identified"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a source may expose live-specific controls (device choice, timestamps) beyond the file interface."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a source may expose live-specific controls (device choice, timestamps) beyond the file interface'"
+    instruction: "Keep audio capture (sound card hardware clock) and video capture (camera clock) timestamp origins separate until synchronized on pipeline clock"
+    condition: "During application of this principle"
+    expected: "Base time and clock offsets recorded per device"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Size upstream buffers/queues for real-time producer rate vs variable consumer rate (do not treat live mic source like file seek read-ahead that can prefill 500 buffers)"
+    condition: "During application of this principle"
+    expected: "Live ring buffer sized for real-time latency target (e.g. 20–100 ms)"
+}
+steps {
+    instruction: "Inject test tone + sync flash into live sources to measure capture timestamp offset and align initial timestamps to pipeline running time"
+    condition: "During application of this principle"
+    expected: "Captured PTS aligns to running_time within tolerance"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Clock and running-time alignment for live capture sources"
+    body: "GStreamer running_time relation:\n  running_time = (buffer_timestamp - base_time) * clock_rate_factor (after segment start application)\n\nLive capture pitfalls:\n  1. ALSA/pulseaudio source provides pipeline clock (audio hardware timer) -> downstream sinks sync to it; using system clock instead causes clock drift against capture clock.\n  2. Network camera (rtspsrc) timestamps start at RTP epoch (e.g. seconds since 1900 or random RTP offset) -> rtspsrc do-timestamp=false default uses RTCP/RTP mapping; set explicit do-timestamp only when upstream lacks valid timestamps.\n  3. Filesrc with `do-timestamp=true` on a live pipe stamps by arrival wall-clock -> jittery PTS. Only enable for raw un-timestamped push streams.\n\nRule -> record base_time and clock; compare streams in pipeline running_time domain, not raw device counter units."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A source may expose live-specific controls (device choice, timestamps) beyond"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to streams rules before proceeding."
 }
 pitfalls: "Reading from disk or from a sound card are the same architectural role."
 pitfalls: "Confusing the source's nature with the pipeline's is a category error."
-pitfalls: "Duplicating the whole pipeline architecture per input type is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A source may expose live-specific controls (device...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that source elements generate data for use by a pipeline, from disk, a sound card, or a live device."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Clock and running-time alignment for live capture sources)"
+    pass_condition: "Produced output satisfies the rule: Source elements generate data for use by a pipeline, from disk, a sound card, or a live device"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: duplicating the whole pipeline architecture per input type does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Live source clock provider identified (and subsequent step outcome 'Base time and clock offsets recorded per device') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "ffmpeg-documentation"
 sources: "gstreamer-elements"
+sources: "gstreamer-bins"

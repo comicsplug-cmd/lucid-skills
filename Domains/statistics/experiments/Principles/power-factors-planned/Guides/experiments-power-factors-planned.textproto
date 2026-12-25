@@ -1,41 +1,51 @@
 id: "experiments-power-factors-planned"
 principle_id: "power-factors-planned"
-title: "Compute power from the factors before collecting."
-when: "When working on experiments and the rule 'Power Factors Planned' applies. Power is planned from its factors. Effect size, sample size, variation. Before data collection."
-when_not: "The scope of 'Power Factors Planned' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Compute power from the factors before collecting"
+when: "Choosing sample size by budget round number ('let's survey 100 people') with no power calculation for expected effect size and noise variance, guaranteeing ambiguous study result."
+when_not: "When the bounded break condition holds: A pilot or feasibility study may run underpowered by design when its declared purpose is to estimate variance for the real trial, not to test. Reporting its null result as evidence of no effect is the defect."
+prerequisites: "Current experiments artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for statistics"
 steps {
-  instruction: "Compute power from the factors before collecting."
-  condition: "always"
-  expected: "Observable result after completing 'Compute power from the factors before collecting'"
+    instruction: "Specify four power inputs before collecting data: alpha (Type I error rate, typically 0.05 two-sided), target power 1-beta (typically 0.80 or 0.90), smallest worthwhile effect size delta (in raw units and standardized Cohen's d = delta/sigma)"
+    condition: "During application of this principle"
+    expected: "Four inputs documented in analysis plan"
 }
 steps {
-  instruction: "A study that cannot detect its target effect should not run."
-  condition: "always"
-  expected: "Observable result after completing 'A study that cannot detect its target effect should not run'"
+    instruction: "Compute required per-group sample size analytically or via simulation (two-sample mean approx n_per_group = 2 * (z_{1-alpha/2} + z_{power})^2 * sigma^2 / delta^2)"
+    condition: "During application of this principle"
+    expected: "Required n per arm and total N computed with exact numbers"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a pilot or feasibility study may run underpowered by design when its declared purpose is to estimate variance for the real trial, not to test."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a pilot or feasibility study may run underpowered by design when its declared purpose is to estimate variance for the real trial, not to test'"
+    instruction: "Account for expected non-response, attrition, or clustering/design effect (inflation factor = 1 / (1 - dropout_rate) or 1 + (m-1)*ICC)"
+    condition: "During application of this principle"
+    expected: "Inflated recruitment target set to preserve effective n"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Run study only if budget/timeline funds computed sample size — otherwise narrow question or run explicitly labelled pilot (estimating variance, not hypothesis testing)"
+    condition: "During application of this principle"
+    expected: "Feasibility go/no-go decision recorded against computed N"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Two-sample t-test sample size planner with dropout inflation (Python)"
+    language: "python"
+    body: "from statistics import NormalDist\nfrom math import ceil\n\ndef n_per_group(delta, sigma, alpha=0.05, power=0.80, dropout=0.0):\n    nd = NormalDist()\n    za = nd.inv_cdf(1 - alpha/2)\n    zb = nd.inv_cdf(power)\n    n = 2 * ((za + zb) * sigma / delta) ** 2\n    n_eff = ceil(n)\n    n_recruit = ceil(n_eff / (1 - dropout))\n    return n_eff, n_recruit\n\nfor delta in (10, 5, 2.5):\n    neff, nrec = n_per_group(delta, sigma=10, alpha=0.05, power=0.80, dropout=0.15)\n    print(f'delta={delta}, SD=10, power=80%, 15% dropout -> {neff}/arm effective, {nrec}/arm to recruit ({2*nrec} total)')\n# Notice halving effect size quadruples required sample size!"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A pilot or feasibility study may run underpowered by design when its declared"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to experiments rules before proceeding."
 }
 pitfalls: "Factors affecting power are knowable in advance."
 pitfalls: "A study whose power was never computed gambles its conclusion on its budget."
-pitfalls: "Reporting its null result as evidence of no effect is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A pilot or feasibility study may run underpowered ...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that power is planned from its factors. Effect size, sample size, variation. Before data collection."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Two-sample t-test sample size planner with dropout inflation)"
+    pass_condition: "Produced output satisfies the rule: Power is planned from its factors. Effect size, sample size, variation. Before data collection"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: reporting its null result as evidence of no effect does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Four inputs documented in analysis plan (and subsequent step outcome 'Required n per arm and total N computed with exact numbers') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "ose-power"
-sources: "sdw-power"
-sources: "sdw-stopping-rules"
+sources: "ref-wikipedia-statistical-power"

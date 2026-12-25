@@ -1,34 +1,50 @@
 id: "pipelines-bins-make-elements"
 principle_id: "bins-make-elements"
-title: "Group elements that change state together into a bin and treat the bin as one."
-when: "When working on pipelines and the rule 'Bins Make Elements' applies. A bin is a container element that groups other elements into one unit."
-when_not: "The scope of 'Bins Make Elements' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Group elements that change state together into a bin and treat the bin as one"
+when: "Repeating a 12-element decodebranch graph (parsebin, queue, decoder, videoconvert, videoscale, capsfilter...) across three tee branches without grouping, producing duplicated messy state code."
+when_not: "When the bounded break condition holds: A flat pipeline of two or three elements is clearer without a bin. Adding bins where no state is shared is the defect."
+prerequisites: "Current pipelines artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for media"
 steps {
-  instruction: "Group elements that change state together into a bin and treat the bin as one element."
-  condition: "always"
-  expected: "Observable result after completing 'Group elements that change state together into a bin and treat the bin as one element'"
+    instruction: "Group decodebranch elements with one clear boundary role (e.g. decodebin branch producing raw video pads, or encoder+payloader network branch) into a named Bin"
+    condition: "During application of this principle"
+    expected: "Sub-pipeline boundary expressed as one Bin with clear input/output role"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a flat pipeline of two or three elements is clearer without a bin."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a flat pipeline of two or three elements is clearer without a bin'"
+    instruction: "Expose only necessary pads via Gst.GhostPad on the bin so callers link to the bin as if it were a single element"
+    condition: "During application of this principle"
+    expected: "Callers link directly to bin's ghost pad without reaching inside"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Reuse bin instances or factory helper function across branches to guarantee identical child configuration"
+    condition: "During application of this principle"
+    expected: "Branch construction reduced to creating/linking one bin"
+}
+steps {
+    instruction: "Keep internal elements private to bin; never mutate child properties from outside bin handle"
+    condition: "During application of this principle"
+    expected: "Code review shows zero external references to child element pointers"
+}
+artifacts {
+    kind: ARTIFACT_KIND_DIAGRAM
+    label: "Composite bin with ghost pads inside pipeline topology"
+    body: "Pipeline\n  +--> [filesrc location=demo.mp4] --> [decodebin] --> [raw-video-dec bin] --> [tee name=t]\n                                                         (internal private)         +---> [branch A bin] --> [autovideosink]\n                                                          children:                     +---> [branch B bin] --> [x264enc -> rtph264pay -> udpsink]\n                                                          queue -> videoconvert -> capsfilter\n\nASCII link view:\n  tee.! --> binA.sink_ghost_pad --(internal)--> branchA_output_ghost_pad --> sink\n\nBefore -> caller manually links decoder src pad to videoconvert and syncs 5 separate element states.\nAfter  -> caller sees `binA` (a single Gst.Element): `gst_element_link(tee, binA)` and bin handles internal topology & state propagation."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A flat pipeline of two or three elements is clearer without a bin. Adding bins"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to pipelines rules before proceeding."
 }
 pitfalls: "Grouping elements into a bin turns many state changes and bus messages into one manageable unit that can be reused and moved between pipelines."
-pitfalls: "Adding bins where no state is shared is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A flat pipeline of two or three elements is cleare...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a bin is a container element that groups other elements into one unit."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Composite bin with ghost pads inside pipeline topology)"
+    pass_condition: "Produced output satisfies the rule: A bin is a container element that groups other elements into one unit"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: adding bins where no state is shared does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Sub-pipeline boundary expressed as one Bin with clear input/output role (and subsequent step outcome 'Callers link directly to bin's ghost pad without reaching inside') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "gstreamer-bins"
 sources: "gstreamer-elements"

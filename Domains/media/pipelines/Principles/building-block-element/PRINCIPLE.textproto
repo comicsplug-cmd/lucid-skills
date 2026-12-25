@@ -3,20 +3,20 @@ name: "Building Block Element"
 law: "An element is the basic building block for a media pipeline."
 why: "All higher structures in GStreamer are elements composed. The element is the unit every other concept is built from."
 how: "Design pipelines from elements with one job each. Compose before inventing new abstractions."
-scope: "Situations in Pipelines that involve building block element."
+scope: "Applies to pipelines work in Media when writing a 2,000-line monolithic custom c/python class that captures webcam, resizes, applies watermark, encodes h.264, and writes. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A custom all-in-one element is justified when no composition of elements meets the latency or format constraint. Hiding a whole pipeline inside one opaque element is the defect."
-  justification: "In the stated situation the trade-off for 'Building Block Element' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A custom all-in-one element is justified when no composition of elements meets the latency or format constraint. Hiding a whole pipeline inside one opaque element is the defect."
+    justification: "This exception is permitted only for the stated pipelines situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: All higher structures in GStreamer are elements composed. The element is the unit every other concept is built from. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "gstreamer-bins"
-  relevance: "Source supports principle 'Building Block Element' (building-block-element) of Pipelines: An element is the basic building block for a media pipeline."
+    source_id: "gstreamer-bins"
+    relevance: "Reference 'GStreamer: Bins' (passage on element, elements) informs 'Building Block Element' in pipelines by supplying the underlying principle for this procedure: Design pipelines from elements with one job each. Compose before inventing new abstractions."
 }
 evidence {
-  source_id: "gstreamer-elements"
-  relevance: "Source supports principle 'Building Block Element' (building-block-element) of Pipelines: An element is the basic building block for a media pipeline."
+    source_id: "gstreamer-elements"
+    relevance: "Reference 'GStreamer: Elements' (passage on block, building, element) informs 'Building Block Element' in pipelines by supplying the underlying principle for this procedure: Design pipelines from elements with one job each. Compose before inventing new abstractions."
 }
 related_guides: "pipelines-bins-make-elements"
 related_guides: "pipelines-group-elements-into-bins"

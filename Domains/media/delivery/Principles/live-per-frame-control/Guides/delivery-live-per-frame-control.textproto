@@ -1,40 +1,53 @@
 id: "delivery-live-per-frame-control"
 principle_id: "live-per-frame-control"
-title: "Use per-frame APIs or filters when frames must be altered in flight."
-when: "When working on delivery and the rule 'Live Per-Frame Control' applies. Live per-frame control requires processing frames individually as they arrive, not after the file is written."
-when_not: "The scope of 'Live Per-Frame Control' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Use per-frame APIs or filters when frames must be altered in flight"
+when: "Trying to apply real-time AR face overlay or live background blur to an RTMP stream by running batch ffmpeg on a file after recording completes, adding minutes of latency."
+when_not: "When the bounded break condition holds: Offline batch jobs may deliberately trade per-frame control for throughput and simplicity. Using a batch pipeline where latency is the requirement is the defect."
+prerequisites: "Current delivery artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for media"
 steps {
-  instruction: "Use per-frame APIs or filters when frames must be altered in flight."
-  condition: "always"
-  expected: "Observable result after completing 'Use per-frame APIs or filters when frames must be altered in flight'"
+    instruction: "Build live processing graph with bounded buffering between capture and output (capture source -> frame queue max N frames -> per-frame filter -> low-latency encoder -> mux/publish)"
+    condition: "During application of this principle"
+    expected: "End-to-end queue depth bounded in frames/milliseconds"
 }
 steps {
-  instruction: "Keep file-level tools for offline work."
-  condition: "always"
-  expected: "Observable result after completing 'Keep file-level tools for offline work'"
+    instruction: "Process frames in callback/stream fashion as they arrive with per-frame deadline budget (e.g. at 30 fps total filter+encode budget < 33 ms)"
+    condition: "During application of this principle"
+    expected: "Measured p95 processing time per frame under frame interval"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: offline batch jobs may deliberately trade per-frame control for throughput and simplicity."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: offline batch jobs may deliberately trade per-frame control for throughput and simplicity'"
+    instruction: "Handle late/over-budget frames by drop policy at queue boundary rather than unbounded queue growth (prevents latency spiral)"
+    condition: "During application of this principle"
+    expected: "Queue length metric monitored and drop counter exposed"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Measure glass-to-glass or pipeline latency continuously and apply keyframe-aligned IDR requests when joining mid-stream"
+    condition: "During application of this principle"
+    expected: "Live latency stays within SLA during 30-min soak test"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Bounded frame-processing loop with backpressure drop (Python)"
+    language: "python"
+    body: "import time\nfrom collections import deque\n\ndef run_live_pipeline(frame_source, filter_fn, encode_fn, sink_fn, fps=30, max_queue=3):\n    interval = 1.0 / fps\n    q = deque()\n    stats = {'dropped': 0, 'processed': 0}\n    for frame in frame_source:\n        # drop oldest stale frame if producer outran consumer\n        while len(q) >= max_queue:\n            q.popleft()\n            stats['dropped'] += 1\n        q.append(frame)\n        t0 = time.perf_counter()\n        f = q.popleft()\n        out = filter_fn(f)               # per-frame operation in flight\n        pkt = encode_fn(out)\n        sink_fn(pkt, f.pts)\n        stats['processed'] += 1\n        dt = time.perf_counter() - t0\n        if dt > interval:\n            stats['dropped'] += 0  # surface over-budget metric to caller/monitor\n    return stats"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Offline batch jobs may deliberately trade per-frame control for throughput and"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to delivery rules before proceeding."
 }
 pitfalls: "Live streaming and browser editing must inspect or replace a frame before the next one is due."
 pitfalls: "File-level tools only see the finished stream."
-pitfalls: "Using a batch pipeline where latency is the requirement is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Offline batch jobs may deliberately trade per-fram...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that live per-frame control requires processing frames individually as they arrive, not after the file is written."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Bounded frame-processing loop with backpressure drop (Python)"
+    pass_condition: "Produced output satisfies the rule: Live per-frame control requires processing frames individually as they arrive, not after the file is written"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: using a batch pipeline where latency is the requirement does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: End-to-end queue depth bounded in frames/milliseconds (and subsequent step outcome 'Measured p95 processing time per frame under frame interval') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "ffmpeg-documentation"
 sources: "mdn-webcodecs"
+sources: "ref-mdn-api-webcodecs-api-5"

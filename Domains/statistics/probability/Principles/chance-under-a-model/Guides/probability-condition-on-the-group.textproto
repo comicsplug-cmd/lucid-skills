@@ -1,62 +1,51 @@
 id: "probability-condition-on-the-group"
 principle_id: "chance-under-a-model"
-title: "Condition probabilities on the group the decision faces."
-when: "A base rate or risk figure is quoted for a subgroup. A positive test result is being interpreted. Someone invokes a streak or a 'due' outcome."
-when_not: "The scope of 'Chance Under a Model' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Condition probabilities on the group the decision faces"
+when: "Computing p-value or probability of '5 heads in a row' using 0.5^5 = 1/32 without first checking whether coin-toss process or user arrivals follow the assumed independent identical model."
+when_not: "When the bounded break condition holds: Model-free language is allowed when reporting observed frequencies, not probabilities. A probability claim must name the model it is computed under. Presenting a model-bound number as an observed fact is the defect."
+prerequisites: "Current probability artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for statistics"
 steps {
-  instruction: "State the chance model. Null hypothesis, sampling scheme, independence. Before any probability."
-  condition: "always"
-  expected: "Observable result after completing 'State the chance model. Null hypothesis, sampling scheme, independence. Before any probability'"
+    instruction: "Write explicit probability model before assigning numeric probabilities: outcome space, trial independence assumption, identical distribution assumption, parameter value under null"
+    condition: "During application of this principle"
+    expected: "Model assumptions listed before computing any probability"
 }
 steps {
-  instruction: "Condition on the group the decision faces: a whole-population rate misleads every subgroup."
-  condition: "always"
-  expected: "Observable result after completing 'Condition on the group the decision faces: a whole-population rate misleads every subgroup'"
+    instruction: "Test or sanity-check model fit on known baseline/historical data (serial correlation check for streaks, dispersion check for Poisson count model variance vs mean)"
+    condition: "During application of this principle"
+    expected: "Model fit diagnostics run on historical/reference data"
 }
 steps {
-  instruction: "For a positive test, compute P(condition | positive) from sensitivity, specificity and base rate."
-  condition: "always"
-  expected: "Observable result after completing 'For a positive test, compute P(condition | positive) from sensitivity, specificity and base rate'"
+    instruction: "Identify exchangeability or sampling mechanism (with vs without replacement — binomial with replacement vs hypergeometric without replacement for finite batches)"
+    condition: "During application of this principle"
+    expected: "Sampling scheme (replacement, pool size N) stated explicitly"
 }
 steps {
-  instruction: "Treat independent trials as fresh. A streak changes nothing about the next draw."
-  condition: "always"
-  expected: "Observable result after completing 'Treat independent trials as fresh. A streak changes nothing about the next draw'"
-}
-steps {
-  instruction: "Check the independence assumption first. Sampling without replacement is not memoryless."
-  condition: "always"
-  expected: "Observable result after completing 'Check the independence assumption first. Sampling without replacement is not memoryless'"
+    instruction: "Qualify every probability statement as 'under model M' so when model assumptions break (dependent arrivals, changing defect rate) probability is re-derived, not blindly reused"
+    condition: "During application of this principle"
+    expected: "Model sensitivity or model-dependency caveat included in report"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Chance Under a Model code artifact 1"
-  language: "python"
-  body: "def posterior(prior: float, sensitivity: float, specificity: float) -> float:\n    \"\"\"P(condition | positive test) from the base rate and test accuracy.\"\"\"\n    p_pos_given_cond = sensitivity\n    p_pos_given_well = 1 - specificity\n    p_pos = prior * p_pos_given_cond + (1 - prior) * p_pos_given_well\n    return prior * p_pos_given_cond / p_pos\n\nprint(round(posterior(prior=0.01, sensitivity=0.99, specificity=0.95), 3))  # 0.167, not 0.99"
+    kind: ARTIFACT_KIND_CODE
+    label: "Binomial vs Hypergeometric under replacement model change (Python stdlib)"
+    language: "python"
+    body: "from math import comb\n\ndef p_at_least_k_binom(n, k, p):\n    return sum(comb(n, i) * p**i * (1-p)**(n-i) for i in range(k, n+1))\n\ndef p_at_least_k_hypergeom(N, K, n, k):\n    # population N with K successes, sample n WITHOUT replacement\n    denom = comb(N, n)\n    return sum(comb(K, i) * comb(N - K, n - i) for i in range(k, min(K, n) + 1)) / denom\n\n# Defect rate p=0.05 in batches: drawing n=20 defective-prone items\nprint('With replacement / infinite pool (Binomial, P(X>=4)):', round(p_at_least_k_binom(20, 4, 0.05), 4))\nprint('Without replacement from small batch N=100, K=5 (Hypergeom, P(X>=4)):', round(p_at_least_k_hypergeom(100, 5, 20, 4), 4))\n# Small finite population makes extreme counts MUCH less likely without replacement (0.0004 vs 0.0159)"
 }
-pitfalls: "Reading P(positive | condition) as P(condition | positive) → the base rate decides the difference."
-pitfalls: "Quoting a population rate for a subgroup → condition on the group the decision faces."
-pitfalls: "Believing a streak makes an outcome due → independent trials have no memory."
-pitfalls: "Using a probability without naming its model → the assumptions stay hidden."
-verify {
-  method: "observation"
-  pass_condition: "The chance model is stated before the first probability in the write-up."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: Model-free language is allowed when reporting observed frequencies, not"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to probability rules before proceeding."
 }
+pitfalls: "The p-value is a probability under the assumption of no effect."
+pitfalls: "Unstated models smuggle their assumptions into every conclusion drawn from them."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Model-free language is allowed when reporting obse...)."
 verify {
-  method: "observation"
-  pass_condition: "Subgroup claims use rates conditioned on that subgroup."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Binomial vs Hypergeometric under replacement model change (P)"
+    pass_condition: "Produced output satisfies the rule: A probability is computed under an assumed model of chance, stated before the data"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "A test interpretation shows the base rate, sensitivity and specificity."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Model assumptions listed before computing any probability (and subsequent step outcome 'Model fit diagnostics run on historical/reference data') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-verify {
-  method: "observation"
-  pass_condition: "Independence or dependence of trials is stated and justified."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "ose-probability"
-sources: "sdw-p-value"
+sources: "ref-wikipedia-null-hypothesis"

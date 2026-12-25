@@ -1,62 +1,49 @@
 id: "concrete-examples-open-with-a-worked-case"
 principle_id: "collect-many-examples"
-title: "Open a new concept with a concrete worked example."
-when: "Introducing a new concept or formula to a learner. An explanation feels abstract or the learner cannot start a problem. Designing a worked example or study sheet."
-when_not: "The scope of 'Collect Many Examples' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Open a new concept with a concrete worked example"
+when: "Reading one example of recursive function (factorial n!) and feeling recursion is understood — freezes when writing binary search recursion or tree traversal without base case."
+when_not: "When the bounded break condition holds: One carefully chosen example can carry a simple idea. Collect more when the idea has variants learners must recognise. Stopping at a single example for a varied concept is the defect."
+prerequisites: "Current concrete examples artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for learning"
 steps {
-  instruction: "Pick a case where the concept's defining features stand out and name those features."
-  condition: "always"
-  expected: "Observable result after completing 'Pick a case where the concept's defining features stand out and name those features'"
+    instruction: "Collect 5–10 examples per core concept from multiple sources (textbook worked cases, past exams, codebases, domain case studies, instructor notes) spanning basic, typical, and tricky boundary cases"
+    condition: "During application of this principle"
+    expected: "Example bank has >=5 varied instances per concept"
 }
 steps {
-  instruction: "Show the full worked solution, every step, before stating the general rule."
-  condition: "always"
-  expected: "Observable result after completing 'Show the full worked solution, every step, before stating the general rule'"
+    instruction: "Sort collected examples by difficulty or conceptual subtype (e.g. linear recursion vs tree branching recursion vs accumulator tail recursion)"
+    condition: "During application of this principle"
+    expected: "Examples grouped by subtype variation"
 }
 steps {
-  instruction: "Give a faded case next. The same structure with one step left blank."
-  condition: "always"
-  expected: "Observable result after completing 'Give a faded case next. The same structure with one step left blank'"
+    instruction: "For each example write 2–3 lines explaining WHY solution fits concept and which surface details are incidental to this instance"
+    condition: "During application of this principle"
+    expected: "Each example paired with structural rationale"
 }
 steps {
-  instruction: "Finish with an independent problem with no hints. Collect a second example for each variant."
-  condition: "always"
-  expected: "Observable result after completing 'Finish with an independent problem with no hints. Collect a second example for each variant'"
-}
-steps {
-  instruction: "State the general rule only after the worked case has been studied."
-  condition: "always"
-  expected: "Observable result after completing 'State the general rule only after the worked case has been studied'"
+    instruction: "Work each example in two directions: forward (given problem -> produce solution) and backward/modified (change one parameter or constraint -> predict how solution changes)"
+    condition: "During application of this principle"
+    expected: "Transfer variants attempted after studying example bank"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Collect Many Examples code artifact 1"
-  language: "python"
-  body: "def worked_example_sheet(concept: str, worked: str, faded: str, practice: str) -> str:\n    \"\"\"Three-step sequence: fully worked -> faded -> independent practice.\"\"\"\n    return \"\\n\\n\".join([\n        f\"## {concept}\",\n        f\"### 1. Worked example (study every step)\\n{worked}\",\n        f\"### 2. Faded example (finish the missing step)\\n{faded}\",\n        f\"### 3. Your turn (no hints)\\n{practice}\",\n    ])\n\nsheet = worked_example_sheet(\n    \"Area of a triangle\",\n    \"Base 6 cm, height 4 cm: A = 1/2 x 6 x 4 = 12 cm^2.\",\n    \"Base 10 cm, height 5 cm: A = 1/2 x 10 x ___ = ___ cm^2.\",\n    \"Base 7 cm, height 3 cm. Show every step.\",\n)\nprint(sheet)"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Example bank plan for recursion (avoiding factorial-only illusion)"
+    body: "Concept: recursion = function solving problem by reducing to smaller instance(s) of SAME problem + non-recursive base case that terminates.\n\nCurated 6-example bank (collected across sources before abstract rule):\n  1. Factorial n! = n*(n-1)!, base n=0 -> linear single self-call (integers).\n  2. Countdown print(n) calling print(n-1) with print BEFORE call vs AFTER call (pre-order vs post-order output) -> order-of-actions contrast.\n  3. Binary search on sorted list -> halves input range each call, TWO branches possible in general tree? Only 1 branch taken here + base l>r (divide and conquer narrowing).\n  4. Fibonacci fib(n)=fib(n-1)+fib(n-2) -> TREE recursion (2 calls -> exponential calls without memoization!) + TWO base cases (0 and 1).\n  5. File-system folder size traversal -> tree traversal over non-integer data (directories contain subdirectories; base case = regular file size).\n  6. Euclid gcd(a,b)=gcd(b, a mod b) -> base case = remainder b==0 (base case differs from 'n=0 decrement by 1' pattern!).\n\nEssential rule abstracted AFTER bank: every valid recursion needs (a) strictly smaller progress measure toward (b) at least one reachable base case (non-progress = infinite recursion RecursionError). Example 6 (gcd using mod, not decrement!) breaks illusion that 'smaller means n-1'."
 }
-pitfalls: "Starting with the abstract rule → the learner has nothing to attach it to."
-pitfalls: "One example only → learners memorise its surface details instead of the concept."
-pitfalls: "Skipping the faded step → the jump from watching to solving is too steep."
-pitfalls: "A messy real-world case on first exposure → incidentals hide the essential features."
-verify {
-  method: "observation"
-  pass_condition: "The first item shown is a fully worked case with every step visible."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: One carefully chosen example can carry a simple idea. Collect more when the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to concrete-examples rules before proceeding."
 }
+pitfalls: "Collect examples your teacher has used, and look in your class materials for as many examples as you can."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: One carefully chosen example can carry a simple id...)."
 verify {
-  method: "observation"
-  pass_condition: "The sheet names which features of the example matter."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Example bank plan for recursion (avoiding factorial-only ill)"
+    pass_condition: "Produced output satisfies the rule: Examples are collected from teaching and materials, as many as can be found per idea"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "A faded example sits between the worked case and independent practice."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Example bank has >=5 varied instances per concept (and subsequent step outcome 'Examples grouped by subtype variation') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-verify {
-  method: "observation"
-  pass_condition: "At least two examples exist for any concept with variants."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "ls-six-strategies-posters"
-sources: "wikipedia-worked-example"
+sources: "ref-wikipedia-worked-example-effect-3"

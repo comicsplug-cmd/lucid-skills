@@ -3,24 +3,28 @@ name: "Duration Is Display Time"
 law: "A frame's duration is how long it displays after aspect-ratio adjustment."
 why: "Duration is display time, distinct from decode time. Conflating them shows frames for the wrong lengths."
 how: "Carry duration with every frame from decode to display. Drop or repeat by timestamp arithmetic."
-scope: "Situations in Timing that involve duration is display time."
+scope: "Applies to timing work in Media when rendering sar-corrected anamorphic 720x576 pal widescreen video as 720 pixels wide square pixels without adjusting display. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A container may store only timestamps and derive duration from the next frame. The rule binds wherever duration is carried."
-  justification: "In the stated situation the trade-off for 'Duration Is Display Time' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A container may store only timestamps and derive duration from the next frame. The rule binds wherever duration is carried."
+    justification: "This exception is permitted only for the stated timing situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Duration is display time, distinct from decode time. Conflating them shows frames for the wrong lengths. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "mdn-videoframe"
-  relevance: "Source supports principle 'Duration Is Display Time' (duration-is-display-time) of Timing: A frame's duration is how long it displays after aspect-ratio adjustment."
+    source_id: "mdn-videoframe"
+    relevance: "Reference 'MDN: VideoFrame' (passage on timestamp) informs 'Duration Is Display Time' in timing by supplying the underlying principle for this procedure: Carry duration with every frame from decode to display. Drop or repeat by timestamp arithmetic."
 }
 evidence {
-  source_id: "mdn-webcodecs"
-  relevance: "Source supports principle 'Duration Is Display Time' (duration-is-display-time) of Timing: A frame's duration is how long it displays after aspect-ratio adjustment."
+    source_id: "mdn-webcodecs"
+    relevance: "Reference 'MDN: WebCodecs API' (passage on timing) informs 'Duration Is Display Time' in timing by supplying the underlying principle for this procedure: Carry duration with every frame from decode to display. Drop or repeat by timestamp arithmetic."
 }
 evidence {
-  source_id: "wikipedia-nyquist-shannon"
-  relevance: "Source supports principle 'Duration Is Display Time' (duration-is-display-time) of Timing: A frame's duration is how long it displays after aspect-ratio adjustment."
+    source_id: "wikipedia-nyquist-shannon"
+    relevance: "Reference 'Nyquist–Shannon Sampling Theorem' (passage on from) informs 'Duration Is Display Time' in timing by supplying the underlying principle for this procedure: Carry duration with every frame from decode to display. Drop or repeat by timestamp arithmetic."
+}
+evidence {
+    source_id: "ref-mdn-api-videoframe"
+    relevance: "Reference 'MDN: API › VideoFrame' (passage on timing) informs 'Duration Is Display Time' in timing by supplying the underlying principle for this procedure: Carry duration with every frame from decode to display. Drop or repeat by timestamp arithmetic."
 }
 related_guides: "codecs-chunks-to-frames"
 related_guides: "codecs-transcode-by-default"

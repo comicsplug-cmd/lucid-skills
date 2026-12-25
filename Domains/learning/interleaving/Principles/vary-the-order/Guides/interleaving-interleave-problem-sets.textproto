@@ -1,61 +1,50 @@
 id: "interleaving-interleave-problem-sets"
 principle_id: "vary-the-order"
-title: "Mix problem types in one session and vary their order."
-when: "Building a practice set or worksheet for related topics. A learner can do each type in a block but fails when they are mixed. Planning a revision session across several chapters."
-when_not: "The scope of 'Vary the Order' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Mix problem types in one session and vary their order"
+when: "Doing spaced review deck always sorted alphabetically by term or in exact lecture week order — learner learns sequence position ('after photosynthesis comes respiration') instead of independent retrieval of each topic."
+when_not: "When the bounded break condition holds: Keep a fixed order while the sequence itself is the thing being learned (a procedure's steps). Vary it once the steps are known."
+prerequisites: "Current interleaving artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for learning"
 steps {
-  instruction: "List the topics and how many problems each needs in the session."
-  condition: "always"
-  expected: "Observable result after completing 'List the topics and how many problems each needs in the session'"
+    instruction: "Shuffle review order randomly each session (Fisher-Yates shuffle or spaced-repetition software randomizer) so item position never cues answer"
+    condition: "During application of this principle"
+    expected: "Session queue order randomized per session"
 }
 steps {
-  instruction: "Shuffle them so no topic repeats twice in a row when a different one is available."
-  condition: "always"
-  expected: "Observable result after completing 'Shuffle them so no topic repeats twice in a row when a different one is available'"
+    instruction: "Rotate topic order in multi-topic study blocks across days (Day 1 A->B->C; Day 2 C->A->B; Day 3 B->C->A) so every topic appears in first, middle, and last fatigue positions"
+    condition: "During application of this principle"
+    expected: "Order rotation matrix prevents primacy/recency position bias"
 }
 steps {
-  instruction: "Rotate the topic order between sessions so a fixed sequence does not become the cue."
-  condition: "always"
-  expected: "Observable result after completing 'Rotate the topic order between sessions so a fixed sequence does not become the cue'"
+    instruction: "Mix forward and backward chain order on procedural sequences ('what follows X?' AND 'what directly precedes X in pathway?' — prompt from product to enzyme backwards as well)"
+    condition: "During application of this principle"
+    expected: "Bidirectional prompts test sequence from both directions"
 }
 steps {
-  instruction: "At each switch, say aloud what distinguishes this type from the previous one."
-  condition: "always"
-  expected: "Observable result after completing 'At each switch, say aloud what distinguishes this type from the previous one'"
-}
-steps {
-  instruction: "Use blocked practice only while a procedure is first being acquired."
-  condition: "always"
-  expected: "Observable result after completing 'Use blocked practice only while a procedure is first being acquired'"
+    instruction: "Remove location cues (page position, chapter colour, specific notebook margin) by testing from clean white cards or blank prompt list"
+    condition: "During application of this principle"
+    expected: "Unaided recall succeeds without context/position cue"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Vary the Order code artifact 1"
-  language: "python"
-  body: "import random\n\ndef interleave(topics: dict[str, int], seed: int = 1) -> list[str]:\n    \"\"\"Mix problem types; avoid the same topic twice in a row when possible.\"\"\"\n    rng = random.Random(seed)\n    pool = [t for t, n in topics.items() for _ in range(n)]\n    rng.shuffle(pool)\n    out: list[str] = []\n    while pool:\n        pick = next((t for t in pool if not out or t != out[-1]), pool[0])\n        pool.remove(pick)\n        out.append(pick)\n    return out\n\nprint(\" -> \".join(interleave({\"derivatives\": 4, \"integrals\": 4, \"limits\": 3}, seed=7)))"
+    kind: ARTIFACT_KIND_CODE
+    label: "Session order randomizer with anti-repeat and position rotation (Python)"
+    language: "python"
+    body: "import random\n\ndef next_session_order(topics, prev_order, seed=None):\n    rng = random.Random(seed)\n    # Avoid identical adjacency pairs from previous session so order itself is not memorized\n    prev_pairs = set(zip(prev_order, prev_order[1:]))\n    for _ in range(200):\n        cand = list(topics)\n        rng.shuffle(cand)\n        pairs = set(zip(cand, cand[1:]))\n        if not (pairs & prev_pairs):\n            return cand\n    return cand\n\ntopics = ['kinematics', 'dynamics', 'energy', 'momentum', 'waves']\nday1 = topics\nday2 = next_session_order(topics, day1, seed=10)\nday3 = next_session_order(topics, day2, seed=11)\nfor i, o in enumerate([day1, day2, day3], 1):\n    print(f'Day {i} order:', o)\n# Also test reverse direction cards: 'energy -> ?' vs 'what precedes energy in work-energy theorem derivation?'"
 }
-pitfalls: "Blocked sets only → the learner learns the block order, not which method fits."
-pitfalls: "Interleaving before any procedure is learned → confusion, not discrimination."
-pitfalls: "Same order every session → order becomes a cue that the exam will not give."
-pitfalls: "Switching without naming the difference → the link between types never forms."
-verify {
-  method: "observation"
-  pass_condition: "The session set contains at least two topics and no long runs of one topic."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: Keep a fixed order while the sequence itself is the thing being learned (a"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to interleaving rules before proceeding."
 }
+pitfalls: "Go back over the ideas again in different orders to strengthen your understanding."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Keep a fixed order while the sequence itself is th...)."
 verify {
-  method: "observation"
-  pass_condition: "The order differs between two consecutive sessions."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Session order randomizer with anti-repeat and position rotat)"
+    pass_condition: "Produced output satisfies the rule: Ideas are revisited in different orders across sessions to strengthen understanding"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The learner can name why this problem is type A and not type B."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Session queue order randomized per session (and subsequent step outcome 'Order rotation matrix prevents primacy/recency position bias') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-verify {
-  method: "observation"
-  pass_condition: "Blocked practice was used only for first acquisition."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "ls-six-strategies-posters"
+sources: "ref-learn-to-study-using-interleaving-the-3"

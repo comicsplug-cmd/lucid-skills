@@ -3,20 +3,20 @@ name: "Live Inputs Read Alike"
 law: "A media converter reads live grabbing and recording devices through the same input path as files."
 why: "Ffmpeg reads a wide variety of inputs including live devices. Live capture must not become a special pipeline architecture of its own."
 how: "Route live and file inputs through the same pipeline shape. Differ only at the source."
-scope: "Situations in Streams that involve live inputs read alike."
+scope: "Applies to streams work in Media when building a completely separate playback/transcode service for rtsp/ip-camera live inputs that breaks because hls segmenter,. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A live input may need its own clock or buffer settings. Differ in parameters, not in pipeline shape. A second architecture for live input is the defect."
-  justification: "In the stated situation the trade-off for 'Live Inputs Read Alike' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A live input may need its own clock or buffer settings. Differ in parameters, not in pipeline shape. A second architecture for live input is the defect."
+    justification: "This exception is permitted only for the stated streams situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Ffmpeg reads a wide variety of inputs including live devices. Live capture must not become a special pipeline. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "ffmpeg-documentation"
-  relevance: "Source supports principle 'Live Inputs Read Alike' (live-inputs-read-alike) of Streams: A media converter reads live grabbing and recording devices through the same input path as files."
+    source_id: "ffmpeg-documentation"
+    relevance: "Reference 'FFmpeg Documentation' (passage on inputs, live, read) informs 'Live Inputs Read Alike' in streams by supplying the underlying principle for this procedure: Route live and file inputs through the same pipeline shape. Differ only at the source."
 }
 evidence {
-  source_id: "gstreamer-elements"
-  relevance: "Source supports principle 'Live Inputs Read Alike' (live-inputs-read-alike) of Streams: A media converter reads live grabbing and recording devices through the same input path as files."
+    source_id: "gstreamer-elements"
+    relevance: "Reference 'GStreamer: Elements' (passage on pipeline) informs 'Live Inputs Read Alike' in streams by supplying the underlying principle for this procedure: Route live and file inputs through the same pipeline shape. Differ only at the source."
 }
 related_guides: "codecs-chunks-to-frames"
 related_guides: "codecs-transcode-by-default"
