@@ -1,33 +1,40 @@
 id: "usability-design-the-empty-state"
 principle_id: "empty-state"
 title: "Give the empty state a message and a next step."
-when: "A list or a page has no content."
-when_not: "The scope of 'Empty State' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Designing a search result list, inbox, project dashboard, or table view that can return zero rows or start with zero items."
+when_not: "When the bounded break condition holds: Keep the empty state short when the next action is already on screen. Do not leave it blank."
+prerequisites: "Current usability artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ux"
 steps {
-  instruction: "Write what is empty."
-  condition: "always"
-  expected: "Observable result after completing 'Write what is empty'"
+    instruction: "Classify why the view is empty (first-use zero items, filtered/search zero results, permission restriction, or cleared by user)"
+    condition: "During application of this principle"
+    expected: "Four empty causes mapped separately instead of one shared blank screen"
 }
 steps {
-  instruction: "Write why it is empty."
-  condition: "always"
-  expected: "Observable result after completing 'Write why it is empty'"
+    instruction: "Write message naming what is empty and why in plain language"
+    condition: "During application of this principle"
+    expected: "User immediately knows whether action is needed or a filter excluded results"
 }
 steps {
-  instruction: "Add the next action."
-  condition: "always"
-  expected: "Observable result after completing 'Add the next action'"
+    instruction: "Provide one concrete primary next action button relevant to that cause (Create project / Clear filters / Request access)"
+    condition: "During application of this principle"
+    expected: "Clicking primary button moves user directly toward populating or finding results"
 }
-pitfalls: "A new account sees a blank screen."
-pitfalls: "The empty state has a message but no action."
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Empty state variants for first-use vs filtered search"
+    body: "Before:\nTable area renders nothing except header row and grey text 'No data'.\n\nAfter:\nVariant A (first-use): Icon + H2 'No invoices yet' + body 'Invoices appear here once you create one or import from CSV.' + primary button 'Create invoice' + secondary link 'Import CSV'.\nVariant B (search/filter empty): H2 'No invoices match \"overdue march\"' + body 'Try removing a filter or searching by client name.' + primary button 'Clear all filters (3 active)'.\nVariant C (no permission): H2 'You do not have access to billing invoices' + secondary link 'Request access from workspace admin'.\nnote: Keep illustration decorative (aria-hidden) and never taller than 160px above the action."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Keep the empty state short when the next action is already on screen. "
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to usability rules before proceeding."
+}
+pitfalls: "Using the same No data text for empty search results and first-run screens"
+pitfalls: "Showing an error message when nothing has gone wrong"
+pitfalls: "Filling empty screen with dense tutorial prose above a buried CTA"
 verify {
-  method: "observation"
-  pass_condition: "Each empty state has a message and an action."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "A user can tell if the system works."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Each empty variant states cause and offers exactly one dominant next action visible without scrolling at 1280x720"
+    limit: "Copy clarity still needs user comprehension testing for domain-specific terms"
 }
 sources: "nng-empty-states"

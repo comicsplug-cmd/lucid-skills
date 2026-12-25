@@ -1,33 +1,40 @@
 id: "information-architecture-use-user-words"
 principle_id: "searchable-labels"
 title: "Use the words that users say."
-when: "A navigation label or a page title uses an internal term."
-when_not: "The scope of 'Searchable Labels' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Naming navigation items, filter facets, settings sections, or feature tabs using internal team jargon, code class names, or marketing slogans."
+when_not: "When the bounded break condition holds: Use an internal term only when the user must learn it for support or billing. Define it on first use."
+prerequisites: "Current information architecture artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ux"
 steps {
-  instruction: "List the words that users say for the task."
-  condition: "always"
-  expected: "Observable result after completing 'List the words that users say for the task'"
+    instruction: "Collect the words users type into site search, support tickets, and interviews for each concept"
+    condition: "During application of this principle"
+    expected: "Glossary lists 2-3 authentic user terms per concept"
 }
 steps {
-  instruction: "Pick the most common word."
-  condition: "always"
-  expected: "Observable result after completing 'Pick the most common word'"
+    instruction: "Replace internal codenames with the most frequent user-facing noun phrase (2-4 words)"
+    condition: "During application of this principle"
+    expected: "Labels match terms users recognize without explanation"
 }
 steps {
-  instruction: "Use that word in the label and in the text."
-  condition: "always"
-  expected: "Observable result after completing 'Use that word in the label and in the text'"
+    instruction: "Reuse the exact label word in page H1, empty states, and help text"
+    condition: "During application of this principle"
+    expected: "Navigation label, destination heading, and search result title share the same core term"
 }
-pitfalls: "A menu label uses an internal project name."
-pitfalls: "The page text uses a different word from the label."
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Label renaming from internal jargon to user vocabulary"
+    body: "Before:\nSidebar labels: 'Billing Ingress Config', 'Fulfillment Orchestration', 'Identity Artifacts', 'RevRec Ledger'.\n\nAfter:\nUser research and support search terms mapped:\n- Billing Ingress Config -> 'Invoices & payment settings' (users said 'invoice' 64 times vs 'ingress' 0 times)\n- Fulfillment Orchestration -> 'Shipping orders'\n- Identity Artifacts -> 'Login & permissions'\n- RevRec Ledger -> 'Revenue report'\nPage H1 on /billing now reads 'Invoices & payment settings' matching the sidebar label.\nnote: Keep an internal glossary mapping old codenames for staff training, never as primary UI labels."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Use an internal term only when the user must learn it for support or b"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to information-architecture rules before proceeding."
+}
+pitfalls: "Using clever puns or branded nouns as navigation labels"
+pitfalls: "Mixing synonyms for the same object across sidebar, page title, and URL"
+pitfalls: "Naming a section after the team that built it"
 verify {
-  method: "observation"
-  pass_condition: "Each label uses a user word."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Five representative users can point to the label for each of 5 common objects without prompting"
+    limit: "Users tested in lab may already know internal jargon if recruited from internal staff"
 }
-verify {
-  method: "observation"
-  pass_condition: "The label and the page text use the same term."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "nng-visual-hierarchy"
+sources: "nng-real-content"

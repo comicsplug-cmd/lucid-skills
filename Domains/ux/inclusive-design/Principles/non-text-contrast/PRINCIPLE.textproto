@@ -3,14 +3,14 @@ name: "Non-Text Contrast"
 law: "Give meaningful visual cues at least 3:1 contrast."
 why: "A control boundary that the user cannot see does not exist."
 how: "Measure the contrast of each control boundary and each meaningful icon. Raise it to 3:1."
-scope: "Situations in Inclusive Design that involve non-text contrast."
+scope: "Applies to inclusive design work in UX when auditing icon buttons, input borders, checkboxes, radio dots, chart series lines, or status icons whose shapes blend int. Boundary cases are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Lower the contrast only for disabled controls. State the disabled state."
-  justification: "In the stated situation the trade-off for 'Non-Text Contrast' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Lower the contrast only for disabled controls. State the disabled state."
+    justification: "This exception is permitted only for the stated inclusive-design situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A control boundary that the user cannot see does not exist. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "wcag-non-text-contrast"
-  relevance: "Source supports principle 'Non-Text Contrast' (non-text-contrast) of Inclusive Design: Give meaningful visual cues at least 3:1 contrast."
+    source_id: "wcag-non-text-contrast"
+    relevance: "WCAG 1.4.11 Non-text Contrast specifies the 3:1 minimum for control boundaries and meaningful graphical objects; the principle applies it to borders, icons, and chart marks."
 }

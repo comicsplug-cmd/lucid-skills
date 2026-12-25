@@ -1,33 +1,40 @@
 id: "usability-set-the-hierarchy"
 principle_id: "visual-hierarchy"
 title: "Guide the eye to the most important element."
-when: "A page has many elements with equal weight."
-when_not: "The scope of 'Visual Hierarchy' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "A screen has multiple equally loud headings, competing primary-colour buttons, or dense action bars and users miss the main task."
+when_not: "When the bounded break condition holds: Give two elements equal weight only when the user must compare them."
+prerequisites: "Current usability artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ux"
 steps {
-  instruction: "Name the most important element."
-  condition: "always"
-  expected: "Observable result after completing 'Name the most important element'"
+    instruction: "Write the single primary task or information element for this screen in one phrase"
+    condition: "During application of this principle"
+    expected: "Stakeholders agree on one primary focal point per view state"
 }
 steps {
-  instruction: "Give it the strongest weight."
-  condition: "always"
-  expected: "Observable result after completing 'Give it the strongest weight'"
+    instruction: "Give that element the strongest combination of placement, size, weight, and contrast available on the screen"
+    condition: "During application of this principle"
+    expected: "Primary element draws first fixation in eye-tracking or squint test"
 }
 steps {
-  instruction: "Lower the weight of the other elements."
-  condition: "always"
-  expected: "Observable result after completing 'Lower the weight of the other elements'"
+    instruction: "Reduce competing secondary elements by lowering contrast, weight, or surface emphasis rather than enlarging everything"
+    condition: "During application of this principle"
+    expected: "Secondary actions remain legible but visually subordinate"
 }
-pitfalls: "Every action uses the primary style."
-pitfalls: "A user cannot find the main task."
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Subscription pricing screen hierarchy revision"
+    body: "Before:\nH1 32px black; all four plan titles 28px bold; every card has a bright blue 'Choose plan' button plus bright blue 'Compare' link and orange 'Recommended' pill on all four cards; banner red announcement bar above.\n\nAfter:\nSquint-test focal point set to 'Recommended Pro plan price and CTA':\n- Pro card elevated with 2px accent border, price 36px bold #111, single filled primary button.\n- Other 3 plans use 24px medium titles, outlined secondary buttons with muted #3C4043 label.\n- Removed competing orange pills (one 'Most popular' tag only) and reduced announcement bar to neutral grey surface.\nnote: Verify hierarchy survives greyscale (weight and size alone should carry rank)."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Give two elements equal weight only when the user must compare them."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to usability rules before proceeding."
+}
+pitfalls: "Giving every card a Primary button style"
+pitfalls: "Relying on red text for emphasis everywhere until nothing stands out"
+pitfalls: "Making every heading 32px so title, subtitle, and card title share rank"
 verify {
-  method: "observation"
-  pass_condition: "One element has the strongest weight."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "A user can name the main task in one look."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Squint or greyscale-blur test on screenshot keeps one clear first-read element distinguishable within 2 seconds"
+    limit: "Subjective squint tests vary by reviewer; pair with 5-second recall check on 5 users"
 }
 sources: "nng-visual-hierarchy"

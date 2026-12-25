@@ -1,0 +1,45 @@
+domain: "ux"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "21da26ade9048099ae8f0eb477ea42e642148849"
+scores {
+    task_id: "ux-checkout-affordance"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (primary signifier: absent [(solid|filled).{0,25}(blue|primary)|border.{0]); C2=FAIL (pending label feedback: absent [(pending|placing order|saving|loading|spinner]); C3=FAIL (duplicate prevention or status live: absent [(disabl|prevent duplicate|aria-live)])"
+}
+scores {
+    task_id: "ux-checkout-affordance"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (primary signifier: matched [(solid|filled).{0,25}(blue|primary)|border.{0]); C2=PASS (pending label feedback: matched [(pending|placing order|saving|loading|spinner]); C3=PASS (duplicate prevention or status live: matched [(disabl|prevent duplicate|aria-live)])"
+}
+scores {
+    task_id: "ux-form-contrast-focus"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=FAIL (border contrast fixed >=3:1: absent [(3:1|4\\.6:1|#767676|contrast ratio)]); C2=PASS (redundant error text cue: matched [(error text|inline text|message|aria-describe]); C3=FAIL (focus-visible replacement: absent [(:focus-visible|outline: 2px|focus ring)])"
+}
+scores {
+    task_id: "ux-form-contrast-focus"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (border contrast fixed >=3:1: matched [(3:1|4\\.6:1|#767676|contrast ratio)]); C2=PASS (redundant error text cue: matched [(error text|inline text|message|aria-describe]); C3=PASS (focus-visible replacement: matched [(:focus-visible|outline: 2px|focus ring)])"
+}
+scores {
+    task_id: "ux-empty-search-flow"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=PASS (filtered cause named: matched [(filter|exclude|match)]); C2=FAIL (clear filters next action: absent [(clear filter|clear all)]); C3=FAIL (removed non-outcome steps: absent [(remove|merge|eliminate|without).{0,40}(next|])"
+}
+scores {
+    task_id: "ux-empty-search-flow"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (filtered cause named: matched [(filter|exclude|match)]); C2=PASS (clear filters next action: matched [(clear filter|clear all)]); C3=PASS (removed non-outcome steps: matched [(remove|merge|eliminate|without).{0,40}(next|])"
+}

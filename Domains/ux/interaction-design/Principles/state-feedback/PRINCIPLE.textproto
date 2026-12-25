@@ -3,14 +3,14 @@ name: "State Feedback"
 law: "Show the current state of the system."
 why: "A user who cannot see the state cannot know what the system does or what to do next."
 how: "Show loading, empty, error, and success states near the element that changed."
-scope: "Situations in Interaction Design that involve state feedback."
+scope: "Applies to interaction design work in UX when wiring button submissions, form saves, file uploads, search filters, or background refreshes where user actions take tim. Boundary cases are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Hide a state only when the action finishes at once and the result is visible in place."
-  justification: "In the stated situation the trade-off for 'State Feedback' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Hide a state only when the action finishes at once and the result is visible in place."
+    justification: "This exception is permitted only for the stated interaction-design situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A user who cannot see the state cannot know what the system does or what to do next. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "nng-states"
-  relevance: "Source supports principle 'State Feedback' (state-feedback) of Interaction Design: Show the current state of the system."
+    source_id: "nng-states"
+    relevance: "NN/g visibility of system status principle explains why users need timely feedback on action results; the principle places loading, error, and success states beside the changed element."
 }

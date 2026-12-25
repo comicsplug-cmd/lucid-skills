@@ -1,14 +1,22 @@
 id: "ux"
 title: "UX"
-description: "UX craft: information architecture, interaction design, usability, and inclusive design. MANDATORY: consult before you change a user flow, a navigation path, an interaction, or a usability test. Trigger immediately for: user flow, navigation, empty state, error state, focus, accessibility, usability test, journey, interaction design. DO NOT trigger for: visual styling (ui), universal design laws (design), browser implementation (web), backend APIs (backend)."
+description: "UX craft: information architecture, interaction design, usability, and inclusive design. Trigger immediately for: user flow, navigation, empty state, error state, focus, accessibility, usability test, journey, interaction design. DO NOT trigger for: visual styling (ui), universal design laws (design), browser implementation (web), backend APIs (backend)."
 theme: "design"
-status: DOMAIN_STATUS_DRAFT
+status: DOMAIN_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
-workflow: "Name the default answer. Name its opposite. Then move to the third answer that comes from a fact of this case. Break a law only on purpose, with a reason from this case. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+workflow: "1. Map the user's goal and entry points on real content before drawing screens, checking the longest, shortest, and empty data states. 2. Lay out navigation and labels using the words users speak, keeping primary destinations visible on the current viewport or behind one clearly labelled disclosure. 3. Make every control look operable, meet minimum hit size and non-text contrast, and keep focus visible in keyboard traversal order. 4. Verify each flow end to end: status feedback beside the affected element, colour never the sole signal, and no step that does not change the outcome or guard a costly error."
 primary_medium: MEDIUM_PROCEDURE
+schema_version: "6"
+triggers: "usability"
 triggers: "user flow"
-triggers: "navigation"
+triggers: "navigation labels"
 triggers: "empty state"
+triggers: "focus indicator"
+triggers: "hit target"
+triggers: "affordance"
+triggers: "accessibility UX"
+triggers: "state feedback"
+triggers: "navigation"
 triggers: "error state"
 triggers: "focus"
 triggers: "accessibility"
@@ -16,23 +24,32 @@ triggers: "usability test"
 triggers: "journey"
 triggers: "interaction design"
 exclusions {
-  topic: "visual styling"
-  redirect_domain: "ui"
+    topic: "visual colour ramp construction and palette hue harmony"
+    redirect_domain: "design"
 }
 exclusions {
-  topic: "universal design laws"
-  redirect_domain: "design"
+    topic: "GPU rendering pipelines and shader code"
+    redirect_domain: "graphics"
 }
 exclusions {
-  topic: "browser implementation"
-  redirect_domain: "web"
+    topic: "brand marketing copy positioning and ad messaging"
+    redirect_domain: "copywriting"
 }
 exclusions {
-  topic: "backend APIs"
-  redirect_domain: "backend"
+    topic: "statistical hypothesis testing and p-value interpretation"
+    redirect_domain: "statistics"
 }
-related_domains: "backend"
+exclusions {
+    topic: "CSS selector specificity or browser layout engine internals"
+    redirect_domain: "web"
+}
+exclusions {
+    topic: "user research recruiting operations and survey sampling logistics"
+    redirect_domain: "learning"
+}
 related_domains: "design"
-related_domains: "ui"
+related_domains: "graphics"
+related_domains: "copywriting"
+related_domains: "statistics"
 related_domains: "web"
-schema_version: "6"
+related_domains: "learning"

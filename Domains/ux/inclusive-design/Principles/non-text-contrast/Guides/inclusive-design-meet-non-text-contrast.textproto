@@ -1,33 +1,40 @@
 id: "inclusive-design-meet-non-text-contrast"
 principle_id: "non-text-contrast"
 title: "Raise non-text contrast to 3:1."
-when: "A control border or a meaningful icon has low contrast."
-when_not: "The scope of 'Non-Text Contrast' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Auditing icon buttons, input borders, checkboxes, radio dots, chart series lines, or status icons whose shapes blend into their background."
+when_not: "When the bounded break condition holds: Lower the contrast only for disabled controls. State the disabled state."
+prerequisites: "Current inclusive design artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ux"
 steps {
-  instruction: "Find each control border and each meaningful icon."
-  condition: "always"
-  expected: "Observable result after completing 'Find each control border and each meaningful icon'"
+    instruction: "List every visual boundary or icon that a user needs to perceive control state or meaning"
+    condition: "During application of this principle"
+    expected: "Inventory names each component part and its adjacent background token"
 }
 steps {
-  instruction: "Measure the contrast with its background."
-  condition: "always"
-  expected: "Observable result after completing 'Measure the contrast with its background'"
+    instruction: "Measure relative luminance contrast for each boundary-to-background pair with a WCAG formula tool"
+    condition: "During application of this principle"
+    expected: "Every active control boundary and meaningful icon scores at least 3:1"
 }
 steps {
-  instruction: "Raise the contrast to at least 3:1."
-  condition: "always"
-  expected: "Observable result after completing 'Raise the contrast to at least 3:1'"
+    instruction: "Check chart series and icon states where fill alone does not separate adjacent elements"
+    condition: "During application of this principle"
+    expected: "Adjacent states differ by >= 3:1 or carry a distinct shape, pattern, or stroke"
 }
-pitfalls: "A text field border is light grey on white."
-pitfalls: "An icon that carries meaning is low contrast."
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Non-text contrast audit on form inputs and toolbar icons"
+    body: "Before:\nText input border #E0E0E0 on page background #FFFFFF (contrast 1.5:1). Secondary icon stroke #BDBDBD on white (1.9:1). Checked checkbox tick #42A5F5 on white (2.6:1).\n\nAfter:\nText input border #767676 on #FFFFFF (4.6:1, passes 3:1 even for colour-blind low-contrast vision). Toolbar icon stroke #595959 on white (7.4:1). Checked checkbox uses dark tick #1A1A1A on #B8D7FA fill with a 1.5px dark outline around the box.\n\nnote: Disabled controls (opacity 0.45 + aria-disabled=true) are exempt from 3:1 only when their disabled state is stated and non-interactive."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Lower the contrast only for disabled controls. State the disabled stat"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to inclusive-design rules before proceeding."
+}
+pitfalls: "Measuring text contrast while leaving input borders at 1.5:1"
+pitfalls: "Applying opacity: 0.4 to an active icon and still treating it as enabled"
+pitfalls: "Assuming a coloured icon on dark card meets 3:1 without measuring"
 verify {
-  method: "observation"
-  pass_condition: "Each control boundary meets 3:1."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Each meaningful icon meets 3:1."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "All non-disabled control boundaries and meaningful icons measure >= 3:1 against adjacent colours"
+    limit: "Luminance contrast math does not verify that the border correctly delineates the clickable hit area"
 }
 sources: "wcag-non-text-contrast"

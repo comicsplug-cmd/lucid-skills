@@ -1,33 +1,40 @@
 id: "interaction-design-show-the-state"
 principle_id: "state-feedback"
 title: "Show the current state near the action."
-when: "A user action can take time or can fail."
-when_not: "The scope of 'State Feedback' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Wiring button submissions, form saves, file uploads, search filters, or background refreshes where user actions take time or can fail."
+when_not: "When the bounded break condition holds: Hide a state only when the action finishes at once and the result is visible in place."
+prerequisites: "Current interaction design artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ux"
 steps {
-  instruction: "List the states: loading, empty, error, success."
-  condition: "always"
-  expected: "Observable result after completing 'List the states: loading, empty, error, success'"
+    instruction: "Enumerate action lifecycle states: idle, pending, success, error, and partial/stale data"
+    condition: "During application of this principle"
+    expected: "State machine table covers every transition including network timeout"
 }
 steps {
-  instruction: "Show each state next to the element that changed."
-  condition: "always"
-  expected: "Observable result after completing 'Show each state next to the element that changed'"
+    instruction: "Bind pending indicator to the triggering button and disable duplicate submission"
+    condition: "During application of this principle"
+    expected: "Button shows spinner and 'Saving...' label and ignores double clicks"
 }
 steps {
-  instruction: "Keep the state text until the next action."
-  condition: "always"
-  expected: "Observable result after completing 'Keep the state text until the next action'"
+    instruction: "Place error and success messages adjacent to the affected field or summary with aria-live polite"
+    condition: "During application of this principle"
+    expected: "Screen reader announces status and sighted user sees message without scrolling to toast corner"
 }
-pitfalls: "A slow action shows no sign that it started."
-pitfalls: "An error shows no cause and no next step."
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Save button lifecycle states and inline feedback contract"
+    body: "Before:\nClick 'Save changes' -> nothing changes for 3s -> generic toast top-right 'Error 500' disappears after 4s; user clicks Save 4 more times creating 4 duplicate records.\n\nAfter:\nIdle: 'Save changes' enabled.\nPending: button disabled with inline spinner, label 'Saving changes...', form fields read-only (not opacity-only).\nSuccess: green check icon + inline text 'Saved at 14:32' next to button (aria-live='polite').\nError: field-level inline message under affected input + summary alert with 'Retry' button; preserves user input verbatim in fields.\nnote: Timeout after 15s transitions to explicit 'Save failed - check connection and retry' state."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Hide a state only when the action finishes at once and the result is v"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to interaction-design rules before proceeding."
+}
+pitfalls: "Showing a full-page spinner for a local 200ms filter change"
+pitfalls: "Relying on a disappearing toast for critical error recovery"
+pitfalls: "Clearing form inputs on failed save"
 verify {
-  method: "observation"
-  pass_condition: "Each state has a visible message."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The message sits near the element that changed."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Every async action renders distinct pending, success, and error states within 100ms of state change and preserves user input on error"
+    limit: "Latency under 100ms is a rendering check and does not measure backend transaction correctness"
 }
 sources: "nng-states"

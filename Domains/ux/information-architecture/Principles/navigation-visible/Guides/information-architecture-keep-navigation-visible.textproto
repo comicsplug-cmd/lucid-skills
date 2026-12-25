@@ -1,33 +1,40 @@
 id: "information-architecture-keep-navigation-visible"
 principle_id: "navigation-visible"
 title: "Keep the main navigation visible."
-when: "A design hides the main navigation behind a menu control."
-when_not: "The scope of 'Navigation Visible' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Deciding whether top-level site or app destinations belong in a horizontal bar, bottom tab bar, or collapsible menu."
+when_not: "When the bounded break condition holds: Hide the main navigation only when the user is inside one focused task and a visible exit stays on screen."
+prerequisites: "Current information architecture artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ux"
 steps {
-  instruction: "List the main destinations."
-  condition: "always"
-  expected: "Observable result after completing 'List the main destinations'"
+    instruction: "Identify the 3-5 highest-frequency destinations from analytics or task rankings"
+    condition: "During application of this principle"
+    expected: "Priority list names top destinations with measurable task share"
 }
 steps {
-  instruction: "Show the main destinations on the page."
-  condition: "always"
-  expected: "Observable result after completing 'Show the main destinations on the page'"
+    instruction: "Keep top destinations visible as text-labelled links or bottom tabs on the target viewport"
+    condition: "During application of this principle"
+    expected: "Users see primary destinations without opening a menu first"
 }
 steps {
-  instruction: "Use a visible menu control only on a small screen."
-  condition: "always"
-  expected: "Observable result after completing 'Use a visible menu control only on a small screen'"
+    instruction: "If a mobile menu is unavoidable, label its trigger (Menu button with icon, never a bare hamburger glyph) and place it in a consistent corner"
+    condition: "During application of this principle"
+    expected: "Mobile users find and open navigation on first attempt in testing"
 }
-pitfalls: "A hamburger menu hides the main path on a desktop screen."
-pitfalls: "The menu control has no text label."
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Navigation visibility decision table by viewport and task focus"
+    body: "Desktop >= 1024px -> top navigation bar with 4-6 text links (labelled destinations); secondary links in section nav or footer.\nMobile < 768px content site -> persistent bottom tab bar for 3-4 core destinations + labelled 'Menu' button for secondary sections.\nMobile focused single-task flow (checkout) -> minimal header with logo and back link; hide cross-sell nav deliberately (declared focused-task exception).\nAnti-pattern -> hiding all desktop nav behind a hamburger icon on a 1440px content site.\nnote: Measure first-click success on top 3 tasks with and without visible labels."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Hide the main navigation only when the user is inside one focused task"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to information-architecture rules before proceeding."
+}
+pitfalls: "Hiding primary navigation behind an unlabeled icon on wide desktop screens"
+pitfalls: "Using bottom tabs with icons only and novel unlabeled metaphors"
+pitfalls: "Moving menu button position between pages"
 verify {
-  method: "observation"
-  pass_condition: "The main destinations are visible on a desktop screen."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The menu control is visible on a small screen."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Top 3 task destinations are visible without opening a menu on desktop and reachable in <= 2 taps on mobile"
+    limit: "Analytics top tasks shift seasonally; re-verify task priorities when content mix changes"
 }
 sources: "nng-hamburger-menus"

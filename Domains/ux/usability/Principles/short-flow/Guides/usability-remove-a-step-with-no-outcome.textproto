@@ -1,33 +1,40 @@
 id: "usability-remove-a-step-with-no-outcome"
 principle_id: "short-flow"
 title: "Remove a step that changes nothing."
-when: "A flow asks for the same value twice or asks for data it never uses."
-when_not: "The scope of 'Short Flow' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Auditing multi-page signup, checkout, onboarding, or settings wizards that force users through confirmation or splash steps."
+when_not: "When the bounded break condition holds: Keep a step when it prevents a costly error or collects a legal consent."
+prerequisites: "Current usability artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ux"
 steps {
-  instruction: "List each step and its outcome."
-  condition: "always"
-  expected: "Observable result after completing 'List each step and its outcome'"
+    instruction: "List every step in the flow and write the user-visible outcome or system state change each step produces"
+    condition: "During application of this principle"
+    expected: "Step table exposes steps whose outcome is null or duplicate"
 }
 steps {
-  instruction: "Find steps with no outcome."
-  condition: "always"
-  expected: "Observable result after completing 'Find steps with no outcome'"
+    instruction: "Delete or merge steps that neither change outcome nor collect required consent nor prevent costly irreversible error"
+    condition: "During application of this principle"
+    expected: "Remaining flow contains only outcome-changing or protective steps"
 }
 steps {
-  instruction: "Remove each step that changes nothing."
-  condition: "always"
-  expected: "Observable result after completing 'Remove each step that changes nothing'"
+    instruction: "Pre-fill known values from account context and validate inline rather than adding a review round-trip per field"
+    condition: "During application of this principle"
+    expected: "User completes goal in fewer screens with equal error rate in usability test"
 }
-pitfalls: "The flow asks for a value that the system never stores."
-pitfalls: "A confirmation step repeats the same text."
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Checkout flow step audit removing non-outcome steps"
+    body: "Before:\n1. Click 'Checkout' -> 2. 'Are you sure you want to checkout?' modal -> 3. Account login -> 4. Shipping address -> 5. Shipping method -> 6. 'Review shipping method' page -> 7. Payment -> 8. 'Confirm payment details' page -> 9. Order confirmation.\n(9 screens, 3 pure confirmation steps.)\n\nAfter:\n1. Checkout (guest checkout allowed; login link optional) -> 2. Shipping address (auto-filled if signed in, inline postal validation) -> 3. Shipping method + payment on one summary screen (edit inline) -> 4. Place order -> 5. Confirmation.\nRetained protective step: explicit consent checkbox for 3D-Secure/bank redirect requirement only where legally mandated.\nnote: Keep irreversible destructive confirmations only where consequence cost is high."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Keep a step when it prevents a costly error or collects a legal consen"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to usability rules before proceeding."
+}
+pitfalls: "Adding modal confirmations before every non-destructive action"
+pitfalls: "Keeping wizard steps solely to make analytics funnel charts easier"
+pitfalls: "Removing mandatory legal consent under the guise of shortening flow"
 verify {
-  method: "observation"
-  pass_condition: "Each step changes the outcome or prevents an error."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Every retained flow step maps to a measurable outcome change, required consent, or documented high-cost error guard"
+    limit: "Removing a protective review step can reduce friction while increasing input errors; verify via task error rate"
 }
-verify {
-  method: "observation"
-  pass_condition: "No step asks for unused data."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "nng-real-content"
+sources: "nng-hamburger-menus"

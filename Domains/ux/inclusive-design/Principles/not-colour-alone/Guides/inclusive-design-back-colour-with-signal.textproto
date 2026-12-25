@@ -1,33 +1,40 @@
 id: "inclusive-design-back-colour-with-signal"
 principle_id: "not-colour-alone"
 title: "Back each colour cue with a text or a shape."
-when: "An error, a state, or a category is shown by colour only."
-when_not: "The scope of 'Not Colour Alone' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Designing status badges, form validation messages, traffic-light tables, error highlights, or links embedded in body text."
+when_not: "When the bounded break condition holds: Use colour alone only for decoration that carries no meaning."
+prerequisites: "Current inclusive design artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ux"
 steps {
-  instruction: "Find each colour cue that carries meaning."
-  condition: "always"
-  expected: "Observable result after completing 'Find each colour cue that carries meaning'"
+    instruction: "Find every place a state, error, or difference is communicated only by hue"
+    condition: "During application of this principle"
+    expected: "List identifies red error borders, green success pills, and colour-only links"
 }
 steps {
-  instruction: "Add a text label or a shape to the cue."
-  condition: "always"
-  expected: "Observable result after completing 'Add a text label or a shape to the cue'"
+    instruction: "Add a redundant cue next to each colour signal (text label, icon glyph, underline, or pattern)"
+    condition: "During application of this principle"
+    expected: "A user in greyscale can still tell success from failure and link from text"
 }
 steps {
-  instruction: "Check the cue without colour."
-  condition: "always"
-  expected: "Observable result after completing 'Check the cue without colour'"
+    instruction: "Simulate deuteranopia and protanopia filters and run a greyscale check on the rendered screen"
+    condition: "During application of this principle"
+    expected: "Status states remain distinguishable with zero colour information"
 }
-pitfalls: "An error field turns red with no message."
-pitfalls: "A chart uses colour only to name the series."
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Form validation message and status badge redundant cues"
+    body: "Before:\nEmail field gets a red border only (#D93025) when invalid; required fields marked only by red asterisk; links inside paragraph differ only by blue hue.\n\nAfter:\nInvalid email gets border #B3261E PLUS inline message with error icon: \"Error: enter an email containing @ (for example name@example.org)\" linked via aria-describedby. Required fields display the text \"(required)\" after the label. Inline links are underlined (text-decoration: underline; text-underline-offset: 2px) with colour #0B57D0.\n\nnote: Greyscale simulation still separates error from success through icon shape and explicit text."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Use colour alone only for decoration that carries no meaning."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to inclusive-design rules before proceeding."
+}
+pitfalls: "Using red vs green alone for pass/fail badges"
+pitfalls: "Highlighting required fields with a red asterisk and no legend or text"
+pitfalls: "Removing link underlines in dense paragraphs with similar blue and grey luminance"
 verify {
-  method: "observation"
-  pass_condition: "Each colour cue has a text or a shape backup."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The meaning stays clear without colour."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Greyscale or colour-blindness simulation leaves every status and link distinguishable via text, icon, underline, or pattern"
+    limit: "Automated simulation filters approximate but do not replicate all forms of achromatopsia or low vision"
 }
 sources: "webaim-colorblind"

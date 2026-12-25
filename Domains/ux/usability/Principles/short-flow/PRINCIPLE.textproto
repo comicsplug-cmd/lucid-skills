@@ -3,15 +3,15 @@ name: "Short Flow"
 law: "Remove a step that does not change the outcome."
 why: "Each step adds a chance to quit or make an error."
 how: "List each step and its outcome. Remove each step that does not change the result."
-scope: "Situations in Usability that involve short flow."
+scope: "Applies to usability work in UX when auditing multi-page signup, checkout, onboarding, or settings wizards that force users through confirmation or splash st. Boundary cases are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Keep a step when it prevents a costly error or collects a legal consent."
-  justification: "In the stated situation the trade-off for 'Short Flow' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Keep a step when it prevents a costly error or collects a legal consent."
+    justification: "This exception is permitted only for the stated usability situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Each step adds a chance to quit or make an error. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "nng-real-content"
-  relevance: "Source supports principle 'Short Flow' (short-flow) of Usability: Remove a step that does not change the outcome."
+    source_id: "nng-hamburger-menus"
+    relevance: "Provides the source basis for usability practice on usability: the cited passage informs how to list each step and its outcome. remove each step that does not change the result."
 }
 related_guides: "information-architecture-design-around-real-content"

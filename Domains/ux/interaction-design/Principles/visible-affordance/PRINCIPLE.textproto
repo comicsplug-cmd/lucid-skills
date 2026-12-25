@@ -3,14 +3,14 @@ name: "Visible Affordance"
 law: "A control must show that it is a control."
 why: "Flat styling removes the sign that an element is clickable."
 how: "Give each control a visible sign: border, fill, underline, or an icon with a label."
-scope: "Situations in Interaction Design that involve visible affordance."
+scope: "Applies to interaction design work in UX when flat interface designs where clickable cards, buttons, or filters look identical to static labels and users hesitate to . Boundary cases are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Remove the sign only when the element sits in a known control row. Keep the focus ring."
-  justification: "In the stated situation the trade-off for 'Visible Affordance' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Remove the sign only when the element sits in a known control row. Keep the focus ring."
+    justification: "This exception is permitted only for the stated interaction-design situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Flat styling removes the sign that an element is clickable. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "nng-flat-design"
-  relevance: "Source supports principle 'Visible Affordance' (visible-affordance) of Interaction Design: A control must show that it is a control."
+    source_id: "nng-flat-design"
+    relevance: "NN/g flat design usability studies found weak visual signifiers reduce click confidence; the principle restores clear signifiers (border, fill, underline, or icon+label) to controls."
 }
