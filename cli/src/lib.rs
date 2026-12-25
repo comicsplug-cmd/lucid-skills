@@ -417,7 +417,7 @@ fn cmd_search(args: &[String]) -> Result<()> {
         packs
             .iter()
             .zip(&explicit_packs)
-            .find(|(d, _)| &d.id == &best.domain)
+            .find(|(d, _)| d.id == best.domain)
             .map(|(_, p)| format!("--pack {p}"))
     } else {
         let roots: Vec<PathBuf> = {
