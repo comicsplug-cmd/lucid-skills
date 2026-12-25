@@ -1,34 +1,41 @@
 id: "webgl-hardware-decides"
 principle_id: "hardware-decides"
 title: "Query limits and extensions at startup and adapt the rendering path to what the."
-when: "When working on webgl and the rule 'Hardware Decides' applies. The device's GPU and driver decide what WebGL can do. Capabilities are queried, not assumed."
-when_not: "The scope of 'Hardware Decides' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Writing WebGL2 shader or post-processing code that needs float textures, anisotropic filtering, MSAA samples, or large texture sizes across mobile and desktop GPUs."
+when_not: "When the bounded break condition holds: A known fleet may skip checks for capabilities every device in it is verified to have. Assuming them for unknown devices is the defect."
+prerequisites: "Current webgl artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for graphics"
 steps {
-  instruction: "Query limits and extensions at startup and adapt the rendering path to what the device reports."
-  condition: "always"
-  expected: "Observable result after completing 'Query limits and extensions at startup and adapt the rendering path to what the device reports'"
+    instruction: "Query hardware limits at startup via gl.getParameter (MAX_TEXTURE_SIZE, MAX_SAMPLES, MAX_TEXTURE_IMAGE_UNITS, MAX_VERTEX_UNIFORM_VECTORS)"
+    condition: "During application of this principle"
+    expected: "Limit object populated from live GPU rather than hard-coded desktop values"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a known fleet may skip checks for capabilities every device in it is verified to have."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a known fleet may skip checks for capabilities every device in it is verified to have'"
+    instruction: "Query required extensions via gl.getExtension (EXT_color_buffer_float for float render targets, EXT_texture_filter_anisotropic) before using them"
+    condition: "During application of this principle"
+    expected: "Code branches cleanly when extension returns null"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Clamp requested texture or renderbuffer sizes to device-reported limits before allocation"
+    condition: "During application of this principle"
+    expected: "Texture allocation never fails with GL_INVALID_VALUE on 4096-limit mobile GPUs"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Runtime GPU capability and limit query with adaptive settings"
+    language: "javascript"
+    body: "function probeCapabilities(gl) {\n  const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE);\n  const maxSamples = gl.getParameter(gl.MAX_SAMPLES);\n  const maxUnits = gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS);\n  const hasFloatRT = Boolean(gl.getExtension('EXT_color_buffer_float'));\n  const anisoExt = gl.getExtension('EXT_texture_filter_anisotropic');\n  return {\n    maxTexSize: maxTex,\n    msaaSamples: Math.min(4, maxSamples),\n    textureUnits: maxUnits,\n    hdrFramebuffer: hasFloatRT, // false on devices lacking EXT_color_buffer_float\n    anisoSamples: anisoExt ? Math.min(4, gl.getParameter(anisoExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT)) : 1,\n  };\n}"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A known fleet may skip checks for capabilities every device in it is verified"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to webgl rules before proceeding."
 }
 pitfalls: "Limits, extensions and precision differ per device."
 pitfalls: "Assuming a capability that was not queried fails on the device that lacks it."
-pitfalls: "Assuming them for unknown devices is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A known fleet may skip checks for capabilities eve...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that the device's GPU and driver decide what WebGL can do. Capabilities are queried, not assumed."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: assuming them for unknown devices does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "All texture/renderbuffer allocations use sizes <= gl.getParameter limits and all extension enums used only after non-null getExtension"
+    limit: "Limits query cannot predict sustained thermal throttling on mobile GPUs"
 }
 sources: "mdn-webgl-api"

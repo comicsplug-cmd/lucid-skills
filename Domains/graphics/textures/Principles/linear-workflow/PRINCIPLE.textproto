@@ -3,20 +3,16 @@ name: "Linear Workflow"
 law: "Lighting math happens in linear space. Gamma encoding is for display only."
 why: "Gamma encoding is a nonlinear display encoding. Lighting or blending in encoded values compounds the curve and darkens wrongly."
 how: "Decode textures to linear on sample, light entirely in linear, and gamma-encode once at output."
-scope: "Situations in Textures that involve linear workflow."
+scope: "Applies to textures work in Graphics when applying lighting, colour blending, or material albedo tinting to srgb textures and outputting to a standard srgb monitor. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A stylised pipeline may deliberately work in gamma space for a retro look when every stage agrees. Mixing gamma and linear stages is the defect."
-  justification: "In the stated situation the trade-off for 'Linear Workflow' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A stylised pipeline may deliberately work in gamma space for a retro look when every stage agrees. Mixing gamma and linear stages is the defect."
+    justification: "This exception is permitted only for the stated textures situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Gamma encoding is a nonlinear display encoding. Lighting or blending in encoded values compounds the curve and. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "learnopengl-textures"
-  relevance: "Source supports principle 'Linear Workflow' (linear-workflow) of Textures: Lighting math happens in linear space. Gamma encoding is for display only."
-}
-evidence {
-  source_id: "wikipedia-gamma-correction"
-  relevance: "Source supports principle 'Linear Workflow' (linear-workflow) of Textures: Lighting math happens in linear space. Gamma encoding is for display only."
+    source_id: "wikipedia-gamma-correction"
+    relevance: "Provides the source basis for textures practice on gamma: the cited passage informs how to decode textures to linear on sample, light entirely in linear, and gamma-encode once at output."
 }
 related_guides: "textures-sample-texture-with-explicit-state"
 related_guides: "textures-sampling-told"

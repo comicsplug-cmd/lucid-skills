@@ -1,40 +1,41 @@
 id: "render-loop-frame-budget"
 principle_id: "frame-budget"
 title: "Measure frame time against the display cadence (16."
-when: "When working on render loop and the rule 'Frame Budget' applies. A frame must finish inside its display budget (about 16. 7 ms at 60 Hz) or the animation stutters."
-when_not: "The scope of 'Frame Budget' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Rendering an interactive scene on a 60 Hz display where frame times spike above 16.7 ms causing visible judder."
+when_not: "When the bounded break condition holds: A loading frame or one-off capture may exceed the budget while the loop is paused. An interactive loop that routinely overruns is the defect."
+prerequisites: "Current render loop artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for graphics"
 steps {
-  instruction: "Measure frame time against the display cadence (16."
-  condition: "always"
-  expected: "Observable result after completing 'Measure frame time against the display cadence (16'"
+    instruction: "Measure CPU frame submission time and GPU frame completion time separately (timer queries / performance.now around rAF callbacks)"
+    condition: "During application of this principle"
+    expected: "Frame log separates script/layout/upload time from GPU draw time"
 }
 steps {
-  instruction: "7 ms at 60 Hz) and cut work that exceeds it."
-  condition: "always"
-  expected: "Observable result after completing '7 ms at 60 Hz) and cut work that exceeds it'"
+    instruction: "Compare measured duration against display cadence budget (16.67 ms at 60 Hz, 11.11 ms at 90 Hz, 8.33 ms at 120 Hz)"
+    condition: "During application of this principle"
+    expected: "Budget threshold matches actual monitor refresh rate"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a loading frame or one-off capture may exceed the budget while the loop is paused."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a loading frame or one-off capture may exceed the budget while the loop is paused'"
+    instruction: "Cut or spread over-budget work: batch draw calls, frustum-cull objects, throttle particle counts, or move mesh generation to a Worker"
+    condition: "During application of this principle"
+    expected: "P95 frame time stays below refresh period during camera motion"
 }
-steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "requestAnimationFrame loop with frame-time budget telemetry"
+    language: "javascript"
+    body: "const budgetMs = 16.7;\nconst frameSamples = [];\nlet lastTime = performance.now();\n\nfunction loop(now) {\n  const dtMs = Math.min(now - lastTime, 100); // clamp tab-switch spikes\n  lastTime = now;\n\n  const cpuStart = performance.now();\n  updateScene(dtMs / 1000);\n  renderScene();\n  const cpuMs = performance.now() - cpuStart;\n\n  frameSamples.push(cpuMs);\n  if (frameSamples.length >= 120) {\n    const p95 = [...frameSamples].sort((a, b) => a - b)[Math.floor(0.95 * 120)];\n    if (p95 > budgetMs) reduceParticleCount(0.85); // adaptive load shedding\n    frameSamples.length = 0;\n  }\n  requestAnimationFrame(loop);\n}\nrequestAnimationFrame(loop);"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A loading frame or one-off capture may exceed the budget while the loop is"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to render-loop rules before proceeding."
 }
 pitfalls: "The display asks for a frame on a fixed cadence."
 pitfalls: "Work beyond the budget pushes the loop into dropped frames and visible judder."
-pitfalls: "An interactive loop that routinely overruns is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A loading frame or one-off capture may exceed the ...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that a frame must finish inside its display budget (about 16. 7 ms at 60 Hz) or the animation stutters."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "P95 CPU frame time below budgetMs (16.7 ms) and dropped-frame count monitored over a 30s camera fly-through"
+    limit: "CPU timing alone excludes GPU completion time unless EXT_disjoint_timer_query is used"
 }
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: an interactive loop that routinely overruns does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "learnopengl-hello-window"
 sources: "mdn-requestanimationframe"

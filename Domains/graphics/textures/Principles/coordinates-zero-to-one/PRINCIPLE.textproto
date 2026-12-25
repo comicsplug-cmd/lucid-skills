@@ -3,20 +3,16 @@ name: "Coordinates Zero to One"
 law: "Texture coordinates range from (0,0) to (1,1)."
 why: "Coordinates outside that range are the wrapping cases. Inside it, every texel lookup is interpolation between declared endpoints."
 how: "Author UVs inside (0,0) to (1,1) unless wrapping is the intended effect."
-scope: "Situations in Textures that involve coordinates zero to one."
+scope: "Applies to textures work in Graphics when unwrapping a 3d model or assigning uv coordinates to a quad sprite that must map exactly onto one texture image. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Procedural or tiling UVs beyond 0. 1 are legitimate when wrapping is intended. Accidental out-of-range UVs are the defect."
-  justification: "In the stated situation the trade-off for 'Coordinates Zero to One' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Procedural or tiling UVs beyond 0. 1 are legitimate when wrapping is intended. Accidental out-of-range UVs are the defect."
+    justification: "This exception is permitted only for the stated textures situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Coordinates outside that range are the wrapping cases. Inside it, every texel lookup is interpolation between . Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "learnopengl-textures"
-  relevance: "Source supports principle 'Coordinates Zero to One' (coordinates-zero-to-one) of Textures: Texture coordinates range from (0,0) to (1,1)."
-}
-evidence {
-  source_id: "wikipedia-gamma-correction"
-  relevance: "Source supports principle 'Coordinates Zero to One' (coordinates-zero-to-one) of Textures: Texture coordinates range from (0,0) to (1,1)."
+    source_id: "learnopengl-textures"
+    relevance: "Provides the source basis for textures practice on coordinates: the cited passage informs how to author uvs inside (0,0) to (1,1) unless wrapping is the intended effect."
 }
 related_guides: "textures-linear-workflow"
 related_guides: "textures-sampling-told"

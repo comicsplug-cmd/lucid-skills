@@ -3,20 +3,16 @@ name: "Primitives Drawn"
 law: "Geometry is drawn as points, triangles, and line strips from vertex data."
 why: "Draw calls name their primitive topology. GL_POINTS, GL_TRIANGLES, GL_LINE_STRIP. A wrong topology assembles right vertices into the wrong shapes."
 how: "Choose the primitive type that matches the assembled shape, not the buffer's raw order."
-scope: "Situations in Geometry that involve primitives drawn."
+scope: "Applies to geometry work in Graphics when uploading vertex coordinates and choosing between gl_points, gl_lines, gl_line_strip, and gl_triangles for a wireframe or solid. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A topology that deliberately assembles vertices into a strip for debugging or wireframe display is valid when that shape is intended. A wrong topology for the intended surface is the defect."
-  justification: "In the stated situation the trade-off for 'Primitives Drawn' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A topology that deliberately assembles vertices into a strip for debugging or wireframe display is valid when that shape is intended. A wrong topology for the intended surface is the defect."
+    justification: "This exception is permitted only for the stated geometry situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Draw calls name their primitive topology. GL_POINTS, GL_TRIANGLES, GL_LINE_STRIP. A wrong topology assembles r. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "learnopengl-hello-triangle"
-  relevance: "Source supports principle 'Primitives Drawn' (primitives-drawn) of Geometry: Geometry is drawn as points, triangles, and line strips from vertex data."
-}
-evidence {
-  source_id: "learnopengl-shaders"
-  relevance: "Source supports principle 'Primitives Drawn' (primitives-drawn) of Geometry: Geometry is drawn as points, triangles, and line strips from vertex data."
+    source_id: "learnopengl-hello-triangle"
+    relevance: "Provides the source basis for geometry practice on geometry: the cited passage informs how to choose the primitive type that matches the assembled shape, not the buffer's raw order."
 }
 related_guides: "geometry-draw-triangles-from-a-vertex-buffer"
 related_guides: "geometry-organization-specified"

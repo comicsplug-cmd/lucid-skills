@@ -3,20 +3,16 @@ name: "Two Large Parts"
 law: "The graphics pipeline transforms 3D coordinates to 2D pixels in two large parts."
 why: "The first part transforms 3D coordinates into 2D coordinates and the second transforms 2D coordinates into actual colored pixels. Debugging knows which part owns a symptom."
 how: "Localize every visual bug to a pipeline part before touching code."
-scope: "Situations in Pipeline that involve two large parts."
+scope: "Applies to pipeline work in Graphics when debugging a black screen, upside-down mesh, or misaligned lighting and deciding which stage of the pipeline owns the fault. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A bug caused by data or state (wrong buffer, unbound texture) may cross both parts. Localising to geometry or raster first is still the fastest path."
-  justification: "In the stated situation the trade-off for 'Two Large Parts' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A bug caused by data or state (wrong buffer, unbound texture) may cross both parts. Localising to geometry or raster first is still the fastest path."
+    justification: "This exception is permitted only for the stated pipeline situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: The first part transforms 3D coordinates into 2D coordinates and the second transforms 2D coordinates into act. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "learnopengl-depth-testing"
-  relevance: "Source supports principle 'Two Large Parts' (two-large-parts) of Pipeline: The graphics pipeline transforms 3D coordinates to 2D pixels in two large parts."
-}
-evidence {
-  source_id: "learnopengl-hello-triangle"
-  relevance: "Source supports principle 'Two Large Parts' (two-large-parts) of Pipeline: The graphics pipeline transforms 3D coordinates to 2D pixels in two large parts."
+    source_id: "learnopengl-shaders"
+    relevance: "Provides the source basis for pipeline practice on pipeline: the cited passage informs how to localize every visual bug to a pipeline part before touching code."
 }
 related_guides: "geometry-draw-triangles-from-a-vertex-buffer"
 related_guides: "geometry-organization-specified"

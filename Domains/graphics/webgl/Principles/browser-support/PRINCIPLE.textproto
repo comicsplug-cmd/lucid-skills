@@ -3,16 +3,16 @@ name: "Browser Support"
 law: "WebGL is supported in all modern browsers, but availability still depends on the device and its GPU."
 why: "Browser support is broad. A missing context on a specific device is still a reachable state that must be handled."
 how: "Create the context defensively and give a message or fallback when it cannot be created."
-scope: "Situations in Webgl that involve browser support."
+scope: "Applies to webgl work in Graphics when embedding a webgl canvas on a public site visited from mobile browsers, older corporate laptops, or users with hardware. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "An internal tool with a fixed browser and hardware baseline may omit the fallback. A public page that crashes without a context is the defect."
-  justification: "In the stated situation the trade-off for 'Browser Support' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "An internal tool with a fixed browser and hardware baseline may omit the fallback. A public page that crashes without a context is the defect."
+    justification: "This exception is permitted only for the stated webgl situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Browser support is broad. A missing context on a specific device is still a reachable state that must be handl. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "mdn-webgl-api"
-  relevance: "Source supports principle 'Browser Support' (browser-support) of Webgl: WebGL is supported in all modern browsers, but availability still depends on the device and its GPU."
+    source_id: "mdn-webgl-api"
+    relevance: "Provides the source basis for webgl practice on support: the cited passage informs how to create the context defensively and give a message or fallback when it cannot be created."
 }
 related_guides: "context-hardware-acceleration"
 related_guides: "webgl-hardware-decides"

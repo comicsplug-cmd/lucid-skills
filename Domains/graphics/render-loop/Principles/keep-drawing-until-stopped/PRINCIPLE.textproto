@@ -3,20 +3,16 @@ name: "Keep Drawing Until Stopped"
 law: "An application keeps drawing images and handling user input until told to stop."
 why: "A single drawn image followed by an immediate quit is a screenshot, not an application. The loop exists to keep drawing and handling input."
 how: "Run one continuous loop that draws and handles input until an explicit stop condition."
-scope: "Situations in Render Loop that involve keep drawing until stopped."
+scope: "Applies to render loop work in Graphics when writing an interactive 3d canvas or native window loop that must keep redrawing as the user rotates the camera until quit. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A single-frame capture or screenshot tool legitimately draws once and stops. An interactive application that quits after one frame is the defect."
-  justification: "In the stated situation the trade-off for 'Keep Drawing Until Stopped' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A single-frame capture or screenshot tool legitimately draws once and stops. An interactive application that quits after one frame is the defect."
+    justification: "This exception is permitted only for the stated render-loop situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A single drawn image followed by an immediate quit is a screenshot, not an application. The loop exists to kee. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "learnopengl-hello-window"
-  relevance: "Source supports principle 'Keep Drawing Until Stopped' (keep-drawing-until-stopped) of Render Loop: An application keeps drawing images and handling user input until told to stop."
-}
-evidence {
-  source_id: "mdn-requestanimationframe"
-  relevance: "Source supports principle 'Keep Drawing Until Stopped' (keep-drawing-until-stopped) of Render Loop: An application keeps drawing images and handling user input until told to stop."
+    source_id: "mdn-requestanimationframe"
+    relevance: "Provides the source basis for render-loop practice on render loop: the cited passage informs how to run one continuous loop that draws and handles input until an explicit stop condition."
 }
 related_guides: "context-hardware-acceleration"
 related_guides: "context-initialize-context-before-configuring"

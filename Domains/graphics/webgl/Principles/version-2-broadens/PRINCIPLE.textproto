@@ -3,16 +3,16 @@ name: "Version 2 Broadens"
 law: "WebGL 2 supports much of the OpenGL ES 3. 0 feature set that WebGL 1 lacks."
 why: "Features such as instancing and multiple render targets arrive with WebGL 2. Writing only to the 1. 0 feature set avoids them."
 how: "Target WebGL 2 where the audience's browsers support it and fall back to 1. 0 only for the remainder."
-scope: "Situations in Webgl that involve version 2 broadens."
+scope: "Applies to webgl work in Graphics when choosing between webgl 1.0 and webgl 2.0 apis for a new browser 3d project and deciding how to handle remaining webgl 1 users. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A legacy or embedded browser audience may pin the code to WebGL 1 deliberately. Using 2. 0-only features without a fallback is the defect."
-  justification: "In the stated situation the trade-off for 'Version 2 Broadens' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A legacy or embedded browser audience may pin the code to WebGL 1 deliberately. Using 2. 0-only features without a fallback is the defect."
+    justification: "This exception is permitted only for the stated webgl situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Features such as instancing and multiple render targets arrive with WebGL 2. Writing only to the 1. 0 feature . Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "mdn-webgl-api"
-  relevance: "Source supports principle 'Version 2 Broadens' (version-2-broadens) of Webgl: WebGL 2 supports much of the OpenGL ES 3. 0 feature set that WebGL 1 lacks."
+    source_id: "mdn-webgl-api"
+    relevance: "Provides the source basis for webgl practice on browsers, support, webgl: the cited passage informs how to target webgl 2 where the audience's browsers support it and fall back to 1. 0 only for the remainder."
 }
 related_guides: "context-hardware-acceleration"
 related_guides: "webgl-browser-support"

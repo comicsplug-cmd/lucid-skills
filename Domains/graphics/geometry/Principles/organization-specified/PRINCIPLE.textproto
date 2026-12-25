@@ -3,20 +3,20 @@ name: "Organization Specified"
 law: "How vertex data is organized is specified by the shader's input variables."
 why: "To define how the vertex data is organized we specify the input variables. The layout in memory and the declarations in GLSL are one contract in two places."
 how: "Keep buffer layout and attribute declarations describing the same organization, updated together."
-scope: "Situations in Geometry that involve organization specified."
+scope: "Applies to geometry work in Graphics when interleaving position, normal, and uv floats in a single vbo or splitting them into separate vbos and matching. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Interleaved or separate buffers may be reorganised as long as buffer layout and shader declarations change together. Changing one side alone is the defect."
-  justification: "In the stated situation the trade-off for 'Organization Specified' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Interleaved or separate buffers may be reorganised as long as buffer layout and shader declarations change together. Changing one side alone is the defect."
+    justification: "This exception is permitted only for the stated geometry situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: To define how the vertex data is organized we specify the input variables. The layout in memory and the declar. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "learnopengl-hello-triangle"
-  relevance: "Source supports principle 'Organization Specified' (organization-specified) of Geometry: How vertex data is organized is specified by the shader's input variables."
+    source_id: "learnopengl-hello-triangle"
+    relevance: "Provides the source basis for geometry practice on geometry: the cited passage informs how to keep buffer layout and attribute declarations describing the same organization, updated together."
 }
 evidence {
-  source_id: "learnopengl-shaders"
-  relevance: "Source supports principle 'Organization Specified' (organization-specified) of Geometry: How vertex data is organized is specified by the shader's input variables."
+    source_id: "learnopengl-shaders"
+    relevance: "Provides the source basis for geometry practice on attribute: the cited passage informs how to keep buffer layout and attribute declarations describing the same organization, updated together."
 }
 related_guides: "geometry-draw-triangles-from-a-vertex-buffer"
 related_guides: "geometry-primitives-drawn"

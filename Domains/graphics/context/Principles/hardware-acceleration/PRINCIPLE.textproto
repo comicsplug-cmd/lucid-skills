@@ -3,20 +3,20 @@ name: "Hardware Acceleration"
 law: "Rendering targets the GPU by default. A software path is the fallback, never the plan."
 why: "Real-time frame budgets assume hardware acceleration. Choosing a software path silently spends the budget on the CPU."
 how: "Create the hardware-backed context first and treat software rendering as a declared fallback for unsupported devices."
-scope: "Situations in Context that involve hardware acceleration."
+scope: "Applies to context work in Graphics when creating a rendering context on a device where gpu acceleration can be unavailable, blocklisted, or consumed by a headless. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A headless test renderer or a device with no GPU may deliberately use software rendering when output is checked offline. Shipping the software path as the default is the defect."
-  justification: "In the stated situation the trade-off for 'Hardware Acceleration' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A headless test renderer or a device with no GPU may deliberately use software rendering when output is checked offline. Shipping the software path as the default is the defect."
+    justification: "This exception is permitted only for the stated context situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Real-time frame budgets assume hardware acceleration. Choosing a software path silently spends the budget on t. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "learnopengl-hello-window"
-  relevance: "Source supports principle 'Hardware Acceleration' (hardware-acceleration) of Context: Rendering targets the GPU by default. A software path is the fallback, never the plan."
+    source_id: "learnopengl-hello-window"
+    relevance: "Provides the source basis for context practice on first: the cited passage informs how to create the hardware-backed context first and treat software rendering as a declared fallback for unsupported d."
 }
 evidence {
-  source_id: "mdn-webgl-api"
-  relevance: "Source supports principle 'Hardware Acceleration' (hardware-acceleration) of Context: Rendering targets the GPU by default. A software path is the fallback, never the plan."
+    source_id: "mdn-webgl-api"
+    relevance: "Provides the source basis for context practice on context: the cited passage informs how to create the hardware-backed context first and treat software rendering as a declared fallback for unsupported d."
 }
 related_guides: "context-initialize-context-before-configuring"
 related_guides: "context-version-declared-first"

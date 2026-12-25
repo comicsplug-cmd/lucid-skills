@@ -1,34 +1,42 @@
 id: "context-version-declared-first"
 principle_id: "version-declared-first"
 title: "Declare the context version and profile before creating the window that needs them."
-when: "When working on context and the rule 'Version Declared First' applies. The context version and profile are declared before the window is created."
-when_not: "The scope of 'Version Declared First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Targeting OpenGL 3.3 Core or 4.x features where default driver contexts silently create legacy 2.1 compatibility contexts."
+when_not: "When the bounded break condition holds: A context may be created with defaults when only legacy fixed-function features are used. Needing a core profile without declaring it first is the defect."
+prerequisites: "Current context artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for graphics"
 steps {
-  instruction: "Declare the context version and profile before creating the window that needs them."
-  condition: "always"
-  expected: "Observable result after completing 'Declare the context version and profile before creating the window that needs them'"
+    instruction: "Declare major version, minor version, and CORE profile hints before calling create_window (for WebGL, request webgl2 string explicitly)"
+    condition: "During application of this principle"
+    expected: "Created context matches the requested version string on glGetString(GL_VERSION)"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a context may be created with defaults when only legacy fixed-function features are used."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a context may be created with defaults when only legacy fixed-function features are used'"
+    instruction: "Verify GL_VENDOR, GL_VERSION, and GL_SHADING_LANGUAGE_VERSION immediately after making context current"
+    condition: "During application of this principle"
+    expected: "Startup log prints expected version and aborts cleanly on mismatch"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Remove deprecated fixed-function calls (glBegin/glMatrixMode) once core profile is active"
+    condition: "During application of this principle"
+    expected: "Core-profile shader pipeline compiles with zero legacy symbol errors"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Explicit context version hint block and post-creation verification"
+    language: "cpp"
+    body: "// Hints before window creation (GLFW)\nglfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);\nglfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);\nglfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);\n#ifdef __APPLE__\nglfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);\n#endif\nGLFWwindow* win = glfwCreateWindow(1280, 720, 'Core 3.3', nullptr, nullptr);\nif (!win) { glfwTerminate(); return nullptr; }\nglfwMakeContextCurrent(win);\n// Verify actual driver context version, never assume requested == delivered\nint major = 0, minor = 0;\nglGetIntegerv(GL_MAJOR_VERSION, &major);\nglGetIntegerv(GL_MINOR_VERSION, &minor);\nif (major < 3 || (major == 3 && minor < 3)) return nullptr;"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A context may be created with defaults when only legacy fixed-function features"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to context rules before proceeding."
 }
 pitfalls: "Hints such as GLFW_CONTEXT_VERSION_MINOR 3 with GLFW_OPENGL_CORE_PROFILE must precede creation."
 pitfalls: "The context cannot be renegotiated afterward."
-pitfalls: "Needing a core profile without declaring it first is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A context may be created with defaults when only l...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that the context version and profile are declared before the window is created."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: needing a core profile without declaring it first does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "glGetString(GL_VERSION) at startup reports >= requested version and core profile flag enabled"
+    limit: "Driver emulated version strings can mask specific missing extensions; query extensions separately"
 }
 sources: "learnopengl-hello-window"
+sources: "mdn-webgl-api"

@@ -3,20 +3,16 @@ name: "Attributes Are the Input"
 law: "Each vertex shader input variable is a vertex attribute, received straight from vertex data."
 why: "The vertex shader receives its input straight from the vertex data. Attribute declarations are the contract between CPU buffers and GPU stages."
 how: "Declare vertex attributes to match the buffer layout exactly, component for component."
-scope: "Situations in Shaders that involve attributes are the input."
+scope: "Applies to shaders work in Graphics when writing vertex shader `in` declarations and binding vbo attribute pointers with location indices. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Computed or instanced attributes are still declared as inputs and fed from buffers or constants. Assuming a shader global without declaration is the defect."
-  justification: "In the stated situation the trade-off for 'Attributes Are the Input' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Computed or instanced attributes are still declared as inputs and fed from buffers or constants. Assuming a shader global without declaration is the defect."
+    justification: "This exception is permitted only for the stated shaders situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: The vertex shader receives its input straight from the vertex data. Attribute declarations are the contract be. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "learnopengl-hello-triangle"
-  relevance: "Source supports principle 'Attributes Are the Input' (attributes-are-the-input) of Shaders: Each vertex shader input variable is a vertex attribute, received straight from vertex data."
-}
-evidence {
-  source_id: "learnopengl-shaders"
-  relevance: "Source supports principle 'Attributes Are the Input' (attributes-are-the-input) of Shaders: Each vertex shader input variable is a vertex attribute, received straight from vertex data."
+    source_id: "learnopengl-shaders"
+    relevance: "Provides the source basis for shaders practice on input, vertex: the cited passage informs how to declare vertex attributes to match the buffer layout exactly, component for component."
 }
 related_guides: "geometry-draw-triangles-from-a-vertex-buffer"
 related_guides: "geometry-organization-specified"

@@ -1,22 +1,18 @@
 id: "depth-precision"
 name: "Depth Precision"
 law: "Depth precision concentrates near the near plane. Stretching the far plane spends it on z-fighting."
-why: "Depth values concentrate near the near plane. Stretching the far plane spends precision on z-fighting. The near-to-far ratio buys the artifact."
+why: "Perspective projection maps eye-space distance z to normalized device depth with a 1/z curve, so a 24-bit depth buffer allocates most of its 16.7 million integer steps to the first few meters and leaves coarse quantization gaps at large distances where two nearby surfaces fall into the same depth integer."
 how: "Push the near plane as far out as the scene allows. Do not stretch the far plane for unused range."
-scope: "Situations in Pipeline that involve depth precision."
+scope: "Applies to pipeline work in Graphics when coplanar surfaces flicker (z-fighting) in outdoor scenes spanning 0.05m to 50,000m when depth buffer is 24-bit non-linear. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A scene that genuinely spans near to far may need logarithmic depth or reversed-Z instead of moving the near plane. Stretching the far plane and ignoring z-fighting is the defect."
-  justification: "In the stated situation the trade-off for 'Depth Precision' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A scene that genuinely spans near to far may need logarithmic depth or reversed-Z instead of moving the near plane. Stretching the far plane and ignoring z-fighting is the defect."
+    justification: "This exception is permitted only for the stated pipeline situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Perspective projection maps eye-space distance z to normalized device depth with a 1/z curve, so a 24-bit dept. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "learnopengl-depth-testing"
-  relevance: "Source supports principle 'Depth Precision' (depth-precision) of Pipeline: Depth precision concentrates near the near plane. Stretching the far plane spends it on z-fighting."
-}
-evidence {
-  source_id: "learnopengl-hello-triangle"
-  relevance: "Source supports principle 'Depth Precision' (depth-precision) of Pipeline: Depth precision concentrates near the near plane. Stretching the far plane spends it on z-fighting."
+    source_id: "learnopengl-depth-testing"
+    relevance: "Provides the source basis for pipeline practice on depth, precision: the cited passage informs how to push the near plane as far out as the scene allows. do not stretch the far plane for unused range."
 }
 related_guides: "geometry-draw-triangles-from-a-vertex-buffer"
 related_guides: "geometry-organization-specified"

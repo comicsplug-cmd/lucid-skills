@@ -1,61 +1,41 @@
 id: "context-initialize-context-before-configuring"
 principle_id: "initialize-before-configure"
 title: "Initialize the windowing library, declare the context, then create the window."
-when: "Setting up a new OpenGL or GLFW window and context. The window opens with a legacy context or fails to create. Writing the main loop of a graphics application."
-when_not: "The scope of 'Initialize Before Configure' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Writing C/C++ or Python window bootstrap code using GLFW, SDL2, or glut before any window or OpenGL context exists."
+when_not: "When the bounded break condition holds: A framework that initializes the library implicitly may let configuration come first. Calling hints before explicit init in raw GLFW is the defect."
+prerequisites: "Current context artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for graphics"
 steps {
-  instruction: "Initialize the windowing library before any hint or configuration call."
-  condition: "always"
-  expected: "Observable result after completing 'Initialize the windowing library before any hint or configuration call'"
+    instruction: "Call glfwInit() (and check its boolean return code) as the very first line of graphics initialization"
+    condition: "During application of this principle"
+    expected: "Initialization returns GLFW_TRUE before any window hint is touched"
 }
 steps {
-  instruction: "Declare context version and profile hints before creating the window."
-  condition: "always"
-  expected: "Observable result after completing 'Declare context version and profile hints before creating the window'"
+    instruction: "Set window hints (client API, context version, profile, samples) only after successful init"
+    condition: "During application of this principle"
+    expected: "Hints apply cleanly to the next window created without GLFW_NOT_INITIALIZED error"
 }
 steps {
-  instruction: "Create the window and make its context current before loading GL functions."
-  condition: "always"
-  expected: "Observable result after completing 'Create the window and make its context current before loading GL functions'"
-}
-steps {
-  instruction: "Run one loop that clears or draws, swaps buffers and polls events each iteration."
-  condition: "always"
-  expected: "Observable result after completing 'Run one loop that clears or draws, swaps buffers and polls events each iteration'"
-}
-steps {
-  instruction: "Stop the library only after the loop exits."
-  condition: "always"
-  expected: "Observable result after completing 'Stop the library only after the loop exits'"
+    instruction: "Call glfwTerminate() on shutdown after destroying windows and releasing GPU objects"
+    condition: "During application of this principle"
+    expected: "Clean exit with zero leaked window handles in debug allocation trackers"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Initialize Before Configure code artifact 1"
-  language: "c"
-  body: "#include <GLFW/glfw3.h>\n\nint main(void) {\n    if (!glfwInit()) return -1;                       /* 1. initialize first */\n    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);   /* 2. declare the context before */\n    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);\n    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);\n\n    GLFWwindow *window = glfwCreateWindow(800, 600, \"lucid\", NULL, NULL);\n    if (!window) { glfwTerminate(); return -1; }\n    glfwMakeContextCurrent(window);\n\n    while (!glfwWindowShouldClose(window)) {          /* 3. draw, swap, poll */\n        glClear(GL_COLOR_BUFFER_BIT);\n        glfwSwapBuffers(window);\n        glfwPollEvents();\n    }\n    glfwTerminate();\n    return 0;\n}"
+    kind: ARTIFACT_KIND_CODE
+    label: "Correct GLFW initialization, window hints, and context ordering in Python"
+    language: "python"
+    body: "import glfw\n\ndef create_window(width: int, height: int, title: str):\n    if not glfw.init():\n        raise RuntimeError('GLFW initialization failed before window setup')\n    # Hints are set strictly AFTER glfwInit() and BEFORE create_window\n    glfw.window_hint(glfw.CLIENT_API, glfw.OPENGL_API)\n    glfw.window_hint(glfw.CONTEXT_VERSION_MAJOR, 3)\n    glfw.window_hint(glfw.CONTEXT_VERSION_MINOR, 3)\n    glfw.window_hint(glfw.OPENGL_PROFILE, glfw.OPENGL_CORE_PROFILE)\n    window = glfw.create_window(width, height, title, None, None)\n    if window is None:\n        glfw.terminate()\n        raise RuntimeError('Window and context creation failed')\n    glfw.make_context_current(window)\n    return window"
 }
-pitfalls: "Hints or window creation before glfwInit → undefined behaviour from the first call."
-pitfalls: "Setting the version hint after window creation → the context cannot be renegotiated."
-pitfalls: "Drawing without swapping buffers → a blank window while the loop runs."
-pitfalls: "Never polling events → the window freezes and the close button does nothing."
-verify {
-  method: "observation"
-  pass_condition: "GlfwInit returns true before any hint call (check the return value)."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: A framework that initializes the library implicitly may let configuration come"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to context rules before proceeding."
 }
+pitfalls: "We first initialize GLFW with glfwInit, after which we can configure GLFW."
+pitfalls: "Configuring an uninitialized library is undefined from the first call."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A framework that initializes the library implicitl...)."
 verify {
-  method: "observation"
-  pass_condition: "The requested version and profile appear in the created context (glGetString(GL_VERSION))."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The loop calls swap buffers and poll events on every iteration."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Closing the window makes the loop condition false and glfwTerminate runs."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Code inspection confirms glfw.init() precedes every glfw.window_hint() and glfw.create_window() call"
+    limit: "Code order check cannot catch implicit context creation inside a third-party framework wrapper"
 }
 sources: "learnopengl-hello-window"

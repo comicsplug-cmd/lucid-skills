@@ -1,62 +1,40 @@
 id: "textures-sample-texture-with-explicit-state"
 principle_id: "coordinates-zero-to-one"
 title: "Author UVs in 0. 1 and state the wrap, filter and colour space explicitly."
-when: "A texture tiles unexpectedly or stretches at the edges. Textures look washed out or too dark after lighting. Configuring sampler parameters for a new material."
-when_not: "The scope of 'Coordinates Zero to One' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Unwrapping a 3D model or assigning UV coordinates to a quad sprite that must map exactly onto one texture image."
+when_not: "When the bounded break condition holds: Procedural or tiling UVs beyond 0. 1 are legitimate when wrapping is intended. Accidental out-of-range UVs are the defect."
+prerequisites: "Current textures artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for graphics"
 steps {
-  instruction: "Author UV coordinates from (0,0) to (1,1) unless tiling is intended."
-  condition: "always"
-  expected: "Observable result after completing 'Author UV coordinates from (0,0) to (1,1) unless tiling is intended'"
+    instruction: "Map bottom-left of quad to UV (0,0) (or top-left per image loader convention — state convention explicitly) and opposite corners to (1,1)"
+    condition: "During application of this principle"
+    expected: "Full texture spans quad with zero stretching or cropping"
 }
 steps {
-  instruction: "Choose the wrap mode explicitly: repeat for tiling, clamp to edge for single images."
-  condition: "always"
-  expected: "Observable result after completing 'Choose the wrap mode explicitly: repeat for tiling, clamp to edge for single images'"
+    instruction: "Keep all UV coordinates inside [0.0, 1.0] range for non-tiling atlas or single-image materials"
+    condition: "During application of this principle"
+    expected: "Texture sampler never wraps to opposite edge of image on UV > 1"
 }
 steps {
-  instruction: "State filtering and mipmap modes for every sampler instead of relying on driver defaults."
-  condition: "always"
-  expected: "Observable result after completing 'State filtering and mipmap modes for every sampler instead of relying on driver defaults'"
-}
-steps {
-  instruction: "Decode colour textures to linear on sample, light in linear space, encode once at output."
-  condition: "always"
-  expected: "Observable result after completing 'Decode colour textures to linear on sample, light in linear space, encode once at output'"
-}
-steps {
-  instruction: "State the sampling contract in the material definition next to the texture path."
-  condition: "always"
-  expected: "Observable result after completing 'State the sampling contract in the material definition next to the texture path'"
+    instruction: "When packing multiple sprites into an atlas, compute sub-rect UVs as (atlasX + localU * rectW, atlasY + localV * rectH)"
+    condition: "During application of this principle"
+    expected: "Sub-sprite samples only its atlas region without bleeding"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Coordinates Zero to One code artifact 1"
-  language: "python"
-  body: "def wrap(uv: float, mode: str) -> float:\n    if mode == \"repeat\":\n        return uv - int(uv) if uv >= 0 else uv - int(uv) + 1.0\n    if mode == \"clamp\":\n        return min(1.0, max(0.0, uv))\n    raise ValueError(mode)\n\nfor mode in (\"repeat\", \"clamp\"):\n    print(mode, [round(wrap(u, mode), 2) for u in (-0.25, 0.0, 0.5, 1.0, 1.25, 2.5)])\n# repeat: [-0.25, 0.0, 0.5, 0.0, 0.25, 0.5]  -> tiles the image\n# clamp:  [0.0, 0.0, 0.5, 1.0, 1.0, 1.0]    -> stretches the edge texel"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "UV convention map for a 4-vertex textured quad (OpenGL bottom-left origin)"
+    body: "Quad vertex order (CCW from bottom-left):\n  v0 bottom-left  pos=(-0.5,-0.5,0) -> uv=(0.0, 0.0)\n  v1 bottom-right pos=( 0.5,-0.5,0) -> uv=(1.0, 0.0)\n  v2 top-right    pos=( 0.5, 0.5,0) -> uv=(1.0, 1.0)\n  v3 top-left     pos=(-0.5, 0.5,0) -> uv=(0.0, 1.0)\n\n-> Rasterization interpolates uv linearly across screen-space triangles via perspective correction.\nnote: PNG/JPG decoders often load top row first. If image appears upside-down, either flip UV v -> 1.0 - v once or load with stbi_set_flip_vertically_on_load(true); never flip both places."
 }
-pitfalls: "UVs slightly above 1 with default repeat → a thin strip of the opposite edge appears."
-pitfalls: "Lighting gamma-encoded textures directly → dark, muddy shading. Blend and light in linear."
-pitfalls: "Relying on default filtering → different results across drivers and at different scales."
-pitfalls: "No mipmaps on minified textures → shimmering and aliasing in motion."
-verify {
-  method: "observation"
-  pass_condition: "Out-of-range UVs only appear where tiling is intended."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: Procedural or tiling UVs beyond 0. 1 are legitimate when wrapping is intended."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to textures rules before proceeding."
 }
+pitfalls: "Coordinates outside that range are the wrapping cases."
+pitfalls: "Inside it, every texel lookup is interpolation between declared endpoints."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Procedural or tiling UVs beyond 0. 1 are legitimat...)."
 verify {
-  method: "observation"
-  pass_condition: "Wrap mode is set explicitly for every sampler (repeat or clamp)."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Colour textures are decoded to linear and the final output encoded once."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Minified textures show no shimmer in motion (mipmaps enabled)."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "UV vertex attribute array values lie in [0,1] and opposite quad corners span exactly 1.0 delta"
+    limit: "Static UV bounds do not catch V-flip convention mismatch with texture upload orientation"
 }
 sources: "learnopengl-textures"
-sources: "wikipedia-gamma-correction"

@@ -3,20 +3,16 @@ name: "Attribute Limits"
 law: "The number of vertex attributes a shader can declare is capped by the hardware."
 why: "Every attribute consumes a hardware slot. A layout that exceeds the guaranteed minimum works on one GPU and fails on another."
 how: "Pack data into vectors and stay within the guaranteed minimum of 16 four-component attributes."
-scope: "Situations in Geometry that involve attribute limits."
+scope: "Applies to geometry work in Graphics when declaring many separate `in` attributes on a vertex shader (position, 2 uv sets, tangent, bitangent, weights, custom colours) and. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A known target GPU may let more attributes when the deployment hardware is fixed and checked. Assuming more than the guaranteed minimum on unknown hardware is the defect."
-  justification: "In the stated situation the trade-off for 'Attribute Limits' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A known target GPU may let more attributes when the deployment hardware is fixed and checked. Assuming more than the guaranteed minimum on unknown hardware is the defect."
+    justification: "This exception is permitted only for the stated geometry situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Every attribute consumes a hardware slot. A layout that exceeds the guaranteed minimum works on one GPU and fa. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "learnopengl-hello-triangle"
-  relevance: "Source supports principle 'Attribute Limits' (attribute-limits) of Geometry: The number of vertex attributes a shader can declare is capped by the hardware."
-}
-evidence {
-  source_id: "learnopengl-shaders"
-  relevance: "Source supports principle 'Attribute Limits' (attribute-limits) of Geometry: The number of vertex attributes a shader can declare is capped by the hardware."
+    source_id: "learnopengl-shaders"
+    relevance: "Provides the source basis for geometry practice on attribute: the cited passage informs how to pack data into vectors and stay within the guaranteed minimum of 16 four-component attributes."
 }
 related_guides: "geometry-organization-specified"
 related_guides: "geometry-primitives-drawn"

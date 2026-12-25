@@ -1,61 +1,40 @@
 id: "webgl-query-capabilities-and-fall-back"
 principle_id: "minimum-capability-mode"
 title: "Query device capabilities at startup and keep a fallback when no context exists."
-when: "Starting a WebGL renderer for a public web page. A feature works on one device and fails on another. Deciding between WebGL 2 features and broader reach."
-when_not: "The scope of 'Minimum Capability Mode' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Shipping an ambitious WebGL2 feature (MSAA HDR post-processing, GPU particle simulation via transform feedback) to a broad audience with unknown hardware."
+when_not: "When the bounded break condition holds: A flagship experience may require extensions when a simpler fallback is offered beside it. Offering only the minimum where the audience expects more is a product choice, not a default."
+prerequisites: "Current webgl artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for graphics"
 steps {
-  instruction: "Try WebGL 2 first and fall back to WebGL 1 only for browsers without it."
-  condition: "always"
-  expected: "Observable result after completing 'Try WebGL 2 first and fall back to WebGL 1 only for browsers without it'"
+    instruction: "Define the baseline feature set that runs on any WebGL1/minimum-capability device (no float textures, no transform feedback, low shader loop counts)"
+    condition: "During application of this principle"
+    expected: "Baseline shader set compiles and runs on lowest-tier device profile"
 }
 steps {
-  instruction: "Handle a missing context with a visible fallback instead of throwing."
-  condition: "always"
-  expected: "Observable result after completing 'Handle a missing context with a visible fallback instead of throwing'"
+    instruction: "Feature-flag advanced passes behind explicit capability booleans from startup probe rather than browser sniffing"
+    condition: "During application of this principle"
+    expected: "High-end path activates only when float RT + required extensions verified"
 }
 steps {
-  instruction: "Query limits (MAX_VERTEX_ATTRIBS and friends) and extensions at startup. Never assume them."
-  condition: "always"
-  expected: "Observable result after completing 'Query limits (MAX_VERTEX_ATTRIBS and friends) and extensions at startup. Never assume them'"
-}
-steps {
-  instruction: "Keep a minimum-capability path for the broadest reach where features are optional."
-  condition: "always"
-  expected: "Observable result after completing 'Keep a minimum-capability path for the broadest reach where features are optional'"
-}
-steps {
-  instruction: "Log the reported version, limits and enabled extensions with the session."
-  condition: "always"
-  expected: "Observable result after completing 'Log the reported version, limits and enabled extensions with the session'"
+    instruction: "Route unsupported capability flags to minimum path with matched camera and scene layout so visual framing stays consistent"
+    condition: "During application of this principle"
+    expected: "Low-end user sees complete scene content in simplified shading"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Minimum Capability Mode code artifact 1"
-  language: "javascript"
-  body: "function createContext(canvas) {\n  const gl = canvas.getContext(\"webgl2\") || canvas.getContext(\"webgl\");\n  if (!gl) {\n    document.getElementById(\"fallback\").hidden = false;\n    return null;\n  }\n  const limits = {\n    version: typeof WebGL2RenderingContext !== \"undefined\" && gl instanceof WebGL2RenderingContext ? 2 : 1,\n    maxAttribs: gl.getParameter(gl.MAX_VERTEX_ATTRIBS),\n    maxTexture: gl.getParameter(gl.MAX_TEXTURE_SIZE),\n    floatTextures: !!gl.getExtension(\"OES_texture_float\"),\n  };\n  console.log(\"WebGL\", limits);\n  return { gl, limits };\n}"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Two-tier capability profile contract for a WebGL scene renderer"
+    body: "Baseline (minimum-capability mode — always required to work):\n  API: WebGL1 or WebGL2 common subset\n  Render targets: RGBA8 UNSIGNED_BYTE only (no EXT_color_buffer_float)\n  Lighting: per-pixel single directional light, no shadow map (fake blob shadow quad)\n  Post-process: none (direct canvas draw)\n  Shaders: unrolled loops <= 8 iterations, mediump float precision in fragment\n\nEnhanced (enabled only when probe reports EXT_color_buffer_float && maxTex >= 4096):\n  HDR RGBA16F framebuffer + bloom pass + PCF shadow map 1024px\n\nFallback switch: caps.hdr && caps.maxTex >= 4096 -> enhanced else baseline.\nnote: Both tiers load identical scene graph and camera state so user never loses content, only post-effects."
 }
-pitfalls: "Assuming WebGL 2 everywhere → older or locked-down browsers get a blank canvas."
-pitfalls: "Assuming an extension exists → the call silently returns null or throws."
-pitfalls: "No fallback when getContext returns null → a broken page with no explanation."
-pitfalls: "Hard-coding limits from the dev machine → layouts fail on smaller GPUs."
-verify {
-  method: "observation"
-  pass_condition: "GetContext returning null produces a visible fallback, not an exception."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: A flagship experience may require extensions when a simpler fallback is offered"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to webgl rules before proceeding."
 }
+pitfalls: "Configured to only the bare minimum feature set, the mode lets code run anywhere."
+pitfalls: "It is the conservative floor under a broad audience."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A flagship experience may require extensions when ...)."
 verify {
-  method: "observation"
-  pass_condition: "Limits and extensions are read with getParameter/getExtension before use."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The WebGL version actually in use is logged at startup."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The page renders on a device without WebGL 2 (or shows the fallback)."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Minimum-capability mode renders scene end-to-end on a mocked context with all optional extensions returning null"
+    limit: "Mocked extension absence does not cover drivers that advertise an extension but implement it slowly"
 }
 sources: "mdn-webgl-api"

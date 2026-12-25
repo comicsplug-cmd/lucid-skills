@@ -1,35 +1,42 @@
 id: "geometry-organization-specified"
 principle_id: "organization-specified"
 title: "Keep buffer layout and attribute declarations describing the same organization,."
-when: "When working on geometry and the rule 'Organization Specified' applies. How vertex data is organized is specified by the shader's input variables."
-when_not: "The scope of 'Organization Specified' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Interleaving position, normal, and UV floats in a single VBO or splitting them into separate VBOs and matching vertexAttribPointer strides."
+when_not: "When the bounded break condition holds: Interleaved or separate buffers may be reorganised as long as buffer layout and shader declarations change together. Changing one side alone is the defect."
+prerequisites: "Current geometry artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for graphics"
 steps {
-  instruction: "Keep buffer layout and attribute declarations describing the same organization, updated together."
-  condition: "always"
-  expected: "Observable result after completing 'Keep buffer layout and attribute declarations describing the same organization, updated together'"
+    instruction: "Write the vertex struct layout on paper first (byte offset, size, type, normalized flag for every attribute)"
+    condition: "During application of this principle"
+    expected: "Offset table sums to exact sizeof(Vertex)"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: interleaved or separate buffers may be reorganised as long as buffer layout and shader declarations change together."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: interleaved or separate buffers may be reorganised as long as buffer layout and shader declarations change together'"
+    instruction: "Compute stride as total vertex byte size and offset as byte offset from start of vertex (offsetof)"
+    condition: "During application of this principle"
+    expected: "Stride matches sizeof(Vertex) and offsets never drift when struct fields reorder"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "When layout changes, update C struct, VAO attrib pointer setup, and shader `layout(location=...)` in one commit"
+    condition: "During application of this principle"
+    expected: "Interleaved test draw renders geometry without skewed or stretched vertices"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Interleaved vertex layout table bound with offsetof and matching shader locations"
+    language: "cpp"
+    body: "struct Vertex {\n    float pos[3];    // location 0, offset 0\n    float normal[3]; // location 1, offset 12\n    float uv[2];     // location 2, offset 24\n};                   // sizeof(Vertex) = 32 bytes\n\nvoid bindVertexFormat(unsigned vao, unsigned vbo) {\n    if (vao == 0 || vbo == 0) return;\n    glBindVertexArray(vao);\n    glBindBuffer(GL_ARRAY_BUFFER, vbo);\n    const int stride = static_cast<int>(sizeof(Vertex));\n    glEnableVertexAttribArray(0);\n    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, stride, (void*)0);\n    glEnableVertexAttribArray(1);\n    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, stride, (void*)12);\n    glEnableVertexAttribArray(2);\n    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, stride, (void*)24);\n}"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Interleaved or separate buffers may be reorganised as long as buffer layout and"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to geometry rules before proceeding."
 }
 pitfalls: "To define how the vertex data is organized we specify the input variables."
 pitfalls: "The layout in memory and the declarations in GLSL are one contract in two places."
-pitfalls: "Changing one side alone is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Interleaved or separate buffers may be reorganised...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that how vertex data is organized is specified by the shader's input variables."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The defect is absent: changing one side alone does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Byte offsets 0/12/24 and stride 32 match struct declaration and location indices 0/1/2 match shader @location qualifiers"
+    limit: "Does not detect wrong normalization flag on integer attributes (use glVertexAttribIPointer for ints)"
 }
 sources: "learnopengl-hello-triangle"
 sources: "learnopengl-shaders"

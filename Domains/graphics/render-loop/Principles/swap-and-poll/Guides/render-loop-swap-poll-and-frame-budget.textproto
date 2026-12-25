@@ -1,62 +1,41 @@
 id: "render-loop-swap-poll-and-frame-budget"
 principle_id: "swap-and-poll"
 title: "Swap and poll every frame, and keep each frame inside the display budget."
-when: "Writing or reviewing an animation loop. An animation stutters or drops frames. Deciding whether a frame's work fits the display budget."
-when_not: "The scope of 'Swap and Poll' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Writing the body of a native OpenGL (GLFW) while-loop and ordering buffer swap, input polling, and stop-condition checks."
+when_not: "When the bounded break condition holds: An offscreen or headless render may skip swap and poll because no window exists. Skipping them in a windowed app is the defect."
+prerequisites: "Current render loop artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for graphics"
 steps {
-  instruction: "Run one loop that draws and handles input until an explicit stop condition."
-  condition: "always"
-  expected: "Observable result after completing 'Run one loop that draws and handles input until an explicit stop condition'"
+    instruction: "Render the frame into the back buffer with glClear, draw calls, and HUD overlays"
+    condition: "During application of this principle"
+    expected: "Back buffer contains complete new frame before swap"
 }
 steps {
-  instruction: "Swap buffers and poll events every iteration of a windowed loop."
-  condition: "always"
-  expected: "Observable result after completing 'Swap buffers and poll events every iteration of a windowed loop'"
+    instruction: "Swap front and back buffers with glfwSwapBuffers(window) once per completed frame"
+    condition: "During application of this principle"
+    expected: "Display presents whole completed frame without tearing artifacts from partial draws"
 }
 steps {
-  instruction: "Drive browser animation from requestAnimationFrame so frames align with repaints."
-  condition: "always"
-  expected: "Observable result after completing 'Drive browser animation from requestAnimationFrame so frames align with repaints'"
-}
-steps {
-  instruction: "Measure frame time against the cadence (16. 7 ms at 60 Hz) and log overruns."
-  condition: "always"
-  expected: "Observable result after completing 'Measure frame time against the cadence (16. 7 ms at 60 Hz) and log overruns'"
-}
-steps {
-  instruction: "Cut or defer work that exceeds the budget instead of letting the loop fall behind."
-  condition: "always"
-  expected: "Observable result after completing 'Cut or defer work that exceeds the budget instead of letting the loop fall behind'"
+    instruction: "Poll OS input/window events with glfwPollEvents() every iteration before evaluating glfwWindowShouldClose(window)"
+    condition: "During application of this principle"
+    expected: "Keyboard Esc press registers within one frame and loop exits cleanly"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Swap and Poll code artifact 1"
-  language: "javascript"
-  body: "let last = performance.now();\nlet worst = 0;\n\nfunction frame(now) {\n  const dt = now - last;\n  last = now;\n  worst = Math.max(worst, dt);\n  if (dt > 16.7) console.warn(`over budget: ${dt.toFixed(1)} ms`);\n  render(dt);                      // draw this frame\n  requestAnimationFrame(frame);    // ask for the next frame before the next repaint\n}\nrequestAnimationFrame(frame);"
+    kind: ARTIFACT_KIND_CODE
+    label: "Canonical GLFW render loop ordering: draw -> swap -> poll -> check stop"
+    language: "python"
+    body: "import glfw\nfrom OpenGL.GL import glClear, GL_COLOR_BUFFER_BIT, GL_DEPTH_BUFFER_BIT\n\ndef run_loop(window):\n    while not glfw.window_should_close(window):\n        # 1. Draw into back buffer\n        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)\n        render_scene()\n        # 2. Present completed frame\n        glfw.swap_buffers(window)\n        # 3. Process input and window events so callbacks update state\n        glfw.poll_events()\n        if glfw.get_key(window, glfw.KEY_ESCAPE) == glfw.PRESS:\n            glfw.set_window_should_close(window, True)"
 }
-pitfalls: "Drawing without swapping → the window stays blank."
-pitfalls: "A setTimeout or setInterval loop for animation → frames drift against the display refresh."
-pitfalls: "Heavy work inside the frame callback → overruns appear as stutter and dropped frames."
-pitfalls: "Quitting after a single draw → that is a screenshot, not an application."
-verify {
-  method: "observation"
-  pass_condition: "Every loop iteration draws, swaps and polls (or calls requestAnimationFrame)."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: An offscreen or headless render may skip swap and poll because no window"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to render-loop rules before proceeding."
 }
+pitfalls: "A loop that draws without swapping shows nothing."
+pitfalls: "One that never polls freezes the window."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: An offscreen or headless render may skip swap and ...)."
 verify {
-  method: "observation"
-  pass_condition: "Frame times are logged and stay under 16. 7 ms at 60 Hz for the interactive loop."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Over-budget frames are identified with the work that caused them."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The loop ends only on an explicit stop condition (window close, unmount, cancel)."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Each loop iteration executes exactly one swap_buffers and one poll_events call and never blocks waiting on stdin"
+    limit: "Loop order check does not guarantee frame time budget compliance on heavy scenes"
 }
 sources: "learnopengl-hello-window"
-sources: "mdn-requestanimationframe"
