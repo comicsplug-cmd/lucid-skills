@@ -441,3 +441,47 @@ fn install_domain_id_matching_a_local_directory_name_succeeds() {
     assert_ok(&out);
     assert!(skills_root.join("cli/skill.pb").is_file());
 }
+
+#[test]
+fn search_next_hint_prints_concrete_pack_path_and_no_placeholder() {
+    // Use an active domain compiled from the repo source tree into a temp dir.
+    let tmp = std::env::temp_dir().join(format!("lucid-hint-test-{}", std::process::id()));
+    let _ = std::fs::create_dir_all(&tmp);
+    assert_ok(&run_lucid(&[
+        "install",
+        "--domains",
+        "art-history",
+        "--source",
+        concat!(env!("CARGO_MANIFEST_DIR"), "/../Domains"),
+        "--root",
+        tmp.to_str().unwrap(),
+        "--no-updater",
+    ]));
+    let s = run_lucid(&[
+        "search",
+        "formal elements line colour",
+        "--root",
+        tmp.to_str().unwrap(),
+        "--top",
+        "3",
+    ]);
+    let stdout = String::from_utf8_lossy(&s.stdout);
+    assert!(
+        s.status.success(),
+        "search failed: {}",
+        String::from_utf8_lossy(&s.stderr)
+    );
+    assert!(
+        !stdout.contains("<domain-pack-path>"),
+        "placeholder leaked: {stdout}"
+    );
+    assert!(
+        stdout.contains("next: lucid retrieve "),
+        "missing next hint: {stdout}"
+    );
+    assert!(
+        stdout.contains("art-history/skill.pb"),
+        "missing concrete pack path: {stdout}"
+    );
+    let _ = std::fs::remove_dir_all(&tmp);
+}

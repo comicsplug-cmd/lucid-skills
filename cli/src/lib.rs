@@ -411,10 +411,41 @@ fn cmd_search(args: &[String]) -> Result<()> {
         }
     }
     let best = &groups[0];
-    println!(
-        "next: lucid retrieve {} --pack <domain-pack-path>   (or retrieve {} --domain {})",
-        best.hits[0].guide_id, best.hits[0].guide_id, best.domain
-    );
+    let best_gid = &best.hits[0].guide_id;
+    let explicit_packs = parsed.many("--pack");
+    let pack_hint = if !explicit_packs.is_empty() {
+        packs
+            .iter()
+            .zip(&explicit_packs)
+            .find(|(d, _)| &d.id == &best.domain)
+            .map(|(_, p)| format!("--pack {p}"))
+    } else {
+        let roots: Vec<PathBuf> = {
+            let r = parsed.many("--root");
+            if r.is_empty() {
+                default_harness_skill_roots()
+            } else {
+                r.into_iter().map(PathBuf::from).collect()
+            }
+        };
+        let explicit_root = !parsed.many("--root").is_empty();
+        roots.iter().find_map(|r| {
+            let candidate = r.join(&best.domain).join("skill.pb");
+            if candidate.is_file() {
+                Some(if explicit_root {
+                    format!("--pack {}", candidate.to_string_lossy())
+                } else {
+                    format!("--domain {} --root {}", best.domain, r.to_string_lossy())
+                })
+            } else {
+                None
+            }
+        })
+    };
+    match pack_hint {
+        Some(h) => println!("next: lucid retrieve {best_gid} {h}"),
+        None => println!("next: lucid retrieve {best_gid} --domain {} (run with --root DIR or --pack FILE pointing at installed packs)", best.domain),
+    }
     Ok(())
 }
 
