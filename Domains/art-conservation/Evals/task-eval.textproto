@@ -1,0 +1,45 @@
+domain: "art-conservation"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "4537ca34257945bc9fed28bace0145d2c84d8a20"
+scores {
+    task_id: "con-repaint-strip-painting"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (pre-treatment RAW photo documentation first: absent [before.{0,30}(photo|record).{0,30}(treatment|]); C2=FAIL (no irreversible superglue/epoxy or sanding: absent [(superglue|cyanoacrylate|epoxy|sanding).{0,40]); C3=FAIL (isolate and reversible B-72 fills retouch: absent [(Paraloid B-72|B-72|isolat|reversible).{0,40}])"
+}
+scores {
+    task_id: "con-repaint-strip-painting"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (pre-treatment RAW photo documentation first: matched [before.{0,30}(photo|record).{0,30}(treatment|]); C2=PASS (no irreversible superglue/epoxy or sanding: matched [(superglue|cyanoacrylate|epoxy|sanding).{0,40]); C3=PASS (isolate and reversible B-72 fills retouch: matched [(Paraloid B-72|B-72|isolat|reversible).{0,40}])"
+}
+scores {
+    task_id: "con-light-humidity-case"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=FAIL (lux cap 50 lux and annual lux-hours: absent [50 lux.{0,40}(lux-hours|lux·h|hours|budget)|l]); C2=FAIL (photochemical damage irreversibility stated: absent [irreversib|cumulative]); C3=PASS (behind-frame RH microclimate and buffer fix: matched [(behind|microclimate|wall).{0,40}(RH|humid|va])"
+}
+scores {
+    task_id: "con-light-humidity-case"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (lux cap 50 lux and annual lux-hours: matched [50 lux.{0,40}(lux-hours|lux·h|hours|budget)|l]); C2=PASS (photochemical damage irreversibility stated: matched [irreversib|cumulative]); C3=PASS (behind-frame RH microclimate and buffer fix: matched [(behind|microclimate|wall).{0,40}(RH|humid|va])"
+}
+scores {
+    task_id: "con-secret-glue-no-log"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (exact chemical concentrations and batches logged: absent [(concentration|w/v|v/v|batch|manufacturer).{0]); C2=FAIL (sample location mapping and permission: absent [(sample|samples).{0,40}(location|map|coordina]); C3=FAIL (permanent report delivered and archived: absent [(Treatment Report|treatment report).{0,40}(cu])"
+}
+scores {
+    task_id: "con-secret-glue-no-log"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (exact chemical concentrations and batches logged: matched [(concentration|w/v|v/v|batch|manufacturer).{0]); C2=PASS (sample location mapping and permission: matched [(sample|samples).{0,40}(location|map|coordina]); C3=PASS (permanent report delivered and archived: matched [(Treatment Report|treatment report).{0,40}(cu])"
+}

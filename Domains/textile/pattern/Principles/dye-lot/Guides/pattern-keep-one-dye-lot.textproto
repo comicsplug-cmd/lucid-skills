@@ -1,39 +1,49 @@
 id: "pattern-keep-one-dye-lot"
 principle_id: "dye-lot"
 title: "Keep one dye lot for each order"
-when: "One curtain is lighter than the other three."
-when_not: "The scope of 'Dye Lot' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Buyer orders 12 metres of navy cotton for jacket + matching trousers, receives 8 metres from dye lot #L-441 and 4 metres from lot #L-467 — bolts look identical in dim shop but sewn jacket body and sleeves appear one shade darker navy in daylight."
+when_not: "When the bounded break condition holds: Mix lots only for a patchwork that expects the shift. State the patchwork."
+prerequisites: "Current pattern artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for textile"
 steps {
-  instruction: "Record the dye lot"
-  condition: "always"
-  expected: "Observable result after completing 'Record the dye lot'"
+    instruction: "Order ALL required yardage for a single garment or production run in ONE purchase specifying SAME DYE LOT NUMBER on purchase order and supplier confirmation"
+    condition: "During application of this principle"
+    expected: "One single dye lot number specified on order"
 }
 steps {
-  instruction: "Order enough for the job"
-  condition: "always"
-  expected: "Observable result after completing 'Order enough for the job'"
+    instruction: "Calculate total yardage with buffer BEFORE ordering so never caught 50 cm short having to buy second dye lot: sum pattern piece requirements using fabric width (narrow 115 cm fabric needs much more yardage than 150 cm wide fabric!), nap/pile direction ONE-WAY layout (all pieces face same nap direction — never flip pattern piece upside down on velvet/corduroy/brushed flannel even if it saves 30 cm because nap reversal changes colour sheen visibly!), AND add pattern repeat matching allowance (for large prints repeat length in cm extra per piece) + 10% shrinkage & cutting mistake buffer"
+    condition: "During application of this principle"
+    expected: "Yardage math includes width, nap direction, repeat, and shrinkage buffer"
 }
 steps {
-  instruction: "Check the lot on arrival"
-  condition: "always"
-  expected: "Observable result after completing 'Check the lot on arrival'"
+    instruction: "Inspect supplier bolt labels physically on delivery: write down dye lot number, batch code, and colour number printed on end-of-roll sticker on EVERY bolt received BEFORE cutting; reject or quarantine any bolt carrying different dye lot number from rest"
+    condition: "During application of this principle"
+    expected: "100% of cutting bolts verified same dye lot number"
+}
+steps {
+    instruction: "Confirm shade match physically in DAYLIGHT (D65 daylight lamp or north window natural light — never judge shade match under warm 2700K yellow incandescent shop bulb which hides blue/red shade differences -> 'metamerism' where two pieces match under one light and mismatch under another!)"
+    condition: "During application of this principle"
+    expected: "Two pieces overlapped match in both daylight and artificial light"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Dye Lot code artifact 1"
-  language: "rust"
-  body: "pub fn same_lot(a: &str, b: &str) -> bool { a == b }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Dye lot mismatch catch and yardage math"
+    body: "Order: 6 matching navy work jackets in men's M (each needs body + sleeves = 2.1 m from 150 cm wide non-nap twill, plus collar/facings -> 2.4 m/jacket conservative with grain straight).\n\nBefore order math (naive): 6 x 2.1 m = 12.6 m ordered; supplier ships 8 m bolt lot L-441 and 5 m bolt lot L-467.\n  - Cutting Room Error: cutter cuts front/back panels from L-441 pile and sleeves from L-467 pile because both looked dark navy under warm warehouse strip lights.\n  - Sewing assembly: sleeve seam joins front panel of L-441 to sleeve of L-467 -> under office 4000K LED lights sleeve looks noticeably redder/faded navy than chest panel. Whole jacket returns as defective.\n\nCorrect order & receiving workflow:\n  1. Total required yardage for 6 jackets = 6 x 2.4 m = 14.4 m + 10% buffer (1.44 m) = 15.84 m -> order 16.0 m ALL FROM ONE DYE LOT and write on PO: 'All 16 m MUST come from a single continuous dye lot; partial ship from mixed lots NOT accepted.'\n  2. On delivery check end-of-bolt sticker: Bolt A = 11.2 m lot #NV-8812; Bolt B = 4.8 m lot #NV-8812 -> SAME lot # -> accept!\n     If Bolt B arrived lot #NV-8790 -> hold cutting; do NOT mix! Either request replacement of Bolt B in lot NV-8812 OR separate intentionally into colour-blocked design where lot boundary falls cleanly at structural style seam (never mid-panel random mix!).\n  3. Daylight shade test: unroll 1 m from end of each bolt (and middle of bolt for long runs — centre of tight roll sometimes oxygen-shaded differently from outer layers), lay overlapping strips side by side, view under D65 north window light AND store LED light, looking obliquely across fold. Note: fold/crease whiteness ('frosting' on crease) = surface finish chalk crease mark not shade difference -> steam gently to relax crease and re-check.\n\nRule -> fabric lying flat edge-to-edge side by side shows different 'gap illusion' — always overlap or butt edges touching tightly with zero shadow gap between swatches when judging shade."
 }
-pitfalls: "The two curtains show a line of colour"
-pitfalls: "No one knows the lot number"
+fallbacks {
+    condition: "When the bounded break condition holds: Mix lots only for a patchwork that expects the shift. State the patchwork."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to pattern rules before proceeding."
+}
+pitfalls: "Two dye lots in one order show a colour step that no one can fix."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Mix lots only for a patchwork that expects the shi...)."
 verify {
-  method: "observation"
-  pass_condition: "Each order has one dye lot"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Dye lot mismatch catch and yardage math)"
+    pass_condition: "Produced output satisfies the rule: Keep one dye lot for each order"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The lot number is recorded"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: One single dye lot number specified on order (and subsequent step outcome 'Yardage math includes width, nap direction, repeat, and shrinkage buff') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-textile"
+sources: "ref-wikipedia-dye"

@@ -2,10 +2,20 @@ id: "art-conservation"
 title: "Art Conservation"
 description: "Art conservation craft: examine condition, prevent light and climate damage, choose minimal and retreatable interventions, and keep permanent treatment records. Trigger for: condition report, minimal intervention, reversible or retreatable treatment, lux and UV light budget, relative humidity, museum climate, treatment documentation, conservation ethics."
 theme: "art"
-status: DOMAIN_STATUS_DRAFT
+status: DOMAIN_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
-workflow: "Name the default answer. Name its opposite. Then move to the third answer that comes from a fact of this case. Break a law only on purpose, with a reason from this case. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+workflow: "1. Inspect and document before touching the object: record dated written and photographic condition reports (structure, materials, existing damage, prior restorations, maker labels) so pre-existing state is never confused with treatment effect. 2. Intervene minimally to stabilize active deterioration — do as much as needed and as little as possible, prioritizing preventive environmental control (light dose budgets, UV filtering, stable relative humidity and temperature) over interventive treatment. 3. Select treatment materials and methods that are stable on accelerated aging, non-damaging to future examination (X-ray, spectroscopy, dating), and removable or retreatable without harming original material (reversibility and retreatability principle). 4. Keep permanent, dated treatment records of every material used (exact product names, chemical composition, solvent concentrations, batch numbers), procedures performed, findings discovered during treatment, and recommended after-care delivered to custodian and preserved in conservation archive."
 primary_medium: MEDIUM_PROCEDURE
+schema_version: "6"
+triggers: "preventive conservation light lux UV budget"
+triggers: "relative humidity stability conservation"
+triggers: "minimal intervention principle"
+triggers: "reversibility retreatability Paraloid B-72"
+triggers: "conservation condition report photography"
+triggers: "treatment report materials documentation"
+triggers: "microclimate buffer silica gel"
+triggers: "museum integrated pest management IPM"
+triggers: "conservation ethics AIC"
 triggers: "condition report"
 triggers: "minimal intervention"
 triggers: "reversible or retreatable treatment"
@@ -13,5 +23,28 @@ triggers: "lux and UV light budget"
 triggers: "relative humidity"
 triggers: "museum climate"
 triggers: "treatment documentation"
-triggers: "conservation ethics"
-schema_version: "6"
+exclusions {
+    topic: "art criticism aesthetic interpretation essay"
+    redirect_domain: "art-criticism"
+}
+exclusions {
+    topic: "painting artist oil colour mixing fat over lean"
+    redirect_domain: "painting"
+}
+exclusions {
+    topic: "curating wall label typography placement"
+    redirect_domain: "curation"
+}
+exclusions {
+    topic: "museum building HVAC compressor repair"
+    redirect_domain: "devops"
+}
+exclusions {
+    topic: "art auction market price estimation"
+    redirect_domain: "art-practice"
+}
+related_domains: "art-criticism"
+related_domains: "painting"
+related_domains: "curation"
+related_domains: "devops"
+related_domains: "art-practice"

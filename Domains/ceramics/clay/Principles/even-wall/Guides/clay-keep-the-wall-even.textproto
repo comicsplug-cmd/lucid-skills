@@ -1,39 +1,50 @@
 id: "clay-keep-the-wall-even"
 principle_id: "even-wall"
 title: "Keep the wall thickness even across the form"
-when: "The rim cracks away from the thick base."
-when_not: "The scope of 'Even Wall' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Potter throws pot with bottom 1.5 cm thick and rim paper-thin 3 mm on one side and 6 mm on the other — base heat concentrates moisture/drying stress causing S-cracks in base and warped oval rim in firing."
+when_not: "When the bounded break condition holds: Make a thick base on purpose for a structural foot. State the foot."
+prerequisites: "Current clay artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ceramics"
 steps {
-  instruction: "Measure the wall"
-  condition: "always"
-  expected: "Observable result after completing 'Measure the wall'"
+    instruction: "Center clay on wheel properly before opening (un-centered clay guarantees one thin side and one thick side — hold hands firm sponge-damp for 20–30 seconds smoothing cylinder until no wobble)"
+    condition: "During application of this principle"
+    expected: "Cylinder spins true with zero visible wobble at rim and wall"
 }
 steps {
-  instruction: "Thin the thick area"
-  condition: "always"
-  expected: "Observable result after completing 'Thin the thick area'"
+    instruction: "Open floor with controlled depth keeping minimum base thickness planned (leave ~6–8 mm clay in floor at opening if trimming foot ring later down to 4–5 mm finished base — never push finger through bottom onto bat)"
+    condition: "During application of this principle"
+    expected: "Floor thickness measured before pulling walls (finger depth test at inside centre minus outside bottom height)"
 }
 steps {
-  instruction: "Check base and rim"
-  condition: "always"
-  expected: "Observable result after completing 'Check base and rim'"
+    instruction: "Pull walls in 3–4 systematic upward pulls with outside hand supporting inside finger at exact same height (inside and outside fingers move together level across height so clay compresses evenly rather than scraping thin waist then thick belly)"
+    condition: "During application of this principle"
+    expected: "Wall thickness measured with split caliper at bottom curve, mid-belly, and upper shoulder stays within tight band (e.g. 4 mm base -> 3.5 mm belly -> 3 mm upper wall — gentle even taper thicker at base for structural support, never sudden waist thinner than rim)"
+}
+steps {
+    instruction: "Compress rim and base junction: sponge rim with chamois leather folded over rim rolling smooth and compressing cut particles, rib-compress interior bottom curve corner between wall and floor so sharp 90° inside corner removed (stress riser crack magnet)"
+    condition: "During application of this principle"
+    expected: "Rim rounded smooth and interior floor-wall curve continuous arc"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Even Wall code artifact 1"
-  language: "rust"
-  body: "pub fn even(min: f32, max: f32) -> bool { max - min < 0.3 }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Wall thickness profile specification for thrown stoneware cylinder"
+    body: "Piece: 20 cm tall stoneware storage jar (stoneware body cone 6, total greenware wet thickness measured with needle calipers).\n\nTarget greenware wall profile:\n  Zone                   | Distance from base | Target green thickness | Reason\n  -----------------------+--------------------+------------------------+---------------------------------\n  Foot ring (trimmed dry) | 0–8 mm             | 4.5–5 mm solid base     | supports body weight in glaze firing\n  Lower curve / belly base| 10–30 mm           | 4.5–5.0 mm             | smooth transition, no heavy puddle\n  Mid belly              | 60–120 mm          | 4.0–4.5 mm             | maximum width needs slight body\n  Shoulder               | 140–175 mm         | 3.8–4.2 mm             | even support taper toward neck\n  Neck / rim             | 180–200 mm         | 3.5 mm                  | thin enough to look refined, thick enough to resist warping\n\nHow to check while throwing on wheel (stop wheel, measure with calipers):\n  - Insert pointed caliper probe inside at 8 cm height and position other point outside wall at same height -> reads e.g. 4.2 mm.\n  - Move caliper to 16 cm height -> if reads 2.2 mm while rim reads 5 mm, upper wall too thin relative to thick lip -> pull thicker collar rib from shoulder up.\n  - Common failure: 7 mm thick foot + 2 mm thin mid-wall + 7 mm thick rolled rim -> firing shrinkage differential creates stress ring at thin mid-wall causing hairline crack after bisque!\n\nDrying rule -> cover rim and foot with plastic loosely first 12–24h (evens slow dry from thick foot and thin rim at same rate) before drying to bone-dry; never dry thick-footed pots in hot drafty kiln room overnight."
 }
-pitfalls: "The rim cracks in drying"
-pitfalls: "The form warps in the kiln"
+fallbacks {
+    condition: "When the bounded break condition holds: Make a thick base on purpose for a structural foot. State the foot."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to clay rules before proceeding."
+}
+pitfalls: "A thin wall beside a thick wall dries at a different rate and cracks."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Make a thick base on purpose for a structural foot...)."
 verify {
-  method: "observation"
-  pass_condition: "The wall is even across the form"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Wall thickness profile specification for thrown stoneware cy)"
+    pass_condition: "Produced output satisfies the rule: Keep the wall thickness even across the form"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The base thickness has a reason"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Cylinder spins true with zero visible wobble at rim and wall (and subsequent step outcome 'Floor thickness measured before pulling walls (finger depth test at in') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-ceramics"
+sources: "ref-wikipedia-potter-s-wheel"
+sources: "ref-wikipedia-potter-s-wheel-2"

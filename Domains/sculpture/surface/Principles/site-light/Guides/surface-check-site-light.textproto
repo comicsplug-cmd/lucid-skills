@@ -1,39 +1,50 @@
 id: "surface-check-site-light"
 principle_id: "site-light"
 title: "Check the finish in the site light"
-when: "The surface glares in the sun on site."
-when_not: "The scope of 'Site Light' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Sculptor finishes polished bronze or pale marble in windowless north-facing workshop under soft diffuse lamps — then installs in plaza with hard directional western sunset sun where mirror-polished surface creates blinding glare reflecting straight into pedestrians' eyes."
+when_not: "When the bounded break condition holds: Check in studio light only for an indoor work with fixed light. State the light."
+prerequisites: "Current surface artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for sculpture"
 steps {
-  instruction: "Take a sample to the site"
-  condition: "always"
-  expected: "Observable result after completing 'Take a sample to the site'"
+    instruction: "Visit actual installation site at multiple times of day and seasons' representative sun angles (morning, noon, late afternoon low sun, overcast day, night artificial lighting) and record sun path direction, duration of direct sun on sculpture face, and surrounding reflective surfaces (glass curtain wall across plaza bouncing intense reflected sun)"
+    condition: "During application of this principle"
+    expected: "Site sun-path and reflection observations logged"
 }
 steps {
-  instruction: "Check the site light"
-  condition: "always"
-  expected: "Observable result after completing 'Check the site light'"
+    instruction: "Take actual physical finish sample (e.g. 30x30 cm patinated bronze coupon or 30x30 cm finished stone sample mounted on board) to SITE and view it in real site light at the viewing angles pedestrians/visitors will stand — never judge finish only on workshop laptop screen"
+    condition: "During application of this principle"
+    expected: "Physical finish samples checked at site at morning/noon/evening"
 }
 steps {
-  instruction: "Change the finish if needed"
-  condition: "always"
-  expected: "Observable result after completing 'Change the finish if needed'"
+    instruction: "Adjust finish texture/angle according to glare and shadow reading on site (if plaza gets hard low western sun causing mirror glare, move from mirror polish to satin honed directional brush finish which diffuses specular into soft glow; if site is in deep narrow urban canyon shadow all day, increase value contrast of patina highlights or use lighter background value so sculpture doesn't vanish into dark wall)"
+    condition: "During application of this principle"
+    expected: "Chosen finish reads cleanly under worst-case site lighting"
+}
+steps {
+    instruction: "Check uplighting/nightscape lighting installed on site: verify fixture aim angle avoids glare in viewer eyes and doesn't flatten sculpture modelling (uplight from directly below chin casts upward shadows — dramatic for monuments if intended, eerie/horror-mask if unintentional)"
+    condition: "During application of this principle"
+    expected: "Daylight and night-lighting checks documented before final surface run"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Site Light code artifact 1"
-  language: "rust"
-  body: "pub fn glare_ok(reflect: f32, limit: f32) -> bool { reflect <= limit }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Finish adjustment after site sample test in plaza"
+    body: "Project: 2.6 m abstract bronze arc on glass-walled office plaza.\n\nWorkshop test: high mirror polish (buffed to 3000-grit shine) looked gorgeous in soft diffuse workshop.\n\nSite coupon test (15 cm x 15 cm mirror-polished bronze plate taken to plaza):\n  - 8:00 am: oblique eastern sun -> bright crisp specular sheen, highlights form curvature well.\n  - 12:30 pm: overhead sun -> mirrored patch reflects concrete grey sky; sculpture reads flat mid-grey cutout.\n  - 16:45–17:30 (worst case): low sun hits glass office curtain wall across plaza and REFLECTS directly onto sculpture's polished front concave face, bouncing glare straight toward entry seating area where people sit — test viewer at bench squints covering eyes.\n  - Night: plaza floodlights aimed from low front-left at 25° elevation -> upward nose-like shadows on concave arc interior, dramatic but distorted.\n\nFinish adjustment before production patina:\n  - Change primary viewing face from mirror polish to directional satin satin-brush / fine sand-scotch finish (600-grit linear grain aligned along arc flow) -> spreads specular glare into gentle wide band instead of blinding mirror hotspot, and warm golden-brown liver-of-sulphur base patina with wax keeps warm metallic response even under flat overcast sky.\n  - Keep small recessed polished line accents on inner ridge edges for crisp light-catching glints without broad mirror plane.\n  - Coordinate with lighting installer: add 2° tilt shift + barn-door baffle on plaza floodlight so light grazes side of form (3/4 side-grazing at 45° horizontal offset instead of dead-on front chin shadow).\n\nRe-test coupon with satin finish at 17:00 -> warm glow, zero eye-glare hotspot, clear form curvature."
 }
-pitfalls: "The surface glares in the sun"
-pitfalls: "The colour changes on site"
+fallbacks {
+    condition: "When the bounded break condition holds: Check in studio light only for an indoor work with fixed light. State the light."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to surface rules before proceeding."
+}
+pitfalls: "A finish that looks good in the studio can fail in direct sun."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Check in studio light only for an indoor work with...)."
 verify {
-  method: "observation"
-  pass_condition: "The finish is checked on site"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Finish adjustment after site sample test in plaza)"
+    pass_condition: "Produced output satisfies the rule: Check the finish in the light of the site"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The glare stays under the limit"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Site sun-path and reflection observations logged (and subsequent step outcome 'Physical finish samples checked at site at morning/noon/evening') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-sculpture"
+sources: "ref-wikipedia-sculpture-5"
+sources: "ref-wikipedia-sculpture-6"

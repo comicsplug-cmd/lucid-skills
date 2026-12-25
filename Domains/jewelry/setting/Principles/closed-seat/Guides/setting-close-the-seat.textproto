@@ -1,39 +1,55 @@
 id: "setting-close-the-seat"
 principle_id: "closed-seat"
 title: "Close the seat so the stone cannot lift"
-when: "The stone lifts and catches on a sweater."
-when_not: "The scope of 'Closed Seat' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Jeweler cuts stone seat floor in bezel too deep and prongs too short so after pushing prongs over top of stone the metal edges stop ON TOP of crown facets above girdle — bezel looks closed but stone lifts right out of setting under normal wear."
+when_not: "When the bounded break condition holds: Leave the seat open only for a temporary show setting. State the temporary use."
+prerequisites: "Current setting artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for jewelry"
 steps {
-  instruction: "Check the seat edge"
-  condition: "always"
-  expected: "Observable result after completing 'Check the seat edge'"
+    instruction: "Understand seat anatomy: gemstone held by metal bearing surface UNDER and AGAINST its girdle (widest outer rim of stone — bezel lip or prong tip must contact girdle and overlap slightly onto pavilion/crown edge AT girdle level, NEVER resting solely on top of crown facets above girdle where stone can drop downward or lever upward out)"
+    condition: "During application of this principle"
+    expected: "Girdle position height measured and marked inside setting"
 }
 steps {
-  instruction: "Close it over the girdle"
-  condition: "always"
-  expected: "Observable result after completing 'Close it over the girdle'"
+    instruction: "Cut bearing seat depth matched to measured stone girdle depth: measure stone depth and girdle position from culet/table -> cut seat using setting burr at angle matching pavilion angle (~40–42° for standard round brilliant pavilion) so stone sits level horizontally inside setting and girdle rests flat on seat ledge (not tilted wobble on one side)"
+    condition: "During application of this principle"
+    expected: "Seat burr angle matches stone pavilion profile so stone sits flat level"
 }
 steps {
-  instruction: "Pull the stone lightly"
-  condition: "always"
-  expected: "Observable result after completing 'Pull the stone lightly'"
+    instruction: "Ensure sufficient metal coverage above girdle for secure retention: prong tips should cover OVER girdle onto crown surface by ~0.4–0.8 mm (depending on stone size, prongs reaching near crown belly between table edge and girdle — NOT just barely kissing top of girdle, and NEVER so long they cover table flat facet leaving bulky metal roof!) and bezel wall rim height set to reach ~30–40% of crown height above girdle before pushing lip over"
+    condition: "During application of this principle"
+    expected: "Metal claw/bezel overlap extends securely past girdle onto crown surface"
+}
+steps {
+    instruction: "Check proper setting push & tool technique: push bezel lip INWARD horizontally with bezel pusher (not straight down hammering which crimps and dents metal over stone edge), working around circumference in small opposite sections evenly until bezel lip lies flush against crown with zero daylight gap visible at 10x magnification; for prongs use prong pusher at 45° inward-down angle to bend tips smoothly over girdle without kinking prong neck"
+    condition: "During application of this principle"
+    expected: "Zero visible gap between metal tip and stone crown surface under 10x loupe"
+}
+steps {
+    instruction: "Test retention gently: tug stone laterally with fingernail / gentle stone-gripper test and tap lightly on wooden bench block — stone does not shift, rattle, or rotate; inspect stone girdle for chipping damage caused by excessive pressure"
+    condition: "During application of this principle"
+    expected: "Stone immobile under gentle retention test with zero chipped girdle"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Closed Seat code artifact 1"
-  language: "rust"
-  body: "pub fn closed(gap: f32) -> bool { gap <= 0.02 }"
+    kind: ARTIFACT_KIND_DIAGRAM
+    label: "Cross-section of secure bezel and prong girdle seating"
+    body: "Correct bezel cross-section (girdle supported underneath, lip closed over crown):\n\n          table (flat top facet)\n      +-----------------------+\n      |      crown facet      |\n   ___|                       |___   <- bezel lip rolled INWARD sitting FLUSH on crown surface\n  |   ^ lip overlap covers       |       past girdle by ~0.5 mm — NO daylight gap!\n  |   | 0.5 mm onto crown        |\n  |   +-----------------------+  |   <- GIRDLE line (widest point of stone)\n  |      pavilion facets      |  |       metal wall bears UNDER girdle\n  |        \\               /   |  |\n  |         \\             /    |  |\n  +----------\\____v______/-----+--+  <- setting SEAT ledge supporting pavilion angle\n\nWrong seating A ('lid on crown' — lip closes too low/short so lip sits ABOVE girdle on crown facet):\n  Lip touches crown facet at y=+0.6 mm ABOVE girdle -> pushing inward slides metal UP toward table instead of trapping stone downward into seat; stone falls straight down/out of seat! (Cause: prongs too short OR seat cut too deep so girdle sits too far down below prong tips.)\n\nWrong seating B ('pinching girdle knife-edge'): bezel wall thickness too thin razor edge pressed HARD into soft stone girdle (opal, emerald) -> cuts INTO girdle chipping stone.\nFix -> bezel wall thickness appropriate for stone hardness (0.6–0.8 mm gold wall for bezel setting medium stone; thicker for heavy wear ring), smooth rounded inner burr lip, gentle inward rolling push rather than hammer smash.\n\n10x Loupe final checklist:\n  [ ] No bright light line visible between metal lip and stone crown anywhere around 360°.\n  [ ] Stone table sits parallel to ring gallery plane (not cocked at 10° tilt).\n  [ ] All 4+ prongs have equal contact length and shape symmetry.\n  [ ] Girdle shows zero new chips or fractures compared to pre-setting loupe photos."
 }
-pitfalls: "The stone catches on cloth"
-pitfalls: "The stone turns in the seat"
+fallbacks {
+    condition: "When the bounded break condition holds: Leave the seat open only for a temporary show setting. State the temporary use."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to setting rules before proceeding."
+}
+pitfalls: "An open seat lets the stone lift and catch on cloth."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Leave the seat open only for a temporary show sett...)."
 verify {
-  method: "observation"
-  pass_condition: "The seat closes over the stone"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Cross-section of secure bezel and prong girdle seating)"
+    pass_condition: "Produced output satisfies the rule: Close the seat so that the stone cannot lift"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The pull test holds"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Girdle position height measured and marked inside setting (and subsequent step outcome 'Seat burr angle matches stone pavilion profile so stone sits flat leve') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-jewelry"
+sources: "ref-wikipedia-jewellery-2"
+sources: "ref-wikipedia-gemstone"

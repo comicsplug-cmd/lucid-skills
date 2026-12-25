@@ -1,39 +1,50 @@
 id: "structure-size-the-armature-for-load"
 principle_id: "armature-load"
 title: "Size the armature for the wet load"
-when: "The armature bends as the clay dries."
-when_not: "The scope of 'Armature Load' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Building tall clay figure with thin welding rods jammed into PVC pipe frame with no triangulation — wet clay adds 400 kg and sculpture sags sideways, bends neck armature by 8 cm overnight, or collapses off stand mid-carving."
+when_not: "When the bounded break condition holds: Use a light armature only for a small hand-held work. State the size."
+prerequisites: "Current structure artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for sculpture"
 steps {
-  instruction: "Compute the wet weight"
-  condition: "always"
-  expected: "Observable result after completing 'Compute the wet weight'"
+    instruction: "Compute total dead load from material volume x wet material density BEFORE sizing armature (wet sculpting clay ~1,700–2,000 kg/m³ -> 0.5 m³ wet clay = 850–1,000 kg; plaster ~1,900 kg/m³ set; concrete ~2,400 kg/m³ — compute volume per body segment: legs, torso, head, arms separately)"
+    condition: "During application of this principle"
+    expected: "Segment wet weights summed with 2x safety factor on live/handling loads"
 }
 steps {
-  instruction: "Size the armature"
-  condition: "always"
-  expected: "Observable result after completing 'Size the armature'"
+    instruction: "Size load-bearing structural steel skeleton for compressive/bending stress and stiffness (deflection, not just ultimate breaking strength — use deflection limit L/200 for working armature so overhang doesn't visibly sag) and weld gusset triangulation at cantilever joints (neck/shoulder/hip joints — triangles resist racking where rectangles hinge and fold)"
+    condition: "During application of this principle"
+    expected: "Main vertical core, horizontal crossbars, and diagonal triangulation sized for computed moments"
 }
 steps {
-  instruction: "Test the flex"
-  condition: "always"
-  expected: "Observable result after completing 'Test the flex'"
+    instruction: "Anchor armature base rigidly to heavy steel base plate bolted to studio floor or counterweighted stand (free-standing T-stand on casters without floor bolts slides and tips when sculptor leans on sculpture — bolt stand to floor or ballast with concrete blocks rated >2x overturning moment)"
+    condition: "During application of this principle"
+    expected: "Base anchorage resists lateral push force without tipping"
+}
+steps {
+    instruction: "Include axial support system for hanging volumes (overhead hanging loop/sling support for big outstretched arm mass so arm weight is carried partly from above and NOT hanging off cantilever wrist rod which bends down permanently) and allow expansion/air spaces (closed solid steel pipes inside clay trap moisture/air -> hollow volumes > fist size sealed or vented to prevent hollow trapped air explosions in kiln; never seal welded closed steel tube filled with water in kiln without drain/vent holes)"
+    condition: "During application of this principle"
+    expected: "Overhang masses supported and hollow steel tubes vented"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Armature Load code artifact 1"
-  language: "rust"
-  body: "pub fn load_ok(capacity: f32, load: f32) -> bool { capacity >= load }"
+    kind: ARTIFACT_KIND_FORMULA
+    label: "Armature dead-load and overturning moment quick calculation"
+    body: "Worked example: 2.8 m tall standing figure in water-based clay, outstretched right arm 1.1 m long extending horizontally.\n\n1. Mass estimates (wet clay density rho = 1,850 kg/m³):\n   - Legs + base volume ~0.22 m³ -> 407 kg\n   - Torso + head volume ~0.20 m³ -> 370 kg\n   - Outstretched arm volume ~0.018 m³ -> 33.3 kg (extending 0.85 m horizontal centroid distance from torso core axis!)\n   Total wet clay dead load = ~810 kg (~7,950 N force at g=9.81).\n\n2. Overturning / bending moment on shoulder armature joint from outstretched arm:\n   Moment M = force x horizontal lever arm = (33.3 kg x 9.81) x 0.85 m = 278 N·m static moment — BEFORE sculptor pressing 30 kg hand force on hand to model fingers -> dynamic moment easily 550–700 N·m!\n   Design rule -> apply safety factor >=2.0 on static moments and 1.5x on total vertical load; a single thin 10 mm steel rod yields at ~150–250 N·m depending on steel grade — 10 mm rod alone WILL BEND at shoulder. Use 25–32 mm main shoulder crossbar with diagonal gusset strut back to central 40–50 mm vertical spine post (triangulated cantilever truss: strut takes tension/compression axially instead of rod bending!).\n\n3. Overturning of whole figure stand on floor:\n   If figure CoG height h_cg = 1.5 m and lateral push from modelling hand F = 400 N -> overturning moment = 400 x 1.5 = 600 N·m.\n   Stand half-width b = 0.35 m -> restoring moment from 810 kg clay + 120 kg steel stand weight W = 9,110 N x 0.35 m = 3,188 N·m -> ratio ~5.3 (>2 safe IF base bolted or ballasted; if base plate only 0.2 m half-width, restoring moment drops to 1,822 N·m -> ratio 3.0 — still bolt to studio floor for public/crew safety).\n\nRule -> never seal hollow closed pipe loops inside kiln-bound metal/clay without drain holes; drill vent holes so trapped air escapes."
 }
-pitfalls: "The armature bends under the clay"
-pitfalls: "The base cracks under the weight"
+fallbacks {
+    condition: "When the bounded break condition holds: Use a light armature only for a small hand-held work. State the size."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to structure rules before proceeding."
+}
+pitfalls: "An armature sized for the dry weight bends under the wet material."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a light armature only for a small hand-held wo...)."
 verify {
-  method: "observation"
-  pass_condition: "The armature holds the wet load"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Armature dead-load and overturning moment quick calculation)"
+    pass_condition: "Produced output satisfies the rule: Size the armature for the full weight of the material"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The flex test passes"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Segment wet weights summed with 2x safety factor on live/handling loads (and subsequent step outcome 'Main vertical core, horizontal crossbars, and diagonal triangulation s') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-sculpture"
+sources: "ref-wikipedia-armature-sculpture"
+sources: "ref-wikipedia-armature-sculpture-2"

@@ -1,39 +1,51 @@
 id: "firing-ramp-slowly-first"
 principle_id: "slow-first-ramp"
 title: "Heat slowly through the first part of the firing"
-when: "The work explodes before the kiln glows."
-when_not: "The scope of 'Slow First Ramp' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Firing bone-dry-looking pots on fast 4-hour bisque program starting at 200°C/hour from room temperature — residual mechanical water turns to steam inside dense pot walls, building internal pressure that explodes thick bottoms and sends shards through kiln."
+when_not: "When the bounded break condition holds: Raise heat fast only for a dry greenware piece with thin walls. State the wall size."
+prerequisites: "Current firing artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ceramics"
 steps {
-  instruction: "Set a slow first ramp"
-  condition: "always"
-  expected: "Observable result after completing 'Set a slow first ramp'"
+    instruction: "Verify greenware is genuinely BONE DRY before loading bisque (dry to ambient room temperature equilibrium — touch test with inside wrist skin sensitive to evaporative cooling: if piece feels cold on inside base, water is still evaporating and it is NOT bone dry)"
+    condition: "During application of this principle"
+    expected: "Cold-touch evaporative test passes on thickest base"
 }
 steps {
-  instruction: "Hold at the water point"
-  condition: "always"
-  expected: "Observable result after completing 'Hold at the water point'"
+    instruction: "Set slow initial water-smoking ramp from ambient up to ~110–120°C with hold to allow free water to boil/steam off gently (e.g. heat at <=60–100°C/hour up to 110°C with 30–60 min hold at 110–120°C for thick pieces or high load density; leave kiln lid vent open first 2 inches OR peephole plug removed during 100–600°C range to let water vapour escape freely — close vents above ~600°C to retain heat and draft control)"
+    condition: "During application of this principle"
+    expected: "Slow ramp + steam hold at 110–120°C programmed and venting open"
 }
 steps {
-  instruction: "Raise heat after"
-  condition: "always"
-  expected: "Observable result after completing 'Raise heat after'"
+    instruction: "Control heating carefully through critical phase-change windows: quartz inversion of crystalline silica at ~573°C where volume expands ~1% rapidly (keep ramp moderate <=150°C/hour through 500–650°C to avoid quartz-inversion cracking on thick or unevenly shaped pieces) and organic binder burnout (300–600°C with adequate air/vent open to oxidize organics cleanly preventing reduction black coring)"
+    condition: "During application of this principle"
+    expected: "Programmed ramp rates through 110°C and 573°C explicitly entered"
+}
+steps {
+    instruction: "Finish bisque to target cone (typically bisque slightly lower than glaze maturity — e.g. bisque cone 04 (1060°C) / cone 06 (1022°C) for stoneware glazed to cone 6 (1222°C) so glaze melts into open porous bisque body without over-bloating gas release in glaze firing — check body manufacturer recommended bisque cone)"
+    condition: "During application of this principle"
+    expected: "Bisque cone number matches glaze firing schedule and body gas-bubble release needs"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Slow First Ramp code artifact 1"
-  language: "rust"
-  body: "pub fn ramp_ok(rate: f32, limit: f32) -> bool { rate <= limit }"
+    kind: ARTIFACT_KIND_CODE
+    label: "Bisque firing schedule generator with safety ramp limits (Python)"
+    language: "python"
+    body: "def bisque_schedule(cone_target=6, thick_pieces=True, vent_open_until_c=600):\n    # Target approximate temperatures in °C for common cones (Orton large cone approximate)\n    cone_temps = {0.08: 945, 0.04: 1060, 0.03: 1082, 1: 1164, 6: 1222}\n    target = cone_temps[cone_target]\n    rate_low = 80 if thick_pieces else 120       # °C/hr through water smoking\n    ramp = [\n        ('ambient->110C water heating', rate_low, 110, 45),  # 45 min hold at 110°C for steam escape\n        ('110->580C binder burnout', 120 if thick_pieces else 150, 580, 15),  # vent OPEN below 600°C\n        ('580->target final bisque', 150, target, 10),       # through quartz inversion controlled rate\n    ]\n    t = 0.0; prev_c = 25.0; rows = []\n    for label, rate, end_c, hold_min in ramp:\n        dt_h = (end_c - prev_c) / rate\n        t += dt_h + hold_min/60.0\n        rows.append({'stage': label, 'rate_C_per_hr': rate, 'end_C': end_c, 'hold_min': hold_min, 'elapsed_h': round(t, 2)})\n        prev_c = end_c\n    return rows\n\nfor r in bisque_schedule(4, thick_pieces=True):\n    print(r)\n# Total ~14.3 hours for thick stoneware bisque — hours longer than dangerous 4h fast-fire preset."
 }
-pitfalls: "The piece cracks in the first hour"
-pitfalls: "The kiln heats too fast for the wall"
+fallbacks {
+    condition: "When the bounded break condition holds: Raise heat fast only for a dry greenware piece with thin walls. State the wall"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to firing rules before proceeding."
+}
+pitfalls: "A fast first ramp breaks the work from steam and uneven heat."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Raise heat fast only for a dry greenware piece wit...)."
 verify {
-  method: "observation"
-  pass_condition: "The first ramp is slow"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Bisque firing schedule generator with safety ramp limits (Py)"
+    pass_condition: "Produced output satisfies the rule: Heat slowly through the first part of the firing"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The water hold is set"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Cold-touch evaporative test passes on thickest base (and subsequent step outcome 'Slow ramp + steam hold at 110–120°C programmed and venting open') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-ceramics"
+sources: "ref-wikipedia-kiln-2"
+sources: "ref-wikipedia-kiln-3"

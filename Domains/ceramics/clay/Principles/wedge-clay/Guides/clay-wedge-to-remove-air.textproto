@@ -1,39 +1,50 @@
 id: "clay-wedge-to-remove-air"
 principle_id: "wedge-clay"
 title: "Wedge the clay to remove air"
-when: "A bowl cracks in the kiln from an air pocket."
-when_not: "The scope of 'Wedge Clay' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Thrower uses reclaimed clay straight from slake bucket or stiff wedged-5-times lump with internal air pockets — during throwing pot centre collapses as hidden air bubble expands, or worse pot explodes in bisque kiln from steam/air pockets."
+when_not: "When the bounded break condition holds: Use un-wedged clay only for a slip or a press mold. State the use."
+prerequisites: "Current clay artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ceramics"
 steps {
-  instruction: "Wedge the clay"
-  condition: "always"
-  expected: "Observable result after completing 'Wedge the clay'"
+    instruction: "Condition clay consistency uniform before wedging (reclaimed bone-dry scraps slake fully to slurry, sieve to remove hard lumps, dry on plaster bat until stiff enough to hold shape — never wedge rock-hard dry chunks with wet sloppy clay expecting 50 pushes to mix them evenly)"
+    condition: "During application of this principle"
+    expected: "Clay batch uniform stiffness (poke thumb resistance consistent across whole lump)"
 }
 steps {
-  instruction: "Cut and check for holes"
-  condition: "always"
-  expected: "Observable result after completing 'Cut and check for holes'"
+    instruction: "Wedge using spiral/Rams-head or wire-cut stack method on porous plaster wedging board (or clean canvas-topped board for small amounts — avoid concrete which sucks moisture unevenly and harbours lime) until clay body smooth, plastic, and consistent: spiral wedge 50–100 turns for stiff mixed/reclaimed clay, stack-and-slam wire cuts >=20–30 cycles for uniform re-mixing"
+    condition: "During application of this principle"
+    expected: "Cut cross-section test through wedged cone with wire shows ZERO spiral lines, laminations, or air holes"
 }
 steps {
-  instruction: "Shape after wedging"
-  condition: "always"
-  expected: "Observable result after completing 'Shape after wedging'"
+    instruction: "Perform cut-and-inspect test on 1 in 10 wedged balls or every reclaimed batch: slice wedged cone cleanly in half with cheese wire and look inside cut face under side light — smooth uniform interior with no dark hollow air lenses or spiral streaks"
+    condition: "During application of this principle"
+    expected: "Cut face inspection passes 100% smooth"
+}
+steps {
+    instruction: "Store wedged clay tightly wrapped in thick plastic in sealed bin and use within reasonable working window (wedging pushes air out; leaving unwrapped on table for hours forms crust causing new trapped crust air folds when re-wedged!)"
+    condition: "During application of this principle"
+    expected: "Clay bagged immediately after wedging with no drying crust"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Wedge Clay code artifact 1"
-  language: "rust"
-  body: "pub fn no_air(holes: u32) -> bool { holes == 0 }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Wire-cut lamination stack vs spiral wedging protocol"
+    body: "Situation: studio recycled cone 6 stoneware mix of bone-dry trimmings, leather-hard trimmings, and slightly softer clay from bottom of recycle bucket.\n\nBefore (lazy 10 pushes):\n  10 pushes on stiff+dry lumps -> cross-section cut with wire shows dark curved lamination seams and a 4 mm oval air pocket right in centre. Thrown pot collapses when rib scrapes across hidden void at belly height; unfired trapped pocket holds moisture flash-boiling in early kiln firing.\n\nStack-and-wire method for thoroughly homogenizing mixed-hardness clay (best for reclaim batches):\n  1. Soak dry scraps fully into slip first, sieve through 60-mesh screen to remove plaster chips/organic debris, dry on plaster batt to uniform 'leather-hard-plus-plastic' wedge consistency.\n  2. Form flat pancake slabs ~3–4 cm thick and 20 cm across; stack 10–15 slabs into tall column with alternating orientation rotated 90° between each slab.\n  3. Cut column in half with taut cheese wire and SLAM one half on top of other pressing cut faces together squarely (air escapes through open cut edges as halves hit — cut-and-slam expels air trapped between slabs, unlike kneading closed folds which traps air!).\n  4. Repeat cut-rotate-slam 30–40 times until column feels completely uniform (slabs fuse into one elastic mass).\n  5. Finish with 20–30 turns spiral wedge to form smooth cone.\n  6. Slice one test cone cleanly through centre with wire -> check cut face tilted to overhead light: 0 spiral streaks, 0 pinhole bubbles, uniform matte sheen.\n\nKiln note -> even perfect wedging cannot save a pot fired from still-damp leather-hard state with sealed bottom and no vent: dry to bone-dry (warm to touch like room air or slightly warmer, never cold damp feel) before slow bisque ramp."
 }
-pitfalls: "The piece blows up in the kiln"
-pitfalls: "The wall cracks in the firing"
+fallbacks {
+    condition: "When the bounded break condition holds: Use un-wedged clay only for a slip or a press mold. State the use."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to clay rules before proceeding."
+}
+pitfalls: "Air pockets blow out or crack the work in the kiln."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use un-wedged clay only for a slip or a press mold...)."
 verify {
-  method: "observation"
-  pass_condition: "The clay is wedged"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Wire-cut lamination stack vs spiral wedging protocol)"
+    pass_condition: "Produced output satisfies the rule: Wedge the clay to remove air before you shape it"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "No air hole remains"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Clay batch uniform stiffness (poke thumb resistance consistent across whole lump) (and subsequent step outcome 'Cut cross-section test through wedged cone with wire shows ZERO spiral') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-ceramics"
+sources: "ref-wikipedia-pottery"
+sources: "ref-wikipedia-clay"

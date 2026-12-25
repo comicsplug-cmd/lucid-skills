@@ -1,39 +1,50 @@
 id: "surface-show-the-material"
 principle_id: "material-honest"
 title: "Let the surface show the material"
-when: "A plastic coat makes bronze look like plastic."
-when_not: "The scope of 'Material Honest' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Carving travertine stone and then painting over it with fake metallic bronze acrylic paint, or casting resin and coating it in plaster paint — surface lies about weight and material, looking cheap plastic trompe-l'oeil instead of honest medium."
+when_not: "When the bounded break condition holds: Paint over the material only when the surface colour is the goal. State the goal."
+prerequisites: "Current surface artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for sculpture"
 steps {
-  instruction: "Choose a finish for the material"
-  condition: "always"
-  expected: "Observable result after completing 'Choose a finish for the material'"
+    instruction: "Identify inherent sensory qualities of chosen material (travertine porosity and warm sedimentary bedding, bronze metallic specular response and casting tool marks, weathering steel oxidized rust skin, carved wood grain direction) and ask whether surface treatment reveals or masks them"
+    condition: "During application of this principle"
+    expected: "Material inherent qualities listed explicitly"
 }
 steps {
-  instruction: "Test it on a sample"
-  condition: "always"
-  expected: "Observable result after completing 'Test it on a sample'"
+    instruction: "Choose finish that works WITH material physics rather than painting costume over it: bronze -> traditional chemical patina (liver of sulphur brown/black, ferric nitrate green-brown, cupric nitrate blue-green) protected with microcrystalline wax or clear lacquer suited to indoor/outdoor exposure; stone -> hand-rubbed honed matte vs sandblasted bush-hammered texture contrasts leaving natural stone grain visible (avoid film-forming glossy polyurethane 'stone shine' that peels and traps moisture salts -> spalling); carved wood -> hand-rubbed oil/beeswax penetrating finish that lets grain show (avoid thick plastic varnish film hiding grain and cracking over humidity cycles)"
+    condition: "During application of this principle"
+    expected: "Finish interacts physically/chemically with real substrate"
 }
 steps {
-  instruction: "Check it in the site light"
-  condition: "always"
-  expected: "Observable result after completing 'Check it in the site light'"
+    instruction: "Test surface treatment on spare sample of the EXACT same material block/slab (not generic scrap of different material) and let it cure and weather through full recommended cycle before committing"
+    condition: "During application of this principle"
+    expected: "Same-batch material test sample cured and approved"
+}
+steps {
+    instruction: "Decide intentional retention of process marks (point-chisel chipping vs claw-chisel texture vs fine rasp polish transitions — leaving contrast between rough tool-chiselled mass and polished light-catching plane shows sculpting process honestly)"
+    condition: "During application of this principle"
+    expected: "Tool-mark textures intentional and graded from rough mass to polished plane"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Material Honest code artifact 1"
-  language: "rust"
-  body: "pub fn sample_ok(test: bool) -> bool { test }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Material finish test matrix for outdoor limestone or bronze work"
+    body: "Substrate A: carved French limestone (porous calcareous stone, outdoor plaza with freeze-thaw cycles).\n\nFinish candidates tested on 20x20x5 cm offcuts from SAME block:\n  1. Point-chisel rough + claw-chisel parallel grooves on upper plane, honed smooth hand-polished plane on top-facing surface:\n     Result in raking sunlight -> rough bush-hammered texture holds crisp shadow flecks; honed plane reflects soft broad sheen; natural cream shell-fossil inclusions visible in polished area. Breathable — moisture vapour escapes freely (no spalling).\n  2. (REJECTED) Brush-on clear polyurethane gloss coat:\n     After 3 wet freeze-thaw cycles water vapour trapped under impermeable film -> clearcoat blisters and pulls flakes of stone skin off on detachment. Never seal porous outdoor stone with non-breathable film.\n\nSubstrate B: sand-cast bronze maquette coupon.\n  - Liver of sulphur diluted (15 g/L warm water) applied hot brush with neutral pH cleaner degrease first (oil fingerprints create blotchy non-adherent patina!) -> rinse in clean water bath, dry, apply 2 thin coats microcrystalline wax melted in with soft brush and buffed -> deep warm dark brown with golden bronze rub highlights on high points, metal texture visible.\n  - Avoid cheap gold spray paint over bronze -> plastic-looking yellow film peels in UV and destroys real alloy surface.\n\nRule -> patina colour is chemical conversion of surface metal, NOT opaque paint hiding metal."
 }
-pitfalls: "The finish hides the material"
-pitfalls: "The surface looks false"
+fallbacks {
+    condition: "When the bounded break condition holds: Paint over the material only when the surface colour is the goal. State the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to surface rules before proceeding."
+}
+pitfalls: "A surface that hides the material fights the form and the light."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Paint over the material only when the surface colo...)."
 verify {
-  method: "observation"
-  pass_condition: "The finish shows the material"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Material finish test matrix for outdoor limestone or bronze )"
+    pass_condition: "Produced output satisfies the rule: Let the surface show what the material does"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The sample passes in site light"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Material inherent qualities listed explicitly (and subsequent step outcome 'Finish interacts physically/chemically with real substrate') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-sculpture"
+sources: "ref-wikipedia-sculpture-3"
+sources: "ref-wikipedia-sculpture-4"

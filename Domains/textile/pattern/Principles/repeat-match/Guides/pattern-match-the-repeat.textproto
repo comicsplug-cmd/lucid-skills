@@ -1,39 +1,50 @@
 id: "pattern-match-the-repeat"
 principle_id: "repeat-match"
 title: "Match the pattern repeat at each seam"
-when: "The stripe breaks at the curtain seam."
-when_not: "The scope of 'Repeat Match' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Seamstress sews curtains or striped shirt from bold 30 cm floral/geometric repeat without matching pattern at centre seam — giant stripe runs diagonally across placket misaligned by 4 cm, or half a flower chopped at every seam looking careless."
+when_not: "When the bounded break condition holds: Break the repeat only for a patchwork. State the patchwork."
+prerequisites: "Current pattern artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for textile"
 steps {
-  instruction: "Measure the repeat"
-  condition: "always"
-  expected: "Observable result after completing 'Measure the repeat'"
+    instruction: "Measure EXACT pattern repeat before buying or cutting: vertical repeat (pitch from start of motif to exact identical point of motif directly below along warp) and horizontal repeat (across width between identical motif columns) measured in cm with tape, including half-drop repeats (alternating columns offset by half vertical pitch — half-drop requires buying extra fabric width or careful placement!)"
+    condition: "During application of this principle"
+    expected: "Vertical and horizontal repeat dimensions measured and recorded"
 }
 steps {
-  instruction: "Match at the seam"
-  condition: "always"
-  expected: "Observable result after completing 'Match at the seam'"
+    instruction: "Calculate extra yardage allowance for matching pattern across required number of pattern-piece lengths (extra yardage ≈ (number_of_horizontal_pattern_rows - 1) x vertical_repeat_length + one extra repeat safety — e.g. 3 pattern lengths on 40 cm repeat -> add ~2–3 x 40 cm = 80–120 cm extra fabric)"
+    condition: "During application of this principle"
+    expected: "Repeat yardage allowance added to order"
 }
 steps {
-  instruction: "Cut after the match"
-  condition: "always"
-  expected: "Observable result after completing 'Cut after the match'"
+    instruction: "Cut pattern pieces from SINGLE layered layout with motif placement mapped first: lay out paper pattern pieces on uncut single-layer fabric (for matching prints cut single layer, never cut 4 layers stacked shifting motif alignment!) -> mark reference point ('match point' at specific motif landmark on pattern seam line, e.g. centre of flower placed 2 cm below bust dart) and position adjacent pattern piece seam so identical motif landmark lands at exact same distance along seam line"
+    condition: "During application of this principle"
+    expected: "Reference motif landmark matches across seam to <3 mm tolerance"
+}
+steps {
+    instruction: "Match stripes on button plackets, pockets, cuffs, and centre fronts symmetrically (left chest pocket aligned so stripes line up continuously with left front shirt stripes across pocket seam; plaid checks matched both horizontally across seam AND vertically mirrored left/right front panels)"
+    condition: "During application of this principle"
+    expected: "Stripes/plaids line up continuously across seams"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Repeat Match code artifact 1"
-  language: "rust"
-  body: "pub fn matched(a: f32, b: f32, repeat: f32) -> bool { ((a - b) % repeat).abs() < 0.1 }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Half-drop wallpaper/textile repeat layout diagram"
+    body: "Repeat geometry: vertical repeat V = 40 cm; horizontal repeat H = 50 cm; HALF-DROP repeat (odd columns shifted down 20 cm relative to even columns):\n\n  Width 0 cm         25 cm       50 cm        75 cm       100 cm\n    |   A1 (y=0)       |    A2 (y=20)  |   A1 (y=0)    |   A2 (y=20)\n    |\n  +-------------------+----------------+--------------+---------------+\n  |      +-----+      |      +-----+   |    +-----+   |               |\n  |      | M 1 |      |      |     |   |    | M 1 |   |   M 2 sits at |\n  |      +-----+      |      | M 2 |   |    +-----+   |   y = 20 cm!  |\n  |                   |      +-----+   |              |               |\n  +-------------------+----------------+--------------+---------------+\n\nMistake -> measuring V = 40 cm from top of motif M1 in column 1 to motif M1 below it and assuming motif M2 in next column is at y=0! On half-drop column 2 motif sits at y=20 cm -> if you align pattern piece B starting at y=0 next to piece A ending at column boundary x=25, you must use y offset of column B's phase (20 cm shift).\n\nSingle-layer placement workflow:\n  1. Draw fabric column grid on paper (mark x=0, H/2, H and y=V multiples on table) OR chalk light grid on backing cloth.\n  2. Lay Pattern Piece 1: pin motif match-point circle exactly around chosen landmark (mark circle directly ON paper pattern seam line with red pen — e.g. 'centre of 8-petal flower lands 1.5 cm INSIDE seam line').\n  3. Lay Pattern Piece 2 with matching red landmark circle on top of IDENTICAL flower on fabric at corresponding column phase: slide along seam line until its seam edge meets Piece 1 seam edge AND red circles align on identical neighbouring flower.\n  4. Check across seam visually standing back 1.5 m: flower continues seamlessly over seam line with no chopped petals. Pin inside fabric (outside stitching zone only) and cut carefully single layer."
 }
-pitfalls: "The stripe jumps at the seam"
-pitfalls: "The join shows from across the room"
+fallbacks {
+    condition: "When the bounded break condition holds: Break the repeat only for a patchwork. State the patchwork."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to pattern rules before proceeding."
+}
+pitfalls: "A pattern that breaks at the seam shows the join on every wall or garment."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Break the repeat only for a patchwork. State the p...)."
 verify {
-  method: "observation"
-  pass_condition: "Each seam matches the repeat"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Half-drop wallpaper/textile repeat layout diagram)"
+    pass_condition: "Produced output satisfies the rule: Match the pattern repeat at each seam"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The pattern line stays continuous"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Vertical and horizontal repeat dimensions measured and recorded (and subsequent step outcome 'Repeat yardage allowance added to order') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-textile"
+sources: "ref-wikipedia-pattern"
+sources: "ref-wikipedia-pattern-2"

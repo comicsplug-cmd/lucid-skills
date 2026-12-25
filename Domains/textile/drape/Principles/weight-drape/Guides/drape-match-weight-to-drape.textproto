@@ -1,39 +1,50 @@
 id: "drape-match-weight-to-drape"
 principle_id: "weight-drape"
 title: "Match the cloth weight to the drape"
-when: "A light skirt hangs like a tube with heavy cloth."
-when_not: "The scope of 'Weight Drape' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Designer chooses stiff 420 gsm heavy duck canvas to sew fluid bias-cut slip skirt that is supposed to fall in liquid folds — skirt stands out stiff like a barrel cone and looks ridiculous; or sews lined winter coat from wispy 70 gsm voile that sags shapeless and wrinkles at buttons."
+when_not: "When the bounded break condition holds: Use a heavy cloth for a light drape only with pleats. State the pleat."
+prerequisites: "Current drape artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for textile"
 steps {
-  instruction: "Name the drape"
-  condition: "always"
-  expected: "Observable result after completing 'Name the drape'"
+    instruction: "Define required drape behaviour in words before touching fabric samples (structured crisp hold — jacket lapel holds roll without collapsing; fluid liquid drape — skirt cascades in soft narrow folds; soft rounded drape — cardigan falls in broad relaxed folds; sculptural stiff fold — pleat holds sharp crease memory)"
+    condition: "During application of this principle"
+    expected: "Drape target named explicitly"
 }
 steps {
-  instruction: "Pick the weight"
-  condition: "always"
-  expected: "Observable result after completing 'Pick the weight'"
+    instruction: "Know fabric weight in grams per square metre (gsm) AND fibre/yarn/weave interaction — gsm alone is only half of drape! (50 gsm silk organza crisp stiff due to high-twist yarns & tight weave vs 70 gsm silk charmeuse fluid liquid drape; 200 gsm cotton jersey soft elastic drape vs 200 gsm canvas stiff board)"
+    condition: "During application of this principle"
+    expected: "Weight gsm checked together with hand-feel and fold behaviour"
 }
 steps {
-  instruction: "Hang a sample and check"
-  condition: "always"
-  expected: "Observable result after completing 'Hang a sample and check'"
+    instruction: "Perform physical gravity hang test with 30x40 cm sample swatch (or 60 cm hem circle swatch to test fold flare behaviour): pin top edge along 5 cm width on hanger/bar and hang straight down for 24h — observe number, width, and softness of folds formed, whether fabric twists or skews off vertical, and stiffness when folded back on itself"
+    condition: "During application of this principle"
+    expected: "Hang test folds measured and photographed"
+}
+steps {
+    instruction: "Compare swatch of lining/interfacing/layering also hung together because lining changes outer fabric drape dramatically (heavy acetate lining stiffens lightweight wool skirt; wrong woven interfacing turns soft silk lapel into cardboard)"
+    condition: "During application of this principle"
+    expected: "Full fabric + interfacing + lining stack hang test passes"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Weight Drape code artifact 1"
-  language: "rust"
-  body: "pub fn drapes(weight: f32, target: f32) -> bool { (weight - target).abs() < 0.2 }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Fabric weight + weave drape selection guide"
+    body: "Target drape                | Weight range guide (gsm) | Typical fibre/weave examples            | Drape behaviour & caution\n-----------------------------+--------------------------+------------------------------------------+-------------------------------------\nUltra-fluid liquid cascade   | 40–110 gsm               | silk charmeuse, viscose satin, fine Tencel twill | Hangs straight in long narrow folds; shows body contours; bias cut adds stretch\nSoft flowing drape           | 110–190 gsm              | cotton voile, lightweight jersey, crepe de chine, fine rayon twill | Soft rippling folds; knits need stretch needle/ballpoint\nMid-weight tailored body     | 180–280 gsm              | worsted wool suiting, cotton sateen, linen twill | Holds soft A-line silhouette and crisp lapels without boxiness\nCrisp structured hold        | 220–350 gsm              | cotton duck canvas, heavy denim twill, wool melton | Stands away from body (great A-line sculpted skirt, wrong for fluid slip skirt!)\nSheer crisp architectural    | 25–80 gsm                | silk organza, nylon organza              | Low gsm BUT stiff filament yarn holds big sculptural volume (proof gsm != stiffness!)\n\nSample hang test log (3 candidates for bias slip dress target = fluid narrow fold):\n  Candidate 1: 150 gsm cotton poplin -> hangs in 4 wide stiff triangular folds, stands out 12 cm at hem. Reject (too crisp).\n  Candidate 2: 140 gsm viscose twill -> hangs in 9 narrow soft folds, follows hanger curve smoothly, minimal vertical twist after 24h (<1.5 cm skew on bias? Check — viscose bias grows with hang!). Re-test after 48h hang for bias stretch drop (hems drop 2–4 cm on bias viscose — cut extra hem length and trim after 48h hang before hemming!).\n  Candidate 3: 260 gsm wool melton -> hangs like bell, zero movement. Reject.\n\nRule -> test hang on bias swatch for >=24–48h before cutting bias garment so bias stretch drop measured and removed."
 }
-pitfalls: "The skirt stands out from the body"
-pitfalls: "The curtain has no folds"
+fallbacks {
+    condition: "When the bounded break condition holds: Use a heavy cloth for a light drape only with pleats. State the pleat."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to drape rules before proceeding."
+}
+pitfalls: "A heavy cloth in a light drape hangs like a board."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a heavy cloth for a light drape only with plea...)."
 verify {
-  method: "observation"
-  pass_condition: "The cloth weight matches the drape"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Fabric weight + weave drape selection guide)"
+    pass_condition: "Produced output satisfies the rule: Match the cloth weight to the drape that the design needs"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The sample hangs as designed"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Drape target named explicitly (and subsequent step outcome 'Weight gsm checked together with hand-feel and fold behaviour') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-textile"
+sources: "ref-wikipedia-drapery"
+sources: "ref-wikipedia-textile"

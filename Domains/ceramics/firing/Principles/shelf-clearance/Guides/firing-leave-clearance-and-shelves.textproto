@@ -1,39 +1,50 @@
 id: "firing-leave-clearance-and-shelves"
 principle_id: "shelf-clearance"
 title: "Keep space around each piece and a shelf below"
-when: "Two glazed bowls fuse together in the kiln."
-when_not: "The scope of 'Shelf Clearance' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Potter packs bisque or glaze kiln like sardines — glazed bowls touching neighbours, pieces set directly on bare kiln shelf so running glaze fuses pot permanently to shelf brick requiring hammer-chisel destruction, or tall pots 2 mm below kiln roof cracking on contact."
+when_not: "When the bounded break condition holds: Place a piece with no shelf only for unglazed bisque. State the unglazed work."
+prerequisites: "Current firing artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ceramics"
 steps {
-  instruction: "Space the pieces"
-  condition: "always"
-  expected: "Observable result after completing 'Space the pieces'"
+    instruction: "Load kiln with explicit physical clearances for heat circulation and thermal expansion (unglazed bisque pots can be stilted/nested rim-to-foot ONLY if unglazed foot rings clean and slight clearance allowed for shrinkage; glazed pots NEVER touch each other or bare kiln shelf — keep minimum 2–3 cm side-to-side gap between glazed wares and minimum 3–5 cm gap to kiln walls/heating elements)"
+    condition: "During application of this principle"
+    expected: "Spacing measured between every glazed item and walls/elements"
 }
 steps {
-  instruction: "Put a shelf below glazed work"
-  condition: "always"
-  expected: "Observable result after completing 'Put a shelf below glazed work'"
+    instruction: "Protect every kiln shelf that could receive glaze drip: apply kiln wash (alumina hydrate + kaolin refractory wash — mixed fresh 1:1 alumina hydrate to EPK kaolin, applied in 2–3 thin coats and allowed to dry fully before firing) to shelves ONLY when using non-silicon-carbide or uncoated shelves per manufacturer — check shelf manufacturer warning first: NEVER coat silicon-carbide (SiC) kiln shelves with water-based alumina wash on top heating-face? Standard rule: coat cordierite/mullite shelves with kiln wash; SiC shelves often used UNWASHED or with specific SiC wash depending on kiln element type (electric element oxidation caution with silicon carbide dust — apply wash carefully away from electric elements and never let wet wash contact heating coils). Safer explicit method: place EVERY glazed work on clean dedicated stilts, stilt supports, or small unglazed clay wad rings / alumina pucks or clean catch setter (glaze catchers) so even a running drip lands on sacrificial setter, NEVER directly on shelf"
+    condition: "During application of this principle"
+    expected: "Every glazed piece sits on setter/stilts/wads with clean shelf surface underneath protected"
 }
 steps {
-  instruction: "Check the clearance"
-  condition: "always"
-  expected: "Observable result after completing 'Check the clearance'"
+    instruction: "Check height clearance above each piece to next shelf above (measure interior kiln height per shelf post stack: top of tallest glazed piece must sit minimum 2.5–5 cm BELOW next shelf above, AND minimum 3 cm below kiln roof arch)"
+    condition: "During application of this principle"
+    expected: "Measured vertical clearance >=3 cm top-to-shelf recorded before closing lid"
+}
+steps {
+    instruction: "Check cone packs placement: place pyrometric cones (or witness cones) on plaque clearly visible through spyhole at top, middle, and bottom of kiln so actual heat-work distribution verified, not trusting pyrometer thermocouple alone"
+    condition: "During application of this principle"
+    expected: "Cone packs placed and visible through peephole at multiple heights"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Shelf Clearance code artifact 1"
-  language: "rust"
-  body: "pub fn clearance(gap_mm: f32) -> bool { gap_mm >= 10.0 }"
+    kind: ARTIFACT_KIND_DIAGRAM
+    label: "Safe glaze kiln cross-section loading diagram"
+    body: "Kiln interior cross-section (electric kiln, top-loading or front-loading):\n\n  [Top thermocouple]                 [Lid vent open 2\" for first 100°C steam escape]\n  ================================================ (ceiling: >=3–5 cm clear above top pot!)\n    |\n    |   3 cm gap from wall           +---------------+ (next shelf 3–5 cm above tallest pot)\n    |                                |  --- GLAZED --- | <- NO contact between pots (>=3 cm air gap)\n    +-- 3–5 cm gap --+   pot B        |  pot A (5cm gap)|   and shelf posts NOT aligned directly\n                    |  +------+     +-------+--------+      under unglazed heavy pot columns?\n  ================================================  Kiln SHELF #2 (dry, washed or SiC per mfr)\n         ^ unglazed pot WAD / SETTER ring (sacrificial) OR stilts (for low-run glaze)\n         |\n         |  Minimum 2.5–3 cm gap to heating element channels!!  (never let glaze run onto electric coils -> coil burnout!)\n\nLoading rules (hard safety):\n  1. Keep >=5 cm clearance from exposed electric heating elements (glaze run onto element destroys coil and creates short-circuit fire hazard).\n  2. Place sacrificial setters/catch trays under every glazed pot — even 'stable' recipes can run if local cold spot/overfiring occurs.\n  3. Never stack glazed pots inside one another (glaze fuses them into one solid lump!).\n  4. Post spacing: align upper shelf posts directly OVER lower shelf posts to transfer load straight down without cracking thin shelves under weight.\n  5. Leave bottom 5 cm floor free of setters to keep element radiant clearance."
 }
-pitfalls: "Two bowls fuse at the rim"
-pitfalls: "The glaze drips onto the kiln shelf"
+fallbacks {
+    condition: "When the bounded break condition holds: Place a piece with no shelf only for unglazed bisque. State the unglazed work."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to firing rules before proceeding."
+}
+pitfalls: "A piece that touches another sticks and a glaze that drips fuses to the shelf."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Place a piece with no shelf only for unglazed bisq...)."
 verify {
-  method: "observation"
-  pass_condition: "Pieces have clearance"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Safe glaze kiln cross-section loading diagram)"
+    pass_condition: "Produced output satisfies the rule: Keep space around each piece and a kiln shelf under each glaze work"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Each glazed work has a shelf"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Spacing measured between every glazed item and walls/elements (and subsequent step outcome 'Every glazed piece sits on setter/stilts/wads with clean shelf surface') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-ceramics"
+sources: "ref-wikipedia-kiln"
+sources: "ref-wikipedia-ceramic-glaze"

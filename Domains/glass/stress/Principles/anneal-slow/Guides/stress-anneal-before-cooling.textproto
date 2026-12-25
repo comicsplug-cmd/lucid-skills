@@ -1,39 +1,50 @@
 id: "stress-anneal-before-cooling"
 principle_id: "anneal-slow"
 title: "Anneal the piece before it cools"
-when: "A bowl cracks on the shelf two days later."
-when_not: "The scope of 'Anneal Slow' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Glassmaker finishes thick sculpted paperweight at 9pm and leaves it on cold steel table outside annealing kiln to 'air cool overnight' — next morning beautiful piece is shattered into 50 pieces or explodes on workbench next day."
+when_not: "When the bounded break condition holds: Cool fast only for a small solid bead with a stated test. State the test."
+prerequisites: "Current stress artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for glass"
 steps {
-  instruction: "Put the piece in the kiln"
-  condition: "always"
-  expected: "Observable result after completing 'Put the piece in the kiln'"
+    instruction: "Transfer piece IMMEDIATELY into pre-heated annealing kiln/oven at or slightly above annealing point temperature BEFORE glass cools through strain point (once glass drops below strain point in room air, internal thermal gradients freeze stress into rigid skin that cracks core — putting cold glass straight into hot annealer thermal-shocks it; match insertion temperature near anneal point and re-soak if surface chilled)"
+    condition: "During application of this principle"
+    expected: "Piece enters annealer hot at annealing range, never cooled on bench first"
 }
 steps {
-  instruction: "Hold the anneal point"
-  condition: "always"
-  expected: "Observable result after completing 'Hold the anneal point'"
+    instruction: "Set hold time at correct annealing point temperature specific to glass type and piece wall thickness (annealing point: soda-lime COE 96 ~485–510°C; borosilicate COE 33 ~520–565°C depending on exact formulation — use manufacturer's published annealing temperature curve for specific glass! Holding time scales dramatically with wall thickness: thin lampwork bead 2–3 mm wall = 20–30 min hold; thick cast glass sculpture 25 mm wall = 8–16+ HOURS hold — stress relaxation time grows roughly proportional to square of thickness!)"
+    condition: "During application of this principle"
+    expected: "Anneal soak temperature from manufacturer spec and hold duration scaled to wall thickness²"
 }
 steps {
-  instruction: "Cool slowly"
-  condition: "always"
-  expected: "Observable result after completing 'Cool slowly'"
+    instruction: "Program controlled slow cooling ramp through strain point range (between annealing point and strain point is critical stress zone — cool slowly e.g. 15–50°C/hour for thick pieces depending on thickness, faster only below strain point where viscosity too high for thermal gradient stress to develop rapidly, then moderate cool down to <60°C before opening kiln door to handle)"
+    condition: "During application of this principle"
+    expected: "Controlled cooling rate through annealing-to-strain band set explicitly"
+}
+steps {
+    instruction: "Never open kiln early to 'peek' and cool room air rush into hot glass -> thermal shock shatter (leave kiln closed until below 60°C internal)"
+    condition: "During application of this principle"
+    expected: "Kiln stays sealed until temperature below 60°C"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Anneal Slow code artifact 1"
-  language: "rust"
-  body: "pub fn cooled(rate: f32, limit: f32) -> bool { rate <= limit }"
+    kind: ARTIFACT_KIND_FORMULA
+    label: "Annealing schedule parameters and thickness scaling"
+    body: "Glass: soda-lime art casting glass, annealing point (Ta) ≈ 495°C, strain point (Ts) ≈ 465°C (confirm exact figures from sheet manufacturer data sheet for specific batch!).\n\nThickness-based schedule scaling (reference 10 mm wall test):\n  Hold time at Ta:\n    bead/small solid piece <=4 mm thick      -> hold Ta (495°C) 30 min\n    medium blown vessel wall ~5–8 mm         -> hold Ta 60–90 min\n    thick cast block ~20 mm                  -> hold Ta 6 hours (stress relief ∝ thickness² -> (20/4)² = 25x bead time? In practice use manufacturer soak tables — factor scales ~ (d_ref/d)² on cool rate; hold times also grow strongly with thickness)\n    large cast sculpture >30 mm              -> 12–24+ hours soak, manufacturer-specific schedule mandatory\n\n  Slow cooling ramp from Ta (495°C) down through strain point (465°C) and well below (down to 370°C):\n    Cool rate R (°C/hr) scales INVERSELY with square of thickness (halving wall thickness lets you cool ~4x faster!):\n    - 5 mm wall:  ~60°C/hr from 495°C -> 370°C (2.1 hours ramp)\n    - 10 mm wall: ~25°C/hr from 495°C -> 370°C (5 hours ramp)\n    - 25 mm wall: ~6–10°C/hr from 495°C -> 370°C (~16 hours ramp)\n  Below 370°C (below strain point): viscosity high enough that stresses barely form -> cool at ~60°C/hr down to <60°C, then switch kiln OFF / door shut cool naturally to ambient.\n\nVerify annealing schedule result -> polariscope inspection on EVERY piece before cold work or sale (a piece that survives 1 week without breaking in room still has latent stress that fractures when drilled or exposed to sudden hot coffee!)."
 }
-pitfalls: "The bowl cracks after two days"
-pitfalls: "The piece shatters in the hand"
+fallbacks {
+    condition: "When the bounded break condition holds: Cool fast only for a small solid bead with a stated test. State the test."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to stress rules before proceeding."
+}
+pitfalls: "Glass that cools fast traps stress and cracks later."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Cool fast only for a small solid bead with a state...)."
 verify {
-  method: "observation"
-  pass_condition: "The piece anneals in the kiln"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Annealing schedule parameters and thickness scaling)"
+    pass_condition: "Produced output satisfies the rule: Anneal the piece in the kiln before it cools"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The cool rate stays under the limit"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Piece enters annealer hot at annealing range, never cooled on bench first (and subsequent step outcome 'Anneal soak temperature from manufacturer spec and hold duration scale') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-glass"
+sources: "ref-wikipedia-annealing-glass"
+sources: "ref-wikipedia-annealing-glass-2"

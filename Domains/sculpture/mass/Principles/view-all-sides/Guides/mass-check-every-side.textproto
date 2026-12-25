@@ -1,39 +1,50 @@
 id: "mass-check-every-side"
 principle_id: "view-all-sides"
 title: "Turn the work and check each side"
-when: "The sculpture looks thin from the side."
-when_not: "The scope of 'View All Sides' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Sculptor works standing at front of sculpture for 3 weeks — front view looks exquisite while back is neglected flat wall and side transitions between front and side are awkward ugly bulges nobody planned."
+when_not: "When the bounded break condition holds: Keep one view only for a relief or a site wall. State the limit."
+prerequisites: "Current mass artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for sculpture"
 steps {
-  instruction: "Turn the work"
-  condition: "always"
-  expected: "Observable result after completing 'Turn the work'"
+    instruction: "Work on rotating turntable or walk full circle around work every 15–30 minutes of working session (set timer alarm — never work more than one session block from single stationary viewpoint)"
+    condition: "During application of this principle"
+    expected: "Timer-enforced rotation habit tracked"
 }
 steps {
-  instruction: "Check each side"
-  condition: "always"
-  expected: "Observable result after completing 'Check each side'"
+    instruction: "Check all 360° viewing angles explicitly as sequence (0° front, 45°, 90° side, 135°, 180° back, 225°, 270°, 315° — eight compass views) and verify spatial continuity from angle to adjacent angle (form planes turn gradually and logically around corners rather than abrupt cliff at 90°)"
+    condition: "During application of this principle"
+    expected: "Eight-angle rotation photos reviewed at each session end"
 }
 steps {
-  instruction: "Fix the weak side"
-  condition: "always"
-  expected: "Observable result after completing 'Fix the weak side'"
+    instruction: "Inspect negative spaces between body parts from all four cardinal directions so spaces read intentionally from side and back too, not just front window"
+    condition: "During application of this principle"
+    expected: "Negative-space openings balanced around circumference"
+}
+steps {
+    instruction: "Assess transitions across ridges and mass junctions with raking side light (place lamp low at 20° grazing angle on sculpture — reveals lumps, unintentional flat spots, and asymmetry that frontal diffuse light hides)"
+    condition: "During application of this principle"
+    expected: "Raking light inspection finds no accidental bumps on transitions"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "View All Sides code artifact 1"
-  language: "rust"
-  body: "pub fn sides_checked(n: u32) -> bool { n >= 4 }"
+    kind: ARTIFACT_KIND_DIAGRAM
+    label: "Eight-station turntable inspection diagram (plan view)"
+    body: "Turntable top-down diagram with camera/light station ring:\n\n            N (0° Front)\n                ↑\n                |  key light for main view\n    NW      [ Sculpture on turntable ]      NE\n       \\          rotating 360°          /\n        \\                             /\n  W (270°) —— TURN PLINTH EVERY 15–30 MIN —— E (90° Side)\n        /                             \\\n       /                               \\\n    SW                                  SE\n                ↓\n            S (180° Back)\n\nEight-angle checkpoint checklist (photograph on phone at fixed camera distance 3 m and fixed tripod height = midpoint of sculpture height):\n  [ ] 0°   Front: primary focal gesture clear.\n  [ ] 45°  3/4 front: near mass overlaps far mass cleanly with readable depth.\n  [ ] 90°  Side: profile silhouette not accidentally thicker/wider than front suggests; back contour flows with front.\n  [ ] 135° Rear 3/4: transition from profile to back smooth (no flat back wall!).\n  [ ] 180° Back: back treated as designed composition with its own rhythm and focal accents — not leftover blank clay.\n  [ ] 225° Rear 3/4 other side: left/right asymmetry intentional.\n  [ ] 270° Side: opposite profile matches internal balance and gesture.\n  [ ] 315° 3/4 front other side: negative windows open from this angle too.\n\nRule -> place work on turntable that turns freely; if fixed (large stone block on site), rotate own body around work every 30 minutes without exception."
 }
-pitfalls: "The back is flat and empty"
-pitfalls: "The side view collapses"
+fallbacks {
+    condition: "When the bounded break condition holds: Keep one view only for a relief or a site wall. State the limit."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to mass rules before proceeding."
+}
+pitfalls: "A form that reads from one view can fail from the side or the back."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Keep one view only for a relief or a site wall. St...)."
 verify {
-  method: "observation"
-  pass_condition: "Each side is checked"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Eight-station turntable inspection diagram (plan view))"
+    pass_condition: "Produced output satisfies the rule: Turn the work and check each side"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The weak side is fixed"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Timer-enforced rotation habit tracked (and subsequent step outcome 'Eight-angle rotation photos reviewed at each session end') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-sculpture"
+sources: "ref-wikipedia-sculpture"
+sources: "ref-wikipedia-sculpture-2"

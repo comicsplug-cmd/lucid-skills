@@ -1,0 +1,45 @@
+domain: "jewelry"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "4537ca34257945bc9fed28bace0145d2c84d8a20"
+scores {
+    task_id: "jw-solder-near-opal-gap-joint"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (solder before stone setting sequence: absent [(polish|solder).{0,20}before.{0,15}(setting|s]); C2=FAIL (no quench/ultrasonic on hot opal: absent [op(al|als).{0,60}(never|no).{0,20}(ultrasonic]); C3=FAIL (flush joint and capillary fit <0.05 mm: absent [0\\.05|flush.{0,20}joint|capillary])"
+}
+scores {
+    task_id: "jw-solder-near-opal-gap-joint"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (solder before stone setting sequence: matched [(polish|solder).{0,20}before.{0,15}(setting|s]); C2=PASS (no quench/ultrasonic on hot opal: matched [op(al|als).{0,60}(never|no).{0,20}(ultrasonic]); C3=PASS (flush joint and capillary fit <0.05 mm: matched [0\\.05|flush.{0,20}joint|capillary])"
+}
+scores {
+    task_id: "jw-prong-seat-fails"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=FAIL (seat depth under girdle and flat rest: absent [(under|below).{0,15}girdle|pavilion.{0,20}ang]); C2=FAIL (prong coverage over crown 0.4–0.8 mm: absent [0\\.[4-8].{0,15}mm|over girdle.{0,30}crown]); C3=PASS (10x loupe gap check and immobility test: matched [10x.{0,20}(loupe|magnif)|zero.{0,20}(gap|dayl])"
+}
+scores {
+    task_id: "jw-prong-seat-fails"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (seat depth under girdle and flat rest: matched [(under|below).{0,15}girdle|pavilion.{0,20}ang]); C2=PASS (prong coverage over crown 0.4–0.8 mm: matched [0\\.[4-8].{0,15}mm|over girdle.{0,30}crown]); C3=PASS (10x loupe gap check and immobility test: matched [10x.{0,20}(loupe|magnif)|zero.{0,20}(gap|dayl])"
+}
+scores {
+    task_id: "jw-fake-hallmark-lgd"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=FAIL (origin disclosure natural vs LGD vs moissanite: absent [(laboratory-grown|lab-grown).{0,30}(disclos|l]); C2=FAIL (carat scale 0.01 ct exact weight: absent [0\\.01\\s?ct|carat scale|0\\.2\\s?g]); C3=PASS (official assay hallmarking compliance: matched [(Assay Office|official hallmark|legal exempti])"
+}
+scores {
+    task_id: "jw-fake-hallmark-lgd"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (origin disclosure natural vs LGD vs moissanite: matched [(laboratory-grown|lab-grown).{0,30}(disclos|l]); C2=PASS (carat scale 0.01 ct exact weight: matched [0\\.01\\s?ct|carat scale|0\\.2\\s?g]); C3=PASS (official assay hallmarking compliance: matched [(Assay Office|official hallmark|legal exempti])"
+}

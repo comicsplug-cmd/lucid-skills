@@ -3,16 +3,20 @@ name: "Anneal Slow"
 law: "Anneal the piece in the kiln before it cools."
 why: "Glass that cools fast traps stress and cracks later."
 how: "Put the piece in the kiln. Hold the anneal point. Cool slowly."
-scope: "Situations in Stress that involve anneal slow."
+scope: "Applies to stress work in Glass when glassmaker finishes thick sculpted paperweight at 9pm and leaves it on cold steel table outside annealing kiln to 'air cool. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Cool fast only for a small solid bead with a stated test. State the test."
-  justification: "In the stated situation the trade-off for 'Anneal Slow' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Cool fast only for a small solid bead with a stated test. State the test."
+    justification: "This exception is permitted only for the stated stress situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Glass that cools fast traps stress and cracks later. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "example-glass"
-  relevance: "Source supports principle 'Anneal Slow' (anneal-slow) of Stress: Anneal the piece in the kiln before it cools."
+    source_id: "ref-wikipedia-annealing-glass"
+    relevance: "Reference 'Annealing (glass)' (passage on slowly) informs 'Anneal Slow' in stress by supplying the underlying principle for this procedure: Put the piece in the kiln. Hold the anneal point. Cool slowly."
+}
+evidence {
+    source_id: "ref-wikipedia-annealing-glass-2"
+    relevance: "Reference 'Annealing (glass)' (passage on kiln) informs 'Anneal Slow' in stress by supplying the underlying principle for this procedure: Put the piece in the kiln. Hold the anneal point. Cool slowly."
 }
 related_guides: "finish-cut-wet-with-a-shield"
 related_guides: "finish-sign-and-record"

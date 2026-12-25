@@ -1,39 +1,50 @@
 id: "structure-keep-mass-over-the-base"
 principle_id: "centre-of-gravity"
 title: "Keep the centre of gravity over the base"
-when: "The work tips forward on its base."
-when_not: "The scope of 'Centre of Gravity' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Sculpture leans forward with dramatic outstretched upper body whose combined mass centre sits 15 cm OUTSIDE front edge of small round base — looks poised until someone bumps it or wind gusts and whole bronze tips over."
+when_not: "When the bounded break condition holds: Move the mass outside the base only when a fixing holds it. State the fixing."
+prerequisites: "Current structure artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for sculpture"
 steps {
-  instruction: "Find the centre of gravity"
-  condition: "always"
-  expected: "Observable result after completing 'Find the centre of gravity'"
+    instruction: "Compute horizontal position of combined centre of mass (CoM) of sculpture plus base by moments (sum of m_i * x_i / sum m_i along X and Y axes — include base mass which pulls CoM down and inward toward base footprint centre)"
+    condition: "During application of this principle"
+    expected: "Combined CoM coordinates (x, y, z) computed or found experimentally"
 }
 steps {
-  instruction: "Move it over the base"
-  condition: "always"
-  expected: "Observable result after completing 'Move it over the base'"
+    instruction: "Find static base of support polygon (smallest convex polygon enclosing all ground contact points of feet/base plate — triangular footprint for 3 feet, rectangle for base slab) and verify vertical plumb line from combined CoM falls WELL INSIDE interior of support polygon (margin >=20–25% of smallest base half-width from nearest edge, not barely 2 mm inside edge!)"
+    condition: "During application of this principle"
+    expected: "Plumb line from CoM lands inside support polygon with generous margin"
 }
 steps {
-  instruction: "Widen the base if needed"
-  condition: "always"
-  expected: "Observable result after completing 'Widen the base if needed'"
+    instruction: "Test empirically with plumb bob hung from a point above known CoM (hang work on calibrated crane hoist hook from estimated CoM point so suspended work hangs level -> hook point directly above CoM -> drop plumb bob from hook down to base and mark spot on base)"
+    condition: "During application of this principle"
+    expected: "Plumb bob mark lands inside base footprint with large edge clearance"
+}
+steps {
+    instruction: "Increase tip resistance without ruining aesthetics by: enlarging base footprint slightly (low wide plinth / recessed heavy granite or steel sub-base below ground level), lowering internal heavy mass (concrete ballast in base cavity — lowers CoM height z too, reducing overturning moment F*h), or anchoring sculpture mechanically with anchor bolts/epoxy dowels into foundation slab (anchor design for public sculpture non-negotiable per structural engineer spec)"
+    condition: "During application of this principle"
+    expected: "Gravity stability margin AND mechanical anchoring both satisfied where public access applies"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Centre of Gravity code artifact 1"
-  language: "rust"
-  body: "pub fn stable(centre: f32, base: f32) -> bool { centre >= 0.0 && centre <= base }"
+    kind: ARTIFACT_KIND_FORMULA
+    label: "Centre of mass and static tipping stability calculation"
+    body: "Composite body example: figure mass m_f = 600 kg with CoM at (x=0.28 m forward, y=0.0 m sideways, z=1.4 m high) relative to base centre; steel/lead ballast base mass m_b = 900 kg located at (x=0.0 m, y=0.0 m, z=0.10 m).\n\nCombined CoM:\n  x_cg = (600*0.28 + 900*0.0) / (600 + 900) = 168 / 1500 = +0.112 m (11.2 cm forward of base centre)\n  z_cg = (600*1.4 + 900*0.1) / 1500 = 840 + 90 = 930 / 1500 = 0.62 m (62 cm above ground — low CoM thanks to heavy base!)\n\nSupport polygon (square granite base slab 1.2 m x 1.2 m):\n  half-width = 0.60 m -> front edge at x = +0.60 m.\n  Static plumb margin to front tipping edge = 0.60 - 0.112 = 0.488 m (48.8 cm margin — very stable statically).\n\nWind/push overturning check (horizontal lateral wind load F = 1,500 N acting at height h_force = 2.0 m):\n  Overturning moment M_ot = 1,500 N * 2.0 m = 3,000 N·m.\n  Restoring moment around front base edge M_res = W_total * margin = (1,500 kg * 9.81) * 0.488 m = 14,715 N * 0.488 = 7,181 N·m.\n  Safety factor against overturning = 7,181 / 3,000 = 2.39 (good for gravity; for public sculpture design codes often demand higher wind/impact factors — anchor mechanically regardless).\n\nWithout heavy base (only 40 kg plinth, CoM z=1.35 m, x_cg shifts to +0.268 m -> margin = 0.60 - 0.268 = 0.332 m, restoring moment = 6,283 N·m -> SF = 2.09 lower and dynamic resonance higher).\nRule -> low heavy base both widens margin AND lowers z_cg."
 }
-pitfalls: "The work tips forward"
-pitfalls: "The base is too narrow"
+fallbacks {
+    condition: "When the bounded break condition holds: Move the mass outside the base only when a fixing holds it. State the fixing."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to structure rules before proceeding."
+}
+pitfalls: "A form with its mass outside the base falls over."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Move the mass outside the base only when a fixing ...)."
 verify {
-  method: "observation"
-  pass_condition: "The centre sits over the base"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Centre of mass and static tipping stability calculation)"
+    pass_condition: "Produced output satisfies the rule: Keep the centre of gravity over the base"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The work stands with no prop"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Combined CoM coordinates (x, y, z) computed or found experimentally (and subsequent step outcome 'Plumb line from CoM lands inside support polygon with generous margin') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-sculpture"
+sources: "ref-wikipedia-center-of-mass"
+sources: "ref-wikipedia-center-of-mass-2"

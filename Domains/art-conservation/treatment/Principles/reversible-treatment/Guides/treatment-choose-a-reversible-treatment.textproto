@@ -1,51 +1,51 @@
 id: "treatment-choose-a-reversible-treatment"
 principle_id: "reversible-treatment"
-title: "Select stable, removable, and retreatable materials before applying treatment."
-when: "You select an adhesive, consolidant, varnish, or coating for an object."
-when_not: "The scope of 'Reversible Treatment' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Select stable, removable, and retreatable materials before applying treatment"
+when: "Conservator fills missing areas on antique furniture or sculpture with superglue (cyanoacrylate) or two-part epoxy resin because 'it is very strong and permanent' — 20 years later fill turns dark brown, shrinks, and cannot be removed without gouging and destroying original surrounding wood or stone."
+when_not: "When the bounded break condition holds: Use an irreversible treatment only when no removable option can stabilize the object and loss is otherwise certain (for example, structural epoxy in a hidden load-bearing ceramic break with a barrier layer). Record the barrier and reason."
+prerequisites: "Current treatment artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for art-conservation"
 steps {
-  instruction: "Define the exact physical job (join strength, surface consolidation, coating) and the sensitivity of the substrate."
-  condition: "always"
-  expected: "Observable result after completing 'Define the exact physical job (join strength, surface consolidation, coating) and the sensitivity of the substrate'"
+    instruction: "Understand reversible vs retreatable conservation principle: REVERSIBLE means added treatment material can be removed without damaging original historic material; RETREATABLE (realistic long-term goal in complex conservation) means future treatment can be safely re-applied later without harmful interference from previous treatments — avoid permanent cross-linked thermoset irreversible polymers (cyanoacrylate, epoxy resin, polyester resin, conventional polyurethane) for non-structural fills or adhesives on heritage objects because solvents do NOT dissolve cross-linked networks and removal requires mechanical chiselling or toxic destructive chemicals"
+    condition: "During application of this principle"
+    expected: "No irreversible thermoset polymers (epoxy/cyanoacrylate/polyester) used for fills or non-structural bonds"
 }
 steps {
-  instruction: "Check published aging behavior, not just fresh solubility, to confirm the material will not cross-link, yellow, or shrink."
-  condition: "always"
-  expected: "Observable result after completing 'Check published aging behavior, not just fresh solubility, to confirm the material will not cross-link, yellow, or shrink'"
+    instruction: "Choose proven stable, well-characterized conservation-grade materials with published accelerated-aging and solubility data: Paraloid B-72 (ethyl methacrylate/methyl acrylate copolymer — gold-standard reversible acrylic consolidant and adhesive medium, soluble in acetone, ethanol, toluene and stable on aging — does NOT yellow rapidly like old nitrocellulose lacquers!), Paraloid B-67 (isobutyl methacrylate, softer lower Tg higher flexibility), Paraloid B-82, cellulose ethers (Methocel / Klucel hydroxypropyl cellulose — water or alcohol soluble, reversible, good for paper/consolidation and lining pastes), wheat starch paste / rice starch paste purified for paper conservation, natural unbleached isinglass or rabbit skin/hide glues ONLY where appropriate and understood for organic substrates (hide glues in humid climates can swell and foster mould — B-72 often cleaner for non-porous or mineral fills)"
+    condition: "During application of this principle"
+    expected: "Materials chosen from conservation literature with aging & solubility records"
 }
 steps {
-  instruction: "Compare removable options against future examination (for example, avoid coatings that mask pigment ID, radiocarbon dates, or UV fluorescence)."
-  condition: "always"
-  expected: "Observable result after completing 'Compare removable options against future examination (for example, avoid coatings that mask pigment ID, radiocarbon dates, or UV fluorescence)'"
+    instruction: "Isolate original surface from fills/retouchings by barrier layer (apply thin isolating layer of reversible acrylic like Paraloid B-72 or B-67 BETWEEN original paint surface and in-fill putty layer so removing future fill pulls fill away cleanly from original paint without lifting original edges!)"
+    condition: "During application of this principle"
+    expected: "Reversible isolating layer between fill and original paint"
 }
 steps {
-  instruction: "Test application and safe removal on a sacrificial mock-up or unnoticeable area before treating the object."
-  condition: "always"
-  expected: "Observable result after completing 'Test application and safe removal on a sacrificial mock-up or unnoticeable area before treating the object'"
+    instruction: "Test removal and retreatment procedure on laboratory MOCK-UP samples (sample made with same original-like material and same applied treatment aged/cured identically) BEFORE applying to actual artwork — demonstrate removal using gentle solvent gel, local swab, or low-suction heat/solvent method removing test fill cleanly without lifting underlying test paint layer or leaving residue visible under UV"
+    condition: "During application of this principle"
+    expected: "Mock-up removal test confirms clean reversibility without substrate damage"
 }
-steps {
-  instruction: "If a structural emergency forces a stronger adhesive, isolate original edges with a removable barrier coat (such as Paraloid B-72) so the repair stays retreatable."
-  condition: "always"
-  expected: "Observable result after completing 'If a structural emergency forces a stronger adhesive, isolate original edges with a removable barrier coat (such as Paraloid B-72) so the repair stays retreatable'"
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Treatment material selection filter (reversibility & aging check)"
+    language: "python"
+    body: "# Simplified screening table of common heritage material classes for non-structural fills/bonds\nMATERIAL_DB = {\n    'Paraloid B-72':   {'type': 'thermoplastic acrylic', 'reversible': True,  'solvable_in': 'ethanol/acetone/toluene', 'aging_stability': 'high', 'retreatable': True},\n    'Klucel G':        {'type': 'hydroxypropyl cellulose','reversible': True, 'solvable_in': 'water/ethanol',        'aging_stability': 'good', 'retreatable': True},\n    'wheat starch paste':{'type': 'modified starch',    'reversible': True,  'solvable_in': 'warm water (enzyme-assisted)','aging_stability': 'high (purified, low microbial residue)', 'retreatable': True},\n    'cyanoacrylate':   {'type': 'thermoset cross-linked','reversible': False, 'solvable_in': 'dimethylformamide swells only (insoluble network)', 'aging_stability': 'low (embrittles/yellows)', 'retreatable': False},\n    'two-part epoxy':  {'type': 'thermoset epoxy network','reversible': False,'solvable_in': 'insoluble after cure', 'aging_stability': 'low (yellows/shrinks)', 'retreatable': False},\n}\n\ndef screen_candidates(require_retreatable=True):\n    return [name for name, m in MATERIAL_DB.items()\n            if m['reversible'] and m['aging_stability'].startswith('high') and (m['retreatable'] or not require_retreatable)]\n\nprint('Preferred non-structural candidates passing stability+reversibility filter:', screen_candidates())"
 }
-pitfalls: "Judging reversibility only at application time misses polymers that cross-link into insoluble films within years."
-pitfalls: "Using an adhesive stronger than the surrounding substrate causes future breaks to tear original fabric instead of the join."
-pitfalls: "Treating consolidants as harmless overlooks shrinkage forces that peel pigment and plaster away."
+fallbacks {
+    condition: "When the bounded break condition holds: Use an irreversible treatment only when no removable option can stabilize the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to treatment rules before proceeding."
+}
+pitfalls: "A material that seems removable when fresh can cross-link, shrink, stain, or become insoluble with age, blocking safer methods later."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use an irreversible treatment only when no removab...)."
 verify {
-  method: "observation"
-  pass_condition: "The chosen material has published long-term aging stability for this substrate."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Treatment material selection filter (reversibility & aging c)"
+    pass_condition: "Produced output satisfies the rule: Choose treatment materials and methods that do not harm future examination, treatment, or function, and"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Removal or retreatment method is verified and written into the treatment plan."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: No irreversible thermoset polymers (epoxy/cyanoacrylate/polyester) used for fills or non-structural bonds (and subsequent step outcome 'Materials chosen from conservation literature with aging & solubility ') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-verify {
-  method: "observation"
-  pass_condition: "Any irreversible structural component is isolated behind a removable barrier layer with documented justification."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "aic-materials-and-methods"
-sources: "case-retreatability-choice"
-sources: "sease-1981-soluble-nylon"
+sources: "ref-wikipedia-conservation-and-restoration-4"
+sources: "ref-wikipedia-conservation-and-restoration-5"

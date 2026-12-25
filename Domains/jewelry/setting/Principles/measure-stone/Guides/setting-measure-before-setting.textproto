@@ -1,39 +1,50 @@
 id: "setting-measure-before-setting"
 principle_id: "measure-stone"
 title: "Measure the stone before you build the setting"
-when: "The stone rocks in the bezel after closing."
-when_not: "The scope of 'Measure Stone' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Jeweler orders pre-made setting for '6mm round' sapphire measured once across calipers sloppily reading 6.1 mm — actual stone is oval-ish 6.12 x 5.88 mm (out-of-round natural sapphire!) so round setting binds on long axis and gapes loose 0.25 mm on short axis."
+when_not: "When the bounded break condition holds: Use a wax model for a free-form setting only after the stone is measured. State the measure."
+prerequisites: "Current setting artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for jewelry"
 steps {
-  instruction: "Measure the stone in two axes"
-  condition: "always"
-  expected: "Observable result after completing 'Measure the stone in two axes'"
+    instruction: "Measure gemstone with quality digital calipers (resolution 0.01 mm, clean flat jaws — never use worn sliding thumbwheel with play or squeeze stone hard which flexes stone jaws and misreads size) on clean lint-free surface zeroed before measuring (`zero` button pressed with jaws fully closed)"
+    condition: "During application of this principle"
+    expected: "Calipers zeroed and clean before each stone"
 }
 steps {
-  instruction: "Cut the seat"
-  condition: "always"
-  expected: "Observable result after completing 'Cut the seat'"
+    instruction: "Measure stone in MULTIPLE axes not just once: for round stone measure 3 diameters at 60° rotation intervals (check out-of-round variation — natural cut stones often 0.1–0.3 mm out-of-round; record both MAX and MIN diameters); for oval/fancy shapes measure length, width, AND depth (table-to-culet vertical height), plus girdle thickness and pavilion depth angle if possible"
+    condition: "During application of this principle"
+    expected: "Length x width x depth and min/max diameter recorded to 0.01 mm"
 }
 steps {
-  instruction: "Test the fit before closing"
-  condition: "always"
-  expected: "Observable result after completing 'Test the fit before closing'"
+    instruction: "Choose fabrication path matched to measurements: for off-the-shelf manufactured setting calibrated to exact nominal size (6.0 mm calibrated vs actual 6.12 mm) match setting rated inner seat diameter to stone MAX diameter (seat inner diameter for manufactured basket ~0.05–0.1 mm above max stone diameter for snug drop-in fit without forcing prongs open which stresses stone and loosens tension!)"
+    condition: "During application of this principle"
+    expected: "Setting size matched to max measured diameter + manufacturer tolerance spec"
+}
+steps {
+    instruction: "For hand-fabricated custom setting cut bearing seat directly from measured stone: start cutting seat slightly UNDERSIZE (conservative shallow cut) and progressively deepen/fit with burrs testing dry placement repeatedly — stone should drop into seat with gentle finger touch seating flat against ledge with NO forcing (forcing stone into too-small seat wedges girdle pressure causing rim crack!)"
+    condition: "During application of this principle"
+    expected: "Test dry fit seats stone flat level with gentle hand placement"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Measure Stone code artifact 1"
-  language: "rust"
-  body: "pub fn fits(seat: f32, stone: f32) -> bool { (seat - stone).abs() < 0.05 }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Caliper measurement of slightly out-of-round stone"
+    body: "Stone: natural blue sapphire advertised as 'round 7 mm'.\n\nCareful caliper measurement sequence (digital calipers zeroed on clean closed jaws, jaws clean of dust; stone placed on soft matte white card so caliper points find widest girdle diameter cleanly):\n  1. Orientation A (0°): jaws touch girdle widest rim -> 6.94 mm.\n  2. Orientation B (rotated 60°): -> 6.88 mm.\n  3. Orientation C (rotated 120°): -> 6.91 mm.\n  4. Depth measurement (jaws vertical around stone side at table/culet — or dial depth gauge on caliper tail): table-to-culet depth = 4.42 mm; girdle thickness measured ~0.14 mm thin-to-medium; pavilion depth estimated ~3.4 mm.\n\nAnalysis:\n  Max diameter = 6.94 mm, min = 6.88 mm -> stone is 0.06 mm slightly out-of-round (normal for hand-cut sapphire, smaller than nominal 7.00 mm!).\n  Buying pre-made setting: look for setting whose manufacturer seat chart specifies fitting 6.9–7.0 mm stones OR (most manufactured '7.0 mm' baskets have inner seat bore ~7.05 mm and prongs built for 6.9–7.0 mm calibrated) -> fits 6.94 max / 6.88 min cleanly; NEVER buy rigid 7.10 mm snap ring seat which leaves 0.2 mm lateral slop allowing stone to spin and rattle.\n  Hand-cut custom seat:\n    Use setting burr size ~6.8 mm to cut initial pavilion seat conservatively -> test seat dry with stone on non-scratching clean tweezers; measure seat bore internal diameter with calipers inside -> deepen with 6.95 mm setting burr until stone rests FLUSH horizontally on bearing ledge with no rocking and girdle sits at target level relative to prong mid-length (mark desired prong-bend line slightly above girdle (~0.1–0.15 mm above girdle line so prong can curve over girdle without pinching its top edge)).\n\nCheck -> record on job sheet: `Stone 6.94 x 6.88 x 4.42 mm, max dia 6.94 -> seat burr 6.95 tested flat, prong bend height set at girdle +0.12 mm`."
 }
-pitfalls: "The stone falls out of the ring"
-pitfalls: "The bezel gaps on one side"
+fallbacks {
+    condition: "When the bounded break condition holds: Use a wax model for a free-form setting only after the stone is measured. State"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to setting rules before proceeding."
+}
+pitfalls: "A setting made for a guessed size does not hold the stone."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a wax model for a free-form setting only after...)."
 verify {
-  method: "observation"
-  pass_condition: "The seat matches the stone"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Caliper measurement of slightly out-of-round stone)"
+    pass_condition: "Produced output satisfies the rule: Measure the stone before you build the setting"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The fit is tested before closing"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Calipers zeroed and clean before each stone (and subsequent step outcome 'Length x width x depth and min/max diameter recorded to 0.01 mm') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-jewelry"
+sources: "ref-wikipedia-gemstone-2"
+sources: "ref-wikipedia-lapidary"

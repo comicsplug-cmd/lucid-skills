@@ -3,16 +3,20 @@ name: "Armature Load"
 law: "Size the armature for the full weight of the material."
 why: "An armature sized for the dry weight bends under the wet material."
 how: "Compute the wet weight. Size the armature for it. Test the flex."
-scope: "Situations in Structure that involve armature load."
+scope: "Applies to structure work in Sculpture when building tall clay figure with thin welding rods jammed into pvc pipe frame with no triangulation — wet clay adds 400 kg and. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Use a light armature only for a small hand-held work. State the size."
-  justification: "In the stated situation the trade-off for 'Armature Load' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Use a light armature only for a small hand-held work. State the size."
+    justification: "This exception is permitted only for the stated structure situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: An armature sized for the dry weight bends under the wet material. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "example-sculpture"
-  relevance: "Source supports principle 'Armature Load' (armature-load) of Structure: Size the armature for the full weight of the material."
+    source_id: "ref-wikipedia-armature-sculpture"
+    relevance: "Reference 'Armature (sculpture)' (passage on armature) informs 'Armature Load' in structure by supplying the underlying principle for this procedure: Compute the wet weight. Size the armature for it. Test the flex."
+}
+evidence {
+    source_id: "ref-wikipedia-armature-sculpture-2"
+    relevance: "Reference 'Armature (sculpture)' (passage on armature) informs 'Armature Load' in structure by supplying the underlying principle for this procedure: Compute the wet weight. Size the armature for it. Test the flex."
 }
 related_guides: "mass-check-every-side"
 related_guides: "mass-test-in-a-maquette"
