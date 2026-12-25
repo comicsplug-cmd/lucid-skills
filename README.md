@@ -29,8 +29,8 @@ We build and push in strict dependency order defined in `SYSTEM.md` section 9:
 
 ### Corpus status after L5
 
-`Domains/` is the flat v6 canonical store with **20 `active` domains** (`adaptation`, `ai-engineering`, `analytics`, `art-history`, `copywriting`, `creative-writing`, `design`, `graphics`, `marketing`, `natural-language`, `physics`, `programming`, `psychology`, `publishing`, `rust`, `system-design`, `technical-documentation`, `ui`, `ux`, `worldbuilding`)
-and **39 `draft` domains**. L4 foundations, L5 pilots, and L6 theme waves promote
+`Domains/` is the flat v6 canonical store with **22 `active` domains** (`adaptation`, `ai-engineering`, `analytics`, `art-history`, `copywriting`, `creative-writing`, `design`, `graphics`, `marketing`, `natural-language`, `paid-ads`, `physics`, `programming`, `psychology`, `publishing`, `rust`, `seo`, `system-design`, `technical-documentation`, `ui`, `ux`, `worldbuilding`)
+and **37 `draft` domains**. L4 foundations, L5 pilots, and L6 theme waves promote
 domains one by one to `active` at full L1–L4 standards with verbatim live-verified external
 sources, medium-native artifacts, golden routing suites (`Evals/routing.textproto`),
 and paired blind/guided task eval reports (`Evals/task-eval.textproto`).
@@ -38,9 +38,9 @@ Under L4.4, remaining domains stay `draft` until promoted through L3/L4 with sub
 artifacts and `Evals/` records. Legacy v5 modules, commands (`route`/`find`/`brief`), and the
 `~/.local/share/lucid/Domains` source-store runtime dependency are removed.
 
-Consequences while 52 domains remain `draft`:
+Consequences while 37 domains remain `draft`:
 
-- `lucid gate` (default) checks L1+L2 on all 59 domains and L3+L4 on the 7 `active` ones.
+- `lucid gate` (default) checks L1+L2 on all 59 domains and L3+L4 on the 22 `active` ones.
   `lucid gate --tier L3,L4` explicitly evaluates every domain's readiness.
 - `lucid install --all`, `lucid install --theme ...`, and default runtime search
   exclude drafts. Pass `--include-draft` to opt into a draft domain or pack.

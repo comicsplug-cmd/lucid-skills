@@ -1,33 +1,44 @@
 id: "auction-bid-below-value"
 principle_id: "bid-value"
-title: "Bid no more than the action is worth."
-when: "A bid costs more than the sale it wins."
-when_not: "The scope of 'Bid Value' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Bid no more than the action is worth"
+when: "Setting a manual CPC or target CPA above what one conversion's contribution margin can support, so each extra sale increases net loss."
+when_not: "When the bounded break condition holds: Bid above the value only for a stated test with a fixed limit. State the limit."
+prerequisites: "Current auction artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for paid-ads"
 steps {
-  instruction: "Compute the conversion value."
-  condition: "always"
-  expected: "Observable result after completing 'Compute the conversion value'"
+    instruction: "Compute average order value minus product cost, fulfilment, payment fees, and variable support cost to get contribution margin per order"
+    condition: "During application of this principle"
+    expected: "Net contribution per conversion stated in currency"
 }
 steps {
-  instruction: "Set the bid below that value."
-  condition: "always"
-  expected: "Observable result after completing 'Set the bid below that value'"
+    instruction: "Multiply contribution margin by gross-profit margin fraction kept for acquisition (e.g. 50-70% to preserve profit) to derive max CPA"
+    condition: "During application of this principle"
+    expected: "Max CPA ceiling written before any bid is entered"
 }
 steps {
-  instruction: "Check the cost for each conversion."
-  condition: "always"
-  expected: "Observable result after completing 'Check the cost for each conversion'"
+    instruction: "Convert max CPA to equivalent max CPC via max_CPC = max_CPA x expected_CVR (e.g. $30 x 0.02 = $0.60)"
+    condition: "During application of this principle"
+    expected: "Equivalent CPC ceiling matches site conversion baseline"
 }
-pitfalls: "The bid is higher than the order value."
-pitfalls: "The account loses money on each click."
+steps {
+    instruction: "Compare campaign CPC/CPA after two conversion cycles and adjust target only when observed CVR and margin justify the new number"
+    condition: "During application of this principle"
+    expected: "Bids never exceed recomputed ceiling without documented margin change"
+}
+artifacts {
+    kind: ARTIFACT_KIND_FORMULA
+    label: "Break-even and target bid formulas with worked numbers"
+    body: "Given:\n  AOV = $120, COGS = $48, fulfilment = $8, payment fees = $3.60 -> contribution before ads = $60.40.\n  Allowable acquisition share of contribution = 50% -> max CPA (target) = $60.40 x 0.50 = $30.20.\n  Break-even CPA = $60.40 (never cross except intentional loss-leader test with cap).\n\nTarget ROAS form (revenue-based):\n  break_even_ROAS = 1 / contribution_margin_ratio = 1 / (60.40 / 120) = 1.99x -> set tROAS >= 250% (2.5x) for profit buffer.\n\nCPC ceiling from expected conversion rate:\n  expected CVR = 2.0% (0.02) -> max CPC = max CPA x CVR = $30.20 x 0.02 = $0.604.\n\nBefore -> bidding $2.00 CPC at 2% CVR gives CPA = $100 (> $60.40 break-even: -$39.60 loss per order).\nAfter -> bid $0.60 ceiling or tCPA $30 with tROAS 250%; stop rule fires if CPA > $60.40 after 3x target CPA spend with 0 conversions.\nnote: Recompute whenever AOV, COGS, or shipping subsidy changes."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Bid above the value only for a stated test with a fixed limit. State the limit."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to auction rules before proceeding."
+}
+pitfalls: "A bid above the conversion value loses money on each sale."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Bid above the value only for a stated test with a ...)."
 verify {
-  method: "observation"
-  pass_condition: "Each bid sits below the value."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Each campaign reports cost per conversion."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Max CPA and max CPC formulas applied with current margin and CVR inputs"
+    limit: "Formulas match current unit economics; does not guarantee competitor auction CVR stability"
 }
 sources: "ppc-model"

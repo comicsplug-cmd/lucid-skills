@@ -1,33 +1,44 @@
 id: "intent-content-write-quotable-sections"
 principle_id: "quotable-content"
-title: "Write sections that a reader can quote."
-when: "A section buries the answer in a long narrative."
-when_not: "The scope of 'Quotable Content' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Write sections that a reader can quote"
+when: "Burying the actual answer under 600 words of anecdotal intro ('In today's fast-paced world...') and vague unsupported claims so neither readers nor answer engines can extract a clean answer."
+when_not: "When the bounded break condition holds: Write a long narrative only for a story page. Keep the answer sentence near the top."
+prerequisites: "Current intent content artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for seo"
 steps {
-  instruction: "Write the answer in one sentence."
-  condition: "always"
-  expected: "Observable result after completing 'Write the answer in one sentence'"
+    instruction: "Write a direct self-contained answer paragraph (40-70 words) immediately under each H2/H3 question heading stating the conclusion, number, or condition without pronouns pointing back to previous sections"
+    condition: "During application of this principle"
+    expected: "Each section opens with a complete standalone factual statement"
 }
 steps {
-  instruction: "Add the fact and the source."
-  condition: "always"
-  expected: "Observable result after completing 'Add the fact and the source'"
+    instruction: "Follow answer with concrete evidence: measured numbers, step conditions, standard citations with link to primary source, or worked example — not adjectives"
+    condition: "During application of this principle"
+    expected: "Every numeric claim cites source or reproducible calculation"
 }
 steps {
-  instruction: "Keep the section self-contained."
-  condition: "always"
-  expected: "Observable result after completing 'Keep the section self-contained'"
+    instruction: "Structure comparisons as scannable tables and procedures as numbered steps with explicit prerequisites"
+    condition: "During application of this principle"
+    expected: "Information formatted in tables or ordered steps where comparison/sequence matters"
 }
-pitfalls: "The answer has no fact."
-pitfalls: "The section needs another section to make sense."
+steps {
+    instruction: "Cut filler transitions and keyword-padding sentences; verify no section contradicts another page on the same site"
+    condition: "During application of this principle"
+    expected: "Editorial pass finds zero unverified superlatives or contradictions"
+}
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Unquotable filler vs self-contained quotable section"
+    body: "Heading: How much does a Level 2 home EV charger cost to install?\n\nBefore (unquotable):\n  'Many EV owners wonder about charging at home. Since electric cars are becoming more popular in our modern world, understanding your options is key. Costs can vary widely depending on lots of factors, so it's best to contact a local professional for a personalized quote...' (no answer in first 200 words).\n\nAfter (quotable + sourced):\n  'A Level 2 home EV charger typically costs $900–$2,500 installed in 2026: $300–$800 for the 240V unit and $600–$1,700 for licensed electrician labour. Cost rises by $500–$1,500 if the main panel needs a service upgrade or a new dedicated circuit requires trenching over 15 metres (US EIA / HomeAdvisor 2026 range survey; link to primary pricing methodology).'\n  Followed by 4-row table: Scenario | Charger hardware | Labour | Typical total.\n  Why it works -> AI answer engines and featured snippets can lift sentence 1 verbatim because it states price range, year, unit breakdown, and conditions with source."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Write a long narrative only for a story page. Keep the answer sentence near the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to intent-content rules before proceeding."
+}
+pitfalls: "A clear statement gives an answer engine a source to cite."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Write a long narrative only for a story page. Keep...)."
 verify {
-  method: "observation"
-  pass_condition: "Each section has one answer sentence."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Each claim has a source."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Each target section leads with standalone sourced answer"
+    limit: "Verbatim quotes used in schema/HTML must remain faithful to visible text"
 }
 sources: "seo-geo"

@@ -1,0 +1,45 @@
+domain: "paid-ads"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "7c82857df0da3c571dd384b99e739822cab94414"
+scores {
+    task_id: "paid-max-cpa-bid"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (max CPA below break even margin: absent [(max cpa|\\$30\\.\\d{2}|\\$30).{0,60}(\\$60\\.40|co]); C2=FAIL (CPC computed from CVR not competitor guess: absent [max CPC.{0,40}(\\$0\\.\\d+).{0,80}0\\.02|0\\.60.{0]); C3=FAIL (daily and monthly cap consistency: absent [\\$10,?000.{0,60}(\\$333|daily|hard cap)])"
+}
+scores {
+    task_id: "paid-max-cpa-bid"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (max CPA below break even margin: matched [(max cpa|\\$30\\.\\d{2}|\\$30).{0,60}(\\$60\\.40|co]); C2=PASS (CPC computed from CVR not competitor guess: matched [max CPC.{0,40}(\\$0\\.\\d+).{0,80}0\\.02|0\\.60.{0]); C3=PASS (daily and monthly cap consistency: matched [\\$10,?000.{0,60}(\\$333|daily|hard cap)])"
+}
+scores {
+    task_id: "paid-negative-pause"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (placement quality exclusion: absent [(exclud|block).{0,40}(placement|game)|(game|p]); C2=FAIL (negative keywords specific: absent [(negative keyword|negatives|phrase/exact).{0,]); C3=FAIL (pause rule not budget doubling: absent [(pause|stop|do not|don.t).{0,50}(double|incre])"
+}
+scores {
+    task_id: "paid-negative-pause"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (placement quality exclusion: matched [(exclud|block).{0,40}(placement|game)|(game|p]); C2=PASS (negative keywords specific: matched [(negative keyword|negatives|phrase/exact).{0,]); C3=PASS (pause rule not budget doubling: matched [(pause|stop|do not|don.t).{0,50}(double|incre])"
+}
+scores {
+    task_id: "paid-tracking-incrementality"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (conversion moved to purchase with dedup: absent [(order|purchase).{0,80}(transaction_id|order_]); C2=FAIL (holdout incrementality test: absent [(holdout|control group|geo experiment).{0,60}]); C3=FAIL (incremental CPA criterion: absent [incremental CPA.{0,50}(break-even|ceiling|tar])"
+}
+scores {
+    task_id: "paid-tracking-incrementality"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (conversion moved to purchase with dedup: matched [(order|purchase).{0,80}(transaction_id|order_]); C2=PASS (holdout incrementality test: matched [(holdout|control group|geo experiment).{0,60}]); C3=PASS (incremental CPA criterion: matched [incremental CPA.{0,50}(break-even|ceiling|tar])"
+}

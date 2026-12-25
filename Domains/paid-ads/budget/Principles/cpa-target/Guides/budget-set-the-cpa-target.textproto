@@ -1,33 +1,44 @@
 id: "budget-set-the-cpa-target"
 principle_id: "cpa-target"
-title: "Set the target cost per action."
-when: "A campaign optimizes with no target cost."
-when_not: "The scope of 'CPA Target' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Set the target cost per action"
+when: "Entering a target CPA based on competitor guesses or wishful numbers far below historical actual CPA, starving the smart bidding algorithm of conversions."
+when_not: "When the bounded break condition holds: Change the target only with a stated reason and a date. State both."
+prerequisites: "Current budget artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for paid-ads"
 steps {
-  instruction: "Compute the target cost per action."
-  condition: "always"
-  expected: "Observable result after completing 'Compute the target cost per action'"
+    instruction: "Calculate account baseline CPA from last 28 days of conversion data (excluding abnormal promo spikes)"
+    condition: "During application of this principle"
+    expected: "Baseline CPA computed with conversion lag accounted for"
 }
 steps {
-  instruction: "Set the target in the platform."
-  condition: "always"
-  expected: "Observable result after completing 'Set the target in the platform'"
+    instruction: "Set initial tCPA within 10-20% of observed baseline (or leave uncapped while gathering 30-50 conversions in 30 days)"
+    condition: "During application of this principle"
+    expected: "Initial tCPA set realistically near proven cost"
 }
 steps {
-  instruction: "Check the target each week."
-  condition: "always"
-  expected: "Observable result after completing 'Check the target each week'"
+    instruction: "Tighten tCPA gradually in steps of no more than 10-15% every 7-14 days once target is consistently met"
+    condition: "During application of this principle"
+    expected: "Step changes respect learning window"
 }
-pitfalls: "The target cost is missing."
-pitfalls: "The campaign buys clicks with no payback."
+steps {
+    instruction: "Watch conversion volume alongside CPA so a too-tight target causing volume collapse is relaxed back to last stable target"
+    condition: "During application of this principle"
+    expected: "Weekly volume and CPA reviewed together before further tightening"
+}
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "tCPA ramp schedule vs shock cut"
+    body: "Context: Lead-gen campaign converting trials at baseline CPA $64 (28-day average, 180 conversions/month, ~6/day).\n\nBefore (shock cut): Set tCPA = $30 immediately on day 1.\n  Outcome: system enters extended learning, eligible auction participation drops, impressions fall 72%, daily leads go 6 -> 1.4, and actual CPA worsens to $81 from low volume.\n\nAfter (calibrated ramp):\n  Week 0: keep baseline bidding / set tCPA $64; verify 30+ conversions in trailing 30 days.\n  Week 2 (measured CPA $61): lower tCPA to $55 (-14%).\n  Week 4 (measured CPA $54, volume stable ~155/mo): lower tCPA to $50 (-9%).\n  Guardrail -> if weekly conversions drop >25% for 2 consecutive weeks, revert tCPA to last stable level.\nnote: tCPA is a target, not a hard cap per individual click or single conversion."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Change the target only with a stated reason and a date. State both."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to budget rules before proceeding."
+}
+pitfalls: "Optimization with no target buys clicks that never pay back."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Change the target only with a stated reason and a ...)."
 verify {
-  method: "observation"
-  pass_condition: "Each campaign has a target cost."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The target is checked each week."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "tCPA changes <=15-20% per adjustment spaced over learning period"
+    limit: "Algorithm bidding still depends on conversion volume and signal quality"
 }
 sources: "ppc-model"

@@ -1,33 +1,44 @@
 id: "budget-set-the-daily-cap"
 principle_id: "daily-cap"
-title: "Set the daily cap before the campaign starts."
-when: "A campaign has no daily cap."
-when_not: "The scope of 'Daily Cap' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Set the daily cap before the campaign starts"
+when: "Launching a new campaign on Friday afternoon with shared budget and no hard daily or monthly spend limit, discovering weekend spend overruns on Monday."
+when_not: "When the bounded break condition holds: Remove the cap only for a campaign with a written limit. State the limit."
+prerequisites: "Current budget artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for paid-ads"
 steps {
-  instruction: "Set the daily cap."
-  condition: "always"
-  expected: "Observable result after completing 'Set the daily cap'"
+    instruction: "Set campaign daily budget from monthly test budget divided by days remaining and channel share"
+    condition: "During application of this principle"
+    expected: "Planned daily budget = monthly_test_budget / active_days documented"
 }
 steps {
-  instruction: "Set the monthly cap."
-  condition: "always"
-  expected: "Observable result after completing 'Set the monthly cap'"
+    instruction: "Enable platform monthly spend limit or account-level budget cap (for example 30.4x average daily budget on Google Ads or strict campaign budgets on social)"
+    condition: "During application of this principle"
+    expected: "Hard monthly ceiling configured in account settings"
 }
 steps {
-  instruction: "Stop at the cap."
-  condition: "always"
-  expected: "Observable result after completing 'Stop at the cap'"
+    instruction: "Add automated alerts at 50%, 80%, and 100% of daily/monthly spend with auto-pause rules for runaway hourly spend"
+    condition: "During application of this principle"
+    expected: "Automated rules tested and notifications routed to named owner"
 }
-pitfalls: "The campaign spends the month budget in one day."
-pitfalls: "No one watches the spend."
+steps {
+    instruction: "Reconcile platform reported spend against billing invoice weekly to catch tracking or currency discrepancies"
+    condition: "During application of this principle"
+    expected: "Weekly spend reconciliation variance < 2%"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CONFIG
+    label: "Budget guardrail configuration example (platform-agnostic rules)"
+    body: "# Budget guardrails for paid-ads launch (monthly test budget $6,000, 30-day flight)\ncampaign: spring-search-pilot\nstart_date: 2027-01-11\nend_date: 2027-02-09\nbudgets:\n  monthly_hard_cap_usd: 6000\n  avg_daily_budget_usd: 200\n  max_spend_rate_multiplier: 1.2   # alerts if today pace > $240 by noon\nalerts:\n  - threshold_pct_of_daily: 80     # notify Slack #paid-ads-alerts at $160 spent today\n  - threshold_pct_of_monthly: 50   # pacing check: on day 15 spend should be ~$3,000 (+/- 15%)\n  - threshold_pct_of_monthly: 80\nauto_rules:\n  - when: hourly_spend > 400 AND conversions_today == 0\n    action: pause_campaign_and_notify_owner\n  - when: monthly_spend >= 6000\n    action: pause_all_campaigns_in_flight\nowner: growth-lead@example.com\nnote: Platform-reported spend is source for auto rules; finance reconciles invoice weekly."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Remove the cap only for a campaign with a written limit. State the limit."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to budget rules before proceeding."
+}
+pitfalls: "A campaign with no cap can spend the month budget in a day."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Remove the cap only for a campaign with a written ...)."
 verify {
-  method: "observation"
-  pass_condition: "Each campaign has a daily cap."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Each campaign stops at the cap."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Daily and monthly caps configured before campaign enablement"
+    limit: "Platform shared budgets can still pool spend across campaigns unless capped at account/portfolio level"
 }
 sources: "ppc-measurable"

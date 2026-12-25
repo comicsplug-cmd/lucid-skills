@@ -1,33 +1,45 @@
 id: "crawl-index-shorten-the-path"
 principle_id: "shallow-path"
-title: "Keep important pages near the root."
-when: "An important page sits six links from the home page."
-when_not: "The scope of 'Shallow Path' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Keep important pages near the root"
+when: "High-value category and product pages sit five or six folder levels deep and receive zero internal links from main navigation or hub pages, so crawlers rarely discover them."
+when_not: "When the bounded break condition holds: Keep a page deep only when its hierarchy needs the depth. Add a direct link."
+prerequisites: "Current crawl index artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for seo"
 steps {
-  instruction: "Find the depth of the page."
-  condition: "always"
-  expected: "Observable result after completing 'Find the depth of the page'"
+    instruction: "Crawl site with a crawler or scrape internal link graph to compute click depth (minimum hops from homepage) for all indexable revenue pages"
+    condition: "During application of this principle"
+    expected: "Click-depth distribution report produced"
 }
 steps {
-  instruction: "Move the page near the root."
-  condition: "always"
-  expected: "Observable result after completing 'Move the page near the root'"
+    instruction: "Identify money pages at depth >= 4 or orphaned (zero inlinks) and link them contextually from top-linked hub, category, or related-content pages"
+    condition: "During application of this principle"
+    expected: "Every priority page reachable in <= 3 clicks from root"
 }
 steps {
-  instruction: "Link the page from a main page."
-  condition: "always"
-  expected: "Observable result after completing 'Link the page from a main page'"
+    instruction: "Use descriptive anchor text naming the destination topic naturally (not 50 identical 'click here' or keyword-stuffed exact-match anchors)"
+    condition: "During application of this principle"
+    expected: "Internal anchors describe linked page content"
 }
-pitfalls: "The page has no link from a main page."
-pitfalls: "The crawl budget goes to deep pages."
+steps {
+    instruction: "Keep URL slugs clean and readable reflecting page topic without keyword-stuffing long nested folder chains"
+    condition: "During application of this principle"
+    expected: "URLs concise and stable (change slug only when necessary with 301)"
+}
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Internal link depth restructure for an e-commerce category"
+    body: "Before:\n  URL: https://shop.example.com/catalogue/2024-seasonal/clearance/home-and-kitchen/coffee-makers/french-press\n  Click path from homepage: Home -> Shop (mega menu) -> Seasonal -> Clearance -> Subcategory -> Brand page -> Product = 6 clicks.\n  Internal inlinks from indexable pages: 1 (only parent listing on page 7 of pagination).\n  Search console: 'Discovered — currently not indexed', last crawl 61 days ago.\n\nAfter:\n  URL: https://shop.example.com/coffee-makers/french-press (301 from old URL)\n  Linked from: Home 'Popular brew gear' section (1 click), Coffee hub page intro (1 click), related grinder article body anchor 'stainless steel French press' (2 clicks).\n  Internal inlinks now: 14 contextual links from crawled pages.\n  Result after 3 weeks -> indexed, last crawled 2 days ago, non-brand clicks appearing for 'insulated french press'.\nnote: XML sitemap helps discovery, but strong internal links pass both discovery and page authority."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Keep a page deep only when its hierarchy needs the depth. Add a direct link."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to crawl-index rules before proceeding."
+}
+pitfalls: "A deep page gets crawled less and ranks with less strength."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Keep a page deep only when its hierarchy needs the...)."
 verify {
-  method: "observation"
-  pass_condition: "Each important page has a short path."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "Each important page has a main link."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Priority indexable pages within 3 clicks and >=5 contextual inlinks"
+    limit: "Crawl depth targets prioritize key pages, not every legal archive page"
 }
 sources: "seo-index"
+sources: "ref-wikipedia-search-engine-optimization"

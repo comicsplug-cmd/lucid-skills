@@ -1,33 +1,45 @@
 id: "site-moves-set-the-canonical"
 principle_id: "canonical-tag"
-title: "Name the canonical URL."
-when: "Two URLs show the same content with no canonical tag."
-when_not: "The scope of 'Canonical Tag' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Name the canonical URL"
+when: "Faceted navigation (/category?color=black&sort=price), HTTP/HTTPS, and trailing-slash variants return identical pages with conflicting canonicals or self-canonicals on every duplicate, splitting ranking signals."
+when_not: "When the bounded break condition holds: Keep two URLs canonical only when each serves a separate locale. State the locale."
+prerequisites: "Current site moves artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for seo"
 steps {
-  instruction: "Pick the canonical URL."
-  condition: "always"
-  expected: "Observable result after completing 'Pick the canonical URL'"
+    instruction: "Choose ONE canonical URL per content cluster with consistent protocol (HTTPS), hostname (www or non-www — pick one), and trailing-slash policy enforced via 301 redirects"
+    condition: "During application of this principle"
+    expected: "One preferred URL variant serves 200, all other host/protocol variants 301 to it"
 }
 steps {
-  instruction: "Add the canonical tag."
-  condition: "always"
-  expected: "Observable result after completing 'Add the canonical tag'"
+    instruction: "Put self-referencing <link rel=\"canonical\" href=\"absolute-preferred-URL\"> in HTML <head> on the canonical page"
+    condition: "During application of this principle"
+    expected: "Canonical tag points to exact absolute final URL without parameters"
 }
 steps {
-  instruction: "Check the tag on each duplicate."
-  condition: "always"
-  expected: "Observable result after completing 'Check the tag on each duplicate'"
+    instruction: "On duplicate/filter variants, set canonical to the clean category/main URL (or noindex on low-value thin facet pages) rather than canonicalizing paginated page 2 to page 1"
+    condition: "During application of this principle"
+    expected: "Facet pages canonicalize to clean parent or noindex intentionally"
 }
-pitfalls: "Two pages name themselves canonical."
-pitfalls: "A duplicate page has no canonical tag."
+steps {
+    instruction: "Keep canonical tags consistent with internal links, hreflang, and XML sitemap — never canonicalize URL A to B while sitemap and internal links point to A"
+    condition: "During application of this principle"
+    expected: "Canonical, sitemap, and internal link targets agree"
+}
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Canonical consolidation for duplicate product URLs"
+    body: "Situation: same ceramic pour-over dripper reachable at 4 URLs:\n  A) https://shop.example.com/coffee/dripper-v60\n  B) https://shop.example.com/coffee/dripper-v60?variant=white\n  C) https://shop.example.com/coffee/dripper-v60?ref=newsletter\n  D) http://shop.example.com/coffee/dripper-v60/\n\nBefore -> B and C carry self-canonical <link rel='canonical' href='...?variant=white'>; internal category links use B sometimes and A sometimes; backlinks split.\n\nAfter:\n  - A returns 200, has <link rel=\"canonical\" href=\"https://shop.example.com/coffee/dripper-v60\">.\n  - B and C return 200 for users and carry canonical href = A (canonical to A; do NOT noindex simultaneously with canonical because crawlers must crawl page to read canonical).\n  - D 301-redirects in ONE hop to A (HTTPS + non-slash canonical form).\n  - Sitemap lists only A; internal links only use A.\nnote: Canonical is a strong hint, not a directive — consistent signals make it stick."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Keep two URLs canonical only when each serves a separate locale. State the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to site-moves rules before proceeding."
+}
+pitfalls: "Duplicate URLs split the search signal between two pages."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Keep two URLs canonical only when each serves a se...)."
 verify {
-  method: "observation"
-  pass_condition: "Each duplicate page names one canonical URL."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The canonical URL returns 200."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Canonical, sitemap, and internal links point to one consistent absolute URL"
+    limit: "Google may override canonical if internal/external signals conflict"
 }
 sources: "seo-index"
+sources: "ref-wikipedia-canonical-link-element"

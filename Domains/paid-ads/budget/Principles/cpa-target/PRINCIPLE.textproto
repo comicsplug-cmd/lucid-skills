@@ -3,16 +3,16 @@ name: "CPA Target"
 law: "Set the target cost for each action before you optimize."
 why: "Optimization with no target buys clicks that never pay back."
 how: "Compute the target cost per action. Set the target in the platform. Check it each week."
-scope: "Situations in Budget that involve cpa target."
+scope: "Applies to budget work in Paid Ads when entering a target cpa based on competitor guesses or wishful numbers far below historical actual cpa, starving the smart bidding. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Change the target only with a stated reason and a date. State both."
-  justification: "In the stated situation the trade-off for 'CPA Target' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Change the target only with a stated reason and a date. State both."
+    justification: "This exception is permitted only for the stated budget situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Optimization with no target buys clicks that never pay back. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "ppc-model"
-  relevance: "Source supports principle 'CPA Target' (cpa-target) of Budget: Set the target cost for each action before you optimize."
+    source_id: "ppc-model"
+    relevance: "Reference 'Pay-per-click' (passage on each) informs 'CPA Target' in budget by supplying the underlying principle for this procedure: Compute the target cost per action. Set the target in the platform. Check it each week."
 }
 related_guides: "auction-bid-below-value"
 related_guides: "measurement-test-incrementality"

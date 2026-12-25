@@ -1,33 +1,45 @@
 id: "auction-match-ad-and-page-to-query"
 principle_id: "quality-score"
-title: "Match the ad and the page to the query."
-when: "An ad uses a word that the page does not show."
-when_not: "The scope of 'Quality Score' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Match the ad and the page to the query"
+when: "Launching generic ads to a homepage where headline, offer, and query keyword disagree, inflating CPC and depressing ad rank."
+when_not: "When the bounded break condition holds: Run a broad ad only for a discovery test. State the test limit."
+prerequisites: "Current auction artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for paid-ads"
 steps {
-  instruction: "Use the query words in the ad."
-  condition: "always"
-  expected: "Observable result after completing 'Use the query words in the ad'"
+    instruction: "Build ad groups with 5-15 tightly themed keywords sharing one clear search intent rather than one mixed bucket of 100 keywords"
+    condition: "During application of this principle"
+    expected: "Each ad group maps to one intent and one dedicated landing URL"
 }
 steps {
-  instruction: "Show the same offer on the page."
-  condition: "always"
-  expected: "Observable result after completing 'Show the same offer on the page'"
+    instruction: "Write RSA headlines pinning or naturally including top query terms (without keyword stuffing) and matching the specific offer in the keyword"
+    condition: "During application of this principle"
+    expected: "At least 3 of 15 headlines mirror query language directly"
 }
 steps {
-  instruction: "Remove the words that do not match."
-  condition: "always"
-  expected: "Observable result after completing 'Remove the words that do not match'"
+    instruction: "Put query promise and CTA in above-the-fold H1 and hero block of landing page with fast load and mobile pass (LCP < 2.5s)"
+    condition: "During application of this principle"
+    expected: "Landing page experience and expected CTR diagnostics checked"
 }
-pitfalls: "The ad names a feature that the page does not show."
-pitfalls: "The query has no match on the page."
+steps {
+    instruction: "Pause or rewrite low ad-relevance combinations and A/B test message match angle rather than just raising bid"
+    condition: "During application of this principle"
+    expected: "Ad relevance rating and CTR move up on new creative before CPC bid changes"
+}
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Query-to-ad-to-page relevance alignment specimen"
+    body: "Query cluster: \"dentist emergency tooth pain open saturday\" (high urgency, local service intent).\n\nBefore (low relevance — homepage handoff):\n  Ad headline: 'SmileBright Dental | Family Dentistry Since 1998'\n  Landing page: generic homepage with 'Book a routine check-up' form; opening hours buried on Contact tab.\n  Result: Ad relevance BELOW AVERAGE, Landing page experience BELOW AVERAGE -> CPC $11.40, CVR 1.1%.\n\nAfter (message match):\n  Ad headlines: 'Emergency Dentist Open Saturday' | 'Same-Day Tooth Pain Relief' | 'Book Online in 60 Seconds — Open Today'\n  Display path: /emergency-dental\n  Landing page /emergency-dental: H1 'Emergency Tooth Pain? Open Saturdays 8am–6pm' + phone click-to-call button above fold + 'Book same-day slot' form (name, phone, time) + price transparency line.\n  Result -> Ad relevance AVERAGE/ABOVE AVERAGE, expected CTR UP -> CPC $6.85, CVR 4.3%.\nnote: Landing page must contain the exact offer promised in ad headline above the fold."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Run a broad ad only for a discovery test. State the test limit."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to auction rules before proceeding."
+}
+pitfalls: "A low match raises the cost and lowers the position."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Run a broad ad only for a discovery test. State th...)."
 verify {
-  method: "observation"
-  pass_condition: "The ad repeats the query words."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "The page shows the same offer."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Ad group keyword cluster maps 1:1 to landing H1 and offer"
+    limit: "Manual ad-copy relevance review; does not measure offline store visits"
 }
 sources: "ppc-measurable"
+sources: "ref-wikipedia-quality-score"
