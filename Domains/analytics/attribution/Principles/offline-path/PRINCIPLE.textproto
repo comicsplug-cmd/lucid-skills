@@ -3,16 +3,16 @@ name: "Offline Path"
 law: "Give offline events their own ingestion path."
 why: "Offline conversions have no browser event and no cookie."
 how: "Collect offline events from the source system. Join them on a stated key."
-scope: "Situations in Attribution that involve offline path."
+scope: "Applies to attribution work in Analytics when combining online web signups or crm deal-closed events with in-store purchases or phone orders into one revenue funnel. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Join offline events only when a shared key exists. State the match rate."
-  justification: "In the stated situation the trade-off for 'Offline Path' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Join offline events only when a shared key exists. State the match rate."
+    justification: "This exception is permitted only for the stated attribution situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Offline conversions have no browser event and no cookie. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "web-analytics-segment"
-  relevance: "Source supports principle 'Offline Path' (offline-path) of Attribution: Give offline events their own ingestion path."
+    source_id: "syn-offline-path"
+    relevance: "Reference 'Domain synthesis: Offline Path' (passage on collect, events, from, join) informs 'Offline Path' in attribution by supplying the underlying principle for this procedure: Collect offline events from the source system. Join them on a stated key."
 }
 related_guides: "attribution-name-the-model"
 related_guides: "experimentation-size-the-sample"

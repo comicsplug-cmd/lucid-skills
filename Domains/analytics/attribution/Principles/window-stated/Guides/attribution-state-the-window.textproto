@@ -1,33 +1,44 @@
 id: "attribution-state-the-window"
 principle_id: "window-stated"
-title: "State the attribution window."
-when: "A report shows conversions with no window."
-when_not: "The scope of 'Window Stated' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "State the attribution window"
+when: "Quoting conversion numbers like 'email drove 2,400 conversions' without stating whether credit window is 1-day, 7-day, or 30-day post-click."
+when_not: "When the bounded break condition holds: Use a short window only when the case has a short decision cycle. State the cycle."
+prerequisites: "Current attribution artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for analytics"
 steps {
-  instruction: "Write the window in days."
-  condition: "always"
-  expected: "Observable result after completing 'Write the window in days'"
+    instruction: "Write attribution window explicitly in metric label (e.g. 'Purchases within 7 days of click (7d-click)') on chart title and export column name"
+    condition: "During application of this principle"
+    expected: "Every metric label contains numeric day/hour window"
 }
 steps {
-  instruction: "Count the conversions after the window."
-  condition: "always"
-  expected: "Observable result after completing 'Count the conversions after the window'"
+    instruction: "Compute sensitivity table of conversions credited at 1-day, 7-day, and 30-day windows plus share outside longest window"
+    condition: "During application of this principle"
+    expected: "Late conversion tail percentage quantified"
 }
 steps {
-  instruction: "Show the window with each number."
-  condition: "always"
-  expected: "Observable result after completing 'Show the window with each number'"
+    instruction: "Keep consistent window across channels being compared or label differences explicitly"
+    condition: "During application of this principle"
+    expected: "Side-by-side channel comparison uses matched attribution windows or visible warning flag"
 }
-pitfalls: "The report hides the window."
-pitfalls: "Late conversions are missing."
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Attribution window sensitivity specimen and metric label template"
+    body: "Metric label standard: '<Event> (<window> <click|view>-attributed)'. Example: 'Paid orders (7d-click-attributed)'.\n\nWindow sensitivity table (channel = search_nonbrand, spend = $50,000 fixed):\n  Window | Credited conversions | CPA | Notes:\n  1-day click | 780 | $64.10 | Captures immediate impulse only\n  7-day click (chosen standard) | 1,250 | $40.00 | Standard reporting window stated on dashboard\n  30-day click | 1,460 | $34.25 | Adds 210 late conversions beyond 7d (+16.8% over 7d)\n  Late conversions outside 30-day window | 54 observed later | — | Tail of 3.6% of eventual conversions still maturing\n\nRule -> Never compare Channel A reported at 30-day-click window against Channel B reported at 1-day window — differences are window policy, not performance.\nnote: Changing default attribution window retroactively rewrites historical CPA and breaks weekly trend comparisons."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Use a short window only when the case has a short decision cycle. State the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to attribution rules before proceeding."
+}
+pitfalls: "A short window misses late conversions and lowers the channel value."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a short window only when the case has a short ...)."
 verify {
-  method: "observation"
-  pass_condition: "Each number states the window."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Attribution window sensitivity specimen and metric label tem)"
+    pass_condition: "Produced output satisfies the rule: State the attribution window with each number"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The window matches the decision cycle."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Every metric label contains numeric day/hour window (and subsequent step outcome 'Late conversion tail percentage quantified') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "web-analytics-ab"

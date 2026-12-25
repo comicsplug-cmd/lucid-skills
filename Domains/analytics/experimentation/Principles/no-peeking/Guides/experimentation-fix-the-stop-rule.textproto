@@ -1,33 +1,45 @@
 id: "experimentation-fix-the-stop-rule"
 principle_id: "no-peeking"
-title: "Fix the stop rule before the test."
-when: "A team checks the test each day and stops when it looks good."
-when_not: "The scope of 'No Peeking' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Fix the stop rule before the test"
+when: "Running an A/B test and checking dashboard every morning, stopping on day 3 when treatment jumps to +25% lift, then rolling out a change that later reverts to zero effect."
+when_not: "When the bounded break condition holds: Stop early only for a safety or a cost fault. State the fault."
+prerequisites: "Current experimentation artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for analytics"
 steps {
-  instruction: "Write the stop rule before the test."
-  condition: "always"
-  expected: "Observable result after completing 'Write the stop rule before the test'"
+    instruction: "Pre-register primary metric, minimum detectable effect, sample size per arm, alpha (e.g. 0.05), and fixed analysis time/date BEFORE launching test"
+    condition: "During application of this principle"
+    expected: "Experiment brief states fixed end condition and date locked in repository"
 }
 steps {
-  instruction: "Check the result only at the end."
-  condition: "always"
-  expected: "Observable result after completing 'Check the result only at the end'"
+    instruction: "Disable or restrict peeking alerts on statistical significance p-values during running test; monitor only data pipeline health and guardrail safety metrics"
+    condition: "During application of this principle"
+    expected: "Team dashboard shows sample counts and guardrail incidents without interim p-value trigger"
 }
 steps {
-  instruction: "Record each early stop and its reason."
-  condition: "always"
-  expected: "Observable result after completing 'Record each early stop and its reason'"
+    instruction: "Evaluate significance test once after planned sample size reached (or use valid sequential alpha-spending method if interim looks required)"
+    condition: "During application of this principle"
+    expected: "Final test decision uses pre-specified alpha and full planned sample"
 }
-pitfalls: "The test stops on the first good day."
-pitfalls: "The stop rule changes after the result."
+steps {
+    instruction: "Record test duration covering full weekly cycles (at least 1-2 full weeks) so weekday vs weekend mix balanced"
+    condition: "During application of this principle"
+    expected: "Both arms observed equal weekday/weekend traffic"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Fixed-horizon two-proportion z-test run only at planned sample (Python)"
+    language: "python"
+    body: "import math\n\ndef two_proportion_ztest(n_c, x_c, n_t, x_t):\n    p_pool = (x_c + x_t) / (n_c + n_t)\n    se = math.sqrt(p_pool * (1 - p_pool) * (1 / n_c + 1 / n_t))\n    z = (x_t / n_t - x_c / n_c) / se if se > 0 else 0.0\n    # two-sided normal p-value via erfc approximation (stdlib math.erfc)\n    p_value = math.erfc(abs(z) / math.sqrt(2))\n    return {'lift_abs': x_t / n_t - x_c / n_c, 'z': z, 'p_value': p_value}\n\n# Fixed planned sample n=15,000 per arm set BEFORE experiment started\nn_plan = 15_000\nobserved_n_c, observed_n_t = 15_000, 15_000\nassert observed_n_c >= n_plan and observed_n_t >= n_plan, 'Do not peek-stop early!'\nprint(two_proportion_ztest(15000, 1500, 15000, 1612))"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Stop early only for a safety or a cost fault. State the fault."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to experimentation rules before proceeding."
+}
+pitfalls: "A test that stops at the first good result reports a false winner."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Stop early only for a safety or a cost fault. Stat...)."
 verify {
-  method: "observation"
-  pass_condition: "The stop rule is written before the test."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "No early stop has no stated fault."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Experiment log shows launch date, pre-registered planned n per arm, actual analysis timestamp, and zero interim ship decisions"
+    limit: "Fixed-horizon rule controls Type I error for stated alpha, not business harm from large guardrail regression — separate automated guardrail kill switch still runs"
 }
 sources: "web-analytics-ab"

@@ -1,33 +1,49 @@
 id: "channels-keep-the-promise"
 principle_id: "promise-keep"
-title: "Keep the same promise across the path."
-when: "The ad promises one offer and the page shows another."
-when_not: "The scope of 'Promise Keep' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Keep the same promise across the path"
+when: "Running an ad promising 'Free 30-day trial, no credit card required' whose landing page asks for credit card details up front and headlines a different discount."
+when_not: "When the bounded break condition holds: Change the promise only for a test with a stated reason. State the test."
+prerequisites: "Current channels artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for marketing"
 steps {
-  instruction: "Repeat the ad promise in the page headline."
-  condition: "always"
-  expected: "Observable result after completing 'Repeat the ad promise in the page headline'"
+    instruction: "Extract exact core promise from ad creative (outcome offered, price or free terms, time limit, audience qualifier) into one sentence"
+    condition: "During application of this principle"
+    expected: "Ad promise written verbatim beside page headline spec"
 }
 steps {
-  instruction: "Keep the offer the same."
-  condition: "always"
-  expected: "Observable result after completing 'Keep the offer the same'"
+    instruction: "Write landing page H1 or hero subline echoing ad promise in matching words within first screen"
+    condition: "During application of this principle"
+    expected: "Visitor arriving from ad sees identical offer in H1 within 2 seconds"
 }
 steps {
-  instruction: "Check the full path."
-  condition: "always"
-  expected: "Observable result after completing 'Check the full path'"
+    instruction: "Ensure page form fields, pricing toggle, and CTA button match promised friction and terms (no surprise credit card box on 'no credit card' ad)"
+    condition: "During application of this principle"
+    expected: "Form request matches ad stated prerequisites"
 }
-pitfalls: "The ad offers a trial and the page asks for a card."
-pitfalls: "The headline changes the offer."
+steps {
+    instruction: "Click through ad preview from every ad variant to live URL to verify UTM-mapped page version shows matching offer"
+    condition: "During application of this principle"
+    expected: "Ad-to-page audit log passes for all live ad variants"
+}
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Ad-to-landing promise continuity audit"
+    body: "Ad creative:\nHeadline: 'Cut invoice chasing time in half — free 14-day trial, no card required.'\n\nBefore (broken handoff):\nAd clicks land on generic corporate homepage: H1 'Enterprise Financial Operations Platform'. Hero button opens signup form requiring company VAT number, phone number, and credit card 'for verification'. Trial terms box hidden in footer.\n\nAfter (promise matched):\nAd deep link goes to /trial/invoice-automation page:\n  H1: 'Cut invoice chasing time in half — start your free 14-day trial'\n  Hero subline: 'Full access for 14 days. No credit card required.'\n  Form fields: Work email + password ONLY (2 fields).\n  Primary button: 'Start free trial — no card needed'.\n  Small note directly below button: 'Full access for 14 days. Upgrade or keep using free tier after — nothing auto-charges.'\n\nCheck -> Every element promised in ad (half time framing, 14 days, no card) appears in hero first screen verbatim or exact synonym.\nnote: Promise continuity raises conversion quality AND prevents customer trust breach at signup."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Change the promise only for a test with a stated reason. State the test."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to channels rules before proceeding."
+}
+pitfalls: "A landing page with a new promise loses the click that the ad earned."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Change the promise only for a test with a stated r...)."
 verify {
-  method: "observation"
-  pass_condition: "The ad and the page state one promise."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Ad-to-landing promise continuity audit)"
+    pass_condition: "Produced output satisfies the rule: Keep the same promise from the ad to the landing page"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The offer is the same on both."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Ad promise written verbatim beside page headline spec (and subsequent step outcome 'Visitor arriving from ad sees identical offer in H1 within 2 seconds') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "mkt-customer"

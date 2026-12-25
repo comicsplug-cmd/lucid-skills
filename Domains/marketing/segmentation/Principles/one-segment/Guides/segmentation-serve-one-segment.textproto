@@ -1,33 +1,49 @@
 id: "segmentation-serve-one-segment"
 principle_id: "one-segment"
-title: "Serve one segment first."
-when: "A small team runs four segments at once."
-when_not: "The scope of 'One Segment' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Serve one segment first"
+when: "Launching a new product simultaneously for startups, enterprise banks, schools, and freelancers with a generic message trying to please everyone."
+when_not: "When the bounded break condition holds: Serve two segments together only when they share the same need and message. State the shared need."
+prerequisites: "Current segmentation artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for marketing"
 steps {
-  instruction: "Pick the segment with the strongest need."
-  condition: "always"
-  expected: "Observable result after completing 'Pick the segment with the strongest need'"
+    instruction: "Score candidate segments on need intensity, willingness to pay, reachable volume, and ability of current product to deliver full outcome today"
+    condition: "During application of this principle"
+    expected: "Segment scorecard with weighted criteria filled quantitatively"
 }
 steps {
-  instruction: "Serve that segment."
-  condition: "always"
-  expected: "Observable result after completing 'Serve that segment'"
+    instruction: "Pick segment #1 with strongest acute need and highest product readiness even if segment size is smaller than total market"
+    condition: "During application of this principle"
+    expected: "One beachhead segment named and chosen with rationale"
 }
 steps {
-  instruction: "Add the next segment after a result."
-  condition: "always"
-  expected: "Observable result after completing 'Add the next segment after a result'"
+    instruction: "Build case studies, features, and proof specifically solving segment #1 pain until retention and referral targets met"
+    condition: "During application of this principle"
+    expected: "Segment #1 hits pre-set retention or referral milestone"
 }
-pitfalls: "Four messages run with one team."
-pitfalls: "No segment gets a clear message."
+steps {
+    instruction: "Add segment #2 only after segment #1 loop is repeatable and write segment #2 message from its own needs (never reuse segment #1 copy blindly)"
+    condition: "During application of this principle"
+    expected: "Expansion gated on segment #1 proof metrics"
+}
+artifacts {
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Beachhead segment focus vs four-segment simultaneous launch"
+    body: "Before: Inventory tool launching for \"retail shops, restaurants, warehouses, and e-commerce brands\" with homepage \"Inventory management for everyone\" and generic dashboard.\n\nAfter: Beachhead chosen = independent specialty coffee roasters selling 5–40 wholesale accounts. Why:\n  - Pain acute & specific: green coffee lot tracking + roasted batch traceability + wholesale bag sizes (1kg vs 250g) lost in spreadsheets.\n  - Product already handles lot-to-batch trace natively (80% fit vs 40% for restaurants).\n  - Reachable niche: ~4,200 roasters in target country via 3 roasting trade associations and 2 newsletters.\nLaunch deliverables focused ONLY on roasters: landing page showing roast log-to-wholesale order flow, case study with 2 local roasteries (waste down 18% in 30 days), onboarding import template for roast CSVs.\nExpansion gate -> Add craft breweries as segment #2 only after roaster cohort reaches 8-week retention >= 75% and 15+ paying accounts.\nnote: Narrow initial segment sharpens message until prospects recognise \"this was built for me\"."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Serve two segments together only when they share the same need and message."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to segmentation rules before proceeding."
+}
+pitfalls: "Two segments double the message work and halve the clarity."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Serve two segments together only when they share t...)."
 verify {
-  method: "observation"
-  pass_condition: "Each campaign serves one segment."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Beachhead segment focus vs four-segment simultaneous launch)"
+    pass_condition: "Produced output satisfies the rule: Serve one segment before you add the next"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The next segment starts after a result."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Segment scorecard with weighted criteria filled quantitatively (and subsequent step outcome 'One beachhead segment named and chosen with rationale') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "mkt-stp"

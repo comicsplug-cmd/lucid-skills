@@ -29,8 +29,8 @@ We build and push in strict dependency order defined in `SYSTEM.md` section 9:
 
 ### Corpus status after L5
 
-`Domains/` is the flat v6 canonical store with **18 `active` domains** (`adaptation`, `ai-engineering`, `art-history`, `copywriting`, `creative-writing`, `design`, `graphics`, `natural-language`, `physics`, `programming`, `psychology`, `publishing`, `rust`, `system-design`, `technical-documentation`, `ui`, `ux`, `worldbuilding`)
-and **41 `draft` domains**. L4 foundations, L5 pilots, and L6 theme waves promote
+`Domains/` is the flat v6 canonical store with **20 `active` domains** (`adaptation`, `ai-engineering`, `analytics`, `art-history`, `copywriting`, `creative-writing`, `design`, `graphics`, `marketing`, `natural-language`, `physics`, `programming`, `psychology`, `publishing`, `rust`, `system-design`, `technical-documentation`, `ui`, `ux`, `worldbuilding`)
+and **39 `draft` domains**. L4 foundations, L5 pilots, and L6 theme waves promote
 domains one by one to `active` at full L1–L4 standards with verbatim live-verified external
 sources, medium-native artifacts, golden routing suites (`Evals/routing.textproto`),
 and paired blind/guided task eval reports (`Evals/task-eval.textproto`).

@@ -1,0 +1,45 @@
+domain: "analytics"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "db051eab78f5fef00519e57bdafbaa22b1387697"
+scores {
+    task_id: "an-exp-peeking-size"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (sample size estimate ~65k-75k per arm: absent [(6[5-9],[0-9]{3}|7[0-2],[0-9]{3}|70,?000|69,?]); C2=FAIL (rejects Wednesday peek stop: absent [(do not|don.t|never|no).{0,30}(stop|peek)|opt]); C3=FAIL (fixed end / sequential rule stated: absent [(planned sample|pre-?regist|sequential|alpha-])"
+}
+scores {
+    task_id: "an-exp-peeking-size"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (sample size estimate ~65k-75k per arm: matched [(6[5-9],[0-9]{3}|7[0-2],[0-9]{3}|70,?000|69,?]); C2=PASS (rejects Wednesday peek stop: matched [(do not|don.t|never|no).{0,30}(stop|peek)|opt]); C3=PASS (fixed end / sequential rule stated: matched [(planned sample|pre-?regist|sequential|alpha-])"
+}
+scores {
+    task_id: "an-metric-consent"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (metric definition stated: absent [(event|numerator|denominator|deduplicat).{0,5]); C2=FAIL (consent default denied: absent [(denied|after.*consent|block).{0,40}(before|d]); C3=FAIL (internal traffic excluded: absent [(internal|staff).{0,20}(excl|filter)|excl.{0,])"
+}
+scores {
+    task_id: "an-metric-consent"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (metric definition stated: matched [(event|numerator|denominator|deduplicat).{0,5]); C2=PASS (consent default denied: matched [(denied|after.*consent|block).{0,40}(before|d]); C3=PASS (internal traffic excluded: matched [(internal|staff).{0,20}(excl|filter)|excl.{0,])"
+}
+scores {
+    task_id: "an-segment-simpson"
+    used_guides: false
+    criteria_passed: 2
+    criteria_total: 3
+    notes: "C1=PASS (mix shift explained not CVR drop: matched [(mix|share|more mobile|traffic composition)]); C2=PASS (segment rates unchanged cited: matched [(2\\.0%|2%).{0,40}(10\\.0%|10%)|unchanged]); C3=FAIL (action on traffic source not global checkout rewrite: absent [(source|campaign|acquisition|mobile).{0,40}(i])"
+}
+scores {
+    task_id: "an-segment-simpson"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (mix shift explained not CVR drop: matched [(mix|share|more mobile|traffic composition)]); C2=PASS (segment rates unchanged cited: matched [(2\\.0%|2%).{0,40}(10\\.0%|10%)|unchanged]); C3=PASS (action on traffic source not global checkout rewrite: matched [(source|campaign|acquisition|mobile).{0,40}(i])"
+}

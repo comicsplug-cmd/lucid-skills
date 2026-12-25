@@ -3,16 +3,16 @@ name: "Sample First"
 law: "Size the sample before the test starts."
 why: "A small sample shows a difference that the next week removes."
 how: "Compute the sample size from the base rate and the effect size. Fix the sample before the test."
-scope: "Situations in Experimentation that involve sample first."
+scope: "Applies to experimentation work in Analytics when launching an a/b test with no sample size calculation and stopping after 300 conversions per arm when detecting a 2% absolute. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Run a small pilot only to measure the base rate. Do not use it to decide the winner."
-  justification: "In the stated situation the trade-off for 'Sample First' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Run a small pilot only to measure the base rate. Do not use it to decide the winner."
+    justification: "This exception is permitted only for the stated experimentation situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A small sample shows a difference that the next week removes. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "web-analytics-segment"
-  relevance: "Source supports principle 'Sample First' (sample-first) of Experimentation: Size the sample before the test starts."
+    source_id: "ref-wikipedia-b-testing"
+    relevance: "Reference 'B testing' (passage on sample, size) informs 'Sample First' in experimentation by supplying the underlying principle for this procedure: Compute the sample size from the base rate and the effect size. Fix the sample before the test."
 }
 related_guides: "attribution-ingest-offline-events"
 related_guides: "attribution-name-the-model"

@@ -1,33 +1,45 @@
 id: "measurement-split-by-segment"
 principle_id: "segment-first"
-title: "Split the result by segment."
-when: "A result shows one overall number."
-when_not: "The scope of 'Segment First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Split the result by segment"
+when: "Concluding an overall site conversion rate fell from 5% to 4.5% and shipping a global checkout change when mobile segment actually rose while desktop mix shifted."
+when_not: "When the bounded break condition holds: Read only the total only when the segment has no effect on the decision. State that check."
+prerequisites: "Current measurement artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for analytics"
 steps {
-  instruction: "List the segments that can change the action."
-  condition: "always"
-  expected: "Observable result after completing 'List the segments that can change the action'"
+    instruction: "Compute aggregate metric and segment splits by pre-defined business-relevant segments (new vs returning user, device OS, acquisition channel, geography, plan tier)"
+    condition: "During application of this principle"
+    expected: "Segment breakdown table shown beside aggregate number"
 }
 steps {
-  instruction: "Compute the result in each segment."
-  condition: "always"
-  expected: "Observable result after completing 'Compute the result in each segment'"
+    instruction: "Check Simpson's paradox: compute segment-weighted vs unweighted mix shift (did segment shares change while per-segment rates stayed flat?)"
+    condition: "During application of this principle"
+    expected: "Mix-shift decomposition separates rate effect from traffic-mix effect"
 }
 steps {
-  instruction: "Compare the segments before the conclusion."
-  condition: "always"
-  expected: "Observable result after completing 'Compare the segments before the conclusion'"
+    instruction: "Inspect sample size and variance per segment to avoid chasing noise in 40-visitor segments"
+    condition: "During application of this principle"
+    expected: "Small segments flagged with confidence intervals or suppressed"
 }
-pitfalls: "One average hides two opposite results."
-pitfalls: "The segment has no link to the action."
+steps {
+    instruction: "Choose action per segment only for segments with sufficient evidence and meaningful delta"
+    condition: "During application of this principle"
+    expected: "Action list maps specific intervention to specific segment with measured effect"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Segment decomposition: rate effect vs traffic mix effect (Python)"
+    language: "python"
+    body: "def mix_decomposition(seg_a_rate, seg_a_share, seg_b_rate, seg_b_share):\n    # Two-period aggregate change = within-segment rate change + mix-share change\n    agg_now = seg_a_rate[0]*seg_a_share[0] + seg_b_rate[0]*seg_b_share[0]\n    agg_prev = seg_a_rate[1]*seg_a_share[1] + seg_b_rate[1]*seg_b_share[1]\n    rate_effect = (seg_a_rate[0]-seg_a_rate[1])*seg_a_share[1] + (seg_b_rate[0]-seg_b_rate[1])*seg_b_share[1]\n    mix_effect = (agg_now - agg_prev) - rate_effect\n    return agg_prev, agg_now, rate_effect, mix_effect\n\n# Desktop CVR 10%->10% share 50%->25%; Mobile CVR 2%->2% share 50%->75%\n# Aggregate drops 6%->3.5% PURELY from traffic mix, neither segment changed!\nprev, now, r_eff, m_eff = mix_decomposition((0.10, 0.25), (0.02, 0.75), (0.10, 0.50), (0.02, 0.50))\nprint(f'prev={prev:.3f} now={now:.3f} rate_effect={r_eff:.4f} mix_effect={m_eff:.4f}')"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Read only the total only when the segment has no effect on the decision. State"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to measurement rules before proceeding."
+}
+pitfalls: "An overall average can hide two opposite results in two segments."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Read only the total only when the segment has no e...)."
 verify {
-  method: "observation"
-  pass_condition: "Each conclusion names the segment."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Analysis note includes segment rates and segment shares for every segment composing >10% of traffic"
+    limit: "Simpson's decomposition on 2 segments is exact; >2 segments cross-terms depend on decomposition order unless symmetric average used"
 }
-verify {
-  method: "observation"
-  pass_condition: "The total and the segment results agree."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "web-analytics-segment"
+sources: "ref-wikipedia-p-value"

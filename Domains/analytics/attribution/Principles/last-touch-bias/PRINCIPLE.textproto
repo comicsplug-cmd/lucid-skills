@@ -3,16 +3,16 @@ name: "Last-Touch Bias"
 law: "Last-touch attribution credits only the final touchpoint."
 why: "A channel that starts the journey gets no credit under last-touch."
 how: "Name the model. Show the same journey under two models before you cut a channel."
-scope: "Situations in Attribution that involve last-touch bias."
+scope: "Applies to attribution work in Analytics when deciding to cut upper-funnel content or awareness channels because a last-click attribution report assigns them zero conversions. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Use last-touch only when the final click is the action that the case controls. State that rule."
-  justification: "In the stated situation the trade-off for 'Last-Touch Bias' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Use last-touch only when the final click is the action that the case controls. State that rule."
+    justification: "This exception is permitted only for the stated attribution situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A channel that starts the journey gets no credit under last-touch. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "web-analytics-segment"
-  relevance: "Source supports principle 'Last-Touch Bias' (last-touch-bias) of Attribution: Last-touch attribution credits only the final touchpoint."
+    source_id: "syn-last-touch-bias"
+    relevance: "Reference 'Domain synthesis: Last-Touch Bias' (passage on before, bias, channel, journey) informs 'Last-Touch Bias' in attribution by supplying the underlying principle for this procedure: Name the model. Show the same journey under two models before you cut a channel."
 }
 related_guides: "attribution-ingest-offline-events"
 related_guides: "experimentation-size-the-sample"

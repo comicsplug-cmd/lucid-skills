@@ -1,33 +1,44 @@
 id: "measurement-define-the-metric"
 principle_id: "defined-metric"
-title: "Define the metric before collection."
-when: "A team asks for a metric with no definition."
-when_not: "The scope of 'Defined Metric' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Define the metric before collection"
+when: "A dashboard showing 'Active Users = 84,210' where marketing counts anyone visiting homepage and product counts anyone completing a task — two numbers labelled identically."
+when_not: "When the bounded break condition holds: Use an undefined metric only for an exploratory question. Label it as exploratory."
+prerequisites: "Current measurement artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for analytics"
 steps {
-  instruction: "Write the event and its properties."
-  condition: "always"
-  expected: "Observable result after completing 'Write the event and its properties'"
+    instruction: "Write metric card naming business question, underlying event name, exact numerator, exact denominator, deduplication key, and time window"
+    condition: "During application of this principle"
+    expected: "Metric card fields filled completely before dashboard build"
 }
 steps {
-  instruction: "Write the numerator and the denominator."
-  condition: "always"
-  expected: "Observable result after completing 'Write the numerator and the denominator'"
+    instruction: "Publish metric card next to dashboard chart with owner name and last revision date"
+    condition: "During application of this principle"
+    expected: "Dashboard tooltip or info link opens metric definition card"
 }
 steps {
-  instruction: "Publish the definition with the dashboard."
-  condition: "always"
-  expected: "Observable result after completing 'Publish the definition with the dashboard'"
+    instruction: "Check SQL query implementing metric matches written numerator/denominator definition and run test fixture rows through SQL"
+    condition: "During application of this principle"
+    expected: "SQL test on known fixture returns hand-computed expected number"
 }
-pitfalls: "A rate has no denominator."
-pitfalls: "Two dashboards show two numbers for one metric."
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Metric definition card standard and SQL verification example"
+    body: "Metric card template:\n  Name: Weekly Activated Workspaces (WAW)\n  Business question: How many workspaces completed real setup work in the week?\n  Numerator: Count of DISTINCT workspace_id with >= 1 'project_created' event AND >= 1 'invite_sent' event within same ISO week (Monday 00:00 UTC to Sunday 23:59:59 UTC).\n  Denominator: None (absolute count); if rate 'Weekly Activation Rate' -> distinct workspaces created in week that activated within 7 days / distinct workspaces created in week.\n  Deduplication key: workspace_id (never user_id or anonymous device_id).\n  Exclusions: internal staff workspace_ids in config/staff_workspaces table.\n  Owner: Growth Analytics | Version: v2 (since 2026-11-01; v1 counted signup only).\n\nVerification SQL concept:\n  SELECT COUNT(DISTINCT workspace_id) FROM events\n  WHERE event_name IN ('project_created', 'invite_sent') ...\n  -- Test fixture of 5 workspaces must return exact hand-computed count 2.\nnote: Changing metric formula bumps metric version and breaks/re-annotates trend chart history."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Use an undefined metric only for an exploratory question. Label it as"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to measurement rules before proceeding."
+}
+pitfalls: "A metric with no definition gives each reader a different number."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use an undefined metric only for an exploratory qu...)."
 verify {
-  method: "observation"
-  pass_condition: "Each metric has a written definition."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Metric definition card standard and SQL verification example)"
+    pass_condition: "Produced output satisfies the rule: A metric needs a definition before you collect data"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Each reader gets the same number from the definition."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Metric card fields filled completely before dashboard build (and subsequent step outcome 'Dashboard tooltip or info link opens metric definition card') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "web-analytics-ab"

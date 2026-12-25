@@ -1,33 +1,45 @@
 id: "measurement-gate-collection"
 principle_id: "consent-gate"
-title: "Gate each event on consent."
-when: "An analytics tag fires before the consent choice."
-when_not: "The scope of 'Consent Gate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Gate each event on consent"
+when: "Implementing web analytics tags so advertising or cross-site tracking pixels fire on page load before a visitor chooses 'Accept analytics' in cookie banner."
+when_not: "When the bounded break condition holds: Collect only data that the law does not cover and the user expects. State the rule."
+prerequisites: "Current measurement artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for analytics"
 steps {
-  instruction: "Check the consent state before the event fires."
-  condition: "always"
-  expected: "Observable result after completing 'Check the consent state before the event fires'"
+    instruction: "Load only strictly necessary site functionality scripts by default; configure tag manager consent default state to denied for analytics_storage and ad_storage"
+    condition: "During application of this principle"
+    expected: "DataLayer or tag manager initial state has analytics_storage='denied' and ad_storage='denied'"
 }
 steps {
-  instruction: "Store the consent version with the event."
-  condition: "always"
-  expected: "Observable result after completing 'Store the consent version with the event'"
+    instruction: "Fire analytics and ad tags ONLY on explicit positive consent signal and block tags from firing when consent declined or dismissed"
+    condition: "During application of this principle"
+    expected: "Tag manager network inspector shows zero third-party analytics request on 'Reject all' click"
 }
 steps {
-  instruction: "Block the event when consent is absent."
-  condition: "always"
-  expected: "Observable result after completing 'Block the event when consent is absent'"
+    instruction: "Store consent version string and timestamp alongside consented event payload (not personal data before consent)"
+    condition: "During application of this principle"
+    expected: "Event log records consent_state and policy_version with allowed events"
 }
-pitfalls: "The tag fires before the user chooses."
-pitfalls: "The consent record has no version."
+steps {
+    instruction: "Honour Global Privacy Control (GPC) browser signal where jurisdiction requires"
+    condition: "During application of this principle"
+    expected: "Automated test with GPC=1 sets tracking tags to denied"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Consent-gated analytics event emitter (pure Python reference logic)"
+    language: "python"
+    body: "class AnalyticsGate:\n    def __init__(self):\n        self.consent_state = {'analytics_storage': 'denied', 'ad_storage': 'denied'}\n        self.policy_version = None\n        self.events = []\n\n    def record_consent_choice(self, analytics: bool, policy_version: str):\n        self.consent_state['analytics_storage'] = 'granted' if analytics else 'denied'\n        self.policy_version = policy_version\n\n    def track(self, event_name: str, props: dict):\n        if self.consent_state['analytics_storage'] != 'granted':\n            return False  # dropped — no network beacon fired\n        payload = dict(props, consent_version=self.policy_version,\n                       consent_state=self.consent_state['analytics_storage'])\n        self.events.append((event_name, payload))\n        return True\n\ng = AnalyticsGate()\nassert g.track('page_view', {'path': '/'}) is False  # dropped before consent\ng.record_consent_choice(True, 'cmp-v3-2026')\nassert g.track('page_view', {'path': '/'}) is True\ng.record_consent_choice(False, 'cmp-v3-2026')  # withdraw consent\nassert g.track('page_view', {'path': '/pricing'}) is False"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Collect only data that the law does not cover and the user expects. State the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to measurement rules before proceeding."
+}
+pitfalls: "Data collected before consent has no lawful basis and no version record."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Collect only data that the law does not cover and ...)."
 verify {
-  method: "observation"
-  pass_condition: "Each event has a consent record."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-verify {
-  method: "observation"
-  pass_condition: "No event fires without consent."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Browser test in clean profile clicking 'Reject all' sends zero analytics/ad network requests after page load"
+    limit: "Client-side network audit covers page load and banner click; server-side tag forwarding must also check consent flag on backend"
 }
 sources: "web-analytics-ab"

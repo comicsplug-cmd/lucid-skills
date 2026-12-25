@@ -1,33 +1,44 @@
 id: "experimentation-change-one-variable"
 principle_id: "one-change"
-title: "Change one variable per test."
-when: "A test changes the layout and the copy at the same time."
-when_not: "The scope of 'One Change' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Change one variable per test"
+when: "Redesigning landing page hero colour, headline, price placement, and checkout form length all in one 'variant B' and concluding 'variant B works' without knowing which change drove effect."
+when_not: "When the bounded break condition holds: Change two variables only when the test checks a combination that the case needs. State the interaction."
+prerequisites: "Current experimentation artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for analytics"
 steps {
-  instruction: "Name the one variable."
-  condition: "always"
-  expected: "Observable result after completing 'Name the one variable'"
+    instruction: "Pick one independent variable to test (single copy change, layout change, or pricing element) and write hypothesis linking that change to mechanism"
+    condition: "During application of this principle"
+    expected: "Test record names exactly one manipulated variable and its mechanism"
 }
 steps {
-  instruction: "Keep all other conditions equal."
-  condition: "always"
-  expected: "Observable result after completing 'Keep all other conditions equal'"
+    instruction: "Keep all other elements — audience split, pricing, traffic sources, page speed — identical between control and treatment"
+    condition: "During application of this principle"
+    expected: "Pre-launch QA diff confirms only stated variable differs between A and B"
 }
 steps {
-  instruction: "Record the variable in the test record."
-  condition: "always"
-  expected: "Observable result after completing 'Record the variable in the test record'"
+    instruction: "If testing combined bundle deliberately, label test as 'bundle test' and never attribute result to one component inside bundle"
+    condition: "During application of this principle"
+    expected: "Test brief labels factorial vs single-factor design accurately"
 }
-pitfalls: "The layout and the copy change together."
-pitfalls: "The test cannot name the cause."
+artifacts {
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Single-variable A/B test design sheet"
+    body: "Test ID: EXP-2026-042 | Owner: conversion team | Date: 2026-01-05\nHypothesis: Shortening hero subheadline from 32 words to 14 words reduces time-to-read and lifts trial-start CTR by >= 8% relative.\nSingle manipulated variable: Hero subheadline text ONLY.\n  Control A text: [exact 32-word string]\n  Variant B text: [exact 14-word string]\nHeld constant across arms (verified in QA screenshot diff):\n  - Headline, hero image, button colour/position/copy ('Start free trial'), pricing, form fields, fonts, load speed.\n  - Traffic source split (Google organic 40%, paid search 30%, direct 30%) and geo/language mix.\n  - Experiment split ratio 50/50 randomised per user_id (cookie-sticky for returning visitors).\nPrimary metric: Trial-start clicks / unique page visitors (7-day window per session).\nGuardrail metric: Scroll-depth bounce and support tickets per 1,000 visitors.\n\nDecision rule -> If B wins, report 'shortened hero subheadline lifted CTR' — do not claim headline or button colour caused lift."
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Change two variables only when the test checks a combination that the case"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to experimentation rules before proceeding."
+}
+pitfalls: "Two changes in one test hide which change caused the result."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Change two variables only when the test checks a c...)."
 verify {
-  method: "observation"
-  pass_condition: "The test record names one variable."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Single-variable A/B test design sheet)"
+    pass_condition: "Produced output satisfies the rule: Change one variable for each test"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The result names that variable as the cause."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Test record names exactly one manipulated variable and its mechanism (and subsequent step outcome 'Pre-launch QA diff confirms only stated variable differs between A and') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
 sources: "web-analytics-ab"
