@@ -1,62 +1,52 @@
 id: "persistence-model-data-with-swiftdata"
 principle_id: "model-defines-data"
-title: "Model persisted objects with SwiftData @Model and a ModelContainer."
-when: "Adding persistence to a SwiftUI app. Data needs sorting, querying or linking between objects. Deciding between SwiftData, Codable and UserDefaults."
-when_not: "The scope of 'Model Defines Data' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Model persisted objects with SwiftData @Model and a ModelContainer"
+when: "Developer writes plain struct Note then tries to store in SwiftData context.insert(note) — SwiftData @Model macro requires class (reference type) conforming to PersistentModel; structs cannot be @Model persistent entities in SwiftData."
+when_not: "When the bounded break condition holds: A legacy migrated schema may keep an explicit mapping layer. Hand-written save calls on a new model are the defect."
+prerequisites: "Current persistence artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ios"
 steps {
-  instruction: "Declare each persisted type once as an @Model class with the properties it stores."
-  condition: "always"
-  expected: "Observable result after completing 'Declare each persisted type once as an @Model class with the properties it stores'"
+    instruction: "Declare each persisted entity ONCE as a class marked with `@Model` macro (framework macro expands class into PersistentModel conformance and backing persistent storage accessors — never also write plain struct duplicate mirroring @Model class and copy fields manually in 20 places!)"
+    condition: "During application of this principle"
+    expected: "Each persisted type defined once as an `@Model final class`"
 }
 steps {
-  instruction: "Attach a ModelContainer to the app's scene."
-  condition: "always"
-  expected: "Observable result after completing 'Attach a ModelContainer to the app's scene'"
+    instruction: "Give every persisted property valid persistent types supported by SwiftData (value types `String`, `Int`, `Double`, `Bool`, `Date`, `UUID`, `Data`, enums conforming to Codable/RawRepresentable, collections of supported types `[String]`, and relationships to other @Model classes; use `@Attribute(.unique)` sparingly for unique keys, `@Attribute(.externalStorage)` on large binary Data like images > few MB to store externally outside SQLite row)"
+    condition: "During application of this principle"
+    expected: "Property types persistent-safe; large blobs marked external storage"
 }
 steps {
-  instruction: "Read and write objects through the model context and @Query rather than hand-written files."
-  condition: "always"
-  expected: "Observable result after completing 'Read and write objects through the model context and @Query rather than hand-written files'"
+    instruction: "Ensure non-optional properties have default values OR set in all initializers and provide property defaults or optional where migrations from older schema versions require nil/backfill defaults (`var isArchived: Bool = false` default value allows lightweight schema migration when adding new non-optional property to existing store!)"
+    condition: "During application of this principle"
+    expected: "New non-optional properties carry default values for lightweight migration"
 }
 steps {
-  instruction: "Use SwiftData when data sorts, queries or links. Keep lone settings in UserDefaults."
-  condition: "always"
-  expected: "Observable result after completing 'Use SwiftData when data sorts, queries or links. Keep lone settings in UserDefaults'"
-}
-steps {
-  instruction: "Let the framework save changes. Call save explicitly only at meaningful boundaries."
-  condition: "always"
-  expected: "Observable result after completing 'Let the framework save changes. Call save explicitly only at meaningful boundaries'"
+    instruction: "Let framework own persistence lifecycle: insert via `modelContext.insert(obj)` and save via `try modelContext.save()` (or rely on autosave on scene background with explicit save before critical checkpoint) — do NOT manually write raw SQL against SwiftData's backing SQLite file behind framework's back"
+    condition: "During application of this principle"
+    expected: "Persistence goes through ModelContext insert/save/delete APIs"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Model Defines Data code artifact 1"
-  language: "swift"
-  body: "import SwiftData\nimport SwiftUI\n\n@Model\nfinal class TaskItem {\n    var title: String\n    var isDone: Bool\n\n    init(title: String, isDone: Bool = false) {\n        self.title = title\n        self.isDone = isDone\n    }\n}\n\n@main\nstruct TasksApp: App {\n    var body: some Scene {\n        WindowGroup { ContentView() }\n            .modelContainer(for: TaskItem.self)\n    }\n}"
+    kind: ARTIFACT_KIND_CODE
+    label: "Proper SwiftData @Model definition with defaults and constraints (Swift)"
+    language: "swift"
+    body: "import Foundation\nimport SwiftData\n\n@Model\nfinal class BookRecord {\n    @Attribute(.unique) var isbn: String\n    var title: String\n    var author: String\n    var isRead: Bool = false            // default value enables lightweight migration\n    var addedAt: Date = Date()\n    @Attribute(.externalStorage) var coverImageData: Data?  // large blob outside row\n\n    init(isbn: String, title: String, author: String, isRead: Bool = false) {\n        self.isbn = isbn\n        self.title = title\n        self.author = author\n        self.isRead = isRead\n        self.addedAt = Date()\n        self.coverImageData = nil\n    }\n}\n\n// Usage pattern:\n// @Environment(\\.modelContext) private var context\n// let book = BookRecord(isbn: \"9780134685991\", title: \"Effective Java\", author: \"Bloch\")\n// context.insert(book)\n// try context.save()"
 }
-pitfalls: "Hand-written serialisation beside @Model → two schemas to keep aligned."
-pitfalls: "Reaching for SwiftData for a single toggle → schema and container for a key-value fact."
-pitfalls: "Flattening linked objects into key-value storage → relations become manual lookups."
-pitfalls: "Saving after every keystroke by hand → needless I/O the framework already manages."
-verify {
-  method: "observation"
-  pass_condition: "Each persisted type is declared once as an @Model class."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: A legacy migrated schema may keep an explicit mapping layer. Hand-written save"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to persistence rules before proceeding."
 }
+pitfalls: "The @Model class is the single declaration of what persists."
+pitfalls: "Hand-written saving code re-decides the schema at every call site."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A legacy migrated schema may keep an explicit mapp...)."
 verify {
-  method: "observation"
-  pass_condition: "A ModelContainer is installed on the app scene and used by its views."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Proper SwiftData @Model definition with defaults and constra)"
+    pass_condition: "Produced output satisfies the rule: A SwiftData model class defines the data the framework loads and saves"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Queries and sorting go through SwiftData. Lone settings stay in UserDefaults."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Each persisted type defined once as an `@Model final class` (and subsequent step outcome 'Property types persistent-safe; large blobs marked external storage') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-verify {
-  method: "observation"
-  pass_condition: "The schema matches the properties the app reads and writes."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "apple-swiftdata-modelcontainer"
-sources: "hws-swiftdata-intro"
+sources: "ref-wikipedia-model-view-viewmodel"
+sources: "ref-wikipedia-model-view-viewmodel-2"

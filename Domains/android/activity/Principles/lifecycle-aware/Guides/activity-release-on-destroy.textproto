@@ -1,33 +1,51 @@
 id: "activity-release-on-destroy"
 principle_id: "lifecycle-aware"
-title: "Release resources when the activity stops."
-when: "An activity holds a listener after destroy."
-when_not: "The scope of 'Lifecycle Aware' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Release resources when the activity stops"
+when: "Fragment registers LocationManager listener, Handler.postDelayed callback, and LiveData observeForever in onViewCreated without removing them in onDestroyView — every screen rotation leaks old Fragment view hierarchy causing memory growth and `IllegalStateException` crash when callback touches destroyed TextView."
+when_not: "When the bounded break condition holds: Keep a resource for the whole process only when the process needs it. State the owner."
+prerequisites: "Current activity artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for android"
 steps {
-  instruction: "Observe the lifecycle."
-  condition: "always"
-  expected: "Observable result after completing 'Observe the lifecycle'"
+    instruction: "Match every registration/observer lifetime to the exact lifecycle owner it belongs to: UI view references and view-scoped listeners belong to VIEW lifecycle (`viewLifecycleOwner` in Fragments — not Fragment's broader lifecycle which outlives destroyed view after back navigation!) while business data collection belongs to ViewModel lifecycle"
+    condition: "During application of this principle"
+    expected: "Choose viewLifecycleOwner for view-touching observers and lifecycleScope/lifecycleScope repeatOnLifecycle"
 }
 steps {
-  instruction: "Release each listener and timer."
-  condition: "always"
-  expected: "Observable result after completing 'Release each listener and timer'"
+    instruction: "Collect flows in Lifecycle-aware way (`LifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED)` inside `lifecycleScope.launch` or Compose `collectAsStateWithLifecycle()`) so flow collection STOPS when app goes to background (stops GPS polling/network burn on hidden screen) and resumes cleanly on foreground"
+    condition: "During application of this principle"
+    expected: "Flow collectors tied to STARTED state, not raw GlobalScope"
 }
 steps {
-  instruction: "Check the resource after destroy."
-  condition: "always"
-  expected: "Observable result after completing 'Check the resource after destroy'"
+    instruction: "Release hardware/resource handles at matching lifecycle callbacks: stop camera preview / unregister BroadcastReceiver / cancel ValueAnimator / clear Handler callbacks in onStop/onPause and remove ViewModel-registered BroadcastReceivers/listeners in ViewModel.onCleared()"
+    condition: "During application of this principle"
+    expected: "Every register() has paired unregister() on matching destroy/stop path"
 }
-pitfalls: "A timer runs after destroy."
-pitfalls: "A listener holds the old view."
+steps {
+    instruction: "Guard async callbacks against stale view state (callback checks lifecycle currentState.isAtLeast(STARTED) or uses viewLifecycleOwnerLiveData so callback never mutates detached view)"
+    condition: "During application of this principle"
+    expected: "Zero access to destroyed binding/view after teardown"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Lifecycle-safe flow collection and resource release (Kotlin)"
+    language: "kotlin"
+    body: "import androidx.fragment.app.Fragment\nimport androidx.lifecycle.Lifecycle\nimport androidx.lifecycle.lifecycleScope\nimport androidx.lifecycle.repeatOnLifecycle\nimport kotlinx.coroutines.Job\nimport kotlinx.coroutines.launch\n\nclass SensorFragment : Fragment() {\n    private var sensorJob: Job? = null\n    private var sensorListener: ((FloatArray) -> Unit)? = null\n\n    override fun onStart() {\n        super.onStart()\n        viewLifecycleOwner.lifecycleScope.launch {\n            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {\n                sensorJob?.cancel()\n                sensorJob = launch { startSensorUpdates { values -> updateUi(values) } }\n            }\n        }\n    }\n\n    private suspend fun startSensorUpdates(onValues: (FloatArray) -> Unit) {\n        // suspendCancellableCoroutine invokes onCancellable to unregister hardware sensor listener\n        kotlinx.coroutines.suspendCancellableCoroutine<Unit> { cont ->\n            val listener: (FloatArray) -> Unit = { vals -> onValues(vals) }\n            sensorListener = listener\n            registerHardwareSensor(listener)\n            cont.invokeOnCancellation { unregisterHardwareSensor(listener); sensorListener = null }\n            if (!cont.isActive) unregisterHardwareSensor(listener)\n        }\n        return\n    }\n\n    override fun onStop() {\n        sensorListener = null\n        super.onStop()\n    }\n\n    override fun onDestroyView() {\n        sensorJob = null\n        super.onDestroyView()\n    }\n\n    private fun updateUi(values: FloatArray) { if (view == null || values.isEmpty()) return }\n    private fun registerHardwareSensor(l: (FloatArray) -> Unit) { }\n    private fun unregisterHardwareSensor(l: (FloatArray) -> Unit) { }\n}"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Keep a resource for the whole process only when the process needs it. State the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to activity rules before proceeding."
+}
+pitfalls: "A resource that outlives the activity leaks memory and holds a dead view."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Keep a resource for the whole process only when th...)."
 verify {
-  method: "observation"
-  pass_condition: "Each resource has a release point."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Lifecycle-safe flow collection and resource release (Kotlin))"
+    pass_condition: "Produced output satisfies the rule: Register lifecycle observers and release each resource"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "No resource outlives the activity."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Choose viewLifecycleOwner for view-touching observers and lifecycleScope/lifecycleScope repeatOnLifecycle (and subsequent step outcome 'Flow collectors tied to STARTED state, not raw GlobalScope') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "android-lifecycle"
+sources: "ref-android-developers-components-activiti-3"
+sources: "ref-android-developers-ui-compose-lifecycl"

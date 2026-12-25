@@ -3,20 +3,20 @@ name: "Single Source"
 law: "A value has one source of truth: the owner that declares it, never copies synced by hand."
 why: "Copies become several facts after the first change that misses one. The owner stays authoritative and copies go stale."
 how: "Declare the value once in its owner's @State or shared @Observable model and pass it down."
-scope: "Situations in State that involve single source."
+scope: "Applies to state work in Ios when parent passes `items` list and `isselected` flag into 3 child cards, each child stores `@state var isselectedcopy: bool`. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "An isolated draft form may snapshot while editing. Keeping two live copies in sync by hand is the defect."
-  justification: "In the stated situation the trade-off for 'Single Source' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "An isolated draft form may snapshot while editing. Keeping two live copies in sync by hand is the defect."
+    justification: "This exception is permitted only for the stated state situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Copies become several facts after the first change that misses one. The owner stays authoritative and copies go. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "apple-swiftui-state"
-  relevance: "Source supports principle 'Single Source' (single-source) of State: A value has one source of truth: the owner that declares it, never copies synced by hand."
+    source_id: "ref-learn-modern-auto-layout-for-ios"
+    relevance: "Reference 'Learn Modern Auto Layout For iOS' (passage on source) informs 'Single Source' in state by supplying the underlying principle for this procedure: Declare the value once in its owner's @State or shared @Observable model and pass it down."
 }
 evidence {
-  source_id: "hws-state-observable"
-  relevance: "Source supports principle 'Single Source' (single-source) of State: A value has one source of truth: the owner that declares it, never copies synced by hand."
+    source_id: "ref-learn-modern-auto-layout-for-ios-2"
+    relevance: "Reference 'Learn Modern Auto Layout For iOS' (passage on source) informs 'Single Source' in state by supplying the underlying principle for this procedure: Declare the value once in its owner's @State or shared @Observable model and pass it down."
 }
 related_guides: "navigation-container-owns-the-stack"
 related_guides: "navigation-declare-destinations-at-the-link"

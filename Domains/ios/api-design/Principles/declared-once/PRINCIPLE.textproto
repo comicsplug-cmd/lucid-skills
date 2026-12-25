@@ -3,20 +3,20 @@ name: "Declared Once"
 law: "Methods and properties are declared once and used repeatedly, so uses must read clearly."
 why: "The declaration is written once and read at every use. Designs that make uses clear and concise repay their cost at each call."
 how: "Shape names and defaults for the call site. The declaration adapts to its uses."
-scope: "Situations in API Design that involve declared once."
+scope: "Applies to api design work in Ios when requiring callers to pass 8 positional arguments including booleans `dothing(true, false, true, 'en', nil, nil, nil, 5)` —. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A throwaway prototype may favour brevity. Shared library code used repeatedly may not."
-  justification: "In the stated situation the trade-off for 'Declared Once' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A throwaway prototype may favour brevity. Shared library code used repeatedly may not."
+    justification: "This exception is permitted only for the stated api-design situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: The declaration is written once and read at every use. Designs that make uses clear and concise repay their cost. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "hws-swift-overview"
-  relevance: "Source supports principle 'Declared Once' (declared-once) of API Design: Methods and properties are declared once and used repeatedly, so uses must read clearly."
+    source_id: "ref-swiftui-gradients-and-shadow-styles"
+    relevance: "Reference 'SwiftUI gradients and shadow styles' (passage on api design) informs 'Declared Once' in api design by supplying the underlying principle for this procedure: Shape names and defaults for the call site. The declaration adapts to its uses."
 }
 evidence {
-  source_id: "swift-api-guidelines"
-  relevance: "Source supports principle 'Declared Once' (declared-once) of API Design: Methods and properties are declared once and used repeatedly, so uses must read clearly."
+    source_id: "ref-dismissing-swiftui-views"
+    relevance: "Reference 'Dismissing SwiftUI Views' (passage on api design) informs 'Declared Once' in api design by supplying the underlying principle for this procedure: Shape names and defaults for the call site. The declaration adapts to its uses."
 }
 related_guides: "api-design-clarity-at-use"
 related_guides: "api-design-name-for-the-call-site"

@@ -3,20 +3,20 @@ name: "Model Defines Data"
 law: "A SwiftData model class defines the data the framework loads and saves."
 why: "The @Model class is the single declaration of what persists. Hand-written saving code re-decides the schema at every call site."
 how: "Declare each persisted type once as an @Model class and let the framework own loading and saving."
-scope: "Situations in Persistence that involve model defines data."
+scope: "Applies to persistence work in Ios when developer writes plain struct note then tries to store in swiftdata context.insert(note) — swiftdata @model macro requires class. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A legacy migrated schema may keep an explicit mapping layer. Hand-written save calls on a new model are the defect."
-  justification: "In the stated situation the trade-off for 'Model Defines Data' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A legacy migrated schema may keep an explicit mapping layer. Hand-written save calls on a new model are the defect."
+    justification: "This exception is permitted only for the stated persistence situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: The @Model class is the single declaration of what persists. Hand-written saving code re-decides the schema at. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "apple-swiftdata-modelcontainer"
-  relevance: "Source supports principle 'Model Defines Data' (model-defines-data) of Persistence: A SwiftData model class defines the data the framework loads and saves."
+    source_id: "ref-wikipedia-model-view-viewmodel"
+    relevance: "Reference 'Model–view–viewmodel' (passage on data, model) informs 'Model Defines Data' in persistence by supplying the underlying principle for this procedure: Declare each persisted type once as an @Model class and let the framework own loading and savin."
 }
 evidence {
-  source_id: "hws-swiftdata-intro"
-  relevance: "Source supports principle 'Model Defines Data' (model-defines-data) of Persistence: A SwiftData model class defines the data the framework loads and saves."
+    source_id: "ref-wikipedia-model-view-viewmodel-2"
+    relevance: "Reference 'Model–view–viewmodel' (passage on data, framework, model) informs 'Model Defines Data' in persistence by supplying the underlying principle for this procedure: Declare each persisted type once as an @Model class and let the framework own loading and savin."
 }
 related_guides: "persistence-beyond-key-value"
 related_guides: "persistence-permanent-storage-shape"

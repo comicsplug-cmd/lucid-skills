@@ -1,22 +1,22 @@
 id: "one-language-many-platforms"
 name: "One Language Many Platforms"
-law: "One Swift codebase targets iOS, macOS and other Apple platforms from a shared language."
+law: "One Swift language runtime and type system compiles natively across iOS, macOS, watchOS, and visionOS targets, while UI layout frameworks (SwiftUI vs UIKit vs AppKit) and platform-specific entitlements remain per-platform layers around shared business packages."
 why: "One Swift codebase targets iOS, macOS and other Apple platforms. Splitting the language per platform splits shared logic."
 how: "Share Swift logic across platforms. Keep toolkit code per platform."
-scope: "Situations in Swift that involve one language many platforms."
+scope: "Applies to swift work in Ios when team writes iphone app domain logic importing uikit everywhere and duplicating 10,000 lines of pricing/sync code into separate. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A platform-specific gesture may stay in the platform toolkit. Duplicating shared logic per platform instead of sharing plain Swift is the defect."
-  justification: "In the stated situation the trade-off for 'One Language Many Platforms' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A platform-specific gesture may stay in the platform toolkit. Duplicating shared logic per platform instead of sharing plain Swift is the defect."
+    justification: "This exception is permitted only for the stated swift situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: One Swift codebase targets iOS, macOS and other Apple platforms. Splitting the language per platform splits shared. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "hws-swift-overview"
-  relevance: "Source supports principle 'One Language Many Platforms' (one-language-many-platforms) of Swift: One Swift codebase targets iOS, macOS and other Apple platforms from a shared language."
+    source_id: "ref-how-to-install-xcode-and-create-a-play-2"
+    relevance: "Reference 'How to install Xcode and create a playground - a free Hacking with Swift tutorial' (passage on language, platforms, swift) informs 'One Language Many Platforms' in swift by supplying the underlying principle for this procedure: Share Swift logic across platforms. Keep toolkit code per platform."
 }
 evidence {
-  source_id: "hws-variables-constants"
-  relevance: "Source supports principle 'One Language Many Platforms' (one-language-many-platforms) of Swift: One Swift codebase targets iOS, macOS and other Apple platforms from a shared language."
+    source_id: "ref-wikipedia-swift-programming-language"
+    relevance: "Reference 'Swift (programming language)' (passage on language, platforms, swift) informs 'One Language Many Platforms' in swift by supplying the underlying principle for this procedure: Share Swift logic across platforms. Keep toolkit code per platform."
 }
 related_guides: "api-design-clarity-at-use"
 related_guides: "api-design-declared-once"

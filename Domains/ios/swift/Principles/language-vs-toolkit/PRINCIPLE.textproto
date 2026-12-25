@@ -3,20 +3,20 @@ name: "Language vs Toolkit"
 law: "Swift is the language. UIKit and SwiftUI are the toolkits that build interfaces."
 why: "The language builds programs but handles no user interfaces. Confusing layers puts interface code in logic and logic in views."
 how: "Write logic in Swift and interfaces in the toolkit. Never the reverse."
-scope: "Situations in Swift that involve language vs toolkit."
+scope: "Applies to swift work in Ios when beginner says 'i'm learning swiftui to make iphones apps' and writes network json parsing + date math + array business logic. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A tiny prototype may import SwiftUI in a logic file. Letting interface frameworks dictate the model layer in shipping code is the defect."
-  justification: "In the stated situation the trade-off for 'Language vs Toolkit' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A tiny prototype may import SwiftUI in a logic file. Letting interface frameworks dictate the model layer in shipping code is the defect."
+    justification: "This exception is permitted only for the stated swift situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: The language builds programs but handles no user interfaces. Confusing layers puts interface code in logic and. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "hws-swift-overview"
-  relevance: "Source supports principle 'Language vs Toolkit' (language-vs-toolkit) of Swift: Swift is the language. UIKit and SwiftUI are the toolkits that build interfaces."
+    source_id: "ref-how-to-build-your-first-swiftui-app-wi"
+    relevance: "Reference 'How to build your first SwiftUI app with Swift Playgrounds – Hacking with Swift' (passage on language, swift) informs 'Language vs Toolkit' in swift by supplying the underlying principle for this procedure: Write logic in Swift and interfaces in the toolkit. Never the reverse."
 }
 evidence {
-  source_id: "hws-variables-constants"
-  relevance: "Source supports principle 'Language vs Toolkit' (language-vs-toolkit) of Swift: Swift is the language. UIKit and SwiftUI are the toolkits that build interfaces."
+    source_id: "ref-how-to-install-xcode-and-create-a-play"
+    relevance: "Reference 'How to install Xcode and create a playground - a free Hacking with Swift tutorial' (passage on toolkit) informs 'Language vs Toolkit' in swift by supplying the underlying principle for this procedure: Write logic in Swift and interfaces in the toolkit. Never the reverse."
 }
 related_guides: "api-design-clarity-at-use"
 related_guides: "api-design-declared-once"

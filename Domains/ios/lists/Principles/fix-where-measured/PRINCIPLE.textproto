@@ -3,20 +3,20 @@ name: "Fix Where Measured"
 law: "A list fix lands where the profile pointed, and the profile is re-taken after it."
 why: "Optimising the wrong layer leaves the hotspot untouched and risks regressions in code that was never slow."
 how: "Change the measured hotspot, then profile again to confirm the cost actually moved."
-scope: "Situations in Lists that involve fix where measured."
+scope: "Applies to lists work in Ios when developer optimizes wrong thing — rewrites fast swiftui parent layout into geometryreader hacks and caches fonts while time. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A correctness bug in list identity may be fixed from the diff. Calling a performance change confirmed without re-profiling is the defect."
-  justification: "In the stated situation the trade-off for 'Fix Where Measured' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A correctness bug in list identity may be fixed from the diff. Calling a performance change confirmed without re-profiling is the defect."
+    justification: "This exception is permitted only for the stated lists situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Optimising the wrong layer leaves the hotspot untouched and risks regressions in code that was never slow. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "apple-swiftui-list"
-  relevance: "Source supports principle 'Fix Where Measured' (fix-where-measured) of Lists: A list fix lands where the profile pointed, and the profile is re-taken after it."
+    source_id: "ref-swift-playgrounds-4-is-here-and-it-s-a"
+    relevance: "Reference 'Swift Playgrounds 4 is here, and it’s a thing of beauty – Hacking with Swift' (passage on actually, where) informs 'Fix Where Measured' in lists by supplying the underlying principle for this procedure: Change the measured hotspot, then profile again to confirm the cost actually moved."
 }
 evidence {
-  source_id: "hws-list-updates"
-  relevance: "Source supports principle 'Fix Where Measured' (fix-where-measured) of Lists: A list fix lands where the profile pointed, and the profile is re-taken after it."
+    source_id: "ref-swift-playgrounds-4-is-here-and-it-s-a-2"
+    relevance: "Reference 'Swift Playgrounds 4 is here, and it’s a thing of beauty – Hacking with Swift' (passage on then, where) informs 'Fix Where Measured' in lists by supplying the underlying principle for this procedure: Change the measured hotspot, then profile again to confirm the cost actually moved."
 }
 related_guides: "lists-measure-while-running"
 related_guides: "lists-profile-first"

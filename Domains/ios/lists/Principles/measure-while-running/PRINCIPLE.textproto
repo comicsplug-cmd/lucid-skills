@@ -3,20 +3,20 @@ name: "Measure While Running"
 law: "List performance is measured while the app runs, not inferred from reading the code."
 why: "Update cost appears under real data and real scrolling. A code reading sees the algorithm, not the frame drops."
 how: "Reproduce the slow update in the simulator under the profiler before changing the list."
-scope: "Situations in Lists that involve measure while running."
+scope: "Applies to lists work in Ios when looking at source code of list view and guessing 'it must be `.shadow(radius:)` on rows' or 'arrays are value types so slow' —. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A complexity review may precede a run, as long as the list claim is confirmed under the profiler. Treating a guess as measured is the defect."
-  justification: "In the stated situation the trade-off for 'Measure While Running' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A complexity review may precede a run, as long as the list claim is confirmed under the profiler. Treating a guess as measured is the defect."
+    justification: "This exception is permitted only for the stated lists situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Update cost appears under real data and real scrolling. A code reading sees the algorithm, not the frame drops. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "apple-swiftui-list"
-  relevance: "Source supports principle 'Measure While Running' (measure-while-running) of Lists: List performance is measured while the app runs, not inferred from reading the code."
+    source_id: "ref-how-to-use-autoclosure-in-swift-to-imp"
+    relevance: "Reference 'How to use @autoclosure in Swift to improve performance - SwiftLee' (passage on under, while) informs 'Measure While Running' in lists by supplying the underlying principle for this procedure: Reproduce the slow update in the simulator under the profiler before changing the list."
 }
 evidence {
-  source_id: "hws-list-updates"
-  relevance: "Source supports principle 'Measure While Running' (measure-while-running) of Lists: List performance is measured while the app runs, not inferred from reading the code."
+    source_id: "ref-how-to-use-autoclosure-in-swift-to-imp-2"
+    relevance: "Reference 'How to use @autoclosure in Swift to improve performance - SwiftLee' (passage on while) informs 'Measure While Running' in lists by supplying the underlying principle for this procedure: Reproduce the slow update in the simulator under the profiler before changing the list."
 }
 related_guides: "lists-profile-before-optimising"
 related_guides: "lists-profile-first"

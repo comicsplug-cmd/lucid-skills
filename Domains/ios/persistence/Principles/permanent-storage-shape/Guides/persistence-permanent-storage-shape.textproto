@@ -1,39 +1,51 @@
 id: "persistence-permanent-storage-shape"
 principle_id: "permanent-storage-shape"
-title: "Model persisted data as SwiftData objects."
-when: "When working on persistence and the rule 'Permanent Storage Shape' applies. Persisted data is modelled as objects whose properties are read from and written to permanent storage."
-when_not: "The scope of 'Permanent Storage Shape' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Model persisted data as SwiftData objects"
+when: "App rewrites model properties as plain non-persisted temporary struct fields and manually copies changes to database row only on 'Save button' click, so app killed by user before clicking Save loses all edits silently — OR mutates @Model objects on background Task detaching ModelContext isolation."
+when_not: "When the bounded break condition holds: A lone setting stays in UserDefaults. Flattening linked objects into key-value storage is the defect."
+prerequisites: "Current persistence artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ios"
 steps {
-  instruction: "Model persisted data as SwiftData objects."
-  condition: "always"
-  expected: "Observable result after completing 'Model persisted data as SwiftData objects'"
+    instruction: "Model permanent data as SwiftData `@Model` reference objects whose property reads/writes go through ModelContext persistent tracking — editing `book.title = newTitle` on a fetched @Model instance marks it dirty in context so changes flow through SwiftData transaction/autosave instead of maintaining shadow copies in manual dictionaries"
+    condition: "During application of this principle"
+    expected: "Edits performed on @Model instances owned by ModelContext"
 }
 steps {
-  instruction: "Read and write them through the framework."
-  condition: "always"
-  expected: "Observable result after completing 'Read and write them through the framework'"
+    instruction: "Understand @Model reference semantics and context ownership: every @Model instance belongs to a specific `ModelContext` — NEVER pass a live `@Model` object directly across concurrency boundaries into a detached background Task or different actor without detaching/converting to value struct or using `ModelContext` created for that actor via `ModelActor` protocol (`@ModelActor` macro in iOS 17+/Swift 5.9+) — cross-context model access causes concurrency crashes and undefined behavior!"
+    condition: "During application of this principle"
+    expected: "Background database work uses @ModelActor ModelContext or sends Sendable value IDs/DTOs"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a lone setting stays in UserDefaults."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a lone setting stays in UserDefaults'"
+    instruction: "Trigger saves intentionally: call `try modelContext.save()` after important write commits (and handle thrown `NSError`/SwiftDataError by showing user save failure alert rather than `try!` crash — `try! modelContext.save()` crashes user's app on constraint conflict like duplicate `@Attribute(.unique)` ISBN!)"
+    condition: "During application of this principle"
+    expected: "ModelContext save errors caught and handled without `try!`"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Use `ModelContainer` configured once at app root via `.modelContainer(for: BookRecord.self)` modifier on WindowGroup (don't create a brand-new ModelContainer on every view body render — that leaks SQLite connections and loses persistent coordination!)"
+    condition: "During application of this principle"
+    expected: "Single shared ModelContainer injected at app entry"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Error-safe SwiftData save via ModelContext (Swift)"
+    language: "swift"
+    body: "import Foundation\nimport SwiftData\n\n@MainActor\nfinal class LibraryStore {\n    private let container: ModelContainer\n    init(container: ModelContainer) { self.container = container }\n\n    func renameBook(_ book: BookRecord, to newTitle: String) throws -> Bool {\n        let trimmed = newTitle.trimmingCharacters(in: .whitespacesAndNewlines)\n        guard !trimmed.isEmpty else { return false }\n        // Edit persistent model property directly on its owning context\n        book.title = trimmed\n        do {\n            try container.mainContext.save()\n            return true\n        } catch {\n            // Handle constraint/IO error safely instead of try! crash\n            print(\"Save failed:\", error.localizedDescription)\n            container.mainContext.rollback()\n            return false\n        }\n    }\n}"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A lone setting stays in UserDefaults. Flattening linked objects into key-value"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to persistence rules before proceeding."
 }
 pitfalls: "An object graph models the app's objects as used instead of flattening them into key-value storage by hand."
-pitfalls: "Flattening linked objects into key-value storage is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A lone setting stays in UserDefaults. Flattening l...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that persisted data is modelled as objects whose properties are read from and written to permanent storage."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Error-safe SwiftData save via ModelContext (Swift))"
+    pass_condition: "Produced output satisfies the rule: Persisted data is modelled as objects whose properties are read from and written to permanent storage"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: flattening linked objects into key-value storage does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Edits performed on @Model instances owned by ModelContext (and subsequent step outcome 'Background database work uses @ModelActor ModelContext or sends Sendab') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "apple-swiftdata-modelcontainer"
-sources: "hws-swiftdata-intro"
+sources: "ref-actors-in-swift-how-to-use-and-prevent"
+sources: "ref-actors-in-swift-how-to-use-and-prevent-2"

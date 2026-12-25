@@ -3,16 +3,20 @@ name: "Background Visible"
 law: "Show the user that background work runs."
 why: "A task with no visible state looks like a hang."
 how: "Show a progress state near the action. Show the result when the task ends."
-scope: "Situations in Background that involve background visible."
+scope: "Applies to background work in Android when user taps 'export 2 gb video' and app fires workmanager job silently with zero on-screen state — user thinks tap didn't register,. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Hide progress only when the task ends in one second. State the time bound."
-  justification: "In the stated situation the trade-off for 'Background Visible' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Hide progress only when the task ends in one second. State the time bound."
+    justification: "This exception is permitted only for the stated background situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A task with no visible state looks like a hang. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "android-activity"
-  relevance: "Source supports principle 'Background Visible' (background-visible) of Background: Show the user that background work runs."
+    source_id: "ref-android-developers-background-work-bac"
+    relevance: "Reference 'Android Developers: background work background tasks persistent' (passage on background) informs 'Background Visible' in background by supplying the underlying principle for this procedure: Show a progress state near the action. Show the result when the task ends."
+}
+evidence {
+    source_id: "ref-android-developers-background-work-bac-2"
+    relevance: "Reference 'Android Developers: background work background tasks persistent' (passage on state, visible) informs 'Background Visible' in background by supplying the underlying principle for this procedure: Show a progress state near the action. Show the result when the task ends."
 }
 related_guides: "activity-own-the-window"
 related_guides: "state-return-new-state"

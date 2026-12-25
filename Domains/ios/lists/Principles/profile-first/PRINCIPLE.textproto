@@ -3,20 +3,20 @@ name: "Profile First"
 law: "Slow lists are profiled with Time Profiler before they are optimised by guess."
 why: "Time Profiler reports what the code was doing while it was running. Guesswork optimises the code the reader imagines was slow."
 how: "Record a profile of the slow interaction and fix the hottest work it names."
-scope: "Situations in Lists that involve profile first."
+scope: "Applies to lists work in Ios when reading a list view body and assuming slow scrolling comes from too many text views, spending a day adding custom lazy caches,. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A known hot path may skip a first profile when a trace already records it. Guessing without profiling is the defect."
-  justification: "In the stated situation the trade-off for 'Profile First' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A known hot path may skip a first profile when a trace already records it. Guessing without profiling is the defect."
+    justification: "This exception is permitted only for the stated lists situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Time Profiler reports what the code was doing while it was running. Guesswork optimises the code the reader. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "apple-swiftui-list"
-  relevance: "Source supports principle 'Profile First' (profile-first) of Lists: Slow lists are profiled with Time Profiler before they are optimised by guess."
+    source_id: "ref-wikipedia-profiling-computer-programmi"
+    relevance: "Reference 'Profiling (computer programming)' (passage on lists) informs 'Profile First' in lists by supplying the underlying principle for this procedure: Record a profile of the slow interaction and fix the hottest work it names."
 }
 evidence {
-  source_id: "hws-list-updates"
-  relevance: "Source supports principle 'Profile First' (profile-first) of Lists: Slow lists are profiled with Time Profiler before they are optimised by guess."
+    source_id: "ref-wikipedia-profiling-computer-programmi-2"
+    relevance: "Reference 'Profiling (computer programming)' (passage on profile) informs 'Profile First' in lists by supplying the underlying principle for this procedure: Record a profile of the slow interaction and fix the hottest work it names."
 }
 related_guides: "lists-measure-while-running"
 related_guides: "lists-profile-before-optimising"

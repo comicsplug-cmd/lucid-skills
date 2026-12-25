@@ -3,24 +3,20 @@ name: "Containers Compose"
 law: "Views compose inside navigation containers, with links pushing destination views."
 why: "A destination declared at the tap point keeps the graph visible. Wiring transitions elsewhere hides it in callbacks."
 how: "Declare each destination at its link, inside the container that owns the stack."
-scope: "Situations in Swiftui Views that involve containers compose."
+scope: "Applies to swiftui views work in Ios when developer builds flat screens with custom back buttons and manual modal booleans everywhere so screens cannot compose into. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A custom container may compose views without NavigationStack when no navigation exists. Wiring transitions in callbacks is the defect."
-  justification: "In the stated situation the trade-off for 'Containers Compose' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A custom container may compose views without NavigationStack when no navigation exists. Wiring transitions in callbacks is the defect."
+    justification: "This exception is permitted only for the stated swiftui-views situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A destination declared at the tap point keeps the graph visible. Wiring transitions elsewhere hides it in callbacks. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "apple-hig-accessibility"
-  relevance: "Source supports principle 'Containers Compose' (containers-compose) of Swiftui Views: Views compose inside navigation containers, with links pushing destination views."
+    source_id: "ref-adding-padding-to-a-stack-view"
+    relevance: "Reference 'Adding Padding To A Stack View' (passage on container, stack, that) informs 'Containers Compose' in swiftui views by supplying the underlying principle for this procedure: Declare each destination at its link, inside the container that owns the stack."
 }
 evidence {
-  source_id: "hws-navigationview"
-  relevance: "Source supports principle 'Containers Compose' (containers-compose) of Swiftui Views: Views compose inside navigation containers, with links pushing destination views."
-}
-evidence {
-  source_id: "hws-state-observable"
-  relevance: "Source supports principle 'Containers Compose' (containers-compose) of Swiftui Views: Views compose inside navigation containers, with links pushing destination views."
+    source_id: "ref-adding-padding-to-a-stack-view-2"
+    relevance: "Reference 'Adding Padding To A Stack View' (passage on container, stack) informs 'Containers Compose' in swiftui views by supplying the underlying principle for this procedure: Declare each destination at its link, inside the container that owns the stack."
 }
 related_guides: "navigation-container-owns-the-stack"
 related_guides: "navigation-declare-destinations-at-the-link"

@@ -3,16 +3,20 @@ name: "Single Source State"
 law: "Keep one source of truth for each piece of state."
 why: "Two copies of one state show two different values after a change."
 how: "Name the owner of the state. Read the value from that owner only."
-scope: "Situations in State that involve single source state."
+scope: "Applies to state work in Android when screen shows cart item count: one counter in activity field, second counter in fragment, third counter in product composable. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Keep a second copy only as a derived value. Recompute it from the owner."
-  justification: "In the stated situation the trade-off for 'Single Source State' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Keep a second copy only as a derived value. Recompute it from the owner."
+    justification: "This exception is permitted only for the stated state situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Two copies of one state show two different values after a change. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "android-lifecycle"
-  relevance: "Source supports principle 'Single Source State' (single-source-state) of State: Keep one source of truth for each piece of state."
+    source_id: "ref-android-developers-ui-compose-state-3"
+    relevance: "Reference 'Android Developers: ui compose state' (passage on state) informs 'Single Source State' in state by supplying the underlying principle for this procedure: Name the owner of the state. Read the value from that owner only."
+}
+evidence {
+    source_id: "ref-android-developers-ui-compose-state-5"
+    relevance: "Reference 'Android Developers: ui compose state' (passage on state, value) informs 'Single Source State' in state by supplying the underlying principle for this procedure: Name the owner of the state. Read the value from that owner only."
 }
 related_guides: "activity-release-on-destroy"
 related_guides: "background-save-across-process-death"

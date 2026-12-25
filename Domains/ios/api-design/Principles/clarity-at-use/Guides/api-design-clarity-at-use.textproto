@@ -1,34 +1,52 @@
 id: "api-design-clarity-at-use"
 principle_id: "clarity-at-use"
-title: "Evaluate every API by reading its uses, not only its declaration."
-when: "When working on api design and the rule 'Clarity at Use' applies. Clarity at the point of use is the most important API design goal."
-when_not: "The scope of 'Clarity at Use' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Evaluate every API by reading its uses, not only its declaration"
+when: "Designing Swift API method with cryptic abbreviated parameter labels (`func calcTotForCst(id: Int, p: Double, f: Bool)`) so call site reads as meaningless alphabet soup and reviewer cannot understand call without jumping to declaration."
+when_not: "When the bounded break condition holds: A private helper read only by its author may take a shorter name. The clarity budget belongs to the public surface."
+prerequisites: "Current api design artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ios"
 steps {
-  instruction: "Evaluate every API by reading its uses, not only its declaration."
-  condition: "always"
-  expected: "Observable result after completing 'Evaluate every API by reading its uses, not only its declaration'"
+    instruction: "Evaluate every public API signature by writing 3–5 realistic call-site expressions FIRST before finalizing parameter names and defaults"
+    condition: "During application of this principle"
+    expected: "Call-site snippets written before declaration polish"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a private helper read only by its author may take a shorter name."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a private helper read only by its author may take a shorter name'"
+    instruction: "Follow Swift API Design Guidelines: strive for clarity at point of use (omit words that merely repeat parameter type information — write `remove(at: i)` not `removeElementAtIndex(i)`, include words that clarify role — `insert(x, at: i)` or `insert(contentsOf: xs, at: i)` so label distinguishes inserted item from collection)"
+    condition: "During application of this principle"
+    expected: "Parameter labels read as natural grammatical English phrases"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Apply grammatical argument label conventions: argument for first parameter acts as prepositional phrase (`x.insert(y, at: z)` -> `at` preposition), second and subsequent parameter labels follow natural sentence syntax (`list.remove(x)` vs `list.removeAll(where:)`), factory methods read as initializers or static factories (`UIColor(red:green:blue:alpha:)` or `Font.custom(\"Helvetica\", size: 14)`), avoid ambiguous abbreviation names (`avg` -> `average`, `num` -> `count`/`number` unless domain standard like `min`/`max`)"
+    condition: "During application of this principle"
+    expected: "Call-site sentences read fluently aloud without looking at docs"
+}
+steps {
+    instruction: "Omit default values only where omission removes cognitive burden and makes common case most natural (`list.sorted()` natural default vs `list.sorted(by: <)` explicit closure for custom sort)"
+    condition: "During application of this principle"
+    expected: "Common-case call site short and readable; explicit variants clear"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Call-site-first Swift API naming comparison (Swift)"
+    language: "swift"
+    body: "struct ShoppingCart {\n    private(set) var items: [String] = []\n\n    // Before: call site `cart.removeAtIndexOfItem(id)` repeats type/implementation jargon\n    // After: grammatical preposition label\n    mutating func remove(at index: Int) {\n        guard items.indices.contains(index) else { return }\n        items.remove(at: index)\n    }\n\n    // Insert distinguishing item vs contents\n    mutating func insert(_ item: String, at index: Int) {\n        if items.indices.contains(index) { items.insert(item, at: index) }\n    }\n\n    // Compute with natural preposition and sensible default\n    func total(taxRate: Double = 0.0) -> Double {\n        let base: Double = Double(items.count) * 12.5\n        return base * (1.0 + taxRate)\n    }\n}\n\nvar cart = ShoppingCart()\ncart.insert(\"Notebook\", at: 0)\ncart.remove(at: 0)\nlet sum = cart.total(taxRate: 0.07) // Reads as an English sentence"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A private helper read only by its author may take a shorter name. The clarity"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to api-design rules before proceeding."
 }
 pitfalls: "Declarations are read once and used repeatedly."
 pitfalls: "A design clear in declaration and cryptic in use taxes every call site forever."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A private helper read only by its author may take ...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that clarity at the point of use is the most important API design goal."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Call-site-first Swift API naming comparison (Swift))"
+    pass_condition: "Produced output satisfies the rule: Clarity at the point of use is the most important API design goal"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Any deliberate break names its reason; otherwise the law holds."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Call-site snippets written before declaration polish (and subsequent step outcome 'Parameter labels read as natural grammatical English phrases') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "hws-swift-overview"
-sources: "swift-api-guidelines"
+sources: "ref-api-design-guidelines-swift-org"
+sources: "ref-api-design-guidelines-swift-org-2"

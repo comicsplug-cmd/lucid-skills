@@ -3,20 +3,20 @@ name: "Struct State Updates Views"
 law: "When @State on a struct changes, SwiftUI updates the view automatically."
 why: "Struct state carries its own observation. Manual view refresh duplicates what the framework already does on change."
 how: "Hold view-local state in @State structs and let changes redraw the view."
-scope: "Situations in State that involve struct state updates views."
+scope: "Applies to state work in Ios when developer stores `@state private var viewmodel = mystructviewmodel()` (struct value type) then inside view calls. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A shared value may live in an @Observable model instead of a view's @State. Imperatively poking views is the defect."
-  justification: "In the stated situation the trade-off for 'Struct State Updates Views' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A shared value may live in an @Observable model instead of a view's @State. Imperatively poking views is the defect."
+    justification: "This exception is permitted only for the stated state situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Struct state carries its own observation. Manual view refresh duplicates what the framework already does on change. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "apple-swiftui-state"
-  relevance: "Source supports principle 'Struct State Updates Views' (struct-state-updates-views) of State: When @State on a struct changes, SwiftUI updates the view automatically."
+    source_id: "ref-sharing-swiftui-state-with-observable"
+    relevance: "Reference 'Sharing SwiftUI state with @Observable - a free Hacking with iOS: SwiftUI Edition tutorial' (passage on changes, state, struct, view) informs 'Struct State Updates Views' in state by supplying the underlying principle for this procedure: Hold view-local state in @State structs and let changes redraw the view."
 }
 evidence {
-  source_id: "hws-state-observable"
-  relevance: "Source supports principle 'Struct State Updates Views' (struct-state-updates-views) of State: When @State on a struct changes, SwiftUI updates the view automatically."
+    source_id: "ref-sharing-swiftui-state-with-observable-3"
+    relevance: "Reference 'Sharing SwiftUI state with @Observable - a free Hacking with iOS: SwiftUI Edition tutorial' (passage on changes, state, view) informs 'Struct State Updates Views' in state by supplying the underlying principle for this procedure: Hold view-local state in @State structs and let changes redraw the view."
 }
 related_guides: "navigation-container-owns-the-stack"
 related_guides: "navigation-declare-destinations-at-the-link"

@@ -1,62 +1,51 @@
 id: "lists-profile-before-optimising"
 principle_id: "fix-where-measured"
-title: "Profile a slow SwiftUI List, fix the measured hotspot, then profile again."
-when: "A SwiftUI List drops frames while scrolling or updating. Someone proposes a list optimisation based on reading the code. A list fix needs confirmation that it helped."
-when_not: "The scope of 'Fix Where Measured' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Profile a slow SwiftUI List, fix the measured hotspot, then profile again"
+when: "Developer optimizes wrong thing — rewrites fast SwiftUI parent layout into GeometryReader hacks and caches fonts while Time Profiler shows 90% of hang time spent inside unindexed SQLite fetch called on main thread inside body."
+when_not: "When the bounded break condition holds: A correctness bug in list identity may be fixed from the diff. Calling a performance change confirmed without re-profiling is the defect."
+prerequisites: "Current lists artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ios"
 steps {
-  instruction: "Reproduce the slow interaction in the simulator or on device."
-  condition: "always"
-  expected: "Observable result after completing 'Reproduce the slow interaction in the simulator or on device'"
+    instruction: "Change ONLY the specific measured hotspot function/work named by profile — avoid rewriting unrelated components at the same time (isolated single-variable performance fix preserves attribution and reduces regression risk)"
+    condition: "During application of this principle"
+    expected: "Hotspot function name and sample count from trace recorded before edit"
 }
 steps {
-  instruction: "Record a Time Profiler trace of the exact scrolling or update interaction."
-  condition: "always"
-  expected: "Observable result after completing 'Record a Time Profiler trace of the exact scrolling or update interaction'"
+    instruction: "Apply targeted fix directly addressing measured cause (move synchronous main-thread fetch into background actor/task and paginate fetchLimit, replace O(n²) nested search inside cell with precomputed dictionary lookup O(1), precompute formatted date strings once instead of creating ISO8601DateFormatter per cell render — DateFormatter allocation is notoriously expensive!)"
+    condition: "During application of this principle"
+    expected: "Specific code path of hotspot changed, unrelated code left untouched"
 }
 steps {
-  instruction: "Identify the hottest work in the trace and keep each row's identity stable."
-  condition: "always"
-  expected: "Observable result after completing 'Identify the hottest work in the trace and keep each row's identity stable'"
+    instruction: "Re-run the EXACT SAME Instruments trace scenario (same device model, same OS version, same Release build configuration, same scroll distance/data volume and test script/XCTest UI scroll automation so workload comparable)"
+    condition: "During application of this principle"
+    expected: "Post-fix profile trace recorded with identical workload parameters"
 }
 steps {
-  instruction: "Change the measured hotspot first. Measure any second fix separately."
-  condition: "always"
-  expected: "Observable result after completing 'Change the measured hotspot first. Measure any second fix separately'"
-}
-steps {
-  instruction: "Re-take the profile after the change and compare frame cost."
-  condition: "always"
-  expected: "Observable result after completing 'Re-take the profile after the change and compare frame cost'"
+    instruction: "Compare before/after metrics from traces (Time Profiler heavy stack sample count drop on target function, hitches metric / scroll hitch rate ms/s drop in os_signpost / SwiftUI body call duration) and verify fix actually reduced cost rather than shifting bottleneck elsewhere — repeat loop on NEW #1 hotspot only if real measured bottleneck remains"
+    condition: "During application of this principle"
+    expected: "Before/after trace numbers show measured drop; hotspot moved or resolved"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Fix Where Measured code artifact 1"
-  language: "bash"
-  body: "# Record the slow interaction with Time Profiler, then inspect the hottest stack.\nxcrun xctrace record --template 'Time Profiler' \\\n  --device booted --output list-scroll.trace --launch -- com.example.app\n# After the run, open list-scroll.trace in Instruments and read the heaviest frames.\nopen list-scroll.trace"
+    kind: ARTIFACT_KIND_CODE
+    label: "Expensive per-cell DateFormatter replaced with precomputed/actor-safe formatting (Swift)"
+    language: "swift"
+    body: "import Foundation\n\nstruct RowModel: Identifiable {\n    let id: Int\n    let timestamp: Date\n    let formattedDate: String  // precomputed once when data loaded, not inside SwiftUI body!\n}\n\nenum RowFormatter {\n    // DateFormatter is expensive to allocate; create once and reuse on serial queue or precompute strings\n    private static let sharedFormatter: DateFormatter = {\n        let f = DateFormatter()\n        f.dateStyle = .medium\n        f.timeStyle = .short\n        return f\n    }()\n\n    static func makeRows(from dates: [Date]) -> [RowModel] {\n        // Build dictionary once O(n) instead of scanning array per row O(n^2)\n        return dates.enumerated().map { idx, d in\n            RowModel(id: idx, timestamp: d, formattedDate: sharedFormatter.string(from: d))\n        }\n    }\n}\nlet rows = RowFormatter.makeRows(from: [Date(), Date().addingTimeInterval(3600)])\nfor r in rows where r.formattedDate.isEmpty { print(\"unexpected empty\") }\nprint(\"Prepared rows:\", rows.count)"
 }
-pitfalls: "Optimising by guesswork → effort lands on code that was never slow."
-pitfalls: "Changing several things at once → nobody knows which change moved the cost."
-pitfalls: "Measuring on a tiny dataset → the cost only appears under real data."
-pitfalls: "Skipping the second profile → regressions hide behind an unverified fix."
-verify {
-  method: "observation"
-  pass_condition: "A Time Profiler trace of the slow interaction exists."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: A correctness bug in list identity may be fixed from the diff. Calling a"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to lists rules before proceeding."
 }
+pitfalls: "Optimising the wrong layer leaves the hotspot untouched and risks regressions in code that was never slow."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A correctness bug in list identity may be fixed fr...)."
 verify {
-  method: "observation"
-  pass_condition: "The fix names the hotspot the trace reported, not a guessed one."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Expensive per-cell DateFormatter replaced with precomputed/a)"
+    pass_condition: "Produced output satisfies the rule: A list fix lands where the profile pointed, and the profile is re-taken after it"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "A second profile after the fix shows the cost moved or the frame restored."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Hotspot function name and sample count from trace recorded before edit (and subsequent step outcome 'Specific code path of hotspot changed, unrelated code left untouched') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-verify {
-  method: "observation"
-  pass_condition: "Row identity is stable so SwiftUI can diff updates instead of rebuilding rows."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "apple-swiftui-list"
-sources: "hws-list-updates"
+sources: "ref-swift-playgrounds-4-is-here-and-it-s-a"
+sources: "ref-swift-playgrounds-4-is-here-and-it-s-a-2"

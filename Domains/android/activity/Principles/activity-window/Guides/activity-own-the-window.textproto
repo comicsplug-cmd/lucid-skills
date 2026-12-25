@@ -1,33 +1,51 @@
 id: "activity-own-the-window"
 principle_id: "activity-window"
-title: "Give each screen one activity window."
-when: "A screen draws its UI outside its activity."
-when_not: "The scope of 'Activity Window' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Give each screen one activity window"
+when: "Team creates three separate Activities with three overlapping windows for tabs on one screen and then stacks two transparent Activities on top of each other to show a dialog, causing window leaks (WindowLeaked exception) and duplicated back-stack confusion."
+when_not: "When the bounded break condition holds: Share one activity only for a small flow with one window. State the flow."
+prerequisites: "Current activity artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for android"
 steps {
-  instruction: "Give the screen one activity."
-  condition: "always"
-  expected: "Observable result after completing 'Give the screen one activity'"
+    instruction: "Understand window ownership model: each Activity instance gets ONE Window from WindowManager and owns the decor view hierarchy inside it — starting a new Activity creates a new window in task back stack while finishing current Activity removes its window"
+    condition: "During application of this principle"
+    expected: "Decide screen boundaries where new Activity window genuinely required (task entry, distinct activity intent filter entry point, multi-window split-screen surface) vs fragments or Jetpack Compose navigation destinations sharing one Activity window"
 }
 steps {
-  instruction: "Draw the UI in the activity window."
-  condition: "always"
-  expected: "Observable result after completing 'Draw the UI in the activity window'"
+    instruction: "Prefer single-Activity architecture for Compose/Fragment apps: one host `MainActivity` window hosting NavHost with Composable destinations — avoids inter-Activity Intent serialization and Window token leaks"
+    condition: "During application of this principle"
+    expected: "One Activity window hosts internal navigation graph destinations"
 }
 steps {
-  instruction: "Keep state inside the activity scope."
-  condition: "always"
-  expected: "Observable result after completing 'Keep state inside the activity scope'"
+    instruction: "When showing modal dialog, Popup, or bottom sheet inside app, use window-token-bound Dialog/BottomSheetDialogFragment tied to Activity lifecycle (never create raw android.app.Dialog with un-tokenised window and forget to dismiss before Activity finishes — causes `WindowLeaked` in Logcat and leaked window manager reference)"
+    condition: "During application of this principle"
+    expected: "All dialogs/popups dismissed on or tied to onDestroyView/onDestroy"
 }
-pitfalls: "Two screens draw in one window."
-pitfalls: "State leaks between screens."
+steps {
+    instruction: "Add flags/launchModes intentionally in AndroidManifest (`launchMode`, `taskAffinity`, `intent-filter` + `android:exported` explicitly true/false — Android 12+ requires explicit `android:exported` on components with intent filters or install fails with `InstallationException`)"
+    condition: "During application of this principle"
+    expected: "Manifest declarations explicit and pass lint checks"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Single-Activity Compose host + explicit AndroidManifest entry (Kotlin + XML)"
+    language: "kotlin"
+    body: "// AndroidManifest.xml snippet: explicit exported flag on intent-filter activity\n// <activity android:name=\".MainActivity\" android:exported=\"true\">\n//   <intent-filter>\n//     <action android:name=\"android.intent.action.MAIN\" />\n//     <category android:name=\"android.intent.category.LAUNCHER\" />\n//   </intent-filter>\n// </activity>\n\nimport androidx.activity.ComponentActivity\nimport androidx.activity.compose.setContent\nimport androidx.compose.runtime.Composable\nimport androidx.navigation.compose.NavHost\nimport androidx.navigation.compose.composable\nimport androidx.navigation.compose.rememberNavController\n\nclass MainActivity : ComponentActivity() {\n    override fun onCreate(savedInstanceState: android.os.Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContent {\n            val nav = rememberNavController()\n            // Single Activity window hosting navigation destinations (no extra Window tokens)\n            NavHost(navController = nav, startDestination = \"home\") {\n                composable(\"home\") { HomeScreen(onOpenDetail = { id -> nav.navigate(\"detail/$id\") }) }\n                composable(\"detail/{id}\") { backStackEntry ->\n                    DetailScreen(id = backStackEntry.arguments?.getString(\"id\"))\n                }\n            }\n        }\n    }\n}\n@Composable fun HomeScreen(onOpenDetail: (String) -> Unit) {}\n@Composable fun DetailScreen(id: String?) { if (id == null) return }"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Share one activity only for a small flow with one window. State the flow."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to activity rules before proceeding."
+}
+pitfalls: "An activity that does not own its window leaks state into another screen."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Share one activity only for a small flow with one ...)."
 verify {
-  method: "observation"
-  pass_condition: "Each screen has one activity."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Single-Activity Compose host + explicit AndroidManifest entr)"
+    pass_condition: "Produced output satisfies the rule: An activity owns the window that draws its UI"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The UI draws inside that activity."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Decide screen boundaries where new Activity window genuinely required (task entry, distinct activity intent filter entry point, multi-window split-screen surface) vs fragments or Jetpack Compose navigation destinations sharing one Activity window (and subsequent step outcome 'One Activity window hosts internal navigation graph destinations') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "android-activity"
+sources: "ref-android-developers-components-activiti"
+sources: "ref-android-developers-components-activiti-2"

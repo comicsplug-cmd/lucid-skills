@@ -1,33 +1,51 @@
 id: "state-hoist-to-common-owner"
 principle_id: "state-hoisting"
-title: "Hoist state to the lowest common owner."
-when: "Two screens read one value from two places."
-when_not: "The scope of 'State Hoisting' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Hoist state to the lowest common owner"
+when: "Two sibling composables on screen (FilterDropdown and ResultListHeader) each hold their own private `remember { mutableStateOf(...) }` selected-category state so selecting category in dropdown does not update header label below."
+when_not: "When the bounded break condition holds: Keep state local only when one composable owns it. State the scope."
+prerequisites: "Current state artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for android"
 steps {
-  instruction: "Find the lowest common owner."
-  condition: "always"
-  expected: "Observable result after completing 'Find the lowest common owner'"
+    instruction: "Identify two or more sibling composables that must read or modify same piece of state -> find their LOWEST COMMON ANCESTOR composable (or ViewModel if state belongs to business logic across screens) and hoist state ownership up to that common owner"
+    condition: "During application of this principle"
+    expected: "Lowest common owner identified before writing hoisted parameters"
 }
 steps {
-  instruction: "Move the state to that owner."
-  condition: "always"
-  expected: "Observable result after completing 'Move the state to that owner'"
+    instruction: "Follow stateless composable pattern: child composable becomes stateless in that piece of state by accepting `value: T` parameter (state passed DOWN) and `onValueChange: (T) -> Unit` callback parameter (events passed UP) — child calls `onValueChange(newValue)` instead of mutating its own internal state"
+    condition: "During application of this principle"
+    expected: "Child signature is `value` + `onValueChange` (state down, events up)"
 }
 steps {
-  instruction: "Pass the value down and the change up."
-  condition: "always"
-  expected: "Observable result after completing 'Pass the value down and the change up'"
+    instruction: "Pass hoisted state from owner directly to ALL consumers (sibling dropdown, header label, result list filter parameter) so every consumer reads identical value and renders consistently on recomposition"
+    condition: "During application of this principle"
+    expected: "All consumers driven by exact same hoisted state"
 }
-pitfalls: "The state lives in a child and in a parent."
-pitfalls: "A screen cannot see the change."
+steps {
+    instruction: "Choose hoisting level by state scope (hoist to nearest common composable for purely visual layout state so sibling subtrees not affected don't recompose unnecessarily; hoist to ViewModel for state surviving configuration changes/process or shared across screens) and wrap callbacks in `rememberUpdatedState` or stable ViewModel function references to avoid unnecessary recomposition churn"
+    condition: "During application of this principle"
+    expected: "Only composables depending on changed value recompose"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "State hoisting pattern in Jetpack Compose (Kotlin)"
+    language: "kotlin"
+    body: "import androidx.compose.material3.Button\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.Composable\nimport androidx.compose.runtime.getValue\nimport androidx.compose.runtime.mutableStateOf\nimport androidx.compose.runtime.remember\nimport androidx.compose.runtime.setValue\n\n// Stateless child: takes value down, emits event up — holds NO private category copy\n@Composable\nfun CategoryDropdown(selected: String, onSelect: (String) -> Unit) {\n    Button(onClick = { if (selected != \"books\") onSelect(\"books\") else onSelect(\"music\") }) {\n        Text(\"Category: $selected\")\n    }\n}\n\n@Composable\nfun HeaderBadge(selected: String) {\n    Text(text = \"Showing: $selected\")\n}\n\n// Lowest common owner hoists state and passes to both siblings\n@Composable\nfun FilterScreen() {\n    var category by remember { mutableStateOf(\"books\") }  // single hoisted source\n    HeaderBadge(selected = category)\n    CategoryDropdown(selected = category, onSelect = { newCategory -> category = newCategory })\n}"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Keep state local only when one composable owns it. State the scope."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to state rules before proceeding."
+}
+pitfalls: "State held too low cannot be shared and state held too high leaks across screens."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Keep state local only when one composable owns it....)."
 verify {
-  method: "observation"
-  pass_condition: "Each state value has one owner."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (State hoisting pattern in Jetpack Compose (Kotlin))"
+    pass_condition: "Produced output satisfies the rule: Hoist state to the lowest owner that needs it"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Each reader gets the same value."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Lowest common owner identified before writing hoisted parameters (and subsequent step outcome 'Child signature is `value` + `onValueChange` (state down, events up)') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "android-lifecycle"
+sources: "ref-android-developers-ui-compose-state-6"
+sources: "ref-android-developers-ui-compose-state-7"

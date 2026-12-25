@@ -1,41 +1,52 @@
 id: "swiftui-views-interactivity-signalled"
 principle_id: "interactivity-signalled"
-title: "Let the framework signal interactivity."
-when: "When working on swiftui views and the rule 'Interactivity Signalled' applies. SwiftUI signals interactivity itself, turning a tapped text view blue automatically."
-when_not: "The scope of 'Interactivity Signalled' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Let the framework signal interactivity"
+when: "Designer manually colours every Button's label text blue and underlines plain Text labels to make them look clickable — primary button action doesn't look like filled system button, disabled state stays bright blue so user taps disabled action and gets confused, and Dark Mode / tint tint environment overrides break."
+when_not: "When the bounded break condition holds: A custom button may restyle interaction when affordance stays obvious. Stripping the signal from tappable text is the defect."
+prerequisites: "Current swiftui views artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ios"
 steps {
-  instruction: "Let the framework signal interactivity."
-  condition: "always"
-  expected: "Observable result after completing 'Let the framework signal interactivity'"
+    instruction: "Trust SwiftUI's built-in interactive signals: standard `Button` renders with platform-native interactive styling (bordered/blue accent tint by default, plain link-like accent on text buttons in lists, automatically dims/grays out label when `.disabled(true)` applied) — do NOT manually hardcode `.foregroundStyle(.blue)` on every Button label because hardcoded blue overrides disabled greyed-out colour and environment tint inheritance!"
+    condition: "During application of this principle"
+    expected: "Button labels rely on system accent and disabled dimming, not hardcoded blue"
 }
 steps {
-  instruction: "Restyle only where the signal would mislead."
-  condition: "always"
-  expected: "Observable result after completing 'Restyle only where the signal would mislead'"
+    instruction: "Signal interactivity through SEMANTIC components rather than faking link colour on passive Text: a text that performs action must be a real `Button` or `NavigationLink` (gets button accessibility trait so VoiceOver announces 'button' instead of plain text, minimum hit target and press highlight states work automatically; a decorative label that does NOT do anything on tap should NOT be coloured blue just to look pretty because blue text signals tappable link convention!)"
+    condition: "During application of this principle"
+    expected: "Only genuinely tappable elements styled as buttons/links with button accessibility trait"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a custom button may restyle interaction when affordance stays obvious."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a custom button may restyle interaction when affordance stays obvious'"
+    instruction: "Restyle appearance deliberately via button styles and tint environment when custom visual hierarchy needed: apply `.buttonStyle(.borderedProminent)` for primary call-to-action filled accent button, `.buttonStyle(.bordered)` for secondary action, `.tint(.indigo)` (or `.foregroundStyle` inside custom `ButtonStyle` handling isPressed/disabled environment states) — when building custom `ButtonStyle` read `@Environment(\\.isEnabled)` and `configuration.isPressed` inside style's `makeBody` so disabled and pressed states visibly change appearance!"
+    condition: "During application of this principle"
+    expected: "Custom ButtonStyle handles isEnabled and isPressed states explicitly"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Ensure non-interactive info text uses `.foregroundStyle(.secondary)` or primary text colour (not accent blue) so user can tell at glance what is tappable vs read-only"
+    condition: "During application of this principle"
+    expected: "Accent blue reserved for interactive actions"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Accessible interactive vs non-interactive styling with ButtonStyle (Swift)"
+    language: "swift"
+    body: "import SwiftUI\n\nstruct PrimaryActionStyle: ButtonStyle {\n    @Environment(\\.isEnabled) private var isEnabled\n\n    func makeBody(configuration: Configuration) -> some View {\n        configuration.label\n            .font(.headline)\n            .padding(.horizontal, 16)\n            .frame(minHeight: 44)\n            .foregroundStyle(.white)\n            .background(isEnabled ? Color.accentColor : Color.gray)\n            .opacity(configuration.isPressed ? 0.75 : 1.0)\n            .clipShape(RoundedRectangle(cornerRadius: 10))\n    }\n}\n\nstruct InteractionSignalsView: View {\n    @State private var agreed = false\n\n    var body: some View {\n        VStack(alignment: .leading, spacing: 12) {\n            // Read-only text: secondary colour (NOT blue — not interactive)\n            Text(\"Your subscription renews next month.\").foregroundStyle(.secondary)\n\n            // Real interactive toggle / button: framework signals interactivity + accessibility traits\n            Button(\"Terms of service\") { agreed.toggle() }\n                .font(.body)   // accent tint inherited automatically, dims when disabled\n\n            Button(\"Continue\") { }\n                .buttonStyle(PrimaryActionStyle())\n                .disabled(!agreed) // disabled state turns gray via isEnabled environment!\n        }\n    }\n}"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A custom button may restyle interaction when affordance stays obvious."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to swiftui-views rules before proceeding."
 }
 pitfalls: "Users read the blue signal as tappable."
 pitfalls: "Fighting the default styling makes interactive elements look dead and dead ones look alive."
-pitfalls: "Stripping the signal from tappable text is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A custom button may restyle interaction when affor...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that swiftUI signals interactivity itself, turning a tapped text view blue automatically."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Accessible interactive vs non-interactive styling with Butto)"
+    pass_condition: "Produced output satisfies the rule: SwiftUI signals interactivity itself, turning a tapped text view blue automatically"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: stripping the signal from tappable text does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Button labels rely on system accent and disabled dimming, not hardcoded blue (and subsequent step outcome 'Only genuinely tappable elements styled as buttons/links with button a') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "apple-hig-accessibility"
-sources: "hws-navigationview"
-sources: "hws-state-observable"
+sources: "ref-scaling-custom-swiftui-fonts-with-dyna-2"
+sources: "ref-scaling-custom-swiftui-fonts-with-dyna-3"

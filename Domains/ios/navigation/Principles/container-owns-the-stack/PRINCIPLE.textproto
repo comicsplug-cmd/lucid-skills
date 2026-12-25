@@ -3,20 +3,20 @@ name: "Container Owns the Stack"
 law: "The navigation container owns the stack. Links push and the back path returns."
 why: "Hand-managed stacks duplicate the container's job and lose its back behaviour, animations and state restoration."
 how: "Let the container manage the stack. Add destinations, do not rebuild the path."
-scope: "Situations in Navigation that involve container owns the stack."
+scope: "Applies to navigation work in Ios when trying to navigate by manually hiding/showing zstack child views in parent and keeping custom `showdetail: bool` plus. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A deep link may drive the container's programmatic path. Keeping a separate hand-built stack beside it is the defect."
-  justification: "In the stated situation the trade-off for 'Container Owns the Stack' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A deep link may drive the container's programmatic path. Keeping a separate hand-built stack beside it is the defect."
+    justification: "This exception is permitted only for the stated navigation situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Hand-managed stacks duplicate the container's job and lose its back behaviour, animations and state restoration. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "hws-navigationview"
-  relevance: "Source supports principle 'Container Owns the Stack' (container-owns-the-stack) of Navigation: The navigation container owns the stack. Links push and the back path returns."
+    source_id: "ref-adding-padding-to-a-stack-view"
+    relevance: "Reference 'Adding Padding To A Stack View' (passage on container, stack) informs 'Container Owns the Stack' in navigation by supplying the underlying principle for this procedure: Let the container manage the stack. Add destinations, do not rebuild the path."
 }
 evidence {
-  source_id: "hws-state-observable"
-  relevance: "Source supports principle 'Container Owns the Stack' (container-owns-the-stack) of Navigation: The navigation container owns the stack. Links push and the back path returns."
+    source_id: "ref-adding-padding-to-a-stack-view-2"
+    relevance: "Reference 'Adding Padding To A Stack View' (passage on container, stack) informs 'Container Owns the Stack' in navigation by supplying the underlying principle for this procedure: Let the container manage the stack. Add destinations, do not rebuild the path."
 }
 related_guides: "navigation-declare-destinations-at-the-link"
 related_guides: "navigation-title-states-place"

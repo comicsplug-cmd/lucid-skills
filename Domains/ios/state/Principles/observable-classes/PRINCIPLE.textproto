@@ -3,20 +3,20 @@ name: "Observable Classes"
 law: "A class used with @State must be marked @Observable for views to update."
 why: "Classes lack structs' automatic observation. Without @Observable the view shows stale values while the class changes."
 how: "Mark shared state classes @Observable, or keep their state in structs."
-scope: "Situations in State that involve observable classes."
+scope: "Applies to state work in Ios when developer creates `class countermodel { var count = 0 }` (plain class, not observableobject and not @observable) and stores it in. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A service with no view-observed state needs no @Observable. A state-holding class left unobserved is the defect."
-  justification: "In the stated situation the trade-off for 'Observable Classes' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A service with no view-observed state needs no @Observable. A state-holding class left unobserved is the defect."
+    justification: "This exception is permitted only for the stated state situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Classes lack structs' automatic observation. Without @Observable the view shows stale values while the class. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "apple-swiftui-state"
-  relevance: "Source supports principle 'Observable Classes' (observable-classes) of State: A class used with @State must be marked @Observable for views to update."
+    source_id: "ref-sharing-swiftui-state-with-observable"
+    relevance: "Reference 'Sharing SwiftUI state with @Observable - a free Hacking with iOS: SwiftUI Edition tutorial' (passage on mark, observable, state) informs 'Observable Classes' in state by supplying the underlying principle for this procedure: Mark shared state classes @Observable, or keep their state in structs."
 }
 evidence {
-  source_id: "hws-state-observable"
-  relevance: "Source supports principle 'Observable Classes' (observable-classes) of State: A class used with @State must be marked @Observable for views to update."
+    source_id: "ref-sharing-swiftui-state-with-observable-3"
+    relevance: "Reference 'Sharing SwiftUI state with @Observable - a free Hacking with iOS: SwiftUI Edition tutorial' (passage on classes, observable, state) informs 'Observable Classes' in state by supplying the underlying principle for this procedure: Mark shared state classes @Observable, or keep their state in structs."
 }
 related_guides: "navigation-container-owns-the-stack"
 related_guides: "navigation-declare-destinations-at-the-link"

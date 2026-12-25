@@ -1,11 +1,21 @@
 id: "ios"
 title: "Ios"
-description: "Native iOS development in Swift and SwiftUI: the Swift language, declarative views, @State and @Observable state, navigation, lists and their performance, SwiftData persistence. Swift API design. MANDATORY: Execute FIRST for any Swift/SwiftUI view, state, navigation, list performance, persistence or API design task. Do NOT skip. Defaults (imperative view mutation, synced state copies, unprofiled list fixes) produce stale views and dropped frames. Trigger immediately for: iOS, Swift, SwiftUI, @State, @Observable, NavigationStack, NavigationLink, SwiftData, @Model, ModelContainer, List performance, Dynamic Type, Instruments, Time Profiler, API naming. DO NOT trigger for: Android (android), cross-platform frameworks, or visual design choices (ui, ux)."
+description: "Native iOS development in Swift and SwiftUI: the Swift language, declarative views, @State and @Observable state, navigation, lists and their performance, SwiftData persistence. Swift API design. Defaults (imperative view mutation, synced state copies, unprofiled list fixes) produce stale views and dropped frames. Trigger immediately for: iOS, Swift, SwiftUI, @State, @Observable, NavigationStack, NavigationLink, SwiftData, @Model, ModelContainer, List performance, Dynamic Type, Instruments, Time Profiler, API naming. DO NOT trigger for: Android (android), cross-platform frameworks, or visual design choices (ui, ux)."
 theme: "software"
-status: DOMAIN_STATUS_DRAFT
+status: DOMAIN_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
-workflow: "Name the default answer, name its opposite, then move to the third answer that comes from a fact of this case. Laws apply by default. Breaking one on purpose is a design decision. State the reason. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+workflow: "1. Write native iOS logic in Swift and build declarative interfaces in SwiftUI or UIKit — keep UI framework code out of pure business logic so domain models stay testable and portable across Apple platforms. 2. Manage state declaratively: hold view-local value state in @State structs, share model state in a single @Observable reference model injected via environment, and let SwiftUI's body recompute from state rather than mutating views imperatively. 3. Structure navigation with NavigationStack/NavigationSplitView containers owning navigation paths and destinations declared at navigation links, with clear navigation titles naming each location. 4. Persist structured data in SwiftData @Model classes with @Query sorting/predicates (keep UserDefaults for simple lone preferences) and verify list performance with Instruments Time Profiler before optimizing, supporting Dynamic Type across all accessibility text sizes."
 primary_medium: MEDIUM_MIXED
+schema_version: "6"
+triggers: "SwiftUI @State Observable model"
+triggers: "NavigationStack navigationDestination"
+triggers: "SwiftData @Model @Query"
+triggers: "Swift API design guidelines clarity call site"
+triggers: "iOS list performance Time Profiler"
+triggers: "Dynamic Type accessibility text scaling"
+triggers: "Swift let vs var value semantics"
+triggers: "Swift concurrency actor MainActor"
+triggers: "Swift vs SwiftUI language toolkit"
 triggers: "iOS"
 triggers: "Swift"
 triggers: "SwiftUI"
@@ -13,26 +23,27 @@ triggers: "@State"
 triggers: "@Observable"
 triggers: "NavigationStack"
 triggers: "NavigationLink"
-triggers: "SwiftData"
-triggers: "@Model"
-triggers: "ModelContainer"
-triggers: "List performance"
-triggers: "Dynamic Type"
-triggers: "Instruments"
-triggers: "Time Profiler"
-triggers: "API naming"
 exclusions {
-  topic: "Android"
-  redirect_domain: "android"
+    topic: "Android Jetpack Compose Kotlin ViewModel state"
+    redirect_domain: "android"
 }
 exclusions {
-  topic: "cross-platform frameworks"
+    topic: "macOS AppKit desktop menu bar application specifics"
+    redirect_domain: "backend"
 }
 exclusions {
-  topic: "or visual design choices (ui"
+    topic: "server-side Vapor/PostgreSQL database query tuning"
+    redirect_domain: "backend"
 }
 exclusions {
-  topic: "ux)"
+    topic: "C++ core game engine rendering loop"
+    redirect_domain: "graphics"
+}
+exclusions {
+    topic: "App Store marketing screenshots localization paid ads"
+    redirect_domain: "paid-ads"
 }
 related_domains: "android"
-schema_version: "6"
+related_domains: "backend"
+related_domains: "graphics"
+related_domains: "paid-ads"

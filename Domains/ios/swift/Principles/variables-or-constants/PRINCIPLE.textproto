@@ -3,20 +3,20 @@ name: "Variables or Constants"
 law: "Every program stores data as variables or as constants, chosen per value."
 why: "A value that never changes declared mutable invites writes the design never intended. A constant that must change invites workarounds around the declaration."
 how: "Default to let constants. Switch to var only where the value truly changes."
-scope: "Situations in Swift that involve variables or constants."
+scope: "Applies to swift work in Ios when junior developer declares every variable with `var` by default — loop index `var i`, never-mutated url strings `var baseurl`,. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A value reassigned during init or iteration is var deliberately. Declaring everything var by default is the defect."
-  justification: "In the stated situation the trade-off for 'Variables or Constants' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A value reassigned during init or iteration is var deliberately. Declaring everything var by default is the defect."
+    justification: "This exception is permitted only for the stated swift situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A value that never changes declared mutable invites writes the design never intended. A constant that must change. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "hws-swift-overview"
-  relevance: "Source supports principle 'Variables or Constants' (variables-or-constants) of Swift: Every program stores data as variables or as constants, chosen per value."
+    source_id: "ref-variables-and-constants-a-free-hacking"
+    relevance: "Reference 'Variables and constants - a free Hacking with Swift tutorial' (passage on value) informs 'Variables or Constants' in swift by supplying the underlying principle for this procedure: Default to let constants. Switch to var only where the value truly changes."
 }
 evidence {
-  source_id: "hws-variables-constants"
-  relevance: "Source supports principle 'Variables or Constants' (variables-or-constants) of Swift: Every program stores data as variables or as constants, chosen per value."
+    source_id: "ref-variables-and-constants-a-free-hacking-2"
+    relevance: "Reference 'Variables and constants - a free Hacking with Swift tutorial' (passage on constants, variables) informs 'Variables or Constants' in swift by supplying the underlying principle for this procedure: Default to let constants. Switch to var only where the value truly changes."
 }
 related_guides: "api-design-clarity-at-use"
 related_guides: "api-design-declared-once"

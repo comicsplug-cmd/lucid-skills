@@ -1,44 +1,51 @@
 id: "navigation-container-owns-the-stack"
 principle_id: "container-owns-the-stack"
-title: "Let the container manage the stack."
-when: "When working on navigation and the rule 'Container Owns the Stack' applies. The navigation container owns the stack. Links push and the back path returns."
-when_not: "The scope of 'Container Owns the Stack' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Let the container manage the stack"
+when: "Trying to navigate by manually hiding/showing ZStack child views in parent and keeping custom `showDetail: Bool` plus `showSettings: Bool` booleans synced by hand — back button pops wrong screen, deep links cannot restore 3-level navigation stack."
+when_not: "When the bounded break condition holds: A deep link may drive the container's programmatic path. Keeping a separate hand-built stack beside it is the defect."
+prerequisites: "Current navigation artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ios"
 steps {
-  instruction: "Let the container manage the stack."
-  condition: "always"
-  expected: "Observable result after completing 'Let the container manage the stack'"
+    instruction: "Use NavigationStack (or NavigationSplitView on iPad/macOS for multi-column hierarchy) as owner of navigation path — container manages push/pop transitions, back gesture, and navigation bar stack automatically"
+    condition: "During application of this principle"
+    expected: "Root view wraps hierarchy in NavigationStack (one stack owner at root, NOT nested NavigationStacks per row which break navigation bar coordination)"
 }
 steps {
-  instruction: "Add destinations."
-  condition: "always"
-  expected: "Observable result after completing 'Add destinations'"
+    instruction: "Drive stack with bound path (`@State private var path = NavigationPath()` or typed `[Route]` array with `Codable` routes for deep links/state restoration) — appends route to `path` push forward and sets `path = []` or `path.removeLast()` pops back instead of manually toggling destination view visibility booleans"
+    condition: "During application of this principle"
+    expected: "Stack state represented as one path value bound to NavigationStack"
 }
 steps {
-  instruction: "Do not rebuild the path."
-  condition: "always"
-  expected: "Observable result after completing 'Do not rebuild the path'"
+    instruction: "Let back navigation return through container (system back button, swipe-back gesture, and programmatic pop `path.removeLast()` all mutate the same path array — never override back action to build manual custom pop animation detaching container state)"
+    condition: "During application of this principle"
+    expected: "Back button and swipe gesture both work out of the box"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a deep link may drive the container's programmatic path."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a deep link may drive the container's programmatic path'"
+    instruction: "Present modally (sheet/fullScreenCover) for self-contained modal workflows only (settings form with explicit Done button) rather than pushing modal forms onto navigation stack when they are not part of hierarchical drill-down"
+    condition: "During application of this principle"
+    expected: "Hierarchical drill-downs pushed on stack; modal tasks presented via sheet"
 }
-steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Programmatic NavigationStack path ownership (Swift)"
+    language: "swift"
+    body: "import SwiftUI\n\nenum Route: Hashable {\n    case category(String)\n    case item(id: Int)\n}\n\nstruct CatalogRootView: View {\n    @State private var path = NavigationPath()\n\n    var body: some View {\n        NavigationStack(path: $path) {\n            List {\n                Button(\"Electronics\") { path.append(Route.category(\"Electronics\")) }\n                Button(\"Deep link straight to item 42\") {\n                    // Push 2 levels programmatically via path array owned by container\n                    path = NavigationPath([Route.category(\"Books\"), Route.item(id: 42)] as [any Hashable])\n                }\n            }\n            .navigationTitle(\"Catalog\")\n            .navigationDestination(for: Route.self) { route in\n                switch route {\n                case .category(let name):\n                    CategoryView(name: name, onOpenItem: { id in path.append(Route.item(id: id)) })\n                case .item(let id):\n                    ItemDetailView(itemID: id)\n                }\n            }\n        }\n    }\n}\n\nstruct CategoryView: View {\n    let name: String\n    let onOpenItem: (Int) -> Void\n    var body: some View {\n        Button(\"Open item 7\") { onOpenItem(7) }\n            .navigationTitle(name)\n    }\n}\n\nstruct ItemDetailView: View {\n    let itemID: Int\n    var body: some View {\n        Text(\"Item \\(itemID)\").navigationTitle(\"Item \\(itemID)\")\n    }\n}"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A deep link may drive the container's programmatic path. Keeping a separate"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to navigation rules before proceeding."
 }
 pitfalls: "Hand-managed stacks duplicate the container's job and lose its back behaviour, animations and state restoration."
-pitfalls: "Keeping a separate hand-built stack beside it is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A deep link may drive the container's programmatic...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that the navigation container owns the stack. Links push and the back path returns."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Programmatic NavigationStack path ownership (Swift))"
+    pass_condition: "Produced output satisfies the rule: The navigation container owns the stack. Links push and the back path returns"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: keeping a separate hand-built stack beside it does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Root view wraps hierarchy in NavigationStack (one stack owner at root, NOT nested NavigationStacks per row which break navigation bar coordination) (and subsequent step outcome 'Stack state represented as one path value bound to NavigationStack') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "hws-navigationview"
-sources: "hws-state-observable"
+sources: "ref-adding-padding-to-a-stack-view"
+sources: "ref-adding-padding-to-a-stack-view-2"

@@ -1,40 +1,52 @@
 id: "swift-variables-or-constants"
 principle_id: "variables-or-constants"
-title: "Default to let constants."
-when: "When working on swift and the rule 'Variables or Constants' applies. Every program stores data as variables or as constants, chosen per value."
-when_not: "The scope of 'Variables or Constants' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Default to let constants"
+when: "Junior developer declares every variable with `var` by default — loop index `var i`, never-mutated URL strings `var baseURL`, function parameters shadowed `var result` — reviewers cannot tell which variables actually mutate and compiler warns 'variable was never mutated, consider changing to let'."
+when_not: "When the bounded break condition holds: A value reassigned during init or iteration is var deliberately. Declaring everything var by default is the defect."
+prerequisites: "Current swift artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ios"
 steps {
-  instruction: "Default to let constants."
-  condition: "always"
-  expected: "Observable result after completing 'Default to let constants'"
+    instruction: "Default EVERY binding declaration to `let` (immutable constant once assigned — `let baseURL`, `let userID`, `let maxRetries = 3`) and change to `var` ONLY when value genuinely must be reassigned later in its lifetime"
+    condition: "During application of this principle"
+    expected: "Compiler warning 'never mutated' count driven to zero by switching to `let`"
 }
 steps {
-  instruction: "Switch to var only where the value truly changes."
-  condition: "always"
-  expected: "Observable result after completing 'Switch to var only where the value truly changes'"
+    instruction: "Understand Swift value-type `let` vs `var` difference on structs (`let arr = [1,2]` -> `arr.append(3)` compiler error; `let` struct instance is immutable value — its properties cannot be mutated either, whereas on class reference `let obj` reference cannot be reassigned to another instance but object's internal mutable `var` properties CAN still be mutated through reference — immutability of reference vs value matters!)"
+    condition: "During application of this principle"
+    expected: "Code respects value-type `let` immutability vs class reference semantics"
 }
 steps {
-  instruction: "If the deliberate break applies, record the reason: a value reassigned during init or iteration is var deliberately."
-  condition: "always"
-  expected: "Observable result after completing 'If the deliberate break applies, record the reason: a value reassigned during init or iteration is var deliberately'"
+    instruction: "Prefer immutable transformations on collections (`let doubled = numbers.map { $0 * 2 }`, `let filtered = users.filter { $0.isActive }`) over `var copy` mutated in loop when simple functional transform expresses intent clearly and prevents off-by-one append bugs"
+    condition: "During application of this principle"
+    expected: "Derived collections built via map/filter/reduce as `let`"
 }
 steps {
-  instruction: "Run the checks below on the result before you ship it."
-  condition: "always"
-  expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
+    instruction: "Apply `let` in patterns and switch cases (`if let user = currentUser`, `guard let token = token else { return }` — shadowing optional name with same-named `let` constant unwraps optional safely into immutable non-optional binding scoped cleanly)"
+    condition: "During application of this principle"
+    expected: "Optional bindings use `if let` / `guard let` immutable shadowing"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "let default with guard let and immutable transformations (Swift)"
+    language: "swift"
+    body: "struct User { let id: Int; var name: String; let isActive: Bool }\n\nfunc activeNames(from input: [User], prefix: String?) -> [String]? {\n    // guard let binds non-optional immutable `prefix` only in scope after guard\n    guard let prefix = prefix, !prefix.isEmpty else { return nil }\n    let active = input.filter { $0.isActive }         // let — new immutable array\n    let names = active.map { $0.name + \" (\" + prefix + \")\" }  // let — derived once\n    return names\n}\n\n// Class reference with let reference vs mutable var fields:\nfinal class CounterBox { var value = 0 }\nlet box = CounterBox()      // reference binding cannot be reassigned to another box\nbox.value = 10              // allowed: internal var mutated, box still points to same instance\n// box = CounterBox()       // would be compile error: box is let constant\nprint(box.value)"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: A value reassigned during init or iteration is var deliberately. Declaring"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to swift rules before proceeding."
 }
 pitfalls: "A value that never changes declared mutable invites writes the design never intended."
 pitfalls: "A constant that must change invites workarounds around the declaration."
-pitfalls: "Declaring everything var by default is the defect."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A value reassigned during init or iteration is var...)."
 verify {
-  method: "observation"
-  pass_condition: "Confirm that every program stores data as variables or as constants, chosen per value."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (let default with guard let and immutable transformations (Sw)"
+    pass_condition: "Produced output satisfies the rule: Every program stores data as variables or as constants, chosen per value"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The defect is absent: declaring everything var by default does not occur."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Compiler warning 'never mutated' count driven to zero by switching to `let` (and subsequent step outcome 'Code respects value-type `let` immutability vs class reference semanti') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "hws-swift-overview"
-sources: "hws-variables-constants"
+sources: "ref-variables-and-constants-a-free-hacking"
+sources: "ref-variables-and-constants-a-free-hacking-2"

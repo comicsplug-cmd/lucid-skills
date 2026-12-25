@@ -3,16 +3,20 @@ name: "Immutable State"
 law: "Make each state object immutable."
 why: "A mutable state object changes without a signal to the UI."
 how: "Return a new state object for each change. Compare the old and the new object."
-scope: "Situations in State that involve immutable state."
+scope: "Applies to state work in Android when viewmodel holds `var uistate: mutablestateflow<uistate>` and updates screen by mutating nested list `state.items.add(item)` or. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Mutate only a local buffer before it becomes state. Do not share the buffer."
-  justification: "In the stated situation the trade-off for 'Immutable State' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Mutate only a local buffer before it becomes state. Do not share the buffer."
+    justification: "This exception is permitted only for the stated state situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A mutable state object changes without a signal to the UI. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "android-activity"
-  relevance: "Source supports principle 'Immutable State' (immutable-state) of State: Make each state object immutable."
+    source_id: "ref-android-developers-ui-compose-state-3"
+    relevance: "Reference 'Android Developers: ui compose state' (passage on state) informs 'Immutable State' in state by supplying the underlying principle for this procedure: Return a new state object for each change. Compare the old and the new object."
+}
+evidence {
+    source_id: "ref-android-developers-ui-compose-state-4"
+    relevance: "Reference 'Android Developers: ui compose state' (passage on state) informs 'Immutable State' in state by supplying the underlying principle for this procedure: Return a new state object for each change. Compare the old and the new object."
 }
 related_guides: "activity-own-the-window"
 related_guides: "background-show-progress"

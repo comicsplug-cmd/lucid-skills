@@ -3,20 +3,20 @@ name: "Destination at the Link"
 law: "A navigation link declares its destination view where it is tapped."
 why: "Destinations declared at the tap point make the navigation graph readable in one pass. Destinations wired elsewhere hide it."
 how: "Put the destination view inside the navigation link that pushes it."
-scope: "Situations in Navigation that involve destination at the link."
+scope: "Applies to navigation work in Ios when putting `navigationdestination` modifier on every row inside list with 500 rows (modifier registered 500 times on stack,. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A deep link or state-restoration destination is declared on the programmatic path beside links. Hiding destinations in callbacks is the defect."
-  justification: "In the stated situation the trade-off for 'Destination at the Link' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A deep link or state-restoration destination is declared on the programmatic path beside links. Hiding destinations in callbacks is the defect."
+    justification: "This exception is permitted only for the stated navigation situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Destinations declared at the tap point make the navigation graph readable in one pass. Destinations wired. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "hws-navigationview"
-  relevance: "Source supports principle 'Destination at the Link' (destination-at-the-link) of Navigation: A navigation link declares its destination view where it is tapped."
+    source_id: "ref-uikit-view-lifecycle-viewisappearing"
+    relevance: "Reference 'UIKit View Lifecycle - viewIsAppearing' (passage on view) informs 'Destination at the Link' in navigation by supplying the underlying principle for this procedure: Put the destination view inside the navigation link that pushes it."
 }
 evidence {
-  source_id: "hws-state-observable"
-  relevance: "Source supports principle 'Destination at the Link' (destination-at-the-link) of Navigation: A navigation link declares its destination view where it is tapped."
+    source_id: "ref-wikipedia-model-view-controller"
+    relevance: "Reference 'Model–view–controller' (passage on navigation) informs 'Destination at the Link' in navigation by supplying the underlying principle for this procedure: Put the destination view inside the navigation link that pushes it."
 }
 related_guides: "navigation-container-owns-the-stack"
 related_guides: "navigation-title-states-place"

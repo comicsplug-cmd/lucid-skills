@@ -3,16 +3,20 @@ name: "Process Death"
 law: "Save the state that must survive process death."
 why: "Android can stop the process and restart the activity later."
 how: "Save the small state that the user needs on return. Restore it on create."
-scope: "Situations in Background that involve process death."
+scope: "Applies to background work in Android when user fills out 20-field insurance claim form, switches to camera app to photograph receipt (android reclaims app process under. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Save only the state that the user needs. Reload the rest from the source."
-  justification: "In the stated situation the trade-off for 'Process Death' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Save only the state that the user needs. Reload the rest from the source."
+    justification: "This exception is permitted only for the stated background situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Android can stop the process and restart the activity later. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "android-lifecycle"
-  relevance: "Source supports principle 'Process Death' (process-death) of Background: Save the state that must survive process death."
+    source_id: "ref-android-developers-ui-compose-state"
+    relevance: "Reference 'Android Developers: ui compose state' (passage on death, process) informs 'Process Death' in background by supplying the underlying principle for this procedure: Save the small state that the user needs on return. Restore it on create."
+}
+evidence {
+    source_id: "ref-android-developers-ui-compose-state-2"
+    relevance: "Reference 'Android Developers: ui compose state' (passage on state) informs 'Process Death' in background by supplying the underlying principle for this procedure: Save the small state that the user needs on return. Restore it on create."
 }
 related_guides: "activity-release-on-destroy"
 related_guides: "state-hoist-to-common-owner"

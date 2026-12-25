@@ -1,62 +1,52 @@
 id: "api-design-name-for-the-call-site"
 principle_id: "fluent-calls"
-title: "Design Swift APIs by reading their call sites."
-when: "Designing or reviewing a public Swift API. A method or property name reads clearly at declaration but awkwardly at use. Choosing defaults or argument labels for a Swift type."
-when_not: "The scope of 'Fluent Calls' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Design Swift APIs by reading their call sites"
+when: "Library exposes methods named after internal database or backend implementation (`dbManager.fetchRecordEntityByUUIDFromCoreDataTable`) rather than caller's domain vocabulary (`recipe(withID:)`), forcing callers to think in ORM plumbing."
+when_not: "When the bounded break condition holds: A low-level C or Metal wrapper may keep the imported vocabulary. Leaking foreign terms through a Swift-native API is the defect."
+prerequisites: "Current api design artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for ios"
 steps {
-  instruction: "Write two or three realistic call sites before fixing the declaration."
-  condition: "always"
-  expected: "Observable result after completing 'Write two or three realistic call sites before fixing the declaration'"
+    instruction: "Identify the CALLER and the domain concept they are thinking about at moment of call (user tapping 'Save recipe', caller asking 'get recipes tagged vegan under 20 minutes' — caller's vocabulary is domain terms, not storage engine class names)"
+    condition: "During application of this principle"
+    expected: "Domain terminology glossary listed from caller code"
 }
 steps {
-  instruction: "Name API elements in the caller's vocabulary so the use reads as a sentence."
-  condition: "always"
-  expected: "Observable result after completing 'Name API elements in the caller's vocabulary so the use reads as a sentence'"
+    instruction: "Name methods using caller's nouns and verbs (omit redundant type suffixes like `...String`, `...Object`, `...FromDB` — `recipes(matching: filter)` instead of `getFilteredRecipesUsingPredicateFromStoreArray`)"
+    condition: "During application of this principle"
+    expected: "Method names use domain nouns/verbs without plumbing suffixes"
 }
 steps {
-  instruction: "Keep each declaration once, and shape names and defaults around repeated uses."
-  condition: "always"
-  expected: "Observable result after completing 'Keep each declaration once, and shape names and defaults around repeated uses'"
+    instruction: "Name getters as nouns/noun phrases (`user.profile`, `cart.totalPrice`) and actions as imperative verbs (`recipe.save()`, `cart.checkout()`) — avoid `get` prefix on Swift properties/methods (`getProfile()` -> `profile`, `getAllItems()` -> `items` property returning array; Swift Style Guide explicitly discourages Objective-C style `get` prefix on simple fetch/getters!)"
+    condition: "During application of this principle"
+    expected: "No Java-style `get`/`set` prefixes on Swift properties"
 }
 steps {
-  instruction: "Read the call sites aloud and rename anything that needs translation."
-  condition: "always"
-  expected: "Observable result after completing 'Read the call sites aloud and rename anything that needs translation'"
-}
-steps {
-  instruction: "Spend naming polish on the public surface. Keep private helpers brief."
-  condition: "always"
-  expected: "Observable result after completing 'Spend naming polish on the public surface. Keep private helpers brief'"
+    instruction: "Test fluency on 10 real caller lines without IDE autocomplete hints — check if non-author teammate can predict correct method name from autocomplete prompt and understand line on first read"
+    condition: "During application of this principle"
+    expected: "Teammate predicts method name and reads lines fluently"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Fluent Calls code artifact 1"
-  language: "swift"
-  body: "// Read the call site first: the declaration serves these sentences.\nstruct User {\n    var name: String\n}\n\nextension User {\n    // Fluent at use: user.renamed(to: \"Ada\")\n    func renamed(to newName: String) -> User {\n        var copy = self\n        copy.name = newName\n        return copy\n    }\n}\n\nlet user = User(name: \"Grace\")\nlet updated = user.renamed(to: \"Ada\")\nprint(updated.name)  // Ada"
+    kind: ARTIFACT_KIND_CODE
+    label: "Plumbing-named API vs fluent domain API (Swift)"
+    language: "swift"
+    body: "struct Recipe { let id: UUID; var title: String; let minutes: Int; let tags: [String] }\n\nstruct RecipeBook {\n    private var stored: [Recipe] = []\n    var count: Int { stored.count }\n\n    // Before: getRecipesFromStorageByTagArrayAndMaxMinutes(tag, 20)\n    // After: caller's vocabulary — recipes(tagged: \"vegan\", withinMinutes: 20)\n    func recipes(tagged tag: String? = nil, withinMinutes maxMinutes: Int? = nil) -> [Recipe] {\n        stored.filter { r in\n            let tagOK = tag.map { r.tags.contains($0) } ?? true\n            let timeOK = maxMinutes.map { r.minutes <= $0 } ?? true\n            return tagOK && timeOK\n        }\n    }\n\n    mutating func save(_ recipe: Recipe) {\n        if let idx = stored.firstIndex(where: { $0.id == recipe.id }) {\n            stored[idx] = recipe\n        } else {\n            stored.append(recipe)\n        }\n    }\n}\nvar book = RecipeBook()\nbook.save(Recipe(id: UUID(), title: \"Lentil soup\", minutes: 18, tags: [\"vegan\"]))\nprint(book.recipes(tagged: \"vegan\", withinMinutes: 20).count)"
 }
-pitfalls: "Naming from the implementation's vocabulary → every caller translates."
-pitfalls: "Choosing argument labels before writing call sites → awkward uses go unnoticed."
-pitfalls: "Abbreviating public names to save typing → repeated uses pay the riddle each time."
-pitfalls: "Restating parameter types in names → noise that goes stale when the type changes."
-verify {
-  method: "observation"
-  pass_condition: "At least two realistic call sites were written and read before finalising the name."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+fallbacks {
+    condition: "When the bounded break condition holds: A low-level C or Metal wrapper may keep the imported vocabulary. Leaking"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to api-design rules before proceeding."
 }
+pitfalls: "Code that feels part of the larger Swift ecosystem reads without translation."
+pitfalls: "Foreign idioms force a mental conversion per use."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: A low-level C or Metal wrapper may keep the import...)."
 verify {
-  method: "observation"
-  pass_condition: "Each call site reads fluently in the caller's vocabulary."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Plumbing-named API vs fluent domain API (Swift))"
+    pass_condition: "Produced output satisfies the rule: An API's uses read fluently at the call site, in the caller's vocabulary"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Public names are clear at the point of use. Private helpers stay brief."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Domain terminology glossary listed from caller code (and subsequent step outcome 'Method names use domain nouns/verbs without plumbing suffixes') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-verify {
-  method: "observation"
-  pass_condition: "No name repeats a type already stated by its declaration."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "hws-swift-overview"
-sources: "swift-api-guidelines"
+sources: "ref-swiftui-adaptive-stack-views"
+sources: "ref-dismissing-swiftui-views-2"

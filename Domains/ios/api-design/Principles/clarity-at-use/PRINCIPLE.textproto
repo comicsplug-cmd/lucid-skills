@@ -3,20 +3,20 @@ name: "Clarity at Use"
 law: "Clarity at the point of use is the most important API design goal."
 why: "Declarations are read once and used repeatedly. A design clear in declaration and cryptic in use taxes every call site forever."
 how: "Evaluate every API by reading its uses, not only its declaration."
-scope: "Situations in API Design that involve clarity at use."
+scope: "Applies to api design work in Ios when designing swift api method with cryptic abbreviated parameter labels (`func calctotforcst(id: int, p: double, f: bool)`) so call. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A private helper read only by its author may take a shorter name. The clarity budget belongs to the public surface."
-  justification: "In the stated situation the trade-off for 'Clarity at Use' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A private helper read only by its author may take a shorter name. The clarity budget belongs to the public surface."
+    justification: "This exception is permitted only for the stated api-design situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Declarations are read once and used repeatedly. A design clear in declaration and cryptic in use taxes every call. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "hws-swift-overview"
-  relevance: "Source supports principle 'Clarity at Use' (clarity-at-use) of API Design: Clarity at the point of use is the most important API design goal."
+    source_id: "ref-api-design-guidelines-swift-org"
+    relevance: "Reference 'API Design Guidelines | Swift.org' (passage on api design) informs 'Clarity at Use' in api design by supplying the underlying principle for this procedure: Evaluate every API by reading its uses, not only its declaration."
 }
 evidence {
-  source_id: "swift-api-guidelines"
-  relevance: "Source supports principle 'Clarity at Use' (clarity-at-use) of API Design: Clarity at the point of use is the most important API design goal."
+    source_id: "ref-api-design-guidelines-swift-org-2"
+    relevance: "Reference 'API Design Guidelines | Swift.org' (passage on clarity) informs 'Clarity at Use' in api design by supplying the underlying principle for this procedure: Evaluate every API by reading its uses, not only its declaration."
 }
 related_guides: "api-design-declared-once"
 related_guides: "api-design-name-for-the-call-site"

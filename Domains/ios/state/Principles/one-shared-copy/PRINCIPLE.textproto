@@ -3,20 +3,20 @@ name: "One Shared Copy"
 law: "Shared state lives in one @Observable model, not in synced @State copies per view."
 why: "Copies of shared state diverge at the first missed sync. One observable model is the single fact every view reads."
 how: "Share through one observable model. Views read it, none of them own a copy."
-scope: "Situations in State that involve one shared copy."
+scope: "Applies to state work in Ios when profile user name edited on settings screen and displayed on home screen: settings owns `@state var name` and home separately. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "A preview may own a throwaway local model. Views of the live feature holding synced copies of shared state are the defect."
-  justification: "In the stated situation the trade-off for 'One Shared Copy' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "A preview may own a throwaway local model. Views of the live feature holding synced copies of shared state are the defect."
+    justification: "This exception is permitted only for the stated state situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: Copies of shared state diverge at the first missed sync. One observable model is the single fact every view reads. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "apple-swiftui-state"
-  relevance: "Source supports principle 'One Shared Copy' (one-shared-copy) of State: Shared state lives in one @Observable model, not in synced @State copies per view."
+    source_id: "ref-sharing-swiftui-state-with-observable"
+    relevance: "Reference 'Sharing SwiftUI state with @Observable - a free Hacking with iOS: SwiftUI Edition tutorial' (passage on observable) informs 'One Shared Copy' in state by supplying the underlying principle for this procedure: Share through one observable model. Views read it, none of them own a copy."
 }
 evidence {
-  source_id: "hws-state-observable"
-  relevance: "Source supports principle 'One Shared Copy' (one-shared-copy) of State: Shared state lives in one @Observable model, not in synced @State copies per view."
+    source_id: "ref-sharing-swiftui-state-with-observable-3"
+    relevance: "Reference 'Sharing SwiftUI state with @Observable - a free Hacking with iOS: SwiftUI Edition tutorial' (passage on observable) informs 'One Shared Copy' in state by supplying the underlying principle for this procedure: Share through one observable model. Views read it, none of them own a copy."
 }
 related_guides: "navigation-container-owns-the-stack"
 related_guides: "navigation-declare-destinations-at-the-link"

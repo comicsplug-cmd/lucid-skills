@@ -1,33 +1,51 @@
 id: "state-keep-one-owner"
 principle_id: "single-source-state"
-title: "Keep one owner for each state value."
-when: "A value lives in the view and in the view model."
-when_not: "The scope of 'Single Source State' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+title: "Keep one owner for each state value"
+when: "Screen shows cart item count: one counter in Activity field, second counter in Fragment, third counter in Product composable remembered locally — user adds item to cart and header badge says 3 while cart screen says 2."
+when_not: "When the bounded break condition holds: Keep a second copy only as a derived value. Recompute it from the owner."
+prerequisites: "Current state artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for android"
 steps {
-  instruction: "Name the owner."
-  condition: "always"
-  expected: "Observable result after completing 'Name the owner'"
+    instruction: "Name one authoritative owner for each piece of state (CartRepository for cart items, SearchViewModel for query) and make all consumers read from that owner"
+    condition: "During application of this principle"
+    expected: "Ownership mapping documented per state field"
 }
 steps {
-  instruction: "Read the value from the owner."
-  condition: "always"
-  expected: "Observable result after completing 'Read the value from the owner'"
+    instruction: "Eliminate parallel mutable copies synced by manual callbacks (store items once and compute cart count as derived Flow from items rather than storing separate counter Int)"
+    condition: "During application of this principle"
+    expected: "No parallel mutable counters exist"
 }
 steps {
-  instruction: "Derive the copy from the owner."
-  condition: "always"
-  expected: "Observable result after completing 'Derive the copy from the owner'"
+    instruction: "Scope shared cross-screen state to shared ViewModel (by activityViewModels() or shared Hilt scope) or local Room SSOT database observed via Flow"
+    condition: "During application of this principle"
+    expected: "Every screen reads identical StateFlow/Room Flow instance"
 }
-pitfalls: "The view and the model hold two values."
-pitfalls: "The screen shows an old value."
+steps {
+    instruction: "Verify consistency by triggering rapid concurrent updates and rotating device while asserting all screens show identical derived totals"
+    condition: "During application of this principle"
+    expected: "UI counters never disagree across rapid updates or rotation"
+}
+artifacts {
+    kind: ARTIFACT_KIND_CODE
+    label: "Derived count from single source of truth (Kotlin)"
+    language: "kotlin"
+    body: "import kotlinx.coroutines.flow.Flow\nimport kotlinx.coroutines.flow.MutableStateFlow\nimport kotlinx.coroutines.flow.map\n\nclass CartRepository {\n    // ONE single source of truth for cart items in the whole app\n    private val _items = MutableStateFlow<List<Pair<String, Int>>>(emptyList())\n    val items: Flow<List<Pair<String, Int>>> = _items\n\n    // Derived value — computed from items, never stored separately\n    val totalItemCount: Flow<Int> = _items.map { list ->\n        list.sumOf { (_, qty) -> qty }\n    }\n\n    fun add(productId: String, quantity: Int) {\n        if (quantity <= 0) return\n        val current = _items.value\n        val existing = current.find { it.first == productId }\n        _items.value = if (existing != null) {\n            current.map { if (it.first == productId) it.copy(second = it.second + quantity) else it }\n        } else {\n            current + Pair(productId, quantity)\n        }\n    }\n}"
+}
+fallbacks {
+    condition: "When the bounded break condition holds: Keep a second copy only as a derived value. Recompute it from the owner."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to state rules before proceeding."
+}
+pitfalls: "Two copies of one state show two different values after a change."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Keep a second copy only as a derived value. Recomp...)."
 verify {
-  method: "observation"
-  pass_condition: "Each state value has one owner."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Derived count from single source of truth (Kotlin))"
+    pass_condition: "Produced output satisfies the rule: Keep one source of truth for each piece of state"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "No copy disagrees with the owner."
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Ownership mapping documented per state field (and subsequent step outcome 'No parallel mutable counters exist') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "android-lifecycle"
+sources: "ref-android-developers-ui-compose-state-3"
+sources: "ref-android-developers-ui-compose-state-5"
