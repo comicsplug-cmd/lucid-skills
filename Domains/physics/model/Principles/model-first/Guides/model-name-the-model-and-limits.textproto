@@ -1,39 +1,44 @@
 id: "model-name-the-model-and-limits"
 principle_id: "model-first"
 title: "Name the model and its limits before calculation"
-when: "A formula is used outside the range where it holds."
-when_not: "The scope of 'Model First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Solving a mechanics or thermodynamics problem by plugging numbers into formulas without naming which idealized model is assumed and where it breaks."
+when_not: "When the bounded break condition holds: Use a rough model only for an estimate. State that the answer is an estimate."
+prerequisites: "Current model artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for physics"
 steps {
-  instruction: "Name the system"
-  condition: "always"
-  expected: "Observable result after completing 'Name the system'"
+    instruction: "Draw or describe physical system boundary and list external interactions crossing boundary"
+    condition: "During application of this principle"
+    expected: "System diagram identifies included masses, charges, and environment"
 }
 steps {
-  instruction: "Name the model"
-  condition: "always"
-  expected: "Observable result after completing 'Name the model'"
+    instruction: "Name idealization model explicitly (point mass on frictionless incline, ideal gas at low pressure, rigid rod, lumped RC circuit) and list 3 assumptions"
+    condition: "During application of this principle"
+    expected: "Assumptions written with order-of-magnitude validity bounds"
 }
 steps {
-  instruction: "Name the limit"
-  condition: "always"
-  expected: "Observable result after completing 'Name the limit'"
+    instruction: "Choose governing equation valid within those assumptions and compute result with significant figures matching input precision"
+    condition: "During application of this principle"
+    expected: "Calculated value carries model-condition note"
+}
+steps {
+    instruction: "State one concrete condition under which model fails and how result shifts outside it"
+    condition: "During application of this principle"
+    expected: "Boundary failure mode named before reporting numerical answer"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Model First code artifact 1"
-  language: "rust"
-  body: "pub fn in_range(value: f32, low: f32, high: f32) -> bool { value >= low && value <= high }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Model-first calculation statement: projectile motion with model limits"
+    body: "Before:\nA ball is thrown at 20 m/s at 45 degrees; range = v^2 sin(2 theta) / g = 400 / 9.81 = 40.77 m. (Formula stated with zero model context.)\n\nAfter (model-first solution):\nSystem & model: projectile treated as point particle in uniform gravitational field g = 9.81 m/s^2 near Earth's surface, flat horizontal ground, air resistance neglected.\nModel limits: neglects drag (for a small dense ball at 20 m/s drag reduces range by roughly 5-15%, for a light table-tennis ball drag dominates and invalidates model); neglects wind and non-flat landing height.\nCalculation under stated model:\n  Time of flight T = 2 v0 sin(theta) / g = 2 * 20 * sin(45 deg) / 9.81 = 2.884 s.\n  Horizontal range R = v0 cos(theta) * T = 14.142 m/s * 2.884 s = 40.77 m (report to 2 significant figures matching 20 m/s -> 41 m).\nStated precision and caveat: ideal model predicts 41 m in vacuum; include quadratic drag simulation before quoting real-world range to within 5%.\nnote: A formula gives an exact number only inside its exact model assumptions."
 }
-pitfalls: "The answer ignores friction"
-pitfalls: "The model breaks at high speed"
+fallbacks {
+    condition: "When the bounded break condition holds: Use a rough model only for an estimate. State that the answer is an estimate."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to model rules before proceeding."
+}
+pitfalls: "A number with no model hides the assumption behind it."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a rough model only for an estimate. State that...)."
 verify {
-  method: "observation"
-  pass_condition: "The model and its limits are stated"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Solution states model name, at least 3 explicit assumptions, and 1 regime where assumptions fail"
+    limit: "Listing assumptions shows awareness of model bounds but does not prove neglected effects are small — estimate neglected term size"
 }
-verify {
-  method: "observation"
-  pass_condition: "The result stays in range"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "example-physics"
+sources: "ref-wikipedia-mathematical-model"

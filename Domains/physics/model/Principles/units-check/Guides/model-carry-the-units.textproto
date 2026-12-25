@@ -1,39 +1,45 @@
 id: "model-carry-the-units"
 principle_id: "units-check"
 title: "Carry the units through each step"
-when: "A speed is given in metres instead of metres per second."
-when_not: "The scope of 'Units Check' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Carrying mixed units (km/h with seconds, grams with meters, calories with joules) into a physics formula and getting answers off by factors of 60, 1000, or 4.184."
+when_not: "When the bounded break condition holds: Drop the units only in a pure ratio. State that the result is dimensionless."
+prerequisites: "Current model artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for physics"
 steps {
-  instruction: "Write the unit beside each value"
-  condition: "always"
-  expected: "Observable result after completing 'Write the unit beside each value'"
+    instruction: "Convert every input quantity into coherent SI base units (m, kg, s, A, K, mol, cd) before substitution"
+    condition: "During application of this principle"
+    expected: "Input table lists converted value and SI unit for each variable"
 }
 steps {
-  instruction: "Cancel the units"
-  condition: "always"
-  expected: "Observable result after completing 'Cancel the units'"
+    instruction: "Write physical equation algebraically and carry units through cancellation step by step"
+    condition: "During application of this principle"
+    expected: "Unwanted units cancel explicitly leaving target unit on right-hand side"
 }
 steps {
-  instruction: "Check the result unit"
-  condition: "always"
-  expected: "Observable result after completing 'Check the result unit'"
+    instruction: "Check final result unit matches dimensional target (energy in kg m^2 s^-2 = J, not kg m/s)"
+    condition: "During application of this principle"
+    expected: "Dimensional analysis verifies final unit exact match"
+}
+steps {
+    instruction: "Convert final result to requested reporting unit only after dimensional check passes"
+    condition: "During application of this principle"
+    expected: "Conversion factor ratio equals 1 dimensionally"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Units Check code artifact 1"
-  language: "rust"
-  body: "pub fn speed(m: f32, s: f32) -> f32 { m / s }"
+    kind: ARTIFACT_KIND_CODE
+    label: "Dimensional unit tracker class checking cancellation in Python"
+    language: "python"
+    body: "class Qty:\n    def __init__(self, val, dims):\n        self.val = float(val)\n        self.dims = dict(dims)\n\n    def __mul__(self, other):\n        dims = dict(self.dims)\n        for k, p in other.dims.items():\n            dims[k] = dims.get(k, 0) + p\n            if dims[k] == 0:\n                del dims[k]\n        return Qty(self.val * other.val, dims)\n\n# Kinetic energy of 72 km/h (= 20 m/s) mass 1500 kg car\nmass = Qty(1500, {'kg': 1})\nspeed = Qty(72 * 1000 / 3600, {'m': 1, 's': -1})\nke = Qty(0.5, {}) * mass * speed * speed\nassert ke.dims == {'kg': 1, 'm': 2, 's': -2}  # joules!\nassert abs(ke.val - 300000.0) < 1e-6\nprint(f'{ke.val:.0f} J ({ke.val/1e6:.3f} MJ)')"
 }
-pitfalls: "The distance has the unit of time"
-pitfalls: "The answer is off by a factor of ten"
+fallbacks {
+    condition: "When the bounded break condition holds: Drop the units only in a pure ratio. State that the result is dimensionless."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to model rules before proceeding."
+}
+pitfalls: "A unit error gives a number that looks right and is wrong."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Drop the units only in a pure ratio. State that th...)."
 verify {
-  method: "observation"
-  pass_condition: "Each step keeps the units"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Dimensional dictionary exponent map of computed result equals exact target unit exponent map (e.g. J = kg^1 m^2 s^-2)"
+    limit: "Unit algebra catches unit mismatches but cannot catch a numerically wrong formula using consistent units"
 }
-verify {
-  method: "observation"
-  pass_condition: "The result unit matches the question"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "example-physics"
+sources: "syn-units-check"

@@ -1,39 +1,50 @@
 id: "energy-account-for-each-loss"
 principle_id: "energy-conserved"
 title: "Account for each input and loss of energy"
-when: "A motor outputs more work than the power it takes."
-when_not: "The scope of 'Energy Conserved' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Sizing a power supply, solar system, flywheel battery, or mechanical lift and finding where dissipated heat or friction energy must be accounted for."
+when_not: "When the bounded break condition holds: Ignore a loss only when the loss is below the stated tolerance. State the tolerance."
+prerequisites: "Current energy artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for physics"
 steps {
-  instruction: "List the inputs"
-  condition: "always"
-  expected: "Observable result after completing 'List the inputs'"
+    instruction: "Define the system boundary and state initial and final energy stores (kinetic 1/2 m v^2, gravitational m g h, elastic 1/2 k x^2, electrical, chemical) in joules"
+    condition: "During application of this principle"
+    expected: "Initial and final stored energy terms enumerated numerically in J"
 }
 steps {
-  instruction: "List outputs and losses"
-  condition: "always"
-  expected: "Observable result after completing 'List outputs and losses'"
+    instruction: "List every external work input and non-conservative loss (friction work W_f = F_f * d, resistive heating)"
+    condition: "During application of this principle"
+    expected: "Energy ledger shows W_in and E_loss as explicit separate terms"
 }
 steps {
-  instruction: "Balance the sum"
-  condition: "always"
-  expected: "Observable result after completing 'Balance the sum'"
+    instruction: "Apply E_initial + W_in = E_final + E_loss and solve for the unknown term checking sign convention"
+    condition: "During application of this principle"
+    expected: "Energy equation balances within 1% rounding error"
+}
+steps {
+    instruction: "Cross-check power version P_in * t = E_useful + E_heat over the operating time interval"
+    condition: "During application of this principle"
+    expected: "Input power exceeds useful output power by exact loss power"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Energy Conserved code artifact 1"
-  language: "rust"
-  body: "pub fn balance(input: f32, output: f32, loss: f32) -> bool { (input - output - loss).abs() < 0.05 * input }"
+    kind: ARTIFACT_KIND_FORMULA
+    label: "Work-energy balance ledger with friction and efficiency loss (worked lift example)"
+    body: "Energy balance over system boundary: E_initial + W_external_in = E_final + E_dissipated.\nWorked example — hoist lifting m = 500 kg crate vertically by h = 12 m over t = 20 s with motor efficiency eta = 0.80 and negligible kinetic change:\n  Useful gravitational work: W_useful = m * g * h = 500 * 9.81 * 12 = 58,860 J (58.86 kJ).\n  Electrical input energy required at efficiency eta: E_in = W_useful / eta = 58,860 / 0.80 = 73,575 J (73.58 kJ).\n  Dissipated loss energy (motor coil heat + bearing friction): E_loss = E_in - W_useful = 14,715 J (14.72 kJ heat).\n  Useful mechanical power delivered: P_out = 58,860 J / 20 s = 2,943 W (~2.94 kW).\n  Required electrical input power: P_in = P_out / eta = 2,943 / 0.80 = 3,679 W (~3.68 kW).\nBalance check: 58.86 kJ useful + 14.715 kJ heat loss = 73.575 kJ electrical input (exact).\nnote: Never equate output mechanical work directly to input electrical energy without dividing by efficiency eta."
 }
-pitfalls: "The machine makes free energy"
-pitfalls: "The heat loss is missing"
+fallbacks {
+    condition: "When the bounded break condition holds: Ignore a loss only when the loss is below the stated tolerance. State the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to energy rules before proceeding."
+}
+pitfalls: "Ignoring regenerative braking recovery when comparing round-trip efficiency"
+pitfalls: "Double-counting friction force and friction energy on same segment"
+pitfalls: "Treating efficiency as > 1 to balance an equation that does not balance"
 verify {
-  method: "observation"
-  pass_condition: "Inputs balance outputs and losses"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Sum of useful energy plus all named losses equals external energy input within rounding error (|E_in - E_useful - E_loss| / E_in < 0.01)"
+    limit: "Model assumes steady efficiency eta; variable efficiency across load curve requires integral over load profile"
 }
 verify {
-  method: "observation"
-  pass_condition: "Each loss has a value"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Each energy term is explicitly expressed in joules (J) before substitution into balance equation"
+    limit: "Unit check verifies dimensional consistency only, not correctness of efficiency assumption"
 }
-sources: "example-physics"
+sources: "ref-wikipedia-power-physics"

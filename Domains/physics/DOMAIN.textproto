@@ -2,8 +2,45 @@ id: "physics"
 title: "Physics"
 description: "Physics craft: reason about motion, energy, fields, and waves with stated models."
 theme: "science"
-status: DOMAIN_STATUS_DRAFT
+status: DOMAIN_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
-workflow: "Name the default answer. Name its opposite. Then move to the third answer that comes from a fact of this case. Break a law only on purpose, with a reason from this case. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
-primary_medium: MEDIUM_CODE
+workflow: "1. Define the physical system boundary, state the idealized model used and its domain of validity, and name the assumptions (frictionless, point mass, point charge, steady state, incompressible) before any calculation. 2. Carry SI or stated units beside every number through every algebraic step, cancelling dimensions to confirm the final unit matches the requested quantity. 3. Balance conserved quantities (energy and charge) by accounting explicitly for every source, sink, stored term, and irreversible loss such as heat or friction. 4. State quantities in their correct physical units and scaling laws (power = energy / time in watts; field strength scaling with distance law such as inverse-square for point sources) and compute closed-loop electrical paths before assuming current flows."
+primary_medium: MEDIUM_PROCEDURE
 schema_version: "6"
+triggers: "physics calculation"
+triggers: "conservation of energy"
+triggers: "electrical power watt"
+triggers: "closed circuit loop"
+triggers: "inverse square law"
+triggers: "dimensional analysis"
+triggers: "model assumptions"
+triggers: "SI unit check"
+exclusions {
+    topic: "clinical drug dosage prescriptions for individual patients"
+    redirect_domain: "psychology"
+}
+exclusions {
+    topic: "programming code optimization algorithms without physical model"
+    redirect_domain: "programming"
+}
+exclusions {
+    topic: "marketing funnel conversion attribution models"
+    redirect_domain: "analytics"
+}
+exclusions {
+    topic: "fictional magic system rule balancing in fantasy novels"
+    redirect_domain: "worldbuilding"
+}
+exclusions {
+    topic: "clinical psychiatric diagnosis and therapy treatment plans"
+    redirect_domain: "psychology"
+}
+exclusions {
+    topic: "electronic circuit PCB autorouting software internals"
+    redirect_domain: "data-engineering"
+}
+related_domains: "psychology"
+related_domains: "programming"
+related_domains: "analytics"
+related_domains: "worldbuilding"
+related_domains: "data-engineering"

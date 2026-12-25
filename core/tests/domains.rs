@@ -22,7 +22,7 @@ fn all_domains_load_from_flat_v6_store_and_pass_l1_l2() {
     assert_eq!(
         domains.len(),
         59,
-        "expected 59 flat domains (ai-engineering, art-history, design, natural-language, programming, rust, system-design active after L5, remaining draft)"
+        "expected 59 flat domains (active grows during L6 rollout, remainder draft)"
     );
     assert_eq!(dirs.len(), domains.len());
 
@@ -41,8 +41,30 @@ fn all_domains_load_from_flat_v6_store_and_pass_l1_l2() {
         .iter()
         .filter(|d| d.status == DomainStatus::Draft)
         .count();
-    assert_eq!(active, 7);
-    assert_eq!(draft, 52);
+    assert_eq!(active + draft, 59, "every domain is either active or draft");
+    assert!(
+        active >= 7,
+        "at least the 7 L4/L5 promoted domains remain active"
+    );
+    for foundation in [
+        "natural-language",
+        "design",
+        "system-design",
+        "programming",
+        "rust",
+        "ai-engineering",
+        "art-history",
+    ] {
+        let found = domains
+            .iter()
+            .find(|d| d.id == foundation)
+            .unwrap_or_else(|| panic!("{foundation} missing"));
+        assert_eq!(
+            found.status,
+            DomainStatus::Active,
+            "{foundation} must remain active L1-L4"
+        );
+    }
 }
 
 #[test]

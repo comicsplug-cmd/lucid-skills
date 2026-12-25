@@ -1,39 +1,44 @@
 id: "evidence-do-not-claim-cause-from-correlation"
 principle_id: "correlation-limit"
 title: "Do not claim cause from correlation alone"
-when: "Ice cream sales correlate with drowning and the text claims cause."
-when_not: "The scope of 'Correlation Limit' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Reading a study finding ice cream sales correlate with drowning rates or coffee drinking correlates with heart disease and concluding one directly causes the other."
+when_not: "When the bounded break condition holds: Claim cause only with a design that controls the factor. State the design."
+prerequisites: "Current evidence artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for psychology"
 steps {
-  instruction: "Name the correlation"
-  condition: "always"
-  expected: "Observable result after completing 'Name the correlation'"
+    instruction: "State observed correlation direction and strength and confirm correlation coefficient r or regression coefficient does not establish causal direction"
+    condition: "During application of this principle"
+    expected: "Association described neutrally without causal verb (causes, leads to, boosts)"
 }
 steps {
-  instruction: "Name a third factor"
-  condition: "always"
-  expected: "Observable result after completing 'Name a third factor'"
+    instruction: "Name at least one plausible confounding third variable Z that could cause both X and Y (seasonal heat for ice cream and swimming; smoking for coffee and heart disease)"
+    condition: "During application of this principle"
+    expected: "Confounder mechanism stated with plausible causal arrows"
 }
 steps {
-  instruction: "State the limit"
-  condition: "always"
-  expected: "Observable result after completing 'State the limit'"
+    instruction: "Name reverse-causation alternative Y -> X where plausible"
+    condition: "During application of this principle"
+    expected: "Reverse direction stated alongside forward direction"
+}
+steps {
+    instruction: "Reserve causal verbs for randomised experiment or credible quasi-experimental identification and otherwise use 'associated with'"
+    condition: "During application of this principle"
+    expected: "Claim wording uses association language for observational correlations"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Correlation Limit code artifact 1"
-  language: "rust"
-  body: "pub fn cause_ok(design: &str) -> bool { design == \"experiment\" }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Correlation-to-causation claim audit on observational study"
+    body: "Headline before: 'People who drink 4 cups of coffee daily have 20% lower heart disease — coffee prevents heart attacks.'\n\nAudit:\n1. Association: hazard ratio ~0.80 association in observational cohort.\n2. Third-factor confounders Z: coffee consumption correlates with smoking status, income, physical activity, shift-work schedule, and diet quality; unmeasured lifestyle variables shift adjusted hazard ratios.\n3. Reverse causation: people already feeling cardiac symptoms or prescribed beta-blockers reduce caffeine intake -> poor heart health CAUSES less coffee drinking (reverse direction).\n4. Evidence status: observational cohort without random assignment -> causal claim not established.\n\nRewritten honest claim:\n'In a self-reported dietary cohort (n=48,000 adults followed 10 years), higher reported coffee intake was associated with 20% lower observed heart-disease incidence after adjusting for measured smoking and age; residual confounding and reverse causation cannot be ruled out, so causation is not established.'\nnote: Even a strong correlation coefficient neither proves nor disproves any specific causal mechanism."
 }
-pitfalls: "The claim says ice cream causes drowning"
-pitfalls: "The third factor is ignored"
+fallbacks {
+    condition: "When the bounded break condition holds: Claim cause only with a design that controls the factor. State the design."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to evidence rules before proceeding."
+}
+pitfalls: "A correlation can come from a third factor or from reverse cause."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Claim cause only with a design that controls the f...)."
 verify {
-  method: "observation"
-  pass_condition: "The correlation is stated as a correlation"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Prose containing correlation statistic contains zero unqualified causal verbs and names >=1 specific confounder plus >=1 reverse-causation or bias mechanism"
+    limit: "Removing causal verbs avoids overclaiming, but policy decisions still require weighing plausibility of causal mechanism and full evidence base"
 }
-verify {
-  method: "observation"
-  pass_condition: "Cause claims name the design"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "example-psychology"
+sources: "ref-wikipedia-correlation-does-not-imply-c"

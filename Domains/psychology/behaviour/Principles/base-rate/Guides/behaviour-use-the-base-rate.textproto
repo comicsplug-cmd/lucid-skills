@@ -1,39 +1,39 @@
 id: "behaviour-use-the-base-rate"
 principle_id: "base-rate"
 title: "Combine the base rate with the test result"
-when: "A positive test for a rare condition is called certain."
-when_not: "The scope of 'Base Rate' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Interpreting a medical screening test, lie detector, or fraud alert with 95% accuracy without incorporating how rare the target condition is in the population."
+when_not: "When the bounded break condition holds: Ignore the base rate only for a case with a known prior. State the prior."
+prerequisites: "Current behaviour artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for psychology"
 steps {
-  instruction: "State the base rate"
-  condition: "always"
-  expected: "Observable result after completing 'State the base rate'"
+    instruction: "Write base rate P(D) = prevalence of condition before seeing test result as decimal fraction"
+    condition: "During application of this principle"
+    expected: "Base rate stated numerically and population denominator named"
 }
 steps {
-  instruction: "State the test accuracy"
-  condition: "always"
-  expected: "Observable result after completing 'State the test accuracy'"
+    instruction: "Write sensitivity P(+|D) and false positive rate P(+|not-D) separately — never conflate overall accuracy with false positive rate"
+    condition: "During application of this principle"
+    expected: "Two conditional rates stated in percent or fractions"
 }
 steps {
-  instruction: "Compute the posterior"
-  condition: "always"
-  expected: "Observable result after completing 'Compute the posterior'"
+    instruction: "Compute posterior with Bayes rule P(D|+) = P(+|D)*P(D) / [P(+|D)*P(D) + P(+|not-D)*(1-P(D))] or natural frequencies per 10,000 people"
+    condition: "During application of this principle"
+    expected: "Posterior positive predictive value computed with explicit denominator"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Base Rate code artifact 1"
-  language: "rust"
-  body: "pub fn posterior(prior: f32, sensitivity: f32) -> f32 { prior * sensitivity }"
+    kind: ARTIFACT_KIND_FORMULA
+    label: "Bayes theorem and natural-frequency table for rare-condition screening"
+    body: "Bayes rule for positive test (+) on condition D:\n  P(D | +) = P(+ | D) * P(D) / [ P(+ | D) * P(D) + P(+ | not-D) * (1 - P(D)) ]\n\nWorked example in natural frequencies per 10,000 people (prevalence 0.2% -> P(D) = 0.002):\n- True condition present: 0.002 * 10,000 = 20 people.\n- Test sensitivity 95% -> true positives = 0.95 * 20 = 19 people.\n- Condition absent: 9,980 people. False positive rate 5% -> false positives = 0.05 * 9,980 = 499 people.\n- Total positive tests = 19 + 499 = 518 positive results.\n- Posterior probability a positive test truly has condition = 19 / 518 = 0.0367 = 3.67%.\n\nIntuition check -> Even with 95% sensitivity, 96.33% of positive tests are false alarms when base rate is 0.2% and specificity is 95%. Second-stage confirmatory test is essential.\nnote: Saying 95% accurate is ambiguous unless sensitivity and specificity are stated separately."
 }
-pitfalls: "The rare condition looks common"
-pitfalls: "The test result is taken as proof"
+fallbacks {
+    condition: "When the bounded break condition holds: Ignore the base rate only for a case with a known prior. State the prior."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to behaviour rules before proceeding."
+}
+pitfalls: "A rare event gives many false positives even with a good test."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Ignore the base rate only for a case with a known ...)."
 verify {
-  method: "observation"
-  pass_condition: "The base rate is stated"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Posterior computed from explicit sensitivity, false-positive rate, and base rate and cross-checked via natural frequency table summing to 10,000"
+    limit: "Math assumes base rate and error rates transfer to the tested individual — referral selection effects (people tested due to symptoms have higher prior base rate than asymptomatic general population) change prior"
 }
-verify {
-  method: "observation"
-  pass_condition: "The posterior follows the base rate"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "example-psychology"
+sources: "ref-wikipedia-base-rate"

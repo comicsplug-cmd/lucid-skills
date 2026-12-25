@@ -1,39 +1,40 @@
 id: "behaviour-explain-from-the-situation"
 principle_id: "situation-first"
 title: "Explain behaviour from the situation before the trait"
-when: "A crowd failure is blamed on the character of each person."
-when_not: "The scope of 'Situation First' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Explaining a colleague's angry outburst, student lateness, or customer churn purely as bad character or laziness while ignoring deadline pressure, incentives, or environmental friction."
+when_not: "When the bounded break condition holds: Use a trait first only when the situation is the same for all people. State the control."
+prerequisites: "Current behaviour artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for psychology"
 steps {
-  instruction: "Describe the situation"
-  condition: "always"
-  expected: "Observable result after completing 'Describe the situation'"
+    instruction: "Describe observable behaviour and immediate situational context (time pressure, threat of punishment, role demands, information asymmetry, physical environment, incentive structure) before using trait labels"
+    condition: "During application of this principle"
+    expected: "Context inventory lists at least 3 specific situational factors present"
 }
 steps {
-  instruction: "Check the behaviour under pressure"
-  condition: "always"
-  expected: "Observable result after completing 'Check the behaviour under pressure'"
+    instruction: "Check whether other people placed in the same situation behave similarly (consensus and distinctiveness cues)"
+    condition: "During application of this principle"
+    expected: "Behaviour compared against situational base rate before trait inference"
 }
 steps {
-  instruction: "Add a trait after"
-  condition: "always"
-  expected: "Observable result after completing 'Add a trait after'"
+    instruction: "Add dispositional trait interpretation only after situational pressures accounted for and state trait claim as probabilistic tendency not fixed essence"
+    condition: "During application of this principle"
+    expected: "Explanation states situational contribution explicitly alongside any trait claim"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Situation First code artifact 1"
-  language: "rust"
-  body: "pub fn pressure(situation: &str) -> bool { !situation.is_empty() }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Attribution rewrite: personality blame vs situational analysis"
+    body: "Observed behaviour: Employee Sam missed a product demo deadline and snapped at a teammate in the meeting.\n\nBefore (pure trait attribution bias):\n'Sam is unreliable and aggressive by nature. He does not care about the team and is bad at handling responsibility.'\n\nAfter (situation-first attribution audit):\nSituational factors documented:\n1. Role & load: Sam's two teammates resigned that month leaving his ticket queue at 3x normal; on-call pager fired 11 alerts in prior 12 hours.\n2. Incentives: Bonus metric rewards ticket closure count only, penalising prep time for cross-team demos.\n3. Information asymmetry: Demo date moved forward 48 hours via Slack thread Sam's manager never tagged him in.\n4. Physical stress: Sleep loss from overnight incident escalation and skipped lunch.\n\nBounded conclusion -> Situational load and incentive design explain strong pressure on behaviour (comparable pressure on peers in past crunch weeks also produced missed deadlines). Trait claim ('short temper') treated only as secondary hypothesis requiring evidence across non-stress baseline situations — intervention starts by fixing queue routing and incentive metric before blaming character.\nnote: Situation-first does not mean zero personal responsibility; it means weigh situational forces before defaulting to stable disposition."
 }
-pitfalls: "The trait is blamed with no context"
-pitfalls: "The situation is ignored"
+fallbacks {
+    condition: "When the bounded break condition holds: Use a trait first only when the situation is the same for all people. State the"
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to behaviour rules before proceeding."
+}
+pitfalls: "A trait explanation hides the pressure that the situation applies."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a trait first only when the situation is the s...)."
 verify {
-  method: "observation"
-  pass_condition: "The situation is described"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Explanation paragraph names at least three verifiable situational variables before any adjective describing personality trait"
+    limit: "Weighting situational variables involves judgement — check whether peer comparison data exists"
 }
-verify {
-  method: "observation"
-  pass_condition: "Traits follow the situation"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "example-psychology"
+sources: "ref-wikipedia-fundamental-attribution-erro"
+sources: "ref-wikipedia-external-validity-b"

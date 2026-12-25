@@ -1,39 +1,44 @@
 id: "method-state-the-sample-limit"
 principle_id: "sample-limit"
 title: "State the sample and the group it covers"
-when: "A study of twenty students claims all adults."
-when_not: "The scope of 'Sample Limit' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Generalising a finding from 120 undergraduate psychology students recruited on one university campus or self-selected online poll respondents to all people."
+when_not: "When the bounded break condition holds: Generalize beyond the sample only with a stated reason. State the reason."
+prerequisites: "Current method artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for psychology"
 steps {
-  instruction: "Describe the sample"
-  condition: "always"
-  expected: "Observable result after completing 'Describe the sample'"
+    instruction: "Describe sample composition explicitly (recruitment channel, demographics, country/language, inclusion/exclusion criteria, sample size n, completion/response rate)"
+    condition: "During application of this principle"
+    expected: "Sample box reports recruitment method and demographic summary"
 }
 steps {
-  instruction: "State the group"
-  condition: "always"
-  expected: "Observable result after completing 'State the group'"
+    instruction: "Identify selection mechanisms making sample unrepresentative (convenience sampling, self-selection, online opt-in panel, healthy volunteer bias)"
+    condition: "During application of this principle"
+    expected: "At least one concrete selection bias mechanism named"
 }
 steps {
-  instruction: "Limit the claim"
-  condition: "always"
-  expected: "Observable result after completing 'Limit the claim'"
+    instruction: "Restrict conclusion wording to 'among [sample group] in [context]' unless probability sampling supports wider population inference"
+    condition: "During application of this principle"
+    expected: "Claim subject explicitly names study population"
+}
+steps {
+    instruction: "State what further evidence would be needed to extend claim (multi-site stratified probability sample across age and culture)"
+    condition: "During application of this principle"
+    expected: "Generalisation boundary and required next study stated"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Sample Limit code artifact 1"
-  language: "rust"
-  body: "pub fn in_group(sample: &str, claim_group: &str) -> bool { sample == claim_group }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Generalisation boundary rewrite from campus sample to population claim"
+    body: "Study facts: n = 124 first-year psychology students at one university in the Netherlands, mean age = 19.8 (SD 2.1), 78% female, recruited via course-credit pool, word-recall lab task; 38% started task but never completed (completion n = 124 out of 201 starters).\n\nBefore (unbounded claim):\n'Our experiment proves humans remember emotional words better than neutral words across all ages.'\n\nAfter (bounded claim):\n'Among 124 first-year psychology undergraduates in the Netherlands completing a laboratory word-list task (124 completers out of 201 starters), positive-emotion words were recalled on average 14% more frequently than neutral words (within-subject paired difference 95% CI [+9%, +19%]). Whether this memory advantage holds across older adults, non-Western populations, or clinical mood-disorder groups remains untested; self-selection of course-credit volunteers and 38% non-completion may also bias participant composition.'\nnote: WEIRD samples (Western, Educated, Industrialized, Rich, Democratic) dominate behavioural research — state cultural and age scope explicitly."
 }
-pitfalls: "The claim covers all people"
-pitfalls: "The sample is hidden"
+fallbacks {
+    condition: "When the bounded break condition holds: Generalize beyond the sample only with a stated reason. State the reason."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to method rules before proceeding."
+}
+pitfalls: "A result from one group does not cover all people."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Generalize beyond the sample only with a stated re...)."
 verify {
-  method: "observation"
-  pass_condition: "The sample is described"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Conclusion states sample country/age/group and never uses unqualified 'people' or 'everyone' as subject of behavioural law"
+    limit: "Stating population limits honestly bounds overclaiming but cannot remove selection bias inside the sampled group"
 }
-verify {
-  method: "observation"
-  pass_condition: "The claim stays in the group"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "example-psychology"
+sources: "ref-wikipedia-effect-size-3"

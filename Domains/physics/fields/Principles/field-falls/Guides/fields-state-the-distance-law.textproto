@@ -1,39 +1,40 @@
 id: "fields-state-the-distance-law"
 principle_id: "field-falls"
 title: "State that field strength falls with distance"
-when: "A magnet pulls as hard across the room as at the surface."
-when_not: "The scope of 'Field Falls' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Estimating how gravitational, electric, light intensity, or radiation field strength weakens as sensor or receiver distance from source increases."
+when_not: "When the bounded break condition holds: Use a uniform field only inside a small region. State the region."
+prerequisites: "Current fields artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for physics"
 steps {
-  instruction: "Name the source"
-  condition: "always"
-  expected: "Observable result after completing 'Name the source'"
+    instruction: "Identify source geometry (point/isotropic source vs infinite line vs uniform plane) because geometry sets distance exponent"
+    condition: "During application of this principle"
+    expected: "Source geometry and symmetry named before choosing formula"
 }
 steps {
-  instruction: "State the distance law"
-  condition: "always"
-  expected: "Observable result after completing 'State the distance law'"
+    instruction: "Apply inverse-square law E(r) = k / r^2 for point isotropic fields and compute field ratio (r1 / r2)^2 between two distances"
+    condition: "During application of this principle"
+    expected: "Field strength ratio computed dimensionlessly and direction toward/away stated"
 }
 steps {
-  instruction: "Compute the field at the distance"
-  condition: "always"
-  expected: "Observable result after completing 'Compute the field at the distance'"
+    instruction: "State unit of field quantity (N/C or V/m for electric field, W/m^2 for irradiance, N/kg for gravitational)"
+    condition: "During application of this principle"
+    expected: "Field strength stated with unit at named radial distance r"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Field Falls code artifact 1"
-  language: "rust"
-  body: "pub fn inverse_square(r: f32) -> f32 { 1.0 / (r * r) }"
+    kind: ARTIFACT_KIND_CODE
+    label: "Inverse-square field attenuation calculator with sanity checks (Python)"
+    language: "python"
+    body: "def inverse_square_attenuation(e_ref: float, r_ref: float, r_target: float) -> float:\n    if e_ref < 0 or r_ref <= 0 or r_target <= 0:\n        raise ValueError('field >= 0 and distances > 0 required')\n    # E(r) * r^2 = constant for point isotropic source\n    return e_ref * (r_ref / r_target) ** 2\n\n# Light irradiance check: sensor at 1 m reads 800 W/m^2, move to 2.5 m\ne_1m = 800.0\ne_25m = inverse_square_attenuation(e_1m, 1.0, 2.5)\nassert abs(e_25m - 128.0) < 1e-9  # factor 1/6.25 = 0.16\nassert abs(inverse_square_attenuation(e_1m, 1.0, 3.0) - e_1m / 9.0) < 1e-9\nprint(f'{e_25m:.2f} W/m^2')"
 }
-pitfalls: "The field has no distance term"
-pitfalls: "The force is the same at every distance"
+fallbacks {
+    condition: "When the bounded break condition holds: Use a uniform field only inside a small region. State the region."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to fields rules before proceeding."
+}
+pitfalls: "A field that stays strong at any distance breaks the model."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a uniform field only inside a small region. St...)."
 verify {
-  method: "observation"
-  pass_condition: "The source and distance law are stated"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "inspection against stated criterion"
+    pass_condition: "Computed ratio E(r2)/E(r1) equals (r1/r2)^2 within floating-point tolerance"
+    limit: "Inverse-square holds only for unobstructed point-like isotropic sources in free space — near-field antennas and directional reflectors follow different laws"
 }
-verify {
-  method: "observation"
-  pass_condition: "The field value follows the law"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
-}
-sources: "example-physics"
+sources: "ref-wikipedia-inverse-square-law"

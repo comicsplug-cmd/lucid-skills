@@ -2,8 +2,43 @@ id: "psychology"
 title: "Psychology"
 description: "Psychology craft: study behaviour and mental process with clear methods and limits."
 theme: "people"
-status: DOMAIN_STATUS_DRAFT
+status: DOMAIN_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
-workflow: "Name the default answer. Name its opposite. Then move to the third answer that comes from a fact of this case. Break a law only on purpose, with a reason from this case. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
-primary_medium: MEDIUM_CODE
+workflow: "1. Define constructs and operational measures before collecting data, documenting what the instrument measures, reliability, and population coverage limits. 2. Interpret behaviour by examining situation pressures, incentives, and context first, then add dispositional trait explanations only when situational accounts do not explain variance. 3. Evaluate statistical evidence properly: combine base rates with test likelihoods (Bayes), never infer causation from correlation alone, and report effect sizes with confidence intervals alongside p-values. 4. Bound every generalisation to the population and sampling frame studied, stating explicit extrapolation risks to groups excluded from the sample."
+primary_medium: MEDIUM_PROCEDURE
 schema_version: "6"
+triggers: "base rate Bayes"
+triggers: "fundamental attribution error"
+triggers: "correlation causation"
+triggers: "effect size confidence interval"
+triggers: "psychometric construct validity"
+triggers: "sampling bias external validity"
+exclusions {
+    topic: "statistical hypothesis test power calculations only"
+    redirect_domain: "statistics"
+}
+exclusions {
+    topic: "A/B testing randomisation mechanics and sample size for web buttons"
+    redirect_domain: "analytics"
+}
+exclusions {
+    topic: "machine learning model hyperparameter tuning"
+    redirect_domain: "machine-learning"
+}
+exclusions {
+    topic: "product feature roadmap prioritisation without behavioural inference"
+    redirect_domain: "product-management"
+}
+exclusions {
+    topic: "teaching study schedule spacing techniques only"
+    redirect_domain: "learning"
+}
+exclusions {
+    topic: "medical diagnosis drug prescription dosage"
+    redirect_domain: "learning"
+}
+related_domains: "statistics"
+related_domains: "analytics"
+related_domains: "machine-learning"
+related_domains: "product-management"
+related_domains: "learning"
