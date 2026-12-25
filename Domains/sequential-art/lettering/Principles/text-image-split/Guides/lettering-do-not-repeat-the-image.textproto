@@ -1,39 +1,50 @@
 id: "lettering-do-not-repeat-the-image"
 principle_id: "text-image-split"
 title: "Do not repeat in text what the image shows"
-when: "The caption says the hero runs while the panel shows the run."
-when_not: "The scope of 'Text Image Split' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Drawing a panel showing a knight pulling a rusty sword from a stone while caption box reads 'The knight pulled the rusty sword from the stone' and balloon adds 'I am pulling the sword out now!' — saying everything twice in two channels."
+when_not: "When the bounded break condition holds: Repeat for a deliberate refrain. State the refrain."
+prerequisites: "Current lettering artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for sequential-art"
 steps {
-  instruction: "List what the image shows"
-  condition: "always"
-  expected: "Observable result after completing 'List what the image shows'"
+    instruction: "List explicitly what information the artwork ALREADY communicates unambiguously (who is present, their location, body action, facial emotion, weather, visible object state)"
+    condition: "During application of this principle"
+    expected: "Image-carried fact list written first"
 }
 steps {
-  instruction: "Cut the repeated text"
-  condition: "always"
-  expected: "Observable result after completing 'Cut the repeated text'"
+    instruction: "Identify what information the image CANNOT or SHOULD NOT show alone (inner thoughts, backstory facts, exact time jump 'Three years later', off-panel sound, hidden motivation, dramatic irony where image shows something different from words)"
+    condition: "During application of this principle"
+    expected: "Non-visual info list isolated from image list"
 }
 steps {
-  instruction: "Keep text that adds a fact"
-  condition: "always"
-  expected: "Observable result after completing 'Keep text that adds a fact'"
+    instruction: "Cut ALL caption and dialogue sentences that merely repeat visible actions, visible weather, or visible emotions ('he looked angry' when drawing shows clenched jaw red face) -> replace text with either subtext tension (contrast between sweet words and angry face!) or specific new fact advancing plot/character"
+    condition: "During application of this principle"
+    expected: "Zero sentences remain that only label visible picture contents"
+}
+steps {
+    instruction: "Check balloon vs caption division: spoken words belong in character balloons (character voice), narrator time/place context in brief caption boxes (keep captions short 1–2 lines so art breathes) and sound effects in graphic SFX integrated into art"
+    condition: "During application of this principle"
+    expected: "Text carries subtext/context, image carries action/expression"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Text Image Split code artifact 1"
-  language: "rust"
-  body: "pub fn adds_fact(text: &str, shown: &str) -> bool { text != shown }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Redundant caption/dialogue stripped to subtext"
+    body: "Panel: close-up of old woman hands gripping a faded photograph of a young soldier; rain streaks window behind her; her jaw tight, single tear track.\n\nBefore (text repeats image + narrates obvious):\n  Caption box: 'It was raining outside and the old woman held an old photo and felt sad about her husband.'\n  Balloon: 'I feel so sad looking at this old photo of him in the rain.'\n  SFX: 'CRY' floating next to face.\n\nAnalysis of redundancy:\n  - Rain: 100% drawn visibly on window -> CUT from text.\n  - Old woman + old photo: 100% drawn visibly -> CUT from text.\n  - Sad + tear: 100% drawn visibly -> CUT 'CRY' SFX and 'I feel so sad'.\n\nWhat image CANNOT show (hidden specific backstory or subtext):\n  Keep ONE small quiet caption: 'Forty years today.' (adds exact time meaning the drawing alone cannot specify — why this particular rainy day matters).\n  OR contrast subtext balloon (she says something practical to neighbour while gripping photo): 'Tea'll be ready in a minute. Don't let it stew.' (subtext: polite routine masking grief -> more powerful than 'I feel sad').\n\nCheck -> after cutting repeated words, panel reads stronger, faster, and lets art do emotional work.\nnote: Text should earn its space by adding unseen information or intentional ironic contrast against image."
 }
-pitfalls: "The caption repeats the panel"
-pitfalls: "The dialogue says what the face shows"
+fallbacks {
+    condition: "When the bounded break condition holds: Repeat for a deliberate refrain. State the refrain."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to lettering rules before proceeding."
+}
+pitfalls: "A caption that repeats the image wastes the reader's attention."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Repeat for a deliberate refrain. State the refrain...)."
 verify {
-  method: "observation"
-  pass_condition: "Each text adds a fact"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Redundant caption/dialogue stripped to subtext)"
+    pass_condition: "Produced output satisfies the rule: Do not repeat in text what the image already shows"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "No caption repeats the image"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Image-carried fact list written first (and subsequent step outcome 'Non-visual info list isolated from image list') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-sequential-art"
+sources: "ref-wikipedia-comic-strip"
+sources: "ref-wikipedia-comics-3"

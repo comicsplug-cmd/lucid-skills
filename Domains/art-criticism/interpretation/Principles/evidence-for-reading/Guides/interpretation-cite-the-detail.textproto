@@ -1,39 +1,50 @@
 id: "interpretation-cite-the-detail"
 principle_id: "evidence-for-reading"
 title: "Support each reading with a detail"
-when: "The reading rests on the title only."
-when_not: "The scope of 'Evidence For Reading' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Claiming 'this painting is clearly about colonial trauma' or 'this sculpture symbolizes feminine resilience' without pointing to a single visual, material, or historical detail in the work that supports that reading over ten other arbitrary readings."
+when_not: "When the bounded break condition holds: Offer a reading with no detail only as a question. Mark it as a question."
+prerequisites: "Current interpretation artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for art-criticism"
 steps {
-  instruction: "State the reading"
-  condition: "always"
-  expected: "Observable result after completing 'State the reading'"
+    instruction: "State proposed interpretation explicitly as an interpretive claim (not established fact — distinguish artist-intent documented in primary statement from critic's reading of meaning)"
+    condition: "During application of this principle"
+    expected: "Interpretation phrased as argued claim, not unquestioned fact"
 }
 steps {
-  instruction: "Point to the detail"
-  condition: "always"
-  expected: "Observable result after completing 'Point to the detail'"
+    instruction: "Gather 3 or more INDEPENDENT pieces of converging evidence from work: formal details (scale, orientation, negative space, colour contrast), material/process evidence (cracks left unretouched, found objects incorporated, X-ray/rework visible underlayers), and/or documented context (artist's contemporaneous letters, title provenance, original site, archival photographs)"
+    condition: "During application of this principle"
+    expected: "Interpretation supported by >=3 distinct converging details"
 }
 steps {
-  instruction: "Check the support"
-  condition: "always"
-  expected: "Observable result after completing 'Check the support'"
+    instruction: "Run disconfirming-evidence check: actively look for a visible detail in the work that CONTRADICTS or complicates the reading and account for it honestly in text (never suppress inconvenient detail)"
+    condition: "During application of this principle"
+    expected: "Counter-detail acknowledged and integrated or softens claim"
+}
+steps {
+    instruction: "Check quote/source accuracy when citing artist statements or archival facts — never fabricate artist quotes or paraphrase paraphrases as direct quotation"
+    condition: "During application of this principle"
+    expected: "Any direct artist quote verified verbatim from primary source"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Evidence For Reading code artifact 1"
-  language: "rust"
-  body: "pub fn detail_cited(detail: &str) -> bool { !detail.is_empty() }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Unsupported symbolic leap vs evidence-backed interpretation"
+    body: "Work: large bronze figure, 210 cm tall, upright standing pose, surface left with rough fingerprints and welding seams unpolished; head turned away from viewer's entry axis toward blank corner wall; left hand open palm-down, right hand clenched gripping empty air.\n\nWeak reading (unanchored assertion):\n  'The figure obviously symbolizes revolutionary hope breaking chains of oppression.'\n  Problem: zero chains, zero breaking gesture, zero political iconography in work — critic imported favourite theme.\n\nEvidence-anchored reading (claim + converging details + honest complication):\n  Interpretation: The work stages a tension between public monumentality and refusal of the viewer's gaze.\n  Supporting evidence:\n    1. Monument scale and material: 210 cm cast bronze traditionally belongs to civic commemorative statues placed on high plinths (public commemoration format).\n    2. Refusal of gaze / withdrawal pose: head rotated ~60° away from main approach vector toward blank gallery wall, denying face-to-face encounter expected of a public statue.\n    3. Unfinished labour surface: thumbprints and weld seams left unpolished expose manual fabrication process usually hidden on polished civic bronzes, bringing maker's hand back into 'timeless' monument skin.\n    4. Asymmetric hands: open palm-down left hand (gesture of calming/display) contrasted with right fist gripping empty air (gesture with missing object — suggests absent attribute or withheld tool).\n  Complicating detail acknowledged: figure stands on floor level, NOT high plinth -> viewer looks ACROSS/level rather than UP at hero — softens 'refusal' into 'renegotiation of public monument scale rather than simple heroic dominance'.\n\nCitation discipline -> do NOT write 'the artist said this represents...' unless interview letter page cited; write 'the sculpture suggests...'."
 }
-pitfalls: "The reading ignores the image"
-pitfalls: "The detail does not support the claim"
+fallbacks {
+    condition: "When the bounded break condition holds: Offer a reading with no detail only as a question. Mark it as a question."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to interpretation rules before proceeding."
+}
+pitfalls: "A reading with no detail is a story about the critic."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Offer a reading with no detail only as a question....)."
 verify {
-  method: "observation"
-  pass_condition: "Each reading cites a detail"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Unsupported symbolic leap vs evidence-backed interpretation)"
+    pass_condition: "Produced output satisfies the rule: Support each reading with a detail in the work"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The detail supports the reading"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Interpretation phrased as argued claim, not unquestioned fact (and subsequent step outcome 'Interpretation supported by >=3 distinct converging details') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-art-criticism"
+sources: "ref-wikipedia-art-criticism-2"
+sources: "ref-wikipedia-iconography"

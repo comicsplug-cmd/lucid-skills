@@ -1,39 +1,50 @@
 id: "form-open-with-the-work"
 principle_id: "lead-with-work"
 title: "Open with the work, not the critic"
-when: "The review opens with a story about the writer."
-when_not: "The scope of 'Lead With Work' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Opening exhibition review with 300 words about critic's flight delay to Venice, critic's breakfast, or 400-word lecture on critic's own art-theory manifesto — reader gets 4 paragraphs of critic before learning what exhibition contains."
+when_not: "When the bounded break condition holds: Open with the critic only for a personal essay. State the essay form."
+prerequisites: "Current form artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for art-criticism"
 steps {
-  instruction: "Open with the work"
-  condition: "always"
-  expected: "Observable result after completing 'Open with the work'"
+    instruction: "Open first paragraph with concrete encounter with specific work(s) or defining spatial feature of exhibition — what viewer sees first when walking in or standing before key piece"
+    condition: "During application of this principle"
+    expected: "First paragraph centres on artwork(s) observed"
 }
 steps {
-  instruction: "Put the critic after the work"
-  condition: "always"
-  expected: "Observable result after completing 'Put the critic after the work'"
+    instruction: "Defer critic's biography, travel anecdotes, and ego positioning until AFTER reader has been given solid ground in work (or omit personal logistics entirely — only include personal circumstance if directly relevant evidence to perception, e.g. viewing work unannounced during public hours vs press preview crowd)"
+    condition: "During application of this principle"
+    expected: "Biographical/travel padding cut from opening"
 }
 steps {
-  instruction: "Check the first line"
-  condition: "always"
-  expected: "Observable result after completing 'Check the first line'"
+    instruction: "Bring context (artist biography, movement history, political background) into text at exact point where it illuminates a formal feature already described — never dump biographical timeline before reader knows what is on walls"
+    condition: "During application of this principle"
+    expected: "Each context paragraph follows or anchors to described work"
+}
+steps {
+    instruction: "Measure first-150-word density: count sentences about artwork vs sentences about critic/self/history trivia in opening 150 words — ratio must be >=4:1 in favour of artwork"
+    condition: "During application of this principle"
+    expected: "Opening 150 words dominated by described work"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Lead With Work code artifact 1"
-  language: "rust"
-  body: "pub fn opens_with_work(line: &str) -> bool { !line.trim().is_empty() }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "First-paragraph rewrite of gallery review opening"
+    body: "Exhibition: solo show of ceramicist Ana Ibarra, 12 stoneware vessels, 40–90 cm high, black manganese glaze, gallery concrete floor.\n\nBefore (critic-first fluff):\n  'I almost didn't make it to the east end on Thursday because the metro line was delayed twenty minutes and rain soaked my notebook. After a disappointing espresso near the station, I wandered into the gallery thinking about how postmodern discourse has exhausted objecthood. As someone who has reviewed ceramics for twelve years, I approach any clay show with deep scepticism...' (First 120 words: metro, rain, espresso, critic's career. Zero vessels!)\n\nAfter (work-first opening):\n  'Twelve black vessels stand directly on the bare concrete floor without plinths, spaced just far enough apart that each casts a separate oval shadow under the skylights. The tallest, at 90 cm, narrows at the neck into an off-centre lip tilted about three degrees left. Up close its glaze breaks from matte charcoal on the shoulder to glossy near-liquid black around the belly, where firing heat pooled. The smallest bowl, only 40 cm high and wide-mouthed, sits alone at the far end of the room facing the entrance door. Ana Ibarra's exhibition of twelve stoneware pieces asks the floor and the light to do as much compositional work as the clay.'\n\nCheck -> first 150 words: 140 words describing objects, glaze, scale, light, and spatial placement; critic's travel and self-importance removed."
 }
-pitfalls: "The first line is about the critic"
-pitfalls: "The work appears on screen three"
+fallbacks {
+    condition: "When the bounded break condition holds: Open with the critic only for a personal essay. State the essay form."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to form rules before proceeding."
+}
+pitfalls: "A review that opens with the critic delays the reader's meeting with the work."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Open with the critic only for a personal essay. St...)."
 verify {
-  method: "observation"
-  pass_condition: "The first line names the work"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (First-paragraph rewrite of gallery review opening)"
+    pass_condition: "Produced output satisfies the rule: Open with the work, not with the critic"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The critic follows the work"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: First paragraph centres on artwork(s) observed (and subsequent step outcome 'Biographical/travel padding cut from opening') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-art-criticism"
+sources: "ref-wikipedia-art-criticism"
+sources: "ref-wikipedia-art-criticism-2"

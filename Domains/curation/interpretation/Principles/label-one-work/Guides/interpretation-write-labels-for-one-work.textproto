@@ -1,39 +1,50 @@
 id: "interpretation-write-labels-for-one-work"
 principle_id: "label-one-work"
 title: "Write each label about one work and one idea"
-when: "Every label repeats the exhibition theme."
-when_not: "The scope of 'Label One Work' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Writing a 350-word museum wall label that gives artist's entire biography since birth, museum acquisition history, two long quotes from French philosophers, and covers three different paintings at once so visitor gives up reading after first line."
+when_not: "When the bounded break condition holds: Use a group label only for a set of works. State the group."
+prerequisites: "Current interpretation artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for curation"
 steps {
-  instruction: "Name the work"
-  condition: "always"
-  expected: "Observable result after completing 'Name the work'"
+    instruction: "Structure every single-work label with fixed 4-part spine in ~65–95 words (hard cap <=110 words): Line 1 Tombstone facts (Artist name + dates, title italic, date, medium, dimensions optional, credit line — separate from interpretive body); Sentence 1: ONE concrete visual anchor pointing at specific visible detail in THIS work; Sentence 2–4: ONE main interpretive idea connected directly to that detail + why it matters here; optional 1 sentence linking to neighbour or question"
+    condition: "During application of this principle"
+    expected: "Label word count 65–95 (max 110) and focuses on ONE work and ONE idea"
 }
 steps {
-  instruction: "Name one idea"
-  condition: "always"
-  expected: "Observable result after completing 'Name one idea'"
+    instruction: "Write in plain direct language at reading level general visitor (explain art-historical terms briefly in line if used — replace opaque jargon like 'deconstructs the hegemonic scopic regime' with 'makes you notice how looking itself takes time' — never talk down or dumb down concepts, just use clear English)"
+    condition: "During application of this principle"
+    expected: "Zero unexplained specialist jargon"
 }
 steps {
-  instruction: "Write the label for that pair"
-  condition: "always"
-  expected: "Observable result after completing 'Write the label for that pair'"
+    instruction: "Keep catalogue/research facts in gallery takeaway guide or digital extended text QR — physical wall label never carries full biography, bibliography, or three parallel theories"
+    condition: "During application of this principle"
+    expected: "Wall label contains one clear takeaway thought"
+}
+steps {
+    instruction: "Test label in front of actual artwork standing beside it: does reader look UP at painting within 10 seconds to verify/check what label points out? (label that keeps visitor head buried in text for 2 minutes pulls attention AWAY from art!)"
+    condition: "During application of this principle"
+    expected: "Label drives eye back to specific detail in work"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Label One Work code artifact 1"
-  language: "rust"
-  body: "pub fn one_work(work: &str, idea: &str) -> bool { !work.is_empty() && !idea.is_empty() }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "350-word label compressed into focused 82-word label"
+    body: "Work: oil on wood panel, 34 x 27 cm, 'Net Mender' (anonymous, c. 1620).\n\nBefore (bloated multi-idea label — 247 words):\n  'Fishermen and coastal life occupied a central position in Northern European genre painting from the late medieval period through the Dutch Golden Age, reflecting complex socio-economic transformations tied to maritime trade, Protestant work ethic debates, and the rise of the mercantile middle class. Scholars have long debated whether depictions such as this merely illustrate quotidian labour or encode moralizing vanitas allegories...' (never mentions what is painted in THIS 34 cm panel!)\n\nAfter (tombstone + 83-word focused label):\n  [Tombstone]\n  Anonymous, Netherlands (tombstone separated cleanly from body)\n  Net Mender, c. 1620\n  Oil on oak panel, 34 x 27 cm. Gift of ...\n\n  [Body — 1 idea: light as attention]\n  'Look at the single lamp just outside the top-left edge of the frame: its warm glow catches the fisherman's knuckles and the frayed floats of the net while leaving his face in half-shadow. The painter gives brightest light to the work of the hands rather than the person. In a small panel meant to be held close, that choice turns an ordinary repair task into an absorbing study of concentration.'\n\nCheck beside actual panel -> visitor reads line 1 ('single lamp outside top-left'), looks UP at painting to see knuckles bright and face dim, understands one clear idea in 20 seconds.\nnote: Do not describe colour inaccurately — verify 'warm glow' and 'half-shadow' directly on panel under gallery lighting."
 }
-pitfalls: "The label repeats the theme"
-pitfalls: "The visitor learns nothing about the work"
+fallbacks {
+    condition: "When the bounded break condition holds: Use a group label only for a set of works. State the group."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to interpretation rules before proceeding."
+}
+pitfalls: "A label that covers the whole show repeats the wall text."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a group label only for a set of works. State t...)."
 verify {
-  method: "observation"
-  pass_condition: "Each label names its work"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (350-word label compressed into focused 82-word label)"
+    pass_condition: "Produced output satisfies the rule: Make each label about one work and one idea"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Each label carries one idea"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Label word count 65–95 (max 110) and focuses on ONE work and ONE idea (and subsequent step outcome 'Zero unexplained specialist jargon') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-curation"
+sources: "ref-wikipedia-label"
+sources: "ref-wikipedia-museum-3"

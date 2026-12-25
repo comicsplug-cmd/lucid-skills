@@ -29,8 +29,8 @@ We build and push in strict dependency order defined in `SYSTEM.md` section 9:
 
 ### Corpus status after L5
 
-`Domains/` is the flat v6 canonical store with **32 `active` domains** (`adaptation`, `ai-engineering`, `analytics`, `art-history`, `copywriting`, `creative-writing`, `design`, `digital-art`, `drawing`, `figure-anatomy`, `graphics`, `illustration`, `learning`, `marketing`, `media`, `natural-language`, `paid-ads`, `painting`, `photography`, `physics`, `product-management`, `programming`, `psychology`, `publishing`, `rust`, `seo`, `statistics`, `system-design`, `technical-documentation`, `ui`, `ux`, `worldbuilding`)
-and **27 `draft` domains**. L4 foundations, L5 pilots, and L6 theme waves promote
+`Domains/` is the flat v6 canonical store with **38 `active` domains** (`adaptation`, `ai-engineering`, `analytics`, `animation`, `art-criticism`, `art-history`, `art-practice`, `copywriting`, `creative-writing`, `curation`, `design`, `digital-art`, `drawing`, `figure-anatomy`, `graphics`, `illustration`, `learning`, `marketing`, `media`, `natural-language`, `paid-ads`, `painting`, `photography`, `physics`, `printmaking`, `product-management`, `programming`, `psychology`, `publishing`, `rust`, `seo`, `sequential-art`, `statistics`, `system-design`, `technical-documentation`, `ui`, `ux`, `worldbuilding`)
+and **21 `draft` domains**. L4 foundations, L5 pilots, and L6 theme waves promote
 domains one by one to `active` at full L1–L4 standards with verbatim live-verified external
 sources, medium-native artifacts, golden routing suites (`Evals/routing.textproto`),
 and paired blind/guided task eval reports (`Evals/task-eval.textproto`).
@@ -38,9 +38,9 @@ Under L4.4, remaining domains stay `draft` until promoted through L3/L4 with sub
 artifacts and `Evals/` records. Legacy v5 modules, commands (`route`/`find`/`brief`), and the
 `~/.local/share/lucid/Domains` source-store runtime dependency are removed.
 
-Consequences while 27 domains remain `draft`:
+Consequences while 21 domains remain `draft`:
 
-- `lucid gate` (default) checks L1+L2 on all 59 domains and L3+L4 on the 32 `active` ones.
+- `lucid gate` (default) checks L1+L2 on all 59 domains and L3+L4 on the 38 `active` ones.
   `lucid gate --tier L3,L4` explicitly evaluates every domain's readiness.
 - `lucid install --all`, `lucid install --theme ...`, and default runtime search
   exclude drafts. Pass `--include-draft` to opt into a draft domain or pack.

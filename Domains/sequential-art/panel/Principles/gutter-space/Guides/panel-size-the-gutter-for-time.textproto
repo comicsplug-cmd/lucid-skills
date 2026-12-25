@@ -1,39 +1,51 @@
 id: "panel-size-the-gutter-for-time"
 principle_id: "gutter-space"
 title: "Size the gutter for the time between panels"
-when: "A wide gutter breaks a fast fight into slow beats."
-when_not: "The scope of 'Gutter Space' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Using identical uniform 4 mm white gutters between every panel regardless of story time — fight punches 0.1 seconds apart have same gap as 3-day time jump, and cross-page gutter lets panels bleed together ambiguously."
+when_not: "When the bounded break condition holds: Use one gutter width for a fast action sequence. State the sequence."
+prerequisites: "Current panel artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for sequential-art"
 steps {
-  instruction: "Decide the time gap"
-  condition: "always"
-  expected: "Observable result after completing 'Decide the time gap'"
+    instruction: "Assign explicit story time interval or spatial shift for each transition between adjacent panels using McCloud's transition types (moment-to-moment ~milliseconds; action-to-action ~seconds of one action sequence; scene-to-scene hours/days/new location; aspect-to-aspect mood/time suspension)"
+    condition: "During application of this principle"
+    expected: "Every panel pair tagged with transition type and implied elapsed time"
 }
 steps {
-  instruction: "Set the gutter width"
-  condition: "always"
-  expected: "Observable result after completing 'Set the gutter width'"
+    instruction: "Match gutter width and gutter treatment to temporal gap: moment/action-to-action -> narrow tight gutters (3–5 mm, fast continuous flow); moderate beat pause -> standard gutters (6–10 mm); scene change / day-later / location jump -> wider gutter PLUS visual transition cue (caption 'Later that night', establishing shot in following panel, or bleed/black panel border marking chapter break)"
+    condition: "During application of this principle"
+    expected: "Gutter rhythm reinforces perceived time passage speed"
 }
 steps {
-  instruction: "Check at reading size"
-  condition: "always"
-  expected: "Observable result after completing 'Check at reading size'"
+    instruction: "Treat special gutters with intention: full bleed to page edge (immersive environment, timeless mood — NOT ordinary sequential cut) and page-turn gutter (binding margin + physical page flip = strongest time/space break; never put crucial object connecting across left-right inner binding gutter where spine swallows 5–8 mm artwork)"
+    condition: "During application of this principle"
+    expected: "Critical art and balloons kept clear of inner binding gutter"
+}
+steps {
+    instruction: "Verify reading speed at actual printed trim size (view page printed at final book dimensions — gutters that look fine on 27-inch monitor shrink at print trim size)"
+    condition: "During application of this principle"
+    expected: "Printed-size page test confirms pacing and clear separation"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Gutter Space code artifact 1"
-  language: "rust"
-  body: "pub fn gap_px(time: f32) -> f32 { time * 8.0 }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Gutter width and transition timing chart (US comic 6.625 x 10.25 in trim)"
+    body: "Trim size assumed 168 x 260 mm; standard interior safe margin 12 mm, binding inner margin 15 mm.\n\nPanel transition                       | Gutter width (white space) | Styling cue & reason\n---------------------------------------+----------------------------+-----------------------------------------------------\nMoment-to-moment (fingers pull trigger -> | 3.5–4.5 mm (tight)        | Narrow gap makes brain fuse micro-second sliver into instant\n  hammer clicks)                       |                            | motion (closure).\nAction-to-action (swing sword -> blade    | 4.5–6 mm                   | Continuous kinetic flow across fast sequence.\n  hits shield)                         |                            |\nBeat / reaction pause (hear news ->       | 8–10 mm                    | Wider breathing gap lets expression land before next beat.\n  silent stunned face)                 |                            |\nScene change same day / later evening   | 12–16 mm + caption        | Wider gap + small caption 'Two hours later' + establishing shot\n                                       | 'Two hours later'          | in next panel of new location prevents reader reading\n                                       |                            | character as teleporting across room.\nMajor chapter/time jump (3 years later) | Full-page break or black/ | Never bridge with tiny white 5 mm gutter — readers will think\n                                       | thick 25 mm black gutter   | same scene continued.\nFull bleed immersive panel             | Bleeds off 3 page edges    | Removes frame boundary -> subjective dream/memory/continuous space.\n\nRule -> keep balloons and important faces minimum 6 mm inside inner spine margin so binding clamp never swallows art."
 }
-pitfalls: "The action stops between every panel"
-pitfalls: "Two moments merge into one"
+fallbacks {
+    condition: "When the bounded break condition holds: Use one gutter width for a fast action sequence. State the sequence."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to panel rules before proceeding."
+}
+pitfalls: "A narrow gutter joins two moments."
+pitfalls: "A wide gutter separates them."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use one gutter width for a fast action sequence. S...)."
 verify {
-  method: "observation"
-  pass_condition: "The gutter matches the time gap"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Gutter width and transition timing chart (US comic 6.625 x 1)"
+    pass_condition: "Produced output satisfies the rule: Use the gutter to control time between panels"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The page rhythm reads clear"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Every panel pair tagged with transition type and implied elapsed time (and subsequent step outcome 'Gutter rhythm reinforces perceived time passage speed') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-sequential-art"
+sources: "ref-wikipedia-panel-comics-3"
+sources: "ref-wikipedia-panel-comics-4"

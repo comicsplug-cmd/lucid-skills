@@ -1,39 +1,50 @@
 id: "staging-give-each-pose-one-line"
 principle_id: "line-of-action"
 title: "Give each pose one clear line of action"
-when: "The pose bends in two directions with no energy."
-when_not: "The scope of 'Line Of Action' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Posing animated character with vertical straight spine, arms bent at different unrelated angles, and head tilted another direction — pose looks stiff like jointed shop dummy with conflicting lines of force."
+when_not: "When the bounded break condition holds: Use a broken line only for a comic reaction. State the style."
+prerequisites: "Current staging artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for animation"
 steps {
-  instruction: "Find the main line"
-  condition: "always"
-  expected: "Observable result after completing 'Find the main line'"
+    instruction: "Draw single primary gesture curve (line of action: C-curve for contraction/crouch/leap, S-curve for relaxed asymmetry/counterbalance, straight bold line for rigid shock/authority/falling straight) through torso from support hip through chest to head before placing limbs"
+    condition: "During application of this principle"
+    expected: "One clear C, S, or straight line governs spine axis"
 }
 steps {
-  instruction: "Align the body to it"
-  condition: "always"
-  expected: "Observable result after completing 'Align the body to it'"
+    instruction: "Align major body masses (pelvis orientation, ribcage angle, head tilt) so primary force flows along line of action and shoulders counter-tilt against hip line (contrapposto tension along curve rather than parallel horizontal bars)"
+    condition: "During application of this principle"
+    expected: "Shoulder line and hip line angles counterpose along main curve"
 }
 steps {
-  instruction: "Remove the counter line"
-  condition: "always"
-  expected: "Observable result after completing 'Remove the counter line'"
+    instruction: "Remove secondary competing S-lines in individual limbs (keep limbs rhythmic extensions branching cleanly off torso curve — forearm line continuing thrust line rather than zigzagging in 4 opposing angles unless specific struggle pose)"
+    condition: "During application of this principle"
+    expected: "Limb gesture lines reinforce main directional flow"
+}
+steps {
+    instruction: "Check line of action at thumbnail 2 cm scale by drawing 3-curve stick figure first — identify pose intent ('tired slouch', 'angry lunge', 'joyful stretch') in 1 second"
+    condition: "During application of this principle"
+    expected: "Pose emotional intent readable from spine curve alone"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Line Of Action code artifact 1"
-  language: "rust"
-  body: "pub fn one_line(lines: u32) -> bool { lines == 1 }"
+    kind: ARTIFACT_KIND_DIAGRAM
+    label: "Three lines of action for contrasting emotional beats"
+    body: "Character beat: 'slumped exhausted after marathon' vs 'startled sudden alert' vs 'playful sneaky creep'.\n\n1) EXHAUSTED (heavy C-curve sagging DOWN):\n        head (dropped forward on chest)\n         o\n        / \\___  spine curves down-forward like hook\n       |      \\\n       |    /  pelvis dropped low behind centre of support\n      /    /__\n     knee deeply bent forward over foot (CoG directly over planted foot to stay balanced!)\n  -> One continuous sagging C-curve from skull base down convex back to knee bend.\n\n2) STARTLED / ALERT (straight taut vertical slash + upward stretch):\n         o   head snapped up, chin level/up\n         |\n        ||   spine straight line of tension\n         |\n        /|\\  arms snapped away from body in clear angle\n        / \\\n  -> Spine straight line (not wobbly S); asymmetry only in arms/head snap, torso tension unified.\n\n3) PLAYFUL SNEAKY CREEP (long undulating S-curve):\n            o  head tilted left, nose peeking right\n           / \\___\n          /       \\   torso arches convex left\n          \\        \n     hips swing right  \\__ pelvis counter-curve\n          /  \\         knee high step\n  -> Spine S-curve flows continuously from head tilt -> chest reverse -> hip swing -> front step.\n\nBefore error -> spine S-curve PLUS ribcage leaning opposite PLUS head leaning 3rd way -> eye cannot read which curve is character's line.\nAfter -> trace single main curve on paper margin; delete or subordinate any limb angle that fights that curve unless specific push-pull conflict beat."
 }
-pitfalls: "The pose looks weak"
-pitfalls: "The energy goes two ways"
+fallbacks {
+    condition: "When the bounded break condition holds: Use a broken line only for a comic reaction. State the style."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to staging rules before proceeding."
+}
+pitfalls: "Two lines of action split the pose and the energy."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use a broken line only for a comic reaction. State...)."
 verify {
-  method: "observation"
-  pass_condition: "Each pose has one line of action"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Three lines of action for contrasting emotional beats)"
+    pass_condition: "Produced output satisfies the rule: Give each pose one clear line of action"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The line carries the motion"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: One clear C, S, or straight line governs spine axis (and subsequent step outcome 'Shoulder line and hip line angles counterpose along main curve') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-animation"
+sources: "ref-wikipedia-gesture-drawing"
+sources: "ref-wikipedia-gesture-drawing-2"

@@ -1,39 +1,51 @@
 id: "timing-ease-the-spacing"
 principle_id: "spacing-eases"
 title: "Space frames close at the ends of a move"
-when: "The ball moves at one speed like a lift."
-when_not: "The scope of 'Spacing Eases' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Distributing inbetween drawings evenly between two key poses (equal 10 cm steps between each frame across whole 30 cm move) — motion looks mechanical robotic conveyor belt with constant linear velocity and abrupt instant start/stop."
+when_not: "When the bounded break condition holds: Use even spacing only for a machine move. State the machine."
+prerequisites: "Current timing artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for animation"
 steps {
-  instruction: "Set the key poses"
-  condition: "always"
-  expected: "Observable result after completing 'Set the key poses'"
+    instruction: "Separate timing (where key/extreme poses sit on timeline in frames) from spacing (distance object travels between consecutive drawings)"
+    condition: "During application of this principle"
+    expected: "Key positions and frame numbers written on exposure/timing chart"
 }
 steps {
-  instruction: "Space frames close at the ends"
-  condition: "always"
-  expected: "Observable result after completing 'Space frames close at the ends'"
+    instruction: "Place breakdown drawing and inbetweens with NON-LINEAR spacing: cluster drawings CLOSE together near start of move (slow-out / ease-out of first extreme — object accelerating from rest covers small increments each frame) and cluster drawings CLOSE together near end of move (slow-in / ease-in to next extreme — decelerating before stop) with WIDE far-apart spacing in middle of move where speed peaks"
+    condition: "During application of this principle"
+    expected: "Frame spacing curve forms shallow-wide-shallow (bell-shaped velocity, U-shaped spacing distances? Wide in middle, tight at ends — inverted-U velocity curve)"
 }
 steps {
-  instruction: "Space frames far in the middle"
-  condition: "always"
-  expected: "Observable result after completing 'Space frames far in the middle'"
+    instruction: "Use half-split vs thirds breakdown placement by action physics: gravity drop accelerates continuously (even spacing widening downward = linear time squared position — never ease-out at bottom of free fall unless hitting ground!) vs muscle-driven arm swing eases into pose"
+    condition: "During application of this principle"
+    expected: "Spacing rule chosen per physical force (muscle ease vs gravity acceleration)"
+}
+steps {
+    instruction: "Verify timing chart numerically (e.g. 10-frame move positions at t=0, 0.05, 0.15, 0.32, 0.55, 0.78, 0.92, 1.0 — cubic ease-in-out positions — rather than 0, 0.14, 0.28, 0.42... linear) and flip on twos checking motion arc smoothness"
+    condition: "During application of this principle"
+    expected: "Flipped pencil test shows smooth acceleration and soft settle"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Spacing Eases code artifact 1"
-  language: "rust"
-  body: "pub fn ease(t: f32) -> f32 { t * t * (3.0 - 2.0 * t) }"
+    kind: ARTIFACT_KIND_CODE
+    label: "Eased inbetween spacing positions vs linear spacing (Python)"
+    language: "python"
+    body: "def ease_in_out(t):\n    # cubic slow-out (accelerate) then slow-in (decelerate)\n    return 4*t*t*t if t < 0.5 else 1 - pow(-2*t + 2, 3) / 2\n\ndef frame_positions(start, end, n_intervals):\n    lin = [round(start + (end - start) * i / n_intervals, 1) for i in range(n_intervals + 1)]\n    eas = [round(start + (end - start) * ease_in_out(i / n_intervals), 1) for i in range(n_intervals + 1)]\n    return lin, eas\n\nlin, eas = frame_positions(0, 100, 8)  # 8 frame intervals from x=0 to x=100px\nprint('linear positions :', lin)\nprint('linear deltas    :', [round(lin[i+1]-lin[i],1) for i in range(len(lin)-1)])\nprint('eased positions  :', eas)\nprint('eased deltas     :', [round(eas[i+1]-eas[i],1) for i in range(len(eas)-1)])\n# Eased deltas -> tight [2.0, 6.2, 11.8...] near ends, wide [31.3] peak in middle -> smooth start/stop."
 }
-pitfalls: "The ball moves like a robot"
-pitfalls: "The move starts with a jerk"
+fallbacks {
+    condition: "When the bounded break condition holds: Use even spacing only for a machine move. State the machine."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to timing rules before proceeding."
+}
+pitfalls: "Even spacing makes a natural move look mechanical."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use even spacing only for a machine move. State th...)."
 verify {
-  method: "observation"
-  pass_condition: "The move eases at both ends"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Eased inbetween spacing positions vs linear spacing (Python))"
+    pass_condition: "Produced output satisfies the rule: Space the frames close at the ends of a move and far apart in the middle"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The spacing curve is smooth"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Key positions and frame numbers written on exposure/timing chart (and subsequent step outcome 'Frame spacing curve forms shallow-wide-shallow (bell-shaped velocity, ') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-animation"
+sources: "ref-wikipedia-key-frame"
+sources: "ref-wikipedia-twelve-basic-principles-of-a-3"

@@ -3,16 +3,20 @@ name: "Silhouette Read"
 law: "Make each pose read as a clear silhouette."
 why: "A pose that only reads with detail fails in motion."
 how: "Fill the pose in black. Check the silhouette. Change the pose until it reads."
-scope: "Situations in Staging that involve silhouette read."
+scope: "Applies to staging work in Animation when animating fight scene where character crosses both arms in front of chest holding sword flat against torso so silhouette is one. Cases outside this boundary are governed by guide when_not."
 break_allowed: true
 deliberate_break {
-  condition: "Use a complex pose only when the silhouette stays clear. State the check."
-  justification: "In the stated situation the trade-off for 'Silhouette Read' changes so the exception is justified."
-  cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
+    condition: "Use a complex pose only when the silhouette stays clear. State the check."
+    justification: "This exception is permitted only for the stated staging situation because applying the rule rigidly there would defeat the specific operational goal named in the condition while leaving ordinary cases governed by the default law."
+    cost_or_risk: "Departing from the law reintroduces the failure mode described in why for cases beyond the stated boundary: A pose that only reads with detail fails in motion. Limit the exception to the exact stated condition and review it before reuse."
 }
 evidence {
-  source_id: "example-animation"
-  relevance: "Source supports principle 'Silhouette Read' (silhouette-read) of Staging: Make each pose read as a clear silhouette."
+    source_id: "ref-wikipedia-silhouette"
+    relevance: "Reference 'Silhouette' (passage on silhouette) informs 'Silhouette Read' in staging by supplying the underlying principle for this procedure: Fill the pose in black. Check the silhouette. Change the pose until it reads."
+}
+evidence {
+    source_id: "ref-wikipedia-silhouette-2"
+    relevance: "Reference 'Silhouette' (passage on silhouette) informs 'Silhouette Read' in staging by supplying the underlying principle for this procedure: Fill the pose in black. Check the silhouette. Change the pose until it reads."
 }
 related_guides: "staging-give-each-pose-one-line"
 related_guides: "timing-add-anticipation"

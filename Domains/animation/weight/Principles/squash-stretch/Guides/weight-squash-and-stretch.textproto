@@ -1,39 +1,51 @@
 id: "weight-squash-and-stretch"
 principle_id: "squash-stretch"
 title: "Use squash and stretch to show force"
-when: "The ball hits the floor and stays round."
-when_not: "The scope of 'Squash Stretch' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Squashing a bouncing ball vertically to half its height while keeping its width unchanged — ball looks like shrinking deflating disc losing mass instead of elastic rubber compressing."
+when_not: "When the bounded break condition holds: Use no squash on a rigid object. State the material."
+prerequisites: "Current weight artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for animation"
 steps {
-  instruction: "Squash on impact"
-  condition: "always"
-  expected: "Observable result after completing 'Squash on impact'"
+    instruction: "Compute volume conservation for simple spherical/ellipsoidal shapes (volume proportional to width^2 * height for squash assuming axial symmetry -> width multiplier ≈ 1 / sqrt(height_ratio); e.g. height squashed to 50% (0.5 ratio) -> width expands to 1/sqrt(0.5) ≈ 1.414 = 141% width!)"
+    condition: "During application of this principle"
+    expected: "Squashed height and widened width calculated to preserve volume"
 }
 steps {
-  instruction: "Stretch on the fast move"
-  condition: "always"
-  expected: "Observable result after completing 'Stretch on the fast move'"
+    instruction: "Apply stretch on fast acceleration phase: elongate along direction of motion (height increases, width narrows by reciprocal sqrt) and orient stretch axis along actual motion arc direction (diagonal velocity = diagonal stretch ellipse, never vertical stretch when moving horizontally!)"
+    condition: "During application of this principle"
+    expected: "Stretch axis aligned with velocity vector"
 }
 steps {
-  instruction: "Keep volume the same"
-  condition: "always"
-  expected: "Observable result after completing 'Keep volume the same'"
+    instruction: "Keep volume loss subtle on rigid bodies vs exaggerated on elastic flesh (rigid bone/wood/skull barely deforms 2–3%; skin/fat cheeks 10–20%; classic cartoon water balloon/bean up to 30–40%) and apply localized squash-stretch on soft body parts while keeping underlying skull/skeleton rigid where needed"
+    condition: "During application of this principle"
+    expected: "Rigid bones stay rigid, soft tissues deform around them"
+}
+steps {
+    instruction: "Add impact squash frame AFTER contact with ground (squash happens as body absorbs impact force for 2–3 frames at bottom contact, then rebounds into stretch on recoil launch) and smear/fast-motion streak frame during extreme speed peak if needed to bridge huge spacing between stretched keyframes"
+    condition: "During application of this principle"
+    expected: "Squash placed at impact contact frames, stretch placed along fast launch/air frames"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Squash Stretch code artifact 1"
-  language: "rust"
-  body: "pub fn volume(w: f32, h: f32) -> f32 { w * h }"
+    kind: ARTIFACT_KIND_CODE
+    label: "Volume-preserving squash and stretch calculator (Python)"
+    language: "python"
+    body: "from math import sqrt\n\ndef deform_for_height_change(ratio):\n    \"\"\"ratio = new_height / base_height (axis aligned with motion).\n    Conserves ellipse volume V ~ w^2 * h (circular cross-section).\"\"\"\n    if ratio <= 0:\n        raise ValueError('height ratio must be > 0')\n    width_mult = 1.0 / sqrt(ratio)\n    return {'height_ratio': round(ratio, 3), 'width_ratio': round(width_mult, 3)}\n\nfor phase, r in [('launch stretch fast', 1.35), ('apex neutral', 1.0), ('impact squash hard', 0.55)]:\n    d = deform_for_height_change(r)\n    print(f'{phase:22s}: H x{d[\"height_ratio\"]}  W x{d[\"width_ratio\"]}  (w^2*h = {round(d[\"width_ratio\"]**2 * d[\"height_ratio\"], 3)})')"
 }
-pitfalls: "The ball looks like a stone"
-pitfalls: "The impact has no force"
+fallbacks {
+    condition: "When the bounded break condition holds: Use no squash on a rigid object. State the material."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to weight rules before proceeding."
+}
+pitfalls: "A ball that keeps its shape looks hard and weightless."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use no squash on a rigid object. State the materia...)."
 verify {
-  method: "observation"
-  pass_condition: "The form deforms on impact"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Volume-preserving squash and stretch calculator (Python))"
+    pass_condition: "Produced output satisfies the rule: Use squash and stretch to show force while keeping volume"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The volume stays constant"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Squashed height and widened width calculated to preserve volume (and subsequent step outcome 'Stretch axis aligned with velocity vector') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-animation"
+sources: "ref-wikipedia-squash-and-stretch"
+sources: "ref-wikipedia-twelve-basic-principles-of-a-6"

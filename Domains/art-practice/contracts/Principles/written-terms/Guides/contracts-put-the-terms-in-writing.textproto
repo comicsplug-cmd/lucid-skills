@@ -1,39 +1,50 @@
 id: "contracts-put-the-terms-in-writing"
 principle_id: "written-terms"
 title: "Put the fee, date, scope, and rights in writing"
-when: "A client changes the scope with no written limit."
-when_not: "The scope of 'Written Terms' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Starting 6-week mural commission on verbal 'we'll pay you around 5k, whenever it looks done' from café owner — after 4 weeks owner changes theme twice, demands repainting whole wall free, and pays half fee claiming mural 'doesn't match vibe' with no defined vibe."
+when_not: "When the bounded break condition holds: Start work with no writing only for a small gift. State the gift."
+prerequisites: "Current contracts artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for art-practice"
 steps {
-  instruction: "Write the fee, date, scope, and rights"
-  condition: "always"
-  expected: "Observable result after completing 'Write the fee, date, scope, and rights'"
+    instruction: "Write and sign written commission agreement BEFORE purchasing materials or starting sketches covering: (1) exact scope & deliverables (wall dimensions in m, medium/surface, subject/concept approved in one sentence, number of sketches/concepts included, number of REVISION ROUNDS included — e.g. 2 revision rounds on concept sketch, after final sketch approval major changes treated as new scope billed separately)"
+    condition: "During application of this principle"
+    expected: "Deliverables, concept approval, and revision round cap specified in writing"
 }
 steps {
-  instruction: "Send it"
-  condition: "always"
-  expected: "Observable result after completing 'Send it'"
+    instruction: "Lock payment schedule with upfront deposit and milestone payments (standard structure: 30–50% non-refundable booking deposit before start, 25–30% on final sketch approval before paint on wall, remaining balance on completion before release of high-res digital files/rights or net-14 on physical delivery)"
+    condition: "During application of this principle"
+    expected: "Deposit cleared in bank account before material purchase or studio hours booked"
 }
 steps {
-  instruction: "Get a signed copy"
-  condition: "always"
-  expected: "Observable result after completing 'Get a signed copy'"
+    instruction: "Include kill/cancellation fee clause (if client cancels after start: deposit retained + fees for work stages completed to date + non-cancellable material costs incurred; if cancelled after final design approved before execution, client pays >=50% total fee)"
+    condition: "During application of this principle"
+    expected: "Kill-fee schedule tied to project stage stated clearly"
+}
+steps {
+    instruction: "Define delivery/completion date, dependencies (client must provide access/scaffolding wall prep approvals by date X — delays by client shift delivery day-for-day), rights/licence scope, credit line, and both parties' signatures with dates"
+    condition: "During application of this principle"
+    expected: "Signed copy held by artist before starting execution"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Written Terms code artifact 1"
-  language: "rust"
-  body: "pub fn complete(terms: u32) -> bool { terms >= 4 }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Commission one-page core terms checklist with numbers"
+    body: "COMMISSION AGREEMENT — Artist: R. Okafor | Client: Bellwether Bakery Ltd\n1. Scope & Deliverables:\n   - Interior acrylic mural on pre-primed plaster wall, 4.2 m wide x 2.6 m high, north dining room.\n   - Subject concept: stylised local wheat-to-loaf process timeline (ONE approved theme statement signed).\n   - Included pre-work: 2 initial rough concept options (A4 colour sketches) + 1 final detailed colour sketch at scale.\n2. Revisions & Scope Changes:\n   - Included: 2 rounds of minor revisions to final sketch (colour tweaks, small element swap <=15% area) BEFORE paint starts.\n   - Out-of-scope: repainting wall sections after Client signs off final sketch OR theme change after Round 2 -> billed at $85/hr with written change order and schedule extension signed before extra work.\n3. Fees & Payment Schedule (Total $6,000 + materials $850 estimated):\n   - $2,000 non-refundable booking deposit — due on signing (clears before material order).\n   - $2,000 on Client written approval of final colour sketch (before paint touches wall).\n   - $2,000 + actual receipted materials balance — due on installation completion sign-off.\n4. Kill / Cancellation Fees (Client cancels):\n   - Before concept sketches delivered: $2,000 deposit retained.\n   - After sketch delivery, before sketch approval: $3,500 total payable (deposit credited toward this).\n   - After final sketch approval: $5,000 total payable (materials non-refundable extra).\n5. Timeline & Site Dependencies:\n   - On-wall painting window: 10 working days starting March 9, 2027 — conditional on Client providing wall prepped, primed, dry, scaffold hired, and power/water access on March 9. Client delay shifts completion day-for-day.\n6. Rights & Photo Documentation:\n   - Copyright remains Artist's; Client receives non-exclusive licence to display physical mural on premises. Commercial merchandise reproduction requires separate licence.\n   - Artist may photograph mural and use photos in portfolio/promotion (client tag/credit appreciated).\n7. Signatures: Artist __________ Date ____   Client __________ Date ____"
 }
-pitfalls: "The client adds three revisions with no fee"
-pitfalls: "No one remembers the delivery date"
+fallbacks {
+    condition: "When the bounded break condition holds: Start work with no writing only for a small gift. State the gift."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to contracts rules before proceeding."
+}
+pitfalls: "A spoken term cannot be enforced and gets forgotten."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Start work with no writing only for a small gift. ...)."
 verify {
-  method: "observation"
-  pass_condition: "The terms are written"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Commission one-page core terms checklist with numbers)"
+    pass_condition: "Produced output satisfies the rule: Write the fee, the date, the scope, and the rights before the work starts"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "A signed copy exists before work"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Deliverables, concept approval, and revision round cap specified in writing (and subsequent step outcome 'Deposit cleared in bank account before material purchase or studio hou') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-art-practice"
+sources: "ref-wikipedia-contract"
+sources: "ref-wikipedia-contract-2"

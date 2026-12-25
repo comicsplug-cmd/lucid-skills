@@ -1,0 +1,45 @@
+domain: "curation"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "acf711aee55f1920e6f5c6efd7215c4ddc52d1e1"
+scores {
+    task_id: "cur-vague-theme-label-bloat"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (one question and redundancy cut: absent [(one question|question).{0,60}(cut|remove|sel]); C2=FAIL (per-work rationale with neighbour dialogue: absent [(rationale|reason).{0,30}each work|neighbour|]); C3=FAIL (65–95 word one-idea label structure: absent [(65|80|90|100).{0,15}words.{0,40}one (idea|wo])"
+}
+scores {
+    task_id: "cur-vague-theme-label-bloat"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (one question and redundancy cut: matched [(one question|question).{0,60}(cut|remove|sel]); C2=PASS (per-work rationale with neighbour dialogue: matched [(rationale|reason).{0,30}each work|neighbour|]); C3=PASS (65–95 word one-idea label structure: matched [(65|80|90|100).{0,15}words.{0,40}one (idea|wo])"
+}
+scores {
+    task_id: "cur-labels-glare-lux-confusion"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=FAIL (label adjacent at reading height: absent [(15|20|adjacent|same wall).{0,40}label.{0,40}]); C2=PASS (matte anti-glare label 180 lux separate from 50 lux art: matched [(matte|anti-glare).{0,30}(180|label)|50 lux.{]); C3=FAIL (open observation questions not trivia dates: absent [open observation prompts|requiring looking at])"
+}
+scores {
+    task_id: "cur-labels-glare-lux-confusion"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (label adjacent at reading height: matched [(15|20|adjacent|same wall).{0,40}label.{0,40}]); C2=PASS (matte anti-glare label 180 lux separate from 50 lux art: matched [(matte|anti-glare).{0,30}(180|label)|50 lux.{]); C3=PASS (open observation questions not trivia dates: matched [open observation prompts|requiring looking at])"
+}
+scores {
+    task_id: "cur-entry-blind-partition-riders"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (entry threshold sightline and anchor placement: absent [(threshold|entry).{0,40}(sightline|sight|view]); C2=FAIL (package riders rejected on rationale: absent [(package riders|package deal).{0,40}(Reject|r]); C3=FAIL (argument sequence across rooms: absent [(room|sequence).{0,30}(progression|argument|q])"
+}
+scores {
+    task_id: "cur-entry-blind-partition-riders"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (entry threshold sightline and anchor placement: matched [(threshold|entry).{0,40}(sightline|sight|view]); C2=PASS (package riders rejected on rationale: matched [(package riders|package deal).{0,40}(Reject|r]); C3=PASS (argument sequence across rooms: matched [(room|sequence).{0,30}(progression|argument|q])"
+}

@@ -1,39 +1,50 @@
 id: "concept-state-why-each-work-is-in"
 principle_id: "selection-reason"
 title: "Write the reason for each selected work"
-when: "A work is in the show because it was available."
-when_not: "The scope of 'Selection Reason' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Curator selects works because they are easy loans from friendly collectors or match blue carpet in gallery, then writes generic label excuses afterwards so room has no internal reason for works to sit next to each other."
+when_not: "When the bounded break condition holds: Keep a work for a context section only with a stated reason. State it."
+prerequisites: "Current concept artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for curation"
 steps {
-  instruction: "Write the reason for each work"
-  condition: "always"
-  expected: "Observable result after completing 'Write the reason for each work'"
+    instruction: "Write selection rationale card for EACH work before floor-plan lock with four fields: (1) question role (what part of exhibition argument it carries), (2) formal mechanism (what specific visual/material quality makes this work demonstrate that point better than alternatives), (3) neighbour dialogue (why placed beside its specific neighbouring works — comparison, contrast, scale shift, chronological tension), (4) logistics feasibility (loan availability, conservation status, weight/dimensions vs wall span)"
+    condition: "During application of this principle"
+    expected: "Four-field rationale card filled for 100% of candidate works"
 }
 steps {
-  instruction: "Check it against the question"
-  condition: "always"
-  expected: "Observable result after completing 'Check it against the question'"
+    instruction: "Cross-check each pair of adjacent works: write one sentence stating what viewer learns by seeing A next to B that they would NOT learn seeing A alone"
+    condition: "During application of this principle"
+    expected: "Every adjacency pair has stated comparative reason"
 }
 steps {
-  instruction: "Remove works with no reason"
-  condition: "always"
-  expected: "Observable result after completing 'Remove works with no reason'"
+    instruction: "Run elimination pass on redundancy and prestige-only loans: flag works scoring 0 on question role (borrowed because collector offered package deal 'take 4 to get the famous 1') and negotiate dropping package riders with lender or moving to study room"
+    condition: "During application of this principle"
+    expected: "Zero unexamined 'package deal' filler works on main argument walls"
+}
+steps {
+    instruction: "Balance loans/insurance/conservation feasibility with thesis: never force fragile light-sensitive watercolour into bright window wall because selection concept needs it — if conservation limit conflicts, substitute safer work serving same argument role rather than compromising object safety"
+    condition: "During application of this principle"
+    expected: "Conservation status cleared per work placement"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Selection Reason code artifact 1"
-  language: "rust"
-  body: "pub fn selected(reason: &str) -> bool { !reason.trim().is_empty() }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Work selection rationale card and adjacency logic"
+    body: "Exhibition question: 'How does repeated drawing of one site change what counts as accuracy?'\n\nWork #07 — graphite on cartridge paper, 29 x 21 cm, dated 14 Feb 1998.\n  1. Question role: Shows artist's FIRST notation of exact measurement grid — ruler-straight perspective lines measuring brick courses (accuracy as geometric measurement).\n  2. Formal mechanism: faint construction grid (every 1.5 cm) remains visible beneath dark cross-hatching, and artist wrote measured notes ('window sill 42 cm') in margin.\n  3. Neighbour dialogue: Hang directly beside Work #08 (same window drawn 20 years later, 2018 — grid erased, drawn in broad charcoal smudge from memory). Pair lets visitor compare 'measured site' vs 'remembered site' at same window; in isolation #07 reads merely academic.\n  4. Feasibility: paper in good condition -> lux limit <=50 lux, frame depth 3 cm fits alcove rail; loan confirmed by private lender (no package riders).\n\nAdjacency rejection example -> Originally Work #06 (bright tourist postcard lithograph of same street) was placed next to #07 because 'same street address'. Rejected: postcard's connection is geographic souvenir, not drawing accuracy method; moved #07 beside #08 where visual argument actually lives.\n\nCut example -> Work #22 by famous artist offered ONLY if museum also borrows lender's three decorative ceramics -> fails Question role field (cannot write mechanism linking ceramics to repeated drawing accuracy) -> politely decline package, find standalone work for that argument beat."
 }
-pitfalls: "The work is present because it is famous"
-pitfalls: "The reason does not answer the question"
+fallbacks {
+    condition: "When the bounded break condition holds: Keep a work for a context section only with a stated reason. State it."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to concept rules before proceeding."
+}
+pitfalls: "A work with no reason weakens the idea and the label."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Keep a work for a context section only with a stat...)."
 verify {
-  method: "observation"
-  pass_condition: "Each work has a written reason"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Work selection rationale card and adjacency logic)"
+    pass_condition: "Produced output satisfies the rule: Write the reason that each work is in the show"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The reason answers the question"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Four-field rationale card filled for 100% of candidate works (and subsequent step outcome 'Every adjacency pair has stated comparative reason') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-curation"
+sources: "ref-wikipedia-museum"
+sources: "ref-wikipedia-museum-2"

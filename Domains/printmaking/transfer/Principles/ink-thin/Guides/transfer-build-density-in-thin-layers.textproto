@@ -1,39 +1,50 @@
 id: "transfer-build-density-in-thin-layers"
 principle_id: "ink-thin"
 title: "Build density with thin ink layers"
-when: "Fine lines fill with ink and disappear."
-when_not: "The scope of 'Ink Thin' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Mixing oil-based relief/screen printing ink into a thick 2 mm buttery slather on roller or squeegee to get rich dark colour in one pass — ink fills linocut crevices, bridges halftone dots on screen, and oozes sideways under pressure into blotchy edges."
+when_not: "When the bounded break condition holds: Use thick ink only for a bold relief block. State the style."
+prerequisites: "Current transfer artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for printmaking"
 steps {
-  instruction: "Apply a thin ink layer"
-  condition: "always"
-  expected: "Observable result after completing 'Apply a thin ink layer'"
+    instruction: "Understand relief and screen ink transfer physics: thick ink film cannot shear cleanly under roller/squeegee — it squashes sideways filling counter-forms and creates halo squeeze-out around block edges"
+    condition: "During application of this principle"
+    expected: "Thin-film target principle stated (ink film micrometres thick, not millimetres)"
 }
 steps {
-  instruction: "Print the layer"
-  condition: "always"
-  expected: "Observable result after completing 'Print the layer'"
+    instruction: "Adjust ink body with appropriate modifier, never random kitchen oil: add stiff tack reducer / transparent base extender in small increments (5–10% by weight for relief inks; fine screen printing medium extender for screen inks) to achieve working tack while retaining pigment strength"
+    condition: "During application of this principle"
+    expected: "Modified ink rolls into velvety matte micro-foam with fine hiss sound ('orange peel' micro-texture test)"
 }
 steps {
-  instruction: "Add another layer for density"
-  condition: "always"
-  expected: "Observable result after completing 'Add another layer for density'"
+    instruction: "Lay down multiple thin uniform ink passes (for relief: charge brayer with thin ink on inking slab until brayer rolls with even velvet sound, roll plate 3–4 passes in alternating directions checking full coverage by eye before printing; for screen: flood screen lightly then single crisp squeegee stroke at 60–75° angle with sharp durometer blade and moderate even pressure)"
+    condition: "During application of this principle"
+    expected: "Ink transfers only to raised printing surface (relief cut-away valleys stay pure clean paper white without grey ink-film haze)"
+}
+steps {
+    instruction: "Build deeper dark values by overprinting a second registered colour pass (transparent/tranparentized glaze ink colour over first dry layer — e.g. warm black second pass over cool grey first pass) rather than piling one wet thick layer"
+    condition: "During application of this principle"
+    expected: "Overprint layer allowed sufficient dry time (24–72h surface dry depending on oil ink oxidation and paper absorbency) before next pass"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Ink Thin code artifact 1"
-  language: "rust"
-  body: "pub fn density(passes: u32, per_pass: f32) -> f32 { passes as f32 * per_pass }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Two-layer thin overprint vs thick single-pass woodcut"
+    body: "Print: two-colour linocut 25 x 35 cm, warm black over warm grey key block or two-block colour woodcut.\n\nBefore (thick single-pass ink):\n  Roll 3 full brayer loads onto block without re-inking slab evenly -> ink film ~80 µm thick -> at press rollers paper emboss pushes ink sideways: 0.6 mm fine cut lines between tree branches clog shut into solid black bars; paper picks up grey ink smudge in carved white sky valleys (dirty 'ink squash' halo around every black stroke).\n\nAfter (thin film + two-pass density):\n  Pass 1 — base colour (warm light grey):\n    Mix relief ink with transparent extender 6% by weight + tiny black pigment (ratio ~30 parts base grey : 1 part black ink).\n    Roll ink on glass slab in tight figure-8s until ink sounds tacky-smooth ('zzzzip' micro-hiss, glossy matte velvety film — NOT wet mirror shine).\n    Charge block with clean brayer: 3 passes vertical + 3 passes horizontal, lift brayer cleanly at end.\n    Print on dampened 250gsm paper at even baren/hand-burnishing pressure (or press pressure setting #2).\n    Inspect -> carved sky valleys 100% pure paper white (0 grey smudge), 0.6 mm branch gaps crisp white, grey tone smooth flat. Hang/dry flat interleaved with glassine 48h until surface dry to touch.\n\n  Pass 2 — deep dark overprint (rich black):\n    Mix black ink with 5% transparent base to keep tack lively and film thin.\n    Align second block (or overprint key block onto still same-registration sheet) to crosshair marks, print thin layer -> dark areas achieve deep velvety black (L* ~12) WITHOUT edge squeeze-out or line clogging.\n\nCheck -> magnifying glass 10x loupe on halftone/texture lines: white paper gutters remain open between lines."
 }
-pitfalls: "The fine lines close up"
-pitfalls: "The print looks blotchy"
+fallbacks {
+    condition: "When the bounded break condition holds: Use thick ink only for a bold relief block. State the style."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to transfer rules before proceeding."
+}
+pitfalls: "Thick ink fills the fine lines and closes the image."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use thick ink only for a bold relief block. State ...)."
 verify {
-  method: "observation"
-  pass_condition: "Each ink layer is thin"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Two-layer thin overprint vs thick single-pass woodcut)"
+    pass_condition: "Produced output satisfies the rule: Use thin ink layers and build density with more passes"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Fine lines stay open"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Thin-film target principle stated (ink film micrometres thick, not millimetres) (and subsequent step outcome 'Modified ink rolls into velvety matte micro-foam with fine hiss sound ') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-printmaking"
+sources: "ref-wikipedia-printing-ink"
+sources: "ref-wikipedia-printing-ink-2"

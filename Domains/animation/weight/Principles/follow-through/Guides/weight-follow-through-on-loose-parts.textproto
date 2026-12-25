@@ -1,39 +1,50 @@
 id: "weight-follow-through-on-loose-parts"
 principle_id: "follow-through"
 title: "Let loose parts finish after the body stops"
-when: "The cape stops at the same frame as the body."
-when_not: "The scope of 'Follow Through' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Animating character stopping abruptly with long hair, scarf, sleeves, and earrings freezing in mid-air on the exact same frame as torso stops — looks like stiff cardboard cutout glued to a broomstick."
+when_not: "When the bounded break condition holds: Stop the loose parts at once only for a stiff robot. State the robot."
+prerequisites: "Current weight artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for animation"
 steps {
-  instruction: "Stop the main body"
-  condition: "always"
-  expected: "Observable result after completing 'Stop the main body'"
+    instruction: "Separate character body into root mass (pelvis/hips — main driver of locomotion) and primary chain (torso/shoulders) and secondary appendages (hair strands, ponytail, scarf ends, coat hem, cuffs, tail, loose jewellery) with delayed timing offsets (1–4 frames lag per joint segment depending on stiffness/weight)"
+    condition: "During application of this principle"
+    expected: "Appendage joints offset in time relative to parent root by 1–4 frames"
 }
 steps {
-  instruction: "Continue hair and cloth"
-  condition: "always"
-  expected: "Observable result after completing 'Continue hair and cloth'"
+    instruction: "Animate appendages using overlapping action from physics chain: when root accelerates forward, appendage drags behind (displaces opposite to acceleration); when root stops abruptly, appendage's momentum carries it PAST stop point along follow-through arc before swinging back (overshoot)"
+    condition: "During application of this principle"
+    expected: "Appendage overshoots stop point after body halts"
 }
 steps {
-  instruction: "Settle them after"
-  condition: "always"
-  expected: "Observable result after completing 'Settle them after'"
+    instruction: "Settle loose parts with damping decaying oscillation (pendulum swing back decreasing amplitude over 4–8 frames, never infinite loop or instant rigid snap on body stop frame)"
+    condition: "During application of this principle"
+    expected: "Follow-through oscillation decays over 4–8 frames smoothly"
+}
+steps {
+    instruction: "Check hair/cloth motion arcs (path of action arcs traced through frame drawings — overlapping action follows arcs in 3D space, not straight-line point-to-point flicker)"
+    condition: "During application of this principle"
+    expected: "Appendage tip paths trace smooth arcs without jittery linear pops"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Follow Through code artifact 1"
-  language: "rust"
-  body: "pub fn settles(after: u32, stop: u32) -> bool { after > stop }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Follow-through spacing chart: runner halts — ponytail & coat tail"
+    body: "Action: runner sprints right and brakes to sudden halt in 6 frames (frames 20–26), 24 fps.\n\nTime offsets (parent-child drag chain: pelvis -> spine -> neck -> head -> hair root -> hair mid -> hair tip):\n  Frame   | Runner hips / torso position          | Ponytail tip position (3-frame lag per segment) | Coat hem position\n  --------+---------------------------------------+------------------------------------------------+---------------------\n  f18     | stride forward x=60 cm                | trailing back-left at x=42 cm                  | billowing behind x=35 cm\n  f20     | brakes! foot plants, hips slow to x=72 | still swinging forward following momentum      | still flying forward high\n  f22     | body STOPS at x=76 cm (upright brace)  | hair mid at x=70 -> hair tip whips PAST head    | coat hem continues forward past legs x=88\n  f24     | head nods forward slightly then back  | ponytail reaches max overshoot forward x=95 cm  | coat hem peaks forward x=104\n  f26     | torso settles still at x=76           | hair swings BACK toward x=80 (damped return)   | coat drops down and swings back x=90\n  f30     | still still                           | ponytail settles on back x=74 (gravity drop)    | coat settles against legs x=76\n  f34     | settled                               | small secondary bounce settles by f36          | fully still by f34\n\nKey observation -> frame 22: body is motionless at x=76, hair tip and coat hem STILL MOVING forward (overlapping action = 'while one part moves, another moves; when one part stops, another still moves').\nCloth drape note -> light silk scarf lags MORE and swings WIDER (lower inertia? actually lower mass -> higher air drag response fast whip; heavy wool coat lags slower with wider arc and settles slowly — heavier material = slower follow-through curve and less high-frequency bounce!)."
 }
-pitfalls: "The cape looks glued to the back"
-pitfalls: "The stop looks frozen"
+fallbacks {
+    condition: "When the bounded break condition holds: Stop the loose parts at once only for a stiff robot. State the robot."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to weight rules before proceeding."
+}
+pitfalls: "A stop with no follow-through looks frozen."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Stop the loose parts at once only for a stiff robo...)."
 verify {
-  method: "observation"
-  pass_condition: "Loose parts finish after the body"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Follow-through spacing chart: runner halts — ponytail & coat)"
+    pass_condition: "Produced output satisfies the rule: Let the loose parts finish after the main body stops"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The settle reads as weight"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Appendage joints offset in time relative to parent root by 1–4 frames (and subsequent step outcome 'Appendage overshoots stop point after body halts') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-animation"
+sources: "ref-wikipedia-twelve-basic-principles-of-a-4"
+sources: "ref-wikipedia-twelve-basic-principles-of-a-5"

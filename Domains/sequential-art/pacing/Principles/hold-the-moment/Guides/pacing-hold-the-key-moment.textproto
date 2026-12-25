@@ -1,39 +1,50 @@
 id: "pacing-hold-the-key-moment"
 principle_id: "hold-the-moment"
 title: "Hold the key moment with size or silence"
-when: "The confession sits in a tiny panel with dialogue."
-when_not: "The scope of 'Hold The Moment' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Drawing the emotional climax kiss/revelation in a tiny postage-stamp panel squeezed into bottom-right corner alongside 7 other panels, right before turning page — reader skims past climax in 0.4 seconds without feeling anything."
+when_not: "When the bounded break condition holds: Keep the moment small only for a quick gag. State the gag."
+prerequisites: "Current pacing artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for sequential-art"
 steps {
-  instruction: "Find the key moment"
-  condition: "always"
-  expected: "Observable result after completing 'Find the key moment'"
+    instruction: "Identify page or sequence's single emotional peak / key reveal moment (first kiss, face reveal, gunshot silence after explosion, body hitting water)"
+    condition: "During application of this principle"
+    expected: "Key moment panel flagged in page script before layout"
 }
 steps {
-  instruction: "Make its panel larger or wordless"
-  condition: "always"
-  expected: "Observable result after completing 'Make its panel larger or wordless'"
+    instruction: "Expand key moment's visual weight: give it 2x–4x normal panel area (half-page or full-page splash panel, wide cinematic panel spanning full page width) OR place it as full splash on next page after building anticipation on preceding page (use PAGE TURN as dramatic curtain — put setup question on right-hand page so turning page lands directly on reveal splash!)"
+    condition: "During application of this principle"
+    expected: "Key moment panel occupies dominant area or page-turn reveal position"
 }
 steps {
-  instruction: "Check the page turn"
-  condition: "always"
-  expected: "Observable result after completing 'Check the page turn'"
+    instruction: "Remove or minimize dialogue inside key moment panel — use silent wordless moment (let facial expression, posture, light, and environmental detail carry beat) or one short resonant line max"
+    condition: "During application of this principle"
+    expected: "Key moment panel contains <=1 short dialogue line or pure wordless art"
+}
+steps {
+    instruction: "Use smaller tighter faster panels leading INTO key moment (rapid staccato beats compress time) so sudden large still panel creates rhythmic halt readers physically slow down to read"
+    condition: "During application of this principle"
+    expected: "Pacing rhythm before vs at moment shows clear tempo contrast"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Hold The Moment code artifact 1"
-  language: "rust"
-  body: "pub fn hold(scale: f32) -> bool { scale > 1.0 }"
+    kind: ARTIFACT_KIND_DIAGRAM
+    label: "Page-turn reveal and panel-size pacing layout"
+    body: "Left-hand page (verso, page 12) — SETUP & ACCELERATION:            Right-hand page (recto, page 13) — THE HELD MOMENT:\n+-----------------------------+   +-----------------------------+   +--------------------------------------------------+\n| [P1 wide: corridor  quiet]  |   | [P1 wide: door handle turns]  |   |                                                  |\n+--------------+--------------+   +--------------+--------------+   |                                                  |\n| [P2 small]   | [P3 small]   |   | [P4 small]   | [P5 small]   |   |          BIG SILENT SPLASH (wordless)            |\n| footsteps    | shadow hand  |   | door cracks  | her breath   |   |   Doorway opens: childhood bedroom untouched     |\n+--------------+--------------+   +--------------+--------------+   |   since 1998 — dust in morning light, her hand   |\n| [P6 narrow wide — text 'Keys still work.']      |                  |   frozen on frame; ONE tiny moth by window.      |\n+-----------------------------------------------+                  |                                                  |\n                                                                   +--------------------------------------------------+\n\nPage-turn mechanics:\n  - Page 12 (left when open in English book) holds narrow strip at bottom: 'The lock still turns.' -> page turn acts as physical curtain between question and answer.\n  - Page 13 (right — first thing seen on turning page!) is FULL-WIDTH large splash (~85% of page area), ZERO dialogue balloons.\n  - Reader physically turns page and stops -> eye rests on details (moth, dust beam) for several seconds.\n\nAnti-pattern -> placing splash on page 12 bottom-right (reader's eye jumps ahead across gutter before finishing page 11 dialogue!) or splitting key reveal across bottom-right panel 6 + bottom-left next page with big ad box interruption."
 }
-pitfalls: "The key moment passes in one glance"
-pitfalls: "The page turn lands on the wrong beat"
+fallbacks {
+    condition: "When the bounded break condition holds: Keep the moment small only for a quick gag. State the gag."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to pacing rules before proceeding."
+}
+pitfalls: "A key moment in a small panel passes before the reader feels it."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Keep the moment small only for a quick gag. State ...)."
 verify {
-  method: "observation"
-  pass_condition: "The key moment holds the page"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Page-turn reveal and panel-size pacing layout)"
+    pass_condition: "Produced output satisfies the rule: Give an important moment a larger panel or a silent panel"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The panel size matches the beat"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Key moment panel flagged in page script before layout (and subsequent step outcome 'Key moment panel occupies dominant area or page-turn reveal position') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-sequential-art"
+sources: "ref-wikipedia-panel-comics"
+sources: "ref-wikipedia-comics-4"

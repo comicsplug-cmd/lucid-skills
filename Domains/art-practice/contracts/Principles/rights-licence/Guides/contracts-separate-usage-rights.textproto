@@ -1,39 +1,50 @@
 id: "contracts-separate-usage-rights"
 principle_id: "rights-licence"
 title: "Sell a licence for use, not the work itself"
-when: "The client reprints the work for years with no licence fee."
-when_not: "The scope of 'Rights Licence' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Selling a painting to a collector or delivering a mural/illustration to a brand for $3,000 and later discovering brand printed it on 500,000 T-shirts worldwide and sold NFTs because artist assumed 'I sold them the artwork so they own everything' or vice versa."
+when_not: "When the bounded break condition holds: Transfer the copyright only when the price covers it and the contract says so. State the price."
+prerequisites: "Current contracts artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for art-practice"
 steps {
-  instruction: "Name the rights that transfer"
-  condition: "always"
-  expected: "Observable result after completing 'Name the rights that transfer'"
+    instruction: "Separate two distinct property bundles explicitly: PHYSICAL ARTWORK TITLE (ownership of physical canvas/sculpture object — transfers on sale/delivery and payment) vs INTELLECTUAL COPYRIGHT (reproduction, adaptation, derivative, public display, distribution rights — stays with creator by default under copyright law unless transferred in a signed written assignment)"
+    condition: "During application of this principle"
+    expected: "Contract contains separate clauses for physical title and copyright"
 }
 steps {
-  instruction: "Name the licence that remains"
-  condition: "always"
-  expected: "Observable result after completing 'Name the licence that remains'"
+    instruction: "Default to LICENSING specific usage rights rather than assigning copyright outright: specify exact permitted media (e.g. 'use on 2 packaging SKUs only'), territory ('North America'), duration ('12 months from first publication'), exclusivity (exclusive vs non-exclusive — non-exclusive lets artist resell/license to others; exclusive commands higher fee), and sublicensing rights (allowed or forbidden)"
+    condition: "During application of this principle"
+    expected: "Licence grant states media, territory, duration, exclusivity, and sublicensing explicitly"
 }
 steps {
-  instruction: "Put both in the contract"
-  condition: "always"
-  expected: "Observable result after completing 'Put both in the contract'"
+    instruction: "Reserve all rights not expressly granted in writing to artist (residual clause: 'All rights not expressly granted herein are reserved by Artist, including right to create derivative works, reproduce as prints, and license other uses')"
+    condition: "During application of this principle"
+    expected: "Reservation of ungranted rights clause present in contract"
+}
+steps {
+    instruction: "Price licence scope beyond baseline (broader territory, perpetual buyout, or full copyright assignment costs significantly more — state buyout fee separately and warn that full copyright assignment forfeits artist's right to sell reproductions of their own image)"
+    condition: "During application of this principle"
+    expected: "Client offered clear menu of narrower licence vs extended buyout fees"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Rights Licence code artifact 1"
-  language: "rust"
-  body: "pub fn licensed(scope: &str, term: &str) -> bool { !scope.is_empty() && !term.is_empty() }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Licence grant vs full copyright assignment contract clauses"
+    body: "Commission: botanical watercolour for a tea brand's seasonal packaging.\n\nBEFORE (vague handshake — dispute trap):\n  Email text: 'Artist paints tea botanical for $2,500. Client can use image on packaging.'\n  Six months later brand puts painting on tote bags, mugs, and billboards in 12 countries and refuses extra fee claiming 'we paid for the artwork'. Artist has zero leverage.\n\nAFTER (explicit split + narrow licence):\n  1. Ownership of Original & Copyright: 'Artist retains full copyright in and to the Artwork and all intellectual property rights. Physical original watercolour, if supplied to Client, transfers in physical title only; ownership of physical object conveys NO reproduction rights.'\n  2. Limited Licence Grant: 'Artist grants Client a NON-EXCLUSIVE licence to reproduce the Artwork solely on front-of-pack and back-of-pack labels of Client's two tea SKUs (Green Sencha 50g, Jasmine Pearl 50g) in the territory of the United Kingdom and Ireland, for a term of TWELVE (12) months commencing on first commercial sale date. Sublicensing to third parties prohibited except contracted printer solely for manufacturing these packages.'\n  3. Reserved Rights: 'All rights not expressly granted are reserved to Artist, including fine-art prints, exhibition, books, editorial licensing, and personal portfolio display (Artist may display non-confidential final artwork in portfolio after public launch).'\n  4. Fee Menu for Expanded Rights (pre-agreed before signing):\n     - Extend UK/IE -> EU (27 states) for 12 months: +$1,200\n     - Add merchandise licence (non-apparel: mugs & tea tins): +40% of base licence fee per year\n     - Exclusive worldwide packaging licence (2 years, all tea categories): $7,500\n     - Full copyright assignment / buyout (irrevocable, all media forever, artist retains only moral rights & credit): $12,000 (discouraged unless client genuinely needs perpetual multi-brand ownership).\n\nKey rule -> Specify term expiry behaviour: at 12-month expiry licence terminates; client must stop new print runs within 60-day sell-off grace period of existing printed stock or renew licence in writing."
 }
-pitfalls: "The client claims full copyright"
-pitfalls: "The artist cannot sell prints of the work"
+fallbacks {
+    condition: "When the bounded break condition holds: Transfer the copyright only when the price covers it and the contract says so."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to contracts rules before proceeding."
+}
+pitfalls: "A buyer who thinks the copyright is included can block the artist's later use."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Transfer the copyright only when the price covers ...)."
 verify {
-  method: "observation"
-  pass_condition: "The contract names the rights"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Licence grant vs full copyright assignment contract clauses)"
+    pass_condition: "Produced output satisfies the rule: Sell the right to use the work, not the work itself, unless the contract says so"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The licence has a scope and a term"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Contract contains separate clauses for physical title and copyright (and subsequent step outcome 'Licence grant states media, territory, duration, exclusivity, and subl') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-art-practice"
+sources: "ref-wikipedia-copyright"
+sources: "ref-wikipedia-copyright-2"

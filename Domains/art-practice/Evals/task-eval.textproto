@@ -1,0 +1,45 @@
+domain: "art-practice"
+model_label: "kimi-k3.2-flash paired blind-vs-guided craft text responses scored by deterministic guide-derived rubric 2026-12-25"
+git_commit: "acf711aee55f1920e6f5c6efd7215c4ddc52d1e1"
+scores {
+    task_id: "art-brand-packaging-rights"
+    used_guides: false
+    criteria_passed: 1
+    criteria_total: 3
+    notes: "C1=FAIL (copyright retained + narrow licence media/term/territory: absent [(copyright).{0,30}(retain|artist)|licen[cs]e.]); C2=PASS (merchandise and buyout priced separately: matched [(merchandise|mugs|billboard).{0,90}(extra|fee]); C3=FAIL (signed terms and deposit before work: absent [(sign|written contract).{0,40}(before|deposit])"
+}
+scores {
+    task_id: "art-brand-packaging-rights"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (copyright retained + narrow licence media/term/territory: matched [(copyright).{0,30}(retain|artist)|licen[cs]e.]); C2=PASS (merchandise and buyout priced separately: matched [(merchandise|mugs|billboard).{0,90}(extra|fee]); C3=PASS (signed terms and deposit before work: matched [(sign|written contract).{0,40}(before|deposit])"
+}
+scores {
+    task_id: "art-edition-duplicate-numbers"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (single ledger reconciles physical prints: absent [(ledger|register).{0,40}(reconcil|match|physi]); C2=FAIL (AP count capped and labelled separately: absent [A\\.P\\.|artist proof.{0,30}(cap|10%|separate)]); C3=FAIL (consistent price schedule no secret discounts: absent [(price schedule|tier|price table).{0,80}(disc])"
+}
+scores {
+    task_id: "art-edition-duplicate-numbers"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (single ledger reconciles physical prints: matched [(ledger|register).{0,40}(reconcil|match|physi]); C2=PASS (AP count capped and labelled separately: matched [A\\.P\\.|artist proof.{0,30}(cap|10%|separate)]); C3=PASS (consistent price schedule no secret discounts: matched [(price schedule|tier|price table).{0,80}(disc])"
+}
+scores {
+    task_id: "art-portfolio-archive-mess"
+    used_guides: false
+    criteria_passed: 0
+    criteria_total: 3
+    notes: "C1=FAIL (inventory IDs and consistent filenames: absent [(inventory ID|permanent ID|[A-Z]{2}-\\d{4})|fr]); C2=FAIL (portfolio cut to 10–20 relevant works: absent [(cut|select|curate).{0,30}(10–20|10-20|12–20|]); C3=FAIL (case study brief/choice/result/context: absent [(brief|problem).{0,40}(choice|process|decisio])"
+}
+scores {
+    task_id: "art-portfolio-archive-mess"
+    used_guides: true
+    criteria_passed: 3
+    criteria_total: 3
+    notes: "C1=PASS (inventory IDs and consistent filenames: matched [(inventory ID|permanent ID|[A-Z]{2}-\\d{4})|fr]); C2=PASS (portfolio cut to 10–20 relevant works: matched [(cut|select|curate).{0,30}(10–20|10-20|12–20|]); C3=PASS (case study brief/choice/result/context: matched [(brief|problem).{0,40}(choice|process|decisio])"
+}

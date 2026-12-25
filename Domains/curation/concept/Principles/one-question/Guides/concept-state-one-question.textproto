@@ -1,39 +1,50 @@
 id: "concept-state-one-question"
 principle_id: "one-question"
 title: "Give the exhibition one question"
-when: "The show has no idea and reads as a list of works."
-when_not: "The scope of 'One Question' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Exhibition titled 'Intersections: Art, Nature and Time' — vague theme umbrella so lenders send 45 unrelated pretty paintings, three video loops, and a marble bench that happen to contain trees, and show says nothing coherent."
+when_not: "When the bounded break condition holds: Show two questions only for a survey. State the survey scope."
+prerequisites: "Current concept artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for curation"
 steps {
-  instruction: "Write the one question"
-  condition: "always"
-  expected: "Observable result after completing 'Write the one question'"
+    instruction: "Convert broad theme noun into ONE specific arguable question that artists/works can answer in different ways ('How does landscape painting change when the artist stays in one field for thirty winters instead of travelling to sublime vistas?' — specific, arguable, answerable by works)"
+    condition: "During application of this principle"
+    expected: "Question formulated as genuine open question, not slogan or marketing tagline"
 }
 steps {
-  instruction: "Test each work"
-  condition: "always"
-  expected: "Observable result after completing 'Test each work'"
+    instruction: "Build selection test: for each candidate work write one sentence on how it ANSWERS, COMPLICATES, or CHALLENGES that exact question (if writer can only say 'it is also a landscape', it fails selection test)"
+    condition: "During application of this principle"
+    expected: "Every candidate mapped to a distinct position on question"
 }
 steps {
-  instruction: "Remove works that do not answer"
-  condition: "always"
-  expected: "Observable result after completing 'Remove works that do not answer'"
+    instruction: "Run cut discipline: remove works that give identical answer already given by a stronger existing work (keep strongest representative and 1 contrasting counter-example, not 6 repetitions of same position) and remove 'famous name' loans that only attract crowd without answering question"
+    condition: "During application of this principle"
+    expected: "Exhibition sized so each work adds non-redundant argument step (typically 15–30 works for tight thesis show rather than 80 filler works)"
+}
+steps {
+    instruction: "Sequence argument spatially: rooms/sections correspond to sub-questions or tensions within main question (Room 1: repeated observation; Room 2: working the land vs picturing land; Room 3: seasonal decay vs preservation)"
+    condition: "During application of this principle"
+    expected: "Room order forms coherent progression of argument"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "One Question code artifact 1"
-  language: "rust"
-  body: "pub fn answers(question: &str, work: &str) -> bool { !question.is_empty() && !work.is_empty() }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Theme-slogan pruning to question-driven selection"
+    body: "Starting draft list: 42 works pitched under vague theme 'Water'.\n\nReframe into ONE curatorial question:\n  'What does a river look like when painters stop treating it as scenery and start treating it as a working system of labour, flood, and infrastructure?'\n\nTest candidates against question:\n  KEEP (distinct roles):\n    - Canaletto early 18th-c. wharf view: detailed barges and customs steps — river as commercial workplace.\n    - Constable cloud/river studies: river as measured meteorological force.\n    - 1970s industrial documentary photographs of canal locks: river reshaped by concrete engineering.\n    - Contemporary video of flood-gate sensor data projected over tidal painting: real-time hydrological control.\n  CUT (16 works removed):\n    - Three 'pretty blue river sunset' salon paintings -> answer different question (picturesque beauty); keep ONE only if contrasting naive scenery against working river makes tension explicit, otherwise cut all three.\n    - Famous lender-sponsored Monet water-lily canvas -> gorgeous, but answers 'optical colour in still pond', not labour/systems question; do not force into show just for marquee name.\n    - Two student copies of Canaletto -> redundant replicas, add zero argument.\n\nResult -> 18 works remaining, each assigned specific sentence: 'In Room 2 this work shifts from measuring flood to profiting from it — contrast directly with work #4 on opposite wall.'\nRule -> If you cannot finish sentence 'This work is in the show because it shows...' with content specific to THIS work (not just artist's fame), cut it."
 }
-pitfalls: "The show looks like a storage room"
-pitfalls: "No label states the idea"
+fallbacks {
+    condition: "When the bounded break condition holds: Show two questions only for a survey. State the survey scope."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to concept rules before proceeding."
+}
+pitfalls: "Two questions in one show make the selection look random."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Show two questions only for a survey. State the su...)."
 verify {
-  method: "observation"
-  pass_condition: "The show states one question"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Theme-slogan pruning to question-driven selection)"
+    pass_condition: "Produced output satisfies the rule: Give the exhibition one question"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "Each work answers the question"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Question formulated as genuine open question, not slogan or marketing tagline (and subsequent step outcome 'Every candidate mapped to a distinct position on question') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-curation"
+sources: "ref-wikipedia-curator"
+sources: "ref-wikipedia-curator-2"

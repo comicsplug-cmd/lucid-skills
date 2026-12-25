@@ -1,39 +1,50 @@
 id: "form-anchor-claims-in-details"
 principle_id: "description-anchor"
 title: "Anchor each claim in a visible detail"
-when: "The review praises the colour with no example."
-when_not: "The scope of 'Description Anchor' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Writing art review full of floating adjectives with zero visual evidence: 'The canvas is breathtakingly powerful, deeply haunting, and profoundly transcendent, vibrating with raw energy' — reader who has not seen painting learns nothing about what it looks like."
+when_not: "When the bounded break condition holds: Use an abstract claim only for a survey essay. State the survey scope."
+prerequisites: "Current form artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for art-criticism"
 steps {
-  instruction: "Write the claim"
-  condition: "always"
-  expected: "Observable result after completing 'Write the claim'"
+    instruction: "List specific visible formal features of artwork with exact locations before writing interpretive adjectives (where on canvas — upper-left quadrant, central band, lower-right corner — and what element: line thickness/angle, value step, hue temperature, texture impasto height, scale of figure relative to frame)"
+    condition: "During application of this principle"
+    expected: "Checklist of visible features with spatial coordinates completed"
 }
 steps {
-  instruction: "Add the visible detail"
-  condition: "always"
-  expected: "Observable result after completing 'Add the visible detail'"
+    instruction: "Translate every vague evaluative adjective into observable physical detail: replace 'powerful' with 'vertical 2-metre black stroke cutting across a pale 3-metre ground so dark band occupies 40% of surface with ragged knife-scraped edges'"
+    condition: "During application of this principle"
+    expected: "Every adjective paired with concrete visual referent in text"
 }
 steps {
-  instruction: "Remove the claim if no detail"
-  condition: "always"
-  expected: "Observable result after completing 'Remove the claim if no detail'"
+    instruction: "Verify writer has inspected object directly (in person or verified high-resolution images + recorded dimensions) and never invent details not visible (never claim 'visible impasto' if reproduction too low-res to tell brushwork vs weave)"
+    condition: "During application of this principle"
+    expected: "Every factual detail verifiable against actual work image/object"
+}
+steps {
+    instruction: "State medium, support, and approximate dimensions alongside composition inventory (a 30x30 cm miniature intensifies differently from 3x4 m mural — physical scale shapes response)"
+    condition: "During application of this principle"
+    expected: "Medium, dimensions, and scale facts stated accurately"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Description Anchor code artifact 1"
-  language: "rust"
-  body: "pub fn anchored(claim: &str, detail: &str) -> bool { !claim.is_empty() && !detail.is_empty() }"
+    kind: ARTIFACT_KIND_WORKED_EXAMPLE
+    label: "Vague adjective prose vs anchored formal description"
+    body: "Work examined (hypothetical review specimen): abstract painting, oil and charcoal on linen, 180 x 220 cm.\n\nBefore (unanchored praise blur):\n  'This magnificent painting radiates pure spiritual intensity. Its brilliant colours dance joyfully across the canvas in an explosive symphony that grips your soul from across the room.'\n  Problems: zero colour names, zero positions, zero scale, zero physical facts; 'joyfully' conflicts with 'explosive' without explanation.\n\nAfter (anchored formal description):\n  'Oil and charcoal on linen, 180 x 220 cm — wider than a standing viewer's arm span. Across the upper two-thirds, thin washes of dull zinc white and cool grey-green expose unprimed beige weave between brush marks. A single near-black charcoal band, about 18 cm wide and pressed in hard enough to flatten weave texture, cuts diagonally from 15 cm above the lower-left corner to the top-right edge. Two small cadmium-orange rectangles, each smaller than a paperback book, sit in the lower-right quadrant isolated from the diagonal. Light from left wall throws a faint cast shadow off raised ridges of black oil paint built up 3–4 mm along the lower band edge.'\n\nClaim anchored -> if writer next says 'the canvas feels claustrophobic', reader can check anchor: heavy 18 cm diagonal pressing from bottom-left over pale ground with dense orange blocks squeezed into far corner supports that specific felt pressure.\nnote: Describe like a witness testifying to someone standing blindfolded in front of the painting."
 }
-pitfalls: "The claim has no example"
-pitfalls: "The reader cannot see what the critic sees"
+fallbacks {
+    condition: "When the bounded break condition holds: Use an abstract claim only for a survey essay. State the survey scope."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to form rules before proceeding."
+}
+pitfalls: "A claim with no anchor makes the reader trust the critic or stop."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Use an abstract claim only for a survey essay. Sta...)."
 verify {
-  method: "observation"
-  pass_condition: "Each claim has a detail"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Vague adjective prose vs anchored formal description)"
+    pass_condition: "Produced output satisfies the rule: Anchor each claim in a visible detail"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "No claim floats without a reference"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Checklist of visible features with spatial coordinates completed (and subsequent step outcome 'Every adjective paired with concrete visual referent in text') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-art-criticism"
+sources: "ref-wikipedia-art-criticism"
+sources: "ref-wikipedia-art-theory"

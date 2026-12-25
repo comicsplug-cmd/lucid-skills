@@ -1,39 +1,50 @@
 id: "interpretation-name-a-second-reading"
 principle_id: "other-reading"
 title: "Name a second reading and reject it with a reason"
-when: "The review offers one meaning as the only one."
-when_not: "The scope of 'Other Reading' does not apply, or its deliberate break condition holds; apply the stated break branch instead."
+when: "Critic falls in love with one pet interpretation (e.g. 'every crack in this pot is a metaphor for post-war German guilt') and writes 1,500 words ignoring a simpler, better-supported explanation (the kiln cooled too fast because kiln shelf blocked circulation)."
+when_not: "When the bounded break condition holds: Keep one reading only for a short caption. State the caption limit."
+prerequisites: "Current interpretation artifact or brief for the task"
+prerequisites: "Reference constraints and audience or environment facts for art-criticism"
 steps {
-  instruction: "State a second reading"
-  condition: "always"
-  expected: "Observable result after completing 'State a second reading'"
+    instruction: "Generate at least one serious rival interpretation for key formal feature before committing essay thesis — ask 'what else could cause this effect, including material/technical accident rather than symbolic intent?'"
+    condition: "During application of this principle"
+    expected: "Rival explanation articulated fairly in strong form (steel-man, not straw-man)"
 }
 steps {
-  instruction: "State why you reject it"
-  condition: "always"
-  expected: "Observable result after completing 'State why you reject it'"
+    instruction: "Compare readings against criteria of coverage, parsimony, and context fit: how many specific features does each reading explain naturally without stretching? Does reading require ignoring awkward facts? Is material cause sufficient by itself?"
+    condition: "During application of this principle"
+    expected: "Comparison table scores readings on feature coverage and technical plausibility"
 }
 steps {
-  instruction: "Keep the better reading"
-  condition: "always"
-  expected: "Observable result after completing 'Keep the better reading'"
+    instruction: "Write explicit passage stating rival reading and exact reason why rejected, narrowed, or subordinated ('One could read the fissured rim as deliberate expressive anguish; however the crack runs strictly along glaze thickness crazing lines consistent with body-glaze thermal expansion mismatch...')"
+    condition: "During application of this principle"
+    expected: "Rejection stated with concrete technical or visual reason"
+}
+steps {
+    instruction: "Remain open to combining readings or downgrading certainty if rival explains physical facts better ('intended kiln effect PLUS expressive resonance for viewer' vs 'pure accident')"
+    condition: "During application of this principle"
+    expected: "Conclusion calibrated to strength of evidence rather than ego defence"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Other Reading code artifact 1"
-  language: "rust"
-  body: "pub fn has_rival(rival: &str) -> bool { !rival.is_empty() }"
+    kind: ARTIFACT_KIND_SPECIMEN
+    label: "Rival interpretation comparison matrix"
+    body: "Object: stoneware vessel with deep radial cracks through rim glaze; dark iron spots inside crack channels.\n\nObservation facts: cracks penetrate ONLY glaze layer (clay body underneath sound, uncracked when tapped/light tested); cracks ran before second low-temperature lustre firing? No — second firing only on handle; iron oxide pigment pooled dark inside crack fissures during single firing (iron glaze dyed fissure interiors dark brown from firing atmosphere).\n\nCandidate readings:\n  Reading A (symbolic 'wound trauma' metaphor):\n    - Supports: visual resemblance of dark branching fissures to scars; vessel fragility theme common in artist's interviews.\n    - Against: uniform crack spacing matching crazing network geometry, plus iron oxide flowed INTO fissures DURING kiln firing -> cracks existed BEFORE glaze vitrified/matured in kiln.\n  Reading B (process-driven glaze-fit crazing intentionally encouraged via thick glaze application):\n    - Supports: crack spacing uniform across thicker belly vs sparser on thin lip (classic thickness-dependent crazing physics); iron particles stained crack interiors in kiln -> cracks occurred while glaze was still porous/hot enough to take oxide stain; artist left piece unground/unfilled (deliberate retention of fired flaw).\n\nResolution in criticism text:\n  Reject pure post-hoc narrative Reading A as primary cause: 'It is tempting to read these dark fissures as accidental war wounds narrating damage. Yet oxide staining inside the crack channels shows the fissures opened during the firing itself, and their spacing tracks glaze thickness from belly to lip — a classic body–glaze expansion mismatch rather than physical trauma after firing. The stronger account is that Ibarra engineered an unstable glaze fit and chose to leave its network unfilled, letting kiln chemistry draw the surface pattern that viewers then experience as weathering or age.'\n\nRule -> rival reading gets real space and concrete technical/visual rebuttal, not dismissive 'some might wrongly think...' handwave."
 }
-pitfalls: "The reading looks final with no rival"
-pitfalls: "The critic hides the doubt"
+fallbacks {
+    condition: "When the bounded break condition holds: Keep one reading only for a short caption. State the caption limit."
+    strategy: "Follow the stated break branch if its condition holds and record justification and cost; otherwise narrow the task scope to interpretation rules before proceeding."
+}
+pitfalls: "A single reading with no rival looks like the only option."
+pitfalls: "Applying the rule outside its boundary (When the bounded break condition holds: Keep one reading only for a short caption. State t...)."
 verify {
-  method: "observation"
-  pass_condition: "A second reading is named"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "law compliance inspection (Rival interpretation comparison matrix)"
+    pass_condition: "Produced output satisfies the rule: Name a second reading and say why you reject it"
+    limit: "Criterion check inspects stated law on the inspected output; does not certify performance under unseen conditions"
 }
 verify {
-  method: "observation"
-  pass_condition: "The rejection has a reason"
-  limit: "Observation checks only the stated condition at check time; pair with domain judgment for context-specific side effects."
+    method: "step expected-outcome check"
+    pass_condition: "Step result verified: Rival explanation articulated fairly in strong form (steel-man, not straw-man) (and subsequent step outcome 'Comparison table scores readings on feature coverage and technical pla') is present in delivered result"
+    limit: "Step outcome check verifies observable output of these steps, not downstream effects outside this guide's scope"
 }
-sources: "example-art-criticism"
+sources: "ref-wikipedia-aesthetics"
+sources: "ref-wikipedia-aesthetics-2"
