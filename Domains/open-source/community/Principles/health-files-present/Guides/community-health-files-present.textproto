@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_MARKUP
+  label: "Health Files Present — CONTRIBUTING.md and CODE_OF_CONDUCT.md root files"
+  language: "markdown"
+  body: "# Rule: A public project carries its community health files where newcomers find them first.\n# Why: Defaults applied across a maintainer's repositories mean a newcomer never has to guess whether conduct and contribution rules exist.\n# CONTRIBUTING.md (excerpt) — published at repository root for every newcomer\n\n## How to contribute\n1. Open an issue before a large change -> wait for a maintainer to confirm the direction.\n2. Fork, create a branch, and run `make test` locally before opening a pull request.\n3. Keep pull requests focused on one concern; sign commits with `git commit -s`.\n\n## Community standards\nAll participants follow CODE_OF_CONDUCT.md (Contributor Covenant 2.1).\nReport conduct concerns to conduct@example.org; reports are handled by two maintainers.\n\n-> Both files sit at the repository root so GitHub/GitLab surfaces them on the new-issue and new-PR screens.\nRule: A public project carries its community health files where newcomers find them first.\nWhy: Defaults applied across a maintainer's repositories mean a newcomer never has to guess whether conduct and contribution rules exist.\nBreak: A tiny personal experiment may publish without health files until it accepts outside contributors. Inviting contributions without them is the defect."
+}
 pitfalls: "Defaults applied across a maintainer's repositories mean a newcomer never has to guess whether conduct and contribution rules exist."
 pitfalls: "Inviting contributions without them is the defect."
 verify {

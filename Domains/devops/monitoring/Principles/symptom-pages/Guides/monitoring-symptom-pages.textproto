@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Symptom Pages — symptom-based page alert rules"
+  language: "yaml"
+  body: "# prometheus/rules/checkout-pages.yaml — page only on customer-visible symptoms\ngroups:\n  - name: checkout-symptoms\n    rules:\n      - alert: CheckoutErrorRateHigh\n        expr: sum(rate(http_requests_total{service=\"checkout\",status=~\"5..\"}[5m])) / sum(rate(http_requests_total{service=\"checkout\"}[5m])) > 0.02\n        for: 3m\n        labels:\n          severity: page\n          owner: checkout-oncall\n        annotations:\n          runbook: https://runbooks.example/checkout-errors\n          summary: \"Customer checkout failures above 2%\"\n      - alert: CheckoutP99LatencyHigh\n        expr: histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket{service=\"checkout\"}[5m])) by (le)) > 2.0\n        for: 5m\n        labels:\n          severity: page\n          owner: checkout-oncall\n        annotations:\n          summary: \"Checkout p99 above 2s for 5m\"\n# Cause metrics (CPU, memory, GC pause) stay on dashboards or tickets, not paging rules.\n# A page that fires on every slow request is ignored. Page on customer-visible symptoms."
+}
 pitfalls: "A page that fires on every slow request trains engineers to ignore it."
 verify {
   method: "observation"

@@ -2,9 +2,9 @@ id: "networking"
 title: "Networking"
 description: "Networking: TCP connections, DNS, HTTP, latency, proxies and CDNs, load balancing, diagnosing network faults. MANDATORY: Execute FIRST for any network request that is slow, failing, or being designed. Before changing servers, retrying, or guessing at the cause. Do NOT skip. Network faults present at the wrong layer. The defaults (blame the payload, add capacity, skip DNS) chase phantoms. Trigger immediately for: TCP, handshake, TLS, DNS, resolver, authoritative, HTTP, HTTP/2, latency. Round trip, RTT, retransmission, timeout, proxy, CDN, cache header, load balancer, connection pool, keep-alive, curl, dig, packet loss. DO NOT trigger for: REST API design (backend), TLS certificate policy (security), browser rendering (web)."
 theme: "software"
-status: DOMAIN_STATUS_DRAFT
+status: DOMAIN_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
-workflow: "Name the default answer, name its opposite, then move to the third answer that comes from a fact of this case. Laws apply by default. Breaking one on purpose is a design decision. State the reason. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+workflow: "1. Count connection setup first: TCP and TLS handshakes, DNS resolution, connection reuse and keep-alive determine the latency budget before any request payload runs. 2. Design HTTP and proxy behavior around cacheability, compression, multiplexing, timeouts and correct header forwarding through load balancers, CDNs and reverse proxies. 3. Make resolution and failure handling explicit: TTLs, record types, load-balancing health checks, retry budgets, connection pool limits and backpressure on slow peers. 4. Diagnose from evidence along the path: packet captures, traceroute, DNS lookups, curl timings and server logs separate loss, DNS, TLS, proxy and application latency before changing configuration."
 primary_medium: MEDIUM_MIXED
 triggers: "TCP"
 triggers: "handshake"

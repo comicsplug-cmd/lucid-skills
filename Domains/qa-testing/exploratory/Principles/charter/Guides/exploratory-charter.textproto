@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Charter — exploratory charter with out-of-scope record"
+  body: "Charter EX-2026-12-14-02 (checkout testing, 90-minute session, tester: @nora)\nMission: Explore discount code stacking on the cart page to discover incorrect totals or lost discounts within 90 minutes.\nIn scope: percentage codes, fixed-amount codes, expired codes, case sensitivity, removal after apply.\nOut of scope / not looked at: gift cards, tax recalculation by region, multi-currency, screen-reader behavior during code entry -> listed as NOT TESTED this session and candidates for next charter.\nCoverage log: 14 code combinations tried, 3 applied, 2 replaced, 1 expired rejected; session paused at 62 minutes after finding DEF-418.\nFinding: stacking two percentage codes applies both sequentially instead of rejecting second -> DEF-418 filed with reproduction steps and cart fixture.\n-> Recording what the session did not cover bounds the claim the notes can support. An unstructured click-around may pass for testing. Testing without a charter is the defect."
+}
 pitfalls: "It focuses attention and also blinds it to everything outside the sentence."
 pitfalls: "Testing without a charter is the defect."
 verify {

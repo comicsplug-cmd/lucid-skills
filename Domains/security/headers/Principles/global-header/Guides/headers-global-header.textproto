@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Global Header — security headers applied on all responses including errors"
+  language: "nginx"
+  body: "# nginx/security-headers.conf — add_header with `always` covers 4xx/5xx and JSON API responses too\nmap $sent_http_content_type $csp_value {\n    default \"default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'\";\n    ~*application/json \"default-src 'none'; frame-ancestors 'none'\";\n}\n\nserver {\n    listen 443 ssl http2;\n    server_name app.example;\n\n    add_header Strict-Transport-Security \"max-age=63072000; includeSubDomains; preload\" always;\n    add_header X-Content-Type-Options \"nosniff\" always;\n    add_header Referrer-Policy \"strict-origin-when-cross-origin\" always;\n    add_header Content-Security-Policy $csp_value always;\n    add_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\n\n    location /api/ {\n        proxy_pass http://backend;\n        # No add_header here that drops inherited headers: Nginx replaces inherited add_header\n        # when a location defines any; therefore location-specific headers repeat the global set.\n    }\n}\n# A page with no sensitive content may omit a header deliberately. Headers present only on the homepage are the defect."
+}
 pitfalls: "The login page may have CSP while the settings page has none, and the attacker simply chooses the weaker page."
 pitfalls: "Headers present only on the homepage are the defect."
 verify {

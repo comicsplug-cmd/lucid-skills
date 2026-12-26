@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Stale Closed — stale issue sweep cadence and reopen path"
+  body: "Sweep cadence: monthly on the 1st (scheduled workflow .github/workflows/stale.yml)\nCriteria: no activity 90 days, no milestone, not pinned, not security/conduct label\nAction: bot comments explaining closure -> closes with label closed:stale -> author can comment within 30 days or open a new issue and a maintainer reopens on request\nLast sweep 2026-12-01 -> 18 issues closed: 4 reopened after new comments, 9 confirmed fixed/obsolete, 5 moved to Discussions.\nRoadmap items stay open by being pinned with a milestone; the open issue count stays meaningful as live work.\nnote: {brk}"
+}
 pitfalls: "A pile of zombies teaches contributors that reporting is pointless and teaches maintainers to ignore the count."
 pitfalls: "A zombie pile with no sweep is the defect."
 verify {

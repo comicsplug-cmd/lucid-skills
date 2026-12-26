@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Mechanical Changes — mechanical formatting diff separated from logic"
+  body: "Before:\nCommit 1: reformat all 240 files with prettier.\nCommit 2: change invoice tax rounding in one of those files.\nReviewer must hunt for the one logic line inside whitespace noise.\n\nAfter:\nPR A: \"chore: format with prettier 3.3.3\" — runs `npm run format:check`, zero logic diff verified against committed .prettierrc, merged after spot-check.\nPR B: \"fix: round tax at invoice line level\" — 2 files + test, reviewed line by line against PR A baseline.\n\nnote: Mechanical changes still get verified, but separating them makes the logic visible. Mechanical changes are still changes. Review them. An automated formatter diff with a verified clean run against a committed config can be spot-checked instead of read line by line."
+}
 pitfalls: "Renames, moves and formatting can hide logic changes."
 verify {
   method: "observation"

@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Lost Update — version-checked UPDATE for lost update"
+  language: "sql"
+  body: "# Rule: A lost update is invisible to both writers.\n# Why: Each writer's read was correct when it happened. The overwrite only becomes wrong in the interval between the read and the write.\n# Apply: Put the check in the write itself, comparing the version that was read.\n-- Put the version comparison inside the UPDATE so the check and write are one statement.\nUPDATE accounts\nSET balance_cents = balance_cents - 500,\n    version = version + 1\nWHERE id = $1\n  AND version = $2;\n-- Rowcount 0 means another writer changed the row: re-read and retry or return 409.\n-- Defect: read balance, compute locally, then UPDATE ... WHERE id = $1 without version.\n-- Break: An append-only write with no read-change-write needs no version check. Overwriting a value read earlier without one is the defect."
+}
 pitfalls: "Each writer's read was correct when it happened."
 pitfalls: "The overwrite only becomes wrong in the interval between the read and the write."
 pitfalls: "Overwriting a value read earlier without one is the defect."

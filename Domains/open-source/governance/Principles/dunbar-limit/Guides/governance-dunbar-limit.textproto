@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Dunbar Limit — governance structure beyond 150 active contributors"
+  body: "Project: linter ecosystem, 190 active contributors in 2026 (was 80 in 2024)\nBefore problem -> nobody knew who owned parser vs CLI vs plugins; review requests waited days in one queue.\nAfter structure -> area teams with named leads and public CODEOWNERS:\n  - parser-team (18 contributors, lead @mira) owns src/parser\n  - cli-team (14, lead @obs) owns crates/cli and completions\n  - plugins-team (22, lead @tao) owns plugin API and third-party reviews\n  - infrastructure-team owns CI, release, security response\nCoordination: monthly maintainers sync (one delegate per area), cross-area design RFCs in a repo-wide discussion, community conduct team separate from code review.\n-> Replace everyone-knows-everyone with explicit ownership, delegates, and written interfaces around ~150 active people. {brk}"
+}
 pitfalls: "Dunbar's number is the suggested cognitive limit to people one can hold stable social relationships with."
 pitfalls: "Past that scale informal mutual awareness cannot carry coordination."
 pitfalls: "Informal coordination past that scale is the defect."

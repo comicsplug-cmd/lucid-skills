@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Processed Window — processed window watermark table"
+  language: "sql"
+  body: "# Rule: An incremental load knows the window it already processed and skips it.\n# Why: Without a remembered window, recovery after failure means either reprocessing everything or skipping data nobody can name.\n# Apply: Track the processed window per source.\n-- Remember the processed window per source and resume strictly after it.\nCREATE TABLE IF NOT EXISTS ingest_watermark (\n    source_name text PRIMARY KEY,\n    processed_until timestamptz NOT NULL\n);\n\nSELECT coalesce(max(processed_until), '1970-01-01T00:00:00Z') AS since\nFROM ingest_watermark\nWHERE source_name = 'orders';\n\n-- if the window is empty, the first load starts at the epoch boundary declared above.\n-- After a successful load: INSERT ... ON CONFLICT (source_name) DO UPDATE SET processed_until = excluded.processed_until;\n-- Pitfall: Without a remembered window, recovery after failure means either reprocessing everything or skipping data nobody can name."
+}
 pitfalls: "Without a remembered window, recovery after failure means either reprocessing everything or skipping data nobody can name."
 pitfalls: "An incremental load that forgets its window is the defect."
 verify {

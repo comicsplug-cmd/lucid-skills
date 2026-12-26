@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Declared Schedules — declared pipeline schedule and retry policy"
+  language: "yaml"
+  body: "# Rule: When a pipeline runs is declared with the pipeline, not carried as tribal knowledge.\n# Why: A schedule living in one person's cron table or memory disappears with them, and the pipeline's timing becomes unreviewable.\n# Apply: Keep schedule, retries and timeouts in the pipeline definition the team reviews.\n# pipelines/orders_daily.yml — schedule, retries and timeout are reviewed with the pipeline\nname: orders_daily\nschedule: \"0 2 * * *\"\ntimezone: UTC\ncatchup: false\nmax_active_runs: 1\ntimeout_minutes: 45\nretries: 2\nretry_delay_minutes: 10\nowner: revenue-data\ntasks:\n  - id: extract_orders\n    timeout_minutes: 20\n    retries: 2\n  - id: build_orders_core\n    depends_on: [extract_orders]\n    timeout_minutes: 25\n    retries: 1\n# Manual trigger is declared as schedule: null with a named runbook, never a hidden cron entry.\n# Break: A manual trigger may be the declared schedule for pipelines that must not run automatically. A cron table hidden on one machine is the defect."
+}
 pitfalls: "A schedule living in one person's cron table or memory disappears with them, and the pipeline's timing becomes unreviewable."
 pitfalls: "A cron table hidden on one machine is the defect."
 verify {

@@ -6,7 +6,7 @@ how: "Keep separate credentials and a copy of the runbook outside the affected s
 scope: "Situations in Disaster Recovery that involve path recovery."
 break_allowed: true
 deliberate_break {
-  condition: "The recovery path must survive the failure it recovers from."
+  condition: "A single-box development cluster may keep its restore script beside the data when both are recreated from the same install media."
   justification: "In the stated situation the trade-off for 'Path Recovery' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

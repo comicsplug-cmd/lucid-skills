@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Double Paint — server-rendered shell versus client-only first paint"
+  body: "# Rule: A client-rendered page pays for its first paint twice.\n# Why: The document arrives, then JavaScript arrives, then the content appears. An indexable or above-the-fold page cannot afford the second wait.\n# Apply: Server-render the shell for anything that must be seen or crawled before JS.\nRoute /docs/getting-started — public, must be indexed and visible before JS:\nBefore (CSR only): HTML body is <div id=\"root\"></div>; browser download JS 410 KB, then React renders content ->\n  LCP 3.6 s, search crawlers with JS disabled see empty page, double work painting blank then content.\nAfter -> server-rendered shell:\n  GET /docs/getting-started returns HTML with <header>, <nav>, <main><h1>Getting started</h1><article>...</article></main>,\n  critical CSS inlined (8 KB) and hydration script deferred; client hydrates interactions without repainting the text.\n  Measured: LCP 1.4 s on throttled mobile; view-source and crawler HTML fetch include article body.\nAuthenticated /app dashboard behind login uses client shell deliberately (private, not crawled).\n-> A client-rendered page pays for first paint twice; server-render anything that must be seen or crawled before JS.\nBreak: An authenticated app shell behind a login may render on the client. Client-rendering indexable or above-the-fold content is the defect."
+}
 pitfalls: "The document arrives, then JavaScript arrives, then the content appears."
 pitfalls: "An indexable or above-the-fold page cannot afford the second wait."
 pitfalls: "Client-rendering indexable or above-the-fold content is the defect."

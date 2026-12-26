@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Complexity Causes — high validation error traced to data before more regularization"
+  body: "Before:\nValidation F1 0.62 vs training 0.94. Response: add stronger dropout and switch to a deeper model -> validation F1 0.63, training 0.97.\n\nAfter:\nDiagnosis before stronger regularization:\n1. Slice errors -> one class has 43% label noise from a broken import (duplicate labels).\n2. Duplicate rows across train/validation inflate train score -> dedupe and rebuild split.\n3. After cleaning labels and split, train 0.84 vs validation 0.81; adding complexity raises validation to 0.83 only briefly.\nDecision: fix the data pipeline first; keep the smaller model until validation shows a real gain.\n\nnote: When training and validation diverge, inspect labels, splits and leakage before adding capacity or penalties. Reaching for regularization while the data misrepresents the world treats the symptom. The causes are named and fixable directly. A richer model may be chosen when validation shows the data supports it. Reaching for complexity before checking data quality is the defect."
+}
 pitfalls: "Reaching for regularization while the data misrepresents the world treats the symptom."
 pitfalls: "The causes are named and fixable directly."
 pitfalls: "Reaching for complexity before checking data quality is the defect."

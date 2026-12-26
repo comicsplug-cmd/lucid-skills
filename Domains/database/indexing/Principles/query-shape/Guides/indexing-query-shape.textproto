@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Query Shape — composite index matching query shape"
+  language: "sql"
+  body: "# Rule: An index is a structure for one query shape.\n# Why: A composite on (a, b) answers a alone but not b alone, because the order is the algorithm.\n# Apply: Build composite indexes in the order the query filters and sorts.\n-- Build the composite index in the order the query filters (equality first, then range/sort).\ncreate index if not exists idx_orders_tenant_status_created\n  on orders (tenant_id, status, created_at desc);\n\nselect id, total_cents\nfrom orders\nwhere tenant_id = $1\n  and status = 'open'\norder by created_at desc\nlimit 50;\n-- Column order matches equality predicates tenant_id, status before the ordered column created_at.\n-- Pitfall: A composite on (a, b) answers a alone but not b alone, because the order is the algorithm."
+}
 pitfalls: "A composite on (a, b) answers a alone but not b alone, because the order is the algorithm."
 pitfalls: "An index added without the query it serves is the defect."
 verify {

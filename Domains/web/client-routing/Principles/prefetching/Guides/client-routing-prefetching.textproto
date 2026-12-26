@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Prefetching — intent-based route prefetch on hover and intersection"
+  language: "javascript"
+  body: "// Rule: Prefetching everything competes with the first paint.\n// Why: Loading all twelve routes on page load spends bandwidth on pages the visitor may never open.\n// Apply: Prefetch on intent, from pointer entry or intersection.\n// Prefetch on intent, never all routes at load.\nconst prefetched = new Set();\nasync function prefetchRoute(route) {\n  if (prefetched.has(route)) return;\n  prefetched.add(route);\n  const link = document.querySelector(`link[data-route=\"${route}\"]`);\n  if (!link) return;\n  await fetch(link.href, { priority: 'low', headers: { 'X-Prefetch': '1' } });\n}\n\ndocument.querySelectorAll('a[data-prefetch]').forEach((anchor) => {\n  const route = anchor.dataset.prefetch;\n  let timer = 0;\n  anchor.addEventListener('pointerenter', () => {\n    timer = setTimeout(() => prefetchRoute(route), 65); // intent dwell, not accidental pass-over\n  });\n  anchor.addEventListener('pointerleave', () => clearTimeout(timer));\n  anchor.addEventListener('focus', () => prefetchRoute(route));\n  anchor.addEventListener('touchstart', () => prefetchRoute(route), { passive: true });\n});\n\nconst navObserver = new IntersectionObserver((entries) => {\n  for (const entry of entries) {\n    if (entry.isIntersecting && entry.target.dataset.prefetch) {\n      prefetchRoute(entry.target.dataset.prefetch);\n      navObserver.unobserve(entry.target);\n    }\n  }\n}, { rootMargin: '100px' });\ndocument.querySelectorAll('nav a[data-prefetch]').forEach((a) => navObserver.observe(a));\n// Save-data clients skip prefetch: if (navigator.connection?.saveData) return; before attaching handlers.\n// Break: A tiny app with one likely next route may prefetch eagerly. Prefetching every route on load is the defect."
+}
 pitfalls: "Loading all twelve routes on page load spends bandwidth on pages the visitor may never open."
 pitfalls: "Prefetching every route on load is the defect."
 verify {

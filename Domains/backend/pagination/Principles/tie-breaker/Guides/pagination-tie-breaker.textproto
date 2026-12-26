@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Tie Breaker — keyset cursor over timestamp plus id"
+  language: "sql"
+  body: "# Rule: A cursor requires a total order, so ties end with a unique key.\n# Why: Two rows sharing the sort value give the cursor no stable place between them, and rows jump or vanish between pages.\n# Apply: Append the primary key to the sort and encode both values in the cursor.\n-- Append the primary key to the sort; encode both values in the cursor.\nSELECT id, created_at, number\nFROM invoices\nWHERE tenant_id = $1\n  AND (created_at, id) < ($2, $3)\nORDER BY created_at DESC, id DESC\nLIMIT 50;\n-- Cursor payload from the last row: {\"t\": \"2026-12-01T10:00:00Z\", \"id\": \"inv_883\"}\n-- if the cursor is empty, omit the tuple comparison and start from the newest row.\n-- Defect: Two rows sharing the sort value give the cursor no stable place between them, and rows jump or vanish between pages."
+}
 pitfalls: "Two rows sharing the sort value give the cursor no stable place between them, and rows jump or vanish between pages."
 pitfalls: "A cursor over a non-unique sort is the defect."
 verify {

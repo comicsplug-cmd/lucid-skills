@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Delegation — component lifecycle listener instead of document delegation"
+  language: "javascript"
+  body: "// Rule: Delegation depends on the ancestor outliving its children.\n// Why: It works on a container whose children come and go. Where a framework owns that container and replaces it, a delegated handler fights the renderer.\n// Apply: Move the listener into the component lifecycle where the framework owns the DOM.\n// Before: document-level delegation for a list inside a component that unmounts/re-renders.\n// document.addEventListener('click', handleClick) stays alive and fires for rows from other screens.\n\n// After: attach on the component's own root while it exists; the framework lifecycle owns teardown.\nclass FilterList extends HTMLElement {\n  connectedCallback() {\n    this.controller = new AbortController();\n    this.addEventListener('click', (event) => {\n      const row = event.target.closest('[data-filter]');\n      if (!row || !this.contains(row)) return;\n      this.dispatchEvent(new CustomEvent('filter-change', { detail: { value: row.dataset.filter } }));\n    }, { signal: this.controller.signal });\n  }\n  disconnectedCallback() {\n    this.controller.abort();\n  }\n}\ncustomElements.define('filter-list', FilterList);\n// When an ancestor is guaranteed to outlive its rows, delegation on that ancestor is fine.\n// Break: Delegation may stay on a document-lived container the framework never replaces. Delegating inside a container the renderer rebuilds is the defect."
+}
 pitfalls: "It works on a container whose children come and go."
 pitfalls: "Where a framework owns that container and replaces it, a delegated handler fights the renderer."
 pitfalls: "Delegating inside a container the renderer rebuilds is the defect."

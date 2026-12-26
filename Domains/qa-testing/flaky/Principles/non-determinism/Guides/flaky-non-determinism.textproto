@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Non-determinism — flaky test quarantine record and investigation evidence"
+  body: "Flaky test: test_checkout_reserves_inventory (tests/checkout/test_reserve.py)\nObservation: failed 7 times in 200 CI runs on PR #882; passes locally. Failure: expected available=1, got available=0 in assertion after concurrent reservation.\nQuarantine (2026-12-10): moved to @pytest.mark.quarantine with owner @checkout-team, ticket QA-631, review date 2027-01-07; job runs nightly and reports but does not block PRs. Test not deleted.\nInvestigation: runs in full suite fail when test_cart_parallel_reserve runs first on same inventory_pool fixture; race in reservation cleanup thread. Fix tracked in application code bug APP-2291.\nExit criteria: 200 consecutive nightly passes plus merge of APP-2291 -> remove quarantine marker.\nnote: Treat a flaky test as evidence of non-determinism in the system, not noise; quarantine with owner and date rather than deleting outright. A flaky test may be deleted silently. Deleting evidence instead of investigating is the defect."
+}
 pitfalls: "The race or shared state it found exists in production too, so deleting the test deletes the evidence."
 pitfalls: "Deleting evidence instead of investigating is the defect."
 verify {

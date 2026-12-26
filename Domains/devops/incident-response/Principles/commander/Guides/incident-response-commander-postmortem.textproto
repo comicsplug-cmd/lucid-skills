@@ -24,10 +24,9 @@ steps {
   expected: "Observable result after completing 'Name an owner for every recovery step in the runbook'"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Commander code artifact 1"
-  language: "python"
-  body: "incident = {'commander': 'alice', 'status': 'declared', 'actions': []}\nincident['actions'].append({'owner': 'bob', 'task': 'add circuit breaker', 'due': '2026-12-20'})\nprint(incident)"
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Commander — incident command handoff and owned postmortem actions"
+  body: "Incident INC-2026-12-14: checkout 5xx spike\n02:14 UTC — On-call engineer declares incident in #incidents and names commander @maya; ops @sam; scribe @leo.\n02:16 — Commander assigns one investigation thread per service, keeps one shared timeline, decides rollback at 02:31.\n02:52 — Service restored; commander hands off to follow-up owner for postmortem due 2026-12-18.\nPostmortem actions:\n  A1 Rollback alert tested in staging | owner @sam | due 2026-12-22 | status open\n  A2 Add circuit breaker to payment client | owner @maya | due 2027-01-12 | status open\n  A3 Runbook link in on-call alert | owner @leo | due 2026-12-20 | status done\nnote: Declaring early and separating command from debugging keeps one person on coordination; every postmortem action has a named owner and a date. {brk}"
 }
 pitfalls: "The commander who debugs stops holding the whole picture."
 pitfalls: "Declaring an incident too late converts a small failure into an outage."

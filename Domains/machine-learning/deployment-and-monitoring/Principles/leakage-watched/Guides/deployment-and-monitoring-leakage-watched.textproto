@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Leakage Watched — prediction-time feature availability audit"
+  language: "python"
+  body: "# Rule: Label leakage is monitored in production pipelines, not only hunted before launch.\n# Why: A leaked feature inflates offline metrics and evaporates at serving time, leaving production performance unexplained by any dashboard built from training assumptions.\n# Audit every feature for information unavailable at prediction time.\nFEATURES = {\n    \"order_total_cents\": {\"available_at\": \"created_at\", \"source\": \"orders\"},\n    \"customer_tenure_days\": {\"available_at\": \"prediction_time\", \"source\": \"customers\"},\n    \"refund_issued\": {\"available_at\": \"refunded_at\", \"source\": \"refunds\"},\n    \"support_tickets_30d\": {\"available_at\": \"created_at\", \"source\": \"tickets\"},\n}\n\ndef audit_feature_availability(features, label_time_column=\"created_at\"):\n    violations = []\n    for name, meta in features.items():\n        if meta[\"available_at\"] > label_time_column and meta[\"available_at\"] != \"prediction_time\":\n            violations.append({\"feature\": name, \"available_at\": meta[\"available_at\"], \"label_time\": label_time_column})\n    if violations:\n        raise ValueError(f\"target leakage risk: {violations}\")\n    return True\n\naudit_feature_availability(FEATURES)\n# refund_issued is only known after the outcome; exclude it or shift prediction time to refund decision moment.\n# Break: A feature known to be unavailable at prediction time is excluded by construction, not monitored. Keeping it with a monitor attached is the defect."
+}
 pitfalls: "A leaked feature inflates offline metrics and evaporates at serving time, leaving production performance unexplained by any dashboard built from training assumptions."
 pitfalls: "Keeping it with a monitor attached is the defect."
 verify {

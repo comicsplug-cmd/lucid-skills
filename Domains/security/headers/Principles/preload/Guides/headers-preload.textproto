@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Preload — HSTS preload readiness verification"
+  body: "Before submitting example.org to the HSTS preload list (effectively irreversible):\n- [ ] Confirm every subdomain serves HTTPS with a valid certificate for the current and planned domains: check www, api, static, admin, mail, legacy-staging.\n- [ ] Verify no internal HTTP-only service expects a browser to reach it on the apex or a subdomain (raw IPs are not covered by HSTS, but hostnames are).\n- [ ] Header check on apex and all subdomains: `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload` present on every HTTPS response.\n- [ ] Redirect rule: HTTP on port 80 redirects 301 to HTTPS for every host and path (except ACME challenge).\n- [ ] Test with HSTS preload checker + curl -I across hosts; verify certificate expiry automation and renewal alerting.\n- [ ] Rollback/awareness plan: any new subdomain must get HTTPS before DNS goes live; add a checklist gate to domain provisioning.\nRule: Preload is effectively irreversible.\nBounded exception: A subdomain with no HTTPS yet may stay off the list. Preloading before every subdomain is ready is the defect.\nReject if: Once a domain is on the list, browsers enforce HSTS until a very long max-age expires."
+}
 pitfalls: "Once a domain is on the list, browsers enforce HSTS until a very long max-age expires."
 pitfalls: "Preloading before every subdomain is ready is the defect."
 verify {

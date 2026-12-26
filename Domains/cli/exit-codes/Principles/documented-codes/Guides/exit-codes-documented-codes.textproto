@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_MARKUP
+  label: "Documented Codes — EXIT CODES section for help and README"
+  language: "text"
+  body: "# Rule: Every non-zero exit code the tool can return is documented in its help.\n# Why: Callers cannot branch on codes they cannot discover. An undocumented code is an unstable interface.\n# Apply: List the exit-code map in --help (EXIT CODES section) and in the README.\nEXIT CODES\n  0  command completed and all work succeeded\n  1  runtime failure; details on stderr\n  2  usage error: unknown flag or missing required argument\n  3  partial success: some items failed and were reported on stderr\n  4  precondition failed; fix configuration and retry\n  130 interrupted by SIGINT\n  143 terminated by SIGTERM\n\n# Keep this list identical in --help and the README. New code requires a doc change.\n# Break condition: Internal or dev-only commands may leave codes undocumented. User-facing commands may not."
+}
 pitfalls: "Callers cannot branch on codes they cannot discover."
 pitfalls: "An undocumented code is an unstable interface."
 verify {

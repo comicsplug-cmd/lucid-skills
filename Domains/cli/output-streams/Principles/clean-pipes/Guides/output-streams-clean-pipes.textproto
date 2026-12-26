@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Clean Pipes — TTY-aware clean piped output"
+  language: "python"
+  body: "# Rule: Output for a pipe carries no decoration, prompts or progress noise.\n# Why: A downstream program receives the bytes as-is. Decoration meant for eyes becomes parse failures in machines.\n# Apply: Detect non-terminal stdout and emit clean output there.\n# Detect non-terminal stdout and emit clean output there; progress bars belong on stderr only.\nimport sys\n\ndef emit_rows(rows, stream=sys.stdout):\n    is_tty = stream.isatty()\n    for index, row in enumerate(rows, start=1):\n        if is_tty and \"NO_COLOR\" not in __import__(\"os\").environ:\n            print(f\"\\x1b[32m{row['id']}\\x1b[0m  {row['name']}\", file=stream)\n        else:\n            print(f\"{row['id']} {row['name']}\", file=stream)\n\nif not sys.stdout.isatty():\n    emit_rows([{\"id\": 1, \"name\": \"alpha\"}])\n# Piped stdout has no ANSI codes or progress bars regardless of stderr being a terminal.\n# Pitfall: A downstream program receives the bytes as-is."
+}
 pitfalls: "A downstream program receives the bytes as-is."
 pitfalls: "Decoration meant for eyes becomes parse failures in machines."
 verify {

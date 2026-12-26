@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "RTO — restore time measured in production-like drill"
+  body: "Service: orders-db\nRTO target from last drill: 45 minutes; before last drill it was written as 20 minutes without measurement.\nDrill 2026-12-12 on standby hardware (same instance class and storage type as production):\n  backup download 6m10s -> restore 19m40s -> WAL replay 12m25s -> validation 3m05s = 41m20s total\nAdjustment: RTO set to 45 minutes from observed 41m20s; alert if restore validation exceeds 38 minutes.\nAction: move backup bucket to same region as standby to recover 4 minutes next drill.\nnote: Set the target from timed drills on comparable hardware; an untimed target is a hope, not an objective. {brk}"
+}
 pitfalls: "An unmeasured RTO is a hope, not a commitment."
 verify {
   method: "observation"

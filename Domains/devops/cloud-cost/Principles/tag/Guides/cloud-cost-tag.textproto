@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Tag — mandatory creation-time tagging policy"
+  language: "yaml"
+  body: "# tagging-policy.yaml — required tags applied at resource creation, never retrofitted\nrequired_tags:\n  service: \"{service_name}\"\n  environment: \"prod | staging | dev | sandbox\"\n  owner: \"team email or on-call rotation\"\n  cost_centre: \"finance cost centre code\"\n  managed_by: \"terraform | manual\"\nenforcement:\n  - deny resource creation when any required tag is missing\n  - inherit tags for ephemeral preview environments from the parent stack when lifetime < 24h\n  - monthly report lists untagged resources older than 1 hour and assigns an owner\nexample:\n  service: checkout-api\n  environment: prod\n  owner: checkout-oncall@example.com\n  cost_centre: CC-1042\n  managed_by: terraform\n# An ephemeral preview environment that lives less than a day may inherit tags from its parent stack instead of defining new ones."
+}
 pitfalls: "The mapping from a resource to its owner exists at creation or lives only in memory."
 verify {
   method: "observation"

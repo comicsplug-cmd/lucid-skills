@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Statistics — query rewrite after refreshing statistics"
+  body: "Before:\nOrders grew from 10k to 40M rows; autovacuum analyze lagged. Planner estimates 200 rows for a 1-day filter, picks Nested Loop with 800k index probes (actual 4.2 s). Rewriting the query with hints and CTEs still runs 3.8 s.\n\nAfter:\nStep 1: ANALYZE orders;\nStep 2: EXPLAIN (ANALYZE, BUFFERS) same query -> estimated rows 184,320 (actual 184,320), planner chooses Hash Join in 210 ms.\nStep 3: Tune autovacuum_analyze_scale_factor = 0.02 on orders so estimates stay current; document why the original plan failed.\n-> Compare estimate vs actual after ANALYZE before rewriting SQL or adding indexes.\n\nnote: Fresh statistics are the first fix; only then rewrite the query. A fresh, tiny table may estimate badly at no cost. A large estimate gap left uninvestigated is the defect."
+}
 pitfalls: "A planner choosing a nested loop on one estimated row and nine hundred thousand actual rows made its decision on a fiction."
 pitfalls: "A large estimate gap left uninvestigated is the defect."
 verify {

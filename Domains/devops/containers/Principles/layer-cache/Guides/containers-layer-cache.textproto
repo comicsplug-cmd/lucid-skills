@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Layer Cache — dependency-first layer cache with lockfile hash"
+  language: "dockerfile"
+  body: "# syntax=docker/dockerfile:1.7\nFROM node:22.11.0-bookworm-slim@sha256:5c2f1a9d3b4e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8 AS deps\nWORKDIR /app\n# Copy only dependency manifests first so source edits keep this layer cached.\nCOPY package.json package-lock.json ./\nRUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts --no-audit\n\nFROM deps AS build\nCOPY . .\nRUN npm run build -- --output-path /app/dist\n\nFROM node:22.11.0-bookworm-slim@sha256:5c2f1a9d3b4e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8\nWORKDIR /app\nCOPY --from=deps /app/node_modules ./node_modules\nCOPY --from=build /app/dist ./dist\nENTRYPOINT [\"node\", \"dist/server.js\"]\n# Cache key follows package-lock.json hash; changing any dependency busts deps and build.\n# A stale layer cache can hide changed dependencies. Cache keys must include dependency file hashes."
+}
 pitfalls: "A stale cache can hide changed dependencies and deploy broken code."
 verify {
   method: "observation"

@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Repetition — flaky test reproduced in isolation and full suite"
+  body: "Before:\ntest_invoice_email fails occasionally in CI. Developer changes sleep(0.2) to sleep(1.0) and reruns once; passes. Next week fails again in suite; still no explanation.\n\nAfter:\nReproduction before changing code:\n1. Run test alone 20 times: `pytest tests/test_invoice_email.py -x --count=20` -> passes 20/20 -> no timing assumption in isolation.\n2. Run full suite 20 times with random order seed recorded -> fails 6/20, always when test_user_settings_prefetch ran earlier.\n3. Root cause: shared Flask app fixture sets mail backend globally; prefetch test leaves a fake sender configured.\n4. Fix: fresh app fixture per test + assert sender queue empty in teardown; rerun 20 isolated and 20 suite runs -> 40/40 pass.\n-> Repetition in both contexts locates whether a failure is a timing assumption or shared state. {brk}\n\nnote: A test failing alone points to timing; failing only in the suite points to shared state."
+}
 pitfalls: "A test that fails alone has a timing assumption."
 pitfalls: "One that fails only in the suite shares state with another test."
 pitfalls: "Changing code without seeing the failure is the defect."

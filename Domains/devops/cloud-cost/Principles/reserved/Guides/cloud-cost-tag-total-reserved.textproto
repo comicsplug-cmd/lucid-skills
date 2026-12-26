@@ -24,10 +24,9 @@ steps {
   expected: "Observable result after completing 'Right-size from measured utilisation and sweep idle resources'"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Reserved code artifact 1"
-  language: "python"
-  body: "costs = {'compute': 1000, 'egress': 300, 'storage': 50}\ntotal = sum(costs.values())\nprint('total:', total)\nprint('unit cost per GB:', total / 1000)"
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Reserved — unit cost and reserved capacity review"
+  body: "Monthly bill before review: $47,200 total\nTop lines: EC2 compute $21,400; S3 + egress $9,800; RDS $6,100; observability $4,300; other $5,600\nUnit cost: 1.8M orders -> $0.0262 per order; 41,000 builds -> $1.15 per build\nRight-sizing check: 6 of 22 instances have p95 CPU < 12% and memory < 30% -> downsize 6 instances for ~$2,300/mo saving\nReserved capacity: 3 steady databases + 8 steady workers have 11 months of history -> 1-year compute savings plan covers 70% of baseline for ~$4,900/mo saving; burst stays on-demand\n-> Reviewed by platform-costs owner; renewal date 2027-02-01; short experiment kept on-demand.\nnote: Tag every resource at creation so reserved and right-sizing decisions use real usage; exclude short-lived experiments from annual commitments. {brk}"
 }
 pitfalls: "A tag added after creation has no history to attach to."
 pitfalls: "A total that grows with traffic says nothing about efficiency."

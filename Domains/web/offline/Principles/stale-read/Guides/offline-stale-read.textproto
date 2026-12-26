@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Stale Read — freshness-sensitive read network-only or labeled stale"
+  language: "javascript"
+  body: "// Rule: A cached read of a current value is a wrong answer, not a slow one.\n// Why: A cached price or balance looks authoritative and drives decisions on false data, so the offline path has to refuse.\n// Apply: Treat freshness-sensitive reads as network-only and show a stale value only with.\n// Price/balance must be current; if showing a cached value, label it with time and offline state.\nasync function loadAccountBalance({ allowLabeledStale = true } = {}) {\n  try {\n    const response = await fetch('/api/account/balance', { cache: 'no-store', signal: AbortSignal.timeout(3000) });\n    if (!response.ok) throw new Error(`http_${response.status}`);\n    const fresh = await response.json();\n    localStorage.setItem('balanceCache', JSON.stringify({ ...fresh, cachedAt: fresh.fetchedAt }));\n    return { kind: 'fresh', amount: fresh.amount, currency: fresh.currency, asOf: fresh.fetchedAt };\n  } catch (error) {\n    if (!allowLabeledStale) throw error;\n    const raw = localStorage.getItem('balanceCache');\n    if (!raw) return { kind: 'unavailable' };\n    const cached = JSON.parse(raw);\n    return {\n      kind: 'stale',\n      amount: cached.amount,\n      currency: cached.currency,\n      asOf: cached.fetchedAt,\n      label: `Offline — last confirmed ${new Date(cached.fetchedAt).toLocaleString()}. Refresh when online.`,\n      actionable: false, // do not allow transfer decisions from a stale balance\n    };\n  }\n}\n// A cached read of a current value is a wrong answer, not a slow answer; show it only with timestamp and offline label.\n// Break: A stale value may be shown with its timestamp and an offline label. Presenting yesterday's balance as current is the defect."
+}
 pitfalls: "A cached price or balance looks authoritative and drives decisions on false data, so the offline path has to refuse."
 pitfalls: "Presenting yesterday's balance as current is the defect."
 verify {

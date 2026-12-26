@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Rollback Plan — migration rollback including new rows"
+  body: "Before:\nMigration 0042: add email_normalized column, backfill 2.1M rows, switch reads to it. Rollback plan: \"revert the commit\".\n\nAfter:\nMigration 0042 rehearse rollback:\n1. Before backfill: revert deploy 2 reader to legacy email; column stays nullable and harmless.\n2. After app starts writing email_normalized: rollback keeps the column and trigger, switches reads to lower(email); rows written since cutover remain available because both columns were populated.\n3. Rehearsed on staging snapshot 2026-12-20 -> 4 min 12 s to switch reads back; no rows lost.\n4. Drop column deferred to migration 0043 after 14 days of old-writer zero traffic.\n\nnote: A rollback that drops new rows is not a rollback. Every migration has a tested way back before it has a way forward. A purely additive change with no consumers of the old shape may skip rollback. A migration with no tested reverse is the defect."
+}
 pitfalls: "A migration that fails halfway leaves a schema no version of the code understands, and improvising the reverse under pressure is how data is lost."
 pitfalls: "A migration with no tested reverse is the defect."
 verify {

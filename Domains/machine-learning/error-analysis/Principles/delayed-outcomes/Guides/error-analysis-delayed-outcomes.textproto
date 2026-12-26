@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Delayed Outcomes — approximate label signal with stated lag"
+  body: "Task: predict which support tickets will escalate to refunds (no ground truth until refund closes, median 9 days)\nApprox signal: ticket reopened within 48h OR agent tag 'refund_pending' -> measured precision 0.81 against eventual refunds; mean lag 2 days from prediction\nMonitoring dashboard: proxy label available at day 2; true label reconciled at day 14 -> track proxy-vs-true gap monthly\nRetrain cadence: weekly on matured labels; never train on unclosed tickets as negatives\n-> The proxy lets monitoring catch a broken model in 2 days instead of waiting 14; state its lag and error rate beside every metric.\nnote: Nothing replaces the delayed truth for evaluation; label proxy status clearly and reconcile when truth arrives. {brk}"
+}
 pitfalls: "A model judged only where labels are instant is judged only where the problem is easy."
 pitfalls: "The rest needs proxy signals built deliberately."
 pitfalls: "Building proxies where labels are immediate is the defect."

@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Untested Advice — tutorial policy simulated before deployment"
+  body: "Before:\nEngineer copies an S3 bucket policy from a tutorial that grants principal \"*\" with s3:* on bucket/* \"so uploads work\". Applied directly to production bucket; security review weeks later finds public read/write exposure.\n\nAfter:\nPolicy validated before trusting:\n1. Draft policy in terraform/policies/checkout-uploads.json with principal = service account role, actions [s3:GetObject, s3:PutObject, s3:DeleteObject] on bucket prefix uploads/*.\n2. Run IAM Access Analyzer policy simulation: test principals [checkout-api role, anonymous, other-account principal] against actions [GetObject, PutObject, DeleteBucket, ListBucket] -> anonymous and other-account denied; checkout-api allowed exactly intended actions.\n3. Run cloudsplaining / policy lint -> no wildcard resource/action findings.\n4. Security reviewer diffs policy against organization baseline; apply via Terraform; Access Analyzer findings empty after deployment.\n-> A copied policy is a hypothesis until simulation in your account proves its effective permissions. {brk}\n\nnote: Examples optimize for readability and often carry wildcards or stale services."
+}
 pitfalls: "Examples optimise for readability and often carry wildcards or stale services, so pasted policy becomes production's biggest hole."
 pitfalls: "Advice deployed without validating it in your account is the defect."
 verify {

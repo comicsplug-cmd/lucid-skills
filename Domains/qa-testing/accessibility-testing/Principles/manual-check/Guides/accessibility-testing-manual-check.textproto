@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Manual Check — manual keyboard and screen-reader test pass"
+  body: "Before claiming WCAG conformance for checkout page /checkout:\n- [ ] Automated scan run first: axe reports 0 critical/serious violations -> recorded with browser version.\n- [ ] Keyboard-only pass: Tab through entire page -> logical focus order, visible focus ring, no keyboard trap; Enter/Space activate buttons, Escape closes dialog.\n- [ ] Screen-reader pass (NVDA + Firefox or VoiceOver + Safari): headings and landmarks announced meaningfully; form fields announce label, error, state; dynamic validation errors announced.\n- [ ] 200% zoom and 320px reflow: content readable without horizontal scrolling except data tables.\n- [ ] Findings logged with page, browser/AT version, element selector and expected vs actual; fixes re-tested manually after deploy.\nRule: Manual testing is still required beyond automated scans.\nBounded exception: Keyboard and assistive-technology testing may be skipped for low-risk pages. Never testing by hand is the defect.\nReject if: Tools cannot judge whether a landmark is meaningful or a focus order makes sense."
+}
 pitfalls: "Tools cannot judge whether a landmark is meaningful or a focus order makes sense."
 pitfalls: "Never testing by hand is the defect."
 verify {

@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Recovery Path — recovery runbook with owner per step"
+  body: "Recovery runbook: API regional failover\n- [ ] Detect and confirm region failure (alert + health probe) -> owner: platform-oncall, action: declare SEV2 and timestamp.\n- [ ] Freeze deploys and notify teams -> owner: incident commander, action: post freeze notice in #releases.\n- [ ] Promote database replica in secondary region -> owner: db-oncall, action: record new primary endpoint and last LSN.\n- [ ] Switch traffic via DNS/global load balancer -> owner: network-oncall, action: confirm 200 from smoke test.\n- [ ] Validate writes and queue consumers -> owner: app-oncall, action: post queue depth and error rate.\n- [ ] Schedule fail-back and reconciliation window -> owner: db-oncall, action: calendar reminder with named approver.\nEvery step names one owner and a completion signal; during training the facilitator may narrate first and assign owners immediately after.\nBounded exception: During a training exercise the facilitator may walk through each recovery step while the trainee follows along, with ownership assigned afterward."
+}
 pitfalls: "During an incident, no one has time to figure out who is responsible."
 verify {
   method: "observation"

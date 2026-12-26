@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Stored Type Integrity — stored column type assertion"
+  language: "python"
+  body: "# Rule: Quality checks include whether values are stored in the type their meaning requires.\n# Why: A column that displays as numbers but is stored as text passes eyeball checks and fails every aggregate over it.\n# Apply: Test stored types, not just displayed values.\n# Test stored column types, not just the displayed values.\ndef assert_stored_types(columns):\n    expected = {\"order_id\": \"text\", \"total_cents\": \"bigint\", \"created_at\": \"timestamp with time zone\"}\n    failures = []\n    for column, wanted in expected.items():\n        actual = columns.get(column)\n        if actual != wanted:\n            failures.append({\"column\": column, \"expected\": wanted, \"actual\": actual})\n    if failures:\n        raise AssertionError(f\"stored type mismatch: {failures}\")\n    return True\n\nassert_stored_types({\"order_id\": \"text\", \"total_cents\": \"bigint\", \"created_at\": \"timestamp with time zone\"})\n# Identifiers that are genuinely strings (postal_code, phone) stay text by contract.\n# Break: A text column that is genuinely an identifier (postal code, phone) stays text. Storing a numeric quantity as text is the defect."
+}
 pitfalls: "A column that displays as numbers but is stored as text passes eyeball checks and fails every aggregate over it."
 pitfalls: "Storing a numeric quantity as text is the defect."
 verify {

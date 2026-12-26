@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Unseen Test — locked test set versus reused test set"
+  body: "Before:\nTuning log: 18 experiments evaluated on the same test set; best accuracy 0.914 selected after 18 looks; production accuracy 0.872.\n\nAfter:\nTuning log: 18 experiments evaluated on validation split only; frozen config chosen at validation 0.901.\nFinal evaluation: run once on locked test set -> accuracy 0.879, confusion matrix and per-slice metrics logged with commit hash 5f2a91c.\nRule: test set opened once; any further tuning requires a newly collected holdout or a documented repeated-CV protocol.\n\nnote: Repeated looks at the test set leak selection information; keep it untouched until final evaluation. A model judged on seen data is judged on memory, and memory is the one skill being tested for. After a model ships, production data is the only test set left. Reusing the old test set to tune a new model generation is the defect."
+}
 pitfalls: "A model judged on seen data is judged on memory, and memory is the one skill being tested for."
 pitfalls: "Reusing the old test set to tune a new model generation is the defect."
 verify {

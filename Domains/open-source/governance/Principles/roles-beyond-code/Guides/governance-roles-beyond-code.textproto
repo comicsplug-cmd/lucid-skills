@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Roles Beyond Code — maintainer role scope covering non-code work"
+  body: "Maintainer roles at example/project (documented in GOVERNANCE.md):\n- [ ] Committer (code): merge rights, reviews, release approval.\n- [ ] Triage maintainer: label, reproduce, close stale issues, manage security-inbox routing; no merge rights needed.\n- [ ] Documentation maintainer: docs site, tutorials, translation review; publishes docs versions.\n- [ ] Community maintainer: newcomer welcome, good-first-issue curation, event/mentoring coordination.\n- [ ] Release manager: cuts and verifies release artifacts; can be a committer or a trusted release-only maintainer.\nEach role lists: nomination evidence, scope of permissions, review cadence, and how to step back.\n-> All roles are listed publicly as maintainers in release notes and issue replies; promotion uses the same track-record review.\nBounded exception: A code-only role definition can be deliberate for a project that only needs reviewers. Refusing maintainer status to non-coders who carry the project is the defect.\nReject if: Documentation, triage and evangelism keep a project alive as surely as code does."
+}
 pitfalls: "Documentation, triage and evangelism keep a project alive as surely as code does."
 pitfalls: "Restricting the title to coders wastes both."
 pitfalls: "Refusing maintainer status to non-coders who carry the project is the defect."

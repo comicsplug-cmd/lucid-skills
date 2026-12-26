@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Limited Unit — tenant-keyed weighted rate limit"
+  language: "python"
+  body: "# Rule: A limit on the wrong unit controls a cost nobody is paying.\n# Why: A request is not a unit of work: a search costs more than a lookup.\n# Apply: Price the endpoint and key the limit on the tenant that consumes it.\n# Key the limit on the tenant that pays and price work units per endpoint.\nENDPOINT_COST = {\"search\": 10, \"get\": 1, \"export\": 50}\n\ndef charge_tenant(limiter, tenant_id, endpoint):\n    cost = ENDPOINT_COST.get(endpoint, 1)\n    if not limiter.try_acquire(tenant_id, cost):\n        return 429, {\"error\": \"rate_limited\", \"unit\": cost, \"retry_after\": 2}\n    return 200, {\"tenant\": tenant_id, \"charged\": cost}\n# Why: A request is not a unit of work: a search costs more than a lookup."
+}
 pitfalls: "A request is not a unit of work: a search costs more than a lookup."
 pitfalls: "One flat request rate over cheap and costly work is the defect."
 verify {

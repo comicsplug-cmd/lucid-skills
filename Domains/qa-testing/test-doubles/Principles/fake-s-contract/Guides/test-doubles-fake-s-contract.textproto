@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Fake's Contract — test fake synchronized with real payment gateway contract"
+  body: "Before:\nFakePaymentGateway in tests returns status='succeeded' for every charge and has no 402 decline path. Real gateway returns declined_card and times out after 8s; production checkout silently marks declined charges as paid when the conversion code regressed.\n\nAfter:\nContract update when the real gateway contract changed to v2 (2026-11-03):\n1. Read contract changelog: decline now returns code='card_declined' with HTTP 402; timeout after 8s; idempotency key required and echoed in response.\n2. Update FakePaymentGateway: raise CardDeclined(code='card_declined') on test_card_402, raise Timeout after 8s simulated clock, and fail unless idempotency_key is present.\n3. Add tests: declined charge leaves order status pending_payment; timeout retains idempotency key for retry; contract test runs the fake and a recorded real-gateway sandbox response against the same adapter assertion.\n-> Review doubles whenever the real component's contract changes; an unreviewed fake drifts and passes tests the real component would fail. {brk}\n\nnote: A stub that diverges from the real implementation passes tests while production fails."
+}
 pitfalls: "A stub that diverges from the real component passes tests while production fails."
 pitfalls: "Not keeping the double's contract in sync is the defect."
 verify {

@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Threshold Trades Errors — cost-based decision threshold sweep"
+  language: "python"
+  body: "# Rule: A classifier's threshold trades false positives against false negatives explicitly.\n# Why: Raising the threshold decreases false positives and increases false negatives. The trade is made by the threshold whether or not anyone chose it deliberately.\n# Set the decision threshold from error costs, not from the default 0.5.\ndef choose_threshold(scored_rows, fp_cost, fn_cost):\n    best = None\n    for threshold in [i / 100 for i in range(5, 96, 5)]:\n        fp = sum(1 for score, label in scored_rows if score >= threshold and label == 0)\n        fn = sum(1 for score, label in scored_rows if score < threshold and label == 1)\n        total_cost = fp * fp_cost + fn * fn_cost\n        if best is None or total_cost < best[\"cost\"]:\n            best = {\"threshold\": threshold, \"cost\": total_cost, \"fp\": fp, \"fn\": fn}\n    if best is None:\n        raise RuntimeError(\"no thresholds evaluated\")\n    return best\n\n# Example calibration: missing a fraud costs $180; blocking a good order costs $8 -> recall-weighted threshold.\nprint(choose_threshold([(0.8, 1), (0.6, 1), (0.55, 0), (0.2, 0)], fp_cost=8, fn_cost=180))\n# Break: The default 0. 5 threshold is right when classes are balanced and costs symmetric. Say that. Leaving it unexamined is the defect."
+}
 pitfalls: "Raising the threshold decreases false positives and increases false negatives."
 pitfalls: "The trade is made by the threshold whether or not anyone chose it deliberately."
 pitfalls: "Leaving it unexamined is the defect."

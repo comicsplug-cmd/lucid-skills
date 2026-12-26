@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Unpinned — unpinned range versus pinned lockfile review"
+  body: "Before:\npackage.json dependency: \"left-pad\": \"^1.3.0\", and no package-lock.json committed. Builds install 1.3.0, 1.4.1, then 1.5.0 over a month; a compromised 1.4.1 postinstall runs in CI with publish token. No reviewer saw the version change.\n\nAfter:\nAfter fix -> every dependency version changes through a reviewed diff:\n1. package.json uses exact version \"1.3.0\"; package-lock.json committed with integrity sha512 hashes.\n2. CI runs `npm ci` (fails if manifest and lockfile disagree) and `npm audit --omit=dev`.\n3. Renovate opens PR for each bump with changelog link; diff shows changed lockfile entries; security review checks postinstall scripts and release diff before merge.\n4. Verified: fresh clone `npm ci` installs same resolved tree; lockfile hash logged in build provenance.\n-> An unpinned dependency is an unreviewed code change by a stranger. {brk}\n\nnote: Every install can resolve a different version than the last one."
+}
 pitfalls: "Every install can resolve a different version than the last one."
 pitfalls: "Unreviewed version changes reaching production are the defect."
 verify {

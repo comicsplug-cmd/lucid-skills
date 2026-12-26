@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_MARKUP
+  label: "Layer Order — cascade layer order with third-party CSS inside layer"
+  language: "css"
+  body: "/* Rule: Layer order is decided before specificity.\n/* Why: An unlayered rule beats every layer regardless of how specific the layered selector is. Is why one stray unlayered stylesheet makes a layering scheme unreliable.\n/* Apply: Declare the layer order up front and keep third-party CSS inside a layer.\n/* Declare order once, up front: earlier layers lose to later layers regardless of specificity. */\n@layer reset, tokens, base, layout, components, thirdparty, utilities;\n\n@layer reset {\n  *, *::before, *::after { box-sizing: border-box; }\n  body, h1, h2, p { margin: 0; }\n}\n\n@layer base {\n  body { font-family: system-ui, sans-serif; line-height: 1.5; color: #1b2430; }\n  a { color: #1456c8; }\n}\n\n@layer components {\n  .card { padding: 1rem; border: 1px solid #d2d8e0; border-radius: 0.5rem; }\n  .card .button { background: #1456c8; color: #ffffff; padding: 0.5rem 0.9rem; border: 0; }\n}\n\n/* Third-party widget CSS imported into its own layer: its !important/specificity cannot beat app utilities. */\n@import url(\"https://cdn.vendor.example/widget.css\") layer(thirdparty);\n@layer thirdparty {\n  .vendor-widget .card { padding: 4px; }\n}\n\n@layer utilities {\n  .text-center { text-align: center; }\n  .hidden { display: none; }\n}\n\n/* Any unlayered rule would beat every layer, including utilities. Keep all authored rules inside layers. */\n/* Rule: Layer order is decided before specificity.\n   Break: A single-stylesheet microsite may skip layers. Mixing unlayered rules into a layered scheme is the defect. */"
+}
 pitfalls: "An unlayered rule beats every layer regardless of how specific the layered selector is."
 pitfalls: "Is why one stray unlayered stylesheet makes a layering scheme unreliable."
 pitfalls: "Mixing unlayered rules into a layered scheme is the defect."

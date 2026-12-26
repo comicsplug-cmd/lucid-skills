@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Representative Data — training versus production distribution comparison"
+  language: "python"
+  body: "# Rule: Training data that misrepresents the real world teaches a model for a world that does not exist.\n# Why: Unrepresentative training data is a named cause of overfitting: the model learns the sample's quirks as if they were the world's laws.\n# Compare training data against production data distributions before training.\ndef share_by_bucket(values, edges):\n    counts = [0] * (len(edges) - 1)\n    for value in values:\n        for i in range(len(edges) - 1):\n            if edges[i] <= value < edges[i + 1]:\n                counts[i] += 1\n                break\n    total = max(len(values), 1)\n    return [round(c / total, 3) for c in counts]\n\nEDGES = [0, 25, 50, 100, 250]\nTRAIN = [10, 18, 30, 44, 62, 80, 120, 180, 30, 22]\nPROD = [40, 55, 70, 90, 110, 150, 210, 240, 60, 65]\ntrain_shares = share_by_bucket(TRAIN, EDGES)\nprod_shares = share_by_bucket(PROD, EDGES)\ngaps = [round(a - b, 3) for a, b in zip(train_shares, prod_shares)]\nprint(\"train\", train_shares, \"prod\", prod_shares, \"gap\", gaps)\nif any(abs(gap) > 0.15 for gap in gaps):\n    print(\"training sample is not representative; resample or weight by production mix\")\n# Break: A deliberately narrow training domain is valid when the deployment scope matches it and is stated. Claiming general performance from it is the defect."
+}
 pitfalls: "Unrepresentative training data is a named cause of overfitting: the model learns the sample's quirks as if they were the world's laws."
 pitfalls: "Claiming general performance from it is the defect."
 verify {

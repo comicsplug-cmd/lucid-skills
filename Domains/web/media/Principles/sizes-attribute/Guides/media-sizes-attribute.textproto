@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_MARKUP
+  label: "Sizes Attribute — sizes matching real CSS slot widths"
+  language: "html"
+  body: "<!-- Rule: Sizes is the browser's instruction for what to download.\n<!-- Why: Without it the browser assumes full viewport width and fetches the largest candidate even for a thumbnail.\n<!-- Apply: Set sizes to the layout's real slot width.\n<!-- Layout: below 640px = full width; 640-1023px = 50vw card; >=1024px = 480px main column card. -->\n<article class=\"product-grid\">\n  <img\n    src=\"/img/product-480.jpg\"\n    srcset=\"/img/product-240.jpg 240w,\n            /img/product-360.jpg 360w,\n            /img/product-480.jpg 480w,\n            /img/product-720.jpg 720w,\n            /img/product-960.jpg 960w\"\n    sizes=\"(max-width: 639px) 100vw,\n           (max-width: 1023px) 50vw,\n           480px\"\n    width=\"480\" height=\"320\"\n    alt=\"Canvas backpack in olive green\"\n    loading=\"lazy\" decoding=\"async\">\n</article>\n<style>\n  .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }\n  @media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(3, minmax(0, 480px)); } }\n  .product-grid img { width: 100%; height: auto; }\n</style>\n<!-- sizes describes the slot width the browser will actually render, so it picks a candidate near that width. -->\n/* Rule: Sizes is the browser's instruction for what to download.\n   Break: An image that always fills the viewport width may omit sizes. A thumbnail or column image without a real slot width is the defect. */"
+}
 pitfalls: "Without it the browser assumes full viewport width and fetches the largest candidate even for a thumbnail."
 pitfalls: "A thumbnail or column image without a real slot width is the defect."
 verify {

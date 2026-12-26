@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Inline Policy — legacy inline handler replaced by nonce script"
+  body: "Before:\n# Rule: A policy that permits inline script permits every inline script.\n# Why: A nonce distinguishes the one snippet you meant to let. Unsafe-inline removes the distinction for all sinks on the page at once.\n# Apply: Use a per-response nonce or a hash even when a legacy template makes it.\nLegacy template emits:\n  <button onclick=\"applyPromo('SAVE10')\">Apply</button>\nCSP must use script-src 'unsafe-inline' so the handler works -> any injected inline script can now run too.\n\nAfter -> keep CSP without unsafe-inline and move the snippet to a nonce'd script:\n  <button type=\"button\" data-promo=\"SAVE10\" id=\"apply-promo\">Apply</button>\n  <script nonce=\"r4nd0mPerResponse\">\n    document.getElementById('apply-promo').addEventListener('click', (event) => {\n      applyPromo(event.currentTarget.dataset.promo);\n    });\n  </script>\nIf the template truly cannot change the script body, emit a sha256 hash of its exact text in CSP:\n  script-src 'self' 'sha256-<base64 hash of exact script text>'\nChange the script text -> hash changes -> review and update the policy.\n-> A policy that permits unsafe-inline permits every inline script; use a per-response nonce or hash.\n\nAfter:\nKeep the legacy inline handler working without opening unsafe-inline for everything else. Break: A hash or nonce for a static legacy snippet is acceptable. Permitting unsafe-inline to avoid that work is the defect.\n\nnote: Record the concrete before and after evidence for this rule."
+}
 pitfalls: "A nonce distinguishes the one snippet you meant to let."
 pitfalls: "Unsafe-inline removes the distinction for all sinks on the page at once."
 pitfalls: "Permitting unsafe-inline to avoid that work is the defect."

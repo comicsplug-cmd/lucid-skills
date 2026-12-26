@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Accuracy Counts Alike — accuracy beside class balance and confusion matrix"
+  body: "Dataset: 10,000 transactions; positives (fraud) = 400 (4.0%), negatives = 9,600 (96.0%)\nMajority-class baseline: always predict normal -> accuracy 96.0%, recalls 0% of fraud\nModel: TP=240, FN=160, FP=96, TN=9,504\n  accuracy = 95.04% (LOWER than majority baseline!)\n  precision = 240 / 336 = 71.4%\n  recall = 240 / 400 = 60.0%\n  F1 = 0.652; PR-AUC = 0.58\n-> Headline metric must pair accuracy with positive rate and precision/recall; accuracy alone misleads at 4% prevalence.\nnote: Report the base rate beside every accuracy number; when costs or prevalence are skewed choose precision/recall or cost-weighted metrics. {brk}"
+}
 pitfalls: "On a skewed data set, accuracy rewards predicting the majority class and hides every failure on the rare class that usually carries the cost."
 pitfalls: "Quoting it on skewed data without the class balance is the defect."
 verify {

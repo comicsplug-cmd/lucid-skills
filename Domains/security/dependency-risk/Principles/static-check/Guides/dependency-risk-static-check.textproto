@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Static Check — one-time scan versus continuous advisory monitoring"
+  body: "Before:\nRelease v3.1 passes SCA scanner with zero findings in Oct. In Dec a critical advisory published for a locked dependency; no automated monitoring of new advisories, and no check whether vulnerable function is reachable. Hotfix release takes 6 days after customer report.\n\nAfter:\nDependency scanning treated as one triage input, with continuous monitoring:\n1. CI runs SCA + license scan on every PR and records SBOM (CycloneDX) per release artifact.\n2. Scanner findings triaged for call-graph reachability + attacker input; documented decisions stored in security/advisories-triage.md.\n3. Post-release: Dependabot/Renovate + advisory feed watch alerts on new CVEs; on-call creates ticket with severity within 24h.\n4. Quarterly review: exceptions expire; scanner result explicitly written as \"no known findings at commit\" not proof of absence.\n-> A scanner reports what it knows; a green scan is a snapshot, not proof there are no vulnerabilities. {brk}\n\nnote: New advisories and unreachable rules arrive after the scan."
+}
 pitfalls: "New advisories and unreachable rules arrive after the scan, so a green result is a snapshot, not a verdict."
 pitfalls: "A scan treated as proof there are no vulnerabilities is the defect."
 verify {

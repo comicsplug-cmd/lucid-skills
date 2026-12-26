@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Compatibility Rule — additive v1 contract evolution"
+  language: "python"
+  body: "# Rule: A published contract changes only in compatible ways until a new major version.\n# Why: Clients are compiled against the old contract, so removing or renaming a field breaks binaries that cannot be redeployed with the server.\n# Apply: Add rather than remove, and reserve breaking changes for a versioned contract.\n# Additive evolution only inside a major version; a breaking rename waits for /v2.\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass OrderV1:\n    id: str\n    total_cents: int\n    currency: str = \"USD\"\n    discount_cents: int = 0   # additive optional field keeps old clients working\n\ndef serialize_v1(order):\n    payload = {\"id\": order.id, \"total_cents\": order.total_cents, \"currency\": order.currency}\n    if order.discount_cents:\n        payload[\"discount_cents\"] = order.discount_cents\n    return payload\n# Removed or renamed fields require a new versioned contract, not an edit to v1.\n# Why: Clients are compiled against the old contract, so removing or renaming a field breaks binaries that cannot be redeployed with the server."
+}
 pitfalls: "Clients are compiled against the old contract, so removing or renaming a field breaks binaries that cannot be redeployed with the server."
 pitfalls: "Silent breaking changes to a published contract are the defect."
 verify {

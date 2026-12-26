@@ -1,0 +1,91 @@
+domain: "security"
+cases {
+  query: "Defeat enumeration, throttle attempts, hash slowly"
+  expect_guides: "authentication-no-enumeration-and-slow-hashes"
+  hard_negative: false
+}
+cases {
+  query: "Enumeration leaks through time as well as text"
+  expect_guides: "authentication-no-enumeration-and-slow-hashes"
+  hard_negative: false
+}
+cases {
+  query: "Make denial the default state and test that an unlisted action is refused"
+  expect_guides: "authorization-absence"
+  hard_negative: false
+}
+cases {
+  query: "Absence of a rule is a grant unless it is defined otherwise"
+  expect_guides: "authorization-absence"
+  hard_negative: false
+}
+cases {
+  query: "Give each workload its own identity and scope the role to the resources it touches"
+  expect_guides: "cloud-identity-everywhere"
+  hard_negative: false
+}
+cases {
+  query: "A key that works everywhere is worth stealing everywhere"
+  expect_guides: "cloud-identity-everywhere"
+  hard_negative: false
+}
+cases {
+  query: "Review the profile rather than the call and record which profile was used"
+  expect_guides: "cryptography-certification"
+  hard_negative: false
+}
+cases {
+  query: "A certification pins the parameters outside your control"
+  expect_guides: "cryptography-certification"
+  hard_negative: false
+}
+cases {
+  query: "Pin and review dependencies and disable or sandbox install scripts where they are"
+  expect_guides: "dependency-risk-install-time"
+  hard_negative: false
+}
+cases {
+  query: "Installing a dependency executes its code at install time"
+  expect_guides: "dependency-risk-install-time"
+  hard_negative: false
+}
+cases {
+  query: "Send the policy on every response, with no wildcards"
+  expect_guides: "headers-policy-on-every-response"
+  hard_negative: false
+}
+cases {
+  query: "Credentials make a wildcard an open door"
+  expect_guides: "headers-policy-on-every-response"
+  hard_negative: false
+}
+cases {
+  query: "what should I cook for a vegetarian dinner party for eight people"
+  forbid_guides: "authentication-no-enumeration-and-slow-hashes"
+  hard_negative: true
+}
+cases {
+  query: "how to remove red wine stains from a linen tablecloth without bleaching it"
+  forbid_guides: "authentication-no-enumeration-and-slow-hashes"
+  hard_negative: true
+}
+cases {
+  query: "train a puppy to sit stay and walk on a loose leash without pulling"
+  forbid_guides: "authentication-no-enumeration-and-slow-hashes"
+  hard_negative: true
+}
+cases {
+  query: "how to prune tomato seedlings and harden them off before transplanting into the garden bed"
+  forbid_guides: "authentication-no-enumeration-and-slow-hashes"
+  hard_negative: true
+}
+cases {
+  query: "sourdough starter hydration schedule and how to get better oven spring in a home loaf"
+  forbid_guides: "authentication-no-enumeration-and-slow-hashes"
+  hard_negative: true
+}
+cases {
+  query: "restore a cracked oil painting canvas and remove yellowed varnish with conservation methods"
+  forbid_guides: "authentication-no-enumeration-and-slow-hashes"
+  hard_negative: true
+}

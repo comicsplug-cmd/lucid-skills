@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Withstand Failure — load balancing with health checks across failure domains"
+  language: "haproxy"
+  body: "# haproxy.cfg — two nodes in different availability zones; one failure degrades capacity, not service\nfrontend web\n    bind *:443 ssl crt /etc/haproxy/certs/site.pem\n    default_backend app_nodes\n\nbackend app_nodes\n    balance leastconn\n    option httpchk GET /healthz\n    http-check expect status 200\n    timeout connect 2s\n    timeout server 30s\n    server node-a 10.0.3.11:8080 check inter 2s fall 3 rise 2 maxconn 200\n    server node-b 10.0.3.12:8080 check inter 2s fall 3 rise 2 maxconn 200 backup\n    server node-c 10.0.3.13:8080 check inter 2s fall 3 rise 2 maxconn 200\n\ndefaults\n    timeout client 30s\n    retries 1\n# Single origin is valid only with a cold standby and tested restore; otherwise distribute across failure domains.\n# A single origin can be the design when a cold standby and a tested restore path cover the failure budget. Running with neither is the defect."
+}
 pitfalls: "Distribution buys failure tolerance as well as speed: one fallen origin is an outage, one fallen edge server is a reroute."
 pitfalls: "Running with neither is the defect."
 verify {

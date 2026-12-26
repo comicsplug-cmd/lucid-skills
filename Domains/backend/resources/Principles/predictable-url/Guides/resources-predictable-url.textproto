@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Predictable URL — plural noun resource route table"
+  language: "python"
+  body: "# Rule: A client predicts a URL from the nouns it has seen.\n# Why: Consistency of naming is what makes an unread endpoint guessable.\n# Apply: Name the thing, keep it plural and lowercase, and let the method carry the verb.\n# Predictable URLs: plural lowercase nouns, method carries the verb.\nROUTES = {\n    \"list_orders\": \"GET /orders\",\n    \"create_order\": \"POST /orders\",\n    \"get_order\": \"GET /orders/{order_id}\",\n    \"cancel_order\": \"POST /orders/{order_id}/cancel\",\n}\n\ndef route_for(action):\n    if action not in ROUTES:\n        raise KeyError(f\"declare a noun-based route for {action}\")\n    return ROUTES[action]\n# Defect: Consistency of naming is what makes an unread endpoint guessable."
+}
 pitfalls: "Consistency of naming is what makes an unread endpoint guessable."
 pitfalls: "Inventing per-endpoint naming conventions is the defect."
 verify {

@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Boundary Values — boundary value tests for pagination limits"
+  language: "python"
+  body: "# Rule: Tests include representatives of boundary values in a range, where faults concentrate.\n# Why: Faults cluster at the edges of a domain, so off-by-one and limit bugs hide where typical samples never look.\n# Test min, max, just inside and just outside each accepted range and count.\nimport pytest\n\ndef clamp_page_size(value):\n    if not isinstance(value, int) or isinstance(value, bool):\n        raise TypeError(\"page size must be an integer\")\n    if value < 1:\n        raise ValueError(\"page size must be >= 1\")\n    if value > 100:\n        return 100  # clamped at API maximum; documented contract\n    return value\n\n@pytest.mark.parametrize(\"value,expected\", [\n    (0, \"error\"),\n    (1, 1),\n    (2, 2),\n    (99, 99),\n    (100, 100),\n    (101, 100),\n    (10_000, 100),\n    (-1, \"error\"),\n])\ndef test_page_size_boundaries(value, expected):\n    if expected == \"error\":\n        with pytest.raises(ValueError):\n            clamp_page_size(value)\n    else:\n        assert clamp_page_size(value) == expected\n\n# Add count boundaries separately: empty list (0 items), 1 item, exactly page size, page size + 1.\n# Pitfall: Tests include representatives of boundary values in a range, where faults concentrate."
+}
 pitfalls: "Tests include representatives of boundary values in a range, where faults concentrate."
 pitfalls: "Skipping edges at minimum and maximum is the defect."
 verify {

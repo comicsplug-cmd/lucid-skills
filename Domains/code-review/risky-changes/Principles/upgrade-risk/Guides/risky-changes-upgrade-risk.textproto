@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Upgrade Risk — dependency upgrade review checklist"
+  body: "For every dependency bump (including transitive lockfile changes):\n- [ ] Read upstream changelog and migration notes between current and target version -> list breaking changes and required code edits.\n- [ ] Inspect the lockfile diff -> confirm only the expected packages and versions moved; check new transitive deps and license changes.\n- [ ] Check scripts and build hooks -> reject new install scripts unless reviewed and approved.\n- [ ] Run tests plus one smoke path touched by the dependency -> attach command output.\n- [ ] Confirm rollback -> pin back to the previous version and verify lockfile restores cleanly.\nBounded exception: {brk}\nReject if: {pit}"
+}
 pitfalls: "A dependency upgrade can introduce breaking changes, vulnerabilities or new behaviour."
 verify {
   method: "observation"

@@ -6,7 +6,7 @@ how: "Require the release gate to pass before marking an artifact deployable."
 scope: "Situations in Pipelines that involve green means deployable."
 break_allowed: true
 deliberate_break {
-  condition: "A green build is not deployable unless the artifact has passed the release gate."
+  condition: "An internal docs preview build may skip the release compliance gate because it deploys no production artifact and expires after review."
   justification: "In the stated situation the trade-off for 'Green Means Deployable' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

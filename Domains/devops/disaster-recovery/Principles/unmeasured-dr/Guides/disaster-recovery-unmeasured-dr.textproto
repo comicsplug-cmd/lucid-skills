@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Unmeasured DR — disaster recovery drill cadence log"
+  body: "DR drill log — payments platform (owner: payments-oncall)\n2026-03-14 | full region failover | RTO 38m / target 45m PASS | RPO 2m / target 5m PASS | actions: fix DNS TTL (closed 2026-03-20)\n2026-06-13 | database restore + failback | RTO 29m PASS | RPO 1m PASS | actions: add reconciliation query (closed 2026-06-19)\n2026-09-12 | full region failover | RTO 47m FAIL target 45m | RPO 3m PASS | actions: pre-warm standby cache (closed 2026-09-28)\n2026-12-12 | partial AZ loss | RTO 12m PASS | RPO 0m | actions: none\nCadence: quarterly per service tier 1; next scheduled 2027-03-12; drill results linked in service runbook.\nnote: A runbook never exercised is an untested assumption; record date, scope, measured time, loss, and actions. {brk}"
+}
 pitfalls: "An untested plan fails in ways no one anticipated during an actual incident."
 verify {
   method: "observation"

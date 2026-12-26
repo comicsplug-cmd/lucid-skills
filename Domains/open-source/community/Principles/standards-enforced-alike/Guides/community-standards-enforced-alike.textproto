@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Standards Enforced Alike — code of conduct enforcement consistency log"
+  body: "Conduct reports in 2026 (all handled by two-maintainer conduct team):\n  Case 1 (well-known maintainer, repeated hostile review comments): private warning issued -> temporary review restriction -> public note that case handled under policy.\n  Case 2 (first-time contributor, same pattern): private warning issued -> same review restriction -> same follow-up check after 30 days.\nOutcome: same policy section applied to both; case notes record the section, decision, and reviewers.\nNote: a private warning for a first accidental breach is deliberate mercy; waiving the rule for status is not.\n-> Consistency means the decision explains itself against the written policy, not that every case has the same punishment. {brk}"
+}
 pitfalls: "A standard enforced against newcomers and waived for regulars is a hierarchy, not a standard, and everyone can tell the difference."
 pitfalls: "Waiving the standard for regulars while enforcing it on newcomers is the defect."
 verify {

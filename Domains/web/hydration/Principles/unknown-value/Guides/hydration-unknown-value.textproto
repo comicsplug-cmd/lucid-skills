@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Unknown Value — server-provided prop or post-mount client value"
+  language: "javascript"
+  body: "// Rule: A value read from the client cannot be known by the server.\n// Why: A timestamp, random id or window read produces a tree the server could not have sent, so the mismatch is an impossible contract.\n// Apply: Compute the value after mount or pass it from the server as a prop.\n// A value read from window/matchMedia/random cannot be known by the server. Choose:\n// (A) pass it from the server as a prop when the server knows it, or (B) compute after mount.\nimport { useEffect, useState } from 'react';\n\nexport function ThemeToggle({ initialThemeFromCookie }) {\n  // A: server reads the cookie and renders the same initial markup as the client.\n  const [theme, setTheme] = useState(initialThemeFromCookie || 'light');\n  // B: media preference is client-only; start with a documented default and apply after mount.\n  const [prefersDark, setPrefersDark] = useState(null);\n\n  useEffect(() => {\n    const query = window.matchMedia('(prefers-color-scheme: dark)');\n    const update = () => setPrefersDark(query.matches);\n    update();\n    query.addEventListener('change', update);\n    return () => query.removeEventListener('change', update);\n  }, []);\n\n  return (\n    <button type=\"button\" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>\n      Theme: {theme} {prefersDark === null ? '' : `(system ${prefersDark ? 'dark' : 'light'})`}\n    </button>\n  );\n}\n// First render: prefersDark === null on server and client -> identical HTML; effect runs only in browser.\n// Break: A server-provided value may render in the first pass. Reading window, time or randomness during that pass is the defect."
+}
 pitfalls: "A timestamp, random id or window read produces a tree the server could not have sent, so the mismatch is an impossible contract."
 pitfalls: "Reading window, time or randomness during that pass is the defect."
 verify {

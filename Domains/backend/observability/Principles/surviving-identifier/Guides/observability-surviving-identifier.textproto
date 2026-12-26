@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Surviving Identifier — traceparent propagation and response id"
+  language: "python"
+  body: "# Rule: A request is only traceable if its identifier survives every hop.\n# Why: The edge that generated the id cannot see downstream work unless each service forwards it.\n# Apply: Propagate traceparent on every outbound call and return the id to the client.\n# Forward traceparent to every outbound call and return the trace id to the caller.\ndef outbound_headers(incoming, trace_id, service=\"orders\"):\n    traceparent = incoming.get(\"traceparent\") or f\"00-{trace_id}-0000000000000001-01\"\n    return {\n        \"traceparent\": traceparent,\n        \"X-Request-Id\": trace_id,\n        \"X-Service\": service,\n    }\n\ndef response_envelope(body, trace_id):\n    return {\"data\": body, \"trace_id\": trace_id}\n# Pitfall: The edge that generated the id cannot see downstream work unless each service forwards it."
+}
 pitfalls: "The edge that generated the id cannot see downstream work unless each service forwards it."
 pitfalls: "An id dropped at a service boundary is the defect."
 verify {

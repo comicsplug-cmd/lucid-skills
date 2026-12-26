@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "History Preserved — SCD type 2 validity window update"
+  language: "sql"
+  body: "# Rule: A warehouse table that overwrites history destroys the record of what was believed at the time.\n# Why: A mutable source overwrites a status in place. The warehouse that copies it loses every earlier state and every decision made from one.\n# Apply: Model changing attributes as slowly changing dimensions with validity windows,.\n-- Slowly changing dimension type 2: close the old validity window, insert the new one.\nupdate dim_customer\nset valid_to = $2,\n    is_current = false\nwhere customer_id = $1\n  and is_current = true\nreturning customer_id, valid_from, valid_to;\n\ninsert into dim_customer (customer_id, plan, valid_from, valid_to, is_current)\nvalues ($1, $3, $2, 'infinity', true);\n\n-- Query \"as of\" a past date: where $4 between valid_from and valid_to.\n-- Pitfall: A mutable source overwrites a status in place."
+}
 pitfalls: "A mutable source overwrites a status in place."
 pitfalls: "The warehouse that copies it loses every earlier state and every decision made from one."
 pitfalls: "Silently overwriting a status dimension is the defect."

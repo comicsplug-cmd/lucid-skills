@@ -6,7 +6,7 @@ how: "Build images from deterministic inputs and pin dependency versions."
 scope: "Situations in Containers that involve immutable image."
 break_allowed: true
 deliberate_break {
-  condition: "An image rebuilt from the same source must be byte-identical. Mutable layers break reproducibility."
+  condition: "A throwaway debugging image built from a local working tree may carry an uncommitted marker as long as its digest is recorded and it never reaches production."
   justification: "In the stated situation the trade-off for 'Immutable Image' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

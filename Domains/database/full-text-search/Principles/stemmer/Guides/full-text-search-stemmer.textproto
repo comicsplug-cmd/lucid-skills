@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Stemmer — per-row text search configuration column"
+  language: "sql"
+  body: "# Rule: A stemmer is a claim about one language.\n# Why: One configuration applied to a mixed catalogue stems one set of rows correctly and leaves the rest matching nothing.\n# Apply: Choose the configuration per row where the corpus is multi-language.\n-- Choose the text search configuration per row where the corpus is multi-language.\nalter table documents add column if not exists lang text not null default 'en';\nalter table documents add column if not exists search_vector tsvector\n  generated always as (to_tsvector(lang::regconfig, coalesce(title, '') || ' ' || coalesce(body, ''))) stored;\ncreate index if not exists documents_search_gin on documents using gin (search_vector);\n\nselect id, title\nfrom documents\nwhere search_vector @@ plainto_tsquery($1, $2)\norder by id;\n-- Query parameter $1 is the row's configured language name (e.g. 'english', 'german').\n-- Break: A single-language corpus may use that language's stemmer. One stemmer applied to every language is the defect."
+}
 pitfalls: "One configuration applied to a mixed catalogue stems one set of rows correctly and leaves the rest matching nothing."
 pitfalls: "One stemmer applied to every language is the defect."
 verify {

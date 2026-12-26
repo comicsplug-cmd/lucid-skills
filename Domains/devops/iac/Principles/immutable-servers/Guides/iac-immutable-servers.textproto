@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Immutable Servers — patching servers in place versus immutable replacement"
+  body: "Before:\nHotfix flow: SSH to each of 6 production VMs -> edit nginx.conf by hand -> restart -> update wiki note. Drift appears next month; one host missed the change.\n\nAfter:\nHotfix flow: edit nginx.conf in git -> CI builds golden image v2.4.1 -> Terraform/ASG creates new instances -> health checks pass -> old instances drained and terminated. Rollback restores previous image id; no SSH changes persist.\nCost: image build 6 min; zero hand-patched hosts; emergency kernel patch exception gets a follow-up upgrade ticket and is reverted by next immutable deploy.\n\nnote: Build images, replace instances wholesale, and patch nothing by hand. An immutable server is never modified, merely replaced with a new updated instance. An emergency kernel hotfix on a single legacy host may be applied temporarily before the replacement image is built and redeployed."
+}
 pitfalls: "An immutable server is never modified, merely replaced with a new updated instance."
 verify {
   method: "observation"

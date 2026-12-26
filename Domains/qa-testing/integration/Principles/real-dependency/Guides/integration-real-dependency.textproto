@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Real Dependency — integration test against real PostgreSQL dependency"
+  language: "python"
+  body: "# Rule: Integration tests use real collaborators, not doubles for everything.\n# Why: Doubles can pass while the real database, queue, or API behaves differently at the boundary.\n# Use a real database for the critical persistence journey; doubles cover the rest.\nimport os\nimport psycopg\nimport pytest\n\nTEST_DB = os.environ.get(\"TEST_DATABASE_URL\", \"postgresql://postgres:postgres@localhost:5432/app_test\")\n\n@pytest.fixture(scope=\"module\")\ndef db():\n    with psycopg.connect(TEST_DB) as conn:\n        conn.execute(\"drop table if exists orders_qa\")\n        conn.execute(\"create table orders_qa (id serial primary key, total_cents bigint not null check (total_cents >= 0))\")\n        conn.commit()\n        yield conn\n        conn.execute(\"drop table if exists orders_qa\")\n        conn.commit()\n\ndef test_negative_order_total_rejected_by_database(db):\n    with pytest.raises(psycopg.errors.CheckViolation):\n        with db.transaction():\n            db.execute(\"insert into orders_qa (total_cents) values (%s)\", (-100,))\n# A fake repository would accept -100 and hide the real constraint behavior.\n# Break: Mocks may replace every collaborator. Testing only with doubles is the defect.\n# Pitfall: Doubles can pass while the real database, queue, or API behaves differently at the boundary."
+}
 pitfalls: "Doubles can pass while the real database, queue, or API behaves differently at the boundary."
 pitfalls: "Testing only with doubles is the defect."
 verify {

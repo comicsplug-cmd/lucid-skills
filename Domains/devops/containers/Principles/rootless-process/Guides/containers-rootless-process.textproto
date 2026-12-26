@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Rootless Process — non-root container runtime user"
+  language: "dockerfile"
+  body: "FROM debian:bookworm-slim@sha256:2f0a1c3b4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8\n# Create a fixed numeric user and group; no root login and no package manager at runtime.\nRUN groupadd --gid 10001 app && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin app\nWORKDIR /app\nCOPY --chown=10001:10001 server /app/server\nUSER 10001:10001\nEXPOSE 8080\nENTRYPOINT [\"/app/server\"]\n# Kubernetes securityContext: runAsNonRoot: true, runAsUser: 10001, allowPrivilegeEscalation: false, readOnlyRootFilesystem: true\n# Build containers that only assemble artifacts in CI may remain root if disposable and mounted read-only.\n# A build container that only assembles artifacts and never serves traffic may run as root inside a disposable CI job with no host mounts."
+}
 pitfalls: "A container running as root is a privilege-escalation risk if the container is escaped."
 verify {
   method: "observation"

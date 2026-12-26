@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Admitted Value — domain types and check constraints admitting valid values"
+  language: "sql"
+  body: "# Rule: A type that admits the wrong value is a bug deferred.\n# Why: Float accepts a price and timestamp accepts a moment with no zone, so the error appears in a report months later.\n# Apply: Choose types that cannot hold the wrong value.\n-- Choose types that cannot hold the wrong value.\ncreate type order_status as enum ('pending', 'paid', 'shipped', 'cancelled');\ncreate table if not exists orders (\n    id text primary key,\n    status order_status not null default 'pending',\n    total_cents bigint not null check (total_cents >= 0),\n    currency char(3) not null check (currency ~ '^[A-Z]{3}$'),\n    created_at timestamptz not null default now()\n);\n-- free-text columns stay text only for genuinely free-form fields like notes.\n-- Pitfall: Float accepts a price and timestamp accepts a moment with no zone, so the error appears in a report months later."
+}
 pitfalls: "Float accepts a price and timestamp accepts a moment with no zone, so the error appears in a report months later."
 pitfalls: "A type that admits values the domain forbids is the defect."
 verify {

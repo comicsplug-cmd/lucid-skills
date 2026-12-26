@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Stateful Module — prevent_destroy and snapshot for stateful module replacement"
+  language: "hcl"
+  body: "resource \"aws_ebs_volume\" \"data\" {\n  availability_zone = var.az\n  size              = var.volume_size_gb\n  type              = \"gp3\"\n  encrypted         = true\n  tags = { Name = \"orders-data-${var.environment}\" }\n  lifecycle {\n    prevent_destroy = true\n  }\n}\n\nresource \"aws_instance\" \"app\" {\n  ami           = var.ami_id\n  instance_type = var.instance_type\n  lifecycle {\n    create_before_destroy = false\n  }\n}\n\n# Before any replace of a stateful resource, run the module's backup hook and verify a fresh snapshot:\n# aws ec2 create-snapshot --volume-id ... --description \"pre-replace $(date -u +%F)\"\n# terraform plan  -> inspect replace actions and confirm snapshot id in runbook\n# Disposable test caches may set prevent_destroy = false only with a comment naming their regenerable source.\n# A disposable cache volume in a test stack may be destroyed on apply when its contents can be regenerated from the source database."
+}
 pitfalls: "Stateful resources need migrations, not patches, when they are replaced."
 verify {
   method: "observation"

@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Client-Side Trap — hidden client button versus server-side authorization"
+  body: "Before:\nCheckout page hides the \"Refund order\" button for non-admin users with CSS class hidden. Review approves: \"support staff cannot see the refund button.\" A support user opens devtools, removes the hidden class and clicks Refund -> HTTP request succeeds and refunds $4,200.\n\nAfter:\nAfter fix -> every business rule enforced server-side:\n1. Route POST /orders/{order_id}/refund requires authenticated session; server loads order and checks policy: refund permitted only if actor has role=finance or (role=admin and order.amount_cents <= 5000) and order.status='paid'.\n2. Server returns 403 with reason code for unauthorized actor; response body has no order state.\n3. Client keeps hide/disable logic only to avoid showing controls the user cannot use (usability); direct curl reproduces 403.\n4. Test added: member non-owner POST refund -> 403, order unchanged; finance role -> allowed with audit log.\n-> The browser is an input channel, never an enforcement point. {brk}\n\nnote: Hidden buttons and disabled fields are cosmetic; only server checks enforce the rule."
+}
 pitfalls: "Hidden buttons and disabled fields are cosmetic: anyone can issue the request directly, so the server must make the decision itself."
 pitfalls: "Relying on them for authorization is the defect."
 verify {

@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Least Privilege — task-scoped access grant with expiry"
+  body: "Access request AR-2026-118 (incident investigation INC-2026-14)\nSubject: contractor @lina (identity lina@vendor.example) — task: inspect sanitized logs for order ids 7001-7099\nGranted:\n  - role: logs-reader (read-only)\n  - resources: arn:aws:logs:eu-west-1:111122223333:log-group:/app/orders:log-stream:2026/12/14/*\n  - conditions: session duration max 4 hours; MFA required; source IP range VPN only\n  - excludes: customer PII fields via field-level mask; no secrets, no S3 export, no IAM changes\nGranted at 09:00 UTC -> expires automatically at 13:00 UTC; access review record closed by incident commander.\nPost-task: permission set removed at 13:02 UTC; audit log confirms no access after expiry.\n-> Grant only the resources the task needs and remove them when the task ends; standing broad access exceeds every legitimate purpose. A genuinely public resource needs no restriction. Broad grants made for convenience are the defect."
+}
 pitfalls: "A subject given more than its legitimate purpose turns every later mistake or compromise into a larger breach."
 pitfalls: "Broad grants made for convenience are the defect."
 verify {

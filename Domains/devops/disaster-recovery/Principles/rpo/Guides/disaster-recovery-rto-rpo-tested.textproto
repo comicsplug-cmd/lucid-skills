@@ -29,10 +29,9 @@ steps {
   expected: "Observable result after completing 'Run DR drills on a cadence and record the results'"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "RPO code artifact 1"
-  language: "python"
-  body: "drill_results = [45, 52, 48]\nrto = max(drill_results)\nprint('measured RTO:', rto, 'minutes')"
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "RPO — measured RPO and RTO from DR drill"
+  body: "Service: checkout-api (owner: checkout-oncall)\nTargets: RTO 30 minutes, RPO 5 minutes\nDrill 2026-12-18: restored from latest snapshot + WAL to empty production-like region\nMeasured restore completion: 22 min 40 s -> RTO PASS (7 min margin)\nMeasured data loss window: 1 min 50 s (last archived WAL segment) -> RPO PASS\nFailure discovered: runbook step 4 pointed at an old bucket name -> fixed and re-tested on 2026-12-19.\nNext drill: 2027-03-18 (quarterly cadence). Analytics dashboards rebuilt nightly from raw events may tolerate a full day of loss without a written target if the source log is retained."
 }
 pitfalls: "A recovery time objective that is never measured is a hope, not a target."
 pitfalls: "Failover is half a recovery."

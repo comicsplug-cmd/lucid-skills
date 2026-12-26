@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Log Identifiers — structured security event with actor and correlation"
+  language: "python"
+  body: "# Rule: A security event is logged with who, what, when, where and the request id.\n# Why: An event with no actor or correlation cannot be investigated, so the log proves only that something happened once.\n# Apply: Record the actor, action, object, outcome and correlation id for every security.\n# Security events record actor, action, object, outcome, timestamp, source and correlation id.\nimport json, uuid\nfrom datetime import datetime, timezone\n\ndef log_security_event(actor_id, action, object_type, object_id, outcome, source_ip, correlation_id=None):\n    event = {\n        \"timestamp\": datetime.now(timezone.utc).isoformat(timespec=\"milliseconds\"),\n        \"actor_id\": actor_id,\n        \"action\": action,\n        \"object_type\": object_type,\n        \"object_id\": object_id,\n        \"outcome\": outcome,\n        \"source_ip\": source_ip,\n        \"correlation_id\": correlation_id or str(uuid.uuid4()),\n        \"event_schema\": \"security-event/v1\",\n    }\n    if not all([event[\"actor_id\"], event[\"action\"], event[\"object_id\"], event[\"outcome\"]]):\n        raise ValueError(\"security event is missing required identifier\")\n    print(json.dumps(event, separators=(\",\", \":\")))\n    return event[\"correlation_id\"]\n\nif __name__ == \"__main__\":\n    log_security_event(\"user_4821\", \"invoice.refund\", \"invoice\", \"inv_7\", \"denied\", \"203.0.113.9\", \"req-01J8ZQ4MC7\")\n# Every allow/deny for privileged actions emits this record; alerting and investigation query the same fields.\n\n# Break: A health-check endpoint may log minimally. Security events with no actor or request id are the defect.\n# Pitfall: An event with no actor or correlation cannot be investigated, so the log proves only that something happened once."
+}
 pitfalls: "An event with no actor or correlation cannot be investigated, so the log proves only that something happened once."
 pitfalls: "Security events with no actor or request id are the defect."
 verify {

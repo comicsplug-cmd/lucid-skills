@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Zero Is Success — exit status reflects partial failure"
+  language: "python"
+  body: "# Rule: Exit code zero is the only success signal. Every other code names a failure.\n# Why: Partial work reported as success poisons every automation downstream. The exit code is the one bit of output scripts always read.\n# Apply: Reserve zero for completed work.\nimport sys\n# Zero means every requested unit of work completed; partial failures use a non-zero status.\ndef summarize(results):\n    failed = [item for item in results if not item[\"ok\"]]\n    if failed:\n        for item in failed:\n            print(f\"FAILED {item['id']}: {item['error']}\", file=sys.stderr)\n        return 1\n    for item in results:\n        print(item[\"id\"])\n    return 0\n\nraw = [{\"id\": \"a\", \"ok\": True}, {\"id\": \"b\", \"ok\": False, \"error\": \"denied\"}]\nsys.exit(summarize(raw))\n# TypeError check: import sys above before running; script is illustrative.\n# Break: A command whose job is a check (tool check, grep) may return non-zero for a negative result by convention (1 = answer is no). Document which code means 'ran fine, answer is no'."
+}
 pitfalls: "Partial work reported as success poisons every automation downstream."
 pitfalls: "The exit code is the one bit of output scripts always read."
 verify {

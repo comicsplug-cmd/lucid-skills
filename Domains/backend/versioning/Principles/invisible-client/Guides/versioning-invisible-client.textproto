@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Invisible Client — version usage tracking before retirement"
+  language: "python"
+  body: "# Rule: A client you cannot see is a client you cannot migrate.\n# Why: There is no forced upgrade for a binary already installed on a phone.\n# Apply: Keep the old contract serving until its traffic actually reaches zero, and watch.\n# Retire an old contract only when observed traffic reaches zero.\nfrom collections import Counter\nUSAGE = Counter()\n\ndef handle(version, request_id):\n    USAGE[version] += 1\n    if version == \"v1\":\n        return 200, {\"version\": \"v1\", \"request_id\": request_id, \"deprecated\": True}\n    return 200, {\"version\": version, \"request_id\": request_id}\n\ndef can_retire(version):\n    return USAGE[version] == 0\n# Watch the metric across a full release cycle before deleting v1 handlers.\n# Break: A server-only consumer you deploy yourself can be migrated at will. Retiring a contract while installed clients still call it is the defect."
+}
 pitfalls: "There is no forced upgrade for a binary already installed on a phone."
 pitfalls: "Retiring a contract while installed clients still call it is the defect."
 verify {

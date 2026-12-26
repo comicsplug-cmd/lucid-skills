@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Risk Order — review queue risk ordering"
+  body: "Sort pending reviews by consequence, then age:\n1. Security, authentication, crypto, secret and permission changes -> review first; block merges until reviewed.\n2. Money, billing, pricing, refund and tax code -> review before normal feature work.\n3. Stored data, schema migrations, deletion and backup code -> check rollback and migration order.\n4. Production behavior and shared infrastructure -> normal queue.\n5. Docs, comments, tests-only and cosmetic changes -> batch after the above.\nRule: a risky PR stops waiting when it ages past one business day; do not let a large safe diff hide behind a small danger.\nBounded exception: {brk}\nReject if: {pit}"
+}
 pitfalls: "Risky changes can cause outages."
 pitfalls: "Safe changes cannot."
 verify {

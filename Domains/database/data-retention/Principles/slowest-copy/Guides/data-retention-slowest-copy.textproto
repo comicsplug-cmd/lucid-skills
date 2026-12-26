@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Slowest Copy — live deletion and backup expiry as separate clocks"
+  body: "Erasure request ER-2026-118 received 2026-12-26\nLive systems: primary delete 2026-12-26 14:00 UTC; read replicas caught up by 17:00 UTC -> live deadline 1 day\nBackups: daily base backups expire by 2027-01-25; WAL archive expires 2027-01-25 -> backup expiry 30 days\nOperational metric: live erasure p95 4 hours -> dashboards and support see live clock\nCustomer notice: data unavailable in product within 24 hours; backup copies expire within 30 days\nnote: Never report one blended number; operationally the live delete is what users observe, legally the backup expiry is what remains. {brk}"
+}
 pitfalls: "Immutable backups cannot be edited, so \"immediately\" is false the moment a backup window exists."
 pitfalls: "Erasure claimed before the slowest copy is the defect."
 verify {

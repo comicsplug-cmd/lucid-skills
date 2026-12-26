@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Dashboard Rule — dashboard used for investigation after symptom page"
+  body: "Page: checkout error budget burning > 2% over 5 min -> links to dashboard \"checkout-symptoms\".\nDashboard panels (investigation only; no page alerts):\n  1 error rate by route and status (last 30 min, 1 min resolution)\n  2 p50/p95/p99 latency by route\n  3 deploy markers and feature flag changes\n  4 database connection pool saturation and slow query count\n  5 dependency health: payment processor response codes and queue depth\nOn-call flow: page fires -> check symptom panels to scope impact -> follow cause panels to identify suspect -> rollback/debug.\nnote: Dashboards answer \"where and why\" after a page; they are not the primary paging signal. Capacity panels reviewed monthly for planning need no page. {brk}"
+}
 pitfalls: "Dashboards are for investigation, not for alerting."
 pitfalls: "Page on symptoms instead."
 verify {

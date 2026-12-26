@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Snapshot Cost — snapshot replacement with explicit assertions"
+  body: "Before:\nassert render_invoice(invoice) == open('snapshots/invoice_982.map').read()  # 180-line snapshot updated by every copy tweak\n\nAfter:\nhtml = render_invoice(invoice)\nassert 'Total due' in html\nassert 'USD 108.00' in html\nassert html.count('<tr class=\"line-item\">') == 2\n# Keep one small snapshot only for the stable invoice table skeleton if the structure itself is the contract.\n\nnote: Explicit assertions fail for the right reason and survive unrelated markup edits. A golden-output snapshot is justified when the rendered structure itself is the product contract and reviewers inspect the diff before approving."
+}
 pitfalls: "A snapshot test that breaks on every innocent change trains the team to ignore it."
 verify {
   method: "observation"

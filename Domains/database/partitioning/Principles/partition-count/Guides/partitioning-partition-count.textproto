@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Partition Count — partition sizing review"
+  body: "Table events ~ 1.2 billion rows, ~3.5 GB per day\nOption A (before): daily partitions = 3,650 partitions -> planning time 38 ms, background workers 12, autovacuum struggles\nOption B (after): monthly partitions = 120 partitions -> planning time 4 ms, each partition ~105 GB, manageable index per partition\nDecision: monthly partitions for 10 years; split only if a month exceeds 200 GB -> 12 live partitions in hot window.\nnote: Size partitions in the dozens, not thousands; thousands of tiny partitions cost planning and catalog memory. {brk}"
+}
 pitfalls: "Each child adds work to every plan, so thousands of partitions make planning slower than the scan they avoid."
 pitfalls: "Thousands of partitions added for tidiness are the defect."
 verify {

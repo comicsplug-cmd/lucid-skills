@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Reader Value — storage choice by who reads the value"
+  body: "# Rule: A value lives where its reader can reach it.\n# Why: A cookie travels with the request. LocalStorage is invisible to the server, so a value the server needs cannot live there without a round trip.\n# Apply: Choose the store by who reads it rather than by which API is simplest.\nStorage decision table (2026-12-12 review):\nValue                         Reader                    Store chosen               Reason\nsession_id                    server on every request   HttpOnly Secure cookie    Cookie travels with request; HttpOnly keeps scripts from reading it\ntheme preference              browser CSS/DOM only      localStorage              Server does not need it; no security role; simple string\noffline invoice list          browser offline UI        IndexedDB (persisted)     Large structured data read only in browser; persists with user permission\nCSRF token (paired header)    browser JS + server check meta tag + cookie      Server verifies double-submit; readable by JS as designed, not a secret by itself\nfeature flag override (admin) server + browser UI       server-owned user record  Server must enforce; localStorage mirror would be stale/public\nLanguage choice for email    server rendering/email    user profile on server    Server is reader; cookie/localStorage cannot reach email worker\nRule: choose the store by who reads the value, not by which client API is easiest; a value the server reads must travel to the server.\n-> A value lives where its reader can reach it.\nBreak: A value read only in the browser may stay in web storage. Values the server needs kept out of cookies are the defect."
+}
 pitfalls: "A cookie travels with the request."
 pitfalls: "LocalStorage is invisible to the server, so a value the server needs cannot live there without a round trip."
 pitfalls: "Values the server needs kept out of cookies are the defect."

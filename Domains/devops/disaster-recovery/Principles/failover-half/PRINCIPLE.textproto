@@ -6,7 +6,7 @@ how: "Define fail-back and reconciliation as part of the same runbook."
 scope: "Situations in Disaster Recovery that involve failover half."
 break_allowed: true
 deliberate_break {
-  condition: "Failover is half a recovery."
+  condition: "A read-only replica promoted for a planned maintenance window may return to primary once the original leader is confirmed healthy."
   justification: "In the stated situation the trade-off for 'Failover Half' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

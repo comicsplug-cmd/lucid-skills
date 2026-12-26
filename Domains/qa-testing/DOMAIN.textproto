@@ -2,9 +2,9 @@ id: "qa-testing"
 title: "QA Testing"
 description: "Testing practice: unit, integration, end-to-end, exploratory, performance, security, accessibility, data, doubles, flaky tests and test strategy. MANDATORY: consult before writing or reviewing tests, designing a test strategy, or deciding what to automate. Trigger immediately for: unit tests and equivalence partitioning, integration tests with real dependencies. End-to-end journeys, exploratory charters, flaky test quarantine, performance thresholds and load models. Authorization and malformed input security tests, accessibility tool limits, test data fixtures and doubles, coverage as symptom. DO NOT trigger for: schema and query tuning (database), API design (backend), visual design decisions (ui), user research (ux), infrastructure provisioning (devops)."
 theme: "software"
-status: DOMAIN_STATUS_DRAFT
+status: DOMAIN_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
-workflow: "Name the default answer, name its opposite, then move to the third answer that comes from a fact of this case. Laws apply by default. Breaking one on purpose is a design decision. State the reason. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+workflow: "1. Choose the test level from risk and the test pyramid: unit tests for fast logic, integration for boundaries, E2E for critical user journeys and exploratory sessions for unknown risk. 2. Derive cases with structured techniques: equivalence partitions, boundary values, explicit test data with cleanup, and doubles only at external boundaries with realistic behavior. 3. Make tests deterministic and meaningful: avoid sleeps and shared state, quarantine and fix flaky tests, test user-visible behavior and accessible names, and add security checks for auth, input and headers. 4. Verify performance budgets with realistic load, manual keyboard and screen-reader checks for accessibility, and record what each test layer can and cannot prove."
 primary_medium: MEDIUM_MIXED
 triggers: "unit tests and equivalence partitioning"
 triggers: "integration tests with real dependencies. End-to-end journeys"

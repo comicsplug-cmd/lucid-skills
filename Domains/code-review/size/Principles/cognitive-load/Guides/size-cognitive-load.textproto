@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Cognitive Load — working-memory split check"
+  body: "Before requesting review, test whether a reviewer can hold the change in working memory:\n- [ ] Count files and concepts -> more than one independent concept or roughly 10 files means split candidate.\n- [ ] Can you state the change in one sentence with one verb? -> if not, split by seam.\n- [ ] Does any automated refactor dominate the diff? -> keep IDE rename in its own commit pinned by compiler output, or separate PR.\n- [ ] Does the PR body list a review order for tens of small mechanical files? -> provide the order and mark generated files.\n- [ ] Could a reviewer revert one file without breaking the rest? -> if yes, that seam is a good split point.\nBounded exception: {brk}\nReject if: {pit}"
+}
 pitfalls: "Working memory is limited."
 pitfalls: "Heavy load makes reviewers skim."
 verify {

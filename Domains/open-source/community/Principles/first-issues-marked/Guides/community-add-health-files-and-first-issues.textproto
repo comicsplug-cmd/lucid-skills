@@ -29,10 +29,9 @@ steps {
   expected: "Observable result after completing 'Point newcomers at the marked issues from the README'"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "First Issues Marked code artifact 1"
-  language: "bash"
-  body: "# Community health files live at the repository root (or .github/), where newcomers look first.\nmkdir -p .github\ncat > CONTRIBUTING.md <<'EOF'\n## How to contribute\n1. Open an issue before a large change.\n2. Run `make test` before opening a pull request.\n3. Keep each pull request reviewable in one sitting.\nEOF\ncat > CODE_OF_CONDUCT.md <<'EOF'\nThis code applies to everyone, regulars and first-timers alike.\nReport concerns to conduct@example.org.\nEOF\n# Mark the entry point explicitly:\ngh issue list --label \"good first issue\" --state open"
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "First Issues Marked — newcomer-ready first-issue preparation"
+  body: "Before announcing that the project accepts outside contributions:\n- [ ] Issue has label `good first issue` and `help wanted`.\n- [ ] Scope fits one sitting: files to touch named, expected change described, and acceptance test stated.\n- [ ] PREREQUISITE: `make test` command and local setup link in the issue body.\n- [ ] One named maintainer commits to reviewing within 7 days and answering setup questions.\n- [ ] No hidden dependency on private infrastructure or credentials -> reproduce step works from a clean clone.\n- [ ] Welcome message template links CONTRIBUTING.md and says how to ask for help.\n-> Newcomers enter through issues explicitly marked for them instead of guessing which bugs are safe to touch.\nBounded exception: A small project where every issue is a good first issue needs no special label. A large pile with no marked entry point is the defect.\nReject if: No health files → every newcomer guesses whether rules exist and what they are."
 }
 pitfalls: "No health files → every newcomer guesses whether rules exist and what they are."
 pitfalls: "An unmarked issue pile → first-timers cannot tell what is safe to touch."

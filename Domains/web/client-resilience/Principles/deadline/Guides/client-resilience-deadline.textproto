@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Deadline — request timeout with stated degradation order"
+  language: "javascript"
+  body: "// Rule: A request without a timeout is a spinner without an end.\n// Why: The UI cannot distinguish slow from gone if the promise never settles. ## Also stated in - Backend. Resilience.\n// Apply: Bound every request with a timeout and degrade in a stated order.\n// Every request has a deadline; fallback order is explicit and matches what the UI promises.\nasync function loadRecommendations(productId, signal) {\n  const timeout = AbortSignal.timeout(2500);\n  const combined = AbortSignal.any([signal, timeout]);\n  try {\n    const response = await fetch(`/api/recommendations/${encodeURIComponent(productId)}`, {\n      signal: combined,\n      headers: { Accept: 'application/json' },\n    });\n    if (!response.ok) throw new Error(`http_${response.status}`);\n    return { state: 'fresh', items: await response.json() };\n  } catch (error) {\n    if (signal?.aborted) throw error; // user navigated away; do not render fallback\n    return { state: 'degraded', items: usageBasedFallback(productId), reason: error.name };\n  }\n}\n\nfunction usageBasedFallback(productId) {\n  const last = sessionStorage.getItem(`recs:${productId}`);\n  return last ? JSON.parse(last) : [];\n}\n// Degradation order: fresh API -> cached last-seen items with \"recently viewed\" label -> empty state with retry.\n// Break: A request already bounded by the platform or an outer deadline may omit its own timer. An unbounded promise behind a spinner is the defect."
+}
 pitfalls: "The UI cannot distinguish slow from gone if the promise never settles."
 pitfalls: "## Also stated in - Backend."
 pitfalls: "Resilience."

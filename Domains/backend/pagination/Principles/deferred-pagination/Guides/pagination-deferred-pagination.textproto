@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Deferred Pagination — bounded collection pagination envelope"
+  language: "python"
+  body: "# Rule: Adding pagination later is a breaking change.\n# Why: A client receiving 75 items starts receiving 50 with no code to advance.\n# Apply: Bound every collection from the first release.\n# Every collection is bounded from the first release: clamp limit and always return a cursor field.\nDEFAULT_LIMIT = 50\nMAX_LIMIT = 200\n\ndef list_orders(query, load_page):\n    try:\n        limit = int(query.get(\"limit\", DEFAULT_LIMIT))\n    except ValueError:\n        return 400, {\"error\": \"invalid_limit\"}\n    limit = max(1, min(limit, MAX_LIMIT))\n    items, next_cursor = load_page(cursor=query.get(\"cursor\"), limit=limit)\n    return 200, {\"items\": items, \"next_cursor\": next_cursor or \"\"}\n# Why: A client receiving 75 items starts receiving 50 with no code to advance."
+}
 pitfalls: "A client receiving 75 items starts receiving 50 with no code to advance."
 pitfalls: "An unbounded collection shipped without pagination is the defect."
 verify {

@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'State the limit of the static view'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Runtime Change — runtime self-modifying code marker evidence"
+  body: "Module: firmware/loader.so — runtime code change note\nStatic file bytes at 0x0000a100 (file offset) are encrypted stub: 9c 3d 71 e2 ... (no valid prologue in objdump).\nRuntime observation (gdbserver attach, breakpoint after init at 0x7f42a31e):\n  /proc/<pid>/maps shows segment rwx at 0x7f42a31e000; disassemble /r 0x7f42a31e000 in gdb shows decoded function:\n    0x7f42a31e000: push rbp; mov rbp, rsp; mov eax, 1; ...\n  Process wrote bytes via memfd_create + write + mprotect(PROT_EXEC) at 12:04:18.332 (strace log line 214).\nStatic listing vs memory listing differ -> note both, mark 0x0000a100 as RUNTIME_DECRYPTED; static scan cannot see this code path.\n-> State that static analysis cannot see code that changes at runtime; resolve the memory image only in a controlled sandbox.\nRule: State that static analysis cannot see code that changes at runtime. Trust the static view only when the code is read-only. State that check."
+}
 pitfalls: "The memory code differs from the file."
 pitfalls: "The report hides the static limit."
 verify {

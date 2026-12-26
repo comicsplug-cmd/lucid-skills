@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Thresholds — Core Web Vitals budget at p75"
+  language: "yaml"
+  body: "# Rule: Core Web Vitals thresholds are the budget: LCP 2. 5s, INP 200ms, CLS 0. 1.\n# Why: The thresholds define a good experience at the 75th percentile of real sessions. A budget without numbers is an aspiration.\n# Apply: Budget against the numeric thresholds at the 75th percentile.\n# performance-budgets.yaml — thresholds are the Core Web Vitals good limits at the 75th percentile\nbudgets:\n  field_rum_p75:\n    lcp_ms: 2500\n    inp_ms: 200\n    cls: 0.1\n  scope: real-user sessions over rolling 7 days, segmented by route and device class\n  routes:\n    \"/checkout\":\n      lcp_ms: 2500\n      inp_ms: 200\n      cls: 0.1\n      owner: checkout-web\n    \"/products\":\n      lcp_ms: 2500\n      inp_ms: 200\n      cls: 0.1\n      owner: catalog-web\n  lab_reproduction:\n    lighthouse_mobile_lcp_ms: 2500  # used to debug, not as release claim\n  rollout_gate:\n    alert_when: p75 exceeds threshold on 2 consecutive days for a route\n    block_when: p75 exceeds threshold for 7 days with no approved remediation plan\n    dashboard: rum/web-vitals?split=device_class,connection\n# Internal tools may set a stricter local budget but still report the standard Core Web Vitals thresholds.\n# An internal tool may set a stricter local budget. Reporting vitals without the numeric thresholds is the defect."
+}
 pitfalls: "The thresholds define a good experience at the 75th percentile of real sessions."
 pitfalls: "A budget without numbers is an aspiration."
 pitfalls: "Reporting vitals without the numeric thresholds is the defect."

@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Eager Loading — batched eager loading of children"
+  language: "python"
+  body: "# Rule: Eager loading can trade a loop for a fan-out.\n# Why: A join across a one-to-many relation duplicates the parent for every child and can return ten thousand rows for fifty.\n# Apply: Fetch children in one query by parent id and assemble in memory when the join.\n# Fetch children in one query by parent id and assemble in memory instead of querying per parent.\ndef load_children(conn, parent_ids, batch_size=500):\n    grouped = {pid: [] for pid in parent_ids}\n    for start in range(0, len(parent_ids), batch_size):\n        batch = parent_ids[start:start + batch_size]\n        rows = conn.execute(\n            \"select parent_id, id, name from children where parent_id = any(%s)\",\n            (batch,),\n        ).fetchall()\n        for parent_id, child_id, name in rows:\n            grouped[parent_id].append({\"id\": child_id, \"name\": name})\n    return grouped\n# Fan-out joins duplicate parent rows; batching keeps one query per 500 parents with bounded parameters.\n# Break: A known small related set may be eager-loaded. A join that fans out into millions of rows is the defect."
+}
 pitfalls: "A join across a one-to-many relation duplicates the parent for every child and can return ten thousand rows for fifty."
 pitfalls: "A join that fans out into millions of rows is the defect."
 verify {

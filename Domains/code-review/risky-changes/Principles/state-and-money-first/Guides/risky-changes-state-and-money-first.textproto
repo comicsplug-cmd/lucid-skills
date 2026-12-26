@@ -19,10 +19,9 @@ steps {
   expected: "Observable result after completing 'Review state transitions and money calculations with extra care'"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "State and Money First code artifact 1"
-  language: "python"
-  body: "risky = {'security': True, 'money': False, 'data': True}\nprint('needs second reviewer:', any(risky.values()))"
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "State and Money First — money-path review focus versus surface rename"
+  body: "Before:\nPR: rename \"Balance\" label to \"Available\" in billing page and adjust the balance calculation.\n\nAfter:\nReview 1 (calculation): balance_cents = sum(ledger_cents) where settled_at is not null; refunds must keep the original currency and round half-up at display only. Added tests for partial refund, negative balance, and JPY zero-decimal currency.\nReview 2 (label): text change only; no state transition or stored field touched -> ordinary single review after the calculation is verified.\n\nnote: Separate the dangerous property from cosmetic edits; review the property with extra care. Incorrect state or money handling corrupts data and loses customer trust."
 }
 pitfalls: "Changes to security, money or data properties need extra scrutiny."
 pitfalls: "Dependency upgrades carry hidden risk. Review them like code changes."

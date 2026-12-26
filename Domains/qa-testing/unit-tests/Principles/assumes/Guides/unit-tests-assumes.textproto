@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Assumes — ordered stateful sequence split versus one behavior test"
+  body: "Before:\nFour separate tests: create_session() succeeds; close_session() sets closed_at; read_session() returns None; revoke_all() clears table. Each test seeds its own row directly. When close_session stops invalidating cache, all four tests still pass.\n\nAfter:\ntest_session_lifecycle_order_is_the_behavior -> one ordered test for a stateful component:\n  session = create_session(user_id='u1')\n  assert session.is_open\n  close_session(session.id)\n  assert session.closed_at is not None\n  with pytest.raises(SessionClosed):\n      read_session(session.id)\n  assert list_sessions(user_id='u1') == []\nKeep separate tests only for independent facts (e.g., create rejects empty user id) -> one assertion per independent fact, one ordered test when the requirement is a sequence.\n-> Splitting an ordered lifecycle into seeded tests removes the only interaction that could fail. {brk}\n\nnote: One assertion per test assumes the requirement is one fact; a stateful sequence is one requirement."
+}
 pitfalls: "A stateful component's requirement is an order."
 pitfalls: "Create, then close, then read."
 pitfalls: "And splitting removes the only thing that could fail."

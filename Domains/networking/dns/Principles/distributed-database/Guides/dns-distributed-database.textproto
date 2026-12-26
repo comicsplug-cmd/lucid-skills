@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Distributed Database — authoritative zone answer versus recursive resolver cache"
+  body: "Client resolves api.example.com -> 203.0.113.40 (old IP)\nDig authoritative server directly:\n  dig @ns1.example.com api.example.com +norecurse -> ANSWER: 198.51.100.10, TTL 300\nRecursive resolver cache (10.0.0.53):\n  dig @10.0.0.53 api.example.com -> ANSWER: 203.0.113.40, remaining TTL 212\n-> Authoritative zone already has the new record; stale resolver cache holds the old address until TTL expires.\nFix: wait for TTL expiry or lower TTL before planned changes; flush local recursive cache if authorized.\nnote: Debug the zone authority first, then resolver TTL/cache; hosts-file overrides may intentionally bypass DNS. {brk}"
+}
 pitfalls: "Authority is distributed per domain."
 pitfalls: "A wrong answer is located in a specific zone's database, not in 'the DNS' as a whole."
 pitfalls: "Shipping that as the fleet configuration is the defect."

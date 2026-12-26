@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Estimate vs Actual — EXPLAIN ANALYZE estimate versus actual comparison"
+  body: "EXPLAIN (ANALYZE, BUFFERS) select ... from orders join customers using (customer_id) where orders.created_at >= now() - interval '1 day';\nHash Join (cost=1200.00..48000.00 rows=800 width=64) (actual time=8.4..212.6 rows=184320 loops=1)\n  Hash Cond: customers.customer_id = orders.customer_id\n  -> Seq Scan on orders (cost=0.00..42000.00 rows=800 width=32) (actual time=0.2..88.1 rows=184320 loops=1)\n     Filter: (created_at >= (now() - '1 day'::interval))\n     Rows Removed by Filter: 42100\n  -> Hash (actual rows=52000 loops=1)\n-> Estimate 800 rows vs actual 184,320 rows (factor 230x): stale statistics cause repeated multi-row hash probes or nested loop blowups.\nnote: Fix statistics or query first; blaming the planner without comparing estimated and actual rows hides the real cause. {brk}"
+}
 pitfalls: "A plan that reads cheap can execute expensively when the estimate is off by orders of magnitude, and only measurement shows which."
 pitfalls: "Blaming the planner without comparing rows is the defect."
 verify {

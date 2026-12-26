@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "CSP — nonce-based CSP response header and document"
+  body: "HTTP/2 200 OK\nContent-Type: text/html; charset=utf-8\nContent-Security-Policy: default-src 'self'; script-src 'nonce-r4nd0mPerResponse' 'strict-dynamic'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; require-trusted-types-for 'script'; report-to csp-endpoint\nContent-Security-Policy-Report-Only: default-src 'self'; report-uri /csp-report\n\n<!doctype html>\n<html lang=\"en\">\n  <head><title>Invoice</title></head>\n  <body>\n    <main><h1>Invoice #INV-204</h1></main>\n    <script nonce=\"r4nd0mPerResponse\" src=\"/static/invoice.js\" defer></script>\n  </body>\n</html>\n\n-> Policy uses a fresh per-response nonce, 'strict-dynamic' with no 'unsafe-inline'; inline event handlers and javascript: URLs are blocked and report-only runs first on rollout.\nContent Security Policy is a response-header allowlist for what the browser may load. A static, fully trusted page may start with a report-only policy. No policy, or one defeated by unsafe-inline, is the defect."
+}
 pitfalls: "Without it, any injection can run any script."
 pitfalls: "With a weak one, unsafe-inline reopens the same door."
 pitfalls: "No policy, or one defeated by unsafe-inline, is the defect."

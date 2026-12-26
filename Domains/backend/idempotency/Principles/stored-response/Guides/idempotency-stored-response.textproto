@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Stored Response — stored response idempotency record"
+  language: "python"
+  body: "# Rule: The response is part of the idempotency record.\n# Why: A retry that arrives before the first has finished is a duplicate execution in progress.\n# Apply: Store the status and body after completion and return 409 while it is in flight.\n# Store status and body after completion; return 409 while the same key is still running.\nRECORDS = {}\ndef execute_idempotent(key, payload, run):\n    record = RECORDS.get(key)\n    if record is None:\n        RECORDS[key] = {\"state\": \"in_flight\"}\n        try:\n            status, body = run(payload)\n        except Exception:\n            del RECORDS[key]\n            raise\n        RECORDS[key] = {\"state\": \"done\", \"status\": status, \"body\": body}\n        return status, body\n    if record[\"state\"] == \"in_flight\":\n        return 409, {\"error\": \"request_in_progress\", \"idempotency_key\": key}\n    return record[\"status\"], record[\"body\"]\n# Pitfall: A retry that arrives before the first has finished is a duplicate execution in progress."
+}
 pitfalls: "A retry that arrives before the first has finished is a duplicate execution in progress."
 pitfalls: "Returning a fresh or conflicting result to a retry is the defect."
 verify {

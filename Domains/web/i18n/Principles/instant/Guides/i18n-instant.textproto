@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Instant — store instant in UTC with IANA zone and format at edge"
+  language: "javascript"
+  body: "// Rule: An instant is not a date.\n// Why: One UTC value plus the user's zone determines what the clock says. A bare local datetime is ambiguous the moment the reader travels.\n// Apply: Store the instant in UTC with the chosen IANA zone and format at the edge.\n// Store one UTC instant plus the user's chosen IANA zone; format only at the presentation edge.\nconst orders = [\n  { id: 'ord_1', createdAt: '2026-12-26T09:30:00Z', timeZone: 'America/Los_Angeles' },\n  { id: 'ord_2', createdAt: '2026-12-26T09:30:00Z', timeZone: 'Asia/Tokyo' },\n];\n\nfunction formatOrderTime(order, locale) {\n  const fmt = new Intl.DateTimeFormat(locale || 'en-US', {\n    dateStyle: 'medium',\n    timeStyle: 'short',\n    timeZone: order.timeZone,\n  });\n  return fmt.format(new Date(order.createdAt));\n}\n\nfunction renderRows(locale) {\n  return orders.map((order) => {\n    const local = formatOrderTime(order, locale);\n    return { id: order.id, storedUtc: order.createdAt, zone: order.timeZone, displayed: local };\n  });\n}\n\nconsole.log(renderRows('en-US'));\n// Same instant 2026-12-26T09:30:00Z renders 1:30 AM in Los Angeles and 6:30 PM in Tokyo; a date-only birthday has no zone.\n// Break: A date-only concept such as a birthday may be stored without a zone. Storing a moment as a bare local datetime is the defect."
+}
 pitfalls: "One UTC value plus the user's zone determines what the clock says."
 pitfalls: "A bare local datetime is ambiguous the moment the reader travels."
 pitfalls: "Storing a moment as a bare local datetime is the defect."

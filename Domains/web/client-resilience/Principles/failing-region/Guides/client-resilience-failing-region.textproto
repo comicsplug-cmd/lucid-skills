@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Failing Region — single root error boundary versus region boundaries"
+  body: "Before:\n# Rule: The region that can fail alone is the right boundary.\n# Why: Wrapping the whole app in one catch turns every failure into the same blank screen, while a boundary around one widget lets the rest survive.\n# Apply: Draw boundaries at independently failing regions rather than at the app root.\nApp.jsx wraps entire app in one boundary:\n  <ErrorBoundary fallback={<FullPageError />}>\n    <Header /><ProductSummary /><Recommendations /><Footer />\n  </ErrorBoundary>\nFailure in Recommendations API crashes boundary and replaces the whole page with FullPageError; user cannot buy.\n\nAfter -> draw boundaries around independently failing regions:\n  <Header />                              // static shell, stays\n  <ErrorBoundary fallback={<SummaryUnavailable />} name=\"summary\">\n    <ProductSummary product={product} />\n  </ErrorBoundary>\n  <ErrorBoundary fallback={<RecommendationsEmpty />} name=\"recs\">\n    <Recommendations productId={product.id} />\n  </ErrorBoundary>\n  <Footer />\nKeep one root boundary only as last resort for unknown errors. Each boundary reports its name to telemetry; retry button resets that region's error state.\n-> The region that can fail alone is the right boundary; wrapping the whole app turns every failure into the same blank screen.\n\nAfter:\nThe region that can fail alone is the right boundary. Break: A root boundary may remain as the last resort. Relying on it as the only boundary for independently failing widgets is the defect.\n\nnote: Record the concrete before and after evidence for this rule."
+}
 pitfalls: "Wrapping the whole app in one catch turns every failure into the same blank screen, while a boundary around one widget lets the rest survive."
 pitfalls: "Relying on it as the only boundary for independently failing widgets is the defect."
 verify {

@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Tested Window — oldest retained backup exercise log"
+  body: "Retention window: daily fulls 14 days, weekly fulls 8 weeks, monthly fulls 12 months\nExercise date: 2026-12-20 -> restored oldest retained backup from 2025-12-01 (monthly) to scratch host\nArchive continuity check: WAL segments present without gaps from 2025-11-30 to 2026-12-20\nResult: SELECT count(*) on orders = 1,284,991 and checksum matches manifest -> PASS\nnote: Restoring only the newest backup hides a broken retention chain; test the oldest point you promise. {brk}"
+}
 pitfalls: "A missing WAL segment silently truncates recovery to the last good segment, and the gap appears at the moment of need."
 pitfalls: "An untested recovery window is the defect."
 verify {

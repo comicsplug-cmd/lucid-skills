@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Multiplexed Streams — HTTP/2 multiplexed streams versus HTTP/1.1 connections"
+  body: "Load test: 100 concurrent requests to 20 assets each, RTT 50 ms, 200 KB responses\nHTTP/1.1 with 6 connections per origin: 6 requests in flight at a time -> 4 serial rounds, queue wait 450 ms p95; client opens more connections to work around limit\nHTTP/2 over 1 TLS connection: 100 streams multiplexed -> all in flight, p95 220 ms; single handshake (TCP+TLS) amortized\nCaveat observed: one 1.5 MB response blocks its stream on TCP head-of-line; p95 for small assets behind it rose to 310 ms.\n-> Expect many streams on one connection under HTTP/2; watch large-stream head-of-line blocking and tune flow-control windows.\nnote: HTTP/1.1 multiple connections can be deliberate to avoid multiplexing head-of-line blocking on high-bandwidth large assets. {brk}"
+}
 pitfalls: "Multiplexing fixes HTTP-transaction-level head-of-line blocking by interleaving streams on one connection."
 pitfalls: "The blocking does not vanish, it moves to the transport."
 pitfalls: "Calling it obsolete without measuring the stall is the defect."

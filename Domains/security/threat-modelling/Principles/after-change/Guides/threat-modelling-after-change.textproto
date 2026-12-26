@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "After Change — threat model delta after vendor webhook addition"
+  body: "Threat model review TM-2026-12-05 triggered by architecture change: add payment vendor webhook endpoint\nPrevious model (2026-06): browser -> edge -> checkout API -> DB; payment call outbound only.\nChange introduced: new inbound boundary POST /webhooks/payments from vendor IPs, new queue publisher to orders-worker, new stored vendor signing secret.\nNew threats recorded:\n  - Spoofed webhook: attacker posts fake paid event -> control: verify HMAC signature with vendor secret + timestamp tolerance 5 min; test with bad signature (verified blocking).\n  - Replay of valid webhook -> control: idempotency key event_id unique constraint; verified duplicate returns 200 without double credit.\n  - Secret exposure in logs/queue -> control: secret manager only, logger redaction; reviewed config and log samples.\n  - New denial-of-service path on public webhook -> rate limit per vendor IP + body size 64 KB; alert on 5xx.\nReview status: approved with timestamp; next review on next architecture change or 2027-06.\n-> The threat model is revisited whenever the system changes; new endpoints, vendors and data flows create threats the original model never covered. A typo fix may skip review. Shipping architecture changes without revisiting the model is the defect."
+}
 pitfalls: "New endpoints, vendors and data flows create threats the original model never covered, so an old model reassures without protecting."
 pitfalls: "Shipping architecture changes without revisiting the model is the defect."
 verify {

@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Freshness Visible — loaded_at freshness tracking"
+  language: "python"
+  body: "# Rule: An ingestion carries its freshness with it, so stale data fails loudly.\n# Why: Stale data loaded silently is trusted silently. The failure surfaces as a wrong decision downstream, far from the load that caused it.\n# Apply: Record loaded-at time per source and alert when its age passes the stated.\nfrom datetime import datetime, timedelta, timezone\n# Record loaded-at time with every source and fail loudly when age passes the threshold.\ndef record_load(source, rows, now, max_age, store):\n    if not rows:\n        raise RuntimeError(f\"refusing empty load for {source}\")\n    loaded_at = now.astimezone(timezone.utc)\n    store[source] = {\"loaded_at\": loaded_at, \"rows\": len(rows)}\n    return store[source]\n\ndef source_age_ok(source, now, max_age, store):\n    loaded_at = store[source][\"loaded_at\"]\n    age = now - loaded_at\n    if age > max_age:\n        return False, f\"{source} stale by {age} (limit {max_age})\"\n    return True, f\"{source} fresh at {loaded_at.isoformat()}\"\n\nnow = datetime(2026, 12, 26, 12, 0, tzinfo=timezone.utc)\nstate = record_load(\"orders\", [{\"id\": 1}], now, timedelta(hours=2), {})\nprint(source_age_ok(\"orders\", now + timedelta(hours=3), timedelta(hours=2), state))\n# Break: A source with no freshness expectation (static reference data) declares an infinite threshold. Loading stale time-series data silently is the defect."
+}
 pitfalls: "Stale data loaded silently is trusted silently."
 pitfalls: "The failure surfaces as a wrong decision downstream, far from the load that caused it."
 pitfalls: "Loading stale time-series data silently is the defect."

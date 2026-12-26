@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Traffic Shape — rate-limit algorithm selection by traffic shape"
+  language: "python"
+  body: "# Rule: One client shape does not describe all traffic.\n# Why: An interactive script and a batch job have similar request rates but different useful windows.\n# Apply: Choose an algorithm and window that fit the workload.\n# Match the algorithm and window to the traffic shape: bursts vs steady batch streams.\ndef limiter_for(traffic_class):\n    if traffic_class == \"interactive\":\n        return {\"algorithm\": \"token_bucket\", \"burst\": 20, \"rate_per_sec\": 5, \"window\": \"1s\"}\n    if traffic_class == \"batch\":\n        return {\"algorithm\": \"sliding_window\", \"limit\": 6000, \"window\": \"60m\"}\n    raise ValueError(\"declare the traffic class before choosing a rate limiter\")\n# Why: An interactive script and a batch job have similar request rates but different useful windows."
+}
 pitfalls: "An interactive script and a batch job have similar request rates but different useful windows."
 pitfalls: "One algorithm imposed on interactive and batch traffic is the defect."
 verify {

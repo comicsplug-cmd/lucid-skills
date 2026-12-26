@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Laptop Parity — local development version parity"
+  language: "yaml"
+  body: "# compose.dev.yaml — local services match production major/minor versions\nservices:\n  postgres:\n    image: postgres:16.4@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n    environment:\n      POSTGRES_DB: app_dev\n      POSTGRES_PASSWORD: local-only-password\n    ports: [\"5432:5432\"]\n  redis:\n    image: redis:7.4.1@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n    ports: [\"6379:6379\"]\n  app:\n    build:\n      context: .\n      dockerfile: Dockerfile\n    environment:\n      DATABASE_URL: postgres://postgres:local-only-password@postgres:5432/app_dev\n      REDIS_URL: redis://redis:6379/0\n      NODE_ENV: development\n    depends_on: [postgres, redis]\n# Keep production and laptop versions in the same lockstep file; CI builds this compose file too.\n# A deployment that works on a laptop but not in production is a configuration mismatch."
+}
 pitfalls: "A configuration mismatch between laptop and production causes silent failures."
 verify {
   method: "observation"

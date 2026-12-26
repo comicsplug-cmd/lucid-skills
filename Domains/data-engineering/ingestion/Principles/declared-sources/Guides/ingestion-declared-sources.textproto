@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Declared Sources — declared external source registry"
+  language: "yaml"
+  body: "# Rule: External data enters the pipeline through declared sources, never by reaching into a source system mid-model.\n# Why: Undeclared reads hide lineage: nobody can list what a model depends on, so nobody can say what breaks when a source changes.\n# Apply: Declare every external table as a source with its owner.\n# sources/orders.yml — every external table enters through a declared source with an owner\nsources:\n  - name: raw_orders\n    database: production_mysql\n    schema: shop\n    table: orders\n    owner: checkout-team\n    loaded_via: extract_orders\n    freshness_column: updated_at\n    description: \"Order headers as written by the storefront checkout service.\"\n  - name: raw_refunds\n    database: production_mysql\n    schema: shop\n    table: refunds\n    owner: payments-team\n    loaded_via: extract_refunds\n    freshness_column: updated_at\n    description: \"Refund events linked to orders and payment attempts.\"\n# Models reference these via source('raw_orders'), never by querying production mid-model.\n# Pitfall: Undeclared reads hide lineage: nobody can list what a model depends on, so nobody can say what breaks when a source changes."
+}
 pitfalls: "Undeclared reads hide lineage: nobody can list what a model depends on, so nobody can say what breaks when a source changes."
 pitfalls: "A production model reading a source system directly is the defect."
 verify {

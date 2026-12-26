@@ -2,11 +2,11 @@ id: "stateful-module"
 name: "Stateful Module"
 law: "A stateful module must plan for replacement without data loss."
 why: "Stateful resources need migrations, not patches, when they are replaced."
-how: "Plan stateful module replacement to preserve data."
+how: "Document backup, restore, and version-upgrade steps in the module changes before any destroy or recreate operation."
 scope: "Situations in Iac that involve stateful module."
 break_allowed: true
 deliberate_break {
-  condition: "A Terraform module that manages stateful resources must plan for replacement without data loss."
+  condition: "A disposable cache volume in a test stack may be destroyed on apply when its contents can be regenerated from the source database."
   justification: "In the stated situation the trade-off for 'Stateful Module' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

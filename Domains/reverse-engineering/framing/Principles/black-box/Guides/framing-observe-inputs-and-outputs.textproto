@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Compare the output with the model'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Black Box — behavior observed before reading code"
+  body: "Before:\nAnalyst reads decompiled code first and concludes \"server validates HMAC before parsing body\". Under test, malformed JSON with invalid HMAC returns 502 from upstream proxy; code comment was stale and request never reached the HMAC check.\n\nAfter:\nBlack-box observation first on staging endpoint /v1/ingest:\n1. Send valid request -> 200 {\"ok\":true}; record method, path, headers, body, response, timing.\n2. Send invalid HMAC with valid JSON -> 401 {\"error\":\"bad_signature\"}.\n3. Send invalid HMAC with malformed JSON -> 400 {\"error\":\"parse\"} BEFORE signature check (contradicts code comment).\n4. Send invalid HMAC with oversized body -> 413 proxy response, no app signature log.\n5. Compare observations with code only after documenting input/output matrix; note discrepancy as finding.\n-> Observe inputs and outputs before reading the code; behavior, not author intent, answers what the system does. {brk}\n\nnote: The code tells what the author meant; behavior shows what the system does."
+}
 pitfalls: "The code and the behaviour disagree."
 pitfalls: "No input or output is recorded."
 verify {

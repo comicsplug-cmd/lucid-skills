@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Filtered Field — typed column and index for equality filter"
+  language: "sql"
+  body: "# Rule: A field you filter on deserves a column.\n# Why: A forty-key JSON blob hides its values behind path expressions and loses the type system.\n# Apply: Give equality-queried attributes their own typed columns.\n-- Give equality-queried attributes their own typed column and index; do not filter through JSON.\ncreate index if not exists idx_orders_status_created\n  on orders (status, created_at desc);\n\nselect id, customer_id\nfrom orders\nwhere status = 'refunded'\n  and created_at >= date '2026-11-01'\norder by created_at desc;\n-- status lives as a typed column (not attributes->>'status'::text) so this index is usable.\n-- Pitfall: A forty-key JSON blob hides its values behind path expressions and loses the type system."
+}
 pitfalls: "A forty-key JSON blob hides its values behind path expressions and loses the type system."
 pitfalls: "Hot filters on unindexed expression results are the defect."
 verify {

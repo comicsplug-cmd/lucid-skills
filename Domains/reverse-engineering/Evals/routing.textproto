@@ -1,0 +1,91 @@
+domain: "reverse-engineering"
+cases {
+  query: "List the valid readings of the disassembly"
+  expect_guides: "coverage-list-ambiguous-readings"
+  hard_negative: false
+}
+cases {
+  query: "State that one binary can have more than one valid disassembly"
+  expect_guides: "coverage-list-ambiguous-readings"
+  hard_negative: false
+}
+cases {
+  query: "Check each finding with a second method"
+  expect_guides: "evidence-cross-check-the-finding"
+  hard_negative: false
+}
+cases {
+  query: "A finding rests on one disassembler only"
+  expect_guides: "evidence-cross-check-the-finding"
+  hard_negative: false
+}
+cases {
+  query: "Observe the inputs and the outputs first"
+  expect_guides: "framing-observe-inputs-and-outputs"
+  hard_negative: false
+}
+cases {
+  query: "Observe the inputs and the outputs before you read the code"
+  expect_guides: "framing-observe-inputs-and-outputs"
+  hard_negative: false
+}
+cases {
+  query: "Mark the targets that static analysis cannot see"
+  expect_guides: "coverage-mark-dynamic-targets"
+  hard_negative: false
+}
+cases {
+  query: "State the targets that static analysis cannot see"
+  expect_guides: "coverage-mark-dynamic-targets"
+  hard_negative: false
+}
+cases {
+  query: "Change one input per experiment"
+  expect_guides: "evidence-change-one-input"
+  hard_negative: false
+}
+cases {
+  query: "Change one input for each experiment"
+  expect_guides: "evidence-change-one-input"
+  hard_negative: false
+}
+cases {
+  query: "State the question before the inspection"
+  expect_guides: "framing-state-the-question"
+  hard_negative: false
+}
+cases {
+  query: "State the one question that the investigation must answer"
+  expect_guides: "framing-state-the-question"
+  hard_negative: false
+}
+cases {
+  query: "plan a neighborhood block party permit and street closure with the city council"
+  forbid_guides: "coverage-list-ambiguous-readings"
+  hard_negative: true
+}
+cases {
+  query: "make a ceramic glaze test tile and fire it in a kiln to cone six"
+  forbid_guides: "coverage-list-ambiguous-readings"
+  hard_negative: true
+}
+cases {
+  query: "compose a haiku about autumn rain and falling leaves with a seasonal word"
+  forbid_guides: "coverage-list-ambiguous-readings"
+  hard_negative: true
+}
+cases {
+  query: "what should I cook for a vegetarian dinner party for eight people"
+  forbid_guides: "coverage-list-ambiguous-readings"
+  hard_negative: true
+}
+cases {
+  query: "how to remove red wine stains from a linen tablecloth without bleaching it"
+  forbid_guides: "coverage-list-ambiguous-readings"
+  hard_negative: true
+}
+cases {
+  query: "train a puppy to sit stay and walk on a loose leash without pulling"
+  forbid_guides: "coverage-list-ambiguous-readings"
+  hard_negative: true
+}

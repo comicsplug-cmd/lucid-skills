@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Copyleft Boundary — license chosen from derivative freedom requirement"
+  body: "Before:\nTeam publishes a library without deciding license until v1.0. A company vendored it into a closed product and asked for a license later; original contributors cannot be re-licensed without consent, so the project stays all-rights-reserved and loses users.\n\nAfter:\nDecision recorded before first public commit:\n  Requirement: \"Derivatives of the sync engine must remain open; embedders may link proprietary code.\"\n  Choice: MPL-2.0 per-file copyleft for the core engine (modifications to MPL files stay open; linking from proprietary code allowed); examples under MIT.\n  LICENSE + NOTICE added first, README license section links both, and CONTRIBUTING requires inbound=outbound DCO sign-off.\n  Alternative considered: GPL-3.0 for whole-project copyleft -> rejected because proprietary plugins are a planned use.\n-> Copyleft applies the boundary where derivatives must stay free; write that requirement down before publishing. {brk}\n\nnote: The license choice follows from which derivatives must remain free, not from popularity."
+}
 pitfalls: "Permissive and copyleft licenses draw the enclosure line in different places."
 pitfalls: "The choice decides whether derivatives can close the work off."
 pitfalls: "Confusing the two boundaries is the defect."

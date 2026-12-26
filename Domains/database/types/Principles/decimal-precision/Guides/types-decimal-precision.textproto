@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Decimal Precision — binary float versus exact numeric money"
+  body: "Before: price REAL; select 0.1::real + 0.2::real -> 0.30000001; summing 1M invoice lines drifts by cents and reconciliation fails.\nAfter: price_cents bigint for individual line amounts and postings; tax_rate numeric(6,5); totals computed in integer cents with explicit rounding at display only.\nCheck: select sum(amount_cents) from ledger is exact; no equality tests on float columns; currency stored per row.\nnote: Money in binary floating point is the defect; use exact numeric or integer minor units. {brk}"
+}
 pitfalls: "0."
 pitfalls: "10 has no exact representation, and the error compounds across a sum until it reaches the invoice."
 pitfalls: "Money stored in binary floating point is the defect."

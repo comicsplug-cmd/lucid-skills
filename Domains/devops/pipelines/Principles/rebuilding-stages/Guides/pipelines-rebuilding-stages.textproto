@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Rebuilding Stages — stage cache keys by input hash"
+  language: "yaml"
+  body: "# ci-cache.yaml — each stage is cached by the hash of its inputs\nstages:\n  deps:\n    inputs: [package.json, package-lock.json]\n    cache_key: \"deps-${{ hashFiles('package-lock.json') }}\"\n    command: npm ci\n  compile:\n    inputs: [src/**, tsconfig.json]\n    depends_on: [deps]\n    cache_key: \"compile-${{ hashFiles('src/**', 'tsconfig.json') }}-${{ hashFiles('package-lock.json') }}\"\n    command: npm run build\n  test:\n    inputs: [test/**, src/**]\n    depends_on: [compile]\n    cache_key: \"test-${{ hashFiles('test/**', 'src/**') }}\"\n    command: npm test\nschedule:\n  nightly_clean: \"0 3 * * *\"\n  reason: policy rebuild without cache to detect stale or poisoned cache entries\n# A cache hit only skips compilation when all declared inputs match; missing input hash forces rebuild.\n# A nightly clean build may ignore the stage cache schedule so stale artifacts cannot hide drift from the locked dependency set."
+}
 pitfalls: "Full rebuilds waste time and mask flaky individual steps."
 verify {
   method: "observation"

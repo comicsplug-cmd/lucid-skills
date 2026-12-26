@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Path Recovery — out-of-band recovery credentials and runbook copy"
+  body: "When the production account, SSO, or primary region is unavailable:\n- [ ] Break-glass credentials stored in a separate identity account/vault with two-person approval -> test login from a clean workstation.\n- [ ] Printed or offline encrypted copy of the restore runbook stored outside the affected cloud/region -> verify page commands match current version.\n- [ ] Network path: documented recovery VPC/region endpoints and bastion host -> test connectivity during the next drill.\n- [ ] Contact tree: recovery owner phone/chat channel listed in the offline copy -> confirm escalation path in every drill.\n- [ ] After recovery: rotate the break-glass credential and record its use in the audit log.\nReject if the only copy of the runbook or credentials lives inside the system being recovered.\nBounded exception: A single-box development cluster may keep its restore script beside the data when both are recreated from the same install media."
+}
 pitfalls: "Credentials and runbooks stored inside the failed cluster or region disappear with it."
 verify {
   method: "observation"

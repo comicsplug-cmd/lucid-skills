@@ -31,7 +31,7 @@ jobs:
           diff -r out out2
       - name: Pack delivery and binary-only runtime smoke test
         run: |
-          ./target/release/lucid install --domains cli --include-draft --router --source Domains --root /tmp/lucid-installed
+          ./target/release/lucid install --domains cli --router --source Domains --root /tmp/lucid-installed
           test -f /tmp/lucid-installed/cli/skill.pb
           test -f /tmp/lucid-installed/cli/SKILL.md
           test ! -e /tmp/lucid-installed/cli/DOMAIN.textproto

@@ -6,7 +6,7 @@ how: "Route pages by service ownership, not by schedule."
 scope: "Situations in Monitoring that involve wrong pages."
 break_allowed: true
 deliberate_break {
-  condition: "Paging the wrong team wastes the response window."
+  condition: "For a dependency failure that affects several teams at once, an incident bridge may summon a rotating secondary responder instead of one service squad."
   justification: "In the stated situation the trade-off for 'Wrong Pages' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

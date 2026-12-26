@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Packaged for Users — release package completeness check"
+  body: "Release cut checklist for v2.4.0 (tag v2.4.0, commit 8b2d1aa):\n- [ ] Release notes written for users: new features, breaking changes, upgrade steps -> linked in release body.\n- [ ] Source archive attached and checksums generated: `sha256sum dist/* > SHA256SUMS` -> SHA256SUMS attached.\n- [ ] Platform binaries attached for linux-x86_64, linux-aarch64, macos-arm64 -> smoke-test one binary from the release page.\n- [ ] Container image published to registry and digest recorded in release notes.\n- [ ] Install instructions copied from README and verified on a clean machine.\n- [ ] Library-only release: package published to package registry with changelog and version tag; no binaries needed.\nBounded exception: A library published to a package registry is packaged for users through the registry. A bare git tag with no artifacts or notes is the defect.\nReject if: A tag serves builders."
+}
 pitfalls: "A tag serves builders."
 pitfalls: "A release serves users, and users are the population the license was chosen for."
 pitfalls: "A bare git tag with no artifacts or notes is the defect."

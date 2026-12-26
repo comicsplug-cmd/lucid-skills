@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'List the other valid readings'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Ambiguous Disassembly — recursive versus linear sweep disassembly comparison"
+  body: "Binary: firmware/parser.bin (x86-64 ELF, stripped), entry 0x00401000\nTool A (objdump linear sweep) listing from file offset 0x1200:\n  00401200: e9 8b 00 00 00    jmp 0x00401290\n  00401205: 48 89 e5          mov rbp, rsp\nTool B (recursive descent from entry + function starts) reading at 0x00401200:\n  Case 1 (jump taken path): instruction boundary at 0x00401200 jumps to 0x00401290; bytes at 0x00401205..0x0040128f contain data (ASCII table), not instructions.\n  Case 2 (secondary entry called from handler 0x00401310): 0x00401205 is a valid function prologue -> overlapping reading.\nBoth readings valid -> list both in the disassembly notes; mark 0x00401205 as data-or-code depending on path, and confirm which entry executes under test input.\n-> State that one binary can have more than one valid disassembly; never present a single listing as complete.\nRule: State that one binary can have more than one valid disassembly. Treat one disassembly as complete only for a fixed-width architecture. State the architecture."
+}
 pitfalls: "A CISC binary has one reading only."
 pitfalls: "The alignment is not checked."
 verify {

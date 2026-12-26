@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Unknown Attempt — client retry reusing one idempotency key"
+  language: "python"
+  body: "# Rule: A retry cannot tell whether the first attempt landed.\n# Why: The response was lost, not necessarily the request, and the client has no way to distinguish the two.\n# Apply: Make the key the identity of the request so a repeat resolves to the original.\n# The idempotency key is the identity of the attempt; retries resolve to the original result.\nimport uuid\n\ndef post_with_retry(client, url, payload, attempts=3):\n    request_key = str(uuid.uuid4())\n    for attempt in range(1, attempts + 1):\n        response = client.post(url, json=payload, headers={\"Idempotency-Key\": request_key})\n        if response.status_code < 500:\n            return response\n    return response\n# Same key on every retry; a fresh key per attempt would create duplicate writes.\n# Break: A safe read needs no key at all. Retrying a write without an identity for the attempt is the defect."
+}
 pitfalls: "The response was lost, not necessarily the request, and the client has no way to distinguish the two."
 pitfalls: "Retrying a write without an identity for the attempt is the defect."
 verify {

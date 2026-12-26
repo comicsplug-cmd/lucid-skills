@@ -6,7 +6,7 @@ how: "Prefer explicit assertions over snapshots where possible."
 scope: "Situations in Test Review that involve snapshot cost."
 break_allowed: true
 deliberate_break {
-  condition: "Snapshot tests couple to output structure. They break on innocent changes."
+  condition: "A golden-output snapshot is justified when the rendered structure itself is the product contract and reviewers inspect the diff before approving."
   justification: "In the stated situation the trade-off for 'Snapshot Cost' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

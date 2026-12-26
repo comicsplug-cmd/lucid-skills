@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Idempotent Retry — idempotent retry with cap and jitter"
+  language: "javascript"
+  body: "// Rule: Retry is only safe where repeating is safe.\n// Why: A retried GET with backoff converges. A retried POST without an idempotency key duplicates the write. ## Also stated in - Android. Networking.\n// Apply: Retry only idempotent requests, with a cap and jitter.\n// Retry only methods/operations that are safe to repeat; POST needs a server-honored idempotency key.\nconst RETRYABLE = new Set([429, 502, 503, 504]);\n\nasync function requestWithRetry(url, options = {}, { maxAttempts = 3, baseDelayMs = 200 } = {}) {\n  const method = (options.method || 'GET').toUpperCase();\n  const idempotent = method === 'GET' || method === 'HEAD' || options.idempotencyKey;\n  if (!idempotent) {\n    return fetch(url, options);\n  }\n  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {\n    const headers = new Headers(options.headers || {});\n    if (options.idempotencyKey) headers.set('Idempotency-Key', options.idempotencyKey);\n    const response = await fetch(url, { ...options, headers });\n    if (!RETRYABLE.has(response.status) || attempt === maxAttempts) return response;\n    const retryAfter = Number(response.headers.get('Retry-After')) * 1000;\n    const backoff = Number.isFinite(retryAfter) ? retryAfter : baseDelayMs * 2 ** (attempt - 1);\n    const jitter = Math.random() * baseDelayMs;\n    await new Promise((resolve) => setTimeout(resolve, backoff + jitter));\n  }\n}\n// POST without idempotency key is never retried automatically: a timeout may have committed the charge.\n// Break: A non-idempotent request may be retried when the server deduplicates an idempotency key. Blind retries of a write are the defect."
+}
 pitfalls: "A retried GET with backoff converges."
 pitfalls: "A retried POST without an idempotency key duplicates the write."
 pitfalls: "## Also stated in - Android."

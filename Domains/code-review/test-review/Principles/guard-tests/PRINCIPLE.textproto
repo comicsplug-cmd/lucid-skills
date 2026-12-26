@@ -6,7 +6,7 @@ how: "Add guard tests for every risky change."
 scope: "Situations in Test Review that involve guard tests."
 break_allowed: true
 deliberate_break {
-  condition: "Guard tests protect against regressions. Write them for risky code."
+  condition: "Documentation-only or pure asset updates may merge without a new regression test when no executable path changes."
   justification: "In the stated situation the trade-off for 'Guard Tests' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

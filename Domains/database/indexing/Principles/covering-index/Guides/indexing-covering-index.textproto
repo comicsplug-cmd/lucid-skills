@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Covering Index — INCLUDE covering index for hot query"
+  language: "sql"
+  body: "# Rule: A covering index trades space for a heap visit.\n# Why: Including the selected columns lets the index answer without returning to the table.\n# Apply: Add INCLUDE columns for the hot query, not for every query.\n-- Cover the hot read with INCLUDE columns; index the predicate and sort keys first.\ncreate index if not exists idx_orders_status_created\n  on orders (status, created_at desc)\n  include (customer_id, total_cents);\n\nexplain (analyze, buffers)\nselect customer_id, total_cents\nfrom orders\nwhere status = 'paid'\norder by created_at desc\nlimit 50;\n-- Expected plan: Index Only Scan using idx_orders_status_created; heap fetches only for visibility map misses.\n-- Break condition: A small, hot table may visit the heap anyway. A wide index added without measuring its write cost is the defect."
+}
 pitfalls: "Including the selected columns lets the index answer without returning to the table."
 pitfalls: "A wide index added without measuring its write cost is the defect."
 verify {

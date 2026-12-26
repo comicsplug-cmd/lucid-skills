@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Conflict Response — 409 conflict handler returning current state"
+  language: "python"
+  body: "# Rule: A conflict response without current state is a conflict that loses the edit.\n# Why: Telling a client to refetch discards the unsaved change it was holding.\n# Apply: Return the current representation with 409 or 412 so the merge can happen at the.\n# Return 409/412 together with the current representation so the caller can merge.\ndef update_record(request, store, expected_version):\n    current = store.get(request[\"id\"])\n    if current is None:\n        return 404, {\"error\": \"not_found\"}\n    if current[\"version\"] != expected_version:\n        return 409, {\"error\": \"version_conflict\", \"current\": current}\n    updated = store.update(request[\"id\"], expected_version + 1, request[\"patch\"])\n    if not updated:\n        return 412, {\"error\": \"precondition_failed\", \"current\": store.get(request[\"id\"])}\n    return 200, store.get(request[\"id\"])\n# Pitfall: Telling a client to refetch discards the unsaved change it was holding."
+}
 pitfalls: "Telling a client to refetch discards the unsaved change it was holding."
 pitfalls: "Discarding the client's unsaved change by default is the defect."
 verify {

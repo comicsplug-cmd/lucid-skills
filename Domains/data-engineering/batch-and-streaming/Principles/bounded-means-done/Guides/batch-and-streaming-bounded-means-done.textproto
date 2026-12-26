@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Bounded Means Done — bounded versus streaming completion rule"
+  language: "python"
+  body: "# Rule: A bounded pipeline can say when it is finished. An unbounded one checkpoints instead of finishing.\n# Why: A pipeline that cannot state its completion rule cannot be monitored: nobody knows whether quiet means done or means stuck.\n# Apply: State every pipeline's completion rule: a final answer, or continuous running.\n# State the completion rule in code: a bounded run returns a final answer, a stream checkpoints.\ndef run_pipeline(mode, process_all, checkpoint):\n    if mode == \"bounded\":\n        rows = process_all()\n        return {\"state\": \"done\", \"rows\": len(rows)}\n    if mode == \"unbounded\":\n        offset = checkpoint()\n        next_offset = process_all(since=offset)\n        checkpoint(next_offset)\n        return {\"state\": \"running\", \"checkpoint\": next_offset}\n    raise ValueError(f\"unknown pipeline mode: {mode}\")\n# Monitoring compares state == done for batches and checkpoint freshness for streams.\n# Break: A bounded batch job may checkpoint too, for resumability. An unbounded job that claims to be 'done' is the defect."
+}
 pitfalls: "A pipeline that cannot state its completion rule cannot be monitored: nobody knows whether quiet means done or means stuck."
 pitfalls: "An unbounded job that claims to be 'done' is the defect."
 verify {

@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Containment — resource containment depth check"
+  language: "python"
+  body: "# Rule: Containment is a relationship, not a hierarchy to exploit.\n# Why: Nesting tells the reader the child cannot be addressed without the parent.\n# Apply: Nest one level and promote anything deeper to a top-level resource.\n# Nest one level only; promote anything deeper to a top-level addressable resource.\nROUTES = [\n    \"/projects/{project_id}\",\n    \"/projects/{project_id}/tasks/{task_id}\",\n    \"/tasks/{task_id}\",             # deep child promoted to top-level resource\n]\n\ndef normalize_path(path):\n    parts = [p for p in path.strip(\"/\").split(\"/\") if p]\n    if len(parts) > 4:\n        return 400, {\"error\": \"nesting_too_deep\", \"promote_to\": \"/\" + parts[-2] + \"/\" + parts[-1]}\n    return 200, {\"segments\": parts}\n# Why: Nesting tells the reader the child cannot be addressed without the parent."
+}
 pitfalls: "Nesting tells the reader the child cannot be addressed without the parent."
 pitfalls: "Deep nesting used as a query language is the defect."
 verify {

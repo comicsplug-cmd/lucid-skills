@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Rollback Moved — rollback to recorded digest instead of moved tag"
+  body: "Before:\nRollback command uses `kubectl set image deploy/checkout checkout=registry.example/checkout:latest` -> after a bad release rebuilds the new broken image or fails; previous digest unknown.\n\nAfter:\nDeploy controller records previous and current immutable digests in release metadata:\n  deployed: registry.example/checkout@sha256:9c2d1f... (v2.8.1)\n  previous: registry.example/checkout@sha256:4b7e0a... (v2.8.0)\nRollback command: `tool release rollback checkout --to sha256:4b7e0a...` -> pulls exact previous artifact, health checks pass in 90 s.\nVerification: image digest in live deployment equals recorded previous digest; `latest` tags are never used for rollback.\n\nnote: Keep the previous artifact digest and automate rollback to it; rollback from a moved branch is a rebuild, not a revert. Rollback from a moved branch is a rebuild, not a revert."
+}
 pitfalls: "Rebuilding from current source may not reproduce what was running before."
 verify {
   method: "observation"

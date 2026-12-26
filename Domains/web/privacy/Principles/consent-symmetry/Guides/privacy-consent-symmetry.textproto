@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Consent Symmetry — consent banner with symmetric one-click withdrawal"
+  body: "# Rule: Withdrawal has to be as easy as giving.\n# Why: A banner that appears once and cannot be reopened fails the symmetry that makes consent meaningful.\n# Apply: Put one-click withdrawal on every page.\nConsent UX check for example.org (privacy settings requirement):\n- [ ] First visit shows banner with equally prominent \"Accept all\" and \"Reject non-essential\" buttons (same size/contrast/order neutral).\n- [ ] After a choice, a persistent \"Privacy settings\" link appears in the footer on every page (one click opens settings).\n- [ ] Settings dialog lets the user reject/toggle categories in one click and save; withdrawal takes no more steps than giving consent.\n- [ ] Withdrawal immediately stops non-essential scripts/tags for the next page and sends revocation event to consent store; existing page reloads or updates state.\n- [ ] No dark patterns: no pre-ticked optional categories, no guilt copy, no hidden close button that implies consent, no \"Manage\" buried before \"Reject\".\n- [ ] Works with keyboard and screen reader; focus moves into banner/dialog and returns to trigger; choices recorded with timestamp + policy version.\n-> Withdrawal has to be as easy as giving; a banner that appears once and cannot be reopened fails the symmetry that makes consent meaningful.\nBounded exception: A session-only choice may omit a persistent record. Making withdrawal harder than giving, or impossible to find, is the defect.\nReject if: A banner that appears once and cannot be reopened fails the symmetry that makes consent meaningful."
+}
 pitfalls: "A banner that appears once and cannot be reopened fails the symmetry that makes consent meaningful."
 pitfalls: "Making withdrawal harder than giving, or impossible to find, is the defect."
 verify {

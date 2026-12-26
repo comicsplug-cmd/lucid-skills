@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Permissions — separate deploy-time and run-time permissions"
+  language: "yaml"
+  body: "# iam/pipeline-vs-runtime.yaml — deploy role and run role never share the same wide permissions\ndeploy_role:\n  name: deployer\n  assume: ci-system (short-lived OIDC token)\n  permissions:\n    - iam:PassRole (only service roles tagged deployable=true)\n    - ecs:UpdateService on services checkout-api, orders-worker\n    - eks:UpdateClusterConfig on cluster prod-eks\n    - s3:PutObject on deployment-artifacts bucket prefix releases/*\n  denies: [rds:DeleteDBInstance, s3:DeleteBucket, iam:PutRolePolicy]\nruntime_role:\n  name: checkout-runtime\n  assume: kubernetes service account checkout-api\n  permissions:\n    - secretsmanager:GetSecretValue on secret checkout/db/password\n    - states:SendTaskFailure on queue checkout-dlq\n    - logs:PutLogEvents on log group /app/checkout\n  denies: [iam:*, ecs:*, rds:*]\nguardrails:\n  - permission boundary blocks iam:* unless explicit change request label and security approval\n  - monthly review flags deploy permission changes and any wildcard action\n# A toy single-admin account may share roles. Deploy and runtime permissions handed out together are the defect."
+}
 pitfalls: "A pipeline that can delete a database eventually will, at the worst moment."
 pitfalls: "Deploy and runtime permissions handed out together are the defect."
 verify {

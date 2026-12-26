@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Delivery Semantics — idempotent consumer with dedupe key"
+  language: "python"
+  body: "# Rule: Delivery is a promise about attempts, not about outcomes.\n# Why: At-least-once guarantees the message arrives, not that it arrives once. The network cannot distinguish a lost acknowledgement from a lost message.\n# Apply: Give every consumer a dedupe key and make the handler produce the same result on.\n# Deduplicate every consumer attempt and make the handler return the original outcome.\nPROCESSED = {\"events:seen\"}\n\ndef apply_once(message, apply):\n    dedupe_key = message[\"id\"]\n    if dedupe_key in PROCESSED:\n        return PROCESSED[dedupe_key]\n    result = apply(message)\n    PROCESSED[dedupe_key] = result\n    return result\n# Pitfall to reject: At-least-once guarantees the message arrives, not that it arrives once."
+}
 pitfalls: "At-least-once guarantees the message arrives, not that it arrives once."
 pitfalls: "The network cannot distinguish a lost acknowledgement from a lost message."
 pitfalls: "Assuming exactly-once from the broker is the defect."

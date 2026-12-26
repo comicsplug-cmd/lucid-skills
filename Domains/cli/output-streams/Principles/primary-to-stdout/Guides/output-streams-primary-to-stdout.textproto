@@ -28,6 +28,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Primary to Stdout — result on stdout diagnostics on stderr"
+  language: "python"
+  body: "# Rule: The primary output of a command goes to stdout.\n# Why: Piping sends stdout by default. Primary output anywhere else is invisible to every tool downstream.\n# Apply: Send the command's result.\n# The command's result goes to stdout; diagnostics and warnings go to stderr.\nimport sys\n\ndef list_builds(builds):\n    for build in builds:\n        print(f\"{build['id']} {build['status']}\")\n    print(f\"checked {len(builds)} builds\", file=sys.stderr)\n\nlist_builds([{\"id\": \"b-101\", \"status\": \"ready\"}, {\"id\": \"b-102\", \"status\": \"failed\"}])\n# Redirecting stdout to a file captures only the result rows; progress stays visible on stderr.\n# Break: A command whose primary product is a file or a side effect (tool build -o out) may print nothing to stdout. Progress goes to stderr. Stdout stays empty, not decorated."
+}
 pitfalls: "Piping sends stdout by default."
 pitfalls: "Primary output anywhere else is invisible to every tool downstream."
 verify {

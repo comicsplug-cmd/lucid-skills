@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Planner Check — EXPLAIN plan read against real row volume"
+  body: "Query: select id from orders where tenant_id = $1 and status = 'open' order by created_at desc limit 50;\nEXPLAIN (ANALYZE, BUFFERS):\nLimit (actual rows=50 loops=1)\n  -> Index Scan Backward using idx_orders_tenant_status_created on orders (actual rows=50 loops=1)\n       Index Cond: ((tenant_id = 't_42') AND (status = 'open'::text))\n       Buffers: shared hit=4 read=1\nRows removed by filter: 0; planning time 0.21 ms; execution time 0.84 ms\n-> Read the plan with production-sized data, not an empty dev table.\nnote: A seq scan on 10 rows proves nothing; compare estimated rows to actual and check buffers. {brk}"
+}
 pitfalls: "The planner, not the SQL text, decides the work, and a query that looks indexed can still scan."
 pitfalls: "Shipping a query whose plan was never read is the defect."
 verify {

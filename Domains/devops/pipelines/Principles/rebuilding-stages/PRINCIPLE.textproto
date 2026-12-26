@@ -6,7 +6,7 @@ how: "Cache stages by input hash and rebuild only what changed."
 scope: "Situations in Pipelines that involve rebuilding stages."
 break_allowed: true
 deliberate_break {
-  condition: "Rebuilding every stage on every change wastes time and masks flaky steps."
+  condition: "A nightly clean build may ignore the stage cache schedule so stale artifacts cannot hide drift from the locked dependency set."
   justification: "In the stated situation the trade-off for 'Rebuilding Stages' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

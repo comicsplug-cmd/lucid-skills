@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Confirm with a runtime trace'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Dynamic Target — indirect jump targets discovered by dynamic instrumentation"
+  body: "Function 0x00401840 (vm_dispatch) — static analysis limitation note\nStatic listing: jmp rax at 0x00401862; preceding mov rax, [r12+rcx*8] loads from jump table built at runtime in .bss 0x00602000.\nStatic tool cannot see targets -> table is populated inside init_vm at 0x00401790 from an encrypted array; objdump shows zeroed table.\nDynamic run with harness (input: sample.opcode) + breakpoint at 0x00401862:\n  Observed targets: 0x00401a10 (add handler), 0x00401b40 (load handler), 0x00401c88 (branch handler)\n  Coverage note: 3 of 16 table entries executed by sample.opcode; remaining 13 marked UNREACHED_BY_CURRENT_INPUT -> require additional test inputs before claiming full target list.\n-> Mark every dynamic target and the coverage limit; a dynamic jump target is not guessed from a static table.\nRule: State the targets that static analysis cannot see. -> Claim a full target list only when the trace covers each jump. State the coverage."
+}
 pitfalls: "A dynamic jump has a guessed target."
 pitfalls: "The report claims full coverage."
 verify {

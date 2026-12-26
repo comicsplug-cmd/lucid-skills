@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Rollout Gate — automated and manual gates between rollout stages"
+  language: "yaml"
+  body: "# rollout/stages.yaml — gates between production rollout stages\nstages:\n  - name: canary-5pct\n    selector: \"{version: v2}\"\n    traffic: 5\n    automated_checks:\n      - name: error-rate\n        query: \"rate(http_5xx[5m]) / rate(http_total[5m]) < 0.01\"\n        for: 5m\n      - name: latency-p99\n        query: \"histogram_quantile(0.99, latency_bucket) < 1.5\"\n        for: 5m\n    manual_gate: false\n  - name: canary-25pct\n    traffic: 25\n    automated_checks: [error-rate, latency-p99]\n    manual_gate:\n      approver_role: release-manager\n      checklist: \"smoke tests passed, no open SEV1/SEV2, error budget healthy\"\n  - name: full-100pct\n    traffic: 100\n    automated_checks: [error-rate, latency-p99]\n    manual_gate:\n      approver_role: release-manager\n      checklist: \"soak 30m passed, rollback digest recorded\"\nrollback_on_failure: previous_digest\n# A rollout with no gate lets a bad change proceed to all customers."
+}
 pitfalls: "Without a gate, a bad change proceeds to all customers before anyone notices."
 verify {
   method: "observation"

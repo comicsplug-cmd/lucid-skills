@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_MARKUP
+  label: "ARIA — ARIA button with role states and full keyboard map"
+  language: "html"
+  body: "<!-- Rule: ARIA fills a gap. It does not add behaviour.\n<!-- Why: A role changes what is announced but not what the element does. A div with role=\"button\" can be announced as a button while staying unreachable by keyboard.\n<!-- Apply: Where the platform has no element, implement role, states, key map and focus.\n<div class=\"disclosure\">\n  <button id=\"toggle\" aria-expanded=\"false\" aria-controls=\"panel-1\">\n    Shipping details\n  </button>\n  <div id=\"panel-1\" hidden>\n    <p>Ships in 2 business days from the regional warehouse.</p>\n  </div>\n</div>\n<script>\n  const toggle = document.getElementById('toggle');\n  const panel = document.getElementById('panel-1');\n  function setOpen(open) {\n    toggle.setAttribute('aria-expanded', String(open));\n    panel.hidden = !open;\n  }\n  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));\n  toggle.addEventListener('keydown', (event) => {\n    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {\n      setOpen(false);\n      toggle.focus();\n    }\n  });\n</script>\n<!-- Prefer native <details>/<summary> when it matches the interaction. A role alone adds announcement,\n     not keyboard behavior, focus management, or state; this widget supplies all four explicitly.\n     -->\n/* Rule: ARIA fills a gap. It does not add behaviour.\n   Break: A documented ARIA pattern may supply a role alone during a staged migration. Shipping a role without keyboard, state and focus behaviour is the defect. */"
+}
 pitfalls: "A role changes what is announced but not what the element does."
 pitfalls: "A div with role=\"button\" can be announced as a button while staying unreachable by keyboard."
 pitfalls: "Shipping a role without keyboard, state and focus behaviour is the defect."

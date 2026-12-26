@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Locate the Drift — reference window drift localization"
+  language: "python"
+  body: "# Rule: Drift is located against a reference window before it is acted on.\n# Why: Comparing production data to nothing produces alarms without addresses. The reference window is the benchmark that makes a shift locatable.\n# Fix a reference window, compare production distributions to it, and localize the drift.\nREFERENCE_WINDOW = {\"start\": \"2026-11-01\", \"end\": \"2026-11-30\"}\n\ndef drift_by_feature(reference_stats, production_stats, threshold=0.15):\n    drifted = []\n    for feature, ref in reference_stats.items():\n        prod = production_stats.get(feature)\n        if prod is None:\n            drifted.append({\"feature\": feature, \"problem\": \"missing_in_production\"})\n            continue\n        delta = abs(prod[\"mean\"] - ref[\"mean\"]) / max(abs(ref[\"std\"]), 1e-9)\n        if delta > threshold:\n            drifted.append({\"feature\": feature, \"z_delta\": round(delta, 2)})\n    return drifted\n\nref = {\"amount\": {\"mean\": 48.0, \"std\": 30.0}, \"items\": {\"mean\": 2.4, \"std\": 1.1}}\nprod = {\"amount\": {\"mean\": 73.0, \"std\": 30.0}, \"items\": {\"mean\": 2.3, \"std\": 1.1}}\nprint(drift_by_feature(ref, prod))\n# Localize to a feature/slice first; a model-wide retrain without localization hides the upstream pipeline bug.\n# Break: A brand-new product has no reference window yet. The launch distribution becomes the first reference. Comparing against nothing is the defect."
+}
 pitfalls: "Comparing production data to nothing produces alarms without addresses."
 pitfalls: "The reference window is the benchmark that makes a shift locatable."
 pitfalls: "Comparing against nothing is the defect."

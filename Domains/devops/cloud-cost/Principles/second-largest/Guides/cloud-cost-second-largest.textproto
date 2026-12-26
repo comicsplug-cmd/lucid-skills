@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Second-Largest — architecture cost estimate including data movement"
+  body: "Monthly estimate for image-processing service:\nCompute (4 x c7g.2xlarge) -> $1,120\nCross-AZ + egress data transfer (14 TB originals + 38 TB CDN egress) -> $1,460 (largest line after compute)\nObject storage requests + lifecycle -> $310\nManaged queue -> $90\nTotal: $2,980; data movement is 49% of spend\n-> Resize thumbnails at upload and serve via CDN with cache keys to cut egress to 12 TB -> projected $1,980.\nnote: Price compute and data movement separately; the second-largest cost line is where architecture changes often win. {brk}"
+}
 pitfalls: "Cross-zone traffic, egress and NAT appear in nobody's per-service bill."
 verify {
   method: "observation"

@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Calendar Formatting — locale calendar and week information for date grid"
+  language: "javascript"
+  body: "// Rule: Formatting an instant says nothing about which calendar or week to show.\n// Why: A locale may prefer another calendar and a different week start, while Intl faithfully renders the grid you assumed.\n// Apply: Ask the locale for its calendar and week information before drawing a date grid.\n// Ask Intl.Locale for the locale's calendar and week info before drawing the grid.\nfunction localeCalendarInfo(localeTag) {\n  const locale = new Intl.Locale(localeTag);\n  const weekInfo = typeof locale.getWeekInfo === 'function'\n    ? locale.getWeekInfo()\n    : { firstDay: 1, minimalDays: 1, weekend: [6, 7] };\n  const resolved = new Intl.DateTimeFormat(localeTag, { dateStyle: 'full' }).resolvedOptions();\n  return { calendar: resolved.calendar, firstDay: weekInfo.firstDay, minimalDays: weekInfo.minimalDays };\n}\n\nfunction buildMonthGrid(date, localeTag) {\n  const { calendar, firstDay, minimalDays } = localeCalendarInfo(localeTag);\n  // firstDay uses ISO weekday numbers 1 (Mon) .. 7 (Sun).\n  const formatter = new Intl.DateTimeFormat(localeTag, { calendar, day: 'numeric', weekday: 'short' });\n  const year = date.getUTCFullYear();\n  const month = date.getUTCMonth();\n  const firstOfMonth = new Date(Date.UTC(year, month, 1));\n  const jsFirst = firstOfMonth.getUTCDay() === 0 ? 7 : firstOfMonth.getUTCDay();\n  const offset = (jsFirst - firstDay + 7) % 7;\n  const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();\n  const cells = [];\n  for (let i = 0; i < offset; i += 1) cells.push(null);\n  for (let day = 1; day <= daysInMonth; day += 1) {\n    const d = new Date(Date.UTC(year, month, day));\n    cells.push({ day, label: formatter.format(d) });\n  }\n  return { calendar, firstDay, minimalDays, cells };\n}\n// Formatting an instant says nothing about which calendar or week start to show; read locale week info first.\n// Break: A single-locale product may hard-code that locale's calendar and week. Assuming one calendar for every locale is the defect."
+}
 pitfalls: "A locale may prefer another calendar and a different week start, while Intl faithfully renders the grid you assumed."
 pitfalls: "Assuming one calendar for every locale is the defect."
 verify {

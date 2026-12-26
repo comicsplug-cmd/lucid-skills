@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Examples Included — concise help versus example-bearing help"
+  body: "Before:\nusage: tool sync [-h] [--remote REMOTE] [--dry-run]\n\noptions:\n  -h, --help\n\nAfter:\nusage: tool sync [-h] [--remote REMOTE] [--dry-run]\n\nSync local notes with the configured remote.\n\nExamples:\n  tool sync --dry-run\n  tool sync --remote origin\n\noptions:\n  -h, --help       show this help message\n  --remote REMOTE  remote name (default: origin)\n  --dry-run        print actions without writing\n\nnote: Include one or two runnable invocations in concise help; put longer workflows in the README or `tool sync --help` full output. For destructive commands show the dry-run example first."
+}
 pitfalls: "An option list states what is possible."
 pitfalls: "An example shows what a working call looks like, which is the question users arrive with."
 verify {

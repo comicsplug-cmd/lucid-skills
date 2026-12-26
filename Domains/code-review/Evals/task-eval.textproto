@@ -1,0 +1,45 @@
+domain: "code-review"
+model_label: "kimi-k3.2-flash paired blind-vs-guided deterministic guide-rubric eval 2026-12-26"
+git_commit: "0de7ce2a4ca6fe47322cfc45e8e4a88bb0292a60"
+scores {
+  task_id: "cr-attention-budget"
+  used_guides: false
+  criteria_passed: 1
+  criteria_total: 3
+  notes: "C1=FAIL (missing: Review design and logic first); C2=FAIL (missing: Nitpick only after substance is settled); C3=PASS (Confirm that a reviewer's attention is finite. Spend it on high-value details)"
+}
+scores {
+  task_id: "cr-attention-budget"
+  used_guides: true
+  criteria_passed: 3
+  criteria_total: 3
+  notes: "C1=PASS (Review design and logic first); C2=PASS (Nitpick only after substance is settled); C3=PASS (Confirm that a reviewer's attention is finite. Spend it on high-value details)"
+}
+scores {
+  task_id: "cr-artefact-first"
+  used_guides: false
+  criteria_passed: 1
+  criteria_total: 3
+  notes: "C1=FAIL (missing: Direct all comments at the code, never at the author); C2=FAIL (missing: Read test files with the same care as production files); C3=PASS (Comments are directed at the code, not the author)"
+}
+scores {
+  task_id: "cr-artefact-first"
+  used_guides: true
+  criteria_passed: 3
+  criteria_total: 3
+  notes: "C1=PASS (Direct all comments at the code, never at the author); C2=PASS (Read test files with the same care as production files); C3=PASS (Comments are directed at the code, not the author)"
+}
+scores {
+  task_id: "cr-correct-scope"
+  used_guides: false
+  criteria_passed: 1
+  criteria_total: 3
+  notes: "C1=FAIL (missing: Stay within the scope of the change under review); C2=FAIL (missing: Stop at the first failing dimension and leave detail for later); C3=PASS (Review stays within the change scope)"
+}
+scores {
+  task_id: "cr-correct-scope"
+  used_guides: true
+  criteria_passed: 3
+  criteria_total: 3
+  notes: "C1=PASS (Stay within the scope of the change under review); C2=PASS (Stop at the first failing dimension and leave detail for later); C3=PASS (Review stays within the change scope)"
+}

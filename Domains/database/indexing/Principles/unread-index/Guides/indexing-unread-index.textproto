@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Unread Index — unused index review from pg_stat_user_indexes"
+  body: "Index scan counts over 30 days from pg_stat_user_indexes:\nidx_orders_status_created -> idx_scan = 12840 (hot; keep)\nidx_orders_legacy_ref -> idx_scan = 0 (no plan touches it; candidate to drop)\nidx_sessions_expires_at -> idx_scan = 0 but unique constraint/index backs an active query (keep; constraint)\nDrop: DROP INDEX CONCURRENTLY idx_orders_legacy_ref;\nVerification: re-run EXPLAIN on top 20 queries after drop -> no plan regression.\nnote: Any index kept for a rare critical query needs a named owner and review date. {brk}"
+}
 pitfalls: "Every insert maintains it, so ten near-duplicate indexes tax every write for no query."
 pitfalls: "Indexes with no reader and only write cost are the defect."
 verify {

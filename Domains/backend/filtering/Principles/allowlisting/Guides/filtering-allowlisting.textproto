@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Allowlisting — allowlisted filter compiler"
+  language: "python"
+  body: "# Rule: Allowlisting is what makes the grammar safe to expose.\n# Why: A syntax that reaches any column is both an injection surface and an unbounded scan.\n# Apply: Fix the set of filterable fields and bind every value.\n# Fix filterable fields and bind every value; never splice caller text into SQL.\nFILTER_COLUMNS = {\"status\": \"status\", \"created_after\": \"created_at\", \"owner_id\": \"owner_id\"}\n\ndef build_where(query, params):\n    clauses, values = [], []\n    for field, raw in query.items():\n        if field not in FILTER_COLUMNS:\n            continue\n        clauses.append(f\"{FILTER_COLUMNS[field]} = %s\")\n        values.append(raw)\n    sql = \"SELECT id FROM orders\" + (\" WHERE \" + \" AND \".join(clauses) if clauses else \"\")\n    return sql, params + values\n# Break: A fixed set of named query parameters is already an allowlist. Exposing arbitrary column names or raw expressions is the defect."
+}
 pitfalls: "A syntax that reaches any column is both an injection surface and an unbounded scan."
 pitfalls: "Exposing arbitrary column names or raw expressions is the defect."
 verify {

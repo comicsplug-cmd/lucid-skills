@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Transaction — transaction rollback verified against real database"
+  language: "python"
+  body: "# Rule: Transaction boundaries are where unit tests cannot reach.\n# Why: A constraint violation or a rollback is a property of the database, not of the code calling it.\n# Test commit and rollback behavior explicitly at the database boundary.\nimport psycopg\nimport pytest\n\nDB_URL = \"postgresql://postgres:postgres@localhost:5432/app_test\"\n\ndef place_order(conn, order_id, item_total, charge_cents):\n    with conn.transaction():\n        conn.execute(\"insert into orders_qa (id, total_cents) values (%s, %s)\", (order_id, item_total))\n        if charge_cents != item_total:\n            raise ValueError(\"charge does not match order total\")\n\ndef test_failed_charge_rolls_back_order_row():\n    with psycopg.connect(DB_URL) as conn:\n        conn.execute(\"create table if not exists orders_qa (id text primary key, total_cents bigint)\")\n        conn.execute(\"delete from orders_qa where id = 'ord_tx_1'\")\n        conn.commit()\n        with pytest.raises(ValueError):\n            place_order(conn, \"ord_tx_1\", 2500, 2400)\n        row = conn.execute(\"select count(*) from orders_qa where id = 'ord_tx_1'\").fetchone()\n        assert row[0] == 0, \"failed transaction must leave no partial order\"\n# Unit tests against an in-memory fake cannot prove the database rollback behavior.\n# Break: A boundary violation may stay hidden at the unit level. Not testing against a real database is the defect."
+}
 pitfalls: "A constraint violation or a rollback is a property of the database, not of the code calling it."
 pitfalls: "Not testing against a real database is the defect."
 verify {

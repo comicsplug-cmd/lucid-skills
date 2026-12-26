@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Skew Monitored — training versus serving feature drift PSI"
+  language: "python"
+  body: "# Rule: Training-serving skew is monitored as a first-class production signal.\n# Why: A feature computed one way in training and another in serving silently changes the model users get. Nothing in training metrics can see it.\n# Compare serving-time feature values against training distributions and alarm on drift.\nimport math\n\ndef psi(reference_pct, serving_pct, eps=1e-6):\n    if len(reference_pct) != len(serving_pct):\n        raise ValueError(\"bin counts must align\")\n    total = 0.0\n    for ref, cur in zip(reference_pct, serving_pct):\n        r = max(ref, eps)\n        c = max(cur, eps)\n        total += (c - r) * math.log(c / r)\n    return total\n\nTRAIN_BINS = [0.42, 0.31, 0.18, 0.09]\nSERVING_BINS = [0.30, 0.29, 0.24, 0.17]\nscore = psi(TRAIN_BINS, SERVING_BINS)\nprint(\"PSI order_amount_bucket:\", round(score, 3))\nif score > 0.2:\n    print(\"ALERT: retrain or inspect feature pipeline upstream\")\n# Log serving feature values with model version; compare daily against the training reference window.\n# Break: A feature computed identically in both places needs no skew alarm. Skipping monitoring because 'it is the same code' is the defect."
+}
 pitfalls: "A feature computed one way in training and another in serving silently changes the model users get."
 pitfalls: "Nothing in training metrics can see it."
 pitfalls: "Skipping monitoring because 'it is the same code' is the defect."

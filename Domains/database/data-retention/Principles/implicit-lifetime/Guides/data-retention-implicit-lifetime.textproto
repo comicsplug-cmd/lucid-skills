@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Implicit Lifetime — declared table retention lifetime catalogue"
+  language: "yaml"
+  body: "# Rule: A lifetime left implicit becomes forever.\n# Why: Tables grow by default, so the absence of a policy is itself a policy of indefinite retention.\n# Apply: State a lifetime for every table.\n# Declare a lifetime for every table; nothing is kept forever by accident.\ntables:\n  orders:\n    lifetime: 7 years\n    reason: tax and accounting retention\n    deletion: monthly partition drop after retention date\n  sessions:\n    lifetime: 30 days\n    reason: security and session recovery\n    deletion: nightly delete where expires_at < now()\n  audit_events:\n    lifetime: 2 years\n    reason: incident investigation and compliance\n    deletion: monthly partition detach and archive\n  temp_import_staging:\n    lifetime: 7 days\n    reason: transient import workspace\n    deletion: nightly truncate\n# Pitfall: Tables grow by default, so the absence of a policy is itself a policy of indefinite retention."
+}
 pitfalls: "Tables grow by default, so the absence of a policy is itself a policy of indefinite retention."
 pitfalls: "Data retained forever by default is the defect."
 verify {

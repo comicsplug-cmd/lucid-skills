@@ -6,7 +6,7 @@ how: "Split along seams that ship independently, and stack the halves when they 
 scope: "Situations in Size that involve splitting."
 break_allowed: true
 deliberate_break {
-  condition: "Splitting is a design decision with a deployability constraint."
+  condition: "Two dependent layers that cannot compile separately may land as one stacked change, with each layer described in the commit message and tested together."
   justification: "In the stated situation the trade-off for 'Splitting' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

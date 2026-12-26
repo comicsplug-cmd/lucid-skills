@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Robots for Repetition — scheduled stale-issue sweep bot"
+  language: "python"
+  body: "# Rule: Repetitive maintainer work is handed to automation before it is handed to a person.\n# Why: Work a bot can do. Stale sweeps, welcome messages, label routing. Spends the human attention that judgement calls actually need.\n# Automate the repetitive chores that do not need maintainer judgement.\nimport subprocess\n\nREPO = \"example/tool\"\nSTALE_DAYS = 90\n\ndef sweep_stale_issues(issues):\n    closed = []\n    for issue in issues:\n        if issue[\"days_since_update\"] < STALE_DAYS:\n            continue\n        if issue.get(\"pinned\") or issue.get(\"milestone\"):\n            continue\n        comment = (\n            f\"This issue has had no activity for {STALE_DAYS} days and is being closed to keep \"\n            \"the open queue accurate. Comment to reopen; a maintainer will restore it.\"\n        )\n        closed.append({\"number\": issue[\"number\"], \"comment\": comment})\n    return closed\n\nif __name__ == \"__main__\":\n    sample = [{\"number\": 12, \"days_since_update\": 120, \"pinned\": False, \"milestone\": None}]\n    for action in sweep_stale_issues(sample):\n        print(f\"gh issue close {action['number']} --repo {REPO} --comment {action['comment']!r}\")\n# Run weekly via scheduled workflow; sensitive reports and conduct cases stay with a person.\n# Break: A chore a robot cannot judge (a sensitive security report, a conduct case) stays with a person. Automating judgement calls is the defect."
+}
 pitfalls: "Work a bot can do."
 pitfalls: "Stale sweeps, welcome messages, label routing."
 pitfalls: "Spends the human attention that judgement calls actually need."

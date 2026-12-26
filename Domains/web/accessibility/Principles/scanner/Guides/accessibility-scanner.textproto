@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Scanner — scanner plus manual keyboard and screen-reader pass"
+  body: "# Rule: A scanner measures a fraction of compliance.\n# Why: It catches contrast and missing alt but never whether a landmark is meaningful or a focus order makes sense. A clean scan says nothing about meaning.\n# Apply: Test with keyboard and screen reader before claiming conformance.\nAccessibility verification for checkout page (release gate):\n- [ ] Run axe-core 4.10 via Playwright/CI: record count of serious/critical violations; fix all before merge.\n- [ ] Keyboard pass without mouse: Tab order follows visual order; focus ring visible on every control; Enter/Space activate buttons; Escape closes modal and returns focus to trigger; no focus trap. (WCAG 2.1.1 Keyboard)\n- [ ] Screen-reader pass on NVDA + Firefox or VoiceOver + Safari: heading outline makes sense; landmarks announced; form errors announced with field name; dynamic cart total changes announced once.\n- [ ] Zoom 200% and 320 CSS px reflow: no clipped text, no horizontal scroll except data tables.\n- [ ] Record browser + assistive tech versions and findings with element + expected/actual; automated scan alone never marks conformance.\n-> A scanner measures a fraction of compliance; test with keyboard and screen reader before claiming conformance.\nBounded exception: A clean scan may gate obvious regressions in CI. Claiming conformance from a scan without keyboard and screen-reader testing is the defect.\nReject if: It catches contrast and missing alt but never whether a landmark is meaningful or a focus order makes sense."
+}
 pitfalls: "It catches contrast and missing alt but never whether a landmark is meaningful or a focus order makes sense."
 pitfalls: "A clean scan says nothing about meaning."
 pitfalls: "Claiming conformance from a scan without keyboard and screen-reader testing is the defect."

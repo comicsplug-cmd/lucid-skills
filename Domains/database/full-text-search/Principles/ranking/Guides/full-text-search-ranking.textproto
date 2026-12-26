@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Ranking — full-text ranking with recency tiebreaker"
+  language: "sql"
+  body: "# Rule: Ranking is a business decision disguised as a score.\n# Why: Text relevance puts a decade-old perfect match above today's good one.\n# Apply: Rank on text and then break ties with recency or popularity.\n-- Rank on text relevance and break ties with recency or popularity.\nselect id, title,\n       ts_rank_cd(search_vector, plainto_tsquery('english', $1)) as rank,\n       published_at\nfrom documents\nwhere search_vector @@ plainto_tsquery('english', $1)\norder by rank desc, published_at desc, id desc\nlimit 20;\n-- if all text scores tie, published_at and id decide a stable order; log click-through to validate ranking.\n-- Pitfall: Text relevance puts a decade-old perfect match above today's good one."
+}
 pitfalls: "Text relevance puts a decade-old perfect match above today's good one."
 pitfalls: "Ranking tuned by intuition with no relevance review is the defect."
 verify {

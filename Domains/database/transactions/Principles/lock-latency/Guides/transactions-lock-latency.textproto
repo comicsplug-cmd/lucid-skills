@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Lock Latency — short transactions with external calls outside"
+  language: "python"
+  body: "# Rule: A lock's duration is other people's latency.\n# Why: A transaction held across an HTTP call pins its rows for the duration of a network the database knows nothing about.\n# Apply: Keep transactions short and do external work outside them.\n# Keep transactions short; move external HTTP calls outside the transaction boundary.\ndef finalize_order(conn, order_id, call_shipping_api):\n    with conn.transaction():\n        row = conn.execute(\"select status from orders where id = %s for update\", (order_id,)).fetchone()\n        if row is None:\n            return None\n        conn.execute(\"update orders set status = 'processing', updated_at = now() where id = %s\", (order_id,))\n    # External call happens after commit; the order row lock is released before network latency.\n    tracking = call_shipping_api(order_id)\n    with conn.transaction():\n        conn.execute(\"update orders set tracking_ref = %s where id = %s\", (tracking, order_id))\n    return tracking\n# Pitfall: A transaction held across an HTTP call pins its rows for the duration of a network the database knows nothing about."
+}
 pitfalls: "A transaction held across an HTTP call pins its rows for the duration of a network the database knows nothing about."
 pitfalls: "Locks held across slow work are the defect."
 verify {

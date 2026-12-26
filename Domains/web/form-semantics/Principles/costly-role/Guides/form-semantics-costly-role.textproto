@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_MARKUP
+  label: "Costly Role — custom combobox with keyboard map and full ARIA states"
+  language: "html"
+  body: "<!-- Rule: Where no native type describes the data, ARIA is the cost.\n<!-- Why: No platform control exists for a searchable country list, so role, expanded state, active option and result count must be built.\n<!-- Apply: Treat the custom control as a small component with its own keyboard and.\n<div class=\"field\">\n  <label id=\"country-label\" for=\"country-input\">Country</label>\n  <div class=\"combobox\">\n    <input\n      id=\"country-input\"\n      role=\"combobox\"\n      aria-labelledby=\"country-label\"\n      aria-expanded=\"false\"\n      aria-controls=\"country-listbox\"\n      aria-autocomplete=\"list\"\n      aria-activedescendant=\"\"\n      autocomplete=\"country-name\"\n    />\n    <ul id=\"country-listbox\" role=\"listbox\" aria-labelledby=\"country-label\" hidden>\n      <li id=\"country-de\" role=\"option\" data-value=\"DE\" aria-selected=\"false\">Germany</li>\n      <li id=\"country-fr\" role=\"option\" data-value=\"FR\" aria-selected=\"false\">France</li>\n      <li id=\"country-jp\" role=\"option\" data-value=\"JP\" aria-selected=\"false\">Japan</li>\n    </ul>\n  </div>\n</div>\n<script>\n  // Keyboard map implemented with the widget: ArrowDown/ArrowUp move aria-activedescendant,\n  // Enter selects, Escape closes and returns focus to input, Tab closes and keeps chosen value.\n  // Every change updates aria-expanded on input, aria-selected on options, and visible focus styles.\n</script>\n<!-- No native combobox element exists, so role, expanded state, active descendant, keyboard map and focus\n     management are all part of this component and need their own tests. -->\n/* Rule: Where no native type describes the data, ARIA is the cost.\n   Break: A custom control may start simplified in a prototype. Shipping without its keyboard and announcement contract is the defect. */"
+}
 pitfalls: "No platform control exists for a searchable country list, so role, expanded state, active option and result count must be built."
 pitfalls: "Shipping without its keyboard and announcement contract is the defect."
 verify {

@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Splitting — independent split versus stacked dependent changes"
+  body: "Before:\nOne PR: change API response shape, update three clients, and migrate stored sessions all at once.\n\nAfter:\nStack 1 (PR #71): server accepts both old and new session field; tests for both.\nStack 2 (PR #72, base #71): clients write new field and read fallback; feature flag off.\nStack 3 (PR #73, base #72): enable flag for 10%, monitor, then read only new field after old traffic is zero.\nEach PR passes CI alone on its base; merge order is #71 -> #72 -> #73.\n\nnote: Split along seams that ship independently; when dependent layers cannot compile alone, stack them and name the order. Two dependent layers that cannot compile separately may land as one stacked change, with each layer described in the commit message and tested together."
+}
 pitfalls: "A half that cannot land on its own is not a smaller change but a broken one, but reviewable it looks."
 verify {
   method: "observation"

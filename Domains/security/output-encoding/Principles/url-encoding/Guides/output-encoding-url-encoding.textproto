@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "URL Encoding — percent encoding and redirect target allowlist"
+  language: "python"
+  body: "# Rule: Data placed in a URL is encoded for the URL's rules, not for HTML's.\n# Why: Ampersands, fragments and schemes change meaning in a URL, so HTML-escaped input can still redirect, inject parameters or produce javascript: links.\n# Apply: Percent-encode user data in URLs and validate schemes and redirect targets.\nfrom urllib.parse import quote, urlsplit\n\nALLOWED_REDIRECT_HOSTS = {\"app.example\", \"www.example\"}\n\ndef build_search_url(query, sort):\n    # Encode data for the URL context, never HTML-escape it into a URL.\n    return f\"/search?q={quote(query, safe='')}&sort={quote(sort, safe='')}\"\n\ndef safe_redirect_target(next_url):\n    if not next_url or any(ch in next_url for ch in (\"\\r\", \"\\n\", \"\\x00\")):\n        return \"/\"\n    parts = urlsplit(next_url)\n    if parts.scheme and parts.scheme not in (\"http\", \"https\"):\n        return \"/\"\n    if parts.netloc and parts.netloc.lower() not in ALLOWED_REDIRECT_HOSTS:\n        return \"/\"\n    if parts.scheme == \"http\":\n        return \"/\"  # force HTTPS; no downgrade redirect\n    return next_url\n\ndef test_urls():\n    assert build_search_url(\"a&b=c d\", \"name\") == \"/search?q=a%26b%3Dc%20d&sort=name\"\n    assert safe_redirect_target(\"https://evil.example/phish\") == \"/\"\n    assert safe_redirect_target(\"javascript:alert(1)\") == \"/\"\n    assert safe_redirect_target(\"https://app.example/orders\") == \"https://app.example/orders\"\n    assert safe_redirect_target(\"/orders/42\") == \"/orders/42\"\n    return True\n\n# Break: A fixed, hard-coded URL needs no encoding. User data concatenated into URLs or redirects is the defect."
+}
 pitfalls: "Ampersands, fragments and schemes change meaning in a URL, so HTML-escaped input can still redirect, inject parameters or produce javascript: links."
 pitfalls: "User data concatenated into URLs or redirects is the defect."
 verify {

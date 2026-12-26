@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Scan Cost — search query plan before and after GIN index"
+  body: "Before: Seq Scan on documents (cost=0.00..18420.00 rows=12 width=128) (actual time=42.8..142.1 ms)\n  Filter: (to_tsvector('english'::regconfig, body) @@ to_tsquery('english'::regconfig, 'index'::text))\nAfter: Bitmap Heap Scan on documents (cost=12.40..118.20 rows=12 width=128) (actual time=0.41..0.73 ms)\n  Recheck Cond: (search_vector @@ query)\n  -> Bitmap Index Scan on documents_search_gin (actual time=0.22..0.22 ms)\nnote: Search needs its own GIN index on the stored tsvector; the expression index must match the query expression exactly. {brk}"
+}
 pitfalls: "Text and similarity predicates cannot use a plain btree, so every query reads the whole table as it grows."
 pitfalls: "A search whose plan was never read is the defect."
 verify {

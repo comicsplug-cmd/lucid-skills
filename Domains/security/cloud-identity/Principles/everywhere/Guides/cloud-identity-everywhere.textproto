@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Everywhere — per-workload identity and scoped resource role"
+  language: "yaml"
+  body: "# iam/workload-identities.yaml — one role per workload, scoped to resources it touches\nworkloads:\n  - name: checkout-api\n    service_account: checkout-api@prod-project.iam.gserviceaccount.com\n    role: roles/run.developer-scoped\n    resource_scope:\n      - projects/prod-project/locations/europe-west1/services/checkout-api\n      - projects/prod-project/locations/europe-west1/services/checkout-api/revisions/*\n    secrets: [projects/prod-project/secrets/checkout-db-password/versions/latest]\n  - name: orders-worker\n    service_account: orders-worker@prod-project.iam.gserviceaccount.com\n    role: roles/cloudsql.client\n    resource_scope:\n      - projects/prod-project/instances/orders-db\n    secrets: [projects/prod-project/secrets/orders-db-password/versions/latest]\n  - name: reporting-reader\n    service_account: reporting-reader@prod-project.iam.gserviceaccount.com\n    role: roles/bigquery.dataViewer\n    resource_scope: [projects/prod-project/datasets/analytics]\n# No shared long-lived JSON keys; tokens are short-lived federated credentials from the workload identity.\n# A local throwaway credential may be broad. One key reused across accounts, regions and services is the defect."
+}
 pitfalls: "A shared long-lived credential gives a compromise of one process the reach of all of them."
 pitfalls: "One key reused across accounts, regions and services is the defect."
 verify {

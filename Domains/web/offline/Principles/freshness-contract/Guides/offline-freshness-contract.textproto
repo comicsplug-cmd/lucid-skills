@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Freshness Contract — service worker cache strategy per request type"
+  language: "javascript"
+  body: "// Rule: Each request type has its own freshness contract.\n// Why: Hashed assets never change and can be cache-first. HTML and current data cannot, so one strategy for all of them is wrong for at least one.\n// Apply: Choose the caching strategy per request type from how stale the answer may be.\n// One caching strategy per request class, chosen from allowed staleness.\nconst VERSION = 'v42';\nconst STATIC_CACHE = `static-${VERSION}`;\nconst PAGE_CACHE = `pages-${VERSION}`;\n\nself.addEventListener('fetch', (event) => {\n  const request = event.request;\n  const url = new URL(request.url);\n  if (request.method !== 'GET' || url.origin !== self.location.origin) return;\n\n  if (url.pathname.startsWith('/assets/')) {\n    // Hashed immutable asset: cache-first is safe forever for this filename.\n    event.respondWith(cacheFirst(request, STATIC_CACHE));\n    return;\n  }\n  if (url.pathname.startsWith('/api/')) {\n    // Freshness-sensitive data: network-only; no cache answer for prices or balances.\n    event.respondWith(fetch(request));\n    return;\n  }\n  if (request.mode === 'navigate') {\n    // HTML document: network-first with offline fallback, never silently stale.\n    event.respondWith(networkFirst(request, PAGE_CACHE, '/offline.html'));\n  }\n});\n\nasync function cacheFirst(request, cacheName) {\n  const cached = await caches.match(request, { cacheName });\n  if (cached) return cached;\n  const response = await fetch(request);\n  if (response.ok) (await caches.open(cacheName)).put(request, response.clone());\n  return response;\n}\nasync function networkFirst(request, cacheName, fallbackUrl) {\n  try {\n    const response = await fetch(request);\n    if (response.ok) (await caches.open(cacheName)).put(request, response.clone());\n    return response;\n  } catch (error) {\n    return (await caches.match(request, { cacheName })) || caches.match(fallbackUrl);\n  }\n}\n// Break: Hashed static assets may share one cache-first rule. Applying that rule to HTML or current data is the defect."
+}
 pitfalls: "Hashed assets never change and can be cache-first."
 pitfalls: "HTML and current data cannot, so one strategy for all of them is wrong for at least one."
 pitfalls: "Applying that rule to HTML or current data is the defect."

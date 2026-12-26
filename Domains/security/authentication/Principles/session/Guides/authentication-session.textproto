@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Session — server-side session record with rotation and expiry"
+  language: "python"
+  body: "# Rule: A session without a server-side record cannot be ended.\n# Why: A signed token stays valid until it expires no matter what the user did.\n# Apply: Keep a revocable record, rotate on privilege change and set an absolute expiry.\nimport secrets, time\n\nclass SessionStore:\n    \"\"\"Server-side session records are revocable, rotated on privilege change and absolutely expiring.\"\"\"\n    def __init__(self, absolute_ttl=8 * 3600):\n        self.absolute_ttl = absolute_ttl\n        self.records = {}\n\n    def create(self, user_id, privilege=\"user\"):\n        sid = secrets.token_urlsafe(32)\n        now = time.time()\n        self.records[sid] = {\n            \"user_id\": user_id,\n            \"privilege\": privilege,\n            \"created_at\": now,\n            \"expires_at\": now + self.absolute_ttl,\n            \"revoked\": False,\n        }\n        return sid\n\n    def rotate_on_privilege_change(self, old_sid, new_privilege):\n        record = self.records.get(old_sid)\n        if record is None or record[\"revoked\"] or record[\"expires_at\"] < time.time():\n            return None\n        record[\"revoked\"] = True\n        new_sid = self.create(record[\"user_id\"], privilege=new_privilege)\n        return new_sid\n\n    def validate(self, sid):\n        record = self.records.get(sid)\n        if record is None or record[\"revoked\"]:\n            return None\n        if time.time() >= record[\"expires_at\"]:\n            record[\"revoked\"] = True\n            return None\n        return record\n\n    def revoke(self, sid):\n        if sid in self.records:\n            self.records[sid][\"revoked\"] = True\n\n# Break: A stateless public read needs no session. A session the server cannot invalidate is the defect.\n# Pitfall: A signed token stays valid until it expires no matter what the user did."
+}
 pitfalls: "A signed token stays valid until it expires no matter what the user did."
 pitfalls: "A session the server cannot invalidate is the defect."
 verify {

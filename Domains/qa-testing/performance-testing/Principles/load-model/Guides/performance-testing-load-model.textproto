@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Load Model — production traffic model for load test"
+  body: "Service: checkout API, observed production traffic window 2026-11-01..2026-11-30 (logs + gateway metrics)\nPeak hour: 18:00-19:00 UTC Friday; average 420 req/s, peak 1,180 req/s\nRequest mix: 61% GET /cart, 22% POST /cart/items, 11% POST /checkout, 4% GET /orders/{id}, 2% promo validation\nPayload sizes: cart items p50 2 KB, p95 14 KB; checkout p95 31 KB\nArrival shape: bursty over 8-12 min waves, 2.4x baseline; 18% of traffic from mobile 4G\nData volume: 42M orders, 1.8M active carts -> load test seeds matching distribution\n-> Load generator replays this mix and arrival curve at 0.5x, 1x, 1.5x peak with 10-minute waves; thresholds: checkout p95 < 400 ms, errors < 0.1%. A synthetic traffic pattern may stand in for production. Load testing without a model is the defect."
+}
 pitfalls: "Request mix, arrival shape, and data volume decide which bottleneck appears."
 pitfalls: "Synthetic traffic finds the wrong problem."
 pitfalls: "Load testing without a model is the defect."

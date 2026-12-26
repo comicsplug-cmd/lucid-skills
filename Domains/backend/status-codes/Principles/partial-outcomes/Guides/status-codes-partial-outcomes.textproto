@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Partial Outcomes — per-item batch outcome envelope"
+  language: "python"
+  body: "# Rule: One request can have more than one outcome.\n# Why: A batch that half succeeded has no single code that is honest about both halves.\n# Apply: Return 200 with a per-item result and let each item carry its own outcome.\n# A batch can have per-item outcomes: return 200 and an outcome per item.\ndef batch_response(results):\n    ok = all(item[\"ok\"] for item in results)\n    payload = {\n        \"results\": [\n            {\"id\": item[\"id\"], \"status\": 200 if item[\"ok\"] else 422,\n              \"error\": None if item[\"ok\"] else item[\"error\"]}\n            for item in results\n        ]\n    }\n    if ok:\n        payload[\"summary\"] = \"all_succeeded\"\n    else:\n        payload[\"summary\"] = \"partial_or_failed_items_present\"\n    return 200, payload\n# Defect: A batch that half succeeded has no single code that is honest about both halves."
+}
 pitfalls: "A batch that half succeeded has no single code that is honest about both halves."
 pitfalls: "Reporting a half-succeeded batch as one clean outcome is the defect."
 verify {

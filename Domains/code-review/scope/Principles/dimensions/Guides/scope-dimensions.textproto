@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Dimensions — ordered review dimensions"
+  body: "Review dimensions in consequence order:\n1. Correctness -> does the code do what the task requires, including error paths?\n2. Design -> is the responsibility in the right place and the interface minimal?\n3. Complexity -> can the same behavior be read and changed more easily?\n4. Tests -> do they protect the risky behavior and fail without the change?\n5. Naming, comments, style -> clarity only after the above pass.\nStop rule: when dimension N fails, write the blocking comment there and mark lower dimensions as follow-up notes instead of expanding every nit.\nBounded exception: {brk}\nReject if: {pit}"
+}
 pitfalls: "A design flaw survives a hundred perfect lines."
 pitfalls: "A style slip costs little to fix."
 verify {

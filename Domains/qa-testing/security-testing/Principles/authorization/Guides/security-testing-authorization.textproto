@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Authorization — role and object authorization matrix tests"
+  language: "python"
+  body: "# Rule: Authorization defects live between the collection and the object.\n# Why: A check on the endpoint passes while user A reads user B's record by guessing its id.\n# Test every role against every object, not only endpoint-level access.\nROLES = [\"owner\", \"member\", \"viewer\", \"stranger\"]\nACTIONS = [\"read\", \"update\", \"delete\", \"share\"]\n\ndef allowed(role, action, is_owner, obj):\n    if role == \"stranger\":\n        return False\n    if action in (\"update\", \"delete\") and not is_owner and role != \"owner\":\n        return False\n    if action == \"share\" and role == \"viewer\":\n        return False\n    return True\n\ndef test_object_authorization_matrix():\n    violations = []\n    for actor in ROLES:\n        for target in ROLES:\n            obj = {\"owner\": target, \"id\": \"doc_7\"}\n            for action in ACTIONS:\n                is_owner = actor == target\n                got = allowed(actor, action, is_owner, obj)\n                expected = (actor != \"stranger\") and (action in (\"read\",) or is_owner or actor == \"owner\")\n                if action == \"share\" and actor == \"viewer\":\n                    expected = False\n                if got and not expected:\n                    violations.append((actor, action, target, obj[\"id\"]))\n    assert violations == [], f\"unauthorized access allowed: {violations}\"\n# Parameterize with real HTTP requests against the app for each matrix cell; endpoint-only tests miss object-level gaps.\n# Break: A 403 may hide that user A can read user B's record. Not testing the role-object matrix is the defect."
+}
 pitfalls: "A check on the endpoint passes while user A reads user B's record by guessing its id."
 pitfalls: "Not testing the role-object matrix is the defect."
 verify {

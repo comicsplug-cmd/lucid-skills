@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Existence Disclosure — 404 for unentitled resource existence"
+  language: "python"
+  body: "# Rule: A code that reveals existence is a privacy control.\n# Why: Returning 403 where 404 would do tells a caller a resource is there.\n# Apply: Use absence when the caller is not entitled to know.\n# Do not let status codes reveal objects the caller is not entitled to see.\ndef fetch_resource(caller, resource, store):\n    record = store.get(resource)\n    if record is None:\n        return 404, {\"error\": \"not_found\"}\n    if caller.tenant_id != record[\"tenant_id\"]:\n        return 404, {\"error\": \"not_found\"}\n    if not caller.can_read(record):\n        return 404, {\"error\": \"not_found\"}\n    return 200, record\n# An entitled caller who lacks a role may receive 403 only after ownership is established.\n# Why: Returning 403 where 404 would do tells a caller a resource is there."
+}
 pitfalls: "Returning 403 where 404 would do tells a caller a resource is there."
 pitfalls: "Revealing existence to an unentitled caller is the defect."
 verify {

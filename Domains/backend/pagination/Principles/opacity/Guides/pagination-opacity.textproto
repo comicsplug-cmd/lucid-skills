@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Opacity — opaque cursor encode and decode"
+  language: "python"
+  body: "# Rule: Opacity is a boundary, not an encoding.\n# Why: A client that decodes a base64 token has coupled itself to your storage layout.\n# Apply: Keep the token opaque and make end-of-collection an explicit empty token.\nimport base64, json\n# Cursor tokens are opaque to clients; end of collection is an explicit empty token.\ndef encode_cursor(created_at, row_id):\n    raw = json.dumps({\"t\": created_at, \"id\": row_id}, separators=(\",\", \":\")).encode()\n    return base64.urlsafe_b64encode(raw).decode().rstrip(\"=\")\n\ndef decode_cursor(token):\n    if not token:\n        return None\n    padded = token + \"=\" * (-len(token) % 4)\n    value = json.loads(base64.urlsafe_b64decode(padded))\n    return value[\"t\"], value[\"id\"]\n# Clients must treat the token as opaque; document versioning rather than base64 layout.\n# Pitfall: A client that decodes a base64 token has coupled itself to your storage layout."
+}
 pitfalls: "A client that decodes a base64 token has coupled itself to your storage layout."
 pitfalls: "Clients decoding base64 into storage details are the defect."
 verify {

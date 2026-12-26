@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Hanlon's Razor — baffling diff read as a mistake instead of malice"
+  body: "Before:\nReviewer: \"You disabled the auth middleware for all admin routes. This is careless and unacceptable.\"\n\nAfter:\nReviewer: \"The diff removes RequireAuth from /admin/*. Was that intended while debugging a local issue? If not, restoring it and adding a router test would block this bypass from landing again.\"\n\nnote: Ask before accusing: describe the observed diff, ask intent, propose the concrete fix. Escalate only when a repeated pattern shows deliberate interference. When a diff repeatedly alters unrelated files despite warnings and evidence shows intentional tampering, treat it as a security incident rather than a mistake."
+}
 pitfalls: "Hanlon's razor promotes reading baffling diffs as mistakes, not malice."
 verify {
   method: "observation"

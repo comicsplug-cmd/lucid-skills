@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Correlated Copies — independent failure domain copy matrix"
+  body: "Backup copies and what each survives:\nprimary volume snapshot (same host) -> survives accidental DELETE, not host loss\ncross-region object store copy (region B, separate credentials) -> survives region loss or account compromise\non-site offline archive (encrypted, monthly) -> survives object-store deletion or ransomware\nnote: Count copies by independent failure domain, not by number of files. {brk}"
+}
 pitfalls: "WAL on the data volume and a snapshot on the same disk die together with the primary."
 pitfalls: "Replicas that share the same corruption path are the defect."
 verify {

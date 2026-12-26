@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Serialization Failure — serializable transaction retry with backoff"
+  language: "python"
+  body: "# Rule: A serialization failure is a normal outcome.\n# Why: Under SERIALIZABLE the database rejects one writer by design, so the application must treat 40001 as a retry rather than an error.\n# Apply: Retry the whole transaction with backoff and an idempotent body.\nimport random, time\n# Retry the whole transaction on serialization failure with backoff; keep the body idempotent.\ndef run_serializable(pool, body, max_attempts=4):\n    for attempt in range(max_attempts):\n        try:\n            with pool.connection() as conn:\n                with conn.transaction():\n                    conn.execute(\"set transaction isolation level serializable\")\n                    return body(conn)\n        except SerializationFailure:\n            if attempt == max_attempts - 1:\n                raise\n            time.sleep(random.uniform(0, 0.1 * (2 ** attempt)))\n    raise RuntimeError(\"unreachable\")\n# body() must not send emails or charge cards until the transaction commits.\n# Break: A transaction that cannot be repeated may fail to the user. Treating serialization failure as a bug to eliminate is the defect."
+}
 pitfalls: "Under SERIALIZABLE the database rejects one writer by design, so the application must treat 40001 as a retry rather than an error."
 pitfalls: "Treating serialization failure as a bug to eliminate is the defect."
 verify {

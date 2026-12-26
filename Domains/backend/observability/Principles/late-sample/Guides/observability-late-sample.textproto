@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Late Sample — tail-based trace sampling decision"
+  language: "python"
+  body: "# Rule: A sample taken before the outcome cannot favour the interesting request.\n# Why: At the edge the error has not happened yet, so a random one percent discards failures at the same rate as successes.\n# Apply: Decide after the outcome and keep every error and slow trace.\n# Decide sampling after the outcome: keep all errors and slow traces.\nSLOW_MS = 500\ndef keep_trace(status_code, duration_ms, sampled_random):\n    if status_code >= 500:\n        return True\n    if duration_ms >= SLOW_MS:\n        return True\n    return sampled_random\n# Head sampling before the outcome would discard failures at the same rate as successes.\n# Why: At the edge the error has not happened yet, so a random one percent discards failures at the same rate as successes."
+}
 pitfalls: "At the edge the error has not happened yet, so a random one percent discards failures at the same rate as successes."
 pitfalls: "Sampling that discards errors and slow traces is the defect."
 verify {

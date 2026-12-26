@@ -24,10 +24,9 @@ steps {
   expected: "Observable result after completing 'Route pages by service ownership, not by schedule'"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Page Budget code artifact 1"
-  language: "python"
-  body: "pages = {'symptom': 3}\nprint('actionable:', pages.get('symptom', 0))"
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Page Budget — paging budget and alert ownership review"
+  body: "Team: checkout-oncall, quarter: 2026-Q4\nPage budget: <= 2 actionable pages per 24h on-call shift; <= 12 pages per quarter per service\nCurrent pages: 9 this quarter -> within budget\nEvery page reviewed in weekly ops meeting:\n  - Actionable -> keep rule, owner named, runbook linked.\n  - Non-actionable or cause-only -> move to dashboard/ticket, delete page.\n  - Repeated flap -> fix threshold or underlying bug; add review date.\nPage inventory: checkout_error_budget_burn (owner: checkout-oncall, actionable), db_cpu_high (moved to ticket), deploy_failed (owner: release-oncall, runbook linked).\n-> Budget breaches trigger an alert-quality review before adding new paging rules.\nnote: A page budget with no named owner is never enforced; track pages per shift and retire noisy rules. {brk}"
 }
 pitfalls: "A page that fires on every slow request trains engineers to ignore it."
 pitfalls: "A page budget with no owner is never enforced."

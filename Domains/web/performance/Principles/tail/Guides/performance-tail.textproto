@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Tail — field data split by device class and connection"
+  body: "# Rule: An aggregate can be healthy while a device in the tail is not.\n# Why: A good p75 averages over devices and connections, so the slow device generating the complaint hides inside the remaining quarter.\n# Apply: Split field data by device class and connection before concluding the page is fast.\nField data for /checkout, 2026-12-01..2026-12-14 (web-vitals field p75):\nSegment                      Sessions    LCP p75    INP p75    CLS p75\nAll traffic                  120,000     2.3 s      180 ms     0.04\nDesktop / cable+wifi          54,000     1.5 s      110 ms     0.02\nMobile / 4G                   48,000     2.9 s      230 ms     0.05\nMobile / 3G (slow)            12,000     6.8 s      520 ms     0.19\nBudget phones (<4GB RAM)       9,000     5.9 s      490 ms     0.17\nAggregate p75 looks good (2.3 s) while the slowest 10% of mobile sessions on 3G/budget devices fail all three metrics.\nAction: reduce hero JS/hydration and serve responsive images sized for 360px; split RUM dashboard by device class and effective\nconnection type (Network Information API / connection effectiveType beacon) so tail segments are visible before release.\n-> An aggregate can be healthy while a device in the tail is not; split field data before concluding the page is fast.\nBreak: The aggregate may remain the release gate. Concluding every user is fast from the p75 alone is the defect."
+}
 pitfalls: "A good p75 averages over devices and connections, so the slow device generating the complaint hides inside the remaining quarter."
 pitfalls: "Concluding every user is fast from the p75 alone is the defect."
 verify {

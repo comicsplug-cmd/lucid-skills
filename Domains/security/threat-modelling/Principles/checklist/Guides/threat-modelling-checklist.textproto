@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Checklist — STRIDE checklist per trust boundary"
+  body: "Threat model TM-2026-12-05 — walk six STRIDE questions on each boundary:\nBoundary 1: Internet -> edge/CDN\n  - [ ] Spoofing: can client forge identity? TLS + auth cookies; rate limited.\n  - [ ] Tampering: can request body be altered in transit? HTTPS + integrity checks.\n  - [ ] Repudiation: actions logged with actor + request id? Access logs + audit events.\n  - [ ] Information disclosure: response leaks stack traces/PII? Generic errors + log redaction.\n  - [ ] Denial of service: unbounded requests/large bodies? limits + WAF + timeouts.\n  - [ ] Elevation of privilege: can unauth request trigger admin path? default-deny routes.\nBoundary 2: edge -> checkout API (internal network) -> recorded plausible threats: stolen deploy credential, lateral movement if one pod compromised.\nBoundary 3: API -> PostgreSQL -> recorded: SQL injection via string-built query, backup access.\nBoundary 4: API -> payment vendor -> recorded: tampered webhook, secret leak.\nEach plausible item gets a finding row or explicit accepted-risk note; checklist items marked N/A require reason.\nRule: A checklist finds threats a brainstorm misses.\nBounded exception: A mature team may brainstorm first. Skipping the category checklist is the defect."
+}
 pitfalls: "STRIDE asks a different question of each boundary, including the ones nobody thought to worry about."
 pitfalls: "Skipping the category checklist is the defect."
 verify {

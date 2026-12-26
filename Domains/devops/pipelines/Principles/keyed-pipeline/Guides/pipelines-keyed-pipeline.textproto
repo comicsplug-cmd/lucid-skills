@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Keyed Pipeline — content-hash keyed pipeline run"
+  language: "python"
+  body: "# Rule: Trigger pipelines by content key, not by branch name.\n# Why: A branch-name trigger can run stale code if the branch was rebased or force-pushed.\n# Key pipeline runs and artifacts to content hashes or immutable commit refs, never a moving branch.\nimport hashlib, subprocess\n\ndef pipeline_key(repo_root):\n    commit = subprocess.check_output([\"git\", \"-C\", repo_root, \"rev-parse\", \"HEAD\"], text=True).strip()\n    files = subprocess.check_output([\"git\", \"-C\", repo_root, \"ls-files\"], text=True).splitlines()\n    digest = hashlib.sha256()\n    for path in sorted(files):\n        with open(f\"{repo_root}/{path}\", \"rb\") as fh:\n            digest.update(path.encode() + b\"\\0\" + hashlib.sha256(fh.read()).digest())\n    return f\"{commit}-{digest.hexdigest()[:12]}\"\n\nKEY = pipeline_key(\".\")\nprint(\"pipeline cache key:\", KEY)\n# The same key reproduces the same artifact; a branch name like main does not identify content.\n# A pipeline triggered by a branch name rather than a content key can run stale code."
+}
 pitfalls: "A branch-name trigger can run stale code if the branch was rebased or force-pushed."
 verify {
   method: "observation"

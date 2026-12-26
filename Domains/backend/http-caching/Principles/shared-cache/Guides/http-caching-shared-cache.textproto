@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Shared Cache — private cache-control selection for shared caches"
+  language: "python"
+  body: "# Rule: A shared cache assumes the answer is the same for everyone.\n# Why: It stores one representation under one key and hands it to the next caller.\n# Apply: Mark anything derived from the caller private before it reaches a shared cache.\n# Caller-derived responses must never be stored by a shared cache.\ndef response_headers(user_scoped):\n    if user_scoped:\n        return {\n            \"Cache-Control\": \"private, no-store\",\n            \"Vary\": \"Authorization\",\n        }\n    return {\"Cache-Control\": \"public, max-age=30\", \"Vary\": \"Accept-Encoding\"}\n# Defect: It stores one representation under one key and hands it to the next caller."
+}
 pitfalls: "It stores one representation under one key and hands it to the next caller."
 pitfalls: "Caller-derived content without private is the defect."
 verify {

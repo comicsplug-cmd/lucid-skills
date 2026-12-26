@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Environment Config — startup required-config validation"
+  language: "python"
+  body: "# Rule: Runtime config must be validated at startup. Missing required values fail fast.\n# Why: An absent config value discovered mid-request is harder to debug than one caught at startup.\n# Validate all required configuration at startup and fail fast if any value is missing.\nimport os, sys\n\nREQUIRED = (\"DATABASE_URL\", \"REDIS_URL\", \"SESSION_SECRET\", \"PUBLIC_BASE_URL\")\n\ndef load_config(environ=os.environ):\n    missing = [key for key in REQUIRED if not environ.get(key, \"\").strip()]\n    if missing:\n        raise SystemExit(f\"startup aborted; missing required config: {', '.join(missing)}\")\n    if not environ[\"PUBLIC_BASE_URL\"].startswith(\"https://\"):\n        raise SystemExit(\"startup aborted; PUBLIC_BASE_URL must start with https://\")\n    return {key: environ[key] for key in REQUIRED}\n\nconfig = load_config()\n# Never fall back to a silent default for secrets or database URLs; log key names only.\n# Config read from environment at runtime must be validated. Missing values are silent failures."
+}
 pitfalls: "An absent config value discovered mid-request is harder to debug than one caught at startup."
 verify {
   method: "observation"

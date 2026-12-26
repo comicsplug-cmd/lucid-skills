@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Observation — IntersectionObserver ResizeObserver and rAF draw loop"
+  language: "javascript"
+  body: "// Rule: Observing a change is cheaper than polling for it.\n// Why: A scroll handler reading geometry every frame forces layout repeatedly, while an observer reports only when the thing actually changed.\n// Apply: Use IntersectionObserver and ResizeObserver for \"did this change\", and rAF for.\n// Observe \"did this change\" events instead of polling geometry in scroll/resize handlers.\nconst sentinel = document.getElementById('load-more');\nconst panel = document.getElementById('chart-panel');\n\nconst intersection = new IntersectionObserver((entries, observer) => {\n  for (const entry of entries) {\n    if (entry.isIntersecting) {\n      loadNextPage();\n      observer.unobserve(entry.target);\n      break;\n    }\n  }\n}, { rootMargin: '200px' });\nintersection.observe(sentinel);\n\nconst resizeObserver = new ResizeObserver((entries) => {\n  for (const entry of entries) {\n    scheduleDraw(entry.contentRect.width, entry.contentRect.height);\n  }\n});\nresizeObserver.observe(panel);\n\nlet frame = 0;\nlet pendingSize = null;\nfunction scheduleDraw(width, height) {\n  pendingSize = { width, height };\n  if (frame) return;\n  frame = requestAnimationFrame(() => {\n    frame = 0;\n    if (pendingSize) drawChart(pendingSize.width, pendingSize.height);\n  });\n}\nfunction drawChart(width, height) { panel.dataset.drawn = `${width}x${height}`; }\nasync function loadNextPage() {}\n// Use IntersectionObserver/ResizeObserver for change detection and requestAnimationFrame only to batch drawing.\n// Break: Animation frames may still drive continuous drawing. Polling geometry on a timer to detect a change is the defect."
+}
 pitfalls: "A scroll handler reading geometry every frame forces layout repeatedly, while an observer reports only when the thing actually changed."
 pitfalls: "Polling geometry on a timer to detect a change is the defect."
 verify {

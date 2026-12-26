@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Consent Version — consent record with timestamp and policy version"
+  language: "javascript"
+  body: "// Rule: A consent record without a policy version cannot answer what was agreed.\n// Why: The choices people made under an older policy are otherwise indistinguishable from current consent. ## Also stated in - Analytics. Consent.\n// Apply: Store the choice with a timestamp and the policy version.\n// Store the choice with a timestamp and the policy version it was made under.\nconst CURRENT_POLICY_VERSION = '2026-12-01'; // bump whenever the privacy policy text changes\nconst STORE_KEY = 'privacy-consent';\n\nfunction saveConsent(choice, policyVersion = CURRENT_POLICY_VERSION, now = new Date()) {\n  if (!['accepted', 'rejected', 'custom'].includes(choice.decision)) {\n    throw new Error('unknown consent decision');\n  }\n  const record = {\n    decision: choice.decision,\n    categories: {\n      necessary: true,\n      analytics: Boolean(choice.categories?.analytics),\n      marketing: Boolean(choice.categories?.marketing),\n      personalization: Boolean(choice.categories?.personalization),\n    },\n    policyVersion,\n    decidedAt: now.toISOString(),\n    locale: navigator.language || 'en',\n  };\n  localStorage.setItem(STORE_KEY, JSON.stringify(record));\n  return record;\n}\n\nfunction needsReconsent(record) {\n  if (!record) return true;\n  if (record.policyVersion !== CURRENT_POLICY_VERSION) return true;\n  if (record.decision === 'accepted' && !record.categories.analytics && !record.categories.marketing) return true;\n  return false;\n}\n\nconst existing = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');\nif (needsReconsent(existing)) {\n  showConsentBanner();\n} else {\n  applyConsent(existing);\n}\nfunction showConsentBanner() {}\nfunction applyConsent(record) {}\n// A consent record without a policy version cannot answer what the user agreed to; records from an older policy ask again.\n// Break: A policy that has never changed may record a constant version. Records with no timestamp or policy version are the defect."
+}
 pitfalls: "The choices people made under an older policy are otherwise indistinguishable from current consent."
 pitfalls: "## Also stated in - Analytics."
 pitfalls: "Consent."

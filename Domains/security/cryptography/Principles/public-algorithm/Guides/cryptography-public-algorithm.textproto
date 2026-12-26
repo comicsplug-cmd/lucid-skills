@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Public Algorithm — home-grown cipher replaced by public algorithm with managed key"
+  body: "Before:\nTeam designs custom XOR + shuffling cipher and keeps the permutation secret in client code. APK decompiles; key and algorithm become public; all stored tokens decryptable.\n\nAfter:\nReplace with reviewed public cryptography -> security rests on the secrecy of the key alone:\n1. Use AES-256-GCM (or libsodium secretbox) from a maintained library; document algorithm and parameters in README/ADR.\n2. Store 256-bit key in KMS/secret manager; encrypt data keys per record; rotate via envelope encryption; never ship key in client code.\n3. Test published: encrypt/decrypt vectors, tamper detection on ciphertext, key rotation; algorithm remains secure even after full disclosure.\n4. Threat model update: removing secret algorithm from trust boundary; add key access policy + audit.\n-> If security depends on hiding the algorithm, publishing it collapses the system; spend secrecy on the key alone. {brk}\n\nnote: A public algorithm must survive being public; the key is the only secret."
+}
 pitfalls: "If security depends on hiding the algorithm, publishing it collapses the system."
 pitfalls: "A public algorithm with a secret key does not."
 pitfalls: "A home-grown cipher whose secrecy is the design is the defect."

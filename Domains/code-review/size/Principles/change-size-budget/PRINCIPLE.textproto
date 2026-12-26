@@ -6,7 +6,7 @@ how: "Split changes until they fit the review size budget."
 scope: "Situations in Size that involve change size budget."
 break_allowed: true
 deliberate_break {
-  condition: "A change over the size budget is hard to review."
+  condition: "A generated lockfile or vendored dependency update may exceed the normal line budget when its upstream diff hash is recorded and tests pass."
   justification: "In the stated situation the trade-off for 'Change Size Budget' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

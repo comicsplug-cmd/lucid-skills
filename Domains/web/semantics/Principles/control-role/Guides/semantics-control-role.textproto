@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_MARKUP
+  label: "Control Role — links change location buttons perform actions"
+  language: "html"
+  body: "<!-- Rule: A button and a link differ in what they do to the URL.\n<!-- Why: A control that changes location is a link. One that runs code in place is a button. Picking by look breaks keyboard and back-button behaviour.\n<!-- Apply: Decide by the action, then style the choice.\n<nav aria-label=\"Account\">\n  <!-- Changes location -> anchor with real href; supports open-in-new-tab and bookmarking. -->\n  <a href=\"/account/orders\">Orders</a>\n  <a href=\"/account/addresses\">Addresses</a>\n  <a href=\"/help/shipping\" target=\"_blank\" rel=\"noopener\">Shipping help (opens new tab)</a>\n</nav>\n\n<form action=\"/cart/add\" method=\"post\">\n  <input type=\"hidden\" name=\"product_id\" value=\"sku_1042\">\n  <!-- Runs code / submits in place -> button; Enter/Space work natively. -->\n  <button type=\"submit\" name=\"action\" value=\"add\">Add to cart</button>\n</form>\n\n<button type=\"button\" id=\"open-filters\" aria-expanded=\"false\" aria-controls=\"filters-panel\">\n  Show filters\n</button>\n\n<!-- Never <a href=\"#\" onclick=\"openFilters()\">: it acts like a button without button semantics or URL behavior. -->\n<!-- Never <button onclick=\"location.href='/orders'\">: it acts like a link and breaks open-in-new-tab. -->\n/* Rule: A button and a link differ in what they do to the URL.\n   Break: A link-styled button or button-styled link is fine once the action decides. Picking the element by look is the defect. */"
+}
 pitfalls: "A control that changes location is a link."
 pitfalls: "One that runs code in place is a button."
 pitfalls: "Picking by look breaks keyboard and back-button behaviour."

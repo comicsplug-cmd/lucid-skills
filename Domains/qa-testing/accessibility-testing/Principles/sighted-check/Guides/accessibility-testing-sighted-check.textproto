@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Sighted Check — sighted pass versus screen-reader verification"
+  body: "Before:\nVisual QA on cart page: buttons and totals look right in screenshots. No screen reader run. Release ships a quantity stepper made of divs with click handlers and no role, name, or keyboard support.\n\nAfter:\nScreen-reader verification on cart page (NVDA + Chrome, VoiceOver + Safari):\n1. Navigate by button/stepper -> screen reader announces nothing useful for div.qty-control; keyboard cannot focus it -> logged BLOCKER.\n2. Fix with native <input type=\"number\"> plus labeled +/- buttons; verify announced value, min/max, and error message.\n3. Second pass: headings \"Shopping cart\" h1, \"Order summary\" h2; landmarks main/navigation announced; update after applying promo code announced via aria-live.\n-> A sighted check does not cover screen-reader users; verify names, roles, states, and announcements with assistive technology. {brk}\n\nnote: Content that looks correct visually can still be missing accessible names, roles, and states."
+}
 pitfalls: "Content that looks correct visually can still be missing names, roles, or states for assistive technology."
 pitfalls: "Testing only by looking is the defect."
 verify {

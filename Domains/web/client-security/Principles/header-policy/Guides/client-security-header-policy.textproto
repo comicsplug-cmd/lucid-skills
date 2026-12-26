@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Header Policy — CSP sent as response header on HTML and API responses"
+  body: "# Rule: A header is a policy. A meta tag is a hint.\n# Why: CSP in markup arrives after scripts have begun and cannot express directives such as frame-ancestors.\n# Apply: Send the policy as a response header.\nHTTP/2 200 OK\nContent-Type: text/html; charset=utf-8\nContent-Security-Policy: default-src 'self'; script-src 'self' 'nonce-7fK2xQ'; style-src 'self' 'nonce-7fK2xQ'; img-src 'self' https://images.example; connect-src 'self' https://api.example; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'\nX-Content-Type-Options: nosniff\nStrict-Transport-Security: max-age=63072000; includeSubDomains\n\n<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <!-- A meta CSP would be a hint, arrives after parsing starts, and cannot express frame-ancestors or report-to. -->\n    <title>Orders</title>\n  </head>\n  <body>\n    <script nonce=\"7fK2xQ\" src=\"/static/orders.js\" defer></script>\n  </body>\n</html>\n\n-> Send the policy as a response header; also send it on error and JSON responses, where meta tags never exist.\nBreak: A meta CSP may add a narrow extra restriction where headers are impossible. Relying on it as the policy, or for frame-ancestors, is the defect."
+}
 pitfalls: "CSP in markup arrives after scripts have begun and cannot express directives such as frame-ancestors."
 pitfalls: "Relying on it as the policy, or for frame-ancestors, is the defect."
 verify {

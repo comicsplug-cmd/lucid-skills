@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Price's Law — contributor concentration sustainability plan"
+  body: "Repository analytics over 12 months (Price's Law concentration):\n  Top 1 maintainer (sqrt of 100 contributors ≈ 10% core) authored 58% of merged commits and handled 71% of reviews.\n  Next 3 trusted contributors authored 27%; remaining 96 drove 15% via docs, triage and small fixes.\nSustainability plan:\n  - Split review duty: top maintainer reviews only architecture and security; 3 committers review routine PRs after a checklist.\n  - Document release and triage runbooks so a second person can run them during vacation.\n  - Sponsor/mentor 2 regular contributors toward committer status over the next 2 quarters.\n-> Continuity is protected by widening the core, not by asking the single largest contributor to work more.\nnote: {brk}"
+}
 pitfalls: "Half the output in a field comes from the square root of its contributors."
 pitfalls: "Volunteer communities concentrate the same way, and continuity lives with that small core."
 pitfalls: "Pretending the distribution is even when it is not is the defect."

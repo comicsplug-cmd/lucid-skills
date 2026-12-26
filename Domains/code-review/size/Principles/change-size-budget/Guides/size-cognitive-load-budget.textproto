@@ -19,10 +19,9 @@ steps {
   expected: "Observable result after completing 'Keep changes within the size budget'"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Change Size Budget code artifact 1"
-  language: "python"
-  body: "change_lines = 350\nbudget = 200\nprint('needs split:', change_lines > budget)"
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Change Size Budget — oversized change split to respect size budget"
+  body: "Before:\nPR: 1,840 changed lines across 22 files: new export endpoint, queue worker, schema migration, and dashboard refactor.\n\nAfter:\nPR 1: migration + repository query (180 lines, 4 files)\nPR 2: export endpoint + handler tests (260 lines, 5 files)\nPR 3: queue worker + retry tests (240 lines, 4 files)\nPR 4: dashboard refactor (240 lines, 6 files; generated lockfile excluded with upstream hash noted)\nBudget: keep normal reviews near 200-400 lines; a generated lockfile may exceed it only with source diff hash and passing tests.\n\nnote: A reviewer can hold one concern at a time. Large changes exceed working memory and get skimmed."
 }
 pitfalls: "A review's comprehensibility is bounded by working memory, not by line count."
 pitfalls: "A half that cannot land on its own is not a smaller change."

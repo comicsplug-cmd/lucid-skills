@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Shared Fixture — read-only shared fixture contract"
+  body: "Shared read-only fixture: `dataset_100k_orders` (generated once per CI week, ~2.6 GB snapshot)\nOwner: platform-qa; generation digest recorded -> 100k orders spanning 2024-2026, known payload sizes.\nRead-only contract:\n  - Consumers: reporting, search-ranking, pagination tests may SELECT only.\n  - Mutating tests that need changes copy rows to their per-test schema/fixture (e.g., clone order id range 900000+).\n  - File permissions enforce read-only database user `qa_reader`; tests use `qa_writer` only on temp copy.\n  - Connection count and runtime saved: rebuilding dataset takes 4m20s per test -> shared once per CI week; suite time drops 38 min to 9 min.\nReview: schema changes to orders notify owner to regenerate; shared fixture is versioned by digest and rebuilds when schema changes.\nnote: An expensive fixture may be shared when tests agree on its state; read-only access and documented mutation rules prevent cross-test coupling. A per-test fixture may be rebuilt for every test. Sharing an expensive fixture is fine when safe."
+}
 pitfalls: "Rebuilding a large dataset for every test slows the suite without adding confidence."
 verify {
   method: "observation"

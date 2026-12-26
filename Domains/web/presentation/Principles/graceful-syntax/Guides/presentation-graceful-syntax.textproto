@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_MARKUP
+  label: "Graceful Syntax — fallback rule first then @supports enhancement"
+  language: "css"
+  body: "/* Rule: New syntax has to degrade to ignored rules.\n/* Why: A browser that does not understand a layer or a container query skips the rule, so the usable layout must exist before the enhancement.\n/* Apply: Ship the fallback first and guard the enhancement with @supports.\n/* Fallback first: browsers without container queries/layers/color-mix get a complete readable layout. */\n.layout {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 1rem;\n}\n\n.card {\n  background: #f6f7f9;\n  border: 1px solid #cfd5dd;\n  border-radius: 0.5rem;\n  padding: 1rem;\n}\n\n.note {\n  background: #eef3fb;\n  color: #14213d;\n}\n\n/* Enhancement guarded by @supports: older browsers skip this block entirely and keep the fallback above. */\n@supports (display: grid) and (gap: 1rem) {\n  .layout {\n    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));\n    gap: 1.25rem;\n  }\n}\n\n@supports (color: color-mix(in srgb, red 50%, blue)) {\n  .note {\n    background: color-mix(in srgb, #1456c8 10%, #ffffff);\n  }\n}\n\n@supports (container-type: inline-size) {\n  .card {\n    container-type: inline-size;\n  }\n  @container (min-width: 24rem) {\n    .card__body {\n      display: grid;\n      grid-template-columns: 1fr 1fr;\n      gap: 0.75rem;\n    }\n  }\n}\n/* Unknown at-rule blocks are ignored whole by old parsers; they never destroy the base rule above. */\n/* Rule: New syntax has to degrade to ignored rules.\n   Break: A controlled environment with a known modern browser may skip fallbacks. Enhancements whose absence breaks the base layout are the defect. */"
+}
 pitfalls: "A browser that does not understand a layer or a container query skips the rule, so the usable layout must exist before the enhancement."
 pitfalls: "Enhancements whose absence breaks the base layout are the defect."
 verify {

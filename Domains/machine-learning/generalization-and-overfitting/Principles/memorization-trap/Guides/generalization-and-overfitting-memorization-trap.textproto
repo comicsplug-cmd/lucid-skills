@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Memorization Trap — validation-gated training gain check"
+  language: "python"
+  body: "# Rule: Matching the training set too closely is failing on new data by definition.\n# Why: A model that memorizes performs in the lab and is worthless in the world. Closeness to training data is not skill at prediction.\n# Judge every training gain by its validation result before believing it.\ndef accept_training_change(train_before, train_after, val_before, val_after, min_gain=0.005):\n    train_gain = train_after - train_before\n    val_gain = val_after - val_before\n    if train_gain <= min_gain:\n        return False, \"training did not move enough to matter\"\n    if val_gain <= 0:\n        return False, f\"training improved {train_gain:.3f} but validation fell {val_gain:.3f} (memorization)\"\n    return True, f\"validation improved {val_gain:.3f}\"\n\nprint(accept_training_change(0.92, 0.97, 0.81, 0.79))\nprint(accept_training_change(0.90, 0.91, 0.84, 0.86))\n# Break: Memorisation is the goal when the task is retrieval or exact lookup, not prediction. Judging a lookup table by generalisation is a category error."
+}
 pitfalls: "A model that memorizes performs in the lab and is worthless in the world."
 pitfalls: "Closeness to training data is not skill at prediction."
 verify {

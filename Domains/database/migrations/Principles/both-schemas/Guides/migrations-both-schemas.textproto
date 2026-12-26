@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Both Schemas — expand-migrate-contract column rollout"
+  body: "Before: code reads and writes only column email (v1).\nExpand (deploy 1): add nullable email_normalized; triggers or app writes both email and email_normalized on every write.\nBackfill: batch update historical rows where email_normalized is null.\nMigrate (deploy 2): read email_normalized, keep writing both columns.\nContract (deploy 3): stop writing email; drop email after old code drains.\nRollback at each step: revert reader to email; never drop the old column while writers still write it.\nnote: Old and new code run together during rollout, so both schemas must be writable and readable until cutover completes. {brk}"
+}
 pitfalls: "Dual-writing is what makes the switch a read change rather than a data migration."
 pitfalls: "Old and new code disagreeing mid-rollout is the defect."
 verify {

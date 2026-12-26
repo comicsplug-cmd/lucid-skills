@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Finding — threat finding with control, weakness and rank"
+  body: "Finding TM-2026-12-05-F3 — Invoices can be read by id from another tenant\nBoundary: Internet -> API (/api/invoices/{id})\nThreat: Spoofing + Information disclosure — any authenticated member guessing sequential invoice ids reads another tenant's invoice.\nNamed control: CWE-639 Authorization Bypass Through User-Controlled Key; current code loads invoice by id then checks only session exists (route-level auth), no object-level ownership check.\nRank: High — unauthenticated? no; reachable by any paying customer; exposure PII + totals; exploit trivial (IDOR enumeration).\nFix plan: repository query scoped by tenant_id and owner check (see authorization/per-item-check); test matrix member/owner/other-tenant -> 403; re-test with two tenants; add regression test to CI.\nStatus: open, owner @checkout-team, due 2026-12-10; accepted-risk not applicable (regulatory data).\n-> A finding without a named control is a slogan; name the control, weakness, reachability and rank by what an attacker gains. A documented accepted risk may have no control. A finding with no named control is the defect."
+}
 pitfalls: "Validate input cannot be verified, while SQL injection with a CWE id and parameterized queries can."
 pitfalls: "A finding with no named control is the defect."
 verify {

@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Query Count — bounded batch fetch query count"
+  language: "python"
+  body: "# Rule: A constant query count is not a constant cost.\n# Why: An ORM that batches ten thousand ids into one IN list has fixed the count and grown the statement.\n# Apply: Bound the batch size and watch the parameter list as well as the count.\n# Bound the batch size and watch the parameter list as well as the number of queries.\nMAX_BATCH = 200\n\ndef batch_fetch(conn, ids):\n    results = []\n    for start in range(0, len(ids), MAX_BATCH):\n        chunk = ids[start:start + MAX_BATCH]\n        if not chunk:\n            continue\n        placeholders = \",\".join([\"%s\"] * len(chunk))\n        rows = conn.execute(\n            f\"select id, name from customers where id in ({placeholders})\", tuple(chunk)\n        ).fetchall()\n        results.extend(rows)\n    return results\n# Query count drops to len(ids)/200, but each statement binds at most 200 parameters.\n# Pitfall: An ORM that batches ten thousand ids into one IN list has fixed the count and grown the statement."
+}
 pitfalls: "An ORM that batches ten thousand ids into one IN list has fixed the count and grown the statement."
 pitfalls: "Assuming fewer queries always means lower cost is the defect."
 verify {

@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Status Line — status line and body generated together"
+  language: "python"
+  body: "# Rule: The status line is read by parties that never see the body.\n# Why: Proxies, caches and generic clients decide from the code alone.\n# Apply: Repeat the status in the body for consumers that only see the body, and keep the.\n# Build the HTTP status line and the body from the same outcome value.\nSTATUS_FOR_OUTCOME = {\n    \"ok\": (200, \"request completed\"),\n    \"invalid\": (400, \"validation failed\"),\n    \"denied\": (403, \"permission denied\"),\n    \"missing\": (404, \"resource not found\"),\n    \"unavailable\": (503, \"dependency unavailable\"),\n}\n\ndef http_response(outcome, detail):\n    if outcome not in STATUS_FOR_OUTCOME:\n        return 500, {\"status\": 500, \"title\": \"Internal error\", \"detail\": detail}\n    status, title = STATUS_FOR_OUTCOME[outcome]\n    return status, {\"status\": status, \"title\": title, \"detail\": detail}\n# Defect: Proxies, caches and generic clients decide from the code alone."
+}
 pitfalls: "Proxies, caches and generic clients decide from the code alone."
 pitfalls: "HTTP bodies that contradict the status are the defect."
 verify {

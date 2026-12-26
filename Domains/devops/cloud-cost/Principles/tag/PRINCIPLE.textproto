@@ -6,7 +6,7 @@ how: "Tag service, environment, owner and cost centre at creation."
 scope: "Situations in Cloud Cost that involve tag."
 break_allowed: true
 deliberate_break {
-  condition: "A tag added after creation has no history to attach to."
+  condition: "An ephemeral preview environment that lives less than a day may inherit tags from its parent stack instead of defining new ones."
   justification: "In the stated situation the trade-off for 'Tag' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Force Flags for Danger — --force non-interactive confirmation guard"
+  language: "python"
+  body: "# Rule: Dangerous actions confirm by flag when non-interactive, by prompt when interactive.\n# Why: Confirmation that only a terminal can give makes dangerous operations unautomatable. Confirmation by flag makes them deliberate in both worlds.\n# Apply: Accept -f or --force as the non-interactive confirmation for dangerous actions.\n# Dangerous actions require -f / --force when no terminal is attached; never prompt silently.\nimport argparse, sys\n\ndef confirm_delete(name, force, stdin_is_tty):\n    if force:\n        return True\n    if not stdin_is_tty:\n        print(f\"refusing to delete {name} without --force in a non-interactive shell\", file=sys.stderr)\n        return False\n    answer = input(f\"delete {name}? [y/N] \")\n    return answer.strip().lower() in (\"y\", \"yes\")\n\nparser = argparse.ArgumentParser(prog=\"tool delete\")\nparser.add_argument(\"name\")\nparser.add_argument(\"-f\", \"--force\", action=\"store_true\", help=\"skip the confirmation prompt\")\nargs = parser.parse_args()\nif not confirm_delete(args.name, args.force, sys.stdin.isatty()):\n    sys.exit(1)\n# Pitfall: Confirmation that only a terminal can give makes dangerous operations unautomatable."
+}
 pitfalls: "Confirmation that only a terminal can give makes dangerous operations unautomatable."
 pitfalls: "Confirmation by flag makes them deliberate in both worlds."
 verify {

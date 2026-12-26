@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Percentile — field p75 data separated from lab reproduction"
+  body: "# Rule: The metric is the 75th percentile of real sessions.\n# Why: A local Lighthouse run on a warm cache measures a machine no visitor has. It is a debugging aid rather than the thing being reported.\n# Apply: Measure the field first and treat lab scores as a way to reproduce, not to claim.\nRelease decision for /checkout (2026-12-10..2026-12-23, real-user monitoring, mobile+desktop):\n  LCP p75: 2.9 s (needs improvement; target <= 2.5 s)\n  INP p75: 210 ms (needs improvement; target <= 200 ms)\n  CLS p75: 0.08 (good; target <= 0.1)\n  Sample size: 48,200 sessions; p75 computed per metric across all sessions; collected via web-vitals library beacon to RUM endpoint.\nLab reproduction: Lighthouse mobile on throttled 4G shows LCP 3.4 s with LCP element <img class=\"hero\">; this explains the field\nnumber but Lighthouse score is not used as the release claim.\nAction: preload correct hero candidate (matches field LCP element) -> next 7-day field p75 2.3 s.\n-> The metric is the 75th percentile of real sessions; measure the field first and treat lab scores as a way to reproduce, not to claim.\nBreak: Lab runs may reproduce and debug a regression. Claiming the metric from a warm local Lighthouse run is the defect."
+}
 pitfalls: "A local Lighthouse run on a warm cache measures a machine no visitor has."
 pitfalls: "It is a debugging aid rather than the thing being reported."
 pitfalls: "Claiming the metric from a warm local Lighthouse run is the defect."

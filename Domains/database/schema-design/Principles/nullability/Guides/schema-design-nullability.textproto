@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Nullability — NOT NULL columns with explicit optional states"
+  language: "sql"
+  body: "# Rule: Nullability is a decision about meaning.\n# Why: A column that is \"never actually null\" has a rule living in application code.\n# Apply: Mark it NOT NULL unless null is a distinct state.\n-- Mark columns NOT NULL unless null is a distinct domain state.\ncreate table if not exists shipments (\n    id text primary key,\n    order_id text not null references orders(id) on delete cascade,\n    carrier text not null,\n    tracking_number text,\n    delivered_at timestamptz,\n    created_at timestamptz not null default now(),\n    check (delivered_at is null or delivered_at >= created_at)\n);\n-- tracking_number and delivered_at are null only while unknown/pending; carrier and order_id are never null.\n-- Pitfall: A column that is \"never actually null\" has a rule living in application code."
+}
 pitfalls: "A column that is \"never actually null\" has a rule living in application code."
 pitfalls: "Null used to mean several different things is the defect."
 verify {

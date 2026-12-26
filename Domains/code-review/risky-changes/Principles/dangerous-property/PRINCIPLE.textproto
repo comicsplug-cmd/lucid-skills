@@ -6,7 +6,7 @@ how: "Require a second reviewer for changes touching security, money or data."
 scope: "Situations in Risky Changes that involve dangerous property."
 break_allowed: true
 deliberate_break {
-  condition: "Changes to security, money or data properties need extra scrutiny."
+  condition: "A test-only fixture or comment edit touching no executable security, money or data path can use the normal single-reviewer flow."
   justification: "In the stated situation the trade-off for 'Dangerous Property' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

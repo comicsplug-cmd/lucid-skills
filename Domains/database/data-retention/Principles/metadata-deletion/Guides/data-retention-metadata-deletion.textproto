@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Metadata Deletion — metadata deletion by partition drop"
+  language: "sql"
+  body: "# Rule: The cheapest deletion drops metadata.\n# Why: Dropping a partition or truncating reclaims whole ranges as metadata, while deleting rows one by one pays for each.\n# Apply: Drop or truncate whole ranges.\n-- Drop or truncate whole ranges instead of deleting millions of rows one by one.\ndrop table if exists events_2024_01;\nalter table events detach partition events_2025_01;\ntruncate table import_staging;\n\n-- Partitioned events table: dropping one monthly partition removes the range with metadata work.\n-- if individual rows need compliance scrubbing, use targeted deletes instead.\n-- Break: Rows needing individual scrubbing for compliance need real deletes. Millions of rows deleted one by one when a drop would do is the defect."
+}
 pitfalls: "Dropping a partition or truncating reclaims whole ranges as metadata, while deleting rows one by one pays for each."
 pitfalls: "Millions of rows deleted one by one when a drop would do is the defect."
 verify {

@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Handshake Costs Latency — curl timing breakdown with and without connection reuse"
+  body: "Fresh connection to https://api.example/orders (RTT 48 ms):\ncurl -w 'dns=%{time_namelookup} tcp=%{time_connect} tls=%{time_appconnect} ttfb=%{time_starttransfer} total=%{time_total}\\n'\ndns=0.018 tcp=0.052 tls=0.148 ttfb=0.201 total=0.204\nKept-alive second request: tcp=0.048 tls=0.048 ttfb=0.052 total=0.054\n-> TCP + TLS handshakes cost ~96 ms (~2 RTT) before any request bytes; connection pooling removes it from every repeat request.\nnote: Budget DNS, TCP and TLS handshake rounds per connection in the latency target; a one-shot diagnostic request may pay a fresh handshake deliberately. {brk}"
+}
 pitfalls: "Reliability is bought with round trips."
 pitfalls: "Every new connection pays the handshake before the first byte of application data."
 pitfalls: "Production paths that handshake per request are the defect."

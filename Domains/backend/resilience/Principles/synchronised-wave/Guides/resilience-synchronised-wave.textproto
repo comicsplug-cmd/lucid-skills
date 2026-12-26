@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Synchronised Wave — full-jitter exponential backoff"
+  language: "python"
+  body: "# Rule: Synchronised retries arrive as a wave.\n# Why: Clients that failed together back off by the same schedule and hit the recovering service at once.\n# Apply: Add jitter so the retries spread out.\nimport random, time\n# Spread retries with full jitter so clients that failed together do not arrive as a wave.\ndef backoff_delay(attempt, base_s=0.1, cap_s=8.0):\n    ceiling = min(cap_s, base_s * (2 ** attempt))\n    return random.uniform(0, ceiling)\n\ndef call_with_backoff(fn, max_attempts=4):\n    for attempt in range(max_attempts):\n        try:\n            return fn()\n        except TimeoutError:\n            if attempt == max_attempts - 1:\n                raise\n            time.sleep(backoff_delay(attempt))\n# Pitfall: Clients that failed together back off by the same schedule and hit the recovering service at once."
+}
 pitfalls: "Clients that failed together back off by the same schedule and hit the recovering service at once."
 pitfalls: "Many clients backing off on the same schedule are the defect."
 verify {

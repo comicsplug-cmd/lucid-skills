@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Tests Read — test-diff review checklist"
+  body: "Read every test file in the diff and check:\n- [ ] New behavior has at least one test that fails when the production change is reverted -> run the revert check mentally against the diff.\n- [ ] Assertions target observable outcomes and error paths, not only the happy path.\n- [ ] Edge cases from the bug report or ticket are covered: empty, boundary, duplicate, unauthorized.\n- [ ] No sleeps, copied production constants, or assertions that merely mirror the implementation.\n- [ ] Snapshot or golden diffs are small enough to inspect and intentionally changed.\n- [ ] Test names describe the scenario and expectation -> a failure tells the next engineer what broke.\nBounded exception: {brk}\nReject if: {pit}"
+}
 pitfalls: "Tests define expected behaviour."
 pitfalls: "Skipping them means reviewing half the change."
 verify {

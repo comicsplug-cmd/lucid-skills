@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Back — scroll restoration with history entries and popstate"
+  language: "javascript"
+  body: "// Rule: Back is a promise about position, not just about view.\n// Why: Restoring the view but scrolling to the top makes the user repeat the search that got them there.\n// Apply: Store scroll with the entry and restore it on popstate.\n// Store scroll position on each history entry and restore it on back/forward.\nif ('scrollRestoration' in history) {\n  history.scrollRestoration = 'manual';\n}\n\nconst SCROLL_KEY = '__scrollY';\nlet restorePending = false;\n\nfunction rememberScroll() {\n  const state = history.state || {};\n  history.replaceState({ ...state, [SCROLL_KEY]: window.scrollY }, '');\n}\n\nwindow.addEventListener('popstate', (event) => {\n  const targetY = event.state && typeof event.state[SCROLL_KEY] === 'number' ? event.state[SCROLL_KEY] : 0;\n  restorePending = true;\n  requestAnimationFrame(() => {\n    window.scrollTo({ top: targetY, behavior: 'instant' });\n    restorePending = false;\n  });\n});\n\nlet saveTimer = 0;\nwindow.addEventListener('scroll', () => {\n  if (restorePending) return;\n  clearTimeout(saveTimer);\n  saveTimer = setTimeout(rememberScroll, 100);\n}, { passive: true });\n// A deliberate fresh search may scroll to top by writing state with [SCROLL_KEY]: 0 before navigation.\n// Break: A deliberate reset such as a fresh search may scroll to the top. Restoring a previous view without its scroll position is the defect."
+}
 pitfalls: "Restoring the view but scrolling to the top makes the user repeat the search that got them there."
 pitfalls: "Restoring a previous view without its scroll position is the defect."
 verify {

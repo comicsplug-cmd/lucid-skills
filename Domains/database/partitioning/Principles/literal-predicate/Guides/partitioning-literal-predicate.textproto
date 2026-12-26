@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Literal Predicate — bare partition key predicate for pruning"
+  language: "sql"
+  body: "# Rule: Pruning needs a literal predicate on the key.\n# Why: Wrapping the partition column in a function removes the information the planner uses to skip children.\n# Apply: Filter on the bare key column.\n-- Filter on the bare partition key so the planner can prune to one partition.\nselect count(*), sum(total_cents)\nfrom orders\nwhere created_at >= date '2026-11-01'\n  and created_at < date '2026-12-01'\n  and status = 'paid';\n-- if the key is wrapped in date_trunc('month', created_at), partitions are scanned instead of pruned.\n-- Explains the month range literal comparison, which pruning recognizes.\n-- Break: A reporting query with no key filter may scan all partitions. Expecting pruning from a function-wrapped key is the defect."
+}
 pitfalls: "Wrapping the partition column in a function removes the information the planner uses to skip children."
 pitfalls: "Expecting pruning from a function-wrapped key is the defect."
 verify {

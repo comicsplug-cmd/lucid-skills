@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Lag — replay lag in seconds alert check"
+  language: "python"
+  body: "# Rule: Lag measured in bytes says nothing about staleness.\n# Why: Without the write rate, a stalled replica on a quiet system looks healthy.\n# Apply: Measure and alert on replay lag in seconds.\n# Measure and alert on replay lag in seconds, not bytes alone.\ndef check_replica_lag(status, max_lag_seconds=30):\n    if not status.get(\"streaming\"):\n        return False, \"replica is not streaming from primary\"\n    lag_seconds = status.get(\"replay_lag_seconds\")\n    if lag_seconds is None:\n        return False, \"replay lag unknown; check pg_last_xact_replay_timestamp()\"\n    if lag_seconds > max_lag_seconds:\n        return False, f\"replica lag {lag_seconds}s exceeds {max_lag_seconds}s\"\n    return True, f\"lag {lag_seconds}s within budget\"\n\nprint(check_replica_lag({\"streaming\": True, \"replay_lag_seconds\": 4.2}))\n# Byte lag can look tiny while replay is blocked on a long transaction; seconds catches the stall.\n# Break: A byte-lag alert may remain as a proxy. Claiming freshness from bytes alone is the defect."
+}
 pitfalls: "Without the write rate, a stalled replica on a quiet system looks healthy."
 pitfalls: "Claiming freshness from bytes alone is the defect."
 verify {

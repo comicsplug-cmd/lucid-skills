@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Output Note — exploratory session output note"
+  body: "Session note EX-2026-12-14-02 — tester @nora — duration 62 min\nCharter: Explore discount code stacking on cart page for wrong totals or lost discounts.\nCovered: applied SAVE10, SAVE20, WELCOME5 to cart with 2 items; removed codes; expired code; lowercase input. Cases checked: 14.\nSkipped / not looked at: gift cards, currency conversion, tax rules, assistive-tech announcement of totals.\nFindings: DEF-418 percent codes stack sequentially (expected: second rejected with error). DEF-419 removing code after page reload leaves stale total until manual refresh.\nEvidence: Playwright trace trace-ex02.zip, screenshot of stacked totals, cart JSON fixture attached to DEF-418/DEF-419.\nNext step: hand cart-stacking fix to cart team; follow-up charter on keyboard entry of discount field.\n-> The note preserves the charter, coverage, skipped areas, evidence and findings so another tester can review or continue the session.\nRule: What was tested and what was not must be recorded.\nBreak: A session's findings may go unrecorded. Not writing down what was tested is the defect."
+}
 pitfalls: "Without notes, a session's findings cannot be reviewed, reproduced, or acted on."
 pitfalls: "Not writing down what was tested is the defect."
 verify {

@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Normalization — normalized schema with documented denormalization"
+  body: "Before: orders table stores customer_name, customer_email, product_names[], product_prices[] -> updates to customer email require touching every order; aggregate totals drift.\nAfter: customers(id, email, name), orders(id, customer_id, created_at), order_items(order_id, sku, quantity, unit_price_cents).\nDenormalization with written reason: materialized view order_totals caches total_cents for the dashboard because the join over 40M rows measured 180 ms p95; refreshed incrementally on order close; owner=orders-team; test compares view to base query nightly.\nnote: Normalize by default; denormalise only with a written reason and an owner. {brk}"
+}
 pitfalls: "Storing a fact twice invites update, insertion and deletion anomalies that never exist when it is stored once."
 pitfalls: "Accidental redundancy is the defect."
 verify {

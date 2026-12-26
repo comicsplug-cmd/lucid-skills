@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Backoff — circuit breaker with fail-fast probe"
+  language: "python"
+  body: "# Rule: Backoff assumes the outage ends soon.\n# Why: A dependency down for an hour turns every retry into amplified load with no prospect of success.\n# Apply: Add a breaker that fails fast and probes.\nimport time\n# Fail fast with a breaker while retries are bounded; probe once the cooldown elapses.\nclass Breaker:\n    def __init__(self, threshold=5, cooldown_s=30):\n        self.failures = 0\n        self.threshold = threshold\n        self.cooldown_s = cooldown_s\n        self.opened_at = 0.0\n\n    def allow(self):\n        if self.failures < self.threshold:\n            return True\n        return (time.monotonic() - self.opened_at) > self.cooldown_s\n\n    def record(self, ok):\n        if ok:\n            self.failures = 0\n        else:\n            self.failures += 1\n            if self.failures == self.threshold:\n                self.opened_at = time.monotonic()\n# Break condition: A short, bounded retry burst for a blip is the intended case. Retrying through a long outage without a breaker is the defect."
+}
 pitfalls: "A dependency down for an hour turns every retry into amplified load with no prospect of success."
 pitfalls: "Retrying through a long outage without a breaker is the defect."
 verify {

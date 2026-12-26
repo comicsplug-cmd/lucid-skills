@@ -29,10 +29,9 @@ steps {
   expected: "Observable result after completing 'Record the license choice in the README and package metadata'"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "License Decides Before Code code artifact 1"
-  language: "bash"
-  body: "# Before the first public push: no license means all rights reserved by default.\n# Permissive (adoption first): MIT — https://choosealicense.com/licenses/mit/\n# Copyleft (derivatives stay free): GPL-3.0 — https://www.gnu.org/licenses/gpl-3.0.en.html\nls LICENSE COPYING NOTICE 2>/dev/null\n# A permissive license binds users to keep the notice in every copy:\ntar -tzf dist/app-1.4.0.tar.gz | grep -E '^(LICENSE|NOTICE)$'"
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "License Decides Before Code — license decision recorded before first public commit"
+  body: "New public repository: github.com/example/widget\nDecision record (2026-12-20, before first push):\n  Goal: broad adoption in proprietary products, no copyleft obligation on linked code.\n  License: Apache-2.0 -> LICENSE added in initial commit 4f1a2b0; NOTICE for bundled third-party notices.\n  Copyright header: \"Copyright 2026 Example Contributors\" in source files, DCO sign-off required.\n  Alternative rejected: AGPL-3.0 because a hosted commercial edition is planned.\nVerification: repository page shows \"Apache-2.0 license\" before any code is announced; contributors cannot retroactively approve a later license, so the choice happens first.\n-> Published code without a license defaults to all-rights-reserved; attach permissions before the first public commit. {brk}"
 }
 pitfalls: "Publishing without a license → nobody may legally reuse it."
 pitfalls: "Choosing the license after contributors arrive → every contributor must consent."

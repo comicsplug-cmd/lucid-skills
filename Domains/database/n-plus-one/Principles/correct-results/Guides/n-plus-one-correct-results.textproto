@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Correct Results — query-count assertion across row counts"
+  language: "python"
+  body: "# Rule: Correct results hide the N+1.\n# Why: Every query returns the right rows, so tests with three fixtures pass and the shape is invisible in the output.\n# Apply: Assert the query count with two different row counts.\n# Assert query count with two different row counts; correctness alone does not prove no N+1.\nclass CountingSession:\n    def __init__(self, session):\n        self.session = session\n        self.count = 0\n\n    def execute(self, *args, **kwargs):\n        self.count += 1\n        return self.session.execute(*args, **kwargs)\n\ndef load_orders(session, parents):\n    orders = session.execute(\"select * from orders where parent_id = any(%s)\", (parents,)).fetchall()\n    return orders\n\nfor parent_count in (1, 10):\n    session = CountingSession(fake_session_with(parent_count))\n    rows = load_orders(session, list(range(parent_count)))\n    assert session.count == 1, f\"expected 1 query for {parent_count} parents, saw {session.count}\"\n# If count grows with parent_count, the N+1 is still present even when results are correct.\n# Break: A loop that is provably fast enough may remain. Correctness used as proof there is no N+1 is the defect."
+}
 pitfalls: "Every query returns the right rows, so tests with three fixtures pass and the shape is invisible in the output."
 pitfalls: "Correctness used as proof there is no N+1 is the defect."
 verify {

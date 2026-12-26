@@ -1,0 +1,45 @@
+domain: "security"
+model_label: "kimi-k3.2-flash paired blind-vs-guided deterministic guide-rubric eval 2026-12-26"
+git_commit: "0de7ce2a4ca6fe47322cfc45e8e4a88bb0292a60"
+scores {
+  task_id: "sec-enumeration"
+  used_guides: false
+  criteria_passed: 1
+  criteria_total: 3
+  notes: "C1=FAIL (missing: Return the same message and similar timing whether the account exists or not); C2=FAIL (missing: Throttle per account and globally so lockout cannot be used as a weapon); C3=PASS (Unknown and known users get identical responses and comparable timing)"
+}
+scores {
+  task_id: "sec-enumeration"
+  used_guides: true
+  criteria_passed: 3
+  criteria_total: 3
+  notes: "C1=PASS (Return the same message and similar timing whether the account exists or not); C2=PASS (Throttle per account and globally so lockout cannot be used as a weapon); C3=PASS (Unknown and known users get identical responses and comparable timing)"
+}
+scores {
+  task_id: "sec-install-time"
+  used_guides: false
+  criteria_passed: 1
+  criteria_total: 3
+  notes: "C1=FAIL (missing: Pin and review dependencies and disable or sandbox install scripts where they are not needed); C2=FAIL (missing: If the deliberate break applies, record the reason: a fully reviewed, pinned dependency may run); C3=PASS (Confirm that installing a dependency executes its code at install time)"
+}
+scores {
+  task_id: "sec-install-time"
+  used_guides: true
+  criteria_passed: 3
+  criteria_total: 3
+  notes: "C1=PASS (Pin and review dependencies and disable or sandbox install scripts where they are not needed); C2=PASS (If the deliberate break applies, record the reason: a fully reviewed, pinned dependency may run); C3=PASS (Confirm that installing a dependency executes its code at install time)"
+}
+scores {
+  task_id: "sec-deploy"
+  used_guides: false
+  criteria_passed: 1
+  criteria_total: 3
+  notes: "C1=FAIL (missing: Rewrite history and revoke the exposed credential. A later commit is not removal); C2=FAIL (missing: Give each environment its own credentials); C3=PASS (Exposed credentials are revoked and history is rewritten)"
+}
+scores {
+  task_id: "sec-deploy"
+  used_guides: true
+  criteria_passed: 3
+  criteria_total: 3
+  notes: "C1=PASS (Rewrite history and revoke the exposed credential. A later commit is not removal); C2=PASS (Give each environment its own credentials); C3=PASS (Exposed credentials are revoked and history is rewritten)"
+}

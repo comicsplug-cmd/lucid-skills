@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "System Boundary — security tests at the external system boundary"
+  language: "python"
+  body: "# Rule: Security tests cross the system boundary, not just the endpoint.\n# Why: An endpoint check can pass while the object-level authorization is broken.\n# Cross the system boundary with adversarial input and test authorization at the edge.\nimport requests\n\nBASE = \"https://staging.example.test\"\n\ndef test_unauthenticated_request_rejected_at_edge():\n    r = requests.get(f\"{BASE}/api/admin/users\", timeout=5)\n    assert r.status_code in (401, 403), f\"expected deny, got {r.status_code}\"\n\ndef test_cross_tenant_object_access_denied():\n    alice = {\"Authorization\": \"Bearer token-alice-tenant-a\"}\n    r = requests.get(f\"{BASE}/api/tenants/tenant-b/invoices/inv_42\", headers=alice, timeout=5)\n    assert r.status_code == 404 or r.status_code == 403, f\"alice read tenant-b invoice: {r.status_code}\"\n\ndef test_malformed_json_rejected_without_stack_trace():\n    r = requests.post(f\"{BASE}/api/orders\", data=\"{bad json\", headers={\"Content-Type\": \"application/json\"}, timeout=5)\n    assert r.status_code == 400\n    assert \"traceback\" not in r.text.lower()\n# Endpoint auth checks alone can pass while object-level authorization is broken.\n# Break: An external system may be trusted implicitly. Not testing the system boundary is the defect."
+}
 pitfalls: "An endpoint check can pass while the object-level authorization is broken."
 pitfalls: "Not testing the system boundary is the defect."
 verify {

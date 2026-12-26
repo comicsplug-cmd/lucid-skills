@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Retransmission Talks First — packet loss versus CPU capacity evidence"
+  body: "Observation: p95 latency rose from 90 ms to 640 ms at 14:10 UTC.\nFirst check: ss -ti on client connections -> retransmits 2,148 over 60 s, rto 1.2s, cwnd reduced; ping to gateway shows 8% loss; mtr shows loss on hop 4.\nServer CPU at 23%, queue depth 0 -> not a capacity symptom. Application logs show slow client reads.\nAction: work with network provider on hop 4 loss; retry budget absorbs some; latency returns to 95 ms after loss drops to 0.1%.\n-> Latency spikes with retransmits are a loss problem first; check capacity only when loss is absent and CPU/queue are saturated.\nnote: A lossy real-time media path may deliberately drop retransmits rather than delay playback; verify traffic class first. {brk}"
+}
 pitfalls: "Latency is the early symptom of loss."
 pitfalls: "By the time connections break, the loss has been talking for a while."
 pitfalls: "Blaming capacity while loss counters rise is the defect."

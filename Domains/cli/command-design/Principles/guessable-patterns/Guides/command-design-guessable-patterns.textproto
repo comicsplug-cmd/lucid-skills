@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Guessable Patterns — established CLI pattern versus invented command names"
+  body: "Before:\nCreate: `tool makeFile --path x --format json`\nRemove: `tool deleteFile x`\nList: `tool getAllFiles --output table`\n\nAfter:\ntool create file x --format json\ntool delete file x\ntool list files --output table\n# Follow the established git/gh/kubectl verb-first pattern: noun subcommand, flags after the resource.\n\nnote: A script author who knows one command can predict the other commands. Keep flags consistent across siblings and reserve --json for an explicit machine mode."
+}
 pitfalls: "Patterns that already exist are learned once and reused everywhere."
 pitfalls: "Invented ones tax every user at every invocation."
 verify {

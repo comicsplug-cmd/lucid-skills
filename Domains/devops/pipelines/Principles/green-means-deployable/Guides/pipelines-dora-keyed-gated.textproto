@@ -24,10 +24,10 @@ steps {
   expected: "Observable result after completing 'Cache stages by input hash and rebuild only what changed'"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Green Means Deployable code artifact 1"
-  language: "python"
-  body: "dora = {'lead_time_days': 2.5, 'deploys_per_day': 12, 'failure_rate': 0.03, 'recovery_hours': 1}\nprint('DORA:', dora)"
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Green Means Deployable — pipeline that produces a gated deployable artifact"
+  language: "yaml"
+  body: "# .github/workflows/release.yaml — green means every check passed for this exact artifact digest\nname: release\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - run: make test\n      - run: make lint\n  build:\n    needs: test\n    runs-on: ubuntu-24.04\n    steps:\n      - run: make build\n      - run: sha256sum dist/app.tar.gz > dist/app.sha256\n      - uses: actions/upload-artifact@v4\n        with: { name: app-${{ github.sha }}, path: dist/ }\n  release-gate:\n    needs: build\n    runs-on: ubuntu-24.04\n    environment: production-gate\n    steps:\n      - run: ./scripts/verify-artifact.sh dist/app.sha256\n      - run: echo \"Approved digest is deployable; deploy job uses same SHA-256.\"\n# Deploy jobs accept only the verified artifact digest; a failing gate never promotes. Internal docs previews may skip production gate.\n# An internal docs preview build may skip the release compliance gate because it deploys no production artifact and expires after review."
 }
 pitfalls: "Delivery performance is four numbers. A pipeline judged only by green builds measures itself."
 pitfalls: "A green build is not deployable unless the artifact has passed the release gate."

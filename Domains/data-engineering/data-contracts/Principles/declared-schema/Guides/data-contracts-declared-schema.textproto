@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Declared Schema — declared schema contract for orders"
+  language: "yaml"
+  body: "# Rule: A dataset crossing a pipeline boundary carries a declared schema at that boundary.\n# Why: An undeclared schema is discovered by its consumers breaking. A declared one breaks at the boundary, in the open.\n# Apply: Declare columns and types where data crosses into your pipeline.\n# data/contracts/orders.yaml — schema declared where orders crosses the pipeline boundary\nname: orders\nowner: revenue-data\nschema_version: \"3\"\ncolumns:\n  - name: order_id\n    type: string\n    nullable: false\n  - name: customer_id\n    type: string\n    nullable: false\n  - name: total_cents\n    type: int64\n    nullable: false\n  - name: currency\n    type: string\n    nullable: false\n  - name: created_at\n    type: timestamp\n    nullable: false\n  - name: status\n    type: string\n    nullable: false\n# Downstream models read only the declared staging table, not raw JSON or source systems.\n# Break: A schema-less landing zone may accept raw JSON before a declared staging model. Letting downstream models read the undeclared landing table is the defect."
+}
 pitfalls: "An undeclared schema is discovered by its consumers breaking."
 pitfalls: "A declared one breaks at the boundary, in the open."
 pitfalls: "Letting downstream models read the undeclared landing table is the defect."

@@ -12,7 +12,7 @@
 #   LUCID_DOMAINS         comma-separated domain IDs to install, e.g. "cli,database"
 #   LUCID_THEME           install one theme bundle, e.g. "software"
 #   LUCID_ALL=1           install all active domains
-#   LUCID_INCLUDE_DRAFT=1 allow draft domains (needed during L4-L6 content waves)
+#   LUCID_INCLUDE_DRAFT=1 allow draft domains (for future domains not yet active)
 #   LUCID_NO_UPDATER=1    skip installing the lucid-updater skill
 set -eu
 

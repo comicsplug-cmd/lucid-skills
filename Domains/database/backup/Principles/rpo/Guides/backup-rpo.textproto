@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "RPO — RPO and RTO objective declaration"
+  body: "Dataset: orders (PostgreSQL 16)\nRPO target: <= 5 minutes (point-in-time recovery with WAL archiving every 1 minute)\nRTO target: <= 45 minutes (restore latest full base + WAL on standby host)\nOwner: database-oncall; review date: 2027-01-15\nVerification: monthly restore drill records actual RPO 2 min 10 s and RTO 31 min\nnote: Write both numbers before choosing the backup mechanism; a copy without a measured recovery objective is not a backup. {brk}"
+}
 pitfalls: "A nightly dump can only ever return yesterday, so a business that accepts five minutes of loss needs continuous WAL."
 pitfalls: "Calling a copy a backup without a recovery-point target is the defect."
 verify {

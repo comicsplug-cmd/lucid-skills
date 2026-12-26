@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Errors Suggest Next Step — error message with concrete fix command"
+  language: "python"
+  body: "# Rule: Errors point at the corrective command or flag.\n# Why: An error that only names the problem sends the user hunting. An error that suggests the fix closes the loop where it opened.\n# Apply: End every error message with the specific command or flag that fixes the.\nimport argparse, sys\n# Every user-facing error ends with the exact command or flag that fixes it.\ndef missing_config_error(missing_flag):\n    print(f\"error: --config is required\\nfix: pass --config ./tool.toml or run 'tool init'\", file=sys.stderr)\n    return 2\n\nparser = argparse.ArgumentParser(prog=\"tool run\")\nparser.add_argument(\"--config\", help=\"path to tool.toml\")\nargs = parser.parse_args()\nif not args.config:\n    sys.exit(missing_config_error(\"--config\"))\n# Security-sensitive failures may omit the fix hint but still state what failed.\n# Pitfall: An error that only names the problem sends the user hunting."
+}
 pitfalls: "An error that only names the problem sends the user hunting."
 pitfalls: "An error that suggests the fix closes the loop where it opened."
 verify {

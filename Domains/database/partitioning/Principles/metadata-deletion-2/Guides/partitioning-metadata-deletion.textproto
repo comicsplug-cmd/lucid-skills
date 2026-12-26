@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Metadata Deletion — partition drop and detach for range deletion"
+  language: "sql"
+  body: "# Rule: Dropping metadata is cheaper than deleting rows.\n# Why: Dropping a partition or truncating reclaims whole ranges as metadata, while deleting rows one by one pays for each.\n# Apply: Drop or truncate whole ranges.\n-- Remove old ranges by dropping or truncating partitions, not by deleting rows.\ndrop table if exists orders_2024_01;\nalter table events detach partition events_2024_12;\ntruncate table staging_import;\n\n-- Dropping a partition is metadata work; million-row DELETE produces bloat and WAL.\n-- if compliance requires removing specific rows, use targeted deletes within the partition.\n-- Pitfall: Dropping a partition or truncating reclaims whole ranges as metadata, while deleting rows one by one pays for each."
+}
 pitfalls: "Dropping a partition or truncating reclaims whole ranges as metadata, while deleting rows one by one pays for each."
 pitfalls: "Millions of rows deleted one by one when a drop would do is the defect."
 verify {

@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Origin Relieved — edge cache hit ratio relieving origin demand"
+  body: "Before: all 4.2M daily asset requests hit origin; origin 8 nodes at 72% CPU, p95 420 ms, egress 18 TB/day\nAfter: CDN caches /static/* for 7 days with versioned URLs; personalized /account/* bypasses cache\n  Edge hit ratio 93.4%; origin requests 276k/day (6.6% of before)\n  Origin CPU 18%, p95 110 ms; edge p50 24 ms in-region, p95 78 ms for cold cache fills\n  Cache invalidation via versioned URLs: deploy publishes new hashes; stale entries expire on own schedule.\n-> The edge absorbs repeatable demand; authenticated, uncacheable content stays at the origin.\nnote: {brk}"
+}
 pitfalls: "Every asset the edge serves is bandwidth and compute the origin never spends."
 pitfalls: "The origin's job shrinks to the uncacheable remainder."
 pitfalls: "Trying to cache it at the edge is the defect."

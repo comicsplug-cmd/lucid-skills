@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Suppression — root-level suppression narrowed to one text node"
+  body: "Before:\n# Rule: A suppression at the root hides the evidence.\n# Why: Suppressing the warning at the app root leaves the mismatch happening silently and removes the signal that would have found it.\n# Apply: Narrow suppression to the single text node whose difference you accept.\nApp root suppresses all hydration warnings:\n  <div suppressHydrationWarning>\n    <Header /><Timestamp createdAt={createdAt} /><Cart /></div>\nResult: a real mismatch in Cart quantity or class names is also hidden, and developers learn to ignore the console.\n\nAfter -> suppression only on the single node whose difference is accepted:\n  <div id=\"app\">\n    <Header />\n    <p>Last updated <time suppressHydrationWarning dateTime={lastUpdatedIso}>{clientFormatted}</time></p>\n    <Cart />\n  </div>\nThe accepted difference is only the human-formatted time text; `dateTime` is identical on both sides. Cart mismatch now\nfails visibly in development and at hydration tests. If more than one node differs, compute it after mount or pass a server prop\ninstead of widening suppression.\n-> Do not suppress at the app root; narrow suppression to the single text node whose difference you accept.\n\nAfter:\nA suppression at the root hides the evidence; keep it to the accepted node. Break: Suppression may cover exactly the one text node whose difference is accepted. Suppressing at a subtree root is the defect.\n\nnote: Record the concrete before and after evidence for this rule."
+}
 pitfalls: "Suppressing the warning at the app root leaves the mismatch happening silently and removes the signal that would have found it."
 pitfalls: "Suppressing at a subtree root is the defect."
 verify {

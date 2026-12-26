@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Stored Types Are Real — typed numeric warehouse columns"
+  language: "sql"
+  body: "# Rule: A warehouse column's stored type is part of its meaning, not a display detail.\n# Why: Numbers stored as text look correct and aggregate wrong. The warehouse holds the stored form, so the stored form is the truth.\n# Apply: Store numbers as numbers.\n-- Store measures in numeric types; the stored type is part of the column's meaning.\ncreate table if not exists fact_orders (\n    order_id text primary key,\n    customer_id text not null,\n    total_cents bigint not null check (total_cents >= 0),\n    tax_rate numeric(5, 4) not null check (tax_rate >= 0 and tax_rate <= 1),\n    created_at timestamptz not null,\n    postal_code text not null\n);\n-- total_cents is an integer measure in minor units; postal_code stays text because it is an identifier.\n-- Break: Identifiers that look numeric (ZIP codes, phone numbers) are legitimately text. Storing measures as text is the defect."
+}
 pitfalls: "Numbers stored as text look correct and aggregate wrong."
 pitfalls: "The warehouse holds the stored form, so the stored form is the truth."
 pitfalls: "Storing measures as text is the defect."

@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Prevent Too Well — graded regularization sized by validation gap"
+  language: "python"
+  body: "# Rule: Regularization prevents the model from doing too well on training data.\n# Why: Doing well on training data is the one thing training already rewards. The penalty exists to protect the data the model has not seen.\n# Add regularization only when validation diverges, sized to close the gap.\ndef regularization_plan(train_loss, val_loss, l2_current=0.0):\n    gap = val_loss - train_loss\n    if gap <= 0.03:\n        return {\"action\": \"none\", \"reason\": \"validation tracks training; adding penalty would underfit\", \"l2\": l2_current}\n    if gap <= 0.08:\n        return {\"action\": \"increase_l2\", \"l2\": l2_current + 0.001, \"expected_gap\": round(gap * 0.8, 3)}\n    if gap <= 0.20:\n        return {\"action\": \"increase_l2_and_early_stopping\", \"l2\": l2_current + 0.01, \"patience\": 5}\n    return {\"action\": \"reduce_capacity_or_audit_data\", \"l2\": l2_current, \"reason\": \"large gap often needs smaller model or cleaner labels\"}\n\nfor train, val in [(0.21, 0.22), (0.18, 0.27), (0.12, 0.44)]:\n    print(train, val, regularization_plan(train, val))\n# Measure validation again after each change; keep the smallest penalty that closes the gap.\n# Break: No regularization is right when the model underfits and validation tracks training. Adding a penalty to an underfit model is the defect."
+}
 pitfalls: "Doing well on training data is the one thing training already rewards."
 pitfalls: "The penalty exists to protect the data the model has not seen."
 pitfalls: "Adding a penalty to an underfit model is the defect."

@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Stable Format on Stdout — versioned machine output renderer"
+  language: "python"
+  body: "# Rule: Machine-readable output goes to stdout in a stable, documented format.\n# Why: Scripts parse what the tool emits today. A format that drifts with decoration changes breaks callers silently.\n# Apply: Document the machine format as an interface and version it like one.\nimport json\nSCHEMA_VERSION = \"1\"\n\ndef render_list(items):\n    payload = {\"schema_version\": SCHEMA_VERSION, \"command\": \"list\", \"items\": items}\n    return json.dumps(payload, separators=(\",\", \":\"))\n\nprint(render_list([{\"name\": \"api\", \"status\": \"ready\"}, {\"name\": \"worker\", \"status\": \"degraded\"}]))\n# stdout is the documented machine contract. A breaking change bumps --json=v2 or schema_version.\n# Changes never land silently inside schema_version 1; stderr carries diagnostics only.\n# Break: A breaking format change is allowed only with a version bump (--json=v2 or a schema field). Never silent drift."
+}
 pitfalls: "Scripts parse what the tool emits today."
 pitfalls: "A format that drifts with decoration changes breaks callers silently."
 verify {

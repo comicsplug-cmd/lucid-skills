@@ -25,26 +25,29 @@ We build and push in strict dependency order defined in `SYSTEM.md` section 9:
 | L3 | Binary-only runtime CLI, L3/L4 gates, domain-first installer, real updater | Done |
 | L4 | Standalone foundation domains (`natural-language`, `design`, `system-design`, `programming`) + `programming-languages` -> `rust` taxonomy | Done |
 | L5 | Archetype pilots (`ai-engineering` Done, `system-design` already active; non-code pilot `art-history` Done) | Done |
-| L6 | Remaining domain waves and per-domain binary release packs | In progress |
+| L6 | Remaining domain waves and per-domain binary release packs | Done (v6.0.0 release on Codeberg) |
 
-### Corpus status after L5
+### Corpus status after L6
 
-`Domains/` is the flat v6 canonical store with **46 `active` domains** (`adaptation`, `ai-engineering`, `analytics`, `android`, `animation`, `art-conservation`, `art-criticism`, `art-history`, `art-practice`, `ceramics`, `copywriting`, `creative-writing`, `curation`, `design`, `digital-art`, `drawing`, `figure-anatomy`, `glass`, `graphics`, `illustration`, `ios`, `jewelry`, `learning`, `marketing`, `media`, `natural-language`, `paid-ads`, `painting`, `photography`, `physics`, `printmaking`, `product-management`, `programming`, `psychology`, `publishing`, `rust`, `sculpture`, `seo`, `sequential-art`, `statistics`, `system-design`, `technical-documentation`, `textile`, `ui`, `ux`, `worldbuilding`)
-and **13 `draft` domains**. L4 foundations, L5 pilots, and L6 theme waves promote
-domains one by one to `active` at full L1–L4 standards with verbatim live-verified external
+`Domains/` is the flat v6 canonical store with **59 `active` domains** (`adaptation`, `ai-engineering`, `analytics`, `android`, `animation`, `art-conservation`, `art-criticism`, `art-history`, `art-practice`, `backend`, `ceramics`, `cli`, `code-review`, `copywriting`, `creative-writing`, `curation`, `data-engineering`, `database`, `design`, `devops`, `digital-art`, `drawing`, `figure-anatomy`, `glass`, `graphics`, `illustration`, `ios`, `jewelry`, `learning`, `machine-learning`, `marketing`, `media`, `natural-language`, `networking`, `open-source`, `paid-ads`, `painting`, `photography`, `physics`, `printmaking`, `product-management`, `programming`, `psychology`, `publishing`, `qa-testing`, `reverse-engineering`, `rust`, `sculpture`, `security`, `seo`, `sequential-art`, `statistics`, `system-design`, `technical-documentation`, `textile`, `ui`, `ux`, `web`, `worldbuilding`)
+and **0 `draft` domains**. L4 foundations, L5 pilots, and L6 theme waves promoted
+all domains to `active` at full L1–L4 standards with verbatim live-verified external
 sources, medium-native artifacts, golden routing suites (`Evals/routing.textproto`),
 and paired blind/guided task eval reports (`Evals/task-eval.textproto`).
-Under L4.4, remaining domains stay `draft` until promoted through L3/L4 with substantive
-artifacts and `Evals/` records. Legacy v5 modules, commands (`route`/`find`/`brief`), and the
-`~/.local/share/lucid/Domains` source-store runtime dependency are removed.
+Draft status remains available in tooling for future domains until they pass L3/L4 with
+substantive artifacts and `Evals/` records. Legacy v5 modules, commands
+(`route`/`find`/`brief`), and the `~/.local/share/lucid/Domains` source-store runtime
+dependency are removed.
 
-Consequences while 13 domains remain `draft`:
+Current gate and delivery behavior:
 
-- `lucid gate` (default) checks L1+L2 on all 59 domains and L3+L4 on the 46 `active` ones.
-  `lucid gate --tier L3,L4` explicitly evaluates every domain's readiness.
-- `lucid install --all`, `lucid install --theme ...`, and default runtime search
-  exclude drafts. Pass `--include-draft` to opt into a draft domain or pack.
+- `lucid gate` (default) checks L1+L2 on all 59 domains and L3+L4 on every `active` domain
+  (all 59 today). `lucid gate --tier L3,L4` explicitly evaluates every domain's readiness.
+- `lucid install --all`, `lucid install --theme ...`, and default runtime search include
+  every active domain. Pass `--include-draft` only when evaluating a future draft domain.
 - `--pack FILE` with `search`/`retrieve`/`list`/`show` reads that exact pack.
+- Versioned per-domain binary packs (`<domain>.skill.pb`) plus `SHA256SUMS` are published
+  as assets on the Codeberg release `v6.0.0`.
 
 ## Installing
 
@@ -58,7 +61,7 @@ From an existing checkout, build and deliver explicitly:
 
 ```sh
 cargo build --release
-./target/release/lucid install --domains cli --include-draft --router --source Domains --root /path/to/skills
+./target/release/lucid install --domains cli --router --source Domains --root /path/to/skills
 ```
 
 Each installed domain folder contains only `SKILL.md` (index, precedence,

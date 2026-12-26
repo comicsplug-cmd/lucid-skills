@@ -1,0 +1,91 @@
+domain: "data-engineering"
+cases {
+  query: "Scope every backfill to an explicit start and end and run it in partition-sized"
+  expect_guides: "backfills-and-idempotency-bounded-backfill"
+  hard_negative: false
+}
+cases {
+  query: "A backfill is bounded: it names the date range and partitions it processes and touches nothing outside it"
+  expect_guides: "backfills-and-idempotency-bounded-backfill"
+  hard_negative: false
+}
+cases {
+  query: "State every pipeline's completion rule: a final answer, or continuous running"
+  expect_guides: "batch-and-streaming-bounded-means-done"
+  hard_negative: false
+}
+cases {
+  query: "A bounded pipeline can say when it is finished"
+  expect_guides: "batch-and-streaming-bounded-means-done"
+  hard_negative: false
+}
+cases {
+  query: "Declare the schema at the boundary and fail the load there"
+  expect_guides: "data-contracts-declare-and-assert-at-the-boundary"
+  hard_negative: false
+}
+cases {
+  query: "Contract checks run at the boundary, before downstream models consume the data"
+  expect_guides: "data-contracts-declare-and-assert-at-the-boundary"
+  hard_negative: false
+}
+cases {
+  query: "Run assertions on every run and quarantine before consumers"
+  expect_guides: "data-quality-in-pipelines-assert-every-run"
+  hard_negative: false
+}
+cases {
+  query: "Pipeline quality is assertions about results, executed on every run"
+  expect_guides: "data-quality-in-pipelines-assert-every-run"
+  hard_negative: false
+}
+cases {
+  query: "Declare every source with an owner, a bound and a freshness threshold"
+  expect_guides: "ingestion-declare-sources-with-bound-and-freshness"
+  hard_negative: false
+}
+cases {
+  query: "Every input is declared bounded or unbounded before the pipeline reads it"
+  expect_guides: "ingestion-declare-sources-with-bound-and-freshness"
+  hard_negative: false
+}
+cases {
+  query: "Keep schedule, retries and timeouts in the pipeline definition the team reviews"
+  expect_guides: "orchestration-declared-schedules"
+  hard_negative: false
+}
+cases {
+  query: "When a pipeline runs is declared with the pipeline, not carried as tribal knowledge"
+  expect_guides: "orchestration-declared-schedules"
+  hard_negative: false
+}
+cases {
+  query: "teach a five year old child to ride a bicycle without training wheels"
+  forbid_guides: "backfills-and-idempotency-bounded-backfill"
+  hard_negative: true
+}
+cases {
+  query: "choose a mat board and frame for a watercolor exhibition piece"
+  forbid_guides: "backfills-and-idempotency-bounded-backfill"
+  hard_negative: true
+}
+cases {
+  query: "improve a 10k running pace with interval training easy runs and recovery days"
+  forbid_guides: "backfills-and-idempotency-bounded-backfill"
+  hard_negative: true
+}
+cases {
+  query: "plan a neighborhood block party permit and street closure with the city council"
+  forbid_guides: "backfills-and-idempotency-bounded-backfill"
+  hard_negative: true
+}
+cases {
+  query: "make a ceramic glaze test tile and fire it in a kiln to cone six"
+  forbid_guides: "backfills-and-idempotency-bounded-backfill"
+  hard_negative: true
+}
+cases {
+  query: "compose a haiku about autumn rain and falling leaves with a seasonal word"
+  forbid_guides: "backfills-and-idempotency-bounded-backfill"
+  hard_negative: true
+}

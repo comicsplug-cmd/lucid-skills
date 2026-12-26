@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Line Text Pipes — line-based default output with opt-in JSON"
+  language: "python"
+  body: "# Rule: Plain line-based text pipes between commands. Structured formats integrate with the web.\n# Why: Line text composes with forty years of Unix tools. Structured formats trade that composability for richer data when the consumer needs it.\n# Apply: Default to plain line-based text.\n# Default output is plain line-based text that composes with cut, grep and xargs.\nimport sys\n\ndef emit_names(names, json_mode):\n    if json_mode:\n        import json\n        print(json.dumps({\"items\": names}))\n        return\n    for name in names:\n        print(name)\n\nif \"--json\" in sys.argv[1:]:\n    emit_names([\"api\", \"worker\"], json_mode=True)\nelse:\n    emit_names([\"api\", \"worker\"], json_mode=False)\n# Default: one name per line, no headers or decoration. --json is opt-in.\n# Pitfall: Line text composes with forty years of Unix tools."
+}
 pitfalls: "Line text composes with forty years of Unix tools."
 pitfalls: "Structured formats trade that composability for richer data when the consumer needs it."
 verify {

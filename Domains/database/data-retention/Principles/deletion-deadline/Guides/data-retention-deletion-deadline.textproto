@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Deletion Deadline — erasure path timing per store"
+  body: "Deadline: 30 days from verified erasure request (request id ER-2026-118)\nPrimary PostgreSQL batch delete -> 2 hours (finishes day 1)\nRead replica replay -> 3 hours after primary (day 1)\nSearch index reindex -> 18 hours (day 2)\nNightly exports in object store -> 30 days (slowest step, matches deadline)\nCustomer cache TTL -> 24 hours (day 2)\nSlowest step: object-store export expiry at 30 days -> set deadline to 31 days or shorten export retention.\nnote: The promise is bounded by the slowest copy, not the fastest delete. {brk}"
+}
 pitfalls: "A deletion queued behind backups, replicas and exports silently misses the date the promise named, even when the primary row is gone."
 pitfalls: "A promised erasure date with no measured path is the defect."
 verify {

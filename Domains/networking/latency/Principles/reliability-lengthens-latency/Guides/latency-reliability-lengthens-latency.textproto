@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Reliability Lengthens Latency — loss first when latency spikes"
+  body: "Symptom: checkout p95 jumps 80 ms -> 1.8 s at 09:12.\nMeasurements:\n  mtr to upstream: 6.5% packet loss on hop 3; RTT baseline 42 ms, jitter 220 ms\n  TCP retransmission counter increased 12k in 5 min; timeout RTO typically 1s -> tail latency amplified\n  Upstream CPU 31%, queue depth 2 -> capacity healthy\n-> Packet loss causes retransmission timeouts that lengthen latency far beyond base RTT. Fix loss path before tuning application timeouts.\nAction: fail over traffic to alternate network path; p95 returns to 85 ms.\nnote: On a lossy real-time media link, dropping a retransmit may be deliberate; verify the traffic class and SLA before changing. {brk}"
+}
 pitfalls: "Under loss, reliability mechanisms spend time resending."
 pitfalls: "Latency spikes are often retransmission waiting, not server slowness."
 pitfalls: "Disabling reliability where every byte matters is the defect."

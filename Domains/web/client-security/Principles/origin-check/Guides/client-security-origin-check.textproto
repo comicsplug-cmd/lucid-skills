@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Origin Check — postMessage listener verifying origin and source"
+  language: "javascript"
+  body: "// Rule: A message listener accepts any origin until told otherwise.\n// Why: PostMessage carries no proof of sender, so a framed page can send commands that look local.\n// Apply: Check event.\n// A message listener accepts any origin until explicitly constrained.\nconst ALLOWED_ORIGINS = new Set(['https://embed.example', 'https://app.example']);\nconst trustedIframes = new Set();\n\nwindow.addEventListener('message', (event) => {\n  if (!ALLOWED_ORIGINS.has(event.origin)) return;\n  if (!event.source || !trustedIframes.has(event.source)) return;\n  const data = event.data;\n  if (!data || typeof data !== 'object' || data.type !== 'resize-frame') return;\n  const height = Number(data.height);\n  if (!Number.isFinite(height) || height < 100 || height > 4000) return;\n  applyFrameHeight(height);\n});\n\nfunction registerFrame(iframe, origin) {\n  if (!ALLOWED_ORIGINS.has(origin)) throw new Error('untrusted iframe origin');\n  trustedIframes.add(iframe.contentWindow);\n  iframe.addEventListener('load', () => trustedIframes.add(iframe.contentWindow));\n}\nfunction applyFrameHeight(height) {\n  document.getElementById('embed-frame').style.height = `${height}px`;\n}\n// Same-document channel with no untrusted frames may simplify checks; cross-origin embeds require both origin and source.\n// Break: A channel that never leaves one document may simplify the check. A window listener accepting cross-origin messages without checking origin is the defect."
+}
 pitfalls: "PostMessage carries no proof of sender, so a framed page can send commands that look local."
 pitfalls: "A window listener accepting cross-origin messages without checking origin is the defect."
 verify {

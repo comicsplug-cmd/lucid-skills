@@ -2,9 +2,9 @@ id: "security"
 title: "Security"
 description: "Application security: authentication, authorization, sessions, cloud identity, cryptography, secrets, input validation and output encoding, headers, dependency risk, security logging and threat modelling. MANDATORY: consult before designing a trust boundary or reviewing how input and identity are handled. Trigger immediately for: login and lockout, password hashing, session cookies and fixation. IAM roles and trust policies, key management, algorithm choice, dependency pinning and advisories. CSP/HSTS/CORS headers, injection and allowlisting, XSS escaping and Trusted Types, secrets in code or URLs, security logs, STRIDE threat models. DO NOT trigger for: compliance paperwork, network perimeter design (devops), API shape alone (backend), browser implementation details (web)."
 theme: "software"
-status: DOMAIN_STATUS_DRAFT
+status: DOMAIN_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
-workflow: "Name the default answer, name its opposite, then move to the third answer that comes from a fact of this case. Laws apply by default. Breaking one on purpose is a design decision. State the reason. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+workflow: "1. Model threats and data flows first: assets, trust boundaries, attacker capability, authentication and authorization rules, and the sensitivity of each input, output and secret. 2. Apply defense at the right layer: slow memory-hard password hashing, session rotation and lockout, least-privilege policy checks, parameterized queries, context-aware output encoding, strict headers and validated uploads. 3. Keep secrets and cryptography disciplined: no secrets in source or logs, managed key rotation, authenticated encryption and minimal dependency surface with known advisories tracked. 4. Verify with negative tests and telemetry: attempt auth bypass, privilege escalation, injection and replay, inspect security logs and alerts for actionable signal, and confirm cloud IAM policies with least-privilege validation."
 primary_medium: MEDIUM_MIXED
 triggers: "login and lockout"
 triggers: "password hashing"

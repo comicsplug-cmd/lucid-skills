@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Visible Changelog — deprecation headers and changelog pointer"
+  language: "python"
+  body: "# Rule: A changelog behind a blog post is invisible to the client that needs it.\n# Why: The developer debugging a failure looks at the version root.\n# Apply: Publish the change where the contract is advertised.\n# Advertise deprecation where the contract lives: response headers plus version-root changelog.\nfrom datetime import date\n\nSUNSET = date(2027, 6, 30)\n\ndef v1_headers():\n    return {\n        \"Deprecation\": \"true\",\n        \"Sunset\": SUNSET.isoformat(),\n        \"Link\": '<https://api.example/changelog#v1-deprecation>; rel=\"deprecation\"',\n    }\n\nCHANGELOG = \"GET /v1/changelog -> lists added, deprecated and removed fields with dates\"\n# Pitfall: The developer debugging a failure looks at the version root."
+}
 pitfalls: "The developer debugging a failure looks at the version root."
 pitfalls: "Changes invisible at the contract's own home are the defect."
 verify {

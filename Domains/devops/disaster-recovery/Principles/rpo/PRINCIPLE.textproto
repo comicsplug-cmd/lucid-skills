@@ -6,7 +6,7 @@ how: "Document the maximum acceptable data loss per system."
 scope: "Situations in Disaster Recovery that involve rpo."
 break_allowed: true
 deliberate_break {
-  condition: "A recovery point objective that tolerates data loss must be stated in writing."
+  condition: "Analytics dashboards rebuilt nightly from raw events may tolerate a full day of loss without a written target if the source log is retained."
   justification: "In the stated situation the trade-off for 'RPO' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

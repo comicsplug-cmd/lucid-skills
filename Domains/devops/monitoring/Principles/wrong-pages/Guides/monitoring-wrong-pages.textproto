@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Wrong Pages — alert routing by owning team"
+  language: "yaml"
+  body: "# alertmanager/route.yaml — pages go to the team that owns the failing service\nroute:\n  receiver: platform-default\n  group_by: [service, alertname]\n  routes:\n    - matchers: [service=\"checkout\", severity=\"page\"]\n      receiver: checkout-oncall\n      continue: false\n    - matchers: [service=\"search\", severity=\"page\"]\n      receiver: search-oncall\n      continue: false\n    - matchers: [dependency=\"payment-processor\", severity=\"page\"]\n      receiver: incident-bridge\n      continue: false\n    - matchers: [severity=\"ticket\"]\n      receiver: platform-tickets\ninhibit_rules:\n  - source_matchers: [alertname=\"NodeDown\"]\n    target_matchers: [severity=\"page\"]\n    equal: [node]\n# Ownership labels come from the service catalogue, not a time-zone rota; shared dependency pages summon a rotating secondary.\n# For a dependency failure that affects several teams at once, an incident bridge may summon a rotating secondary responder instead of one service squad."
+}
 pitfalls: "Paging the wrong team wastes the response window and delays mitigation."
 verify {
   method: "observation"

@@ -2,9 +2,9 @@ id: "code-review"
 title: "Code Review"
 description: "Code review: authoring, feedback, reading, risky changes, scope, size and test review. MANDATORY: consult before sending or reviewing a change. Trigger immediately for: pull request, diff review, reviewer feedback, change scope, change size, test assertions, author self-review, comment tone, risky changes. DO NOT trigger for: writing code (programming), architecture design (architecture), test strategy (qa-testing)."
 theme: "software"
-status: DOMAIN_STATUS_DRAFT
+status: DOMAIN_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
-workflow: "Name the default answer, name its opposite, then move to the third answer that comes from a fact of this case. Laws apply by default. Breaking one on purpose is a design decision. State the reason. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+workflow: "1. Read the change as an author would: confirm the scope is one concern, the size fits the reviewer attention budget, and the description explains why the change exists. 2. Walk the diff in consequence order: design and risky state or money paths first, then correctness, tests, naming, comments, style and documentation. 3. Write feedback with the reason and the implied change, read ambiguous code as an honest mistake until evidence shows otherwise, and separate blocking findings from nits. 4. Check test quality directly: guard tests protect risky changes, assertions are explicit, snapshots are deliberate, and mechanical edits hide no logic change."
 primary_medium: MEDIUM_MIXED
 triggers: "pull request"
 triggers: "diff review"

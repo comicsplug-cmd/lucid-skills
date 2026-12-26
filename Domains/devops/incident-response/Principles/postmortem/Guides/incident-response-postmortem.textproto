@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Postmortem — blameless postmortem with owned dated actions"
+  body: "Postmortem: INC-2026-12-07 payment webhook outage (owner: payments-team)\nImpact: 14 minutes of failed payment confirmations; 1,840 retries queued and reconciled.\nTimeline: 10:02 deploy 4.8.1 -> 10:05 webhook signature errors -> 10:09 rollback started -> 10:16 full recovery.\nWhat made the mistake easy:\n  - The deploy checklist had no staging signature test against the new secret format.\n  - The alert only checked HTTP 5xx, not webhook verification failure rate.\n  - The rollback command required a manual secret rotation step not written down.\nActions:\n  - Add webhook signature contract test to CI | owner @ana | due 2026-12-15\n  - Alert on verification failures > 1% for 3 min | owner @bo | due 2026-12-18\n  - Add secret rotation step to rollback runbook | owner @cy | due 2026-12-22\nFollow-up review date: 2027-01-07 to confirm all actions closed.\nnote: Ask what made the error easy, not who made it; every action has an owner and a date. {brk}"
+}
 pitfalls: "Naming a person produces a lesson about caution rather than a guardrail."
 verify {
   method: "observation"

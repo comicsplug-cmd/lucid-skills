@@ -1,12 +1,12 @@
 id: "equivalence-partitioning"
 name: "Equivalence Partitioning"
 law: "Test cases cover each equivalence partition at least once, with representatives, not every input."
-why: "Test cases cover each equivalence partition at least once, with representatives, not every input."
+why: "Every member of the same class behaves alike, so testing all inputs repeats evidence while mixing classes can hide a broken rule."
 how: "Partition inputs into valid and invalid classes first, derive one representative per class."
 scope: "Situations in Unit Tests that involve equivalence partitioning."
 break_allowed: true
 deliberate_break {
-  condition: "Testing every input individually is redundant. Partition classes and test one representative per class."
+  condition: "When inputs form a tiny finite list of fewer than five possibilities, enumerate each one instead of collapsing them into groups."
   justification: "In the stated situation the trade-off for 'Equivalence Partitioning' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

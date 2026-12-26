@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Cache Key — Vary header and cache key builder"
+  language: "python"
+  body: "# Rule: A cache key must contain every input the response depends on.\n# Why: A header that changes the representation but not the key produces the wrong representation under the right URL.\n# Apply: Declare each such header in Vary and check the key against the real dependencies.\n# Every request header that changes the representation belongs in Vary.\ndef cache_headers(language, encoding):\n    headers = {\"Cache-Control\": \"public, max-age=60\"}\n    headers[\"Vary\"] = \"Accept-Language, Accept-Encoding\"\n    headers[\"Content-Language\"] = language\n    headers[\"Content-Encoding\"] = encoding\n    return headers\n\ndef responds_differently(request):\n    return {\n        \"language\": request.headers.get(\"Accept-Language\", \"en\"),\n        \"encoding\": request.headers.get(\"Accept-Encoding\", \"identity\"),\n    }\n# Check: Confirm that a cache key must contain every input the response depends on."
+}
 pitfalls: "A header that changes the representation but not the key produces the wrong representation under the right URL."
 pitfalls: "Varying content under an unchanged key is the defect."
 verify {

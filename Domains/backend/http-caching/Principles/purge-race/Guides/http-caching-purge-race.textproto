@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Purge Race — versioned cache URL instead of purge"
+  language: "python"
+  body: "# Rule: Purging races every request in flight.\n# Why: A purge is a point-in-time edit to a distributed store whose readers already hold the old key.\n# Apply: Version the key in the URL and let the old entry expire on its own.\n# Version the URL instead of purging; old entries expire on their own schedule.\ndef asset_url(path, content_hash, cache_host=\"https://cdn.example\"):\n    versioned = f\"{path}?v={content_hash[:12]}\"\n    return f\"{cache_host}{versioned}\"\n\nHEADERS = {\n    \"Cache-Control\": \"public, max-age=31536000, immutable\",\n    \"ETag\": '\"content-hash\"',\n}\n# New deploy points new HTML at the new ?v= URL; in-flight old URLs finish cleanly.\n# Pitfall: A purge is a point-in-time edit to a distributed store whose readers already hold the old key."
+}
 pitfalls: "A purge is a point-in-time edit to a distributed store whose readers already hold the old key."
 pitfalls: "Relying on purge for correctness is the defect."
 verify {

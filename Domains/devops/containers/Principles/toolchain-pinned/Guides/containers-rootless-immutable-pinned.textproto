@@ -24,10 +24,10 @@ steps {
   expected: "Observable result after completing 'Pin compilers, linters and package managers to exact versions'"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Toolchain Pinned code artifact 1"
-  language: "python"
-  body: "from hashlib import sha256\nimport json\ndeps = {'requests': '2.28.0', 'flask': '2.3.0'}\nkey = sha256(json.dumps(deps, sort_keys=True).encode()).hexdigest()[:12]\nprint('cache key:', key)"
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Toolchain Pinned — pinned toolchain and immutable rootless image"
+  language: "dockerfile"
+  body: "# Pin every build tool by exact version or digest; builds must be reproducible months later.\nFROM golang:1.23.4-bookworm@sha256:111122223333444455556666777788889999aaaabbbbccccddddeeeeffff00001111 AS build\nENV GOTOOLCHAIN=local CGO_ENABLED=0\nWORKDIR /src\nCOPY go.mod go.sum ./\nRUN go mod download && go mod verify\nCOPY . .\nRUN go build -trimpath -ldflags=\"-s -w -buildid=\" -o /out/server ./cmd/server\n\nFROM gcr.io/distroless/static-debian12:nonroot@sha256:9999888877776666555544443333222211110000ffffeeeeddddccccbbbbaaaa\nCOPY --from=build /out/server /server\nUSER 65532:65532\nENTRYPOINT [\"/server\"]\n# Result: no unpinned `latest` tags, no anonymous download, non-root runtime, deterministic binary.\n# An unpinned toolchain version can change between builds. Pin every tool in the build specification."
 }
 pitfalls: "Containers running as root are a privilege-escalation risk."
 pitfalls: "An image rebuilt from the same source must be byte-identical."

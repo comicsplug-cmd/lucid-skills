@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Stable Code — RFC 9457 problem details builder"
+  language: "python"
+  body: "# Rule: A client can only branch on what is stable.\n# Why: Prose is rewritten for humans, so a client that parses it breaks on the next copy edit.\n# Apply: Give each problem class a URI type and keep title identical for every occurrence.\n# Problem classes get a stable URI type and a fixed title; prose lives in detail.\nPROBLEM_TYPES = {\n    \"validation_error\": (\"https://api.example/errors/validation\", \"Validation failed\"),\n    \"not_found\": (\"https://api.example/errors/not-found\", \"Resource not found\"),\n}\n\ndef problem_body(code, detail, instance=None, trace_id=None):\n    if code not in PROBLEM_TYPES:\n        raise KeyError(f\"unregistered problem code: {code}\")\n    type_uri, title = PROBLEM_TYPES[code]\n    body = {\"type\": type_uri, \"title\": title, \"status\": code, \"detail\": detail}\n    if instance:\n        body[\"instance\"] = instance\n    if trace_id:\n        body[\"trace_id\"] = trace_id\n    return body\n# Pitfall: Prose is rewritten for humans, so a client that parses it breaks on the next copy edit."
+}
 pitfalls: "Prose is rewritten for humans, so a client that parses it breaks on the next copy edit."
 pitfalls: "Clients forced to parse message text to branch are the defect."
 verify {

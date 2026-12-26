@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Request Shape — field-level PATCH with version backstop"
+  language: "python"
+  body: "# Rule: The request shape decides whether a write can be lost.\n# Why: A whole-object write cannot preserve a field the sender never saw. A field-level patch can.\n# Apply: Send the fields that changed and keep the version check as the backstop.\n# A field-level PATCH changes only the fields the caller sent; If-Match remains the backstop.\nALLOWED_PATCH_FIELDS = {\"display_name\", \"timezone\", \"locale\"}\n\ndef apply_patch(record, patch, if_match_version):\n    if record[\"version\"] != if_match_version:\n        return 412, {\"error\": \"stale_version\", \"current\": record}\n    if any(field not in ALLOWED_PATCH_FIELDS for field in patch):\n        return 400, {\"error\": \"unknown_patch_field\"}\n    next_record = dict(record)\n    next_record.update(patch)\n    next_record[\"version\"] = record[\"version\"] + 1\n    return 200, next_record\n# Why: A whole-object write cannot preserve a field the sender never saw. A field-level patch can."
+}
 pitfalls: "A whole-object write cannot preserve a field the sender never saw."
 pitfalls: "A field-level patch can."
 pitfalls: "Blind whole-object writes that drop unseen fields are the defect."

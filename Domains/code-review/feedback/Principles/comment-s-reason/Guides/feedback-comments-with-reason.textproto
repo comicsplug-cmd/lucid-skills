@@ -24,10 +24,9 @@ steps {
   expected: "Observable result after completing 'Read a baffling diff as an honest mistake first'"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Comment's Reason code artifact 1"
-  language: "python"
-  body: "ask = 'Extract into a helper.'\nprint(ask)"
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Comment's Reason — terse review comment rewritten with its reason"
+  body: "Before:\nLine 27: \"Change this.\"\nLine 61: \"No. Use a set.\"\n\nAfter:\nLine 27: Change this status string to the shared ProblemType.Validation constant because clients branch on the URI; a free-text title breaks them on copy edits.\nLine 61: Use a set here instead of a list scan: this runs per event in a hot loop and the allowlist has 12 entries, so membership must be O(1).\n\nnote: Each ask includes the defect and the consequence. Every review comment states the reason behind it."
 }
 pitfalls: "A review comment without a reason is just an opinion."
 pitfalls: "Conclusions without reasoning teach nothing and invite argument."

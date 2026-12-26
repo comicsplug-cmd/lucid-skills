@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Worker Update — service worker update prompt before activation"
+  language: "javascript"
+  body: "// Rule: A worker that updates without telling the page can strand an open tab.\n// Why: New HTML with old JS, or the reverse, fails in ways that look unrelated to the deploy.\n// Apply: Activate deliberately with a reload prompt rather than silent skipWaiting.\n// Do not call skipWaiting() on install: wait until the page asks the user and no old document depends on old assets.\nself.addEventListener('install', (event) => {\n  event.waitUntil(caches.open('v43').then((cache) => cache.addAll(['/offline.html', '/assets/app-v43.js'])));\n  // No self.skipWaiting() here.\n});\n\nself.addEventListener('message', (event) => {\n  if (event.data && event.data.type === 'SKIP_WAITING') {\n    self.skipWaiting();\n  }\n});\n\nself.addEventListener('activate', (event) => {\n  event.waitUntil((async () => {\n    const keys = await caches.keys();\n    await Promise.all(keys.filter((k) => k !== 'v43' && !k.startsWith('static-')).map((k) => caches.delete(k)));\n    await self.clients.claim();\n  })());\n});\n\n// Page side: detect waiting worker, show a reload prompt, and only send SKIP_WAITING on user action.\nasync function promptForUpdate(registration) {\n  if (!registration.waiting) return;\n  const accepted = await showReloadPrompt('A new version is ready. Reload now?');\n  if (accepted) {\n    registration.waiting.postMessage({ type: 'SKIP_WAITING' });\n    window.location.reload();\n  }\n}\n// Break: SkipWaiting may be used when old and new assets are verified compatible. Activating silently while tabs run the previous build is the defect."
+}
 pitfalls: "New HTML with old JS, or the reverse, fails in ways that look unrelated to the deploy."
 pitfalls: "Activating silently while tabs run the previous build is the defect."
 verify {

@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Attention Budget — review attention budget order"
+  body: "Review sequence (first pass, 45-60 minutes max):\n1. Design and logic -> does the change solve the stated problem without changing unrelated behavior? Stop here if the approach is wrong.\n2. Correctness edges -> error paths, concurrency, null/empty inputs, partial failure.\n3. Security, money and stored-data paths -> require second reviewer when touched.\n4. Tests -> do assertions guard the risky behavior and fail without the fix?\n5. Naming, comments, style -> only after 1-4 pass.\nBudget rule: when attention runs out, mark the review partial and finish the remaining dimensions in a second sitting.\nBounded exception: An emergency revert where only one trivial line differs may skip deep design commentary and approve after a quick sanity check.\nStop condition: Attention spent on formatting or typos is not available for logic or design."
+}
 pitfalls: "Attention spent on formatting or typos is not available for logic or design."
 verify {
   method: "observation"

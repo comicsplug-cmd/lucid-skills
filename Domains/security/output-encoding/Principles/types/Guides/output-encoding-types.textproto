@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Types — Trusted Types policy for HTML sink"
+  language: "javascript"
+  body: "# Rule: Trusted Types turn a sink into a type error.\n# Why: The browser refuses a raw string where a safe value is required, so a missed escape fails closed.\n# Apply: Enable them where supported and keep the small set of bypasses reviewable.\n// Require Trusted Types at the CSP boundary and route HTML through the one reviewed policy.\n// CSP header: require-trusted-types-for 'script'; trusted-types app-html\nconst policy = trustedTypes.createPolicy('app-html', {\n  createHTML: (input) => {\n    if (typeof input !== 'string') {\n      throw new TypeError('createHTML expects a string');\n    }\n    // Call the reviewed sanitizer (example placeholder for DOMPurify with fixed config).\n    if (!window.DOMPurify) {\n      throw new Error('sanitizer unavailable');\n    }\n    return window.DOMPurify.sanitize(input, { ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'a', 'p'], ALLOWED_ATTR: ['href'] });\n  },\n});\n\nfunction renderMessage(container, userText) {\n  if (!container || typeof container.replaceChildren !== 'function') {\n    throw new TypeError('invalid container');\n  }\n  const safeHtml = policy.createHTML(userText);\n  container.innerHTML = safeHtml; // TrustedHTML accepted; a raw string would throw under Trusted Types\n}\n\nconst el = document.getElementById('notice');\nif (el) {\n  renderMessage(el, '<strong>Saved</strong>');\n}\n\n// Break: A non-DOM API may ignore Trusted Types. Raw strings assigned to HTML sinks is the defect.\n// Pitfall: The browser refuses a raw string where a safe value is required, so a missed escape fails closed."
+}
 pitfalls: "The browser refuses a raw string where a safe value is required, so a missed escape fails closed."
 pitfalls: "Raw strings assigned to HTML sinks is the defect."
 verify {

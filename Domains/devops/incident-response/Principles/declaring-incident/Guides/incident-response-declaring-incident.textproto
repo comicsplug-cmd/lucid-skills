@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Declaring Incident — incident declaration and commander assignment criteria"
+  body: "Declare an incident and name a commander when any signal is true:\n- [ ] Customer-visible error rate or latency exceeds SLO for > 5 minutes or two consecutive alert windows.\n- [ ] Data loss, corruption, security exposure, or payment failure is suspected, regardless of duration.\n- [ ] Incident spans more than one team or needs coordinated rollback/communication.\n- [ ] On-call engineer cannot identify root cause within 15 minutes of engaging the alert.\nDeclaration message:\n- [ ] Channel #incidents, severity (SEV1/SEV2/SEV3), one-line impact, incident commander name, next update time.\n- [ ] Any engineer may declare; no manager approval required; commander role can be handed over explicitly.\n- [ ] Commander opens timeline and assigns ops lead, communications lead, and scribe for larger incidents.\nBounded exception: Declaring an incident too late converts a small failure into an outage."
+}
 pitfalls: "Hesitating to declare costs more time than an early false alarm."
 verify {
   method: "observation"

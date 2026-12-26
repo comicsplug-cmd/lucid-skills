@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Selector — role and accessible-name selector versus CSS path"
+  language: "javascript"
+  body: "// Rule: A selector is a declaration of what counts as the same interface.\n// Why: A role or accessible name survives a refactor. A CSS path does not.\n// Before (brittle CSS path tied to layout): page.locator('div.css-1a2b3c > form > button:nth-child(2)').click();\n// After -> select the control the way a user finds it: role + accessible name.\nconst { test, expect } = require('@playwright/test');\n\ntest('signed-in user can save shipping address', async ({ page }) => {\n  await page.goto('/checkout');\n  await page.getByRole('textbox', { name: 'Postal code' }).fill('94107');\n  await page.getByRole('button', { name: 'Save address' }).click();\n  await expect(page.getByRole('status')).toHaveText('Address saved');\n});\n// Break: A CSS-path selector may break on every refactor. Selecting by role or accessible name is the default.\n// Pitfall: A role or accessible name survives a refactor."
+}
 pitfalls: "A role or accessible name survives a refactor."
 pitfalls: "A CSS path does not."
 verify {

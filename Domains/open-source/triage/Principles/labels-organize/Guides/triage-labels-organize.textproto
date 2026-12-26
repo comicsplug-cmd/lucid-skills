@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Labels Organize — issue label taxonomy for area and newcomer welcome"
+  language: "yaml"
+  body: "# .github/labels.yml — labels turn the issue pile into an enterable queue\n- name: \"area: parser\"\n  color: \"1d76db\"\n  description: \"Parser, lexer and grammar\"\n- name: \"area: cli\"\n  color: \"1d76db\"\n  description: \"Command-line interface and completions\"\n- name: \"area: docs\"\n  color: \"1d76db\"\n  description: \"Documentation and examples\"\n- name: \"good first issue\"\n  color: \"7057ff\"\n  description: \"Small, well-scoped task with pointers for a first-time contributor\"\n- name: \"help wanted\"\n  color: \"008672\"\n  description: \"Maintainers welcome a contributor to pick this up\"\n- name: \"needs: reproduction\"\n  color: \"fbca04\"\n  description: \"Waiting for a minimal reproduction before triage\"\n- name: \"type: bug\"\n  color: \"d73a4a\"\n  description: \"Behavior contradicts documented contract\"\n- name: \"type: enhancement\"\n  color: \"a2eeef\"\n  description: \"Proposed new behavior; discuss before coding\"\n# Every issue gets one area label and one type label; good first issue only when a maintainer will review within a week.\n# Break: A tiny project with ten issues may skip labels while the pile is small. A queue nobody can enter is the defect."
+}
 pitfalls: "An unlabeled pile is sorted only in the maintainer's head."
 pitfalls: "Labels make the queue legible to strangers."
 pitfalls: "A queue nobody can enter is the defect."

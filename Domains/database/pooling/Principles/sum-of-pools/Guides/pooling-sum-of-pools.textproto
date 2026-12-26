@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Sum of Pools — connection budget split across pools"
+  language: "python"
+  body: "# Rule: The connection budget is the sum of every pool, not the size of one.\n# Why: Ten instances each allowed a hundred connections demand a thousand from a server capped at two hundred, so scale-out becomes an outage.\n# Apply: Divide the server's connection budget across all pools and keep a reserve for.\n# Divide the server connection budget across every pool and keep a reserve for admin and maintenance.\ndef pool_size_for(service_instances, max_connections=200, reserve=20, share=0.6):\n    if reserve >= max_connections:\n        raise ValueError(\"reserve must leave usable connections\")\n    usable = max_connections - reserve\n    if service_instances <= 0:\n        return 0\n    per_instance = int((usable * share) / service_instances)\n    return max(1, per_instance)\n\nprint(\"api pool per instance:\", pool_size_for(6))\nprint(\"worker pool per instance:\", pool_size_for(2, share=0.3))\n# Sum of all service pools + reserve stays below max_connections; add a startup assertion in production.\n# Defect: Ten instances each allowed a hundred connections demand a thousand from a server capped at two hundred, so scale-out becomes an outage."
+}
 pitfalls: "Ten instances each allowed a hundred connections demand a thousand from a server capped at two hundred, so scale-out becomes an outage."
 pitfalls: "Per-instance pools whose sum exceeds max_connections are the defect."
 verify {

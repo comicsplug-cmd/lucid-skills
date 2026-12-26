@@ -6,7 +6,7 @@ how: "Build images, replace instances wholesale, and patch nothing by hand."
 scope: "Situations in Iac that involve immutable servers."
 break_allowed: true
 deliberate_break {
-  condition: "Servers are replaced, never repaired in place."
+  condition: "An emergency kernel hotfix on a single legacy host may be applied temporarily before the replacement image is built and redeployed."
   justification: "In the stated situation the trade-off for 'Immutable Servers' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

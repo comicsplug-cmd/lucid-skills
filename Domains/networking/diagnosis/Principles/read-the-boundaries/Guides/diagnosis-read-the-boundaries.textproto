@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Read the Boundaries — request and response captured at every hop"
+  body: "Trace id tr-9f2a43 for POST /payments (all times UTC):\nClient captured request: POST /payments HTTP/1.1, Host: api.example, Content-Length: 182, X-Request-Id: tr-9f2a43\nEdge proxy received 10:00:00.120, forwarded with X-Forwarded-For added, response 502 at 10:00:02.130 (upstream timeout 2s)\nService received 10:00:00.125, sent to DB, DB query took 1.84s, service responded 201 at 10:00:02.010 (body id=pay_17)\nProxy log shows response 502 (did not forward 201) -> mismatch at proxy/serialization boundary.\n-> Capture the request/response as received and as sent on both sides of each hop before blaming the application.\nnote: On encrypted hops, terminate TLS mirror/tap only where policy allows. {brk}"
+}
 pitfalls: "Clients and servers exchange individual messages."
 pitfalls: "Each intermediary that terminates HTTP rewrites the message it forwards."
 verify {

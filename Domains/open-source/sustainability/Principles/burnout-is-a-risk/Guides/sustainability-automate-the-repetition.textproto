@@ -29,10 +29,9 @@ steps {
   expected: "Observable result after completing 'Make pausing explicit: say no early and schedule deliberate breaks'"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Burnout Is a Risk code artifact 1"
-  language: "yaml"
-  body: "# .github/workflows/stale.yml — a robot does the sweeping; people do the judging.\nname: stale\non:\n  schedule:\n    - cron: \"0 6 * * 1\"\npermissions:\n  issues: write\n  pull-requests: write\njobs:\n  stale:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/stale@v9\n        with:\n          days-before-stale: 60\n          days-before-close: 14\n          stale-issue-label: stale\n          close-issue-message: \"Closed as stale — comment to reopen.\""
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Burnout Is a Risk — maintainer load metric and automation escalation"
+  body: "Quarterly maintainer load review (2026 Q4):\n  Issue response p50: 18 hours (target < 48 h)\n  Unreviewed PRs older than 14 days: 3 (down from 11)\n  Repeat chores logged: 62% welcome comments, 41% label routing, 28% stale sweep -> all moved to stale-bot and labeler workflows in November.\n  Weekend/after-hours commits by sole maintainer: 14 -> scheduled support window removed weekend expectations.\n  Backup maintainer trained on release runbook; releases 2.3 and 2.4 cut by @dev without escalation.\n-> Track maintainer load like dependency risk; automate repetitive chores and share on-call before burnout shows in the queue. {brk}"
 }
 pitfalls: "Automating judgement calls → a bot closes a security report or conduct case."
 pitfalls: "Ignoring queue age → burnout shows in the issue list before it shows in the maintainer."

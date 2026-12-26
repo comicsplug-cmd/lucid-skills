@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Required Means Guided — guided missing-argument error"
+  language: "python"
+  body: "# Rule: A missing required argument must end with guidance, not a bare failure.\n# Why: A bare failure makes the user search the help text for the missing value. The error already knows the answer.\n# Apply: Name the missing value in the error.\nimport argparse, sys\n# Missing required input names the value and prints the command that supplies it.\ndef require_value(parser, args, value, flag):\n    if not value:\n        parser.error(f\"missing required {flag}; pass it explicitly, for example: tool deploy {flag} my-app\")\n    return value\n\nparser = argparse.ArgumentParser(prog=\"tool deploy\")\nparser.add_argument(\"--image\", help=\"container image reference\")\nargs = parser.parse_args()\nimage = require_value(parser, args, args.image, \"--image\")\n# Exit status is 2 from argparse, message goes to stderr, stdout stays clean.\n# Pitfall: A bare failure makes the user search the help text for the missing value."
+}
 pitfalls: "A bare failure makes the user search the help text for the missing value."
 pitfalls: "The error already knows the answer."
 verify {

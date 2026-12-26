@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Diff Scope — single-concern diff versus mixed diff"
+  body: "Before:\nPR #412 (14 files): add pagination cursor + reformat order.swift + rename UserService to AccountService + bump logging dependency\n\nAfter:\nPR #412: add keyset cursor to GET /orders (3 files: handler, query, tests)\nPR #413: rename UserService to AccountService (pure rename, no behavior change)\nPR #414: apply swift-format to order.swift (formatting only)\nPR #415: bump logging dependency 2.1 -> 2.2 (changelog + lockfile)\n\nnote: Each diff can be reviewed, reverted, and shipped on its own. A diff should do one thing and do it well.. A diff that changes unrelated concerns cannot be reviewed as a coherent whole."
+}
 pitfalls: "A diff that changes unrelated concerns cannot be reviewed as a coherent whole."
 verify {
   method: "observation"

@@ -2,9 +2,9 @@ id: "database"
 title: "Database"
 description: "Relational data: schema design, types, indexing, query plans, transactions, migrations, partitioning, pooling, replication, backup and retention. MANDATORY: consult before modelling tables, diagnosing a slow query, planning a migration or choosing a consistency trade-off. Trigger immediately for: normalization and constraints, numeric and timestamp types, index selection and covering indexes. EXPLAIN and row estimates, isolation levels and serialization failures, N+1 queries, zero-downtime migrations. Partition pruning, connection pooling, replication lag and failover, PITR backups and restore drills, deletes, VACUUM and erasure deadlines, full text search and trigram matching. DO NOT trigger for: API shape (backend), application-level caching (web), analytics event design (analytics), infrastructure provisioning (devops)."
 theme: "software"
-status: DOMAIN_STATUS_DRAFT
+status: DOMAIN_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules (AGENTS.md, CLAUDE.md, memory) > domain principle laws > stylistic defaults"
-workflow: "Name the default answer, name its opposite, then move to the third answer that comes from a fact of this case. Laws apply by default. Breaking one on purpose is a design decision. State the reason. Domain workflow: use the entry principle of the matching component and retrieve its core guide before acting."
+workflow: "1. Model schema types and constraints first: choose exact column types, primary and foreign keys, uniqueness, nullability and check constraints so invalid states cannot be stored. 2. Shape queries around measured access paths: inspect EXPLAIN plans, add indexes for real predicates and join order, eliminate N+1 access and select only needed columns. 3. Operate safely under concurrency and growth: short transactions with a consistent lock order, connection pooling limits, partitioning for large tables, retention policy, replication lag awareness and full-text search configuration. 4. Plan recovery and migrations before change: tested restores in an independent failure domain, stated RPO/RTO, and expand-contract migrations that deploy without downtime."
 primary_medium: MEDIUM_MIXED
 triggers: "normalization and constraints"
 triggers: "numeric and timestamp types"

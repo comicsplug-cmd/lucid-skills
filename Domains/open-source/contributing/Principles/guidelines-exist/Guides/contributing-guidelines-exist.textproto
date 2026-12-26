@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_MARKUP
+  label: "Guidelines Exist — CONTRIBUTING.md before announcement"
+  language: "markdown"
+  body: "# CONTRIBUTING.md — drafted before the repository is announced as accepting help\n# Unwritten expectations are rediscovered by every contributor as a rejected pull request. Written ones are read once.\n## Getting started\n- Read README.md -> install with the pinned toolchain, run the test command below.\n- `make test` runs unit tests; `make test-integration` runs the database-backed suite.\n- Development setup: `docker compose up -d db && cp .env.example .env && make dev`\n## Pull request checklist\n- [ ] One concern per pull request; run `cargo fmt --check` and `make test`.\n- [ ] Tests cover new behavior and fail when the change is reverted.\n- [ ] Link the issue in the description and note anything you skipped.\n## What is out of scope\nFeature requests are discussed in Discussions first; security reports go to SECURITY.md, never a public issue.\nRule: A project that wants contributions publishes how to make them.\nBreak condition: A project that does not want outside contributions says so in the README instead of writing guidelines. Publishing no expectations and rejecting patches is the defect."
+}
 pitfalls: "Unwritten expectations are rediscovered by every contributor as a rejected pull request."
 pitfalls: "Written ones are read once."
 pitfalls: "Publishing no expectations and rejecting patches is the defect."

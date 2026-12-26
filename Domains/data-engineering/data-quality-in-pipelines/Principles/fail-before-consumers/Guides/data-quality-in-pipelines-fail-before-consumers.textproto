@@ -23,6 +23,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Fail Before Consumers — assertion gate before publish"
+  language: "python"
+  body: "# Rule: A failed assertion stops the pipeline before the data reaches a consumer.\n# Why: Data published past a failed check is trusted by dashboards and decisions until somebody notices. Quarantined data costs a delay, published bad data costs the belief in every number.\n# Apply: Gate promotion on green assertions.\n# Gate promotion on assertions: a failed check stops the pipeline before consumers read it.\ndef promote_or_fail(assertions, publish):\n    failed = [name for name, ok in assertions.items() if not ok]\n    if failed:\n        return {\"state\": \"blocked\", \"failed_checks\": failed, \"published\": False}\n    publish()\n    return {\"state\": \"published\", \"published\": True}\n\nresult = promote_or_fail({\"null_order_id\": True, \"negative_total\": False}, lambda: None)\nassert result[\"state\"] == \"blocked\" and not result[\"published\"]\n# Non-blocking checks must be declared explicitly and still emitted as warnings.\n# Pitfall: Data published past a failed check is trusted by dashboards and decisions until somebody notices."
+}
 pitfalls: "Data published past a failed check is trusted by dashboards and decisions until somebody notices."
 pitfalls: "Quarantined data costs a delay, published bad data costs the belief in every number."
 pitfalls: "Publishing data past a failed blocking assertion is the defect."

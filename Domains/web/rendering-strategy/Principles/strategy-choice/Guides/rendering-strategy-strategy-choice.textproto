@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Strategy Choice — rendering strategy chosen from freshness and shareability"
+  body: "# Rule: A strategy follows from freshness and shareability, not from habit.\n# Why: Whether the HTML differs per reader and whether it must be current at request time determine the option. A template inherited from another route answers neither question.\n# Apply: Write down the two facts and let them choose the strategy.\nRendering strategy notes for routes (written before implementation):\nRoute               Freshness needed          Shareable HTML across users?   Strategy chosen\n/                   current within 5 min      yes, same for all visitors     SSG/ISR regenerate every 5 min at edge\n/products           cache 30 s, same catalog  yes                            SSR shared shell + CDN s-maxage=30, personalised cart fragment client/edge include\n/product/:slug      price may change per min  yes                            SSR at edge with 60s cache + revalidate on price event\n/account/orders     per user, no stale        no, private                    SSR on request with Cache-Control private/no-store (or client fetch after auth)\n/checkout           per user, live stock      no, private                    Client/SSR streaming per request, API network-only\n/admin/reports      per user internal         no, internal only              Client-rendered behind auth (not indexed)\nTwo facts decide each row: does the HTML differ per reader (shareability), and how old may it be at request time (freshness).\nTwo routes with identical facts share a strategy; routing habit or framework default never picks it.\n-> A strategy follows from freshness and shareability, not from habit.\nBreak: Two routes with identical freshness and shareability may share a strategy. Inheriting one by habit is the defect."
+}
 pitfalls: "Whether the HTML differs per reader and whether it must be current at request time determine the option."
 pitfalls: "A template inherited from another route answers neither question."
 pitfalls: "Inheriting one by habit is the defect."

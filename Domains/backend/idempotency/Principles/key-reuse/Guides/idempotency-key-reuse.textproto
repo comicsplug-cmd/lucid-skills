@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Key Reuse — idempotency key fingerprint check"
+  language: "python"
+  body: "# Rule: A key reused with a different body is a client bug, not a new request.\n# Why: Returning the first response hides a corrupted caller. Treating it as new defeats the key.\n# Apply: Store a fingerprint of the payload and reject a mismatch.\nimport hashlib, json\n# Store payload fingerprint beside the idempotency key; reject a changed body.\nRECORDS = {}\n\ndef fingerprint(payload):\n    canonical = json.dumps(payload, sort_keys=True, separators=(\",\", \":\")).encode()\n    return hashlib.sha256(canonical).hexdigest()\n\ndef handle_with_key(key, payload, execute):\n    digest = fingerprint(payload)\n    record = RECORDS.get(key)\n    if record and record[\"fingerprint\"] != digest:\n        return 409, {\"error\": \"idempotency_key_reused\", \"request_id\": key}\n    if record:\n        return record[\"status\"], record[\"body\"]\n    status, body = execute(payload)\n    RECORDS[key] = {\"fingerprint\": digest, \"status\": status, \"body\": body}\n    return status, body\n# Why: Returning the first response hides a corrupted caller. Treating it as new defeats the key."
+}
 pitfalls: "Returning the first response hides a corrupted caller."
 pitfalls: "Treating it as new defeats the key."
 pitfalls: "Treating a changed payload under one key as a new write is the defect."

@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Certification — certification profile review record"
+  body: "Compliance scope: payment card token encryption service (PCI scope, FIPS 140-3 required)\nLibrary default call: AES.new(key, AES.MODE_GCM) with 128-bit key -> library default is not a certified profile.\nReviewed profile: approved-module v2.1, FIPS 140-3 validated module Av22-01, AES-256-GCM, 96-bit nonce, 128-bit tag, key derivation HKDF-SHA-256 with 256-bit secret.\nDecision record 2026-12-11: application uses the validated module build and the reviewed parameter profile; tests assert key length 32, nonce length 12, tag length 16; nonce uniqueness test per key.\nOut-of-scope note: internal dev/test tool may use the non-certified library outside regulated scope; production path never falls back to it.\n-> A certification pins the parameters outside your control; record which profile was used rather than relying on library defaults. An uncertified internal module may be used outside regulated scope. Claiming compliance from an algorithm name is the defect."
+}
 pitfalls: "A compliance regime fixes the algorithm and the profile, so using the library default is not a decision you get to make."
 pitfalls: "Claiming compliance from an algorithm name is the defect."
 verify {

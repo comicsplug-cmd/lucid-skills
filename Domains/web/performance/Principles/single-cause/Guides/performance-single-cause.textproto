@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Single Cause — trace pinpointing one LCP element and one INP handler"
+  body: "Before:\n# Rule: Each of the three metrics has one cause at a time.\n# Why: LCP is one late element, INP one synchronous handler, CLS one element without reserved space. Hunting performance broadly finds none of them.\n# Apply: Identify the specific element or handler before applying a fix.\nDashboard shows LCP 3.8 s, INP 420 ms, CLS 0.21 on /products. Team blames \"too much JavaScript\" and starts code-splitting random chunks.\n\nAfter -> identify one cause per metric from field attribution + traces:\n1. LCP: RUM element attribution reports LCP element = hero <img src=\"/img/hero-1200.jpg\"> discovered late because it sits inside client-rendered carousel. Fix: render hero as static <img fetchpriority=\"high\" srcset sizes> outside JS -> lab reproduction LCP 2.1 s; field p75 improves.\n2. INP: long-animation-frame attribution points to filter onChange handler sorting 2,000 products synchronously (280 ms). Fix: defer filtering to worker/debounce -> interaction latency drops to 90 ms.\n3. CLS: layout-shift sources report promo banner injected above grid without reserved height. Fix: reserve min-height / render slot server-side -> CLS 0.02.\nEach fix names the element or handler; no generic \"optimize JS\".\n-> Each metric has one cause at a time; identify the specific element or handler before applying a fix.\n\nAfter:\nWork one cause per metric instead of generic optimizations. Break: Metrics may be worked in parallel once each cause is named. Generic speed tips with no named element or handler are the defect.\n\nnote: Record the concrete before and after evidence for this rule."
+}
 pitfalls: "LCP is one late element, INP one synchronous handler, CLS one element without reserved space."
 pitfalls: "Hunting performance broadly finds none of them."
 pitfalls: "Generic speed tips with no named element or handler are the defect."

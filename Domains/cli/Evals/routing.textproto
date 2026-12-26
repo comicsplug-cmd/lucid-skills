@@ -1,0 +1,91 @@
+domain: "cli"
+cases {
+  query: "Add a flag or an argument for each value that a prompt asks for"
+  expect_guides: "arguments-flags-over-prompts"
+  hard_negative: false
+}
+cases {
+  query: "A command must accept input by a flag or an argument"
+  expect_guides: "arguments-flags-over-prompts"
+  hard_negative: false
+}
+cases {
+  query: "Make destructive commands safe to run unattended"
+  expect_guides: "automation-run-unattended"
+  hard_negative: false
+}
+cases {
+  query: "Consistency with existing CLI patterns is what makes tools efficient to learn"
+  expect_guides: "automation-run-unattended"
+  hard_negative: false
+}
+cases {
+  query: "Design a guessable, composable subcommand tree"
+  expect_guides: "command-design-design-subcommand-tree"
+  hard_negative: false
+}
+cases {
+  query: "Standard streams, signals and exit codes make separate programs click together"
+  expect_guides: "command-design-design-subcommand-tree"
+  hard_negative: false
+}
+cases {
+  query: "List the exit-code map in --help (EXIT CODES section) and in the README"
+  expect_guides: "exit-codes-documented-codes"
+  hard_negative: false
+}
+cases {
+  query: "Every non-zero exit code the tool can return is documented in its help"
+  expect_guides: "exit-codes-documented-codes"
+  hard_negative: false
+}
+cases {
+  query: "Write --help as the manual users actually read"
+  expect_guides: "help-text-help-that-teaches"
+  hard_negative: false
+}
+cases {
+  query: "Help text is comprehensive enough to learn the tool from it alone"
+  expect_guides: "help-text-help-that-teaches"
+  hard_negative: false
+}
+cases {
+  query: "Print one JSON envelope for --json"
+  expect_guides: "machine-readable-output-json-envelope"
+  hard_negative: false
+}
+cases {
+  query: "Color and decoration respect NO_COLOR and the terminal at the other end"
+  expect_guides: "machine-readable-output-json-envelope"
+  hard_negative: false
+}
+cases {
+  query: "plan a three day hiking itinerary with elevation gain water sources and campsite permits"
+  forbid_guides: "arguments-flags-over-prompts"
+  hard_negative: true
+}
+cases {
+  query: "how to write a funny wedding toast for my sister that makes the room laugh"
+  forbid_guides: "arguments-flags-over-prompts"
+  hard_negative: true
+}
+cases {
+  query: "bake a flourless chocolate cake with whipped egg whites and a water bath"
+  forbid_guides: "arguments-flags-over-prompts"
+  hard_negative: true
+}
+cases {
+  query: "tune a guitar action and intonation at the bridge saddle for lighter strings"
+  forbid_guides: "arguments-flags-over-prompts"
+  hard_negative: true
+}
+cases {
+  query: "design a small courtyard garden with shade tolerant perennials and stone paving"
+  forbid_guides: "arguments-required-means-guided"
+  hard_negative: true
+}
+cases {
+  query: "how to file a travel insurance claim for a delayed flight and lost luggage"
+  forbid_guides: "arguments-flags-over-prompts"
+  hard_negative: true
+}

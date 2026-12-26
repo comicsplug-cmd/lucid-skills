@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Held Time — short transaction releasing connection around webhook"
+  language: "python"
+  body: "# Rule: Held time matters more than checked-out time.\n# Why: A connection idle in a transaction pins a snapshot and blocks vacuum for everyone else.\n# Apply: Time out idle transactions and release connections around slow external calls.\n# Release the connection around slow external calls; never hold a transaction open while waiting.\ndef update_with_webhook(pool, order_id, compute_delta, call_webhook):\n    with pool.connection() as conn:\n        with conn.transaction():\n            row = conn.execute(\"select status from orders where id = %s for update\", (order_id,)).fetchone()\n            if row is None:\n                return None\n            new_status = compute_delta(row)\n            conn.execute(\"update orders set status = %s where id = %s\", (new_status, order_id))\n    call_webhook(order_id, new_status)\n    return new_status\n# The connection returns to the pool before call_webhook runs; idle_in_transaction_session_timeout catches leaks.\n# Break: A transaction that genuinely needs the connection may hold it. Connections idled in checked-out state are the defect."
+}
 pitfalls: "A connection idle in a transaction pins a snapshot and blocks vacuum for everyone else."
 pitfalls: "Connections idled in checked-out state are the defect."
 verify {

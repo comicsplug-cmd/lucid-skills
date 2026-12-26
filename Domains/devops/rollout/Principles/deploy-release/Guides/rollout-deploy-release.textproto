@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Deploy ≠ Release — deploy decoupled from feature release"
+  body: "Before:\nDeploy v2.8 to all users at 14:00; new checkout flow is on immediately for everyone; incident at 14:07 requires full rollback deploy taking 12 minutes.\n\nAfter:\nDeploy v2.8 behind flag new_checkout=false at 13:00 -> smoke tests pass -> release flag to internal 5% -> 25% -> 100% over 3 hours while monitoring error rate.\nComparison/rollback: turn flag off in 15 seconds without redeploying; deploy artifact stays in place for debugging and next release.\n\nnote: Deploy ships the artifact; release exposes it to users through a controlled flag. A deploy can succeed while the release is still gated behind a flag or approval. Deploying without a release gate pushes unvetted changes to users."
+}
 pitfalls: "A deploy can succeed while the release is still gated behind a flag or approval."
 verify {
   method: "observation"

@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Avoid Uneven Overload — busiest node versus average load"
+  body: "Load across 4 API nodes (requests/s): node-a 120, node-b 135, node-c 610, node-d 95; average = 240\nMeasurement: p95 latency node-a 70 ms, node-b 78 ms, node-c 410 ms (queue depth 48), node-d 65 ms\n-> Average load looks fine while busiest node is overloaded by sticky sessions / least-loaded estimator lag.\nFix: switch routing to least_outstanding_requests with health checks and per-node connection limits; re-check max p95 not mean.\nnote: Deliberate skew (consistent-hash cache locality / sticky sessions) can beat even load when cache hit rate outweighs tail latency; measure both. {brk}"
+}
 pitfalls: "Response time is set by the busiest node."
 pitfalls: "Averages look healthy while the overloaded node dictates every user's wait."
 pitfalls: "Calling skew a defect without measuring the busiest node is the defect."

@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Equivalence Partitioning — equivalence partitions for discount-code validation"
+  language: "python"
+  body: "# Rule: Test cases cover each equivalence partition at least once, with representatives, not every input.\n# Why: Every member of the same class behaves alike, so testing all inputs repeats evidence while mixing classes can hide a broken rule.\n# Partition inputs into valid and invalid classes, then pick one representative per class.\nimport pytest\n\ndef validate_discount_code(code):\n    if not isinstance(code, str):\n        raise TypeError(\"code must be a string\")\n    cleaned = code.strip().upper()\n    if not cleaned:\n        raise ValueError(\"code is required\")\n    if len(cleaned) < 4 or len(cleaned) > 20:\n        raise ValueError(\"code must be 4-20 characters\")\n    if not cleaned.isalnum():\n        raise ValueError(\"code must be letters and digits only\")\n    if cleaned in {\"EXPIRED\", \"VOID\"}:\n        raise ValueError(\"code is no longer active\")\n    return cleaned\n\n@pytest.mark.parametrize(\"representative\", [\n    \"SAVE10\",      # valid: alphanumeric, length 6, active\n    \"abcd\",        # valid: lowercase, length 4 -> normalised\n    \"A\" * 20,      # valid: maximum length\n    \"\",            # invalid: empty\n    \"   \",         # invalid: whitespace only\n    \"AB\",          # invalid: too short (length 2)\n    \"A\" * 21,      # invalid: too long (length 21)\n    \"SAVE-10\",     # invalid: non-alphanumeric separator\n    \"EXPIRED\",     # invalid: syntactically valid but inactive (business rule class)\n])\ndef test_discount_code_partitions(representative):\n    if representative in {\"SAVE10\", \"abcd\", \"A\" * 20}:\n        assert validate_discount_code(representative) == representative.strip().upper()\n    else:\n        with pytest.raises(ValueError):\n            validate_discount_code(representative)\n\n# One representative per partition; testing every possible bad string repeats evidence without new confidence.\n# Break: When inputs form a tiny finite list of fewer than five possibilities, enumerate each one instead of collapsing them into groups."
+}
 pitfalls: "Test cases cover each equivalence partition at least once, with representatives, not every input."
 verify {
   method: "observation"

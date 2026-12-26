@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Compare the results'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Cross Check — single-method finding validated by a second method"
+  body: "Before:\nFinding: \"login token is MD5 of username + secret\" -> conclusion from reading decompiled pseudo-C only. Team logs it as verified; later testing shows hash includes per-user salt, so the report is wrong.\n\nAfter:\nFinding cross-check log (case 2026-12-08, sample authd.bin):\nMethod 1 (static): decompiled function 0x00401a22 shows call md5_init + loop over username bytes.\nMethod 2 (dynamic): run under ltrace/gdb with credentials alice:alicepw -> capture 3 md5_update calls:\n  1) bytes \"alice\" 2) bytes \"s3cr3t\" (global secret) 3) bytes \"alice\" -> 3 updates confirm salt-like global not per-user when second user bob yields identical 2nd+3rd update values.\n  Run 2 with bob:bobpw -> second/third update identical except username -> cross-checked.\nDisagreement resolved -> report states both methods and exact evidence; no unsupported claim remains.\n-> Check each finding with a second method; record where methods disagree instead of picking the easier answer. {brk}\n\nnote: One method can share the assumption that makes it wrong."
+}
 pitfalls: "Two tools give two answers with no note."
 pitfalls: "The finding has one method."
 verify {

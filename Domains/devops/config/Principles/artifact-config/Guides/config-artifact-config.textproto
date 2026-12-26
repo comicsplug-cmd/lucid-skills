@@ -23,6 +23,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Artifact Config — environment config separated from image artifact"
+  body: "Before:\nDockerfile copies staging.env into the image:\n  COPY staging.env /app/.env\nSame image rebuilt for production when a database URL changes -> two different artifacts and a leak risk.\n\nAfter:\nImage artifact contains code and defaults only:\n  ENTRYPOINT [\"/app/server\"]\nRuntime injects configuration from secret manager / environment:\n  DB_URL=postgres://...\n  FEATURE_FLAG_URL=https://flags.internal\nStartup validates required keys and logs the config source names (not values).\nPromotion: same image digest sha256:9c2... runs in staging and production; only injected config changes.\n\nnote: The artifact is identical across environments; values come from the environment at deploy. Configuration baked into an artifact cannot change without rebuild. Configuration baked into an artifact cannot change without rebuild. Environment-specific values must stay out of the artifact."
+}
 pitfalls: "Environment-specific values embedded in an image couple the artifact to one environment."
 verify {
   method: "observation"

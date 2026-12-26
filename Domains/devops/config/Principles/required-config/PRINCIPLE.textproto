@@ -6,7 +6,7 @@ how: "Treat missing required config as a startup error, not a runtime surprise."
 scope: "Situations in Config that involve required config."
 break_allowed: true
 deliberate_break {
-  condition: "A config key with no default must fail fast if absent. Silently continuing is the defect."
+  condition: "A local developer profile may fall back to a documented fixture when an optional override is missing, but production startup stays strict."
   justification: "In the stated situation the trade-off for 'Required Config' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

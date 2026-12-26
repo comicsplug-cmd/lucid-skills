@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Little's Law — Little's Law concurrency budget"
+  language: "python"
+  body: "# Rule: In-flight work equals arrival rate multiplied by time in system.\n# Why: L = rate x time-in-system holds regardless of arrival or service distributions, so concurrency is a measured product, not a dial.\n# Apply: Size concurrency limits from measured throughput times latency.\nimport math\n# L = arrival rate x time in system; size the concurrency limit from measurements.\ndef concurrency_limit(rate_rps, p95_latency_seconds, headroom=1.3):\n    if rate_rps <= 0 or p95_latency_seconds <= 0:\n        raise ValueError(\"measure rate and latency before sizing concurrency\")\n    in_flight = rate_rps * p95_latency_seconds\n    return max(1, math.ceil(in_flight * headroom))\n\nLIMIT = concurrency_limit(rate_rps=120.0, p95_latency_seconds=0.25)\n# Platform cap: choose min(LIMIT, platform_cap); never guess the number.\n# Why: L = rate x time-in-system holds regardless of arrival or service distributions, so concurrency is a measured product, not a dial."
+}
 pitfalls: "L = rate x time-in-system holds regardless of arrival or service distributions, so concurrency is a measured product, not a dial."
 pitfalls: "Sizing concurrency by guesswork instead of measured rate and latency is the defect."
 verify {

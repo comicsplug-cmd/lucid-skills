@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_MARKUP
+  label: "Notes for Humans — user-facing release notes by audience"
+  language: "markdown"
+  body: "# Release notes — v2.4.0 (2026-12-18)\n\n## What is new\n- Added `--json` output to `tool list` for scripts that need stable fields.\n- `tool sync` now retries transient network failures three times before exiting non-zero.\n\n## What broke\n- Removed deprecated `--old-format` flag (announced in v2.3.0).\n- `tool export` now requires `--output`; running without it exits with status 2 and a hint.\n\n## What to do about it\n- Scripts using `tool export > file.json` should switch to `tool export --output file.json`.\n- Pin `>=2.4,<3` if you consume `tool list` text output; JSON schema is versioned in the `schema_version` field.\n\nDeprecation timeline: `--legacy-auth` stays until v3.0 (earliest 2027-06).\n# Rule: Release notes state what changed for users, not what changed in commits.\n# Break: A changelog entry may be auto-generated for a developer-only tool whose users read commits. Presenting a raw commit log to end users is the defect."
+}
 pitfalls: "A commit log is written for committers under time pressure."
 pitfalls: "Users need the change translated into what they can now do or must now redo."
 pitfalls: "Presenting a raw commit log to end users is the defect."

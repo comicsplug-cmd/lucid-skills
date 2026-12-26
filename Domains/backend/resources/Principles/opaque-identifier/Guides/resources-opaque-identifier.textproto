@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Opaque Identifier — opaque path identifier handling"
+  language: "python"
+  body: "# Rule: An identifier that looks like a number becomes one to the client.\n# Why: Clients do arithmetic on integers and assume the next one exists.\n# Apply: Keep ids opaque strings in the path regardless of the storage type.\n# Identifiers stay opaque strings in the path even if storage uses an integer key.\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass ResourceId:\n    value: str\n\ndef parse_resource_id(raw):\n    if not isinstance(raw, str) or not raw.strip():\n        return None\n    return ResourceId(raw)\n\ndef get_order(order_id: str, store):\n    rid = parse_resource_id(order_id)\n    if rid is None:\n        return 404, {\"error\": \"not_found\"}\n    order = store.fetch(rid.value)\n    if order is None:\n        return 404, {\"error\": \"not_found\"}\n    return 200, order\n# Clients never add 1 to the path id; internal integer ids never appear in URLs.\n# Pitfall: Clients do arithmetic on integers and assume the next one exists."
+}
 pitfalls: "Clients do arithmetic on integers and assume the next one exists."
 pitfalls: "Clients doing arithmetic on path identifiers are the defect."
 verify {

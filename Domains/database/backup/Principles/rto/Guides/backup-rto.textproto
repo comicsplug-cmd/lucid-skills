@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "RTO — timed restore drill on production-like hardware"
+  body: "Drill: restore orders database on 8 vCPU / 32 GB standby host with 480 GB SSD\n00:00 start restore from 2026-12-24 base backup\n00:14 base restore complete\n00:31 WAL replay complete to target LSN\n00:36 application health check passed and writes drained from old primary\nMeasured RTO: 36 minutes -> target 45 minutes PASS\nnote: Timed on hardware matching production. Restoring a 2 GB sample on a laptop does not test RTO. {brk}"
+}
 pitfalls: "Restore time grows with data volume and depends on the hardware doing the restore."
 pitfalls: "An estimate from an idle box is not a number the business can rely on."
 pitfalls: "An untimed restore presented as meeting a target is the defect."

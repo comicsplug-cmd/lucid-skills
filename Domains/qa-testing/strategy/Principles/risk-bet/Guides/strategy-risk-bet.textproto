@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Risk Bet — risk map revised after test cycle"
+  body: "Risk map v1 (2026-11-18, before testing) -> v2 (2026-12-09, after cycle 1)\nV1 assumption: highest risk in reporting queries because SQL joins are complex.\nCycle 1 evidence: 34 exploratory + integration tests found 1 low bug in reporting; 5 of 6 high-severity defects in CSV import encoding and partial-failure retry; incident playbooks untested.\nV2 revision: promote CSV import + retry/idempotency to top risk; demote reporting joins to normal priority; add \"restore from backup\" to high risk.\nNext tests by v2: malformed UTF-16 import, retry after timeout on duplicate webhook, restore drill with 3-month-old backup.\nUpdate cadence: revise the risk map after every test cycle and after each production incident; record the change and the evidence that caused it.\nnote: A risk map may be treated as fact. Never revisiting the risk hypothesis is the defect."
+}
 pitfalls: "The strategy can only test the team's assumptions about where risk lives until evidence arrives."
 pitfalls: "Never revisiting the risk hypothesis is the defect."
 verify {

@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Idle-only — idle and absolute session expiry clocks"
+  language: "python"
+  body: "# Rule: An idle-only session lives forever in a background tab.\n# Why: Activity keeps resetting a clock that was meant to bound exposure.\n# Apply: Expire on both idle and absolute clocks.\nimport time\n\nclass ExpiringSession:\n    \"\"\"Expire on both idle timeout and absolute lifetime clocks; activity resets idle only.\"\"\"\n    def __init__(self, idle_ttl=15 * 60, absolute_ttl=8 * 3600, clock=time.time):\n        self.idle_ttl = idle_ttl\n        self.absolute_ttl = absolute_ttl\n        self.clock = clock\n        self.created_at = clock()\n        self.last_seen_at = self.created_at\n\n    def touch(self):\n        now = self.clock()\n        if self.is_expired(now):\n            return False\n        self.last_seen_at = now\n        return True\n\n    def is_expired(self, now=None):\n        now = self.clock() if now is None else now\n        idle_expired = (now - self.last_seen_at) > self.idle_ttl\n        absolute_expired = (now - self.created_at) > self.absolute_ttl\n        return idle_expired or absolute_expired\n\ndef test_idle_and_absolute_expiry():\n    now = [1000.0]\n    session = ExpiringSession(idle_ttl=60, absolute_ttl=200, clock=lambda: now[0])\n    now[0] += 59\n    assert session.touch() is True\n    now[0] += 59\n    assert session.touch() is True\n    now[0] = 1000.0 + 201\n    assert session.is_expired() is True, \"absolute clock must expire active background tab\"\n    return True\n\n# Break: A display-only public page needs no timeout. A session that never expires absolutely is the defect."
+}
 pitfalls: "Activity keeps resetting a clock that was meant to bound exposure."
 pitfalls: "A session that never expires absolutely is the defect."
 verify {

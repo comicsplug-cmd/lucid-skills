@@ -1,12 +1,12 @@
 id: "boundary-values"
 name: "Boundary Values"
 law: "Tests include representatives of boundary values in a range, where faults concentrate."
-why: "Tests include representatives of boundary values in a range, where faults concentrate."
+why: "Faults cluster at the edges of a domain, so off-by-one and limit bugs hide where typical samples never look."
 how: "Test the minimum, maximum, just inside and just outside every range and count boundary before sampling any interior."
 scope: "Situations in Unit Tests that involve boundary values."
 break_allowed: true
 deliberate_break {
-  condition: "Only typical values may be tested. Skipping edges at minimum and maximum is the defect."
+  condition: "A quick smoke test of one nominal input is acceptable when validating connectivity, while full range boundaries remain part of the test suite."
   justification: "In the stated situation the trade-off for 'Boundary Values' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

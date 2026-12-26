@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_MARKUP
+  label: "Subcommand Help — subcommand --help specimen"
+  language: "text"
+  body: "# Rule: Every subcommand carries its own help, sized to the task.\n# Why: Help that stops at the top level leaves the actual work undocumented. Subcommands are where users spend their time.\n# Apply: Give each subcommand a help text with a description and a working example.\nNAME\n  tool pull - download an artifact from the registry\n\nSYNOPSIS\n  tool pull --tag TAG [--output PATH]\n\nDESCRIPTION\n  Downloads one artifact tag and verifies its checksum before writing the output file.\n\nOPTIONS\n  --tag TAG       Artifact tag to pull (required)\n  --output PATH   Destination file; defaults to ./artifact.tar\n\nEXAMPLES\n  tool pull --tag 2.4.1\n  tool pull --tag 2.4.1 --output build/app.tar\n# Every subcommand supports `tool pull --help` with at least one working invocation.\n# Break: A subcommand with no options may share the parent's help. As long as `tool sub --help` still works and shows its example."
+}
 pitfalls: "Help that stops at the top level leaves the actual work undocumented."
 pitfalls: "Subcommands are where users spend their time."
 verify {

@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Total — unit cost beside total spend"
+  body: "Reporting period: November 2026\nTotal cloud spend: $47,200\nUnit economics reported beside total:\n  per 1,000 API requests -> $0.31 (before $0.36)\n  per active tenant -> $14.80 (before $13.90)\n  per CI build -> $1.15 (before $1.30)\n-> Total rose 6% while request volume rose 23%, so unit cost per request fell 14%; tenant cost rose because two large tenants added storage.\nnote: Total spend alone hides efficiency and growth; report the unit that matches each service's product. During a one-off migration without recurring traffic, a plain total may be enough. {brk}"
+}
 pitfalls: "Cost per request isolates a change in unit economics from a change in volume."
 verify {
   method: "observation"

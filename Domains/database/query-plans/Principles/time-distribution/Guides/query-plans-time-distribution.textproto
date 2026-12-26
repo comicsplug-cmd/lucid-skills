@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Time Distribution — work ranked by total execution time"
+  body: "pg_stat_statements top queries by total_exec_time over 24h:\n1. select ... from orders where customer_id = $1 -> calls 4,120,000, mean 0.4 ms, total 1,648 s (32% of DB time)\n2. report_daily_sales ... -> calls 24, mean 18,000 ms, total 432 s (8% of DB time)\n3. expensive export query -> calls 2, mean 45,000 ms, total 90 s (2% of DB time)\n-> Worst single plan (#3) is only 2% of load; the cheap-looking frequent lookup (#1) dominates total time and needs an index or cache.\nnote: Rank optimisation work by total time across calls, then inspect the worst plan inside that query. {brk}"
+}
 pitfalls: "A query running twice a day matters less than a 400ms query running ten thousand times."
 pitfalls: "Assuming each node costs what its share of rows suggests is the defect."
 verify {

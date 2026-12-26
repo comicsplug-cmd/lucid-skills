@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Unanswered Comments — resolved review thread specimen"
+  body: "reviewer (line 42): This loop loads every child row; can we batch by parent id?\nauthor reply 1 [Agree]: Switched to one IN (...) query per 100 parents, added a query-count test -> resolved in commit 9c1e2ab.\nauthor reply 2 [Disagree]: Keeping the sequential loop because each call mutates external state and must stay ordered; see the ordering note in ADR-7 -> resolved with reasoning.\nauthor reply 3 [Follow-up]: Valid concern but out of scope here -> opened issue #518, linked in PR checklist, assigned to @dana for next sprint.\nnote: Every thread ends with one of the three outcomes: agreed change, reasoned disagreement, or dated follow-up task. {brk}"
+}
 pitfalls: "Unanswered comments leave decisions dangling and trust eroding."
 verify {
   method: "observation"

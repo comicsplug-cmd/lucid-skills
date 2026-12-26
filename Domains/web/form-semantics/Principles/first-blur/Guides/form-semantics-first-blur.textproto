@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "First Blur — blur-first validation then validate-on-input after error"
+  language: "javascript"
+  body: "// Rule: Validating before the first blur punishes composition.\n// Why: An error on the first keystroke fires mid-IME for Japanese and Chinese input. It tells the user they are wrong while they still form a word.\n// Apply: Validate on blur, then on input only after an error exists.\n// Validate on blur; after the first error, validate on input to confirm the fix quickly.\nfunction createFieldValidator(input, validate) {\n  let blurred = false;\n  let hasError = false;\n  const errorEl = document.getElementById(`${input.id}-error`);\n\n  function render(message) {\n    hasError = Boolean(message);\n    input.setAttribute('aria-invalid', String(hasError));\n    errorEl.textContent = message || '';\n    errorEl.hidden = !hasError;\n  }\n\n  input.addEventListener('blur', () => {\n    blurred = true;\n    render(validate(input.value));\n  });\n\n  input.addEventListener('input', () => {\n    if (blurred && hasError) {\n      render(validate(input.value)); // live recovery only after an error exists\n    }\n  });\n\n  input.form?.addEventListener('submit', (event) => {\n    const message = validate(input.value);\n    render(message);\n    if (message) {\n      event.preventDefault();\n      input.focus();\n    }\n  });\n}\n\ncreateFieldValidator(document.getElementById('email'), (value) => {\n  if (!value) return 'Enter your email address';\n  if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(value)) return 'Enter an address like name@example.com';\n  return '';\n});\n// Do not validate on every keystroke before blur: it fires mid-IME composition and scolds before the user finished.\n// Break: Validation may run on input for a field the user has already left once. Erroring on the first keystroke, especially during composition, is the defect."
+}
 pitfalls: "An error on the first keystroke fires mid-IME for Japanese and Chinese input."
 pitfalls: "It tells the user they are wrong while they still form a word."
 pitfalls: "Erroring on the first keystroke, especially during composition, is the defect."

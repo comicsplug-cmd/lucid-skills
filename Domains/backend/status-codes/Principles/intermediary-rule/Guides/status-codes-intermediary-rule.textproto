@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Intermediary Rule — intermediary-aware status selection"
+  language: "python"
+  body: "# Rule: The status code is the part every intermediary acts on.\n# Why: Caches, proxies, retries and load balancers see the code and not the body. A wrong code makes them cache, retry or route the wrong thing.\n# Apply: Choose the code for what intermediaries must do, then let the body explain to the.\n# Pick the status for what caches, proxies and retries must do; the body explains to humans.\nSTATUS_CONTRACT = {\n    \"created\": (201, \"store\", \"no_retry\"),\n    \"accepted\": (202, \"do_not_store\", \"poll_status\"),\n    \"not_modified\": (304, \"revalidate\", \"use_cached\"),\n    \"too_many\": (429, \"do_not_store\", \"retry_after\"),\n    \"unavailable\": (503, \"do_not_store\", \"retry_with_backoff\"),\n}\n\ndef status_for(outcome):\n    if outcome not in STATUS_CONTRACT:\n        return 500, {\"error\": \"unmapped_outcome\"}\n    code, cache_behavior, retry_hint = STATUS_CONTRACT[outcome]\n    return code, {\"outcome\": outcome, \"cache\": cache_behavior, \"retry\": retry_hint}\n# Pitfall: Caches, proxies, retries and load balancers see the code and not the body."
+}
 pitfalls: "Caches, proxies, retries and load balancers see the code and not the body."
 pitfalls: "A wrong code makes them cache, retry or route the wrong thing."
 pitfalls: "A status chosen only for the body's sake is the defect."

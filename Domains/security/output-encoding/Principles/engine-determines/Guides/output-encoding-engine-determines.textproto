@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Engine Determines — template contexts and escaping rules"
+  body: "Template engine: Jinja2 with autoescape enabled for .html templates only\nContext escaping table (reviewed for invoice page):\n  HTML text -> autoescaped (<, >, &, \", ') -> use {{ invoice.customer_name }} directly\n  HTML attribute value -> autoescaped -> always quote attributes: <a title=\"{{ invoice.ref }}\">\n  URL query parameter -> autoescape does NOT URL-encode -> use |urlencode: <a href=\"/search?q={{ q|urlencode }}\">\n  JavaScript data block -> autoescape does NOT safely escape JS/JSON -> serialize with |tojson and never interpolate into inline script strings\n  CSS value -> no autoescape -> whitelist class names or use data attributes instead of style=\"color: {{ user_color }}\"\n  Email plain text header -> CRLF injection possible -> strip newlines and encode header per RFC 2047\n-> Know which contexts the engine escapes and handle the rest explicitly; autoescape alone is not context coverage.\nThe rendering engine's rules determine the escaping, not the programmer's habits. A templating engine with correct auto-escaping may be relied on. Escaping by habit without knowing the engine's rules is the defect."
+}
 pitfalls: "Auto-escaping templates cover some contexts and not others, so output that looks escaped can still be live in the uncovered one."
 pitfalls: "Escaping by habit without knowing the engine's rules is the defect."
 verify {

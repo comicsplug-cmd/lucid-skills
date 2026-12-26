@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Spanning Invariant — cross-table order total invariant trigger"
+  language: "sql"
+  body: "# Rule: An invariant spanning tables has no single constraint to live in.\n# Why: This is the point where the database cannot carry the rule and the application becomes the enforcement.\n# Apply: Name that boundary and put the cross-table check in one place, with a test.\n-- Cross-table invariant lives in one constraint or trigger with a regression test.\ncreate or replace function check_order_item_total()\nreturns trigger language plpgsql as $$\ndeclare\n    mismatch integer;\nbegin\n    select count(*) into mismatch\n    from orders o\n    join (select order_id, sum(quantity * unit_price_cents) as total\n          from order_items where order_id = new.order_id group by order_id) i\n      on i.order_id = o.id\n    where o.id = new.order_id and o.total_cents <> i.total;\n\n    if mismatch > 0 then\n        raise exception 'order % total does not match item lines', new.order_id;\n    end if;\n    return new;\nend;\n$$;\n\ndrop trigger if exists order_item_total_check on order_items;\ncreate trigger order_item_total_check\nafter insert or update on order_items\nfor each row execute function check_order_item_total();\n-- Break: An invariant checked once at import time may live outside. Cross-table invariants left to each writer are the defect."
+}
 pitfalls: "This is the point where the database cannot carry the rule and the application becomes the enforcement."
 pitfalls: "Cross-table invariants left to each writer are the defect."
 verify {

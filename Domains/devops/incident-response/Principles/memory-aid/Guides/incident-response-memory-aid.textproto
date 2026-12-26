@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Memory Aid — short task-focused tested runbook"
+  body: "RUNBOOK: orders worker queue backlog (owner: orders-oncall; last drilled 2026-11-20)\n1. Check queue depth and oldest message age -> dashboard link.\n2. If oldest > 15 min: scale workers from 4 to 8 -> command: kubectl scale deploy/orders-worker --replicas=8\n3. If errors are poison messages: inspect DLQ sample -> command: tool dlq peek orders-dlq --limit 5\n4. If DB CPU > 90%: roll back last deploy -> command: tool rollback orders --to previous\n5. Update incident channel with queue depth, worker count, and next check time.\nDrill result: completed in 7 minutes; step 4 command path verified; missing metric link added.\nnote: Keep the runbook to commands that work under stress; test each step in a drill and delete stale procedures. {brk}"
+}
 pitfalls: "Under pressure, engineers rely on memory, not documents they have never opened."
 verify {
   method: "observation"

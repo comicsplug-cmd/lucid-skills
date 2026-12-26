@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Actionable Ask — vague review request versus specific ask"
+  body: "Before:\nPR: \"Ready for review. Please take a look when you can. Thanks!\"\n\nAfter:\nPR: \"Ready for review. Please check two things: (1) the retry loop in worker.go lines 80-120 — does the backoff cap allow a duplicate charge? (2) the migration in 0007_orders.sql — is the index added without a table lock? Skipped: UI copy and README; tested with make test and a staging dry-run.\"\n\nnote: Name the files, questions, and what is out of scope. A vague review request gets vague feedback or none at all."
+}
 pitfalls: "A vague review request gets vague feedback or none at all."
 verify {
   method: "observation"

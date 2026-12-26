@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Refusal — page rendering and test path with optional scripts refused"
+  language: "javascript"
+  body: "// Rule: Refusal is a state the page must render.\n// Why: Most paths are tested with consent granted, while the refused path removes analytics, fonts and scripts and is what users who decline actually see.\n// Apply: Make the page work with nothing loaded and test that path.\n// Refusal is a first-class state: the page renders and remains usable with nothing optional loaded.\nconst consent = JSON.parse(localStorage.getItem('privacy-consent') || '{\"decision\":\"rejected\"}');\nconst optionalAllowed = consent.decision === 'accepted' && consent.categories?.analytics === true;\n\nfunction loadOptionalScripts() {\n  const optional = [\n    { src: '/static/analytics-v2.js', integrity: 'sha384-...' },\n    { src: '/static/session-replay.js', integrity: 'sha384-...' },\n  ];\n  if (!optionalAllowed) {\n    document.documentElement.dataset.consent = 'refused';\n    return [];\n  }\n  return optional.map(({ src, integrity }) => {\n    const script = document.createElement('script');\n    script.src = src;\n    script.integrity = integrity;\n    script.async = true;\n    document.body.appendChild(script);\n    return script;\n  });\n}\n\nloadOptionalScripts();\n\n// Playwright test for refused path:\n// localStorage.setItem('privacy-consent', JSON.stringify({decision:'rejected'}));\n// expect zero requests to analytics/session-replay; add-to-cart, search, checkout link and article text work.\n// Break: Features that genuinely require consent may be disabled on refusal. A page that breaks, or loads the vendors anyway, is the defect."
+}
 pitfalls: "Most paths are tested with consent granted, while the refused path removes analytics, fonts and scripts and is what users who decline actually see."
 pitfalls: "A page that breaks, or loads the vendors anyway, is the defect."
 verify {

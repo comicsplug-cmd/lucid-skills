@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Materialized Assets — named asset materialization record"
+  language: "python"
+  body: "# Rule: Each pipeline step materializes a named asset into persistent storage.\n# Why: A step whose output exists only in a job's memory has no recorded existence. Downstream consumers cannot tell what was produced, when, or by which run.\n# Apply: Name every step's output as an asset and record its materialization.\n# Every step names its output asset and records when it was materialized.\nfrom datetime import datetime, timezone\n\ndef materialize(asset_name, compute, store):\n    rows = compute()\n    if not rows:\n        return {\"asset\": asset_name, \"state\": \"skipped\", \"rows\": 0}\n    store[asset_name] = {\n        \"materialized_at\": datetime.now(timezone.utc).isoformat(),\n        \"rows\": len(rows),\n        \"location\": f\"warehouse/marts/{asset_name}\",\n    }\n    return store[asset_name]\n\nCATALOG = {}\nresult = materialize(\"orders_daily\", lambda: [{\"order_id\": \"o1\"}], CATALOG)\nassert result[\"rows\"] == 1 and \"materialized_at\" in result\n# Downstream jobs read the recorded asset, not a job's in-memory DataFrame.\n# Break: A pure intermediate step may stay in memory when it is not a named asset and nothing downstream depends on it. Hiding a shared output in job memory is the defect."
+}
 pitfalls: "A step whose output exists only in a job's memory has no recorded existence."
 pitfalls: "Downstream consumers cannot tell what was produced, when, or by which run."
 pitfalls: "Hiding a shared output in job memory is the defect."

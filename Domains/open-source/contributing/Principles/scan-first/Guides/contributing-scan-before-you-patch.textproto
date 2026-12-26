@@ -29,10 +29,9 @@ steps {
   expected: "Observable result after completing 'Match the project's commit and test conventions rather than your own'"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Scan First code artifact 1"
-  language: "bash"
-  body: "# Scan first: does this project accept outside contributions, and how?\ngh repo view OWNER/REPO --json description,licenseInfo\nls CONTRIBUTING.md README.md 2>/dev/null\n# Recent merged changes: style, size, review norms.\ngh pr list --repo OWNER/REPO --state merged --limit 10\n# Commit message conventions.\ngit log --oneline -15"
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Scan First — project rules scanned before writing a patch"
+  body: "Before:\nContributor forks repo and implements a 500-line feature on main without reading CONTRIBUTING.md. Maintainer closes PR: project only accepts changes after an accepted design issue, and uses a different formatter.\n\nAfter:\nContributor scan before writing code:\n1. Read README.md and CONTRIBUTING.md -> contributions require a design issue first and use `just fmt`.\n2. Read GOVERNANCE.md -> feature scope for this release excludes new dependencies.\n3. Search open issues for existing discussion -> found #418 proposal with maintainer decision \"accepted, needs implementation\".\n4. Comment on #418 with implementation plan -> maintainer confirms approach -> then write patch against the agreed design.\n-> Ten minutes of scanning finds the accepted issue, the required formatter, and the dependency rule before hours of wasted implementation. {brk}\n\nnote: Check whether the project accepts contributions at all before investing hours in a patch."
 }
 pitfalls: "Patching a project that does not merge outside work → hours spent for nothing."
 pitfalls: "A 2,000-line pull request → reviewed carelessly or not at all."

@@ -29,10 +29,10 @@ steps {
   expected: "Observable result after completing 'Add automated checks and manual approval gates between rollout stages'"
 }
 artifacts {
-  kind: ARTIFACT_KIND_CODE
-  label: "Blast Radius code artifact 1"
-  language: "python"
-  body: "previous_digest = 'sha256:abc123'\nprint('rollback to:', previous_digest)"
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Blast Radius — canary rollout with blast radius gates"
+  language: "yaml"
+  body: "# argo-rollouts/checkout.yaml — progressive rollout with gates between stages\napiVersion: argoproj.io/v1alpha1\nkind: Rollout\nmetadata:\n  name: checkout\nspec:\n  replicas: 20\n  strategy:\n    canary:\n      steps:\n        - setWeight: 5\n        - pause: { duration: 5m }\n        - analysis:\n            templates: [{ templateName: success-rate }]\n        - setWeight: 25\n        - pause: { duration: 10m }\n        - analysis:\n            templates: [{ templateName: success-rate }]\n        - setWeight: 100\n      analysis:\n        templates:\n          - templateName: success-rate\n            args:\n              - name: service\n                value: checkout\n  template:\n    spec:\n      containers:\n        - name: checkout\n          image: registry.example/checkout@sha256:9c2d1f7a8b9c0d1e2f3a4b5c6d7e8f9012345678abcdef0123456789abcdef0123\n# Gate every stage on error rate and p95; rollback automatically to previous digest if analysis fails.\n# A change that touches every customer at once is a blast radius with no containment."
 }
 pitfalls: "A change that touches every customer at once is a blast radius with no containment."
 pitfalls: "Rollback from a moved branch is a rebuild, not a revert."

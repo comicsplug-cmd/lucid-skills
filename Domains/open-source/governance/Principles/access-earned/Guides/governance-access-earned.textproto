@@ -28,6 +28,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Access Earned — contributor-to-maintainer track record"
+  body: "Candidate: @rhea — 8-month track record in repository github.com/example/tool\n  Care evidence:\n  - 23 merged PRs over 6 months with tests and review follow-through; 0 abandoned PRs.\n  - Reviewed 40 PRs with reasoned comments; helped three newcomers land first changes.\n  - Triaged 60 issues, reproduced bugs and wrote release notes for v2.3 and v2.4.\n  - Handled one incident response thread and updated the rollback runbook.\nDecision: Maintainer team nominates @rhea for committer access -> 5-day comment period -> no objections -> access granted with scoped triage + write rights, not admin.\nNote: emergency access during an incident was granted quickly to an existing trusted maintainer with post-incident review. {brk}"
+}
 pitfalls: "Access granted on enthusiasm alone is revoked in conflict."
 pitfalls: "Access earned through care survives disagreement."
 pitfalls: "Granting it to a newcomer on enthusiasm alone is the defect."

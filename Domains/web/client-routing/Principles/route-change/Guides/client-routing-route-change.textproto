@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Route Change — route change focus new heading and announce title once"
+  language: "javascript"
+  body: "// Rule: A route change is a page load for assistive technology.\n// Why: Without moving focus, a keyboard user stays at the old link and tabbing restarts from the wrong place. Without an announcement, a screen reader sees a silent swap.\n// Apply: Move focus to the new heading and announce the title once.\n// A client-side route change must move focus to the new heading and announce the new title once.\nconst announcer = document.getElementById('route-announcer');\n\nasync function renderRoute(path, { moveFocus = true } = {}) {\n  const response = await fetch(`/partials${path}`, { headers: { Accept: 'text/html' } });\n  const html = await response.text();\n  const main = document.querySelector('main');\n  main.innerHTML = html;\n  const heading = main.querySelector('h1');\n  document.title = `${heading ? heading.textContent.trim() : 'Page'} | Example`;\n  if (announcer) {\n    announcer.textContent = '';\n    requestAnimationFrame(() => { announcer.textContent = `Navigated to ${document.title}`; });\n  }\n  if (moveFocus && heading) {\n    heading.setAttribute('tabindex', '-1');\n    heading.focus({ preventScroll: false });\n  }\n}\n\nwindow.addEventListener('popstate', () => renderRoute(location.pathname));\n// In-place updates such as sorting a table take moveFocus: false; they need no route announcement.\n// Break: An in-place update with no navigation, such as sorting a table, need not move focus. Swapping route content silently is the defect."
+}
 pitfalls: "Without moving focus, a keyboard user stays at the old link and tabbing restarts from the wrong place."
 pitfalls: "Without an announcement, a screen reader sees a silent swap."
 pitfalls: "Swapping route content silently is the defect."

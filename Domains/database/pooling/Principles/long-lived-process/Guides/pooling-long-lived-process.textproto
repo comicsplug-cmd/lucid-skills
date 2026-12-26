@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Long-Lived Process — shared pooler in front of long-lived workers"
+  body: "Before: 20 serverless/sidecar instances each open 5 direct connections -> 100 server connections held open during idle periods, hitting max_connections\nAfter: all clients connect to PgBouncer in transaction mode (pool_mode=transaction, default_pool_size=40, reserve_pool_size=5)\n  Real server concurrency limit = 45 server connections; idle clients hold no server slot\n  Long-lived workers check out a connection per transaction, not per process\n-> Application pool sizes become client-side queues and must be small; the pooler size is the true database concurrency limit.\nnote: Treat the pooler's pool size as the capacity to alert on, and keep it below max_connections with reserve for admin. {brk}"
+}
 pitfalls: "Each invocation arrives with its own connection and no per-process pool survives to the next."
 pitfalls: "Assuming long-lived clients behind serverless scale-out is the defect."
 verify {

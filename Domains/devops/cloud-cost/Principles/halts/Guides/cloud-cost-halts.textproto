@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CONFIG
+  label: "Halts — budget alerts with owner and monthly review"
+  language: "yaml"
+  body: "# cloud-budget.yaml — budgets are alerts with an owner, reviewed monthly\nbudgets:\n  - name: production-monthly\n    account: prod-4821\n    amount_usd: 40000\n    owner: platform-oncall\n    thresholds:\n      - percent: 60\n        notify: [platform-costs, slack:#finops]\n      - percent: 85\n        notify: [platform-oncall, slack:#finops]\n      - percent: 100\n        notify: [cto, slack:#incidents]\n    review: monthly top-5 cost lines with cost-centre owners\n  - name: sandbox-monthly\n    account: sandbox-9910\n    amount_usd: 500\n    owner: dev-experience\n    hard_stop: true\n    reason: no production traffic; stop runaway test jobs\n# A sandbox account with no production traffic may use a hard spend cap to stop runaway test jobs."
+}
 pitfalls: "A hard stop converts a cost signal into customer impact."
 verify {
   method: "observation"

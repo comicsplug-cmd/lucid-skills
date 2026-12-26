@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Pruning — partition pruning plan comparison"
+  body: "Query predicate: where created_at >= '2026-11-01' and created_at < '2026-12-01'\nEXPLAIN before: Append (actual rows=0) -> Seq Scan on events_2025_01 ... events_2026_12 (scanned 24 partitions)\nEXPLAIN after partitioning by range(created_at) monthly: Append (actual rows=18204)\n  Subplans Removed: 22; Seq Scan on events_2026_11 (actual rows=18204)\n-> Query prunes to one monthly partition when the key is the bare partition column.\nnote: Choose the partition key from real query predicates; if most queries filter tenant_id, partition by tenant or don't partition on time alone. {brk}"
+}
 pitfalls: "The planner skips children based on the predicate on the key, so a query filtering another column visits every one."
 pitfalls: "Partitions whose queries never prune are the defect."
 verify {

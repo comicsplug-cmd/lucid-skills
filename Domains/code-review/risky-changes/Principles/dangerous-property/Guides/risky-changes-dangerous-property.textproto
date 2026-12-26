@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Dangerous Property — second-reviewer trigger paths"
+  body: "Require two approvals and mark the PR with label risky-change when the diff touches:\n- Authentication, session handling, authorization checks, password or token storage, cryptography.\n- Money movement, refunds, pricing, invoices, tax or currency conversion.\n- Persistent data: migrations, backfills, deletion jobs, backups, replication settings.\n- Infrastructure permissions, secrets, CI release credentials, or dependency install scripts.\nHow to apply:\n1. Author adds the risky-change label and lists the dangerous property in the PR body.\n2. A second reviewer checks rollback and test evidence before the first approval.\n3. Squash or block merge until both approvals are present and CI is green.\nBounded exception: {brk}\nReject if: {pit}"
+}
 pitfalls: "Mistakes in these areas have the highest cost and are hardest to undo."
 verify {
   method: "observation"

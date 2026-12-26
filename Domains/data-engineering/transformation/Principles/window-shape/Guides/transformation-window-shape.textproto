@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Window Shape — explicit window partition order frame"
+  language: "sql"
+  body: "# Rule: Row-wise transformations state their window: whole table, partition, or running frame.\n# Why: An unstated window makes an aggregate ambiguous: the same query means a total, a group subtotal. A running sum depending on a clause nobody can see.\n# Apply: Name the partition and ordering of every window calculation in the model.\n-- Name the partition, ordering and frame of every window calculation.\nSELECT\n    customer_id,\n    order_id,\n    created_at,\n    SUM(total_cents) OVER (\n        PARTITION BY customer_id\n        ORDER BY created_at, order_id\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS running_total_cents\nFROM orders\nWHERE status = 'paid';\n-- if the partition is omitted the same query becomes a global running total, not per customer.\n-- if two orders share created_at, order_id makes the frame deterministic.\n-- Break: A plain aggregate over the whole table may omit a frame clause when the whole-table window is the obvious intent. Leaving partition or order unstated is the defect."
+}
 pitfalls: "An unstated window makes an aggregate ambiguous: the same query means a total, a group subtotal."
 pitfalls: "A running sum depending on a clause nobody can see."
 pitfalls: "Leaving partition or order unstated is the defect."

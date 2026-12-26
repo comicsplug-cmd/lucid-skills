@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Signals Predictable — signal handlers with 128+signal exit codes"
+  language: "python"
+  body: "# Rule: Interruption by signal exits with behaviour callers can predict.\n# Why: Signals are how schedulers and users stop tools. Unpredictable exits on signal break cleanup, logging and retry logic around them.\n# Apply: Handle termination signals so state is left consistent and the exit is.\nimport signal, sys, tempfile, os\n# Handle termination signals so temporary state is removed and the exit code stays conventional.\ndef run(*, cleanup):\n    def handle(signum, frame):\n        cleanup()\n        sys.exit(128 + signum)\n    signal.signal(signal.SIGINT, handle)\n    signal.signal(signal.SIGTERM, handle)\n    workdir = tempfile.mkdtemp(prefix=\"tool-\")\n    try:\n        return workdir\n    except KeyboardInterrupt:\n        cleanup()\n        sys.exit(130)\n# SIGINT exits 130, SIGTERM exits 143; partial output files are never left behind.\n# Pitfall: Signals are how schedulers and users stop tools."
+}
 pitfalls: "Signals are how schedulers and users stop tools."
 pitfalls: "Unpredictable exits on signal break cleanup, logging and retry logic around them."
 verify {

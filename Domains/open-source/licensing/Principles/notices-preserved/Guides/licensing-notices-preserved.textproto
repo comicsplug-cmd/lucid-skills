@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Notices Preserved — license and notice preservation release check"
+  body: "Before publishing any release artifact (source tarball, container image, binary bundle):\n- [ ] LICENSE file from repository root copied verbatim into artifact root.\n- [ ] NOTICE file copied verbatim when the project or bundled dependencies ship one.\n- [ ] Third-party license inventory regenerated for every dependency change; attribution file included in docs/THIRD_PARTY.\n- [ ] Container image labels include org.opencontainers.image.source and licenses; source offer available where copyleft requires it.\n- [ ] Installer or npm/PyPI package includes license field matching the LICENSE file.\n- [ ] Spot-check a downloaded artifact from the release page -> confirm LICENSE/NOTICE present and human-readable.\nBounded exception: a single-user internal copy may omit NOTICE when the license allows it; stripping notices from distributed copies voids the license grant.\nReject if: The permission to use, copy and change is granted on the condition of attribution surviving every copy."
+}
 pitfalls: "The permission to use, copy and change is granted on the condition of attribution surviving every copy."
 pitfalls: "Stripped notices void the deal the license offered."
 pitfalls: "Stripping notices from redistributed copies is the defect."

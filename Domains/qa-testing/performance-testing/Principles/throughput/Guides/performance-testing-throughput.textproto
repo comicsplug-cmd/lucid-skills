@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Throughput — throughput result tied to event stream and latency"
+  body: "Test run 2026-12-15 — checkout API throughput measurement\nTraffic model: production mix (61% cart read, 22% add item, 11% checkout) from 2026-11 gateway logs\nLoad: 600 arrivals/s for 10 min -> 360,000 events sent; 359,982 completed (99.995%)\nObserved:\n  Completed throughput: 598 req/s at p95 380 ms, p99 1.1 s (within thresholds)\n  At 900 arrivals/s: completed 742 req/s, p95 2.6 s, error 4.1% -> saturation point between 600 and 900 arrivals/s\nBottleneck: database connection pool wait; pool 20 -> 35 raises stable throughput to 810 req/s in re-test.\n-> A throughput number only describes the traffic model it used; report request mix, arrival rate, completed rate, latency and error rate together. A throughput number may be mistaken for system capacity. Confusing test traffic with system limit is the defect."
+}
 pitfalls: "Request mix, arrival shape, and data volume decide which bottleneck appears."
 pitfalls: "Confusing test traffic with system limit is the defect."
 verify {

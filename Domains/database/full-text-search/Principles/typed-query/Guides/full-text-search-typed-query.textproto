@@ -18,6 +18,12 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CODE
+  label: "Typed Query — parsed websearch_to_tsquery search"
+  language: "python"
+  body: "# Rule: A query the user typed is not a query string.\n# Why: Apostrophes and operators in the input turn a concatenated tsquery into a syntax error or an injection surface.\n# Apply: Parse input into the query with a search parser.\n# Parse user text into a structured query through the database search parser; never concatenate syntax.\ndef search_documents(conn, raw_input, limit=20):\n    query = (raw_input or \"\").strip()\n    if not query:\n        return []\n    rows = conn.execute(\n        \"select id, title from documents \"\n        \"where search_vector @@ websearch_to_tsquery('english', %s) \"\n        \"order by ts_rank_cd(search_vector, websearch_to_tsquery('english', %s)) desc, id desc \"\n        \"limit %s\",\n        (query, query, min(limit, 100)),\n    ).fetchall()\n    return rows\n# websearch_to_tsquery handles quotes, OR and -exclusion without letting caller syntax reach SQL.\n# Pitfall: Apostrophes and operators in the input turn a concatenated tsquery into a syntax error or an injection surface."
+}
 pitfalls: "Apostrophes and operators in the input turn a concatenated tsquery into a syntax error or an injection surface."
 pitfalls: "User text concatenated into a query string is the defect."
 verify {

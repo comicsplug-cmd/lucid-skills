@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_WORKED_EXAMPLE
+  label: "Reasoning Shown — verdict-only review versus reasoning-bearing review"
+  body: "Before:\nReviewer: \"Approved.\" / \"Needs changes.\"\n\nAfter:\nDecision: Request changes.\nReason: The retry path catches all exceptions and retries non-idempotent POST /charges; a timeout after the bank commits will double-charge the customer. Evidence: lines 88-96 plus the charge endpoint contract. Required: retry only on 503/429 and pass an Idempotency-Key.\nWhat would change my verdict: a test showing the duplicate POST is deduped server-side.\n\nnote: A decision records the evidence and the condition that flips it. Conclusions without reasoning teach nothing and invite argument."
+}
 pitfalls: "Conclusions without reasoning teach nothing and invite argument."
 verify {
   method: "observation"

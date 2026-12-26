@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_SPECIMEN
+  label: "Fixture Ownership — test fixture ownership and review schedule"
+  body: "Fixture registry (tests/fixtures/OWNERS.md, reviewed each quarter):\n  orders_sample.sql | owner: checkout-team (@mira) | contains 12 orders, 3 refunds, 2 currencies | review: 2027-01-10 | used by 18 tests\n  users_org.json | owner: identity-team (@obs) | 4 roles x 2 tenants | review: 2027-02-01 | used by 11 tests\n  payments_seed.csv | owner: payments-team (@tess) | 6 statuses, 1 declined card fixture | review: 2026-12-20 (overdue -> reviewed 2026-12-22; removed expired 2024 card expiry)\nReview rule: owner confirms the fixture still matches current schema and business rules, updates anonymized data, or retires it.\nNext review: quarterly on first Monday; overdue ownership warns in CI and blocks merging new tests that use unowned fixtures.\nnote: Every fixture has an owner who can change or retire it; unowned test data drifts and causes unexplained failures. A fixture may be owned by no one. Unowned test data drifting is the defect."
+}
 pitfalls: "Unowned test data drifts and becomes a source of unexplained failures."
 pitfalls: "Unowned test data drifting is the defect."
 verify {

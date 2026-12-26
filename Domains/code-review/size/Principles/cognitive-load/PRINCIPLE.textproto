@@ -6,7 +6,7 @@ how: "Split changes until a reviewer can hold them in working memory."
 scope: "Situations in Size that involve cognitive load."
 break_allowed: true
 deliberate_break {
-  condition: "Review comprehension is bounded by working memory, not line count."
+  condition: "A repetitive rename produced by an IDE refactor may stay in one patch when reviewers verify it with compiler output instead of reading every hunk."
   justification: "In the stated situation the trade-off for 'Cognitive Load' changes so the exception is justified."
   cost_or_risk: "Departing from the default rule risks the failure named in 'why'; keep the exception narrow."
 }

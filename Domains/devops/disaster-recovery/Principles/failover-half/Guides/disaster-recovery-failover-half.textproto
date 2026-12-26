@@ -18,6 +18,11 @@ steps {
   condition: "always"
   expected: "Observable result after completing 'Run the checks below on the result before you ship it'"
 }
+artifacts {
+  kind: ARTIFACT_KIND_CHECKLIST_SPEC
+  label: "Failover Half — failover and fail-back runbook with reconciliation"
+  body: "Runbook: database region failover (owner: db-oncall, tested quarterly)\nFailover phase:\n- [ ] Confirm primary failure and promote standby -> record promotion timestamp and fencing token (owner: db-oncall)\n- [ ] Update application connection endpoint / DNS -> verify write probe succeeds (owner: app-oncall)\n- [ ] Announce degraded features and current RPO window (owner: incident commander)\nFail-back phase (part of the same runbook):\n- [ ] Rebuild old primary as a replica from the promoted leader -> wait until replay lag < 5 s (owner: db-oncall)\n- [ ] Reconcile rows written during divergence with an idempotent backfill or conflict report -> record row counts (owner: data-oncall)\n- [ ] Planned switchback during low traffic -> verify writes and lag after switch; keep old leader reachable for 24 h (owner: db-oncall)\nExit criterion: writes land on primary, replica lag < 5 s, reconciliation report signed off.\nBounded exception: A read-only replica promoted for a planned maintenance window may return to primary once the original leader is confirmed healthy."
+}
 pitfalls: "Writes accepted on the old side after the switch need a decision about which side wins."
 verify {
   method: "observation"
