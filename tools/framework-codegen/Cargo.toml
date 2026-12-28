@@ -1,0 +1,18 @@
+[package]
+name = "lucid-framework-codegen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Generates core/src/v7/generated.rs from Schema/lucid-v7.proto"
+
+[lib]
+name = "lucid_framework_codegen"
+path = "src/lib.rs"
+
+[[bin]]
+name = "lucid-framework-codegen"
+path = "src/main.rs"
+
+[dependencies]
+lucid-codegen = { path = "../codegen" }

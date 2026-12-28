@@ -1,0 +1,48 @@
+id: "color-theory"
+title: "Color Theory"
+summary: "Governs perceived light as hue, value, and chroma, and the relations between colour fields. Binds whenever an artifact carries two or more colour values or a foreground/background pairing."
+field: FIELD_PERCEPTION
+status: FRAMEWORK_STATUS_ACTIVE
+substrate: "perceived light"
+precedence: "hard accessibility and legibility invariants > user explicit task specification > user standing project rules > colour obligations > aesthetic preference"
+triggers {
+    substrate: "color"
+    detection: DETECTION_KIND_PATTERN
+    pattern: "hex-color"
+    min_count: 2
+    rationale: "Two or more hex literals mean the artifact carries chromatic values, whatever the task text says."
+}
+triggers {
+    substrate: "color"
+    detection: DETECTION_KIND_PATTERN
+    pattern: "oklch"
+    min_count: 1
+    rationale: "An oklch() function is a colour specification in a perceptual space."
+}
+triggers {
+    substrate: "color"
+    detection: DETECTION_KIND_LITERAL
+    token: "hue"
+    min_count: 1
+    rationale: "Naming a hue means a chromatic value is in play."
+}
+triggers {
+    substrate: "color"
+    detection: DETECTION_KIND_LITERAL
+    token: "saturation"
+    min_count: 1
+    rationale: "Naming saturation means a chromatic dimension is in play."
+}
+adjacencies {
+    framework_id: "typography"
+    shared_substrate: "perceived light"
+    note: "Both constrain text legibility. Colour theory sets the contrast threshold; typography sets the size class that selects which threshold applies."
+}
+adjacencies {
+    framework_id: "graphic-hierarchy"
+    shared_substrate: "perceived light"
+    note: "Both use chroma and value to rank elements. Colour theory bounds what chroma may express; hierarchy spends it."
+}
+related_frameworks: "typography"
+related_frameworks: "graphic-hierarchy"
+schema_version: "7"

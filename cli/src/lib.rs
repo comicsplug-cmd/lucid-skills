@@ -7,6 +7,8 @@ use lucid_core::v6::delivery::{
     default_harness_skill_roots, install, load_installed_packs, update, InstallOptions,
     UpdateOptions, DEFAULT_UPDATE_REPO,
 };
+
+pub mod v7_cli;
 use lucid_core::v6::gate::{check_corpus_tiers, GateTier};
 use lucid_core::v6::migrate::migrate_corpus;
 use lucid_core::v6::render::{render_index, render_list, render_retrieve, render_show_principle};

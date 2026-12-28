@@ -7,6 +7,13 @@ fn proto_path() -> PathBuf {
         .join("Schema/lucid.proto")
 }
 
+fn v7_proto_path() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .unwrap()
+        .join("Schema/lucid-v7.proto")
+}
+
 #[test]
 fn checked_in_generated_code_matches_schema_byte_for_byte() {
     let bytes = std::fs::read(proto_path()).expect("read Schema/lucid.proto");
@@ -85,4 +92,28 @@ fn integer_literals_and_strict_unknown_fields_work_in_textproto() {
     assert_eq!(r.fields[0].1, Value::Int(42));
     assert_eq!(r.take_uint32("a").unwrap(), Some(42));
     assert!(r.take_uint32("b").is_err());
+}
+
+#[test]
+fn v7_generated_code_matches_schema_byte_for_byte() {
+    let bytes = std::fs::read(v7_proto_path()).expect("read Schema/lucid-v7.proto");
+    let generated = lucid_framework_codegen::generate_v7(&bytes).expect("generate v7 rust");
+    let checked_in = include_str!("../src/v7/generated.rs");
+    assert_eq!(
+        generated, checked_in,
+        "Schema/lucid-v7.proto and core/src/v7/generated.rs are out of sync; run `cargo run -p lucid-framework-codegen -- --write`"
+    );
+}
+
+#[test]
+fn v7_schema_hash_is_sha256_of_exact_proto_bytes() {
+    let bytes = std::fs::read(v7_proto_path()).unwrap();
+    let hex = lucid_framework_codegen::schema_hash(&bytes);
+    assert_eq!(lucid_core::v7::SCHEMA_HASH, hex);
+}
+
+#[test]
+fn v7_and_v6_schema_hashes_differ() {
+    // The two schemas must never collide, or a v6 pack would load as v7.
+    assert_ne!(lucid_core::v6::SCHEMA_HASH, lucid_core::v7::SCHEMA_HASH);
 }

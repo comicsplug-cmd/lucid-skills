@@ -1,0 +1,74 @@
+id: "contrast-not-hue-alone"
+component_id: "contrast-relations"
+title: "Colour must not be the only means of conveying meaning"
+obligation_summary: "Where colour carries meaning, a second visual channel carries it too, or the pair reaches 3:1 in lightness."
+triggers {
+    substrate: "color"
+    detection: DETECTION_KIND_PATTERN
+    pattern: "hex-color"
+    min_count: 2
+    rationale: "Multiple colour values in one artifact allow colour to be used as a distinction between them."
+}
+triggers {
+    substrate: "meaning"
+    detection: DETECTION_KIND_LITERAL
+    token: "status"
+    min_count: 1
+    rationale: "A status label is a common place where colour alone carries meaning."
+}
+obligations {
+    id: "colour-is-not-the-only-channel"
+    statement: "Where colour distinguishes elements, indicates an action, or prompts a response, a second visual means conveys the same information."
+    detection: "Two or more elements differ only by colour, with no text, icon, pattern, underline, shape, or position difference between them."
+    violation: "Required form fields are marked red only. A chart distinguishes series by colour only. A valid/invalid outline is green or red with no other cue."
+    consequence: "Readers with colour vision deficiency, monochrome displays, or no colour perception cannot recover the distinction at all."
+    citations {
+        source_id: "wcag-use-of-color"
+        supports: "The prohibition on colour as the only visual means."
+    }
+}
+obligations {
+    id: "lightness-difference-counts-as-second-channel"
+    statement: "A lightness difference counts as an additional visual distinction only when the pair reaches 3:1 in contrast ratio."
+    detection: "Two elements are argued to differ by lightness as well as hue."
+    violation: "A pair is accepted as doubly distinguished while measuring under 3:1, so the lightness difference is not perceptible."
+    consequence: "The claimed second channel does not exist, and the pair fails for readers who cannot separate the hues."
+    citations {
+        source_id: "wcag-use-of-color-lightness"
+        supports: "That a lightness difference counts only at 3:1 or greater."
+    }
+}
+obligations {
+    id: "hue-only-state-requires-a-cue"
+    statement: "Where meaning depends on the reader distinguishing a specific hue, an additional visual indicator is required regardless of the contrast ratio between the hues."
+    detection: "The artifact states that a hue itself carries the meaning, such as green meaning valid and red meaning invalid."
+    violation: "A form field outline conveys validity by hue alone while the pair measures above 3:1."
+    consequence: "Contrast above 3:1 does not help a reader who cannot tell which hue is which; the meaning is lost outright."
+    citations {
+        source_id: "wcag-use-of-color-lightness"
+        supports: "That a further indicator is required when the specific hue must be perceived."
+    }
+}
+verify {
+    form: VERIFY_FORM_CATEGORICAL
+    criterion: "every colour-borne distinction has a named non-colour channel, or the pair measures at least 3:1"
+    pass_condition: "Each distinction that colour carries can be read from text, an icon, a pattern, an underline, a shape, or a position, and each pair argued on lightness alone measures 3:1 or above."
+    limit: "Names the declared second channel. Does not confirm the second channel is itself legible at the rendered size, nor that a reader notices it."
+}
+fallbacks {
+    condition: "Space prevents adding a text label beside a colour cue"
+    strategy: "Substitute an icon, a pattern fill, or a positional cue. If no second channel fits, drop the colour coding and encode the distinction by another means such as separate views or filters."
+}
+out_of_scope {
+    topic: "Information conveyed to assistive technology"
+    reason: "Programmatic access to colour is covered by other criteria; this guide bounds only the visible channel."
+}
+out_of_scope {
+    topic: "Visited-link colour state"
+    reason: "Authors have no non-colour control over the visited pseudoclass, so it is excluded from this obligation."
+}
+citations {
+    source_id: "css-color-not-sole-means"
+    supports: "The specification-level statement that colour should not be the sole means."
+}
+see_also: "contrast-text-threshold"

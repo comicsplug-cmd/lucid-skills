@@ -1,0 +1,75 @@
+id: "space-authoring-declared"
+component_id: "perceptual-space"
+title: "Author colour in a declared space and state its gamut consequence"
+obligation_summary: "Every colour value names the space it is authored in, and out-of-gamut values are flagged rather than silently mapped."
+triggers {
+    substrate: "color"
+    detection: DETECTION_KIND_PATTERN
+    pattern: "oklch"
+    min_count: 1
+    rationale: "An oklch() value is authored in a named perceptual space."
+}
+triggers {
+    substrate: "color"
+    detection: DETECTION_KIND_PATTERN
+    pattern: "hex-color"
+    min_count: 1
+    rationale: "A hex literal is authored in an unspecified device space and needs its space stated."
+}
+obligations {
+    id: "space-is-declared"
+    statement: "Every colour value states the space it is authored in; a bare numeric triplet with no space is not an acceptable authoring form."
+    detection: "A colour value appears as a bare coordinate list, or as a hex literal, with no named space anywhere in the artifact."
+    violation: "A palette is written as `0.42 0.13 225` or `#3b5f8f` with no statement of which space it belongs to."
+    consequence: "The same triplet renders differently under each candidate space, so the value cannot be reproduced or checked."
+    citations {
+        source_id: "css-color-oklch-perceptual"
+        supports: "That one colour can be expressed in multiple spaces and must be named to be reproducible."
+    }
+}
+obligations {
+    id: "out-of-gamut-is-flagged"
+    statement: "A value outside the target output gamut is flagged as out of gamut rather than silently clipped or mapped."
+    detection: "A value is authored in a wider space such as rec2020 or prophoto-rgb while the output target is sRGB or display-p3."
+    violation: "A rec2020 value is emitted for an sRGB target with no note, and the renderer clips it without disclosure."
+    consequence: "The rendered colour differs from the authored colour by an undisclosed amount, and the difference is unreviewable."
+    citations {
+        source_id: "css-color-gamut-out-of-range"
+        supports: "That a valid colour may still lie outside an output device range."
+    }
+}
+obligations {
+    id: "perceptual-steps-are-not-assumed-in-device-spaces"
+    statement: "Equal numeric steps in a non-perceptual space are not presented as equal perceived steps."
+    detection: "A ramp, scale, or interpolation is described as uniform while authored in a device space such as hex, HSL, or HSV."
+    violation: "A seven-step ramp is authored in hex and described as evenly spaced, while the perceptual spacing between steps varies."
+    consequence: "The ramp reads as uneven, and any claim of uniformity is wrong for the reason the reader sees it."
+    citations {
+        source_id: "css-color-oklch-perceptual"
+        supports: "That perceptual organisation gives an objectively measurable meaning per colour."
+    }
+}
+verify {
+    form: VERIFY_FORM_STRUCTURAL
+    criterion: "every colour value carries a named space, and every value wider than the target output is marked out of gamut"
+    pass_condition: "No colour value appears as an unnamed coordinate list or bare hex, and each value exceeding the stated output target carries an out-of-gamut note."
+    limit: "Checks that a space is named and a flag present. Does not verify the named space is the one the value was actually computed in, nor that the target output gamut is correctly stated."
+}
+fallbacks {
+    condition: "The output format accepts only one colour syntax, such as a hex-only design token file"
+    strategy: "Author in the perceptual space, convert once, and record the source value alongside the emitted one so the conversion is reviewable rather than implicit."
+}
+out_of_scope {
+    topic: "Contrast ratio thresholds"
+    reason: "Thresholds between a foreground and background are bounded by the contrast-relations component."
+    redirect: "color-theory"
+}
+out_of_scope {
+    topic: "Colour management of raster assets and ICC profiles"
+    reason: "Device profiling and colour-managed pipelines are a separate concern from authored values."
+}
+citations {
+    source_id: "css-color-oklch-perceptual"
+    supports: "The definition of a colour space as an objectively measurable organisation."
+}
+see_also: "contrast-text-threshold"
