@@ -109,7 +109,7 @@ pub fn contains_banned_word(text: &str) -> Option<&'static str> {
     None
 }
 
-/// The generic anti-default preamble that v6 had to ban globally. A framework
+/// A generic anti-default preamble applied everywhere is banned. A framework
 /// that needs an anti-default method states it as an obligation with evidence.
 pub fn is_banned_boilerplate(text: &str) -> bool {
     let lower = text.to_ascii_lowercase();

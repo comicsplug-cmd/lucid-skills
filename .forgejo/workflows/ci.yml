@@ -14,53 +14,38 @@ jobs:
       - name: Format
         run: cargo fmt --check
       - name: Schema codegen sync
-        run: |
-          cargo run --release -p lucid-codegen -- --check
-          cargo run --release -p lucid-framework-codegen -- --check
+        run: cargo run --release -p lucid-framework-codegen -- --check
       - name: Clippy
         run: cargo clippy --all-targets -- -D warnings
       - name: Test
         run: cargo test --release
       - name: Build
         run: cargo build --release
-      - name: Gate
-        run: ./target/release/lucid gate --domains Domains
-      - name: Compile
-        run: ./target/release/lucid compile --domains Domains --out out
-      - name: Compile determinism
+      - name: Framework gate
+        run: ./target/release/lucid gate --frameworks Frameworks
+      - name: Compile and determinism
         run: |
-          ./target/release/lucid compile --domains Domains --out out2
-          diff -r out out2
-      - name: Pack delivery and binary-only runtime smoke test
-        run: |
-          ./target/release/lucid install --domains cli --router --source Domains --root /tmp/lucid-installed
-          test -f /tmp/lucid-installed/cli/skill.pb
-          test -f /tmp/lucid-installed/cli/SKILL.md
-          test ! -e /tmp/lucid-installed/cli/DOMAIN.textproto
-          ./target/release/lucid search "exit code" --pack /tmp/lucid-installed/cli/skill.pb
-          ./target/release/lucid retrieve arguments-flags-over-prompts --pack /tmp/lucid-installed/cli/skill.pb
-          ./target/release/lucid list --pack /tmp/lucid-installed/cli/skill.pb
-          ./target/release/lucid check pack /tmp/lucid-installed/cli/skill.pb
-      - name: v7 framework gate
-        run: ./target/release/lucid-v7 gate --frameworks Frameworks
-      - name: v7 framework compile and determinism
-        run: |
-          ./target/release/lucid-v7 compile --frameworks Frameworks --out fw-out --commit ci
-          ./target/release/lucid-v7 compile --frameworks Frameworks --out fw-out2 --commit ci
+          ./target/release/lucid compile --frameworks Frameworks --out fw-out --commit ci
+          ./target/release/lucid compile --frameworks Frameworks --out fw-out2 --commit ci
           diff -r fw-out fw-out2
-      - name: v7 substrate index
-        run: ./target/release/lucid-v7 index --frameworks Frameworks
-      - name: v7 binder smoke test
+      - name: Substrate index
+        run: ./target/release/lucid index --frameworks Frameworks
+      - name: Binder and install smoke test
         run: |
-          ./target/release/lucid-v7 binds "no substrate present in this sentence" --frameworks Frameworks | grep -q "bind: none"
-          ./target/release/lucid-v7 binds "render #3b5f8f text on a #f8fafb page" --frameworks Frameworks | grep -q "bind: engaged"
-          ./target/release/lucid-v7 binds "render #3b5f8f text on a #f8fafb page" --frameworks Frameworks | grep -q "contrast-text-threshold"
-          ./target/release/lucid-v7 check pack fw-out/color-theory.framework.pb | grep -q "result: PASS"
+          ./target/release/lucid binds "no substrate present in this sentence" --frameworks Frameworks | grep -q "bind: none"
+          ./target/release/lucid binds "render #3b5f8f text on a #f8fafb page" --frameworks Frameworks | grep -q "bind: engaged"
+          ./target/release/lucid binds "render #3b5f8f text on a #f8fafb page" --frameworks Frameworks | grep -q "contrast-text-threshold"
+          ./target/release/lucid install --frameworks color-theory --source Frameworks --root /tmp/lucid-installed --commit ci
+          test -f /tmp/lucid-installed/color-theory/framework.pb
+          test -f /tmp/lucid-installed/color-theory/SKILL.md
+          grep -q "Trigger for:" /tmp/lucid-installed/color-theory/SKILL.md
+          ./target/release/lucid check pack /tmp/lucid-installed/color-theory/framework.pb | grep -q "result: PASS"
+          ./target/release/lucid binds "render #3b5f8f on #f8fafb" --pack /tmp/lucid-installed/color-theory/framework.pb | grep -q "bind: engaged"
       - name: Installer shell syntax
         run: sh -n install.sh
       - name: Banned formats
         run: |
-          if find . -path ./.git -prune -o -path ./target -prune -o -path ./out -prune -o -path ./out2 -prune -o -path ./fw-out -prune -o -path ./fw-out2 -prune -o -type f \( -name '*.py' -o -name '*.json' -o -name '*.jsonl' -o -name '*.c' -o -name '*.h' -o -name '*.cpp' \) -print | grep -q .; then
+          if find . -path ./.git -prune -o -path ./target -prune -o -path ./fw-out -prune -o -path ./fw-out2 -prune -o -type f \( -name '*.py' -o -name '*.json' -o -name '*.jsonl' -o -name '*.c' -o -name '*.h' -o -name '*.cpp' \) -print | grep -q .; then
             echo "banned file type found"
             exit 1
           fi

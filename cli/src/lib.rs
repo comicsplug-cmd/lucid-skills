@@ -1,713 +1,668 @@
-#![forbid(unsafe_code)]
+//! Lucid CLI: substrate-framework build, bind, and retrieval commands.
+//!
+//! Commands:
+//! - `binds "<artifact>"`  run the two-stage binder over candidate output
+//! - `gate [--tier L1|L2|L3|L4]`  run gates over the framework tree
+//! - `compile`  compile every framework to `<id>.framework.pb`
+//! - `index`  build and print the corpus substrate index
+//! - `list`  show the framework/component/guide tree
+//! - `retrieve <guide-id>`  render a guide with obligations and knowledge
+//! - `show <knowledge-id>`  render one knowledge record
+//! - `check pack <file>`  verify a compiled pack envelope
+//! - `install`  compile-gate and write self-contained skill folders
+//! - `installed`  list frameworks present under a skills root
 
 use lucid_core::error::{Error, Result};
-use lucid_core::v6::checks::run_check;
-use lucid_core::v6::compile::compile_all;
-use lucid_core::v6::delivery::{
-    default_harness_skill_roots, install, load_installed_packs, update, InstallOptions,
-    UpdateOptions, DEFAULT_UPDATE_REPO,
-};
-
-pub mod v7_cli;
-use lucid_core::v6::gate::{check_corpus_tiers, GateTier};
-use lucid_core::v6::migrate::migrate_corpus;
-use lucid_core::v6::render::{render_index, render_list, render_retrieve, render_show_principle};
-use lucid_core::v6::search::{search_grouped, SearchOptions};
-use lucid_core::v6::{decode_pack, Domain};
-use std::collections::BTreeMap;
-use std::fs;
+use lucid_core::v7::binder;
+use lucid_core::v7::compile;
+use lucid_core::v7::gates::{self, GateTier};
+use lucid_core::v7::generated::{Framework, FrameworkStatus};
+use lucid_core::v7::render;
+use lucid_core::v7::store;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicUsize, Ordering};
 
-static TMP_COUNTER: AtomicUsize = AtomicUsize::new(0);
-
-struct Args {
-    values: BTreeMap<String, Vec<String>>,
-    flags: Vec<String>,
-    positionals: Vec<String>,
-}
-
-impl Args {
-    fn flag(&self, name: &str) -> bool {
-        self.flags.iter().any(|f| f == name)
-    }
-    fn last(&self, name: &str) -> Option<&str> {
-        self.values
-            .get(name)
-            .and_then(|v| v.last())
-            .map(String::as_str)
-    }
-    fn many(&self, name: &str) -> Vec<String> {
-        self.values.get(name).cloned().unwrap_or_default()
-    }
-}
-
-fn parse_args(args: &[String], value_flags: &[&str]) -> Result<Args> {
-    let mut parsed = Args {
-        values: BTreeMap::new(),
-        flags: Vec::new(),
-        positionals: Vec::new(),
-    };
-    let mut i = 0;
-    while i < args.len() {
-        let arg = &args[i];
-        if value_flags.contains(&arg.as_str()) {
-            let value = args
-                .get(i + 1)
-                .ok_or_else(|| Error::Model(format!("{arg} needs a value")))?;
-            parsed
-                .values
-                .entry(arg.clone())
-                .or_default()
-                .push(value.clone());
-            i += 2;
-        } else if arg.starts_with("--") {
-            parsed.flags.push(arg.clone());
-            i += 1;
-        } else {
-            parsed.positionals.push(arg.clone());
-            i += 1;
-        }
-    }
-    Ok(parsed)
-}
-
-/// Source tree path for build-time commands only (`gate`, `compile`, `install`).
-/// Never falls back to `~/.local/share/lucid/Domains` (obsolete per SYSTEM.md 7).
-fn source_domains_root(parsed: &Args) -> PathBuf {
-    if let Some(src) = parsed.last("--source") {
-        return PathBuf::from(src);
-    }
-    if let Ok(v) = std::env::var("LUCID_SOURCE") {
-        if !v.is_empty() {
-            return PathBuf::from(v);
-        }
-    }
-    if let Ok(v) = std::env::var("LUCID_DOMAINS") {
-        if !v.is_empty() {
-            return PathBuf::from(v);
-        }
-    }
-    PathBuf::from("Domains")
-}
-
-fn build_domains_root(parsed: &Args) -> PathBuf {
-    parsed
-        .last("--domains")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| source_domains_root(parsed))
-}
-
-fn target_roots(parsed: &Args) -> Result<Vec<PathBuf>> {
-    let mut roots: Vec<PathBuf> = parsed
-        .many("--root")
-        .into_iter()
-        .map(PathBuf::from)
-        .collect();
-    if parsed.flag("--auto") {
-        roots.extend(default_harness_skill_roots());
-    }
-    roots.sort();
-    roots.dedup();
-    if roots.is_empty() {
-        return Err(Error::Model(
-            "pass --root DIR (repeatable) or --auto to select target skill roots".into(),
-        ));
-    }
-    Ok(roots)
-}
-
-fn read_pack_file(path: &Path) -> Result<Domain> {
-    let bytes = fs::read(path).map_err(|e| Error::Io(format!("{}: {e}", path.display())))?;
-    decode_pack(&bytes)
-        .map_err(|e| Error::Model(format!("invalid binary pack {}: {e}", path.display())))
-}
-
-/// Load runtime packs from `skill.pb` ONLY (explicit `--pack` files, or
-/// `<root>/<domain>/skill.pb` folders under `--root` / harness skill roots).
-/// Never opens `.textproto` files or `Domains/` source folders.
-fn runtime_packs(parsed: &Args) -> Result<(Vec<Domain>, bool)> {
-    let explicit_packs = parsed.many("--pack");
-    let include_draft_flag = parsed.flag("--include-draft");
-    if !explicit_packs.is_empty() {
-        let mut packs = Vec::new();
-        for p in &explicit_packs {
-            packs.push(read_pack_file(Path::new(p))?);
-        }
-        return Ok((packs, true)); // explicit --pack opts into those exact packs
-    }
-    let roots: Vec<PathBuf> = {
-        let r = parsed.many("--root");
-        if r.is_empty() {
-            default_harness_skill_roots()
-        } else {
-            r.into_iter().map(PathBuf::from).collect()
-        }
-    };
-    let mut packs = load_installed_packs(&roots, include_draft_flag || parsed.flag("--all"))?;
-    let theme_filter = parsed.last("--theme");
-    if let Some(t) = theme_filter {
-        packs.retain(|d| d.theme == t);
-    }
-    if let Some(dom) = parsed.last("--domain") {
-        packs.retain(|d| d.id == dom);
-    }
-    Ok((packs, include_draft_flag))
-}
+const DEFAULT_FRAMEWORKS_DIR: &str = "Frameworks";
 
 pub fn run(args: &[String]) -> Result<()> {
-    let cmd = args.first().map(|s| s.as_str()).unwrap_or("help");
-    let rest = if args.is_empty() { args } else { &args[1..] };
-    match cmd {
-        "search" => cmd_search(rest),
-        "retrieve" => cmd_retrieve(rest),
-        "list" => cmd_list(rest),
-        "index" => cmd_index(rest),
-        "show" => cmd_show(rest),
-        "check" => cmd_check(rest),
-        "gate" => cmd_gate(rest),
-        "compile" => cmd_compile(rest),
-        "install" => cmd_install(rest),
-        "update" => cmd_update(rest),
-        "migrate" => cmd_migrate(rest),
-        "--version" | "-V" | "version" => {
-            println!("lucid {}", env!("CARGO_PKG_VERSION"));
-            Ok(())
-        }
-        "help" | "--help" | "-h" => {
+    if args.is_empty() {
+        print_help();
+        return Ok(());
+    }
+    let command = args[0].as_str();
+    match command {
+        "binds" => cmd_binds(&args[1..]),
+        "gate" => cmd_gate(&args[1..]),
+        "compile" => cmd_compile(&args[1..]),
+        "index" => cmd_index(&args[1..]),
+        "list" => cmd_list(&args[1..]),
+        "retrieve" => cmd_retrieve(&args[1..]),
+        "show" => cmd_show(&args[1..]),
+        "check" => cmd_check(&args[1..]),
+        "install" => cmd_install(&args[1..]),
+        "installed" => cmd_installed(&args[1..]),
+        "--help" | "-h" | "help" => {
             print_help();
             Ok(())
         }
-        other => Err(Error::Model(format!("unknown command '{other}'"))),
+        other => Err(Error::Model(format!(
+            "unknown command '{other}'; run `lucid-v7 --help`"
+        ))),
     }
 }
 
 fn print_help() {
     println!(
-        "lucid — standalone domain skill runtime and build tooling\n\
+        "lucid-v7 — substrate framework runtime and build tooling\n\
          \n\
-         Binary-pack runtime (read skill.pb only, never source .textproto or Domains/):\n\
-           search \"<query>\" [--pack FILE ...] [--root DIR] [--domain ID] [--theme TAG] [--include-draft] [--top N]\n\
-           retrieve <guide-id>[,<guide-id>...] [--pack FILE] [--domain ID] [--root DIR]\n\
-           list --pack FILE [--component ID]   (or --root DIR)\n\
-           index [--root DIR] [--theme TAG] [--include-draft]\n\
-           show principle <domain>/<component>/<principle> --pack FILE   (or <component>/<principle>)\n\
-           check <prose|pack> <path>\n\
+         Build commands (read the .textproto source tree):\n\
+         \x20 gate [--tier L1|L2|L3|L4] [--frameworks DIR] [--include-draft]\n\
+         \x20 compile [--frameworks DIR] [--out DIR] [--commit SHA]\n\
+         \x20 index [--frameworks DIR] [--include-draft]\n\
          \n\
-         Source-tree build and delivery commands:\n\
-           gate [--tier L1|L2|L3|L4] [--domains DIR]\n\
-               Default: L1+L2 on all domains and L3+L4 on active domains.\n\
-               Explicit --tier L3 or L4 also evaluates draft domains for readiness.\n\
-           compile [--domains DIR] [--out DIR] [--commit SHA]\n\
-           install (--domains a,b | --theme TAG | --all | --router) [--source DIR] (--root DIR | --auto)\n\
-                   [--include-draft] [--router] [--dry-run]\n\
-           update (--root DIR | --auto) [--repo URL] [--ref REF] [--dry-run]\n\
-           migrate [--from SRC] [--to DST]"
+         Bind and retrieve (read compiled .framework.pb packs only):\n\
+         \x20 binds \"<artifact text>\" [--frameworks DIR | --pack FILE ...] [--include-draft]\n\
+         \x20 retrieve <guide-id>[,<guide-id>...] --pack FILE\n\
+         \x20 list --pack FILE [--component ID]\n\
+         \x20 show <knowledge-id> --pack FILE\n\
+         \x20 check pack <file>\n\
+         \n\
+         Delivery:\n\
+         \x20 install (--frameworks a,b | --all | --router-only) --root DIR [--source DIR]\n\
+         \x20 \x20 \x20 \x20 \x20 \x20 [--include-draft] [--router] [--no-updater] [--dry-run] [--commit SHA]\n\
+         \x20 installed --root DIR\n\
+         \n\
+         binds scans the compiled substrate index first. Only frameworks whose\n\
+         substrate is present are loaded, so cost stays independent of corpus size."
     );
 }
 
-fn repo_root_for(domains_dir: &Path) -> PathBuf {
-    if let Some(parent) = domains_dir.parent() {
-        if parent.join("Schema/lucid.proto").is_file()
-            && parent.join("core/src/v6/generated.rs").is_file()
-        {
-            return parent.to_path_buf();
+// ---------------------------------------------------------------------------
+// Argument helpers
+// ---------------------------------------------------------------------------
+
+fn flag_value(args: &[String], name: &str) -> Option<String> {
+    let mut iter = args.iter();
+    while let Some(a) = iter.next() {
+        if a == name {
+            return iter.next().cloned();
+        }
+        if let Some(rest) = a.strip_prefix(&format!("{name}=")) {
+            return Some(rest.to_string());
         }
     }
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .unwrap_or_else(|| Path::new("."))
-        .to_path_buf()
+    None
 }
 
-/// L1.1: Schema/lucid.proto must generate core/src/v6/generated.rs byte-for-byte.
-fn check_codegen_sync(domains_dir: &Path) -> std::result::Result<(), String> {
-    let repo_root = repo_root_for(domains_dir);
-    let proto_path = repo_root.join("Schema/lucid.proto");
-    let gen_path = repo_root.join("core/src/v6/generated.rs");
-    let proto = fs::read(&proto_path).map_err(|e| format!("{}: {e}", proto_path.display()))?;
-    let expected = lucid_codegen::generate_rust(&proto).map_err(|e| e.to_string())?;
-    let checked_in = fs::read(&gen_path).map_err(|e| format!("{}: {e}", gen_path.display()))?;
-    if expected.as_bytes() != checked_in.as_slice() {
-        return Err(format!(
-            "{} is out of sync with {}; run `cargo run -p lucid-codegen -- --write`",
-            gen_path.display(),
-            proto_path.display()
+fn has_flag(args: &[String], name: &str) -> bool {
+    args.iter().any(|a| a == name)
+}
+
+fn split_csv(values: &[String]) -> Vec<String> {
+    let mut out = Vec::new();
+    for v in values {
+        for part in v.split(',') {
+            let trimmed = part.trim();
+            if !trimmed.is_empty() {
+                out.push(trimmed.to_string());
+            }
+        }
+    }
+    out
+}
+
+fn flag_values(args: &[String], name: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut iter = args.iter();
+    while let Some(a) = iter.next() {
+        if a == name {
+            if let Some(v) = iter.next() {
+                out.push(v.clone());
+            }
+            continue;
+        }
+        if let Some(rest) = a.strip_prefix(&format!("{name}=")) {
+            out.push(rest.to_string());
+        }
+    }
+    out
+}
+
+fn positional(args: &[String]) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut skip_next = false;
+    for a in args {
+        if skip_next {
+            skip_next = false;
+            continue;
+        }
+        if a.starts_with("--") {
+            // Flags that take a value.
+            if matches!(
+                a.as_str(),
+                "--frameworks"
+                    | "--out"
+                    | "--commit"
+                    | "--pack"
+                    | "--component"
+                    | "--tier"
+                    | "--source"
+                    | "--root"
+            ) {
+                skip_next = true;
+            }
+            continue;
+        }
+        out.push(a.clone());
+    }
+    out
+}
+
+fn frameworks_root(args: &[String]) -> PathBuf {
+    flag_value(args, "--frameworks")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(DEFAULT_FRAMEWORKS_DIR))
+}
+
+fn load_packs(args: &[String]) -> Result<Vec<Framework>> {
+    let mut packs = Vec::new();
+    let mut iter = args.iter().peekable();
+    while let Some(a) = iter.next() {
+        if a != "--pack" {
+            continue;
+        }
+        if let Some(path) = iter.next() {
+            let bytes =
+                std::fs::read(path.as_str()).map_err(|e| Error::Io(format!("{path}: {e}")))?;
+            packs.push(lucid_core::v7::decode_pack(&bytes)?);
+        }
+    }
+    if packs.is_empty() {
+        let root = frameworks_root(args);
+        packs = store::load_all(&root)?;
+    }
+    Ok(packs)
+}
+
+// ---------------------------------------------------------------------------
+// binds
+// ---------------------------------------------------------------------------
+
+fn cmd_binds(args: &[String]) -> Result<()> {
+    let text = positional(args).first().cloned().unwrap_or_default();
+    if text.trim().is_empty() {
+        return Err(Error::Model(
+            "binds needs artifact text: lucid-v7 binds \"<artifact>\"".into(),
         ));
     }
+    let include_draft = has_flag(args, "--include-draft");
+    let packs = load_packs(args)?;
+
+    // Stage 1: one merged index across every loaded framework. This is the only
+    // scan; no guide body is touched yet.
+    let mut indexes = Vec::new();
+    for fw in &packs {
+        indexes.push(binder::build_index(fw));
+    }
+    let index = binder::merge_index(&indexes);
+
+    let mut any_engaged = false;
+    let mut total_guides = 0u32;
+    let mut candidates: Vec<String> = Vec::new();
+    let mut adjacent: Vec<String> = Vec::new();
+    let mut matches_out: Vec<lucid_core::v7::generated::BindMatch> = Vec::new();
+
+    for fw in &packs {
+        if fw.status == FrameworkStatus::Draft && !include_draft {
+            continue;
+        }
+        let report = binder::bind(fw, &text, &index);
+        if report.level == lucid_core::v7::generated::BindLevel::None {
+            continue;
+        }
+        any_engaged = true;
+        total_guides += report.loaded_guides;
+        for c in &report.candidate_frameworks {
+            if !candidates.contains(c) {
+                candidates.push(c.clone());
+            }
+        }
+        for a in &report.adjacent_frameworks {
+            if !adjacent.contains(a) {
+                adjacent.push(a.clone());
+            }
+        }
+        matches_out.extend(report.matches);
+    }
+
+    if !any_engaged {
+        println!("bind: none");
+        println!(
+            "scanned {} index row(s) across {} framework(s); loaded 0 guide(s)",
+            index.entry_count,
+            packs.len()
+        );
+        println!("no substrate is present; no framework obligation applies");
+        return Ok(());
+    }
+
+    println!("bind: engaged");
+    println!();
+    for m in &matches_out {
+        let obligation = if m.obligation_id.is_empty() {
+            "(framework level)".to_string()
+        } else {
+            m.obligation_id.clone()
+        };
+        println!(
+            "  {} · {} · {} — matched on `{}` — obligation `{}`",
+            m.framework_id, m.component_id, m.guide_id, m.matched_on, obligation
+        );
+    }
+    println!();
+    println!(
+        "scanned {} index row(s); loaded {} guide(s)",
+        index.entry_count, total_guides
+    );
+    if !candidates.is_empty() {
+        println!("frameworks: {}", candidates.join(", "));
+    }
+    if !adjacent.is_empty() {
+        println!("adjacent (not loaded): {}", adjacent.join(", "));
+    }
+    println!();
+    println!("next: lucid-v7 retrieve <guide-id> --pack <framework>/framework.pb");
     Ok(())
 }
 
-fn parse_gate_tiers(s: &str) -> Result<Vec<GateTier>> {
-    let mut out = Vec::new();
-    for part in s.split(',') {
-        let t = match part.trim().to_ascii_uppercase().as_str() {
-            "L1" => GateTier::L1,
-            "L2" => GateTier::L2,
-            "L3" => GateTier::L3,
-            "L4" => GateTier::L4,
-            other => {
-                return Err(Error::Model(format!(
-                    "unsupported gate tier '{other}' (supported: L1, L2, L3, L4)"
-                )))
-            }
-        };
-        if !out.contains(&t) {
-            out.push(t);
-        }
-    }
-    Ok(out)
-}
+// ---------------------------------------------------------------------------
+// gate
+// ---------------------------------------------------------------------------
 
 fn cmd_gate(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--domains", "--source", "--tier"])?;
-    let root = build_domains_root(&parsed);
-    let explicit_tiers = parsed.many("--tier");
-    let (tiers, active_only) = if explicit_tiers.is_empty() {
-        (
-            vec![GateTier::L1, GateTier::L2, GateTier::L3, GateTier::L4],
-            true,
-        )
-    } else {
-        let mut ts = Vec::new();
-        for raw in explicit_tiers {
-            for t in parse_gate_tiers(&raw)? {
-                if !ts.contains(&t) {
-                    ts.push(t);
-                }
-            }
-        }
-        (ts, false)
-    };
-
-    let mut failures = 0usize;
-    if tiers.contains(&GateTier::L1) {
-        if let Err(msg) = check_codegen_sync(&root) {
-            println!("FAIL L1 codegen-sync: {msg}");
-            failures += 1;
-        }
+    let root = frameworks_root(args);
+    if !root.is_dir() {
+        return Err(Error::Io(format!(
+            "{}: no such frameworks directory",
+            root.display()
+        )));
     }
-    let (count, issues) = check_corpus_tiers(&root, &tiers, active_only);
+    let tiers: Vec<GateTier> = match flag_value(args, "--tier") {
+        Some(s) => s
+            .split(',')
+            .map(|t| GateTier::parse(t.trim()))
+            .collect::<Result<Vec<_>>>()?,
+        None => Vec::new(),
+    };
+    let include_draft = has_flag(args, "--include-draft");
+
+    let issues = compile::gate_dir(&root, &tiers, include_draft)?;
+    if issues.is_empty() {
+        let summary = compile::summarize(&root, include_draft)?;
+        let tier_label = if tiers.is_empty() {
+            "L1+L2+L3+L4".to_string()
+        } else {
+            tiers
+                .iter()
+                .map(|t| t.as_str())
+                .collect::<Vec<_>>()
+                .join("+")
+        };
+        println!(
+            "gate ok: {} framework(s) [{}] — {} active, {} draft, {} index row(s)",
+            summary.total, tier_label, summary.active, summary.draft, summary.index_entries
+        );
+        return Ok(());
+    }
     for issue in &issues {
         println!(
-            "FAIL {} {}: {}",
+            "FAIL {} {} — {}",
             issue.tier.as_str(),
             issue.path,
             issue.message
         );
-        failures += 1;
     }
-    if failures > 0 {
-        return Err(Error::Model(format!(
-            "gate failed with {failures} issue(s)"
-        )));
-    }
-    let labels: Vec<&str> = tiers.iter().map(|t| t.as_str()).collect();
-    let mode = if active_only {
-        " (L3/L4 on active only)"
-    } else {
-        ""
-    };
-    println!("gate ok: {count} domain(s) [{}]{mode}", labels.join("+"));
-    Ok(())
+    Err(Error::Model(format!(
+        "gate failed with {} issue(s)",
+        issues.len()
+    )))
 }
+
+// ---------------------------------------------------------------------------
+// compile
+// ---------------------------------------------------------------------------
 
 fn cmd_compile(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--domains", "--source", "--out", "--commit"])?;
-    let root = build_domains_root(&parsed);
-    let out = parsed
-        .last("--out")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("out"));
-    let commit = parsed.last("--commit").unwrap_or("").to_string();
-    if let Err(msg) = check_codegen_sync(&root) {
-        return Err(Error::Model(format!("L1 codegen sync failed: {msg}")));
+    let root = frameworks_root(args);
+    let out = flag_value(args, "--out").unwrap_or_else(|| "out".to_string());
+    let commit = flag_value(args, "--commit").unwrap_or_default();
+    let written = compile::compile_dir(&root, Path::new(&out), &commit)?;
+    for id in &written {
+        println!("compiled {id}");
     }
-    let compiled = compile_all(&root, &out, &commit)?;
-    let count = compiled.len();
-    for pack in &compiled {
-        println!(
-            "compiled {}: {} bytes -> {}",
-            pack.domain,
-            pack.bytes.len(),
-            pack.path.display()
-        );
-    }
-    println!("compile ok: {count} pack(s) in {}", out.display());
-    Ok(())
-}
+    println!("compile ok: {} pack(s) in {out}", written.len());
 
-fn cmd_migrate(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--domains", "--source", "--from", "--to", "--out"])?;
-    let src = parsed
-        .last("--from")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| source_domains_root(&parsed));
-    let dst = parsed
-        .last("--to")
-        .or_else(|| parsed.last("--out"))
-        .map(PathBuf::from)
-        .unwrap_or_else(|| src.clone());
-    let summary = migrate_corpus(&src, &dst)?;
-    println!(
-        "migrated {} domain(s): {} active, {} draft -> {}",
-        summary.total,
-        summary.active,
-        summary.draft,
-        dst.display()
-    );
-    Ok(())
-}
-
-fn cmd_search(args: &[String]) -> Result<()> {
-    let parsed = parse_args(
-        args,
-        &[
-            "--pack",
-            "--root",
-            "--domain",
-            "--theme",
-            "--top",
-            "--max-per-component",
-        ],
-    )?;
-    let query = parsed.positionals.join(" ");
-    if query.trim().is_empty() {
-        return Err(Error::Model(
-            "search needs a query string (2-5 action words recommended)".into(),
-        ));
-    }
-    let top = match parsed.last("--top") {
-        Some(s) => s
-            .parse::<usize>()
-            .map_err(|_| Error::Model(format!("invalid --top '{s}'")))?,
-        None => 8,
-    };
-    let max_per_component = match parsed.last("--max-per-component") {
-        Some(s) => s
-            .parse::<usize>()
-            .map_err(|_| Error::Model(format!("invalid --max-per-component '{s}'")))?,
-        None => 2,
-    };
-    let (packs, include_draft) = runtime_packs(&parsed)?;
-    let opts = SearchOptions {
-        domain: parsed.last("--domain").map(str::to_string),
-        theme: parsed.last("--theme").map(str::to_string),
-        include_draft,
-        top,
-        max_per_component,
-    };
-    let groups = search_grouped(&packs, &query, &opts);
-    if groups.is_empty() {
-        println!("no matching guides in loaded binary packs");
-        println!("fallback: rephrase with a concrete noun, run `lucid list`, or check installed domains with `lucid index`");
-        return Ok(());
-    }
-    for group in &groups {
-        println!("domain: {} (theme: {})", group.domain, group.theme);
-        for h in &group.hits {
-            println!(
-                "  {:.2}  {}  {}  (component: {}, principle: {})",
-                h.score, h.guide_id, h.title, h.component, h.principle_id
-            );
+    // Determinism guard: rebuilding must produce byte-identical packs.
+    let second = out.clone() + "-verify";
+    compile::compile_dir(&root, Path::new(&second), &commit)?;
+    for (i, id) in written.iter().enumerate() {
+        let a = std::fs::read(format!("{out}/{id}.framework.pb"))
+            .map_err(|e| Error::Io(e.to_string()))?;
+        let b = std::fs::read(format!("{second}/{id}.framework.pb"))
+            .map_err(|e| Error::Io(e.to_string()))?;
+        if a != b {
+            return Err(Error::Model(format!(
+                "{id}: non-deterministic pack (position {i})"
+            )));
         }
     }
-    let best = &groups[0];
-    let best_gid = &best.hits[0].guide_id;
-    let explicit_packs = parsed.many("--pack");
-    let pack_hint = if !explicit_packs.is_empty() {
-        packs
-            .iter()
-            .zip(&explicit_packs)
-            .find(|(d, _)| d.id == best.domain)
-            .map(|(_, p)| format!("--pack {p}"))
-    } else {
-        let roots: Vec<PathBuf> = {
-            let r = parsed.many("--root");
-            if r.is_empty() {
-                default_harness_skill_roots()
-            } else {
-                r.into_iter().map(PathBuf::from).collect()
-            }
+    std::fs::remove_dir_all(&second).ok();
+    println!("determinism ok");
+    Ok(())
+}
+
+// ---------------------------------------------------------------------------
+// index
+// ---------------------------------------------------------------------------
+
+fn cmd_index(args: &[String]) -> Result<()> {
+    let root = frameworks_root(args);
+    let include_draft = has_flag(args, "--include-draft");
+    let index = compile::build_corpus_index(&root, include_draft)?;
+    println!(
+        "substrate index: {} row(s) across {} framework(s)",
+        index.entry_count, index.framework_count
+    );
+    println!("content sha256: {}", index.content_sha256);
+    println!();
+    println!(
+        "{:<22} {:<18} {:<12} {:<26} GUIDE",
+        "FRAMEWORK", "SUBSTRATE", "DETECTION", "TOKEN/PATTERN"
+    );
+    for e in &index.entries {
+        let detection = match e.detection {
+            lucid_core::v7::generated::DetectionKind::Literal => "literal",
+            lucid_core::v7::generated::DetectionKind::Pattern => "pattern",
+            lucid_core::v7::generated::DetectionKind::Cardinal => "count",
+            _ => "unspecified",
         };
-        let explicit_root = !parsed.many("--root").is_empty();
-        roots.iter().find_map(|r| {
-            let candidate = r.join(&best.domain).join("skill.pb");
-            if candidate.is_file() {
-                Some(if explicit_root {
-                    format!("--pack {}", candidate.to_string_lossy())
-                } else {
-                    format!("--domain {} --root {}", best.domain, r.to_string_lossy())
-                })
-            } else {
-                None
+        let signal = if !e.token.is_empty() {
+            e.token.clone()
+        } else {
+            e.pattern.clone()
+        };
+        let guide = if e.guide_id.is_empty() {
+            "(framework)".to_string()
+        } else {
+            e.guide_id.clone()
+        };
+        println!(
+            "{:<22} {:<18} {:<12} {:<26} {}",
+            e.framework_id, e.substrate, detection, signal, guide
+        );
+    }
+    Ok(())
+}
+
+// ---------------------------------------------------------------------------
+// list / retrieve / show
+// ---------------------------------------------------------------------------
+
+fn cmd_list(args: &[String]) -> Result<()> {
+    let mut packs = load_packs(args)?;
+    if packs.is_empty() {
+        return Err(Error::Model("no framework packs loaded".into()));
+    }
+    packs.sort_by(|a, b| a.id.cmp(&b.id));
+    let only = flag_value(args, "--component");
+    for fw in &packs {
+        println!(
+            "{} — {} [{}] substrate: {}",
+            fw.id,
+            fw.title,
+            fw.status.as_str_name().to_ascii_lowercase(),
+            fw.substrate
+        );
+        for c in &fw.components {
+            if let Some(filter) = &only {
+                if &c.id != filter {
+                    continue;
+                }
             }
-        })
-    };
-    match pack_hint {
-        Some(h) => println!("next: lucid retrieve {best_gid} {h}"),
-        None => println!("next: lucid retrieve {best_gid} --domain {} (run with --root DIR or --pack FILE pointing at installed packs)", best.domain),
+            println!("  {} — {}", c.id, c.title);
+            for g in &c.guides {
+                println!("    {} — {}", g.id, g.title);
+            }
+        }
     }
     Ok(())
 }
 
 fn cmd_retrieve(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--pack", "--root", "--domain"])?;
-    let mut ids: Vec<String> = Vec::new();
-    for token in parsed.positionals.iter().flat_map(|p| p.split(',')) {
-        let t = token.trim();
-        if !t.is_empty() && !ids.iter().any(|x| x == t) {
-            ids.push(t.to_string());
-        }
-    }
+    let ids: Vec<String> = positional(args)
+        .first()
+        .map(|s| {
+            s.split(',')
+                .map(|x| x.trim().to_string())
+                .filter(|x| !x.is_empty())
+                .collect()
+        })
+        .unwrap_or_default();
     if ids.is_empty() {
         return Err(Error::Model(
-            "retrieve needs at least one guide ID (comma-separated or separate args)".into(),
+            "retrieve needs guide id(s): lucid-v7 retrieve <guide-id> --pack FILE".into(),
         ));
     }
-
-    // Pick ONE owning pack and render strictly from it — never merge across packs.
-    let pack: Domain = if parsed.many("--pack").len() == 1 && parsed.last("--domain").is_none() {
-        read_pack_file(Path::new(&parsed.many("--pack")[0]))?
-    } else {
-        let (packs, _) = runtime_packs(&parsed)?;
-        let candidates: Vec<&Domain> = packs
-            .iter()
-            .filter(|d| {
-                parsed
-                    .last("--domain")
-                    .map(|dom| d.id == dom)
-                    .unwrap_or(true)
-            })
-            .collect();
-        let found = candidates.iter().find(|d| {
-            d.components
-                .iter()
-                .flat_map(|c| &c.principles)
-                .flat_map(|p| &p.guides)
-                .any(|g| g.id == ids[0])
-        });
-        (*found.ok_or_else(|| {
-            Error::Model(format!(
-                "guide '{}' not found in any selected binary pack (use --pack FILE)",
-                ids[0]
-            ))
-        })?)
-        .clone()
-    };
-    let text = render_retrieve(&pack, &ids)?;
-    if text.len() > 9 * 1024 {
-        let n = TMP_COUNTER.fetch_add(1, Ordering::Relaxed);
-        let tmp = std::env::temp_dir().join(format!(
-            "lucid-retrieve-{}-{n}-{}.txt",
-            std::process::id(),
-            pack.id
-        ));
-        fs::write(&tmp, &text).map_err(|e| Error::Io(format!("{}: {e}", tmp.display())))?;
-        println!(
-            "NOTE: retrieve output is {} bytes (>9 KB). Full output written to {} — read that file with the Read tool for complete text.\n",
-            text.len(),
-            tmp.display()
-        );
-    }
-    print!("{text}");
-    Ok(())
-}
-
-fn cmd_list(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--pack", "--root", "--domain", "--component"])?;
-    let (packs, _) = runtime_packs(&parsed)?;
-    if packs.is_empty() {
-        return Err(Error::Model(
-            "no binary packs found; pass --pack FILE or install domains".into(),
-        ));
-    }
-    let comp = parsed.last("--component");
-    let mut first = true;
-    for d in &packs {
-        if !first {
-            println!();
+    let packs = load_packs(args)?;
+    let mut rendered_any = false;
+    for id in &ids {
+        for fw in &packs {
+            if let Some((component, guide)) = find_guide(fw, id) {
+                println!("{}", render::render_guide(fw, guide, component));
+                rendered_any = true;
+            }
         }
-        first = false;
-        print!("{}", render_list(d, comp)?);
+    }
+    if !rendered_any {
+        return Err(Error::Model(format!(
+            "no guide with id [{}] in loaded packs",
+            ids.join(",")
+        )));
     }
     Ok(())
 }
 
-fn cmd_index(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--root", "--theme"])?;
-    let roots: Vec<PathBuf> = match parsed.many("--root").len() {
-        0 => default_harness_skill_roots(),
-        _ => parsed
-            .many("--root")
-            .into_iter()
-            .map(PathBuf::from)
-            .collect(),
-    };
-    let mut packs = load_installed_packs(&roots, parsed.flag("--include-draft"))?;
-    if let Some(t) = parsed.last("--theme") {
-        packs.retain(|d| d.theme == t);
+fn find_guide<'a>(
+    fw: &'a Framework,
+    guide_id: &str,
+) -> Option<(
+    &'a lucid_core::v7::generated::Component,
+    &'a lucid_core::v7::generated::Guide,
+)> {
+    for c in &fw.components {
+        for g in &c.guides {
+            if g.id == guide_id {
+                return Some((c, g));
+            }
+        }
     }
-    print!("{}", render_index(&packs));
-    Ok(())
+    None
 }
 
 fn cmd_show(args: &[String]) -> Result<()> {
-    if args.first().map(String::as_str) != Some("principle") {
+    let id = positional(args).first().cloned().unwrap_or_default();
+    if id.is_empty() {
         return Err(Error::Model(
-            "usage: lucid show principle <domain>/<component>/<principle> --pack FILE".into(),
+            "show needs a knowledge id: lucid-v7 show <knowledge-id> --pack FILE".into(),
         ));
     }
-    let parsed = parse_args(&args[1..], &["--pack", "--root", "--domain"])?;
-    let path = parsed
-        .positionals
-        .first()
-        .ok_or_else(|| Error::Model("show principle needs a path argument".into()))?;
-    let parts: Vec<&str> = path.split('/').collect();
-    let (expected_domain, comp_id, prin_id) = match parts.as_slice() {
-        [d, c, p] => (Some(*d), *c, *p),
-        [c, p] => (None, *c, *p),
-        _ => {
-            return Err(Error::Model(
-                "path must be <domain>/<component>/<principle> or <component>/<principle>".into(),
-            ))
-        }
-    };
-    let (packs, _) = runtime_packs(&parsed)?;
-    let d = packs
-        .iter()
-        .find(|d| expected_domain.map(|ed| d.id == ed).unwrap_or(true))
-        .ok_or_else(|| Error::Model("matching binary pack not found".into()))?;
-    if let Some(ed) = expected_domain {
-        if d.id != ed {
-            return Err(Error::Model(format!(
-                "pack is for domain '{}' but path specified domain '{ed}'",
-                d.id
-            )));
+    let packs = load_packs(args)?;
+    for fw in &packs {
+        if let Some(k) = fw.knowledge.iter().find(|k| k.id == id) {
+            println!("{}", render::render_knowledge(k));
+            return Ok(());
         }
     }
-    print!("{}", render_show_principle(d, comp_id, prin_id)?);
-    Ok(())
+    Err(Error::Model(format!(
+        "no knowledge record '{id}' in loaded packs"
+    )))
 }
 
 fn cmd_check(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &[])?;
-    if parsed.positionals.len() != 2 {
+    let pos = positional(args);
+    let kind = pos.first().cloned().unwrap_or_default();
+    let path = pos.get(1).cloned().unwrap_or_default();
+    if kind.is_empty() || path.is_empty() {
         return Err(Error::Model(
-            "usage: lucid check <prose|pack> <path>".into(),
+            "check needs kind and path: lucid-v7 check pack <file>".into(),
         ));
     }
-    let report = run_check(&parsed.positionals[0], Path::new(&parsed.positionals[1]))?;
-    print!("{}", report.render());
-    if report.findings.is_empty() {
-        Ok(())
-    } else {
-        Err(Error::Model(format!(
-            "check failed with {} finding(s)",
-            report.findings.len()
-        )))
+    match kind.as_str() {
+        "pack" => {
+            let bytes =
+                std::fs::read(path.as_str()).map_err(|e| Error::Io(format!("{path}: {e}")))?;
+            let pack = lucid_core::v7::decode_pack_envelope(&bytes)?;
+            let fw = pack
+                .framework
+                .ok_or_else(|| Error::Model("pack carries no framework".into()))?;
+            let index = binder::build_index(&fw);
+            println!("check pack {path}");
+            println!("magic: {}", pack.magic);
+            println!("schema_hash: {}", pack.schema_hash);
+            println!("content_sha256: {}", pack.content_sha256);
+            println!("framework: {} ({} substrate)", fw.id, fw.substrate);
+            println!("index rows: {}", index.entry_count);
+            println!("result: PASS");
+            Ok(())
+        }
+        other => Err(Error::Model(format!("unknown check kind '{other}'"))),
     }
 }
 
-fn split_csv(values: Vec<String>) -> Vec<String> {
-    values
-        .into_iter()
-        .flat_map(|v| {
-            v.split(',')
-                .map(|s| s.trim().to_string())
-                .filter(|s| !s.is_empty())
-                .collect::<Vec<_>>()
-        })
-        .collect()
+/// Repo root, used by tests that need to locate the `Frameworks` tree.
+pub fn repo_root() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .and_then(Path::parent)
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| PathBuf::from("."))
 }
+
+/// Default frameworks directory relative to the repo root.
+pub fn default_frameworks_dir() -> PathBuf {
+    repo_root().join(DEFAULT_FRAMEWORKS_DIR)
+}
+
+/// Exposed for the CLI smoke test: gate the shipped corpus.
+pub fn gate_corpus() -> Result<Vec<gates::GateIssue>> {
+    compile::gate_dir(&default_frameworks_dir(), &[], false)
+}
+
+// ---------------------------------------------------------------------------
+// install / installed
+// ---------------------------------------------------------------------------
 
 fn cmd_install(args: &[String]) -> Result<()> {
-    let parsed = parse_args(
-        args,
-        &["--source", "--domains", "--theme", "--root", "--commit"],
-    )?;
-    let source_root = source_domains_root(&parsed);
-    let domains = split_csv(parsed.many("--domains"));
-    let opts = InstallOptions {
-        source_root: source_root.clone(),
-        domains,
-        theme: parsed.last("--theme").map(str::to_string),
-        all: parsed.flag("--all"),
-        include_draft: parsed.flag("--include-draft"),
-        router: parsed.flag("--router"),
-        updater: !parsed.flag("--no-updater"),
-        dry_run: parsed.flag("--dry-run"),
-        source_commit: parsed.last("--commit").unwrap_or("").to_string(),
+    let source = flag_value(args, "--source")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| frameworks_root(args));
+    if !source.is_dir() {
+        return Err(Error::Io(format!(
+            "{}: no such source frameworks directory",
+            source.display()
+        )));
+    }
+
+    let roots: Vec<PathBuf> = match flag_value(args, "--root") {
+        Some(r) => vec![PathBuf::from(r)],
+        None => vec![PathBuf::from(".")],
     };
-    if parsed.last("--domains").is_some() {
-        // Disambiguate legacy v5 usage `--domains DIR`: path separators always
-        // indicate a path (valid domain IDs are kebab-case). Never test is_dir()
-        // on bare IDs — running from the repo root has folders like `cli/`.
-        let raw = parsed.last("--domains").unwrap_or("");
-        if raw.contains('/') || raw.contains('\\') {
-            return Err(Error::Model(
-                "--domains takes domain IDs (a,b); use --source DIR for the source Domains tree"
-                    .into(),
-            ));
-        }
+
+    let router_only = has_flag(args, "--router-only");
+    let opts = lucid_core::v7::install::InstallOptions {
+        frameworks: split_csv(&flag_values(args, "--frameworks")),
+        all: has_flag(args, "--all"),
+        include_draft: has_flag(args, "--include-draft"),
+        router: has_flag(args, "--router"),
+        router_only,
+        no_updater: has_flag(args, "--no-updater"),
+        dry_run: has_flag(args, "--dry-run"),
+        source_commit: flag_value(args, "--commit").unwrap_or_default(),
+    };
+
+    if opts.frameworks.is_empty() && !opts.all && !router_only {
+        return Err(Error::Model(
+            "install needs --frameworks a,b, --all, or --router-only".into(),
+        ));
     }
-    if let Err(msg) = check_codegen_sync(&source_root) {
-        return Err(Error::Model(format!("L1 codegen sync failed: {msg}")));
-    }
-    let roots = target_roots(&parsed)?;
-    let report = install(&opts, &roots)?;
-    for path in &report.written {
+
+    let report = lucid_core::v7::install::install(&source, &roots, &opts)?;
+
+    if report.dry_run {
         println!(
-            "{} {}",
-            if opts.dry_run { "would write" } else { "wrote" },
-            path.display()
+            "dry run: would write {} framework(s)",
+            report.framework_ids.len()
+        );
+        for id in &report.framework_ids {
+            println!("  {id}");
+        }
+        return Ok(());
+    }
+
+    for id in &report.framework_ids {
+        println!("installed {id}");
+    }
+    if report.router_written {
+        println!(
+            "installed router ({})",
+            lucid_core::v7::render::ROUTER_SKILL_NAME
+        );
+    }
+    if report.updater_written {
+        println!(
+            "installed updater ({})",
+            lucid_core::v7::render::UPDATER_SKILL_NAME
         );
     }
     println!(
-        "install ok: {} domain(s) [{}]",
-        report.domain_ids.len(),
-        report.domain_ids.join(", ")
+        "install ok: {} framework(s) -> {}",
+        report.framework_ids.len(),
+        roots
+            .iter()
+            .map(|r| r.display().to_string())
+            .collect::<Vec<_>>()
+            .join(", ")
     );
     Ok(())
 }
 
-fn cmd_update(args: &[String]) -> Result<()> {
-    let parsed = parse_args(args, &["--root", "--repo", "--ref"])?;
-    let roots = target_roots(&parsed)?;
-    let opts = UpdateOptions {
-        repo_url: parsed
-            .last("--repo")
-            .unwrap_or(DEFAULT_UPDATE_REPO)
-            .to_string(),
-        git_ref: parsed.last("--ref").unwrap_or("main").to_string(),
-        dry_run: parsed.flag("--dry-run"),
+fn cmd_installed(args: &[String]) -> Result<()> {
+    let root = match flag_value(args, "--root") {
+        Some(r) => PathBuf::from(r),
+        None => return Err(Error::Model("installed needs --root DIR".into())),
     };
-    let report = update(&opts, &roots)?;
-    for path in &report.written {
-        println!(
-            "{} {}",
-            if opts.dry_run { "would write" } else { "wrote" },
-            path.display()
-        );
+    if !root.is_dir() {
+        return Err(Error::Io(format!(
+            "{}: no such skills root",
+            root.display()
+        )));
     }
-    for path in &report.removed {
-        println!(
-            "{} {}",
-            if opts.dry_run {
-                "would remove"
-            } else {
-                "removed"
-            },
-            path.display()
-        );
+    let frameworks = lucid_core::v7::install::list_installed(&root)?;
+    if frameworks.is_empty() {
+        println!("no frameworks installed under {}", root.display());
+        return Ok(());
     }
-    for path in &report.skipped_foreign {
-        println!("skipped foreign skill: {}", path.display());
+    let (active, draft) = lucid_core::v7::install::status_counts(&frameworks);
+    for fw in &frameworks {
+        println!(
+            "{} — substrate: {} ({} guide(s))",
+            fw.id,
+            fw.substrate,
+            fw.components.iter().map(|c| c.guides.len()).sum::<usize>()
+        );
     }
     println!(
-        "update ok: {} domain(s) updated [{}]",
-        report.domain_ids.len(),
-        report.domain_ids.join(", ")
+        "{} framework(s) installed: {active} active, {draft} draft",
+        frameworks.len()
     );
     Ok(())
 }

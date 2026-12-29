@@ -4,15 +4,14 @@
 #
 # Default installs the `lucid` binary plus ONLY the small gateway router skill
 # (`lucid`) and single updater skill (`lucid-updater`) into detected harness skill
-# directories. It never copies Domains/ or creates ~/.local/share/lucid/Domains.
+# directories. Frameworks are installed explicitly, never wholesale.
 #
 # Optional environment variables:
 #   LUCID_REPO            git repository URL (default Codeberg lucid-skills)
 #   LUCID_BIN_DIR         where to place the lucid binary (default ~/.local/bin)
-#   LUCID_DOMAINS         comma-separated domain IDs to install, e.g. "cli,database"
-#   LUCID_THEME           install one theme bundle, e.g. "software"
-#   LUCID_ALL=1           install all active domains
-#   LUCID_INCLUDE_DRAFT=1 allow draft domains (for future domains not yet active)
+#   LUCID_FRAMEWORKS      comma-separated framework IDs to install, e.g. "color-theory"
+#   LUCID_ALL=1           install every active framework
+#   LUCID_INCLUDE_DRAFT=1 allow draft frameworks (not yet active)
 #   LUCID_NO_UPDATER=1    skip installing the lucid-updater skill
 set -eu
 
@@ -32,12 +31,9 @@ mkdir -p "$BIN"
 cp "$tmp/src/target/release/lucid" "$BIN/lucid"
 chmod +x "$BIN/lucid"
 
-set -- install --source "$tmp/src/Domains" --auto --router
-if [ -n "${LUCID_DOMAINS:-}" ]; then
-    set -- "$@" --domains "$LUCID_DOMAINS"
-fi
-if [ -n "${LUCID_THEME:-}" ]; then
-    set -- "$@" --theme "$LUCID_THEME"
+set -- install --source "$tmp/src/Frameworks" --router
+if [ -n "${LUCID_FRAMEWORKS:-}" ]; then
+    set -- "$@" --frameworks "$LUCID_FRAMEWORKS"
 fi
 if [ "${LUCID_ALL:-0}" = "1" ]; then
     set -- "$@" --all
@@ -51,4 +47,4 @@ fi
 
 "$BIN/lucid" "$@"
 printf '\nLucid is installed at %s.\nAdd %s to PATH if it is not already.\n' "$BIN/lucid" "$BIN"
-printf 'Install domain packs explicitly with: lucid install --domains a,b --root <skills-dir> (add --include-draft for draft domains).\n'
+printf 'Install frameworks explicitly with: lucid install --frameworks a,b --source <repo>/Frameworks --root <skills-dir>\n'

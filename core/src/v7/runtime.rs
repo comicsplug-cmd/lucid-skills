@@ -1,6 +1,6 @@
 //! Shared runtime helpers called by generated v7 wire and textproto codecs.
 //! Hand-written, small, and unit-tested. Not part of the schema surface.
-//! Copied from `v6::runtime` because the codec surface is substrate agnostic.
+//! Shared wire and textproto helpers for the generated v7 codecs.
 
 use crate::error::{Error, Result};
 use crate::textproto::Record;

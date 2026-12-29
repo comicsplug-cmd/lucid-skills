@@ -1,6 +1,6 @@
-//! v7 substrate-framework model, deterministic wire/textproto codecs, and
+//! Substrate-framework model, deterministic wire/textproto codecs, and the
 //! `FrameworkPack` envelope. All types in `generated` are produced from
-//! `Schema/lucid-v7.proto` by `tools/framework-codegen` and verified
+//! `Schema/lucid.proto` by `tools/framework-codegen` and verified
 //! byte-for-byte by the codegen sync test.
 //!
 //! A Framework governs one substrate or one aspect of one substrate. Guides are

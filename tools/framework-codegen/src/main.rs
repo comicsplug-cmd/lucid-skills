@@ -18,7 +18,7 @@ fn run() -> Result<(), String> {
         _ => return Err("usage: lucid-framework-codegen [--write | --check]".to_string()),
     };
     let root = repo_root();
-    let proto_path = root.join("Schema/lucid-v7.proto");
+    let proto_path = root.join("Schema/lucid.proto");
     let out_path = root.join("core/src/v7/generated.rs");
     let proto_bytes =
         std::fs::read(&proto_path).map_err(|e| format!("read {}: {e}", proto_path.display()))?;
@@ -38,7 +38,7 @@ fn run() -> Result<(), String> {
             })?;
             if current != generated {
                 return Err(format!(
-                    "{} is out of sync with Schema/lucid-v7.proto; run `cargo run -p lucid-framework-codegen -- --write`",
+                    "{} is out of sync with Schema/lucid.proto; run `cargo run -p lucid-framework-codegen -- --write`",
                     out_path.display()
                 ));
             }
