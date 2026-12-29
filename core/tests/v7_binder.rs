@@ -95,6 +95,8 @@ fn framework() -> Framework {
         substrate: "perceived light".into(),
         schema_version: "7".into(),
         precedence: "hard constraints > user task > framework obligations > style".into(),
+        summon_triggers: vec!["color contrast".into(), "hex color".into()],
+        do_not_trigger: vec!["pigment mixing".into()],
         ..Framework::default()
     };
     fw.knowledge.push(knowledge("wcag-contrast"));

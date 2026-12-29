@@ -21,6 +21,22 @@ pub fn ownership_marker() -> &'static str {
     OWNERSHIP_MARKER
 }
 
+/// Find the Lucid ownership marker in a rendered `SKILL.md`. Returns `None` for a
+/// file we did not write, which is how an existing foreign skill is detected and
+/// refused rather than overwritten.
+pub fn find_ownership_marker(skill_md_text: &str) -> Option<&'static str> {
+    for line in skill_md_text.lines() {
+        let trimmed = line.trim();
+        if trimmed.contains(OWNERSHIP_MARKER)
+            || trimmed.contains(ROUTER_MARKER)
+            || trimmed.contains(UPDATER_MARKER)
+        {
+            return Some(OWNERSHIP_MARKER);
+        }
+    }
+    None
+}
+
 pub fn router_marker() -> &'static str {
     ROUTER_MARKER
 }
@@ -36,10 +52,7 @@ pub fn render_framework_skill_md(framework: &Framework, pack_path: &str) -> Stri
     let mut out = String::with_capacity(8_192);
     out.push_str("---\n");
     out.push_str(&format!("name: {}\n", framework.id));
-    out.push_str(&format!(
-        "description: {}\n",
-        one_line(&framework.summary, 900)
-    ));
+    out.push_str(&format!("description: {}\n", summon_description(framework)));
     out.push_str(&format!(
         "metadata: {{ \"{OWNERSHIP_MARKER}\": \"{}\", \"lucid: field\": \"{}\", \"lucid: substrate\": \"{}\" }}\n",
         framework.id,
@@ -181,6 +194,37 @@ pub fn render_framework_skill_md(framework: &Framework, pack_path: &str) -> Stri
         framework.knowledge.len()
     ));
     out
+}
+
+/// Build the frontmatter description a harness reads before deciding whether to
+/// load this skill. It states the substrate, the trigger phrases, and the
+/// out-of-scope boundaries, because a summary alone gives a model nothing to
+/// match a task against.
+fn summon_description(framework: &Framework) -> String {
+    let mut parts: Vec<String> = vec![one_line(&framework.summary, 420)];
+    if !framework.summon_triggers.is_empty() {
+        parts.push(format!(
+            "Trigger for: {}.",
+            framework
+                .summon_triggers
+                .iter()
+                .map(|s| one_line(s, 60))
+                .collect::<Vec<_>>()
+                .join(", ")
+        ));
+    }
+    if !framework.do_not_trigger.is_empty() {
+        parts.push(format!(
+            "DO NOT trigger for: {}.",
+            framework
+                .do_not_trigger
+                .iter()
+                .map(|s| one_line(s, 80))
+                .collect::<Vec<_>>()
+                .join(", ")
+        ));
+    }
+    parts.join(" ")
 }
 
 /// Describe a detection row compactly for the index table.

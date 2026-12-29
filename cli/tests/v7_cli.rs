@@ -277,3 +277,173 @@ fn check_pack_rejects_a_corrupt_file() {
     assert!(!ok, "a corrupt pack must be rejected");
     std::fs::remove_dir_all(&tmp).ok();
 }
+
+// ---------------------------------------------------------------------------
+// install: the summoning surface
+// ---------------------------------------------------------------------------
+
+fn fresh_root(tag: &str) -> PathBuf {
+    let root = std::env::temp_dir().join(format!("lucid-v7-install-{tag}"));
+    std::fs::remove_dir_all(&root).ok();
+    root
+}
+
+#[test]
+fn install_writes_skill_md_and_pack() {
+    let root = fresh_root("basic");
+    let (stdout, stderr, ok) = run(&[
+        "install",
+        "--frameworks",
+        "color-theory",
+        "--source",
+        frameworks_dir().to_str().unwrap(),
+        "--root",
+        root.to_str().unwrap(),
+        "--commit",
+        "cli-test",
+    ]);
+    assert!(ok, "install failed: {stderr}{stdout}");
+
+    let skill_md = root.join("color-theory").join("SKILL.md");
+    let pack = root.join("color-theory").join("framework.pb");
+    assert!(skill_md.is_file(), "SKILL.md is the summoning surface");
+    assert!(pack.is_file(), "the binary pack must ship alongside");
+
+    let text = std::fs::read_to_string(&skill_md).expect("read SKILL.md");
+    assert!(text.starts_with("---\n"), "harness needs frontmatter");
+    assert!(text.contains("name: color-theory"));
+    // The description is what a harness matches a task against, so it must carry
+    // trigger phrases rather than only a summary.
+    assert!(text.contains("Trigger for:"));
+    assert!(text.contains("DO NOT trigger for:"));
+    // The bind command must be the first thing the body states.
+    assert!(text.contains("## Bind first"));
+    let bind_at = text
+        .find("lucid-v7 binds")
+        .or_else(|| text.find("lucid binds"));
+    assert!(bind_at.is_some(), "body must give the bind command");
+
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn install_refuses_a_foreign_skill_folder() {
+    let root = fresh_root("foreign");
+    let target = root.join("color-theory");
+    std::fs::create_dir_all(&target).ok();
+    std::fs::write(target.join("SKILL.md"), "# someone else's skill\n").ok();
+
+    let (_, stderr, ok) = run(&[
+        "install",
+        "--frameworks",
+        "color-theory",
+        "--source",
+        frameworks_dir().to_str().unwrap(),
+        "--root",
+        root.to_str().unwrap(),
+        "--commit",
+        "cli-test",
+    ]);
+    assert!(!ok, "a foreign skill folder must be refused");
+    assert!(stderr.contains("refusing to overwrite foreign skill"));
+
+    // The foreign file must be untouched.
+    let text = std::fs::read_to_string(target.join("SKILL.md")).expect("read");
+    assert_eq!(text, "# someone else's skill\n");
+    assert!(!target.join("framework.pb").exists());
+
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn install_rejects_an_unknown_framework_name() {
+    let root = fresh_root("unknown");
+    let (_, stderr, ok) = run(&[
+        "install",
+        "--frameworks",
+        "no-such-framework",
+        "--source",
+        frameworks_dir().to_str().unwrap(),
+        "--root",
+        root.to_str().unwrap(),
+        "--commit",
+        "cli-test",
+    ]);
+    assert!(!ok, "a typo must not install nothing and report success");
+    assert!(stderr.contains("no framework folder"));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn install_needs_a_selection_flag() {
+    let root = fresh_root("noselect");
+    let (_, stderr, ok) = run(&[
+        "install",
+        "--source",
+        frameworks_dir().to_str().unwrap(),
+        "--root",
+        root.to_str().unwrap(),
+    ]);
+    assert!(!ok);
+    assert!(stderr.contains("needs --frameworks"));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn installed_lists_what_is_on_disk() {
+    let root = fresh_root("list");
+    let (_, _, ok) = run(&[
+        "install",
+        "--frameworks",
+        "color-theory",
+        "--source",
+        frameworks_dir().to_str().unwrap(),
+        "--root",
+        root.to_str().unwrap(),
+        "--commit",
+        "cli-test",
+    ]);
+    assert!(ok);
+
+    let (stdout, stderr, ok) = run(&["installed", "--root", root.to_str().unwrap()]);
+    assert!(ok, "installed failed: {stderr}{stdout}");
+    assert!(stdout.contains("color-theory"));
+    assert!(stdout.contains("perceived light"));
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
+fn installed_pack_binds_and_retrieves() {
+    let root = fresh_root("roundtrip");
+    let (_, _, ok) = run(&[
+        "install",
+        "--frameworks",
+        "color-theory",
+        "--source",
+        frameworks_dir().to_str().unwrap(),
+        "--root",
+        root.to_str().unwrap(),
+        "--commit",
+        "cli-test",
+    ]);
+    assert!(ok);
+
+    let pack = root.join("color-theory").join("framework.pb");
+    let pack_str = pack.to_str().unwrap();
+
+    let (stdout, stderr, ok) = run(&["binds", "render #3b5f8f on #f8fafb", "--pack", pack_str]);
+    assert!(
+        ok,
+        "bind against an installed pack failed: {stderr}{stdout}"
+    );
+    assert!(stdout.contains("bind: engaged"));
+    assert!(stdout.contains("contrast-text-threshold"));
+
+    let (stdout, stderr, ok) = run(&["retrieve", "contrast-text-threshold", "--pack", pack_str]);
+    assert!(
+        ok,
+        "retrieve against an installed pack failed: {stderr}{stdout}"
+    );
+    assert!(stdout.contains("## Obligations"));
+    std::fs::remove_dir_all(&root).ok();
+}

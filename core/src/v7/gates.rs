@@ -129,6 +129,23 @@ pub fn check_l3(framework: &Framework, path: &str) -> Vec<GateIssue> {
         ));
     }
 
+    // Summoning surface: a framework with no trigger phrases gives a harness
+    // nothing to match a task against, so it never gets loaded.
+    if framework.summon_triggers.is_empty() {
+        issues.push(GateIssue::new(
+            GateTier::L3,
+            path,
+            "framework declares no summon_triggers; a harness has nothing to match against",
+        ));
+    }
+    if framework.do_not_trigger.is_empty() {
+        issues.push(GateIssue::new(
+            GateTier::L3,
+            path,
+            "framework declares no do_not_trigger boundaries",
+        ));
+    }
+
     // Framework-level triggers must be well formed.
     for t in &framework.triggers {
         if let Some(defect) = trigger_defect(t) {

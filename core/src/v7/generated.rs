@@ -4,7 +4,7 @@
 
 use crate::v7::runtime as rt;
 
-pub const SCHEMA_HASH: &str = "256ba701c2e31430e67b1558dc635a533439a4b3120a08d181fa3577ed7c23c2";
+pub const SCHEMA_HASH: &str = "7379a2c0fe7fb4e052ed11e4bf7e4c9463667a1d275102a04a362d4d4a27290c";
 pub const SCHEMA_PACKAGE: &str = "lucid.v7";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
@@ -1418,6 +1418,8 @@ pub struct Framework {
     pub knowledge: Vec<Knowledge>,
     pub components: Vec<Component>,
     pub schema_version: String,
+    pub summon_triggers: Vec<String>,
+    pub do_not_trigger: Vec<String>,
 }
 
 impl Framework {
@@ -1446,6 +1448,12 @@ impl Framework {
             rt::put_msg(&mut out, 12, &item.encode_to_vec());
         }
         rt::put_string(&mut out, 13, &self.schema_version);
+        for item in &self.summon_triggers {
+            rt::put_string(&mut out, 14, item);
+        }
+        for item in &self.do_not_trigger {
+            rt::put_string(&mut out, 15, item);
+        }
         out
     }
 
@@ -1489,6 +1497,14 @@ impl Framework {
                     out.components.push(Component::decode(b)?);
                 }
                 13 => out.schema_version = r.string(wt, "Framework.schema_version")?,
+                14 => {
+                    let v = r.string(wt, "Framework.summon_triggers")?;
+                    out.summon_triggers.push(v);
+                }
+                15 => {
+                    let v = r.string(wt, "Framework.do_not_trigger")?;
+                    out.do_not_trigger.push(v);
+                }
                 _ => r.skip(wt)?,
             }
         }
@@ -1532,6 +1548,8 @@ impl Framework {
             components.push(Component::from_record(&mut sub)?);
         }
         let schema_version = r.take_string("schema_version")?.unwrap_or_default();
+        let summon_triggers = r.take_repeated_string("summon_triggers")?;
+        let do_not_trigger = r.take_repeated_string("do_not_trigger")?;
         r.check_unknown(&[
             "id",
             "title",
@@ -1546,6 +1564,8 @@ impl Framework {
             "knowledge",
             "components",
             "schema_version",
+            "summon_triggers",
+            "do_not_trigger",
         ])?;
         Ok(Self {
             id,
@@ -1561,6 +1581,8 @@ impl Framework {
             knowledge,
             components,
             schema_version,
+            summon_triggers,
+            do_not_trigger,
         })
     }
 
@@ -1602,6 +1624,12 @@ impl Framework {
             rt::emit_msg_end(out, depth);
         }
         rt::emit_str(out, depth, "schema_version", &self.schema_version);
+        for item in &self.summon_triggers {
+            rt::emit_repeated_str(out, depth, "summon_triggers", item);
+        }
+        for item in &self.do_not_trigger {
+            rt::emit_repeated_str(out, depth, "do_not_trigger", item);
+        }
     }
 }
 

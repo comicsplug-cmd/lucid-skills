@@ -205,6 +205,11 @@ message Framework {
   repeated Knowledge knowledge = 11;        // inlined from the framework store
   repeated Component components = 12;
   string schema_version = 13;
+  // Summon triggers: short phrases a harness matches against a task before it
+  // reads the body. The harness sees only the description, so the renderer folds
+  // these into it alongside the substrate statement and the DO NOT list.
+  repeated string summon_triggers = 14;
+  repeated string do_not_trigger = 15;
 }
 
 // ---------------------------------------------------------------------------

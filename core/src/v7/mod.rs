@@ -11,6 +11,7 @@ pub mod binder;
 pub mod compile;
 pub mod gates;
 pub mod generated;
+pub mod install;
 pub mod render;
 pub mod runtime;
 pub mod store;

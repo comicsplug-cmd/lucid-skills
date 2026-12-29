@@ -9,6 +9,8 @@
 //! - `retrieve <guide-id>`  render a guide with obligations and knowledge
 //! - `show <knowledge-id>`  render one knowledge record
 //! - `check pack <file>`  verify a compiled pack envelope
+//! - `install`  compile-gate and write self-contained skill folders
+//! - `installed`  list frameworks present under a skills root
 
 use lucid_core::error::{Error, Result};
 use lucid_core::v7::binder;
@@ -36,6 +38,8 @@ pub fn run(args: &[String]) -> Result<()> {
         "retrieve" => cmd_retrieve(&args[1..]),
         "show" => cmd_show(&args[1..]),
         "check" => cmd_check(&args[1..]),
+        "install" => cmd_install(&args[1..]),
+        "installed" => cmd_installed(&args[1..]),
         "--help" | "-h" | "help" => {
             print_help();
             Ok(())
@@ -61,6 +65,11 @@ fn print_help() {
          \x20 list --pack FILE [--component ID]\n\
          \x20 show <knowledge-id> --pack FILE\n\
          \x20 check pack <file>\n\
+         \n\
+         Delivery:\n\
+         \x20 install (--frameworks a,b | --all | --router-only) --root DIR [--source DIR]\n\
+         \x20 \x20 \x20 \x20 \x20 \x20 [--include-draft] [--router] [--no-updater] [--dry-run] [--commit SHA]\n\
+         \x20 installed --root DIR\n\
          \n\
          binds scans the compiled substrate index first. Only frameworks whose\n\
          substrate is present are loaded, so cost stays independent of corpus size."
@@ -88,6 +97,36 @@ fn has_flag(args: &[String], name: &str) -> bool {
     args.iter().any(|a| a == name)
 }
 
+fn split_csv(values: &[String]) -> Vec<String> {
+    let mut out = Vec::new();
+    for v in values {
+        for part in v.split(',') {
+            let trimmed = part.trim();
+            if !trimmed.is_empty() {
+                out.push(trimmed.to_string());
+            }
+        }
+    }
+    out
+}
+
+fn flag_values(args: &[String], name: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut iter = args.iter();
+    while let Some(a) = iter.next() {
+        if a == name {
+            if let Some(v) = iter.next() {
+                out.push(v.clone());
+            }
+            continue;
+        }
+        if let Some(rest) = a.strip_prefix(&format!("{name}=")) {
+            out.push(rest.to_string());
+        }
+    }
+    out
+}
+
 fn positional(args: &[String]) -> Vec<String> {
     let mut out = Vec::new();
     let mut skip_next = false;
@@ -100,7 +139,14 @@ fn positional(args: &[String]) -> Vec<String> {
             // Flags that take a value.
             if matches!(
                 a.as_str(),
-                "--frameworks" | "--out" | "--commit" | "--pack" | "--component" | "--tier"
+                "--frameworks"
+                    | "--out"
+                    | "--commit"
+                    | "--pack"
+                    | "--component"
+                    | "--tier"
+                    | "--source"
+                    | "--root"
             ) {
                 skip_next = true;
             }
@@ -509,4 +555,114 @@ pub fn default_frameworks_dir() -> PathBuf {
 /// Exposed for the CLI smoke test: gate the shipped corpus.
 pub fn gate_corpus() -> Result<Vec<gates::GateIssue>> {
     compile::gate_dir(&default_frameworks_dir(), &[], false)
+}
+
+// ---------------------------------------------------------------------------
+// install / installed
+// ---------------------------------------------------------------------------
+
+fn cmd_install(args: &[String]) -> Result<()> {
+    let source = flag_value(args, "--source")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| frameworks_root(args));
+    if !source.is_dir() {
+        return Err(Error::Io(format!(
+            "{}: no such source frameworks directory",
+            source.display()
+        )));
+    }
+
+    let roots: Vec<PathBuf> = match flag_value(args, "--root") {
+        Some(r) => vec![PathBuf::from(r)],
+        None => vec![PathBuf::from(".")],
+    };
+
+    let router_only = has_flag(args, "--router-only");
+    let opts = lucid_core::v7::install::InstallOptions {
+        frameworks: split_csv(&flag_values(args, "--frameworks")),
+        all: has_flag(args, "--all"),
+        include_draft: has_flag(args, "--include-draft"),
+        router: has_flag(args, "--router"),
+        router_only,
+        no_updater: has_flag(args, "--no-updater"),
+        dry_run: has_flag(args, "--dry-run"),
+        source_commit: flag_value(args, "--commit").unwrap_or_default(),
+    };
+
+    if opts.frameworks.is_empty() && !opts.all && !router_only {
+        return Err(Error::Model(
+            "install needs --frameworks a,b, --all, or --router-only".into(),
+        ));
+    }
+
+    let report = lucid_core::v7::install::install(&source, &roots, &opts)?;
+
+    if report.dry_run {
+        println!(
+            "dry run: would write {} framework(s)",
+            report.framework_ids.len()
+        );
+        for id in &report.framework_ids {
+            println!("  {id}");
+        }
+        return Ok(());
+    }
+
+    for id in &report.framework_ids {
+        println!("installed {id}");
+    }
+    if report.router_written {
+        println!(
+            "installed router ({})",
+            lucid_core::v7::render::ROUTER_SKILL_NAME
+        );
+    }
+    if report.updater_written {
+        println!(
+            "installed updater ({})",
+            lucid_core::v7::render::UPDATER_SKILL_NAME
+        );
+    }
+    println!(
+        "install ok: {} framework(s) -> {}",
+        report.framework_ids.len(),
+        roots
+            .iter()
+            .map(|r| r.display().to_string())
+            .collect::<Vec<_>>()
+            .join(", ")
+    );
+    Ok(())
+}
+
+fn cmd_installed(args: &[String]) -> Result<()> {
+    let root = match flag_value(args, "--root") {
+        Some(r) => PathBuf::from(r),
+        None => return Err(Error::Model("installed needs --root DIR".into())),
+    };
+    if !root.is_dir() {
+        return Err(Error::Io(format!(
+            "{}: no such skills root",
+            root.display()
+        )));
+    }
+    let frameworks = lucid_core::v7::install::list_installed(&root)?;
+    if frameworks.is_empty() {
+        println!("no frameworks installed under {}", root.display());
+        return Ok(());
+    }
+    let (active, draft) = lucid_core::v7::install::status_counts(&frameworks);
+    for fw in &frameworks {
+        println!(
+            "{} — substrate: {} ({} guide(s))",
+            fw.id,
+            fw.substrate,
+            fw.components.iter().map(|c| c.guides.len()).sum::<usize>()
+        );
+    }
+    println!(
+        "{} framework(s) installed: {active} active, {draft} draft",
+        frameworks.len()
+    );
+    Ok(())
 }
