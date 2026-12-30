@@ -12,15 +12,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Format
-        run: cargo fmt --check
+        run: cargo fmt --all -- --check
+        working-directory: runtime
       - name: Schema codegen sync
         run: cargo run --release -p lucid-framework-codegen -- --check
+        working-directory: runtime
       - name: Clippy
         run: cargo clippy --all-targets -- -D warnings
+        working-directory: runtime
       - name: Test
         run: cargo test --release
+        working-directory: runtime
       - name: Build
         run: cargo build --release
+        working-directory: runtime
       - name: Safe Rust
         run: |
           if grep -r 'unsafe' core/src cli/src tools --include='*.rs' | grep -v '^.*://' | grep -q 'unsafe'; then
@@ -31,31 +36,32 @@ jobs:
             echo "*-sys crate found"
             exit 1
           fi
+        working-directory: runtime
       - name: Gate
-        run: ./target/release/lucid gate --include-draft | grep -q 'result: "PASS"'
+        run: ./runtime/target/release/lucid gate --include-draft | grep -q 'result: "PASS"'
       - name: Compile and determinism
         run: |
-          ./target/release/lucid compile --out fw-out --commit ci > /dev/null
-          ./target/release/lucid compile --out fw-out2 --commit ci > /dev/null
-          diff -r fw-out fw-out2
+          ./runtime/target/release/lucid compile --out /tmp/fw-out --commit ci > /dev/null
+          ./runtime/target/release/lucid compile --out /tmp/fw-out2 --commit ci > /dev/null
+          diff -r /tmp/fw-out /tmp/fw-out2
       - name: Router index and route smoke test
         run: |
-          ./target/release/lucid index | grep -q 'entry_count: 36'
-          ./target/release/lucid route "write a plain sentence about quarterly revenue" | grep -q 'magic: "lucid.routereport.v1"'
-          ./target/release/lucid route "render #3b5f8f text on a #f8fafb page" | grep -q 'color-theory'
+          ./runtime/target/release/lucid index | grep -q 'entry_count: 36'
+          ./runtime/target/release/lucid route "write a plain sentence about quarterly revenue" | grep -q 'magic: "lucid.routereport.v1"'
+          ./runtime/target/release/lucid route "render #3b5f8f text on a #f8fafb page" | grep -q 'color-theory'
       - name: Install smoke test
         run: |
-          ./target/release/lucid install --root /tmp/lucid-installed --router --frameworks color-theory | grep -q 'magic: "lucid.deliveryreport.v1"'
+          ./runtime/target/release/lucid install --root /tmp/lucid-installed --router --frameworks color-theory | grep -q 'magic: "lucid.deliveryreport.v1"'
           test -f /tmp/lucid-installed/lucid-router/ROUTE.textproto
           test -f /tmp/lucid-installed/lucid-router/router.pb
           test -f /tmp/lucid-installed/color-theory/framework.pb
-          ./target/release/lucid check pack /tmp/lucid-installed/color-theory/framework.pb | grep -q 'verdict: "PASS"'
-          ./target/release/lucid route "#3b5f8f on #f8fafb" --pack /tmp/lucid-installed/color-theory/framework.pb | grep -q 'color-theory'
+          ./runtime/target/release/lucid check pack /tmp/lucid-installed/color-theory/framework.pb | grep -q 'verdict: "PASS"'
+          ./runtime/target/release/lucid route "#3b5f8f on #f8fafb" --pack /tmp/lucid-installed/color-theory/framework.pb | grep -q 'color-theory'
       - name: Installer shell syntax
-        run: sh -n install.sh
+        run: sh -n distribution/install.sh
       - name: Machine-readable only
         run: |
-          if find . -path ./.git -prune -o -path ./target -prune -o -path ./fw-out -prune -o -path ./fw-out2 -prune -o -type f \( -name '*.py' -o -name '*.json' -o -name '*.jsonl' -o -name '*.c' -o -name '*.h' -o -name '*.cpp' -o -name '*.md' -o -name '*.txt' -o -name '*.yaml' \) -print | grep -q .; then
+          if find . -path ./.git -prune -o -path ./runtime/target -prune -o -path ./fw-out -prune -o -path ./fw-out2 -prune -o -type f \( -name '*.py' -o -name '*.json' -o -name '*.jsonl' -o -name '*.c' -o -name '*.h' -o -name '*.cpp' -o -name '*.md' -o -name '*.txt' -o -name '*.yaml' \) -print | grep -q .; then
             echo "banned file type found"
             exit 1
           fi

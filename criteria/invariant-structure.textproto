@@ -1,0 +1,254 @@
+# Machine-readable Invariant Structure Criteria.
+# A guide for finding, testing, and classifying discovered structures that
+# organize work across multiple fields. Criteria find and validate cores;
+# they do not define the skill structure.
+magic: "lucid.criteria.v1"
+
+target {
+    definition: "A discovered system of pieces and rules that describes how some part of the world works, holds fixed under changes of description, and constrains what is possible in more than one domain."
+    three_layer_split {
+        layer: "core"
+        role: "discovered invariant structure; holds whether or not studied, named, or built"
+    }
+    three_layer_split {
+        layer: "contingent_instantiation"
+        role: "biological, physical, or hardware medium through which the structure appears; scope marker"
+    }
+    three_layer_split {
+        layer: "conventions"
+        role: "notations, axiom lists, color wheels, color spaces, grammar formalisms, standards; the interface that lets us exploit the structure"
+    }
+    principle: "Conventions are the handle. Invariant structure is the thing the handle turns."
+    short_form: "constraint"
+    naming_verdicts {
+        candidate: "rules"
+        verdict: "reject"
+        reason: "Suggests a rulebook and someone who wrote it."
+    }
+    naming_verdicts {
+        candidate: "domains"
+        verdict: "reject"
+        reason: "Names the territory, not the structure inside it."
+    }
+    naming_verdicts {
+        candidate: "laws"
+        verdict: "second_best"
+        reason: "Fits physical regularities but sounds contingent; necessity is stronger."
+    }
+    naming_verdicts {
+        candidate: "frameworks"
+        verdict: "overloaded"
+        reason: "Reserved for the combined package: structure plus conventions."
+    }
+    naming_verdicts {
+        candidate: "invariant structure"
+        verdict: "chosen"
+        reason: "Names what stays fixed across representations, substrates, and domains."
+    }
+}
+
+anchor_benchmarks {
+    name: "Color Theory"
+    core: "Spectra, receptor responses, opponent channels, metamers, gamut and contrast limits"
+    contingent_instantiation: "Human trichromatic vision (~380-700 nm), biological opponent wiring, pigment/LED hardware"
+    conventions: "Color wheels (RYB), harmony rules, RGB / CMYK / CIELAB, naming systems"
+}
+anchor_benchmarks {
+    name: "Number Theory"
+    core: "Integers, primes, divisibility, congruence, modular order, arithmetic necessity"
+    contingent_instantiation: "Discrete physical counters, digital hardware word sizes"
+    conventions: "Base choice (base 10), notation, terminology, specific axiomatizations"
+}
+anchor_benchmarks {
+    name: "Formal Language Theory"
+    core: "Alphabets, strings, grammars, automata, computability, undecidability, Chomsky hierarchy"
+    contingent_instantiation: "Finite memory machines, silicon architectures"
+    conventions: "Specific grammar notations, automata diagrams, naming of language classes"
+}
+
+procedure_step {
+    number: 1
+    action: "Split into three layers: core, contingent instantiation, conventions."
+}
+procedure_step {
+    number: 2
+    action: "State the core conditionally: relative to a class of observers / substrates / planets."
+}
+procedure_step {
+    number: 3
+    action: "Run the seven qualification tests on the core only (conditionally stated)."
+}
+procedure_step {
+    number: 4
+    action: "Run the four vetoes on the convention layer; expect Stipulation and Replaceability to trigger."
+}
+procedure_step {
+    number: 5
+    action: "Run Contingency on the middle layer; expect it to trigger; record as scope marker, not failure."
+}
+procedure_step {
+    number: 6
+    action: "Classify the whole field as a mixed framework / benchmark field, and the core as a conditional invariant framework or appropriate Stage 4 tier."
+}
+procedure_step {
+    number: 7
+    action: "Use each new field as a stress test; if it exposes a flaw or ambiguity, repair the criteria."
+}
+
+stage1_nomination_angles {
+    angle: "Discovery"
+    where_to_look: "Order that holds whether or not studied"
+    question: "What order does it follow?"
+}
+stage1_nomination_angles {
+    angle: "Pieces"
+    where_to_look: "Varied things breaking into the same few parts"
+    question: "What are the parts?"
+}
+stage1_nomination_angles {
+    angle: "Combination"
+    where_to_look: "Two things reliably making a third"
+    question: "What rule joins them?"
+}
+stage1_nomination_angles {
+    angle: "Abundance"
+    where_to_look: "Endless variety from very little"
+    question: "What generates it?"
+}
+stage1_nomination_angles {
+    angle: "Foresight"
+    where_to_look: "Correct predictions of unseen cases"
+    question: "What are they using?"
+}
+stage1_nomination_angles {
+    angle: "Failure"
+    where_to_look: "The same mistake recurring"
+    question: "What constraint is being ignored?"
+}
+stage1_nomination_angles {
+    angle: "Recurrence"
+    where_to_look: "One pattern in unrelated places"
+    question: "What is shared underneath?"
+}
+stage1_nomination_angles {
+    angle: "Descent"
+    where_to_look: "An existing framework"
+    question: "What does it stand on?"
+}
+stage1_nomination_angles {
+    angle: "Ascent"
+    where_to_look: "What depends on the candidate"
+    question: "What breaks if it is removed?"
+}
+
+stage2_qualification_tests {
+    number: 1
+    name: "representation invariance"
+    action: "Change notation, units, coordinates, or encoding."
+    pass_condition: "The relations stay fixed; only labels change."
+}
+stage2_qualification_tests {
+    number: 2
+    name: "pieces and composition"
+    action: "Name the primitives and the rules that join them."
+    pass_condition: "New combinations obey the same rules; boundaries are explicit."
+}
+stage2_qualification_tests {
+    number: 3
+    name: "generative abundance"
+    action: "Derive whether finite rules yield unbounded variety."
+    pass_condition: "Variety follows from the rules, not from a catalog of exceptions."
+}
+stage2_qualification_tests {
+    number: 4
+    name: "constraint bite"
+    action: "State what the structure forbids."
+    pass_condition: "Forbidden cases never occur, and attempts to produce them fail for the predicted reason; recurring mistakes map to the ignored constraint."
+}
+stage2_qualification_tests {
+    number: 5
+    name: "empirical contact"
+    action: "Predict a case not used to build the structure, then check it."
+    pass_condition: "The prediction holds under adversarial tests."
+}
+stage2_qualification_tests {
+    number: 6
+    name: "portability"
+    action: "State the core in substrate-neutral terms, then instantiate it in a different domain."
+    pass_condition: "The same rules constrain both and yield a non-obvious prediction in the new one."
+}
+stage2_qualification_tests {
+    number: 7
+    name: "load-bearing"
+    action: "Remove or violate the structure and check what collapses."
+    pass_condition: "Other systems depend on it structurally, not merely historically."
+}
+
+stage3_exclusion_vetoes {
+    number: 1
+    name: "stipulation"
+    test: "Is it true by definition? Would changing the definition change the truth?"
+    catches: "Definitions in disguise."
+}
+stage3_exclusion_vetoes {
+    number: 2
+    name: "replaceability"
+    test: "Can the core be swapped for an equivalent without loss?"
+    catches: "Conventions: notation, units, color spaces, grammar formalisms."
+}
+stage3_exclusion_vetoes {
+    number: 3
+    name: "contingency"
+    test: "Could the substrate have been otherwise without breaking logic or the laws it instantiates?"
+    catches: "Contingent universals: DNA, human cone count, base-10 counting."
+}
+stage3_exclusion_vetoes {
+    number: 4
+    name: "apparatus"
+    test: "Does the pattern vanish when you change the measuring instrument or encoding?"
+    catches: "Effects that live in the observer's setup, not in the world."
+}
+
+stage4_verdict_types {
+    type: "VERDICT_INVARIANT_FRAMEWORK"
+    qualification: "All 1-7"
+    exclusions: "None pass"
+    meaning: "Discovered core that organizes multiple fields."
+}
+stage4_verdict_types {
+    type: "VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK"
+    qualification: "All 1-7 within declared scope"
+    exclusions: "Contingency triggers only on middle layer (scope marker)"
+    meaning: "Discovered core bounded to a class of observers, substrates, or environments."
+}
+stage4_verdict_types {
+    type: "VERDICT_NECESSARY_STRUCTURE"
+    qualification: "1-5; weak or absent on 6-7"
+    exclusions: "None pass"
+    meaning: "Deep and non-negotiable, but local in reach."
+}
+stage4_verdict_types {
+    type: "VERDICT_CONVENTION_INTERFACE"
+    qualification: "Some positive tests"
+    exclusions: "Stipulation or Replaceability passes"
+    meaning: "Human choice built on top of a structure. Useful, not discovered."
+}
+stage4_verdict_types {
+    type: "VERDICT_CONTINGENT_REGULARITY"
+    qualification: "Some positive tests"
+    exclusions: "Contingency passes"
+    meaning: "Holds in our world, but could have been otherwise."
+}
+
+caveats {
+    statement: "No test certifies. You never prove a structure is invariant; you fail to break it under increasingly varied attacks."
+}
+caveats {
+    statement: "Discovered, not invented is a philosophical commitment to a realist reading: constraints operate independently of our descriptions."
+}
+caveats {
+    statement: "Hybrids are not new peers. Once the core set is mapped (~30-40 frameworks), most remaining fields are compositions of two or more existing invariant frameworks."
+}
+caveats {
+    statement: "Separate specs from frameworks. Compliance thresholds and standards are hardened artifacts extracted from an invariant framework, not peers alongside it."
+}
