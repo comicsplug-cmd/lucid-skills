@@ -154,7 +154,12 @@ fn install_writes_only_machine_readable_artifacts() {
     assert!(dest.join("lucid-router/router.pb").is_file());
     assert!(dest.join("color-theory/framework.pb").is_file());
     assert!(dest.join("color-theory/OWNERSHIP.textproto").is_file());
-    assert!(!dest.join("color-theory/SKILL.md").exists());
+    let handle = std::fs::read_to_string(dest.join("color-theory/SKILL.md")).unwrap();
+    assert!(handle.contains("name: \"color-theory\""));
+    assert!(handle.contains("lucid: framework"));
+    let rhandle = std::fs::read_to_string(dest.join("lucid-router/SKILL.md")).unwrap();
+    assert!(rhandle.contains("lucid: router"));
+    assert!(rhandle.contains("budget: 3"));
 
     let (check_out, _, ok2) = run(&[
         "check",
