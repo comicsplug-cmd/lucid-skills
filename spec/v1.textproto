@@ -24,20 +24,20 @@ model {
 
 runtime {
     resident_skill: "lucid-router"
-    router_skill_content: "RouteIndex only (index, no framework bodies)"
+    router_skill_content: "Capability index only (framework_id + capability); no signals, instantiations, guides, or knowledge"
     router_caller: "harness"
     router_stateless: true
     route_budget: 3
-    route_trigger: "substrate presence or named failure signature, never task framing"
-    mid_response: "harness invokes route at each tool boundary within a turn"
+    mid_response: "harness invokes router at each tool boundary within a turn"
     session_state_owner: "harness"
-    manual_load: "each framework installs as its own standalone skill folder with framework.pb"
+    cli_delivery: "CLI loads router-selected framework packs and delivers complete unfiltered LoadPayloads to the model"
+    installed_framework: "each framework installs as its own standalone skill folder with SKILL.md + framework.pb"
 }
 
 commands {
-    index: "RouteIndex"
-    route: "RouteReport"
-    load: "LoadPayload (core + scope + relevant convention only)"
+    index: "RouteIndex (capability index)"
+    route: "RouteReport (router-selected framework ids)"
+    deliver: "SkillDelivery (complete unfiltered framework payloads for the model)"
     check: "CheckReport (binary constraint-bite verdict)"
     gate: "GateReport"
     compile: "IdListReport"
@@ -58,8 +58,8 @@ layout {
     rust_workspace: "runtime/{Cargo.toml,core,cli,tools}"
     installers: "distribution/{install.sh,install.ps1}"
     ci: ".forgejo/workflows/ci.yml"
-    installed_router: "<root>/lucid-router/{ROUTE.textproto,router.pb,OWNERSHIP.textproto}"
-    installed_framework: "<root>/<id>/{framework.pb,OWNERSHIP.textproto}"
+    installed_router: "<root>/lucid-router/{SKILL.md,ROUTE.textproto,router.pb,OWNERSHIP.textproto}"
+    installed_framework: "<root>/<id>/{SKILL.md,framework.pb,OWNERSHIP.textproto}"
 }
 
 history {

@@ -2,27 +2,30 @@
 //! format record to stdout. No prose, no Markdown, no human-oriented banners.
 //!
 //! Commands:
-//!   index                                  -> RouteIndex
-//!   route "<artifact>"                     -> RouteReport (budget 3)
-//!   load <id> [--instantiation] [--guide]  -> LoadPayload
-//!   check <id> <guide> "<artifact>"        -> CheckReport
-//!   check pack <file>                      -> CheckReport
-//!   gate [--tier L1|L2|L3|L4]              -> GateReport
-//!   compile [--out DIR]                    -> IdListReport
-//!   install [--router] [--frameworks ...]  -> DeliveryReport
-//!   installed --root DIR                   -> IdListReport
+//!   index                                    -> RouteIndex (capability index)
+//!   route <framework-id>... [--index FILE]   -> RouteReport (router handoff)
+//!   deliver <framework-id>... | --route FILE -> SkillDelivery (to the model)
+//!   check <id> <guide> "<artifact>"          -> CheckReport
+//!   check pack <file>                        -> CheckReport
+//!   gate [--tier L1|L2|L3|L4]                -> GateReport
+//!   compile [--out DIR]                      -> IdListReport
+//!   install [--router] [--frameworks ...]    -> DeliveryReport
+//!   installed --root DIR                     -> IdListReport
 
 use lucid_core::error::{Error, Result};
+use lucid_core::textproto::Record;
 use lucid_core::v1::compile::{build_router_index, compile_dir};
 use lucid_core::v1::gates::{self, GateTier};
 use lucid_core::v1::generated::{
-    CheckReport, DeliveryReport, Framework, GateReport, IdListReport, LoadPayload, RouteIndex,
-    RouteReport,
+    CheckReport, DeliveryReport, Framework, GateReport, IdListReport, RouteIndex, RouteReport,
+    SkillDelivery,
 };
 use lucid_core::v1::install::{self, InstallOptions};
 use lucid_core::v1::router;
 use lucid_core::v1::store::load_all;
-use lucid_core::v1::{decode_pack_envelope, CHECKREPORT_MAGIC, IDLISTREPORT_MAGIC};
+use lucid_core::v1::{
+    decode_pack, decode_pack_envelope, CHECKREPORT_MAGIC, IDLISTREPORT_MAGIC, SKILLDELIVERY_MAGIC,
+};
 use std::path::{Path, PathBuf};
 
 const DEFAULT_SOURCE: &str = "frameworks";
@@ -36,7 +39,7 @@ pub fn run(args: &[String]) -> Result<()> {
     match args[0].as_str() {
         "index" => cmd_index(&args[1..]),
         "route" => cmd_route(&args[1..]),
-        "load" => cmd_load(&args[1..]),
+        "deliver" => cmd_deliver(&args[1..]),
         "check" => cmd_check(&args[1..]),
         "gate" => cmd_gate(&args[1..]),
         "compile" => cmd_compile(&args[1..]),
@@ -53,8 +56,8 @@ fn print_usage() -> Result<()> {
         count: 9,
         ids: vec![
             "index [--source DIR]".into(),
-            "route \"<artifact>\" [--source DIR | --pack FILE ... | --index FILE]".into(),
-            "load <id> [--instantiation ID] [--guide ID] [--source DIR | --pack FILE]".into(),
+            "route <framework-id>... [--source DIR | --index FILE]".into(),
+            "deliver <framework-id>... | --route FILE [--root DIR] [--index FILE]".into(),
             "check <id> <guide> \"<artifact>\" [--source DIR | --pack FILE]".into(),
             "check pack <file>".into(),
             "gate [--tier L1|L2|L3|L4] [--source DIR] [--include-draft]".into(),
@@ -128,9 +131,8 @@ fn positional(args: &[String]) -> Vec<String> {
                     | "--commit"
                     | "--pack"
                     | "--tier"
-                    | "--instantiation"
-                    | "--guide"
                     | "--index"
+                    | "--route"
                     | "--frameworks"
             ) {
                 skip_next = true;
@@ -182,7 +184,7 @@ impl LucidRecord for RouteReport {
         self.to_textproto()
     }
 }
-impl LucidRecord for LoadPayload {
+impl LucidRecord for SkillDelivery {
     fn textproto(&self) -> String {
         self.to_textproto()
     }
@@ -214,37 +216,75 @@ fn cmd_index(args: &[String]) -> Result<()> {
 }
 
 fn cmd_route(args: &[String]) -> Result<()> {
-    let pos = positional(args);
-    let artifact = pos
-        .first()
-        .ok_or_else(|| Error::Model("route requires an artifact string".into()))?;
-    if let Some(path) = flag_value(args, "--index") {
-        let bytes = std::fs::read(&path).map_err(|e| Error::Io(format!("{path}: {e}")))?;
-        let index = RouteIndex::decode(&bytes)
-            .map_err(|e| Error::Model(format!("{path}: invalid RouteIndex: {e}")))?;
-        return print_record(&router::route(artifact, &index)?);
+    let selected = positional(args);
+    if selected.is_empty() {
+        return Err(Error::Model(
+            "route requires the framework ids selected by the router".into(),
+        ));
     }
-    let frameworks = load_from_packs_or_source(args)?;
-    let index = router::build_index(&frameworks);
-    print_record(&router::route(artifact, &index)?)
+    let index = if let Some(path) = flag_value(args, "--index") {
+        let bytes = std::fs::read(&path).map_err(|e| Error::Io(format!("{path}: {e}")))?;
+        RouteIndex::decode(&bytes)
+            .map_err(|e| Error::Model(format!("{path}: invalid RouteIndex: {e}")))?
+    } else {
+        let frameworks = load_from_packs_or_source(args)?;
+        router::build_index(&frameworks)
+    };
+    print_record(&router::route(&selected, &index)?)
 }
 
-fn cmd_load(args: &[String]) -> Result<()> {
-    let pos = positional(args);
-    let id = pos
-        .first()
-        .ok_or_else(|| Error::Model("load requires a framework id".into()))?;
-    let frameworks = load_from_packs_or_source(args)?;
-    let framework = frameworks
-        .iter()
-        .find(|f| f.id == *id)
-        .ok_or_else(|| Error::Model(format!("unknown framework '{id}'")))?;
-    let payload = router::load(
-        framework,
-        flag_value(args, "--instantiation").as_deref(),
-        flag_value(args, "--guide").as_deref(),
-    );
-    print_record(&payload)
+fn cmd_deliver(args: &[String]) -> Result<()> {
+    let root = flag_value(args, "--root")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("installed"));
+    let mut ids = positional(args);
+    if let Some(path) = flag_value(args, "--route") {
+        let text = std::fs::read_to_string(&path).map_err(|e| Error::Io(format!("{path}: {e}")))?;
+        let mut r = Record::parse(&text)
+            .map_err(|e| Error::Model(format!("{path}: invalid RouteReport: {e}")))?;
+        for mut m in r.take_repeated_message("matches")? {
+            let id = m
+                .take_string("framework_id")?
+                .ok_or_else(|| Error::Model(format!("{path}: match missing framework_id")))?;
+            ids.push(id);
+        }
+    }
+    if ids.is_empty() {
+        return Err(Error::Model(
+            "deliver requires framework ids or --route FILE".into(),
+        ));
+    }
+
+    // Validate the router's selection against the installed capability index.
+    let index_path = flag_value(args, "--index")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| root.join("lucid-router/router.pb"));
+    if index_path.is_file() {
+        let bytes = std::fs::read(&index_path)
+            .map_err(|e| Error::Io(format!("{}: {e}", index_path.display())))?;
+        let index = RouteIndex::decode(&bytes).map_err(|e| {
+            Error::Model(format!("{}: invalid RouteIndex: {e}", index_path.display()))
+        })?;
+        router::route(&ids, &index)?;
+    }
+
+    let mut seen = std::collections::BTreeSet::new();
+    let mut skills = Vec::new();
+    for id in &ids {
+        if !seen.insert(id.as_str()) {
+            continue;
+        }
+        let pack_path = root.join(id).join("framework.pb");
+        let bytes = std::fs::read(&pack_path)
+            .map_err(|e| Error::Io(format!("{}: {e}", pack_path.display())))?;
+        let framework = decode_pack(&bytes)?;
+        skills.push(router::load(&framework));
+    }
+    print_record(&SkillDelivery {
+        magic: SKILLDELIVERY_MAGIC.to_string(),
+        framework_count: skills.len() as u32,
+        skills,
+    })
 }
 
 fn cmd_check(args: &[String]) -> Result<()> {

@@ -1,18 +1,15 @@
-//! Compact router: index only, harness-invoked, stateless, budget 3.
+//! Capability-only router: harness-invoked, stateless.
 //!
 //! The router skill holds ONLY a [`RouteIndex`] — one entry per framework with
-//! its one-line core statement, bite keywords, instantiation ids, and route
-//! signals. No framework body is loaded at route time. Routing fires on
-//! substrate presence or named failure signatures, never on task framing.
-//!
-//! `route` returns a machine-readable [`RouteReport`] with at most
-//! [`ROUTE_BUDGET`](super::ROUTE_BUDGET) matches, ranked deterministically.
-//! `load` returns only the core + scope + selected convention; `check` returns a
-//! binary constraint-bite verdict.
+//! its id and one-line capability. No signals, instantiations, guides, or
+//! knowledge live in the router. The router skill selects relevant framework
+//! ids from that index and hands them to the CLI; `load` returns the complete
+//! unfiltered framework payload that the CLI delivers to the model. `check`
+//! returns a binary constraint-bite verdict.
 
 use super::generated::{
-    CheckReport, ContingentInstantiation, Core, DetectionKind, Framework, FrameworkStatus, Guide,
-    LoadPayload, RouteIndex, RouteIndexEntry, RouteMatch, RouteReport, RouteSignal,
+    CheckReport, ContingentInstantiation, Core, Framework, FrameworkStatus, Guide, LoadPayload,
+    RouteIndex, RouteIndexEntry, RouteMatch, RouteReport,
 };
 use super::{
     CHECKREPORT_MAGIC, LOADPAYLOAD_MAGIC, ROUTEINDEX_MAGIC, ROUTEREPORT_MAGIC, ROUTE_BUDGET,
@@ -20,7 +17,7 @@ use super::{
 };
 use crate::error::Result;
 use crate::sha256::sha256_hex;
-use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 
 /// Documented structural patterns. Unknown names match nothing (fail closed).
 pub const PATTERN_HEX_COLOR: &str = "hex-color";
@@ -50,58 +47,31 @@ pub fn is_known_pattern(pattern: &str) -> bool {
     )
 }
 
-/// Build the compact router index from active frameworks. Index only: no core
-/// body, no instantiations beyond ids, no guides, no knowledge.
+/// One-line capability of a framework: what it governs.
+pub fn capability(framework: &Framework) -> String {
+    let text = if framework.summary.trim().is_empty() {
+        framework
+            .core
+            .as_ref()
+            .map(|c| c.conditional_statement.as_str())
+            .unwrap_or("")
+    } else {
+        framework.summary.as_str()
+    };
+    text.lines().next().unwrap_or("").trim().to_string()
+}
+
+/// Build the capability-only router index from active frameworks.
+/// No framework bodies, signals, instantiations, guides, or knowledge.
 pub fn build_index(frameworks: &[Framework]) -> RouteIndex {
     let mut entries: Vec<RouteIndexEntry> = Vec::new();
     for f in frameworks {
         if f.status != FrameworkStatus::Active {
             continue;
         }
-        let mut signals = Vec::new();
-        let mut bite_keywords = std::collections::BTreeSet::new();
-        for (_, _, s) in f.all_signals() {
-            if !s.bite_keyword.is_empty() {
-                bite_keywords.insert(s.bite_keyword.clone());
-            }
-            if !signals.iter().any(|x: &RouteSignal| x == s) {
-                signals.push(s.clone());
-            }
-        }
-        signals.sort_by(|a, b| {
-            (
-                a.detection.as_str_name(),
-                &a.substrate,
-                &a.token,
-                &a.pattern,
-                &a.bite_keyword,
-            )
-                .cmp(&(
-                    b.detection.as_str_name(),
-                    &b.substrate,
-                    &b.token,
-                    &b.pattern,
-                    &b.bite_keyword,
-                ))
-        });
-        let first_line = f
-            .core
-            .as_ref()
-            .map(|c| {
-                c.conditional_statement
-                    .lines()
-                    .next()
-                    .unwrap_or("")
-                    .to_string()
-            })
-            .unwrap_or_default();
         entries.push(RouteIndexEntry {
             framework_id: f.id.clone(),
-            substrate: f.substrate,
-            core_statement: first_line,
-            bite_keywords: bite_keywords.into_iter().collect(),
-            instantiation_ids: f.instantiations.iter().map(|c| c.id.clone()).collect(),
-            signals,
+            capability: capability(f),
         });
     }
     entries.sort_by(|a, b| a.framework_id.cmp(&b.framework_id));
@@ -148,302 +118,53 @@ pub fn verify_index(index: &RouteIndex) -> Result<()> {
     Ok(())
 }
 
-/// Route `artifact` against the compact index. Returns at most `budget` ranked
-/// framework ids and the signal that engaged each. No framework bodies loaded.
-pub fn route(artifact: &str, index: &RouteIndex) -> Result<RouteReport> {
+/// Validate the router's selected framework ids against the capability index
+/// and return the handoff [`RouteReport`]. Fails closed on any unknown id.
+pub fn route(selected: &[String], index: &RouteIndex) -> Result<RouteReport> {
     verify_index(index)?;
-    let lowered = artifact.to_ascii_lowercase();
-    let mut scores: BTreeMap<String, (u32, String, String, DetectionKind)> = BTreeMap::new();
-
-    for entry in &index.entries {
-        let mut best: Option<(u32, String, String, DetectionKind)> = None;
-        for signal in &entry.signals {
-            let (count, matched_on, detection) = match_signal(&lowered, artifact, signal);
-            if count == 0 {
-                continue;
-            }
-            let min = signal.min_count.max(1) as usize;
-            if count < min {
-                continue;
-            }
-            let candidate = (
-                count as u32,
-                matched_on,
-                signal.substrate.clone(),
-                detection,
-            );
-            let better = match &best {
-                None => true,
-                Some(cur) => candidate.0 > cur.0,
-            };
-            if better {
-                best = Some(candidate);
-            }
-        }
-        if let Some(b) = best {
-            scores.insert(entry.framework_id.clone(), b);
-        }
-    }
-
-    // Rank by descending match count, then framework id for determinism.
-    let mut ranked: Vec<(String, (u32, String, String, DetectionKind))> =
-        scores.into_iter().collect();
-    ranked.sort_by(|a, b| b.1 .0.cmp(&a.1 .0).then_with(|| a.0.cmp(&b.0)));
-
-    let budget = if index.budget == 0 {
-        ROUTE_BUDGET
-    } else {
-        index.budget
-    };
-    let truncated = ranked.len() > budget as usize;
-    ranked.truncate(budget as usize);
-    let matches: Vec<RouteMatch> = ranked
-        .into_iter()
-        .enumerate()
-        .map(
-            |(i, (framework_id, (_, matched_on, substrate, detection)))| RouteMatch {
-                framework_id,
-                rank: (i + 1) as u32,
-                matched_on,
-                substrate,
-                detection,
-            },
-        )
+    let known: std::collections::BTreeMap<&str, &str> = index
+        .entries
+        .iter()
+        .map(|e| (e.framework_id.as_str(), e.capability.as_str()))
         .collect();
-
+    let mut seen = BTreeSet::new();
+    let mut matches = Vec::new();
+    for id in selected {
+        if !seen.insert(id.as_str()) {
+            continue;
+        }
+        let capability = known.get(id.as_str()).ok_or_else(|| {
+            crate::Error::Model(format!("router selected unknown framework '{id}'"))
+        })?;
+        matches.push(RouteMatch {
+            framework_id: id.clone(),
+            rank: (matches.len() + 1) as u32,
+            capability: (*capability).to_string(),
+        });
+    }
     Ok(RouteReport {
         magic: ROUTEREPORT_MAGIC.to_string(),
         scanned_entries: index.entry_count,
-        budget,
+        budget: index.budget,
         match_count: matches.len() as u32,
-        truncated,
+        truncated: false,
         matches,
     })
 }
 
-/// Return `(count, matched_on, detection)` for one signal.
-fn match_signal(lowered: &str, artifact: &str, s: &RouteSignal) -> (usize, String, DetectionKind) {
-    let count = match s.detection {
-        DetectionKind::Literal => count_literal(lowered, &s.token),
-        DetectionKind::Pattern => count_pattern(artifact, &s.pattern),
-        DetectionKind::Cardinal => {
-            count_literal(lowered, &s.token).max(count_pattern(artifact, &s.pattern))
-        }
-        DetectionKind::Bite => {
-            let key = s.bite_keyword.to_ascii_lowercase();
-            if key.is_empty() {
-                0
-            } else {
-                count_literal(lowered, &key)
-            }
-        }
-        DetectionKind::Unspecified => 0,
-    };
-    let matched_on = if !s.bite_keyword.is_empty() && s.detection == DetectionKind::Bite {
-        s.bite_keyword.clone()
-    } else if s.token.is_empty() {
-        s.pattern.clone()
-    } else {
-        s.token.clone()
-    };
-    (count, matched_on, s.detection)
-}
-
-fn count_literal(lowered: &str, token: &str) -> usize {
-    if token.is_empty() {
-        return 0;
-    }
-    let mut count = 0usize;
-    let mut start = 0usize;
-    while let Some(rel) = lowered[start..].find(token) {
-        let at = start + rel;
-        let end = at + token.len();
-        let before_ok = at == 0 || !is_word_char(lowered.as_bytes()[at - 1]);
-        let after_ok = end >= lowered.len() || !is_word_char(lowered.as_bytes()[end]);
-        if before_ok && after_ok {
-            count += 1;
-        }
-        start = at + token.len().max(1);
-    }
-    count
-}
-
-fn is_word_char(b: u8) -> bool {
-    b.is_ascii_alphanumeric() || b == b'_'
-}
-
-fn count_pattern(text: &str, pattern: &str) -> usize {
-    match pattern {
-        PATTERN_HEX_COLOR => count_hex_colors(text),
-        PATTERN_OKLCH => count_wrapped(text, "oklch"),
-        PATTERN_RGB => count_wrapped(text, "rgb") + count_wrapped(text, "rgba"),
-        PATTERN_INTERVAL_RATIO => count_interval_ratios(text),
-        PATTERN_ADJACENCY => count_adjacency(text, "->") + count_adjacency(text, "--"),
-        PATTERN_PERCENTAGE => count_percentages(text),
-        PATTERN_CURRENCY => count_currency(text),
-        PATTERN_DURATION => count_wrapped_unit(text, "ms") + count_wrapped_unit(text, "s"),
-        PATTERN_CSS_LENGTH => count_wrapped_unit(text, "px") + count_wrapped_unit(text, "rem"),
-        PATTERN_IMPORT => count_wrapped(text, "import") + count_adjacency(text, "->"),
-        _ => 0,
-    }
-}
-
-fn count_wrapped(text: &str, func: &str) -> usize {
-    let lowered = text.to_ascii_lowercase();
-    let mut count = 0usize;
-    let mut start = 0usize;
-    while let Some(rel) = lowered[start..].find(func) {
-        let at = start + rel;
-        if lowered[at..].starts_with(&format!("{func}(")) {
-            count += 1;
-        }
-        start = at + func.len();
-    }
-    count
-}
-
-fn count_hex_colors(text: &str) -> usize {
-    let bytes = text.as_bytes();
-    let mut count = 0usize;
-    let mut i = 0usize;
-    while i < bytes.len() {
-        if bytes[i] == b'#' && i + 1 < bytes.len() && bytes[i + 1].is_ascii_hexdigit() {
-            let mut n = 0usize;
-            while i + 1 + n < bytes.len() && bytes[i + 1 + n].is_ascii_hexdigit() {
-                n += 1;
-            }
-            if n == 3 || n == 6 {
-                count += 1;
-            }
-            i += 1 + n;
-            continue;
-        }
-        i += 1;
-    }
-    count
-}
-
-fn count_interval_ratios(text: &str) -> usize {
-    let bytes = text.as_bytes();
-    let mut count = 0usize;
-    let mut i = 0usize;
-    while i < bytes.len() {
-        if bytes[i].is_ascii_digit() {
-            let mut j = i;
-            while j < bytes.len() && bytes[j].is_ascii_digit() {
-                j += 1;
-            }
-            if j < bytes.len() && bytes[j] == b':' {
-                let mut k = j + 1;
-                while k < bytes.len() && bytes[k].is_ascii_digit() {
-                    k += 1;
-                }
-                if k > j + 1 {
-                    let left = &text[i..j];
-                    let right = &text[j + 1..k];
-                    let right_is_minute = right.len() == 1 && right.starts_with('0');
-                    if !right_is_minute
-                        && ((left.len() <= 1 && right.len() <= 1)
-                            || (left.len() == 2 && right.len() == 1))
-                    {
-                        count += 1;
-                        i = k;
-                        continue;
-                    }
-                }
-                i = k;
-                continue;
-            }
-            i = j;
-            continue;
-        }
-        i += 1;
-    }
-    count
-}
-
-fn count_adjacency(text: &str, marker: &str) -> usize {
-    let mut count = 0usize;
-    let mut search = text;
-    while let Some(pos) = search.find(marker) {
-        count += 1;
-        search = &search[pos + marker.len()..];
-    }
-    count
-}
-
-fn count_percentages(text: &str) -> usize {
-    let bytes = text.as_bytes();
-    let mut count = 0usize;
-    for i in 0..bytes.len() {
-        if bytes[i] == b'%' && i > 0 && bytes[i - 1].is_ascii_digit() {
-            count += 1;
-        }
-    }
-    count
-}
-
-fn count_currency(text: &str) -> usize {
-    let bytes = text.as_bytes();
-    let mut count = 0usize;
-    for i in 0..bytes.len() {
-        if (bytes[i] == b'$' || bytes[i] == b'\xc2' || bytes[i] == b'\xe2')
-            && i + 1 < bytes.len()
-            && bytes[i + 1].is_ascii_digit()
-        {
-            count += 1;
-        }
-        if bytes[i].is_ascii_digit() && i + 3 < bytes.len() {
-            let win = &text[i..i + 4];
-            if win.ends_with(" USD") || win.ends_with(" EUR") || win.ends_with(" CNY") {
-                count += 1;
-            }
-        }
-    }
-    count
-}
-
-fn count_wrapped_unit(text: &str, unit: &str) -> usize {
-    let bytes = text.as_bytes();
-    let ub = unit.as_bytes();
-    let mut count = 0usize;
-    for i in 0..bytes.len() {
-        if i > 0
-            && bytes[i - 1].is_ascii_digit()
-            && i + ub.len() <= bytes.len()
-            && &bytes[i..i + ub.len()] == ub
-        {
-            let after_ok = i + ub.len() == bytes.len() || !is_word_char(bytes[i + ub.len()]);
-            if after_ok {
-                count += 1;
-            }
-        }
-    }
-    count
-}
-
-/// Load only the core + scope marker + selected instantiations/conventions.
-pub fn load(
-    framework: &Framework,
-    instantiation: Option<&str>,
-    guide: Option<&str>,
-) -> LoadPayload {
+/// Complete unfiltered framework payload for CLI delivery to the model:
+/// core + scope + all instantiations + all guides.
+pub fn load(framework: &Framework) -> LoadPayload {
     let mut core: Core = framework.core.clone().unwrap_or_default();
     // Qualification and veto records are build-time gate evidence, not runtime
     // payload. Strip them so load returns only the actionable core.
     core.qualification.clear();
     core.veto_checks.clear();
-    let scope_marker = framework
-        .instantiations
-        .iter()
-        .find(|c| instantiation == Some(c.id.as_str()))
-        .map(|c| c.scope_marker.clone())
-        .unwrap_or_else(|| core.scope_marker.clone());
+    let scope_marker = core.scope_marker.clone();
 
     let insts: Vec<ContingentInstantiation> = framework
         .instantiations
         .iter()
-        .filter(|c| instantiation.map(|id| c.id == id).unwrap_or(true))
         .map(|c| ContingentInstantiation {
             guides: Vec::new(),
             ..c.clone()
@@ -453,9 +174,7 @@ pub fn load(
     let guides: Vec<Guide> = framework
         .instantiations
         .iter()
-        .filter(|c| instantiation.map(|id| c.id == id).unwrap_or(true))
         .flat_map(|c| &c.guides)
-        .filter(|g| guide.map(|gid| g.id == gid).unwrap_or(true))
         .cloned()
         .collect();
 
@@ -591,6 +310,29 @@ fn evaluate(
         ),
         other => (false, format!("unknown deterministic verifier '{other}'")),
     }
+}
+
+fn count_literal(lowered: &str, token: &str) -> usize {
+    if token.is_empty() {
+        return 0;
+    }
+    let mut count = 0usize;
+    let mut start = 0usize;
+    while let Some(rel) = lowered[start..].find(token) {
+        let at = start + rel;
+        let end = at + token.len();
+        let before_ok = at == 0 || !is_word_char(lowered.as_bytes()[at - 1]);
+        let after_ok = end >= lowered.len() || !is_word_char(lowered.as_bytes()[end]);
+        if before_ok && after_ok {
+            count += 1;
+        }
+        start = at + token.len().max(1);
+    }
+    count
+}
+
+fn is_word_char(b: u8) -> bool {
+    b.is_ascii_alphanumeric() || b == b'_'
 }
 
 /// Check whether `A -> B` edges in `artifact` form a directed acyclic graph.

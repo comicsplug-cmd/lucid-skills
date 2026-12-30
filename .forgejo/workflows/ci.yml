@@ -44,19 +44,22 @@ jobs:
           ./runtime/target/release/lucid compile --out /tmp/fw-out --commit ci > /dev/null
           ./runtime/target/release/lucid compile --out /tmp/fw-out2 --commit ci > /dev/null
           diff -r /tmp/fw-out /tmp/fw-out2
-      - name: Router index and route smoke test
+      - name: Router index and handoff smoke test
         run: |
           ./runtime/target/release/lucid index | grep -q 'entry_count: 36'
-          ./runtime/target/release/lucid route "write a plain sentence about quarterly revenue" | grep -q 'magic: "lucid.routereport.v1"'
-          ./runtime/target/release/lucid route "render #3b5f8f text on a #f8fafb page" | grep -q 'color-theory'
-      - name: Install smoke test
+          ./runtime/target/release/lucid index | grep -q 'capability:'
+          ./runtime/target/release/lucid route color-theory | grep -q 'magic: "lucid.routereport.v1"'
+          ./runtime/target/release/lucid route color-theory | grep -q 'color-theory'
+      - name: Install and delivery smoke test
         run: |
           ./runtime/target/release/lucid install --root /tmp/lucid-installed --router --frameworks color-theory | grep -q 'magic: "lucid.deliveryreport.v1"'
           test -f /tmp/lucid-installed/lucid-router/ROUTE.textproto
           test -f /tmp/lucid-installed/lucid-router/router.pb
           test -f /tmp/lucid-installed/color-theory/framework.pb
           ./runtime/target/release/lucid check pack /tmp/lucid-installed/color-theory/framework.pb | grep -q 'verdict: "PASS"'
-          ./runtime/target/release/lucid route "#3b5f8f on #f8fafb" --pack /tmp/lucid-installed/color-theory/framework.pb | grep -q 'color-theory'
+          ./runtime/target/release/lucid deliver color-theory --root /tmp/lucid-installed | grep -q 'magic: "lucid.skilldelivery.v1"'
+          ./runtime/target/release/lucid route color-theory --index /tmp/lucid-installed/lucid-router/router.pb > /tmp/lucid-route.textproto
+          ./runtime/target/release/lucid deliver --route /tmp/lucid-route.textproto --root /tmp/lucid-installed | grep -q 'wcag-text-contrast'
       - name: Installer shell syntax
         run: sh -n distribution/install.sh
       - name: Machine-readable only

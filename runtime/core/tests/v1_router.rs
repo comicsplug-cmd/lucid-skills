@@ -33,55 +33,52 @@ fn corpus_loads_36_frameworks_and_passes_all_tiers() {
 }
 
 #[test]
-fn index_is_index_only_with_budget_3() {
+fn index_is_capability_only_with_budget_3() {
     let frameworks = load_all(&frameworks_dir()).unwrap();
     let index = router::build_index(&frameworks);
     assert_eq!(index.entry_count, 36);
     assert_eq!(index.budget, ROUTE_BUDGET);
     router::verify_index(&index).unwrap();
-    // No guide bodies or knowledge in the index.
+    for e in &index.entries {
+        assert!(!e.framework_id.is_empty());
+        assert!(!e.capability.is_empty());
+    }
+    // Capabilities only: no signals, instantiations, guides, or knowledge.
     let text = index.to_textproto();
     assert!(!text.contains("violation:"));
     assert!(!text.contains("knowledge {"));
+    assert!(!text.contains("signals {"));
+    assert!(!text.contains("instantiation_ids:"));
 }
 
 #[test]
-fn routes_substrate_presence_not_task_framing() {
+fn route_validates_router_selection_and_fails_closed() {
     let frameworks = load_all(&frameworks_dir()).unwrap();
     let index = router::build_index(&frameworks);
-    let none = router::route("write a plain sentence about quarterly revenue", &index).unwrap();
-    assert_eq!(none.match_count, 0);
-    let engaged = router::route("render #3b5f8f text on a #f8fafb page", &index).unwrap();
-    assert!(engaged
-        .matches
-        .iter()
-        .any(|m| m.framework_id == "color-theory"));
-    assert!(engaged.match_count <= ROUTE_BUDGET);
+    let selected = vec!["color-theory".to_string(), "graph-theory".to_string()];
+    let report = router::route(&selected, &index).unwrap();
+    assert_eq!(report.match_count, 2);
+    assert_eq!(report.matches[0].framework_id, "color-theory");
+    assert_eq!(report.matches[0].rank, 1);
+    assert!(!report.matches[0].capability.is_empty());
+    assert_eq!(report.matches[1].framework_id, "graph-theory");
+    assert_eq!(report.matches[1].rank, 2);
+    assert_eq!(report, router::route(&selected, &index).unwrap());
+    assert!(router::route(&["no-such-framework".to_string()], &index).is_err());
 }
 
 #[test]
-fn route_is_deterministic_and_bounded() {
-    let frameworks = load_all(&frameworks_dir()).unwrap();
-    let index = router::build_index(&frameworks);
-    let a = router::route("prime modulo graph queue contrast #3b5f8f #f8fafb", &index).unwrap();
-    let b = router::route("prime modulo graph queue contrast #3b5f8f #f8fafb", &index).unwrap();
-    assert_eq!(a, b);
-    assert!(a.match_count <= 3);
-}
-
-#[test]
-fn load_is_minimal_core_scope_convention() {
+fn load_is_complete_unfiltered_payload() {
     let frameworks = load_all(&frameworks_dir()).unwrap();
     let ct = frameworks.iter().find(|f| f.id == "color-theory").unwrap();
-    let payload = router::load(
-        ct,
-        Some("human-trichromatic-vision"),
-        Some("wcag-text-contrast"),
-    );
+    let payload = router::load(ct);
+    let ct_insts = ct.instantiations.len();
+    let ct_guides: usize = ct.instantiations.iter().map(|c| c.guides.len()).sum();
     assert!(payload.core.is_some());
     assert!(!payload.scope_marker.is_empty());
-    assert_eq!(payload.guides.len(), 1);
-    assert_eq!(payload.guides[0].id, "wcag-text-contrast");
+    assert_eq!(payload.instantiations.len(), ct_insts);
+    assert_eq!(payload.guides.len(), ct_guides);
+    assert!(payload.guides.iter().any(|g| g.id == "wcag-text-contrast"));
     let text = payload.to_textproto();
     assert!(!text.contains("knowledge {"));
 }

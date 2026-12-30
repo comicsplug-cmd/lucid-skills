@@ -22,8 +22,8 @@ pub use generated::{
     CheckReport, ContingentInstantiation, Core, DeliveryReport, DetectionKind, Fallback, Framework,
     FrameworkPack, FrameworkStatus, GateIssue, GateReport, Guide, IdListReport, Knowledge,
     KnowledgeCite, KnowledgeKind, LoadPayload, QualificationTest, RouteIndex, RouteIndexEntry,
-    RouteMatch, RouteReport, RouteSignal, Substrate, Verdict, Verify, VerifyForm, VetoCheck,
-    SCHEMA_HASH, SCHEMA_PACKAGE,
+    RouteMatch, RouteReport, RouteSignal, SkillDelivery, Substrate, Verdict, Verify, VerifyForm,
+    VetoCheck, SCHEMA_HASH, SCHEMA_PACKAGE,
 };
 
 use crate::error::{Error, Result};
@@ -36,6 +36,7 @@ pub const LOADPAYLOAD_MAGIC: &str = "lucid.loadpayload.v1";
 pub const CHECKREPORT_MAGIC: &str = "lucid.checkreport.v1";
 pub const GATEREPORT_MAGIC: &str = "lucid.gatereport.v1";
 pub const DELIVERYREPORT_MAGIC: &str = "lucid.deliveryreport.v1";
+pub const SKILLDELIVERY_MAGIC: &str = "lucid.skilldelivery.v1";
 pub const IDLISTREPORT_MAGIC: &str = "lucid.idlistreport.v1";
 pub const SCHEMA_VERSION: &str = "1";
 /// Maximum number of frameworks engaged per route.

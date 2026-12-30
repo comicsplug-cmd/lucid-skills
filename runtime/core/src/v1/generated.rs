@@ -3,7 +3,7 @@
 
 use crate::v1::runtime as rt;
 
-pub const SCHEMA_HASH: &str = "bbdfb23ce82f23f947bf11c801017e0898e691360d9fe2fec488bebe020a5464";
+pub const SCHEMA_HASH: &str = "c756eb3b38bed11a006843c6c5aed182a3c3d042be57fbf909f239b02adc2825";
 pub const SCHEMA_PACKAGE: &str = "lucid.v1";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
@@ -1712,28 +1712,14 @@ impl Framework {
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct RouteIndexEntry {
     pub framework_id: String,
-    pub substrate: Substrate,
-    pub core_statement: String,
-    pub bite_keywords: Vec<String>,
-    pub instantiation_ids: Vec<String>,
-    pub signals: Vec<RouteSignal>,
+    pub capability: String,
 }
 
 impl RouteIndexEntry {
     pub fn encode_to_vec(&self) -> Vec<u8> {
         let mut out = Vec::new();
         rt::put_string(&mut out, 1, &self.framework_id);
-        rt::put_penum(&mut out, 2, self.substrate);
-        rt::put_string(&mut out, 3, &self.core_statement);
-        for item in &self.bite_keywords {
-            rt::put_string(&mut out, 4, item);
-        }
-        for item in &self.instantiation_ids {
-            rt::put_string(&mut out, 5, item);
-        }
-        for item in &self.signals {
-            rt::put_msg(&mut out, 6, &item.encode_to_vec());
-        }
+        rt::put_string(&mut out, 2, &self.capability);
         out
     }
 
@@ -1744,23 +1730,7 @@ impl RouteIndexEntry {
             let (field, wt) = r.key()?;
             match field {
                 1 => out.framework_id = r.string(wt, "RouteIndexEntry.framework_id")?,
-                2 => {
-                    let e = r.enum_value(wt, "RouteIndexEntry.substrate", Substrate::from_i32)?;
-                    out.substrate = e;
-                }
-                3 => out.core_statement = r.string(wt, "RouteIndexEntry.core_statement")?,
-                4 => {
-                    let v = r.string(wt, "RouteIndexEntry.bite_keywords")?;
-                    out.bite_keywords.push(v);
-                }
-                5 => {
-                    let v = r.string(wt, "RouteIndexEntry.instantiation_ids")?;
-                    out.instantiation_ids.push(v);
-                }
-                6 => {
-                    let b = r.message_bytes(wt, "RouteIndexEntry.signals")?;
-                    out.signals.push(RouteSignal::decode(b)?);
-                }
+                2 => out.capability = r.string(wt, "RouteIndexEntry.capability")?,
                 _ => r.skip(wt)?,
             }
         }
@@ -1774,32 +1744,11 @@ impl RouteIndexEntry {
 
     pub fn from_record(r: &mut crate::textproto::Record) -> crate::Result<Self> {
         let framework_id = r.take_string("framework_id")?.unwrap_or_default();
-        let substrate = match r.take_string("substrate")? {
-            Some(s) => Substrate::from_text_name(&s)?,
-            None => Default::default(),
-        };
-        let core_statement = r.take_string("core_statement")?.unwrap_or_default();
-        let bite_keywords = r.take_repeated_string("bite_keywords")?;
-        let instantiation_ids = r.take_repeated_string("instantiation_ids")?;
-        let mut signals = Vec::new();
-        for mut sub in r.take_repeated_message("signals")? {
-            signals.push(RouteSignal::from_record(&mut sub)?);
-        }
-        r.check_unknown(&[
-            "framework_id",
-            "substrate",
-            "core_statement",
-            "bite_keywords",
-            "instantiation_ids",
-            "signals",
-        ])?;
+        let capability = r.take_string("capability")?.unwrap_or_default();
+        r.check_unknown(&["framework_id", "capability"])?;
         Ok(Self {
             framework_id,
-            substrate,
-            core_statement,
-            bite_keywords,
-            instantiation_ids,
-            signals,
+            capability,
         })
     }
 
@@ -1811,19 +1760,7 @@ impl RouteIndexEntry {
 
     pub fn write_textproto_fields(&self, out: &mut String, depth: usize) {
         rt::emit_str(out, depth, "framework_id", &self.framework_id);
-        rt::emit_penum(out, depth, "substrate", self.substrate);
-        rt::emit_str(out, depth, "core_statement", &self.core_statement);
-        for item in &self.bite_keywords {
-            rt::emit_repeated_str(out, depth, "bite_keywords", item);
-        }
-        for item in &self.instantiation_ids {
-            rt::emit_repeated_str(out, depth, "instantiation_ids", item);
-        }
-        for item in &self.signals {
-            rt::emit_msg_start(out, depth, "signals");
-            item.write_textproto_fields(out, depth + 1);
-            rt::emit_msg_end(out, depth);
-        }
+        rt::emit_str(out, depth, "capability", &self.capability);
     }
 }
 
@@ -1929,9 +1866,7 @@ impl RouteIndex {
 pub struct RouteMatch {
     pub framework_id: String,
     pub rank: u32,
-    pub matched_on: String,
-    pub substrate: String,
-    pub detection: DetectionKind,
+    pub capability: String,
 }
 
 impl RouteMatch {
@@ -1939,9 +1874,7 @@ impl RouteMatch {
         let mut out = Vec::new();
         rt::put_string(&mut out, 1, &self.framework_id);
         rt::put_uint32(&mut out, 2, self.rank);
-        rt::put_string(&mut out, 3, &self.matched_on);
-        rt::put_string(&mut out, 4, &self.substrate);
-        rt::put_penum(&mut out, 5, self.detection);
+        rt::put_string(&mut out, 3, &self.capability);
         out
     }
 
@@ -1953,12 +1886,7 @@ impl RouteMatch {
             match field {
                 1 => out.framework_id = r.string(wt, "RouteMatch.framework_id")?,
                 2 => out.rank = r.uint32(wt, "RouteMatch.rank")?,
-                3 => out.matched_on = r.string(wt, "RouteMatch.matched_on")?,
-                4 => out.substrate = r.string(wt, "RouteMatch.substrate")?,
-                5 => {
-                    let e = r.enum_value(wt, "RouteMatch.detection", DetectionKind::from_i32)?;
-                    out.detection = e;
-                }
+                3 => out.capability = r.string(wt, "RouteMatch.capability")?,
                 _ => r.skip(wt)?,
             }
         }
@@ -1973,25 +1901,12 @@ impl RouteMatch {
     pub fn from_record(r: &mut crate::textproto::Record) -> crate::Result<Self> {
         let framework_id = r.take_string("framework_id")?.unwrap_or_default();
         let rank = rt::take_uint32(r, "rank")?;
-        let matched_on = r.take_string("matched_on")?.unwrap_or_default();
-        let substrate = r.take_string("substrate")?.unwrap_or_default();
-        let detection = match r.take_string("detection")? {
-            Some(s) => DetectionKind::from_text_name(&s)?,
-            None => Default::default(),
-        };
-        r.check_unknown(&[
-            "framework_id",
-            "rank",
-            "matched_on",
-            "substrate",
-            "detection",
-        ])?;
+        let capability = r.take_string("capability")?.unwrap_or_default();
+        r.check_unknown(&["framework_id", "rank", "capability"])?;
         Ok(Self {
             framework_id,
             rank,
-            matched_on,
-            substrate,
-            detection,
+            capability,
         })
     }
 
@@ -2004,9 +1919,7 @@ impl RouteMatch {
     pub fn write_textproto_fields(&self, out: &mut String, depth: usize) {
         rt::emit_str(out, depth, "framework_id", &self.framework_id);
         rt::emit_uint32(out, depth, "rank", self.rank);
-        rt::emit_str(out, depth, "matched_on", &self.matched_on);
-        rt::emit_str(out, depth, "substrate", &self.substrate);
-        rt::emit_penum(out, depth, "detection", self.detection);
+        rt::emit_str(out, depth, "capability", &self.capability);
     }
 }
 
@@ -2224,6 +2137,79 @@ impl LoadPayload {
         }
         for item in &self.guides {
             rt::emit_msg_start(out, depth, "guides");
+            item.write_textproto_fields(out, depth + 1);
+            rt::emit_msg_end(out, depth);
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct SkillDelivery {
+    pub magic: String,
+    pub framework_count: u32,
+    pub skills: Vec<LoadPayload>,
+}
+
+impl SkillDelivery {
+    pub fn encode_to_vec(&self) -> Vec<u8> {
+        let mut out = Vec::new();
+        rt::put_string(&mut out, 1, &self.magic);
+        rt::put_uint32(&mut out, 2, self.framework_count);
+        for item in &self.skills {
+            rt::put_msg(&mut out, 3, &item.encode_to_vec());
+        }
+        out
+    }
+
+    pub fn decode(buf: &[u8]) -> crate::Result<Self> {
+        let mut r = rt::Reader::new(buf);
+        let mut out = Self::default();
+        while !r.done() {
+            let (field, wt) = r.key()?;
+            match field {
+                1 => out.magic = r.string(wt, "SkillDelivery.magic")?,
+                2 => out.framework_count = r.uint32(wt, "SkillDelivery.framework_count")?,
+                3 => {
+                    let b = r.message_bytes(wt, "SkillDelivery.skills")?;
+                    out.skills.push(LoadPayload::decode(b)?);
+                }
+                _ => r.skip(wt)?,
+            }
+        }
+        Ok(out)
+    }
+
+    pub fn from_textproto(input: &str) -> crate::Result<Self> {
+        let mut r = crate::textproto::Record::parse(input)?;
+        Self::from_record(&mut r)
+    }
+
+    pub fn from_record(r: &mut crate::textproto::Record) -> crate::Result<Self> {
+        let magic = r.take_string("magic")?.unwrap_or_default();
+        let framework_count = rt::take_uint32(r, "framework_count")?;
+        let mut skills = Vec::new();
+        for mut sub in r.take_repeated_message("skills")? {
+            skills.push(LoadPayload::from_record(&mut sub)?);
+        }
+        r.check_unknown(&["magic", "framework_count", "skills"])?;
+        Ok(Self {
+            magic,
+            framework_count,
+            skills,
+        })
+    }
+
+    pub fn to_textproto(&self) -> String {
+        let mut out = String::new();
+        self.write_textproto_fields(&mut out, 0);
+        out
+    }
+
+    pub fn write_textproto_fields(&self, out: &mut String, depth: usize) {
+        rt::emit_str(out, depth, "magic", &self.magic);
+        rt::emit_uint32(out, depth, "framework_count", self.framework_count);
+        for item in &self.skills {
+            rt::emit_msg_start(out, depth, "skills");
             item.write_textproto_fields(out, depth + 1);
             rt::emit_msg_end(out, depth);
         }

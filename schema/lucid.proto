@@ -229,16 +229,15 @@ message Framework {
 }
 
 // ---------------------------------------------------------------------------
-// Router index (index only, no framework bodies)
+// Router index: framework ids and capabilities only.
+// The router skill selects relevant frameworks from this index; it carries no
+// signals, instantiations, guides, or knowledge. The CLI delivers the selected
+// framework payloads to the model.
 // ---------------------------------------------------------------------------
 
 message RouteIndexEntry {
   string framework_id = 1;
-  Substrate substrate = 2;
-  string core_statement = 3;      // one-line core statement
-  repeated string bite_keywords = 4;
-  repeated string instantiation_ids = 5;
-  repeated RouteSignal signals = 6;
+  string capability = 2;          // one-line capability statement
 }
 
 // The compact router index. This is the entire content of the router skill.
@@ -258,9 +257,7 @@ message RouteIndex {
 message RouteMatch {
   string framework_id = 1;
   uint32 rank = 2;
-  string matched_on = 3;          // token | pattern | bite keyword
-  string substrate = 4;
-  DetectionKind detection = 5;
+  string capability = 3;
 }
 
 message RouteReport {
@@ -272,7 +269,7 @@ message RouteReport {
   repeated RouteMatch matches = 6;
 }
 
-// Minimal loaded payload: core + scope + relevant convention only.
+// Minimal loaded payload: core + scope + all instantiations and guides.
 message LoadPayload {
   string magic = 1;
   string framework_id = 2;
@@ -280,6 +277,13 @@ message LoadPayload {
   string scope_marker = 4;
   repeated ContingentInstantiation instantiations = 5;
   repeated Guide guides = 6;
+}
+
+// CLI delivery of router-selected framework payloads to the model.
+message SkillDelivery {
+  string magic = 1;
+  uint32 framework_count = 2;
+  repeated LoadPayload skills = 3;
 }
 
 message CheckReport {
