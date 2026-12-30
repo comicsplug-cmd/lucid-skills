@@ -1,0 +1,18 @@
+id: "emissive-rgb-display"
+title: "Emissive RGB display"
+summary: "The core appears through RGB subpixels with a bounded sRGB or P3 gamut."
+scope_marker: "RGB subpixels, bounded sRGB / P3 output gamut"
+signals {
+    substrate: "color"
+    detection: DETECTION_KIND_PATTERN
+    pattern: "oklch"
+    min_count: 1
+    rationale: "An oklch() specification may fall outside the display gamut."
+}
+signals {
+    substrate: "color"
+    detection: DETECTION_KIND_PATTERN
+    pattern: "rgb"
+    min_count: 1
+    rationale: "rgb() or rgba() specifies an emissive display colour."
+}

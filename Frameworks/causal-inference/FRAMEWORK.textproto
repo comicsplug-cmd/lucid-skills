@@ -1,0 +1,112 @@
+id: "causal-inference"
+title: "Causal Inference"
+summary: "Governs causal inference as an invariant structure. Relative to an intervention-capable observer: causation is defined by do-operations, not correlations; confounding, colliders, and selection block or distort identification."
+substrate: SUBSTRATE_SIGNAL_UNCERTAINTY
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to an intervention-capable observer: causation is defined by do-operations, not correlations; confounding, colliders, and selection block or distort identification."
+  primitives: "intervention"
+  primitives: "counterfactual"
+  primitives: "confounder"
+  primitives: "collider"
+  primitives: "backdoor path"
+  primitives: "identification"
+  composition_rules: "an intervention breaks incoming causal arrows; a causal effect is a contrast of counterfactual outcomes; graph structure determines identifiability"
+  forbidden: "a confounder is controlled by conditioning on a collider"
+  forbidden: "correlation alone identifies a causal effect under confounding"
+  forbidden: "an intervention has the same distribution as passive observation"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: intervention, counterfactual, confounder, collider, backdoor path, identification. Forbidden: a confounder is controlled by conditioning on a collider."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: intervention, counterfactual, confounder, collider, backdoor path, identification. Forbidden: a confounder is controlled by conditioning on a collider."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: intervention, counterfactual, confounder, collider, backdoor path, identification. Forbidden: a confounder is controlled by conditioning on a collider."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: intervention, counterfactual, confounder, collider, backdoor path, identification. Forbidden: a confounder is controlled by conditioning on a collider."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: intervention, counterfactual, confounder, collider, backdoor path, identification. Forbidden: a confounder is controlled by conditioning on a collider."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: intervention, counterfactual, confounder, collider, backdoor path, identification. Forbidden: a confounder is controlled by conditioning on a collider."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: intervention, counterfactual, confounder, collider, backdoor path, identification. Forbidden: a confounder is controlled by conditioning on a collider."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "observational and experimental studies with structural assumptions (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "observational and experimental studies with structural assumptions (scope marker only)"
+}
+signals {
+  substrate: "causality"
+  detection: DETECTION_KIND_LITERAL
+  token: "causal"
+  rationale: "causal claim is in play"
+}
+signals {
+  substrate: "causality"
+  detection: DETECTION_KIND_LITERAL
+  token: "correlation"
+  rationale: "correlation vs causation is in play"
+}
+signals {
+  substrate: "causality"
+  detection: DETECTION_KIND_LITERAL
+  token: "confound"
+  rationale: "confounding is in play"
+}
+signals {
+  substrate: "causality"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "post-hoc-ergo-propter-hoc"
+  rationale: "named failure: inferring causation from temporal order or correlation alone"
+}
+schema_version: "1"

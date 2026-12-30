@@ -1,0 +1,112 @@
+id: "scaling-laws"
+title: "Scaling Laws"
+summary: "Governs scaling laws as an invariant structure. Relative to a family of systems differing in size: dimensional homogeneity constrains admissible laws; power laws and surface-to-volume ratios predict how quantities change with scale."
+substrate: SUBSTRATE_CONTINUOUS_MEASURE
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a family of systems differing in size: dimensional homogeneity constrains admissible laws; power laws and surface-to-volume ratios predict how quantities change with scale."
+  primitives: "dimension"
+  primitives: "scale factor"
+  primitives: "power law"
+  primitives: "exponent"
+  primitives: "similarity"
+  primitives: "surface-to-volume ratio"
+  composition_rules: "quantities combine only with matching dimensions; rescaling by a factor multiplies each quantity by its exponent; geometry sets surface and volume exponents"
+  forbidden: "an equation adds quantities of unlike dimension"
+  forbidden: "a law's exponent changes under a change of units"
+  forbidden: "surface area and volume scale at the same rate"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: dimension, scale factor, power law, exponent, similarity, surface-to-volume ratio. Forbidden: an equation adds quantities of unlike dimension."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: dimension, scale factor, power law, exponent, similarity, surface-to-volume ratio. Forbidden: an equation adds quantities of unlike dimension."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: dimension, scale factor, power law, exponent, similarity, surface-to-volume ratio. Forbidden: an equation adds quantities of unlike dimension."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: dimension, scale factor, power law, exponent, similarity, surface-to-volume ratio. Forbidden: an equation adds quantities of unlike dimension."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: dimension, scale factor, power law, exponent, similarity, surface-to-volume ratio. Forbidden: an equation adds quantities of unlike dimension."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: dimension, scale factor, power law, exponent, similarity, surface-to-volume ratio. Forbidden: an equation adds quantities of unlike dimension."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: dimension, scale factor, power law, exponent, similarity, surface-to-volume ratio. Forbidden: an equation adds quantities of unlike dimension."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "physical, biological, and computational size families (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "physical, biological, and computational size families (scope marker only)"
+}
+signals {
+  substrate: "scaling"
+  detection: DETECTION_KIND_LITERAL
+  token: "scale"
+  rationale: "scaling relation is in play"
+}
+signals {
+  substrate: "scaling"
+  detection: DETECTION_KIND_LITERAL
+  token: "power law"
+  rationale: "power-law relation is in play"
+}
+signals {
+  substrate: "scaling"
+  detection: DETECTION_KIND_LITERAL
+  token: "dimensional"
+  rationale: "dimensional analysis is in play"
+}
+signals {
+  substrate: "scaling"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "dimension-mismatch"
+  rationale: "named failure: adding incompatible physical dimensions"
+}
+schema_version: "1"

@@ -1,0 +1,112 @@
+id: "accounting-conservation-of-value"
+title: "Accounting / Conservation-of-Value Theory"
+summary: "Governs accounting / conservation-of-value theory as an invariant structure. Relative to a closed double-entry ledger: every transaction preserves the balance identity; credits and debits record equal and opposite changes across accounts."
+substrate: SUBSTRATE_ADAPTIVE_VALUE
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a closed double-entry ledger: every transaction preserves the balance identity; credits and debits record equal and opposite changes across accounts."
+  primitives: "account"
+  primitives: "debit"
+  primitives: "credit"
+  primitives: "balance identity"
+  primitives: "stock"
+  primitives: "flow"
+  composition_rules: "each transaction posts equal debits and credits; stocks accumulate flows; the ledger balances iff total debits equal total credits"
+  forbidden: "a closed ledger posts unequal debits and credits"
+  forbidden: "a stock changes without a corresponding flow or transfer"
+  forbidden: "the balance identity depends on the choice of base currency"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: account, debit, credit, balance identity, stock, flow. Forbidden: a closed ledger posts unequal debits and credits."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: account, debit, credit, balance identity, stock, flow. Forbidden: a closed ledger posts unequal debits and credits."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: account, debit, credit, balance identity, stock, flow. Forbidden: a closed ledger posts unequal debits and credits."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: account, debit, credit, balance identity, stock, flow. Forbidden: a closed ledger posts unequal debits and credits."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: account, debit, credit, balance identity, stock, flow. Forbidden: a closed ledger posts unequal debits and credits."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: account, debit, credit, balance identity, stock, flow. Forbidden: a closed ledger posts unequal debits and credits."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: account, debit, credit, balance identity, stock, flow. Forbidden: a closed ledger posts unequal debits and credits."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "double-entry bookkeeping, token ledgers, inventory accounting (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "double-entry bookkeeping, token ledgers, inventory accounting (scope marker only)"
+}
+signals {
+  substrate: "accounting"
+  detection: DETECTION_KIND_LITERAL
+  token: "ledger"
+  rationale: "a ledger is in play"
+}
+signals {
+  substrate: "accounting"
+  detection: DETECTION_KIND_LITERAL
+  token: "debit"
+  rationale: "double-entry postings are in play"
+}
+signals {
+  substrate: "accounting"
+  detection: DETECTION_KIND_LITERAL
+  token: "balance"
+  rationale: "balance identity is in play"
+}
+signals {
+  substrate: "accounting"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unbalanced-ledger"
+  rationale: "named failure: a transaction that breaks the debits-equals-credits identity"
+}
+schema_version: "1"

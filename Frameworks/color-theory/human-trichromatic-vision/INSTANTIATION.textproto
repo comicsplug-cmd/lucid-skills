@@ -1,0 +1,25 @@
+id: "human-trichromatic-vision"
+title: "Human trichromatic vision"
+summary: "The core appears through three cone classes (~380-700 nm) and biological opponent wiring."
+scope_marker: "human trichromatic cone cells (~380-700 nm), opponent wiring in early visual cortex"
+signals {
+    substrate: "color"
+    detection: DETECTION_KIND_PATTERN
+    pattern: "hex-color"
+    min_count: 2
+    rationale: "Two or more hex literals mean chromatic values are present in the artifact."
+}
+signals {
+    substrate: "color"
+    detection: DETECTION_KIND_PATTERN
+    pattern: "oklch"
+    min_count: 1
+    rationale: "An oklch() function is a colour specification in a perceptual space."
+}
+signals {
+    substrate: "contrast"
+    detection: DETECTION_KIND_LITERAL
+    token: "contrast"
+    min_count: 1
+    rationale: "Naming contrast means a luminance relation is being specified."
+}

@@ -1,0 +1,112 @@
+id: "gestalt-perceptual-grouping"
+title: "Gestalt / Perceptual Grouping"
+summary: "Governs gestalt / perceptual grouping as an invariant structure. Relative to a visual observer with early grouping mechanisms: elements are organised by proximity, similarity, continuity, closure, and figure-ground separation before semantic interpretation."
+substrate: SUBSTRATE_PERCEPTUAL_EMBODIED
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a visual observer with early grouping mechanisms: elements are organised by proximity, similarity, continuity, closure, and figure-ground separation before semantic interpretation."
+  primitives: "figure"
+  primitives: "ground"
+  primitives: "proximity"
+  primitives: "similarity"
+  primitives: "continuity"
+  primitives: "closure"
+  composition_rules: "grouping principles rank candidate groupings; good continuation prefers smooth paths; closure completes interrupted contours"
+  forbidden: "a grouping that splits a continuous contour is perceived as equivalent to one that preserves it"
+  forbidden: "figure and ground are simultaneously the same region"
+  forbidden: "proximity and similarity cannot compete in one display"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: figure, ground, proximity, similarity, continuity, closure. Forbidden: a grouping that splits a continuous contour is perceived as equivalent to one that preserves it."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: figure, ground, proximity, similarity, continuity, closure. Forbidden: a grouping that splits a continuous contour is perceived as equivalent to one that preserves it."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: figure, ground, proximity, similarity, continuity, closure. Forbidden: a grouping that splits a continuous contour is perceived as equivalent to one that preserves it."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: figure, ground, proximity, similarity, continuity, closure. Forbidden: a grouping that splits a continuous contour is perceived as equivalent to one that preserves it."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: figure, ground, proximity, similarity, continuity, closure. Forbidden: a grouping that splits a continuous contour is perceived as equivalent to one that preserves it."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: figure, ground, proximity, similarity, continuity, closure. Forbidden: a grouping that splits a continuous contour is perceived as equivalent to one that preserves it."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: figure, ground, proximity, similarity, continuity, closure. Forbidden: a grouping that splits a continuous contour is perceived as equivalent to one that preserves it."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "human early visual cortex wiring (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "human early visual cortex wiring (scope marker only)"
+}
+signals {
+  substrate: "grouping"
+  detection: DETECTION_KIND_LITERAL
+  token: "proximity"
+  rationale: "proximity grouping is in play"
+}
+signals {
+  substrate: "grouping"
+  detection: DETECTION_KIND_LITERAL
+  token: "figure-ground"
+  rationale: "figure-ground separation is in play"
+}
+signals {
+  substrate: "grouping"
+  detection: DETECTION_KIND_LITERAL
+  token: "alignment"
+  rationale: "spatial alignment is in play"
+}
+signals {
+  substrate: "grouping"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "orphaned-label"
+  rationale: "named failure: a label grouped away from its control"
+}
+schema_version: "1"

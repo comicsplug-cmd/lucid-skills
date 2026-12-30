@@ -1,0 +1,34 @@
+id: "postings-balance"
+instantiation_id: "double-entry-ledger"
+title: "Every transaction preserves the balance identity"
+convention_class: "interface"
+cites_core_constraint: "a closed ledger posts unequal debits and credits"
+statement: "Each transaction posts equal total debits and credits; the balance identity holds within a closed ledger independent of the currency used to express it."
+violation: "Recording a one-sided entry or omitting the contra account so total debits differ from total credits."
+consequence: "The ledger no longer balances and reported stocks cannot be reconciled to flows."
+signals {
+  substrate: "accounting"
+  detection: DETECTION_KIND_LITERAL
+  token: "ledger"
+  rationale: "a ledger is in play"
+}
+signals {
+  substrate: "accounting"
+  detection: DETECTION_KIND_LITERAL
+  token: "debit"
+  rationale: "double-entry postings are in play"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "each transaction has matching debit and credit totals"
+  pass_condition: "sum of debits equals sum of credits per transaction"
+  limit: "Checks declared debit and credit amounts when written as debit:N credit:N; does not audit account semantics."
+}
+out_of_scope {
+  topic: "Financial statement standards and valuation"
+  reason: "Recognition rules and fair-value measurement are conventions layered on the balance identity."
+}
+citations {
+  source_id: "double-entry-balance"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

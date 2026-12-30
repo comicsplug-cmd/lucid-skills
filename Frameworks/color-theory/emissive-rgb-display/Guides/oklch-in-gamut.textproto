@@ -1,0 +1,34 @@
+id: "oklch-in-gamut"
+instantiation_id: "emissive-rgb-display"
+title: "Perceptual colour specifications are gamut-mapped before display"
+convention_class: "interface"
+cites_core_constraint: "a medium's gamut cannot be exceeded"
+statement: "A valid colour specification outside the output device gamut must be gamut-mapped or given a declared fallback; validity in CSS does not imply displayability."
+violation: "Emitting an out-of-gamut oklch() value with no fallback, assuming the browser will reproduce it faithfully."
+consequence: "Clipped or substituted colours break palette relationships and legibility assumptions."
+signals {
+    substrate: "color"
+    detection: DETECTION_KIND_PATTERN
+    pattern: "oklch"
+    min_count: 1
+    rationale: "An oklch() function specifies a perceptual colour that may be out of gamut."
+}
+verify {
+    form: VERIFY_FORM_STRUCTURAL
+    criterion: "each out-of-gamut perceptual colour has a declared sRGB fallback or gamut-map strategy"
+    pass_condition: "No chroma-bearing colour depends on unmapped display."
+    limit: "Checks for a declared fallback string; does not compute device gamut boundaries."
+    command: "hex-color-gamut"
+}
+out_of_scope {
+    topic: "Choosing a target gamut or display profile"
+    reason: "Display target selection is a product decision; this convention only requires mapping or fallback."
+}
+citations {
+    source_id: "css-color-gamut-out-of-range"
+    supports: "A valid color may still be outside the output device gamut."
+}
+citations {
+    source_id: "css-color-oklch-perceptual"
+    supports: "Oklab and OkLCh are device-independent perceptual colour spaces."
+}

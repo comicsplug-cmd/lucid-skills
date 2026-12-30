@@ -1,0 +1,35 @@
+id: "incomparables-stay-incomparable"
+instantiation_id: "precedence-order"
+title: "Incomparable elements are not forced into a rank"
+convention_class: "interface"
+cites_core_constraint: "two incomparable elements must be ranked as greater or less"
+statement: "A partial order admits incomparable elements; forcing a total rank on them invents information the order does not contain."
+violation: "Assigning an arbitrary tie-break rank to two incomparable options and presenting it as a fact of the order."
+consequence: "Downstream logic treats an invented ranking as a constraint and excludes valid alternatives."
+signals {
+  substrate: "order"
+  detection: DETECTION_KIND_LITERAL
+  token: "precedence"
+  rationale: "precedence ordering is in play"
+}
+signals {
+  substrate: "order"
+  detection: DETECTION_KIND_LITERAL
+  token: "rank"
+  rationale: "rank ordering is in play"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "declared order relations contain no cycle and no invented comparability between incomparables"
+  pass_condition: "comparability follows from declared relations only"
+  limit: "Checks declared order arrows; cannot verify semantic comparability of domain objects."
+  command: "acyclic-arrows"
+}
+out_of_scope {
+  topic: "Total orders and sorting algorithms"
+  reason: "When a total order is intentionally imposed for sorting, the tie-break rule must be declared as a convention."
+}
+citations {
+  source_id: "partial-orders-and-bounds"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

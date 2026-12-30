@@ -1,0 +1,112 @@
+id: "measure-integration-theory"
+title: "Measure & Integration Theory"
+summary: "Governs measure & integration theory as an invariant structure. Relative to a measurable space: a measure assigns additive size to sets; integration aggregates weighted values; convergence theorems bound when limits commute with integrals."
+substrate: SUBSTRATE_CONTINUOUS_MEASURE
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a measurable space: a measure assigns additive size to sets; integration aggregates weighted values; convergence theorems bound when limits commute with integrals."
+  primitives: "measurable set"
+  primitives: "measure"
+  primitives: "integral"
+  primitives: "sigma-additivity"
+  primitives: "convergence"
+  primitives: "density"
+  composition_rules: "sets compose by countable unions; a measure is sigma-additive; an integral aggregates a function against a measure"
+  forbidden: "a measure is finitely but not countably additive"
+  forbidden: "the integral depends on the choice of representative on a null set"
+  forbidden: "pointwise convergence always permits exchanging limit and integral"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: measurable set, measure, integral, sigma-additivity, convergence, density. Forbidden: a measure is finitely but not countably additive."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: measurable set, measure, integral, sigma-additivity, convergence, density. Forbidden: a measure is finitely but not countably additive."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: measurable set, measure, integral, sigma-additivity, convergence, density. Forbidden: a measure is finitely but not countably additive."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: measurable set, measure, integral, sigma-additivity, convergence, density. Forbidden: a measure is finitely but not countably additive."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: measurable set, measure, integral, sigma-additivity, convergence, density. Forbidden: a measure is finitely but not countably additive."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: measurable set, measure, integral, sigma-additivity, convergence, density. Forbidden: a measure is finitely but not countably additive."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: measurable set, measure, integral, sigma-additivity, convergence, density. Forbidden: a measure is finitely but not countably additive."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "continuous and discrete domains, probability spaces, densities (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "continuous and discrete domains, probability spaces, densities (scope marker only)"
+}
+signals {
+  substrate: "measure"
+  detection: DETECTION_KIND_LITERAL
+  token: "measure"
+  rationale: "measure-theoretic size is in play"
+}
+signals {
+  substrate: "measure"
+  detection: DETECTION_KIND_LITERAL
+  token: "integral"
+  rationale: "integration is in play"
+}
+signals {
+  substrate: "measure"
+  detection: DETECTION_KIND_LITERAL
+  token: "density"
+  rationale: "density is in play"
+}
+signals {
+  substrate: "measure"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "ignoring-null-set"
+  rationale: "named failure: treating almost-everywhere equality as pointwise equality"
+}
+schema_version: "1"

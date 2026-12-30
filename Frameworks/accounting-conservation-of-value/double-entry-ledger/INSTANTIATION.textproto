@@ -1,0 +1,16 @@
+id: "double-entry-ledger"
+title: "Double-entry ledger"
+summary: "The core appears through closed ledgers with balanced postings."
+scope_marker: "closed ledgers with balanced postings"
+signals {
+  substrate: "accounting"
+  detection: DETECTION_KIND_LITERAL
+  token: "ledger"
+  rationale: "a ledger is in play"
+}
+signals {
+  substrate: "accounting"
+  detection: DETECTION_KIND_LITERAL
+  token: "debit"
+  rationale: "double-entry postings are in play"
+}

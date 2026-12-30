@@ -1,0 +1,34 @@
+id: "utilisation-needs-backpressure"
+instantiation_id: "service-system"
+title: "Utilisation approaching one requires backpressure"
+convention_class: "interface"
+cites_core_constraint: "waiting time grows linearly as utilisation approaches one"
+statement: "Waiting time grows nonlinearly as utilisation approaches one and diverges at or above one; a stable queue requires arrival rate below service rate and explicit backpressure."
+violation: "Adding capacity-free buffering to a queue whose arrival rate exceeds its service rate and expecting it to drain."
+consequence: "Backlog grows without bound and latency becomes unbounded."
+signals {
+  substrate: "queue"
+  detection: DETECTION_KIND_LITERAL
+  token: "queue"
+  rationale: "a queue is in play"
+}
+signals {
+  substrate: "queue"
+  detection: DETECTION_KIND_LITERAL
+  token: "backlog"
+  rationale: "backlog is in play"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "arrival rate < service rate and a backpressure policy is declared"
+  pass_condition: "utilisation < 1 with an explicit overflow strategy"
+  limit: "Compares declared rates; does not measure real traffic distributions."
+}
+out_of_scope {
+  topic: "Transient queueing and burst analysis"
+  reason: "Time-varying arrivals and burst shapes require transient analysis beyond the steady-state bound."
+}
+citations {
+  source_id: "utilisation-and-wait"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

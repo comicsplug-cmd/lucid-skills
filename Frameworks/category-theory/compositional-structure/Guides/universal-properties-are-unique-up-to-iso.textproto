@@ -1,0 +1,35 @@
+id: "universal-properties-are-unique-up-to-iso"
+instantiation_id: "compositional-structure"
+title: "Universal properties define objects by their mappings"
+convention_class: "standard"
+cites_core_constraint: "composition fails to be associative"
+statement: "Composition is associative with identity morphisms, and a universal property characterises an object up to unique isomorphism regardless of its concrete construction."
+violation: "Treating two different concrete constructions of the same universal property as non-isomorphic, or relying on parenthesisation for composition."
+consequence: "Compositional reasoning breaks when constructions are refactored."
+signals {
+  substrate: "category"
+  detection: DETECTION_KIND_LITERAL
+  token: "functor"
+  rationale: "functorial mapping is in play"
+}
+signals {
+  substrate: "category"
+  detection: DETECTION_KIND_LITERAL
+  token: "composition"
+  rationale: "compositional structure is in play"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "declared composition is associative and has identities"
+  pass_condition: "composition order does not change the result"
+  limit: "Checks declared composition arrows; does not verify universal properties automatically."
+  command: "acyclic-arrows"
+}
+out_of_scope {
+  topic: "Higher categories and enriched structures"
+  reason: "Weakened associativity and enrichment modify the base definition and need their own statement."
+}
+citations {
+  source_id: "associativity-and-universal-property"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

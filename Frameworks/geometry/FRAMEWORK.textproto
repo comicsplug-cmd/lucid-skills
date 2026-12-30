@@ -1,0 +1,112 @@
+id: "geometry"
+title: "Geometry"
+summary: "Governs geometry as an invariant structure. Relative to a space with incidence, distance, and angle: metric relations constrain what configurations can exist; transformations preserve the chosen geometry's invariants."
+substrate: SUBSTRATE_CONTINUOUS_MEASURE
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a space with incidence, distance, and angle: metric relations constrain what configurations can exist; transformations preserve the chosen geometry's invariants."
+  primitives: "point"
+  primitives: "line"
+  primitives: "angle"
+  primitives: "distance"
+  primitives: "curvature"
+  primitives: "congruence"
+  composition_rules: "points and lines form incidences; distance and angle define congruence; curvature determines which parallel and triangle relations hold"
+  forbidden: "a triangle's angles sum to pi on a positively curved surface"
+  forbidden: "parallel lines behave identically in Euclidean and hyperbolic geometry"
+  forbidden: "congruence depends on the coordinate system"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: point, line, angle, distance, curvature, congruence. Forbidden: a triangle's angles sum to pi on a positively curved surface."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: point, line, angle, distance, curvature, congruence. Forbidden: a triangle's angles sum to pi on a positively curved surface."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: point, line, angle, distance, curvature, congruence. Forbidden: a triangle's angles sum to pi on a positively curved surface."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: point, line, angle, distance, curvature, congruence. Forbidden: a triangle's angles sum to pi on a positively curved surface."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: point, line, angle, distance, curvature, congruence. Forbidden: a triangle's angles sum to pi on a positively curved surface."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: point, line, angle, distance, curvature, congruence. Forbidden: a triangle's angles sum to pi on a positively curved surface."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: point, line, angle, distance, curvature, congruence. Forbidden: a triangle's angles sum to pi on a positively curved surface."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Euclidean, projective, spherical, and hyperbolic spaces (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "Euclidean, projective, spherical, and hyperbolic spaces (scope marker only)"
+}
+signals {
+  substrate: "geometry"
+  detection: DETECTION_KIND_LITERAL
+  token: "geometry"
+  rationale: "geometric configuration is in play"
+}
+signals {
+  substrate: "geometry"
+  detection: DETECTION_KIND_LITERAL
+  token: "angle"
+  rationale: "angular relations are in play"
+}
+signals {
+  substrate: "geometry"
+  detection: DETECTION_KIND_LITERAL
+  token: "curvature"
+  rationale: "curved space is in play"
+}
+signals {
+  substrate: "geometry"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "euclidean-assumption-on-curved-space"
+  rationale: "named failure: applying flat-space angle sums on a curved surface"
+}
+schema_version: "1"

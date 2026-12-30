@@ -1,0 +1,112 @@
+id: "thermodynamics"
+title: "Thermodynamics"
+summary: "Governs thermodynamics as an invariant structure. Relative to any physically closed energy system: energy is conserved, entropy does not decrease, and no conversion is perfectly efficient."
+substrate: SUBSTRATE_PHYSICAL_ENERGY
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to any physically closed energy system: energy is conserved, entropy does not decrease, and no conversion is perfectly efficient."
+  primitives: "energy"
+  primitives: "entropy"
+  primitives: "temperature"
+  primitives: "equilibrium"
+  primitives: "efficiency"
+  primitives: "conservation"
+  composition_rules: "energy transfers as heat and work; entropy increases in isolated processes; efficiency is bounded by temperature ratios"
+  forbidden: "an isolated system's entropy decreases"
+  forbidden: "a heat engine exceeds the Carnot efficiency"
+  forbidden: "energy appears or disappears in a closed system"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: energy, entropy, temperature, equilibrium, efficiency, conservation. Forbidden: an isolated system's entropy decreases."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: energy, entropy, temperature, equilibrium, efficiency, conservation. Forbidden: an isolated system's entropy decreases."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: energy, entropy, temperature, equilibrium, efficiency, conservation. Forbidden: an isolated system's entropy decreases."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: energy, entropy, temperature, equilibrium, efficiency, conservation. Forbidden: an isolated system's entropy decreases."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: energy, entropy, temperature, equilibrium, efficiency, conservation. Forbidden: an isolated system's entropy decreases."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: energy, entropy, temperature, equilibrium, efficiency, conservation. Forbidden: an isolated system's entropy decreases."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: energy, entropy, temperature, equilibrium, efficiency, conservation. Forbidden: an isolated system's entropy decreases."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "physical energy carriers and thermal reservoirs (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "physical energy carriers and thermal reservoirs (scope marker only)"
+}
+signals {
+  substrate: "energy"
+  detection: DETECTION_KIND_LITERAL
+  token: "energy"
+  rationale: "energy accounting is in play"
+}
+signals {
+  substrate: "energy"
+  detection: DETECTION_KIND_LITERAL
+  token: "entropy"
+  rationale: "entropy is in play"
+}
+signals {
+  substrate: "energy"
+  detection: DETECTION_KIND_LITERAL
+  token: "efficiency"
+  rationale: "efficiency ceiling is in play"
+}
+signals {
+  substrate: "energy"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "perpetual-motion"
+  rationale: "named failure: assuming lossless energy conversion"
+}
+schema_version: "1"

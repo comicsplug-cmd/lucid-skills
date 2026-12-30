@@ -1,0 +1,111 @@
+id: "number-theory"
+title: "Number Theory"
+summary: "Governs number theory as an invariant structure. Relative to any discrete counting substrate: integers admit primality, divisibility, congruence, and modular order; these relations hold independent of notation or hardware word size."
+substrate: SUBSTRATE_FORMAL_DISCRETE
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to any discrete counting substrate: integers admit primality, divisibility, congruence, and modular order; these relations hold independent of notation or hardware word size."
+  primitives: "integer"
+  primitives: "prime"
+  primitives: "divisor"
+  primitives: "congruence class"
+  primitives: "modular order"
+  composition_rules: "integers compose by addition and multiplication; divisibility defines a partial order; congruence partitions integers into residue classes"
+  forbidden: "an integer greater than one has no unique factorisation into primes"
+  forbidden: "modular addition depends on the chosen base"
+  forbidden: "a prime divides a product without dividing either factor"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: integer, prime, divisor, congruence class, modular order. Forbidden: an integer greater than one has no unique factorisation into primes."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: integer, prime, divisor, congruence class, modular order. Forbidden: an integer greater than one has no unique factorisation into primes."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: integer, prime, divisor, congruence class, modular order. Forbidden: an integer greater than one has no unique factorisation into primes."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: integer, prime, divisor, congruence class, modular order. Forbidden: an integer greater than one has no unique factorisation into primes."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: integer, prime, divisor, congruence class, modular order. Forbidden: an integer greater than one has no unique factorisation into primes."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: integer, prime, divisor, congruence class, modular order. Forbidden: an integer greater than one has no unique factorisation into primes."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: integer, prime, divisor, congruence class, modular order. Forbidden: an integer greater than one has no unique factorisation into primes."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "discrete physical counters or finite digital word sizes (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "discrete physical counters or finite digital word sizes (scope marker only)"
+}
+signals {
+  substrate: "number"
+  detection: DETECTION_KIND_LITERAL
+  token: "prime"
+  rationale: "naming primes puts divisibility structure in play"
+}
+signals {
+  substrate: "number"
+  detection: DETECTION_KIND_LITERAL
+  token: "modulo"
+  rationale: "modular arithmetic is in play"
+}
+signals {
+  substrate: "number"
+  detection: DETECTION_KIND_LITERAL
+  token: "divisible"
+  rationale: "divisibility is in play"
+}
+signals {
+  substrate: "number"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "modulo-bias"
+  rationale: "named failure: assuming uniform residues from a small modulus"
+}
+schema_version: "1"

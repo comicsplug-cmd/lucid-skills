@@ -1,0 +1,112 @@
+id: "control-theory"
+title: "Control Theory"
+summary: "Governs control theory as an invariant structure. Relative to any feedback loop with delay: feedback can stabilise or destabilise; gain, phase margin, and damping determine transient and steady-state behaviour."
+substrate: SUBSTRATE_SIGNAL_UNCERTAINTY
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to any feedback loop with delay: feedback can stabilise or destabilise; gain, phase margin, and damping determine transient and steady-state behaviour."
+  primitives: "plant"
+  primitives: "feedback"
+  primitives: "gain"
+  primitives: "delay"
+  primitives: "phase margin"
+  primitives: "stability"
+  composition_rules: "measured output feeds back into input; loop gain and delay set phase margin; damping shapes the approach to equilibrium"
+  forbidden: "a loop with sufficient phase lag at unity gain remains stable"
+  forbidden: "feedback eliminates steady-state error without cost"
+  forbidden: "increasing gain always improves stability"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: plant, feedback, gain, delay, phase margin, stability. Forbidden: a loop with sufficient phase lag at unity gain remains stable."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: plant, feedback, gain, delay, phase margin, stability. Forbidden: a loop with sufficient phase lag at unity gain remains stable."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: plant, feedback, gain, delay, phase margin, stability. Forbidden: a loop with sufficient phase lag at unity gain remains stable."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: plant, feedback, gain, delay, phase margin, stability. Forbidden: a loop with sufficient phase lag at unity gain remains stable."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: plant, feedback, gain, delay, phase margin, stability. Forbidden: a loop with sufficient phase lag at unity gain remains stable."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: plant, feedback, gain, delay, phase margin, stability. Forbidden: a loop with sufficient phase lag at unity gain remains stable."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: plant, feedback, gain, delay, phase margin, stability. Forbidden: a loop with sufficient phase lag at unity gain remains stable."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "mechanical servos, thermal regulators, feedback control loops (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "mechanical servos, thermal regulators, feedback control loops (scope marker only)"
+}
+signals {
+  substrate: "feedback"
+  detection: DETECTION_KIND_LITERAL
+  token: "feedback"
+  rationale: "feedback loop is in play"
+}
+signals {
+  substrate: "feedback"
+  detection: DETECTION_KIND_LITERAL
+  token: "latency"
+  rationale: "loop delay is in play"
+}
+signals {
+  substrate: "feedback"
+  detection: DETECTION_KIND_LITERAL
+  token: "oscillation"
+  rationale: "oscillatory instability is in play"
+}
+signals {
+  substrate: "feedback"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unstable-feedback-loop"
+  rationale: "named failure: positive feedback without damping"
+}
+schema_version: "1"

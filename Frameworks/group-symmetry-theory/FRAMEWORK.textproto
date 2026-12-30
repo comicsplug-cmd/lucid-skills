@@ -1,0 +1,112 @@
+id: "group-symmetry-theory"
+title: "Group / Symmetry Theory"
+summary: "Governs group / symmetry theory as an invariant structure. Relative to any set of composable transformations: closure, associativity, identity, and inverse define a group; invariants are exactly what survive the action."
+substrate: SUBSTRATE_FORMAL_DISCRETE
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to any set of composable transformations: closure, associativity, identity, and inverse define a group; invariants are exactly what survive the action."
+  primitives: "element"
+  primitives: "operation"
+  primitives: "identity"
+  primitives: "inverse"
+  primitives: "invariant"
+  primitives: "orbit"
+  composition_rules: "operations compose associatively with an identity and inverses; a group action partitions a set into orbits; quantities constant on an orbit are invariants"
+  forbidden: "a transformation has no inverse within the group"
+  forbidden: "an orbit contains elements that differ on a group invariant"
+  forbidden: "composition order changes the result for an abelian action"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: element, operation, identity, inverse, invariant, orbit. Forbidden: a transformation has no inverse within the group."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: element, operation, identity, inverse, invariant, orbit. Forbidden: a transformation has no inverse within the group."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: element, operation, identity, inverse, invariant, orbit. Forbidden: a transformation has no inverse within the group."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: element, operation, identity, inverse, invariant, orbit. Forbidden: a transformation has no inverse within the group."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: element, operation, identity, inverse, invariant, orbit. Forbidden: a transformation has no inverse within the group."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: element, operation, identity, inverse, invariant, orbit. Forbidden: a transformation has no inverse within the group."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: element, operation, identity, inverse, invariant, orbit. Forbidden: a transformation has no inverse within the group."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "spatial rotations, permutations, cryptographic groups, crystal symmetries (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "spatial rotations, permutations, cryptographic groups, crystal symmetries (scope marker only)"
+}
+signals {
+  substrate: "symmetry"
+  detection: DETECTION_KIND_LITERAL
+  token: "symmetry"
+  rationale: "symmetry structure is in play"
+}
+signals {
+  substrate: "symmetry"
+  detection: DETECTION_KIND_LITERAL
+  token: "invariant"
+  rationale: "invariance under transformation is in play"
+}
+signals {
+  substrate: "symmetry"
+  detection: DETECTION_KIND_LITERAL
+  token: "permutation"
+  rationale: "permutation composition is in play"
+}
+signals {
+  substrate: "symmetry"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "broken-invariance"
+  rationale: "named failure: a result that changes under a symmetry of its inputs"
+}
+schema_version: "1"

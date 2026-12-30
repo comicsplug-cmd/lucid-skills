@@ -1,0 +1,34 @@
+id: "order-matters-when-labelled"
+instantiation_id: "finite-arrangements"
+title: "Distinguish ordered arrangements from unordered selections"
+convention_class: "standard"
+cites_core_constraint: "the number of permutations of n items is n"
+statement: "Counting ordered arrangements uses n! for n distinct items, while unordered selections use binomial coefficients; the choice depends on whether order or labels distinguish outcomes."
+violation: "Using a combination count for an ordered sequence, or treating two arrangements as distinct when their elements are indistinguishable."
+consequence: "The counted space is off by a factorial factor and downstream probability estimates are wrong."
+signals {
+  substrate: "combinatorics"
+  detection: DETECTION_KIND_LITERAL
+  token: "permutation"
+  rationale: "arrangements are in play"
+}
+signals {
+  substrate: "combinatorics"
+  detection: DETECTION_KIND_LITERAL
+  token: "combination"
+  rationale: "selection counts are in play"
+}
+verify {
+  form: VERIFY_FORM_CATEGORICAL
+  criterion: "counting rule declares whether order and element labels distinguish outcomes"
+  pass_condition: "ordered and unordered counts are not conflated"
+  limit: "Checks declared counting convention; does not verify a numerical count."
+}
+out_of_scope {
+  topic: "Extremal and probabilistic combinatorics"
+  reason: "Asymptotic and random-structure counting extend exact enumeration."
+}
+citations {
+  source_id: "permutations-and-selections"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

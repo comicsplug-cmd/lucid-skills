@@ -1,0 +1,112 @@
+id: "information-theory"
+title: "Information Theory"
+summary: "Governs information theory as an invariant structure. Relative to any communication channel: entropy bounds compressibility, channel capacity bounds reliable throughput, and redundancy is the price of error tolerance."
+substrate: SUBSTRATE_SIGNAL_UNCERTAINTY
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to any communication channel: entropy bounds compressibility, channel capacity bounds reliable throughput, and redundancy is the price of error tolerance."
+  primitives: "signal"
+  primitives: "entropy"
+  primitives: "channel"
+  primitives: "capacity"
+  primitives: "redundancy"
+  primitives: "code"
+  composition_rules: "messages are encoded into signals; entropy measures irreducible uncertainty; channel capacity bounds the rate of reliable transmission"
+  forbidden: "a lossless code compresses below source entropy"
+  forbidden: "a channel carries reliable information above capacity"
+  forbidden: "redundancy and compressibility increase together"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: signal, entropy, channel, capacity, redundancy, code. Forbidden: a lossless code compresses below source entropy."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: signal, entropy, channel, capacity, redundancy, code. Forbidden: a lossless code compresses below source entropy."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: signal, entropy, channel, capacity, redundancy, code. Forbidden: a lossless code compresses below source entropy."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: signal, entropy, channel, capacity, redundancy, code. Forbidden: a lossless code compresses below source entropy."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: signal, entropy, channel, capacity, redundancy, code. Forbidden: a lossless code compresses below source entropy."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: signal, entropy, channel, capacity, redundancy, code. Forbidden: a lossless code compresses below source entropy."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: signal, entropy, channel, capacity, redundancy, code. Forbidden: a lossless code compresses below source entropy."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "binary channels, storage media, language transmission, network links (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "binary channels, storage media, language transmission, network links (scope marker only)"
+}
+signals {
+  substrate: "information"
+  detection: DETECTION_KIND_LITERAL
+  token: "entropy"
+  rationale: "entropy is in play"
+}
+signals {
+  substrate: "information"
+  detection: DETECTION_KIND_LITERAL
+  token: "channel"
+  rationale: "channel capacity is in play"
+}
+signals {
+  substrate: "information"
+  detection: DETECTION_KIND_LITERAL
+  token: "redundancy"
+  rationale: "redundancy is in play"
+}
+signals {
+  substrate: "information"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "lossless-over-capacity"
+  rationale: "named failure: assuming reliable transmission above channel capacity"
+}
+schema_version: "1"

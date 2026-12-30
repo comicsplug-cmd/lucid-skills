@@ -1,0 +1,34 @@
+id: "almost-everywhere-vs-pointwise"
+instantiation_id: "measurable-space"
+title: "Distinguish almost-everywhere from pointwise equality"
+convention_class: "standard"
+cites_core_constraint: "the integral depends on the choice of representative on a null set"
+statement: "Integrals are invariant under changes on a null set, so almost-everywhere equality suffices for integration; pointwise equality is stronger and not required."
+violation: "Claiming two functions have different integrals because they differ at one point, or exchanging limit and integral under mere pointwise convergence without domination."
+consequence: "Measure-theoretic arguments conflate representative details with the quantity being integrated."
+signals {
+  substrate: "measure"
+  detection: DETECTION_KIND_LITERAL
+  token: "measure"
+  rationale: "measure-theoretic size is in play"
+}
+signals {
+  substrate: "measure"
+  detection: DETECTION_KIND_LITERAL
+  token: "integral"
+  rationale: "integration is in play"
+}
+verify {
+  form: VERIFY_FORM_CATEGORICAL
+  criterion: "limit-integral exchange states a domination or monotone condition"
+  pass_condition: "null-set changes are not treated as integral changes"
+  limit: "Checks for a declared convergence condition; does not verify integrability."
+}
+out_of_scope {
+  topic: "Probability spaces as measure spaces"
+  reason: "Probability is a normalised measure; its theorems specialise the general integration results."
+}
+citations {
+  source_id: "null-sets-and-convergence"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

@@ -1,8 +1,8 @@
 use std::path::PathBuf;
 
-/// Generate Rust for the shipped schema against the v7 runtime module.
+/// Generate Rust for the shipped schema against the v1 runtime module.
 fn generate_for_test(bytes: &[u8]) -> Result<String, String> {
-    lucid_codegen::generate_rust_for_schema(bytes, "Schema/lucid.proto", "v7")
+    lucid_codegen::generate_rust_for_schema(bytes, "Schema/lucid.proto", "v1")
 }
 
 fn proto_path() -> PathBuf {
@@ -78,10 +78,10 @@ fn integer_literals_and_strict_unknown_fields_work_in_textproto() {
 fn checked_in_generated_code_matches_schema_byte_for_byte() {
     let bytes = std::fs::read(proto_path()).expect("read Schema/lucid.proto");
     let generated = generate_for_test(&bytes).expect("generate rust");
-    let checked_in = include_str!("../src/v7/generated.rs");
+    let checked_in = include_str!("../src/v1/generated.rs");
     assert_eq!(
         generated, checked_in,
-        "Schema/lucid.proto and core/src/v7/generated.rs are out of sync; run `cargo run -p lucid-framework-codegen -- --write`"
+        "Schema/lucid.proto and core/src/v1/generated.rs are out of sync; run `cargo run -p lucid-framework-codegen -- --write`"
     );
 }
 
@@ -89,5 +89,5 @@ fn checked_in_generated_code_matches_schema_byte_for_byte() {
 fn schema_hash_is_sha256_of_exact_proto_bytes() {
     let bytes = std::fs::read(proto_path()).unwrap();
     let hex = lucid_framework_codegen::schema_hash(&bytes);
-    assert_eq!(lucid_core::v7::SCHEMA_HASH, hex);
+    assert_eq!(lucid_core::v1::SCHEMA_HASH, hex);
 }

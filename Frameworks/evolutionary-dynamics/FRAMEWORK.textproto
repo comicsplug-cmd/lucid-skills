@@ -1,0 +1,112 @@
+id: "evolutionary-dynamics"
+title: "Evolutionary Dynamics"
+summary: "Governs evolutionary dynamics as an invariant structure. Relative to a replicating population with heritable variation: differential retention changes frequencies over generations; fitness landscapes constrain which variants can be reached."
+substrate: SUBSTRATE_ADAPTIVE_VALUE
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a replicating population with heritable variation: differential retention changes frequencies over generations; fitness landscapes constrain which variants can be reached."
+  primitives: "variant"
+  primitives: "replication"
+  primitives: "selection"
+  primitives: "retention"
+  primitives: "fitness landscape"
+  primitives: "frequency"
+  composition_rules: "variants replicate with heritable differences; selection weights replication by fitness; mutation introduces new variants"
+  forbidden: "a variant with lower fitness increases without an advantage"
+  forbidden: "selection acts on traits with zero heritability"
+  forbidden: "fitness is defined independently of the environment"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: variant, replication, selection, retention, fitness landscape, frequency. Forbidden: a variant with lower fitness increases without an advantage."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: variant, replication, selection, retention, fitness landscape, frequency. Forbidden: a variant with lower fitness increases without an advantage."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: variant, replication, selection, retention, fitness landscape, frequency. Forbidden: a variant with lower fitness increases without an advantage."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: variant, replication, selection, retention, fitness landscape, frequency. Forbidden: a variant with lower fitness increases without an advantage."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: variant, replication, selection, retention, fitness landscape, frequency. Forbidden: a variant with lower fitness increases without an advantage."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: variant, replication, selection, retention, fitness landscape, frequency. Forbidden: a variant with lower fitness increases without an advantage."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: variant, replication, selection, retention, fitness landscape, frequency. Forbidden: a variant with lower fitness increases without an advantage."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "genes, firms, ideas, and algorithms under variation and retention (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "genes, firms, ideas, and algorithms under variation and retention (scope marker only)"
+}
+signals {
+  substrate: "evolution"
+  detection: DETECTION_KIND_LITERAL
+  token: "selection"
+  rationale: "selection dynamics are in play"
+}
+signals {
+  substrate: "evolution"
+  detection: DETECTION_KIND_LITERAL
+  token: "fitness"
+  rationale: "fitness landscape is in play"
+}
+signals {
+  substrate: "evolution"
+  detection: DETECTION_KIND_LITERAL
+  token: "adaptation"
+  rationale: "adaptive dynamics are in play"
+}
+signals {
+  substrate: "evolution"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "lamarckian-inheritance"
+  rationale: "named failure: assuming acquired traits are directly inherited"
+}
+schema_version: "1"

@@ -1,61 +1,119 @@
 id: "color-theory"
 title: "Color Theory"
-summary: "Governs perceived light as hue, value, and chroma, and the relations between colour fields. Binds whenever an artifact carries two or more colour values or a foreground/background pairing."
-field: FIELD_PERCEPTION
+summary: "Governs color theory as an invariant structure. Relative to an observer with receptor-based colour vision: physical spectra map to receptor responses; distinct spectra can collapse to the same percept (metamers); responses are wired into opponent channels; appearance depends on adjacent fields; contrast is luminance-only and relational; any medium's gamut is bounded."
+substrate: SUBSTRATE_PERCEPTUAL_EMBODIED
 status: FRAMEWORK_STATUS_ACTIVE
-substrate: "perceived light"
-precedence: "hard accessibility and legibility invariants > user explicit task specification > user standing project rules > colour obligations > aesthetic preference"
-triggers {
-    substrate: "color"
-    detection: DETECTION_KIND_PATTERN
-    pattern: "hex-color"
-    min_count: 2
-    rationale: "Two or more hex literals mean the artifact carries chromatic values, whatever the task text says."
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to an observer with receptor-based colour vision: physical spectra map to receptor responses; distinct spectra can collapse to the same percept (metamers); responses are wired into opponent channels; appearance depends on adjacent fields; contrast is luminance-only and relational; any medium's gamut is bounded."
+  primitives: "spectrum"
+  primitives: "receptor response"
+  primitives: "opponent channel"
+  primitives: "metamer"
+  primitives: "luminance"
+  primitives: "gamut"
+  composition_rules: "spectrum -> receptor response -> opponent channel -> percept; adjacent fields alter perceived appearance; contrast ratio derives from relative luminance alone"
+  forbidden: "hue cannot carry luminance contrast"
+  forbidden: "distinct spectra need not be distinguishable to the observer"
+  forbidden: "a medium's gamut cannot be exceeded"
+  forbidden: "a colour field's appearance is independent of adjacent fields"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Forbidden: hue cannot carry luminance contrast."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Forbidden: hue cannot carry luminance contrast."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Forbidden: hue cannot carry luminance contrast."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Forbidden: hue cannot carry luminance contrast."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Forbidden: hue cannot carry luminance contrast."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Forbidden: hue cannot carry luminance contrast."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Forbidden: hue cannot carry luminance contrast."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "human trichromatic vision (~380-700 nm), biological opponent wiring, pigment or emissive display hardware"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "human trichromatic vision (~380-700 nm), biological opponent wiring, pigment or emissive display hardware"
 }
-triggers {
-    substrate: "color"
-    detection: DETECTION_KIND_PATTERN
-    pattern: "oklch"
-    min_count: 1
-    rationale: "An oklch() function is a colour specification in a perceptual space."
+signals {
+  substrate: "color"
+  detection: DETECTION_KIND_PATTERN
+  pattern: "hex-color"
+  rationale: "two or more hex colour literals mean chromatic values are present"
 }
-triggers {
-    substrate: "color"
-    detection: DETECTION_KIND_LITERAL
-    token: "hue"
-    min_count: 1
-    rationale: "Naming a hue means a chromatic value is in play."
+signals {
+  substrate: "color"
+  detection: DETECTION_KIND_PATTERN
+  pattern: "oklch"
+  rationale: "an oklch() function specifies a perceptual colour"
 }
-triggers {
-    substrate: "color"
-    detection: DETECTION_KIND_LITERAL
-    token: "saturation"
-    min_count: 1
-    rationale: "Naming saturation means a chromatic dimension is in play."
+signals {
+  substrate: "color"
+  detection: DETECTION_KIND_LITERAL
+  token: "hue"
+  rationale: "naming a hue puts a chromatic dimension in play"
 }
-adjacencies {
-    framework_id: "typography"
-    shared_substrate: "perceived light"
-    note: "Both constrain text legibility. Colour theory sets the contrast threshold; typography sets the size class that selects which threshold applies."
+signals {
+  substrate: "contrast"
+  detection: DETECTION_KIND_LITERAL
+  token: "contrast"
+  rationale: "naming contrast puts a luminance relation in play"
 }
-adjacencies {
-    framework_id: "graphic-hierarchy"
-    shared_substrate: "perceived light"
-    note: "Both use chroma and value to rank elements. Colour theory bounds what chroma may express; hierarchy spends it."
+signals {
+  substrate: "contrast"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "hue-only-contrast"
+  rationale: "named failure: using hue difference to claim legibility"
 }
-related_frameworks: "typography"
-related_frameworks: "graphic-hierarchy"
-summon_triggers: "color contrast"
-summon_triggers: "hex color"
-summon_triggers: "oklch"
-summon_triggers: "text legibility"
-summon_triggers: "foreground background pair"
-summon_triggers: "colour palette"
-summon_triggers: "hue saturation value"
-summon_triggers: "accessibility contrast ratio"
-do_not_trigger: "pigment mixing and paint chemistry"
-do_not_trigger: "screen layout and visual hierarchy"
-do_not_trigger: "typographic scale and measure"
-do_not_trigger: "GPU shader colour spaces"
-do_not_trigger: "colour as brand symbolism"
-schema_version: "7"
+schema_version: "1"

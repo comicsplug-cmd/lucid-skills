@@ -19,10 +19,10 @@ fn run() -> Result<(), String> {
     };
     let root = repo_root();
     let proto_path = root.join("Schema/lucid.proto");
-    let out_path = root.join("core/src/v7/generated.rs");
+    let out_path = root.join("core/src/v1/generated.rs");
     let proto_bytes =
         std::fs::read(&proto_path).map_err(|e| format!("read {}: {e}", proto_path.display()))?;
-    let generated = lucid_framework_codegen::generate_v7(&proto_bytes)?;
+    let generated = lucid_framework_codegen::generate_v1(&proto_bytes)?;
     match mode {
         "write" => {
             std::fs::write(&out_path, generated.as_bytes())

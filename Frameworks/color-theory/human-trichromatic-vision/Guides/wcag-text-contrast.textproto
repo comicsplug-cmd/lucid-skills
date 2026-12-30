@@ -1,0 +1,57 @@
+id: "wcag-text-contrast"
+instantiation_id: "human-trichromatic-vision"
+title: "Text clears its WCAG contrast threshold against its background"
+convention_class: "threshold"
+cites_core_constraint: "hue cannot carry luminance contrast"
+statement: "Text below the large-text class must reach a contrast ratio of at least 4.5:1 against its background; large text at least 3:1; computed values are not rounded."
+violation: "Light grey body text on a white page, or a failing pair 'fixed' by swapping hue while holding luminance constant."
+consequence: "Readers with moderately low vision or reduced contrast sensitivity cannot read the text without assistive technology."
+signals {
+    substrate: "color"
+    detection: DETECTION_KIND_PATTERN
+    pattern: "hex-color"
+    min_count: 2
+    rationale: "Two hex literals in one artifact mean a foreground/background pair is present."
+}
+signals {
+    substrate: "contrast"
+    detection: DETECTION_KIND_LITERAL
+    token: "contrast"
+    min_count: 1
+    rationale: "Naming contrast means a luminance relation is being specified."
+}
+verify {
+    form: VERIFY_FORM_NUMERIC
+    criterion: "contrast ratio >= 4.5:1 for text below the large class, >= 3:1 at or above it"
+    pass_condition: "Every text/background pair measures at or above its applicable threshold, unrounded."
+    limit: "Measures the first declared foreground and background pair only; does not see background images, gradients, or anti-aliasing."
+    command: "wcag-contrast-ratio"
+}
+fallbacks {
+    condition: "The background is an image or gradient whose luminance varies under the text"
+    strategy: "Measure against the darkest and lightest region the text crosses and apply the threshold to the worst case, or place an opaque scrim behind the text."
+}
+out_of_scope {
+    topic: "Which hue or palette to choose"
+    reason: "Hue selection is an aesthetic decision this convention does not rank."
+}
+out_of_scope {
+    topic: "Text size and typographic scale"
+    reason: "Size class selects which threshold applies; not governed here."
+}
+citations {
+    source_id: "wcag-contrast-minimum"
+    supports: "The 4.5:1 and 3:1 thresholds."
+}
+citations {
+    source_id: "wcag-contrast-no-rounding"
+    supports: "Computed values are not rounded."
+}
+citations {
+    source_id: "wcag-contrast-hue-independence"
+    supports: "Hue and saturation have minimal or no effect on legibility."
+}
+citations {
+    source_id: "wcag-contrast-ratio-derivation"
+    supports: "Why 4.5:1 rather than 3:1 for body text."
+}

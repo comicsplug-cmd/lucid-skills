@@ -1,0 +1,112 @@
+id: "probability-theory"
+title: "Probability Theory"
+summary: "Governs probability theory as an invariant structure. Relative to any repeatable experiment with a sample space: probabilities obey additivity and conditioning; independence and convergence theorems constrain what aggregates can do."
+substrate: SUBSTRATE_SIGNAL_UNCERTAINTY
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to any repeatable experiment with a sample space: probabilities obey additivity and conditioning; independence and convergence theorems constrain what aggregates can do."
+  primitives: "sample space"
+  primitives: "event"
+  primitives: "probability measure"
+  primitives: "conditional probability"
+  primitives: "expectation"
+  primitives: "independence"
+  composition_rules: "events compose by union and intersection; conditioning reweights the measure; expectations aggregate over distributions"
+  forbidden: "the probability of a union of disjoint events differs from the sum"
+  forbidden: "conditional probability ignores new evidence"
+  forbidden: "independent events are treated as dependent by default"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: sample space, event, probability measure, conditional probability, expectation, independence. Forbidden: the probability of a union of disjoint events differs from the sum."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: sample space, event, probability measure, conditional probability, expectation, independence. Forbidden: the probability of a union of disjoint events differs from the sum."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: sample space, event, probability measure, conditional probability, expectation, independence. Forbidden: the probability of a union of disjoint events differs from the sum."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: sample space, event, probability measure, conditional probability, expectation, independence. Forbidden: the probability of a union of disjoint events differs from the sum."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: sample space, event, probability measure, conditional probability, expectation, independence. Forbidden: the probability of a union of disjoint events differs from the sum."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: sample space, event, probability measure, conditional probability, expectation, independence. Forbidden: the probability of a union of disjoint events differs from the sum."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: sample space, event, probability measure, conditional probability, expectation, independence. Forbidden: the probability of a union of disjoint events differs from the sum."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "random draws, noise processes, stochastic simulation (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "random draws, noise processes, stochastic simulation (scope marker only)"
+}
+signals {
+  substrate: "uncertainty"
+  detection: DETECTION_KIND_LITERAL
+  token: "probability"
+  rationale: "probability statements are in play"
+}
+signals {
+  substrate: "uncertainty"
+  detection: DETECTION_KIND_LITERAL
+  token: "random"
+  rationale: "randomness is in play"
+}
+signals {
+  substrate: "uncertainty"
+  detection: DETECTION_KIND_LITERAL
+  token: "expected"
+  rationale: "expectation is in play"
+}
+signals {
+  substrate: "uncertainty"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "base-rate-neglect"
+  rationale: "named failure: ignoring the prior when conditioning"
+}
+schema_version: "1"

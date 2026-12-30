@@ -3,6 +3,6 @@
 pub mod error;
 pub mod sha256;
 pub mod textproto;
-pub mod v7;
+pub mod v1;
 
 pub use error::{Error, Result};

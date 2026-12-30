@@ -1,0 +1,111 @@
+id: "formal-language-theory"
+title: "Formal Language Theory"
+summary: "Governs formal language theory as an invariant structure. Relative to any finite symbol alphabet: strings, grammars, and automata define which sequences are generable and decidable; the Chomsky hierarchy bounds what classes of machines can recognise."
+substrate: SUBSTRATE_FORMAL_DISCRETE
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to any finite symbol alphabet: strings, grammars, and automata define which sequences are generable and decidable; the Chomsky hierarchy bounds what classes of machines can recognise."
+  primitives: "alphabet"
+  primitives: "string"
+  primitives: "grammar"
+  primitives: "automaton"
+  primitives: "production rule"
+  composition_rules: "productions generate strings from a start symbol; automata accept or reject strings by state transition; machine classes form a strict hierarchy of recognition power"
+  forbidden: "a finite automaton recognises arbitrarily nested balanced delimiters"
+  forbidden: "a grammar generates a string outside its derivation"
+  forbidden: "recognition power is independent of the machine model"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: alphabet, string, grammar, automaton, production rule. Forbidden: a finite automaton recognises arbitrarily nested balanced delimiters."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: alphabet, string, grammar, automaton, production rule. Forbidden: a finite automaton recognises arbitrarily nested balanced delimiters."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: alphabet, string, grammar, automaton, production rule. Forbidden: a finite automaton recognises arbitrarily nested balanced delimiters."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: alphabet, string, grammar, automaton, production rule. Forbidden: a finite automaton recognises arbitrarily nested balanced delimiters."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: alphabet, string, grammar, automaton, production rule. Forbidden: a finite automaton recognises arbitrarily nested balanced delimiters."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: alphabet, string, grammar, automaton, production rule. Forbidden: a finite automaton recognises arbitrarily nested balanced delimiters."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: alphabet, string, grammar, automaton, production rule. Forbidden: a finite automaton recognises arbitrarily nested balanced delimiters."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "finite-memory machines and silicon architectures (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "finite-memory machines and silicon architectures (scope marker only)"
+}
+signals {
+  substrate: "syntax"
+  detection: DETECTION_KIND_LITERAL
+  token: "grammar"
+  rationale: "a grammar is being specified"
+}
+signals {
+  substrate: "syntax"
+  detection: DETECTION_KIND_LITERAL
+  token: "automaton"
+  rationale: "an automaton is being specified"
+}
+signals {
+  substrate: "syntax"
+  detection: DETECTION_KIND_LITERAL
+  token: "regex"
+  rationale: "regular-expression syntax is in play"
+}
+signals {
+  substrate: "syntax"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "balanced-delimiters-regex"
+  rationale: "named failure: matching nested delimiters with a regular expression"
+}
+schema_version: "1"

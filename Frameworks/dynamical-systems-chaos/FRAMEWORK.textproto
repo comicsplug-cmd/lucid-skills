@@ -1,0 +1,112 @@
+id: "dynamical-systems-chaos"
+title: "Dynamical Systems & Chaos Theory"
+summary: "Governs dynamical systems & chaos theory as an invariant structure. Relative to a state evolving under a deterministic rule: attractors bound long-run behaviour; bifurcations change qualitative regimes; sensitivity to initial conditions limits forecast horizon."
+substrate: SUBSTRATE_SIGNAL_UNCERTAINTY
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a state evolving under a deterministic rule: attractors bound long-run behaviour; bifurcations change qualitative regimes; sensitivity to initial conditions limits forecast horizon."
+  primitives: "state"
+  primitives: "trajectory"
+  primitives: "attractor"
+  primitives: "fixed point"
+  primitives: "bifurcation"
+  primitives: "Lyapunov exponent"
+  composition_rules: "a rule advances state over time; trajectories approach attractors; parameter changes cross bifurcations; positive Lyapunov exponents bound predictability"
+  forbidden: "a chaotic trajectory converges to a fixed point"
+  forbidden: "long-term prediction remains accurate for arbitrary horizons under positive Lyapunov exponent"
+  forbidden: "a bifurcation leaves the attractor structure unchanged"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Core primitives: state, trajectory, attractor, fixed point, bifurcation, Lyapunov exponent. Forbidden: a chaotic trajectory converges to a fixed point."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Core primitives: state, trajectory, attractor, fixed point, bifurcation, Lyapunov exponent. Forbidden: a chaotic trajectory converges to a fixed point."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Core primitives: state, trajectory, attractor, fixed point, bifurcation, Lyapunov exponent. Forbidden: a chaotic trajectory converges to a fixed point."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Core primitives: state, trajectory, attractor, fixed point, bifurcation, Lyapunov exponent. Forbidden: a chaotic trajectory converges to a fixed point."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Core primitives: state, trajectory, attractor, fixed point, bifurcation, Lyapunov exponent. Forbidden: a chaotic trajectory converges to a fixed point."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core primitives: state, trajectory, attractor, fixed point, bifurcation, Lyapunov exponent. Forbidden: a chaotic trajectory converges to a fixed point."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Core primitives: state, trajectory, attractor, fixed point, bifurcation, Lyapunov exponent. Forbidden: a chaotic trajectory converges to a fixed point."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "physical, biological, and computational state evolutions (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "physical, biological, and computational state evolutions (scope marker only)"
+}
+signals {
+  substrate: "dynamics"
+  detection: DETECTION_KIND_LITERAL
+  token: "attractor"
+  rationale: "attractor structure is in play"
+}
+signals {
+  substrate: "dynamics"
+  detection: DETECTION_KIND_LITERAL
+  token: "feedback"
+  rationale: "iterative state update is in play"
+}
+signals {
+  substrate: "dynamics"
+  detection: DETECTION_KIND_LITERAL
+  token: "chaos"
+  rationale: "sensitive dependence is in play"
+}
+signals {
+  substrate: "dynamics"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unbounded-forecast-horizon"
+  rationale: "named failure: extrapolating a chaotic trajectory far beyond its Lyapunov horizon"
+}
+schema_version: "1"

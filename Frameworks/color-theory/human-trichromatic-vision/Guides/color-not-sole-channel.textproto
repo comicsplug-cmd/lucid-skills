@@ -1,0 +1,38 @@
+id: "color-not-sole-channel"
+instantiation_id: "human-trichromatic-vision"
+title: "Colour is not the sole channel carrying meaning"
+convention_class: "standard"
+cites_core_constraint: "distinct spectra need not be distinguishable to the observer"
+statement: "Information, actions, and state distinctions must be carried by a channel in addition to hue."
+violation: "Status shown only as a red or green dot, or a chart where series are distinguished solely by colour."
+consequence: "Readers with colour vision deficiency or monochrome displays cannot recover the information."
+signals {
+    substrate: "color"
+    detection: DETECTION_KIND_PATTERN
+    pattern: "hex-color"
+    min_count: 2
+    rationale: "Multiple colour literals mean chromatic distinctions may be carrying meaning."
+}
+verify {
+    form: VERIFY_FORM_CATEGORICAL
+    criterion: "each colour-coded distinction has a second channel: text label, icon, pattern, or shape"
+    pass_condition: "No meaning depends on hue alone."
+    limit: "Inspects declared text and markup; does not judge whether a label is semantically adequate."
+    command: ""
+}
+out_of_scope {
+    topic: "Which second channel to choose"
+    reason: "Channel selection is a design decision; this convention only forbids hue as the sole channel."
+}
+citations {
+    source_id: "wcag-use-of-color"
+    supports: "Colour is not the only visual means of conveying information."
+}
+citations {
+    source_id: "css-color-not-sole-means"
+    supports: "CSS Color 4 accessibility guidance."
+}
+citations {
+    source_id: "wcag-use-of-color-lightness"
+    supports: "A lightness difference of 3:1 or greater counts as an additional visual distinction."
+}

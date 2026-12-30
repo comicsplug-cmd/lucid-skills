@@ -1,0 +1,34 @@
+id: "continuous-maps-preserve-connectedness"
+instantiation_id: "continuum-space"
+title: "Continuous maps preserve connectedness"
+convention_class: "standard"
+cites_core_constraint: "a continuous map disconnects a connected space"
+statement: "A continuous image of a connected space is connected, and a continuous image of a compact space is compact; holes are not removed by homeomorphism."
+violation: "Claiming a continuous deformation turns a torus into a sphere or splits a connected domain without a discontinuity."
+consequence: "Topological invariants are violated and the claimed equivalence cannot exist."
+signals {
+  substrate: "topology"
+  detection: DETECTION_KIND_LITERAL
+  token: "topology"
+  rationale: "topological structure is in play"
+}
+signals {
+  substrate: "topology"
+  detection: DETECTION_KIND_LITERAL
+  token: "connected"
+  rationale: "connectedness is in play"
+}
+verify {
+  form: VERIFY_FORM_CATEGORICAL
+  criterion: "declared invariants are preserved by the claimed continuous map"
+  pass_condition: "connectedness and compactness are not destroyed by continuity"
+  limit: "Checks declared invariant claims; does not compute homotopy type."
+}
+out_of_scope {
+  topic: "Homotopy and homology"
+  reason: "Computational invariants such as homology groups refine basic connectedness and compactness."
+}
+citations {
+  source_id: "continuous-invariants"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

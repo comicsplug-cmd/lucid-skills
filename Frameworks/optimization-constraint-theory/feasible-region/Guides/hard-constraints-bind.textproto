@@ -1,0 +1,34 @@
+id: "hard-constraints-bind"
+instantiation_id: "feasible-region"
+title: "Hard constraints cannot be traded for objective gain"
+convention_class: "interface"
+cites_core_constraint: "a solution violates a hard constraint and remains feasible"
+statement: "A feasible solution satisfies every hard constraint; a local optimum of a convex problem over a convex feasible set is a global optimum, and competing objectives trace a Pareto frontier."
+violation: "Reporting a lower-cost design that breaches a hard budget, capacity, or safety constraint as feasible."
+consequence: "The reported optimum cannot be implemented or breaks a governing rule."
+signals {
+  substrate: "optimisation"
+  detection: DETECTION_KIND_LITERAL
+  token: "constraint"
+  rationale: "constraints are in play"
+}
+signals {
+  substrate: "optimisation"
+  detection: DETECTION_KIND_LITERAL
+  token: "optimal"
+  rationale: "an objective is in play"
+}
+verify {
+  form: VERIFY_FORM_CATEGORICAL
+  criterion: "reported optimum declares satisfaction of every hard constraint"
+  pass_condition: "no hard constraint is violated"
+  limit: "Checks declared constraint satisfaction statements; does not solve the optimisation."
+}
+out_of_scope {
+  topic: "Multi-objective preference elicitation"
+  reason: "Choosing among Pareto-optimal points requires preferences outside feasibility."
+}
+citations {
+  source_id: "feasible-set-and-convexity"
+  supports: "Grounds the core constraint this convention operationalizes."
+}
