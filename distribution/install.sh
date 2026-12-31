@@ -1,10 +1,11 @@
 #!/bin/sh
 # Lucid v1 installer for Linux and macOS.
-# Usage: curl -fsSL https://codeberg.org/comicsplug-cmd/lucid-skills/raw/branch/main/install.sh | sh
+# Usage: curl -fsSL https://codeberg.org/comicsplug-cmd/lucid-skills/raw/branch/main/distribution/install.sh | sh
 #
 # Installs the `lucid` binary plus ONLY the compact router skill (`lucid-router`,
 # index only) into LUCID_SKILLS_ROOT. Frameworks are installed explicitly.
-# All installed artifacts are machine-readable only.
+# Installed packs are machine-readable only, paired with generated prose-free
+# `SKILL.md` discovery handles (frontmatter + CLI contract only).
 #
 # Optional environment variables:
 #   LUCID_REPO            git repository URL (default Codeberg lucid-skills)

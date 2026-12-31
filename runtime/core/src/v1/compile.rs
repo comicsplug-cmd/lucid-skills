@@ -18,13 +18,16 @@ fn io(path: &Path, err: std::io::Error) -> Error {
     Error::Io(format!("{}: {err}", path.display()))
 }
 
-/// Compile an in-memory framework, running the tiered gates.
-pub fn compile_framework(framework: &Framework, source_commit: &str) -> Result<Vec<u8>> {
-    let root = PathBuf::from("frameworks");
+/// Compile an in-memory framework against the given frameworks root directory, running the tiered gates.
+pub fn compile_framework_with_root(
+    framework: &Framework,
+    root: &Path,
+    source_commit: &str,
+) -> Result<Vec<u8>> {
     let path = format!("frameworks/{}", framework.id);
     for tier in gates::all_tiers() {
         if framework.status == FrameworkStatus::Active || tier <= GateTier::L2 {
-            let report = gates::run(std::slice::from_ref(framework), &root, tier, true);
+            let report = gates::run(std::slice::from_ref(framework), root, tier, true);
             if report.result != "PASS" {
                 let messages: Vec<String> = report
                     .issues
@@ -40,6 +43,12 @@ pub fn compile_framework(framework: &Framework, source_commit: &str) -> Result<V
         }
     }
     Ok(encode_pack(framework, source_commit))
+}
+
+/// Compile an in-memory framework using the default `frameworks` directory, running the tiered gates.
+pub fn compile_framework(framework: &Framework, source_commit: &str) -> Result<Vec<u8>> {
+    let root = PathBuf::from("frameworks");
+    compile_framework_with_root(framework, &root, source_commit)
 }
 
 /// Compile one framework folder on disk with L1 and banned-file checks.
@@ -58,7 +67,11 @@ pub fn compile_framework_dir(dir: &Path, source_commit: &str) -> Result<(String,
     }
     let framework = load_framework(dir)?;
     let id = framework.id.clone();
-    let bytes = compile_framework(&framework, source_commit)?;
+    let root = dir
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or_else(|| Path::new("."));
+    let bytes = compile_framework_with_root(&framework, root, source_commit)?;
     let decoded = decode_pack(&bytes)?;
     if decoded.encode_to_vec() != framework.encode_to_vec() {
         return Err(Error::Model(format!(

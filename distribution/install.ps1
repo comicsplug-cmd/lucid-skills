@@ -1,9 +1,10 @@
 # Lucid v1 installer for Windows PowerShell.
-# Usage: irm https://codeberg.org/comicsplug-cmd/lucid-skills/raw/branch/main/install.ps1 | iex
+# Usage: irm https://codeberg.org/comicsplug-cmd/lucid-skills/raw/branch/main/distribution/install.ps1 | iex
 #
 # Installs the `lucid.exe` binary plus ONLY the compact router skill
 # (`lucid-router`, index only) into the chosen skills root. Frameworks are
-# installed explicitly. All installed artifacts are machine-readable only.
+# installed explicitly. Installed packs are machine-readable only, paired with
+# generated prose-free `SKILL.md` discovery handles (frontmatter + CLI contract only).
 $ErrorActionPreference = "Stop"
 
 $Repo = if ($env:LUCID_REPO) { $env:LUCID_REPO } else { "https://codeberg.org/comicsplug-cmd/lucid-skills.git" }

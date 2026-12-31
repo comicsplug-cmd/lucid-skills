@@ -30,10 +30,16 @@ Categories are build-time classifiers only — no routing weight, no runtime dep
 ## Install (Linux / macOS)
 
 ```sh
-curl -fsSL https://codeberg.org/comicsplug-cmd/lucid-skills/raw/branch/main/install.sh | sh
+curl -fsSL https://codeberg.org/comicsplug-cmd/lucid-skills/raw/branch/main/distribution/install.sh | sh
 ```
 
-Installs the `lucid` binary into `~/.local/bin` and the compact `lucid-router` skill into `~/.workbuddy/skills`. Then install frameworks explicitly:
+## Install (Windows PowerShell)
+
+```powershell
+irm https://codeberg.org/comicsplug-cmd/lucid-skills/raw/branch/main/distribution/install.ps1 | iex
+```
+
+Installs the `lucid` binary (`~/.local/bin` on Linux/macOS, `%LOCALAPPDATA%\lucid\bin` on Windows) and the compact `lucid-router` skill into `~/.workbuddy/skills`. Then install frameworks explicitly:
 
 ```sh
 lucid install --frameworks color-theory,graph-theory --router --root ~/.workbuddy/skills

@@ -21,43 +21,43 @@ core {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Forbidden: hue cannot carry luminance contrast."
+    evidence: "Primitives (spectrum, receptor response, opponent channel, metamer, luminance, gamut) and forbidden cases (hue cannot carry luminance contrast) hold whether encoded in sRGB, OkLCh, CIELAB, or spectral power distributions."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Forbidden: hue cannot carry luminance contrast."
+    evidence: "Primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Composition: spectrum -> receptor response -> opponent channel -> percept; adjacent fields alter perceived appearance; contrast ratio derives from relative luminance alone."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Forbidden: hue cannot carry luminance contrast."
+    evidence: "Finite receptor responses, opponent channels, and relative-luminance ratios generate unbounded colour combinations and palettes while excluding out-of-gamut colours and hue-only luminance contrast."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Forbidden: hue cannot carry luminance contrast."
+    evidence: "Forbidden: hue cannot carry luminance contrast; distinct spectra need not be distinguishable to the observer; a medium's gamut cannot be exceeded; a colour field's appearance is independent of adjacent fields. Recurring legibility and clipping failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Forbidden: hue cannot carry luminance contrast."
+    evidence: "Conditional core predicts metameric matches, simultaneous contrast shifts, and low-luminance legibility failures within declared scope: human trichromatic vision (~380-700 nm), biological opponent wiring, pigment or emissive display hardware."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Forbidden: hue cannot carry luminance contrast."
+    evidence: "Core stated substrate-neutrally (many-to-one spectral projection onto bounded receptors) constrains emissive displays, subtractive print pigments, and non-human or sensor imaging pipelines alike; the middle layer is recorded only as scope marker."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: spectrum, receptor response, opponent channel, metamer, luminance, gamut. Forbidden: hue cannot carry luminance contrast."
+    evidence: "Violating 'hue cannot carry luminance contrast' or 'a medium's gamut cannot be exceeded' collapses accessibility contrast verification, palette reproducibility, and cross-device colour fidelity."
   }
   veto_checks {
     name: "stipulation"

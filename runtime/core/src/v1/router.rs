@@ -142,12 +142,17 @@ pub fn route(selected: &[String], index: &RouteIndex) -> Result<RouteReport> {
             capability: (*capability).to_string(),
         });
     }
+    let mut truncated = false;
+    if index.budget > 0 && matches.len() > index.budget as usize {
+        matches.truncate(index.budget as usize);
+        truncated = true;
+    }
     Ok(RouteReport {
         magic: ROUTEREPORT_MAGIC.to_string(),
         scanned_entries: index.entry_count,
         budget: index.budget,
         match_count: matches.len() as u32,
-        truncated: false,
+        truncated,
         matches,
     })
 }
@@ -290,7 +295,7 @@ fn evaluate(
         }
         other if other.starts_with(VERIFIER_FORBID_TOKEN_PREFIX) => {
             let token = &other[VERIFIER_FORBID_TOKEN_PREFIX.len()..];
-            let hits = count_literal(&artifact.to_ascii_lowercase(), token);
+            let hits = count_literal(&artifact.to_ascii_lowercase(), &token.to_ascii_lowercase());
             (
                 hits == 0,
                 format!("forbidden token '{token}' occurrences={hits}"),
@@ -298,7 +303,7 @@ fn evaluate(
         }
         other if other.starts_with(VERIFIER_REQUIRE_TOKEN_PREFIX) => {
             let token = &other[VERIFIER_REQUIRE_TOKEN_PREFIX.len()..];
-            let hits = count_literal(&artifact.to_ascii_lowercase(), token);
+            let hits = count_literal(&artifact.to_ascii_lowercase(), &token.to_ascii_lowercase());
             (
                 hits > 0,
                 format!("required token '{token}' occurrences={hits}"),

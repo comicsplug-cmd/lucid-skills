@@ -316,7 +316,7 @@ fn check_l2(f: &Framework, path: &str, out: &mut Vec<Issue>) {
                 ));
             }
         }
-        if has_cycle(id, &deps, &mut BTreeSet::new()) {
+        if has_cycle(id, &deps, &mut BTreeSet::new(), &mut BTreeSet::new()) {
             out.push(issue(
                 t,
                 &f.id,
@@ -327,17 +327,27 @@ fn check_l2(f: &Framework, path: &str, out: &mut Vec<Issue>) {
     }
 }
 
-fn has_cycle(node: &str, deps: &BTreeMap<&str, Vec<&str>>, seen: &mut BTreeSet<String>) -> bool {
-    if !seen.insert(node.to_string()) {
+fn has_cycle(
+    node: &str,
+    deps: &BTreeMap<&str, Vec<&str>>,
+    visiting: &mut BTreeSet<String>,
+    visited: &mut BTreeSet<String>,
+) -> bool {
+    if visited.contains(node) {
+        return false;
+    }
+    if !visiting.insert(node.to_string()) {
         return true;
     }
     if let Some(children) = deps.get(node) {
         for child in children {
-            if deps.contains_key(child) && has_cycle(child, deps, seen) {
+            if deps.contains_key(child) && has_cycle(child, deps, visiting, visited) {
                 return true;
             }
         }
     }
+    visiting.remove(node);
+    visited.insert(node.to_string());
     false
 }
 
@@ -372,6 +382,8 @@ fn check_l3(f: &Framework, path: &str, out: &mut Vec<Issue>) {
             ),
         ));
     }
+    let mut qual_numbers: BTreeSet<u32> = BTreeSet::new();
+    let mut qual_evidence: BTreeSet<String> = BTreeSet::new();
     for q in &core.qualification {
         if q.number == 0 || q.number > 7 {
             out.push(issue(
@@ -380,16 +392,28 @@ fn check_l3(f: &Framework, path: &str, out: &mut Vec<Issue>) {
                 path,
                 "qualification test number must be 1..7",
             ));
+        } else if !qual_numbers.insert(q.number) {
+            out.push(issue(
+                t,
+                &f.id,
+                path,
+                format!("duplicate qualification test number {}", q.number),
+            ));
         }
-        if q.name.trim().is_empty()
-            || q.pass_condition.trim().is_empty()
-            || q.evidence.trim().is_empty()
-        {
+        let ev = q.evidence.trim();
+        if q.name.trim().is_empty() || q.pass_condition.trim().is_empty() || ev.is_empty() {
             out.push(issue(
                 t,
                 &f.id,
                 path,
                 "qualification test needs name, pass_condition, and evidence",
+            ));
+        } else if !qual_evidence.insert(ev.to_string()) {
+            out.push(issue(
+                t,
+                &f.id,
+                path,
+                format!("qualification test {} repeats identical evidence", q.number),
             ));
         }
     }

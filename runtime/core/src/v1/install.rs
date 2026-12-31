@@ -107,8 +107,11 @@ fn handle_path(path: &Path) -> String {
 
 /// Machine-generated harness discovery handle. Frontmatter + command contract
 /// only; no prose facts, no domain knowledge, no conventions beyond discovery.
-fn router_handle(root: &Path) -> String {
+fn router_handle(root: &Path, entry_count: u32) -> String {
     let index = handle_path(&root.join("lucid-router/ROUTE.textproto"));
+    let desc = format!(
+        "Capability index of {entry_count} invariant-structure frameworks. Select relevant framework ids from the index; the CLI delivers the selected frameworks to the model."
+    );
     format!(
         "---\n\
          name: lucid-router\n\
@@ -119,7 +122,7 @@ fn router_handle(root: &Path) -> String {
          caller: harness\n\
          index: {}\n\
          deliver: lucid deliver <framework-id>... --root {}\n",
-        yq("Capability index of 31 invariant-structure frameworks. Select relevant framework ids from the index; the CLI delivers the selected frameworks to the model."),
+        yq(&desc),
         yq(&index),
         yq(&handle_path(root)),
     )
@@ -168,7 +171,11 @@ pub fn install(root: &Path, source: &Path, opts: &InstallOptions) -> Result<Deli
                 OWNERSHIP.as_bytes(),
                 opts.dry_run,
             )?;
-            write_atomic(&handle_path, router_handle(root).as_bytes(), opts.dry_run)?;
+            write_atomic(
+                &handle_path,
+                router_handle(root, index.entry_count).as_bytes(),
+                opts.dry_run,
+            )?;
             report.router_written = true;
             report.written_files.push(text_path.display().to_string());
             report.written_files.push(bin_path.display().to_string());

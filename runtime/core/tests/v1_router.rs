@@ -146,3 +146,119 @@ fn gate_tier_parsing() {
     assert_eq!(GateTier::parse("L4").unwrap(), GateTier::L4);
     assert!(GateTier::parse("L5").is_err());
 }
+
+#[test]
+fn route_enforces_budget_and_still_rejects_unknown_after_budget() {
+    let frameworks = load_all(&frameworks_dir()).unwrap();
+    let index = router::build_index(&frameworks);
+    let selected = vec![
+        "color-theory".to_string(),
+        "graph-theory".to_string(),
+        "topology".to_string(),
+        "number-theory".to_string(),
+    ];
+    let report = router::route(&selected, &index).unwrap();
+    assert_eq!(report.budget, 3);
+    assert_eq!(report.match_count, 3);
+    assert!(report.truncated);
+    assert_eq!(report.matches.len(), 3);
+
+    let with_unknown = vec![
+        "color-theory".to_string(),
+        "graph-theory".to_string(),
+        "topology".to_string(),
+        "no-such-framework".to_string(),
+    ];
+    assert!(router::route(&with_unknown, &index).is_err());
+}
+
+#[test]
+fn token_verifiers_match_case_insensitively() {
+    let mut frameworks = load_all(&frameworks_dir()).unwrap();
+    let ct = frameworks
+        .iter_mut()
+        .find(|f| f.id == "color-theory")
+        .unwrap();
+    let g = &mut ct.instantiations[0].guides[0];
+    g.verify.as_mut().unwrap().command = "require-token:Fallback".to_string();
+    let gid = g.id.clone();
+    assert!(
+        router::check(ct, &gid, "has fallback declared")
+            .unwrap()
+            .pass
+    );
+    assert!(!router::check(ct, &gid, "missing").unwrap().pass);
+
+    ct.instantiations[0].guides[0]
+        .verify
+        .as_mut()
+        .unwrap()
+        .command = "forbid-token:Unsafe".to_string();
+    assert!(
+        !router::check(ct, &gid, "contains unsafe call")
+            .unwrap()
+            .pass
+    );
+    assert!(router::check(ct, &gid, "clean").unwrap().pass);
+}
+
+#[test]
+fn gate_allows_diamond_dependencies_and_rejects_real_cycles() {
+    use lucid_core::v1::generated::ContingentInstantiation;
+    let dir = frameworks_dir();
+    let mut frameworks = load_all(&dir).unwrap();
+    let ct = frameworks
+        .iter_mut()
+        .find(|f| f.id == "color-theory")
+        .unwrap();
+    let mk = |id: &str, deps: &[&str]| ContingentInstantiation {
+        id: id.to_string(),
+        title: id.to_string(),
+        summary: id.to_string(),
+        scope_marker: "scope".to_string(),
+        depends_on: deps.iter().map(|s| s.to_string()).collect(),
+        signals: Vec::new(),
+        guides: Vec::new(),
+    };
+    // Valid diamond: a -> {b, c}, b -> d, c -> d.
+    ct.instantiations = vec![
+        mk("inst-a", &["inst-b", "inst-c"]),
+        mk("inst-b", &["inst-d"]),
+        mk("inst-c", &["inst-d"]),
+        mk("inst-d", &[]),
+    ];
+    let diamond = gates::run(std::slice::from_ref(ct), &dir, GateTier::L2, true);
+    assert_eq!(diamond.result, "PASS", "{:?}", diamond.issues);
+
+    // Real cycle: x -> y -> x.
+    ct.instantiations = vec![mk("inst-x", &["inst-y"]), mk("inst-y", &["inst-x"])];
+    let cyclic = gates::run(std::slice::from_ref(ct), &dir, GateTier::L2, true);
+    assert_eq!(cyclic.result, "FAIL");
+    assert!(cyclic
+        .issues
+        .iter()
+        .any(|i| i.message.contains("dependency cycle")));
+}
+
+#[test]
+fn gate_rejects_duplicate_qualification_number_and_evidence() {
+    let dir = frameworks_dir();
+    let mut frameworks = load_all(&dir).unwrap();
+    let ct = frameworks
+        .iter_mut()
+        .find(|f| f.id == "color-theory")
+        .unwrap();
+    let core = ct.core.as_mut().unwrap();
+    core.qualification[1].number = core.qualification[0].number;
+    core.qualification[2].evidence = core.qualification[0].evidence.clone();
+    let report = gates::run(std::slice::from_ref(ct), &dir, GateTier::L3, true);
+    assert_eq!(report.result, "FAIL");
+    assert!(report
+        .issues
+        .iter()
+        .any(|i| i.message.contains("duplicate qualification test number")));
+    assert!(report
+        .issues
+        .iter()
+        .any(|i| i.message.contains("repeats identical evidence")));
+}
