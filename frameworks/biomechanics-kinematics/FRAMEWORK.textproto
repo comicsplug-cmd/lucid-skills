@@ -1,62 +1,64 @@
 id: "biomechanics-kinematics"
-title: "Biomechanics & Kinematics"
-summary: "Governs biomechanics & kinematics as an invariant structure. Relative to a body with rigid segments and joints: degrees of freedom, levers, and centre of mass constrain possible motion; momentum transfers across linked segments."
-substrate: SUBSTRATE_PERCEPTUAL_EMBODIED
+title: "Biomechanics and Kinematics"
+summary: "Governs biomechanics and kinematics as an invariant structure. Relative to a chosen reference frame and a set of articulated rigid body segments, the motion of each segment is restricted by its joint connections, so the configuration must be expressible in the independent coordinates those joints allow and the forces required follow from the resulting accelerations and moment arms."
+category: CATEGORY_TIER6_DOMAIN
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to a body with rigid segments and joints: degrees of freedom, levers, and centre of mass constrain possible motion; momentum transfers across linked segments."
-  primitives: "joint"
-  primitives: "degree of freedom"
-  primitives: "lever"
-  primitives: "centre of mass"
-  primitives: "momentum"
-  primitives: "torque"
-  composition_rules: "segments link at joints with bounded degrees of freedom; levers trade force for displacement; momentum transfers through the chain"
-  forbidden: "a joint exceeds its anatomical range of motion"
-  forbidden: "a lever multiplies both force and displacement"
-  forbidden: "centre of mass moves outside the support polygon without compensation"
+  conditional_statement: "Relative to a chosen reference frame and a set of articulated rigid body segments, the motion of each segment is restricted by its joint connections, so the configuration must be expressible in the independent coordinates those joints allow and the forces required follow from the resulting accelerations and moment arms."
+  primitives: "body segment"
+  primitives: "joint constraint"
+  primitives: "degrees of freedom"
+  primitives: "local and global coordinate frame"
+  primitives: "translation and rotation"
+  primitives: "angular velocity and acceleration"
+  primitives: "lever arm and mechanical advantage"
+  composition_rules: "Joints remove specific translational and rotational freedoms, and the remaining independent coordinates compose through forward kinematics to give every segment's position and orientation. Differentiating those coordinates yields velocities and accelerations that combine with segment inertia and moment arms to determine joint moments and muscle forces."
+  forbidden: "Assigning a hinge joint an independent translation along its hinge axis or an extra rotation"
+  forbidden: "Reporting a three-dimensional joint angle without specifying the rotation sequence and which segment is taken as fixed"
+  forbidden: "Assigning a single muscle a compressive force that pushes a joint, since muscle tissue can only contract"
+  forbidden: "Inferring joint reaction forces from motion alone without segment mass, inertia, and external loads"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: joint, degree of freedom, lever, centre of mass, momentum, torque. Forbidden: a joint exceeds its anatomical range of motion."
+    evidence: "Primitives (body segment, joint constraint, degrees of freedom, local and global coordinate frame, translation and rotation, angular velocity and acceleration, lever arm and mechanical advantage) and forbidden cases (Assigning a hinge joint an independent translation along its hinge axis or an extra rotation) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: joint, degree of freedom, lever, centre of mass, momentum, torque. Forbidden: a joint exceeds its anatomical range of motion."
+    evidence: "Primitives: body segment, joint constraint, degrees of freedom, local and global coordinate frame, translation and rotation, angular velocity and acceleration, lever arm and mechanical advantage. Composition: Joints remove specific translational and rotational freedoms, and the remaining independent coordinates compose through forward kinematics to give every segment's position and orientation. Differentiating those coordinates yields velocities and accelerations that combine with segment inertia and moment arms to determine joint moments and muscle forces."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: joint, degree of freedom, lever, centre of mass, momentum, torque. Forbidden: a joint exceeds its anatomical range of motion."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: Assigning a hinge joint an independent translation along its hinge axis or an extra rotation."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: joint, degree of freedom, lever, centre of mass, momentum, torque. Forbidden: a joint exceeds its anatomical range of motion."
+    evidence: "Forbidden: Assigning a hinge joint an independent translation along its hinge axis or an extra rotation; Reporting a three-dimensional joint angle without specifying the rotation sequence and which segment is taken as fixed. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: joint, degree of freedom, lever, centre of mass, momentum, torque. Forbidden: a joint exceeds its anatomical range of motion."
+    evidence: "Conditional core predicts unseen cases within declared scope: Articulated rigid-segment human movement (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: joint, degree of freedom, lever, centre of mass, momentum, torque. Forbidden: a joint exceeds its anatomical range of motion."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Articulated rigid-segment human movement (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: joint, degree of freedom, lever, centre of mass, momentum, torque. Forbidden: a joint exceeds its anatomical range of motion."
+    evidence: "Violating 'Assigning a hinge joint an independent translation along its hinge axis or an extra rotation' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +76,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "human and animal musculoskeletal hardware (scope marker only)"
+    note: "Articulated rigid-segment human movement (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -83,7 +85,7 @@ core {
     note: "relations persist under change of measuring instrument or encoding"
   }
   verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
-  scope_marker: "human and animal musculoskeletal hardware (scope marker only)"
+  scope_marker: "Articulated rigid-segment human movement (scope marker only)"
 }
 signals {
   substrate: "biomechanics"

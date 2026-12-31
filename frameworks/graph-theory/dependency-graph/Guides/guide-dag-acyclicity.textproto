@@ -1,0 +1,34 @@
+id: "guide-dag-acyclicity"
+instantiation_id: "dependency-graph"
+title: "Reject circular prerequisites before scheduling"
+convention_class: "standard"
+cites_core_constraint: "A directed dependency cycle (a closed chain of arcs returning to an earlier entity), which makes any topological execution order impossible"
+statement: "Represent each prerequisite as a directed arc from dependency to dependent and verify acyclicity before computing an execution schedule; a finite directed graph admits a topological order if and only if it has no directed cycle."
+violation: "Module A imports B while B imports A, or a longer cycle A to B to C to A, so the dependency graph contains a closed directed chain."
+consequence: "No linear build order satisfies every prerequisite; the scheduler must either fail with a circular-dependency error or silently drop an edge, yielding an unbuildable or inconsistent artifact."
+signals {
+  substrate: "graph"
+  detection: DETECTION_KIND_PATTERN
+  pattern: "adjacency"
+  rationale: "adjacency notation is present"
+}
+signals {
+  substrate: "graph"
+  detection: DETECTION_KIND_LITERAL
+  token: "cycle"
+  rationale: "cycle structure is in play"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Run a topological-sort pass (Kahn in-degree peeling or DFS finish times) and check for a back edge into an active-stack vertex or a nonempty remainder whose vertices all have positive in-degree."
+  pass_condition: "Every vertex is emitted in topological order with no back edge detected, and every arc from u to v places u before v."
+  limit: "Applies to finite graphs only; an infinite acyclic chain need not have a source, and acyclicity alone says nothing about weighted path optimization or disconnected components."
+}
+out_of_scope {
+  topic: "Critical-path duration and weighted longest-path scheduling"
+  reason: "Acyclicity guarantees that an ordering exists, not which schedule minimizes elapsed time; weighted path optimization is a separate algorithmic layer."
+}
+citations {
+  source_id: "kg-graph-dag"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

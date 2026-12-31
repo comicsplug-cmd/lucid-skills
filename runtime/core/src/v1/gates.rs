@@ -144,14 +144,14 @@ fn check_l1(f: &Framework, root: &Path, path: &str, out: &mut Vec<Issue>) {
     if f.summary.trim().is_empty() {
         out.push(issue(t, &f.id, path, "framework summary is empty"));
     }
-    if !f.substrate.is_known() {
+    if !f.category.is_known() {
         out.push(issue(
             t,
             &f.id,
             path,
             format!(
-                "substrate '{}' is not a known classifier",
-                f.substrate.as_str_name()
+                "category '{}' is not a known tier classifier",
+                f.category.as_str_name()
             ),
         ));
     }

@@ -1,0 +1,28 @@
+id: "feature-space"
+title: "Embedding Dimension and Linear Transform Rank Budget"
+summary: "The core appears through Finite-dimensional real vector spaces of embeddings with a fixed basis and a stated numerical rank threshold (scope marker only)."
+scope_marker: "Finite-dimensional real vector spaces of embeddings with a fixed basis and a stated numerical rank threshold (scope marker only)"
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_LITERAL
+  token: "vector"
+  rationale: "vector composition is in play"
+}
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_LITERAL
+  token: "matrix"
+  rationale: "linear maps are in play"
+}
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_LITERAL
+  token: "embedding"
+  rationale: "feature vectors are in play"
+}
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "rank-collapse"
+  rationale: "named failure: multiplying through a rank-deficient factor"
+}

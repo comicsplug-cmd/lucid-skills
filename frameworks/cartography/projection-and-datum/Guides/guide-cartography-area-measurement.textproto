@@ -1,0 +1,46 @@
+id: "guide-cartography-area-measurement"
+instantiation_id: "projection-and-datum"
+title: "Choose a geodesic or equal-area calculation before comparing regional areas"
+convention_class: "standard"
+cites_core_constraint: "Computing area on a conformal display projection such as Web Mercator instead of geodesically or in an equal-area projection"
+statement: "For quantitative area comparisons, compute areas geodesically on the reference ellipsoid or in a projection that preserves area exactly, and record the projection and datum alongside the numbers."
+violation: "Comparing Greenland and Africa by polygon area measured directly in Web Mercator coordinates."
+consequence: "Conformal scale grows with the secant of latitude, inflating high-latitude area without bound and making Greenland look comparable to Africa although its true area is far smaller."
+signals {
+  substrate: "cartography"
+  detection: DETECTION_KIND_LITERAL
+  token: "projection"
+  rationale: "map projection is in play"
+}
+signals {
+  substrate: "cartography"
+  detection: DETECTION_KIND_LITERAL
+  token: "coordinates"
+  rationale: "coordinate frames are in play"
+}
+signals {
+  substrate: "cartography"
+  detection: DETECTION_KIND_LITERAL
+  token: "map"
+  rationale: "spatial mapping is in play"
+}
+signals {
+  substrate: "cartography"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "crs-mismatch"
+  rationale: "named failure: combining coordinates from different reference frames"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "Compute the polygon area on the reference ellipsoid and in the chosen projection and compare their ratio across latitudes"
+  pass_condition: "The projected-to-geodesic area ratio equals one within tolerance for every polygon in an equal-area projection"
+  limit: "Equal-area preservation holds exactly only for the ellipsoidal form of the projection; spherical approximations introduce small residual errors"
+}
+out_of_scope {
+  topic: "Symbolization, labeling, and visual hierarchy"
+  reason: "Projection distortion is a geometric constraint and does not determine cartographic design or legibility choices"
+}
+citations {
+  source_id: "knowledge-cartography-01"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

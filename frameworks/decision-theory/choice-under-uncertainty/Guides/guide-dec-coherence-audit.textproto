@@ -1,0 +1,34 @@
+id: "guide-dec-coherence-audit"
+instantiation_id: "choice-under-uncertainty"
+title: "Audit dominance and preference coherence before irreversible action"
+convention_class: "interface"
+cites_core_constraint: "A dominant act cannot be rationally passed over in favor of a dominated act: if one act is at least as good in every state and strictly better in some, choosing the other violates dominance independently of probability beliefs."
+statement: "Before committing to a high-stakes choice, construct the act-by-state utility matrix, drop every dominated act, and verify that the remaining preference ranking is transitive and unchanged when a common irrelevant risk is attached to both options; report belief-weighted utility rather than expected monetary payoff when outcomes carry different risk."
+violation: "Executing an option that is worse in every plausible state than another feasible option, or reversing the ranking when the same unrelated lottery is mixed into both alternatives."
+consequence: "Strictly worse outcomes in every state of the world plus a preference structure that admits no expected-utility representation, leaving the agent vulnerable to cyclic choices and money pumps."
+signals {
+  substrate: "decision"
+  detection: DETECTION_KIND_LITERAL
+  token: "trade-off"
+  rationale: "trade-offs are in play"
+}
+signals {
+  substrate: "decision"
+  detection: DETECTION_KIND_LITERAL
+  token: "risk"
+  rationale: "risk is in play"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Build the act-by-state utility table, check each pair for entrywise dominance, check transitivity across triples of acts, and check independence by mixing each pair with a common third lottery."
+  pass_condition: "The chosen act is undominated, the preference relation is acyclic and transitive, and mixing both acts with a common lottery preserves their order."
+  limit: "Assumes consequences can be assigned finite cardinal utilities and states can be enumerated; unbounded or incommensurable outcomes violate the continuity axiom and fall outside expected-utility representation."
+}
+out_of_scope {
+  topic: "Descriptive biases and prospect theory"
+  reason: "This guide enforces normative coherence and dominance for action selection, not empirical modeling of systematic deviations from expected utility."
+}
+citations {
+  source_id: "k-dec-sep-dominance"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

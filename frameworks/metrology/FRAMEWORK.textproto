@@ -1,0 +1,114 @@
+id: "metrology"
+title: "Metrology and Dimensional Homogeneity"
+summary: "Governs metrology and dimensional homogeneity as an invariant structure. Relative to a system of physical quantities and a chain of comparisons anchored to fixed constants of nature, every reported measurement is a quantity value expressed against a stated reference, and only quantities of the same kind may be compared, added, or equated. Any valid quantity equation must be dimensionally homogeneous."
+category: CATEGORY_TIER6_DOMAIN
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a system of physical quantities and a chain of comparisons anchored to fixed constants of nature, every reported measurement is a quantity value expressed against a stated reference, and only quantities of the same kind may be compared, added, or equated. Any valid quantity equation must be dimensionally homogeneous."
+  primitives: "quantity and quantity kind"
+  primitives: "unit as reference quantity"
+  primitives: "numerical value"
+  primitives: "dimension"
+  primitives: "defining constant"
+  primitives: "traceability chain"
+  primitives: "measurement uncertainty"
+  composition_rules: "A quantity value combines a numerical value with a chosen unit, so changing the unit changes the number but not the quantity. Derived units and dimensions compose as products of powers of base units, and a stated uncertainty plus an unbroken traceability chain makes results comparable across instruments, places, and times."
+  forbidden: "Adding or equating quantities of different kinds or incompatible dimensions"
+  forbidden: "Reporting a bare numerical measurement with no unit or stated reference quantity"
+  forbidden: "Changing unit scale mid-calculation while treating the numerical equation as unchanged"
+  forbidden: "Claiming SI traceability through a calibration chain that lacks an unbroken comparison to a defining constant and a stated uncertainty"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (quantity and quantity kind, unit as reference quantity, numerical value, dimension, defining constant, traceability chain, measurement uncertainty) and forbidden cases (Adding or equating quantities of different kinds or incompatible dimensions) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: quantity and quantity kind, unit as reference quantity, numerical value, dimension, defining constant, traceability chain, measurement uncertainty. Composition: A quantity value combines a numerical value with a chosen unit, so changing the unit changes the number but not the quantity. Derived units and dimensions compose as products of powers of base units, and a stated uncertainty plus an unbroken traceability chain makes results comparable across instruments, places, and times."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: Adding or equating quantities of different kinds or incompatible dimensions."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: Adding or equating quantities of different kinds or incompatible dimensions; Reporting a bare numerical measurement with no unit or stated reference quantity. Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Quantitative measurement traceable to the SI (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Quantitative measurement traceable to the SI (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'Adding or equating quantities of different kinds or incompatible dimensions' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Quantitative measurement traceable to the SI (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "Quantitative measurement traceable to the SI (scope marker only)"
+}
+signals {
+  substrate: "metrology"
+  detection: DETECTION_KIND_LITERAL
+  token: "tolerance"
+  rationale: "tolerance and limits are in play"
+}
+signals {
+  substrate: "metrology"
+  detection: DETECTION_KIND_LITERAL
+  token: "calibration"
+  rationale: "traceability is in play"
+}
+signals {
+  substrate: "metrology"
+  detection: DETECTION_KIND_LITERAL
+  token: "unit"
+  rationale: "units are in play"
+}
+signals {
+  substrate: "metrology"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unit-mismatch"
+  rationale: "named failure: combining incompatible units"
+}
+schema_version: "1"

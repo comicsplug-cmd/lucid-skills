@@ -119,24 +119,24 @@ fn router_handle(root: &Path) -> String {
          caller: harness\n\
          index: {}\n\
          deliver: lucid deliver <framework-id>... --root {}\n",
-        yq("Capability index of 36 invariant-structure frameworks. Select relevant framework ids from the index; the CLI delivers the selected frameworks to the model."),
+        yq("Capability index of 31 invariant-structure frameworks. Select relevant framework ids from the index; the CLI delivers the selected frameworks to the model."),
         yq(&index),
         yq(&handle_path(root)),
     )
 }
 
-fn framework_handle(id: &str, capability: &str, substrate: &str, verdict: &str) -> String {
+fn framework_handle(id: &str, capability: &str, category: &str, verdict: &str) -> String {
     format!(
         "---\n\
          name: {}\n\
          description: {}\n\
          lucid: framework\n\
          ---\n\
-         substrate: {}\n\
+         category: {}\n\
          verdict: {}\n",
         yq(id),
         yq(capability),
-        substrate,
+        category,
         verdict,
     )
 }
@@ -217,7 +217,7 @@ pub fn install(root: &Path, source: &Path, opts: &InstallOptions) -> Result<Deli
         let (_, bytes) = compile_framework_dir(&dir, &opts.source_commit)?;
         let fw = load_framework_by_id(source, id)?;
         let capability = capability(&fw);
-        let substrate = fw.substrate.as_str_name().to_string();
+        let category = fw.category.as_str_name().to_string();
         let verdict = fw
             .core
             .as_ref()
@@ -234,7 +234,7 @@ pub fn install(root: &Path, source: &Path, opts: &InstallOptions) -> Result<Deli
         )?;
         write_atomic(
             &handle_path,
-            framework_handle(id, &capability, &substrate, &verdict).as_bytes(),
+            framework_handle(id, &capability, &category, &verdict).as_bytes(),
             opts.dry_run,
         )?;
         report.framework_ids.push(id.clone());

@@ -1,0 +1,34 @@
+id: "guide-fluid-dynamics-continuity-check"
+instantiation_id: "control-volume"
+title: "Enforce mass continuity across every constriction before applying an energy relation"
+convention_class: "standard"
+cites_core_constraint: "A steady incompressible streamtube whose volumetric inflow differs from its volumetric outflow when there are no sources or sinks"
+statement: "Form density times cross-sectional area times mean speed at each section and require the mass flow rate to be identical at all sections before using a Bernoulli or momentum relation."
+violation: "Assuming speed is unchanged when a pipe radius is halved, or pairing an upstream area with a downstream velocity to compute flow rate."
+consequence: "Continuity requires speed to rise by a factor of four when radius halves at constant density, so any reported velocity or flow rate that ignores area change violates mass conservation."
+signals {
+  substrate: "transport"
+  detection: DETECTION_KIND_LITERAL
+  token: "flow"
+  rationale: "flow dynamics are in play"
+}
+signals {
+  substrate: "transport"
+  detection: DETECTION_KIND_LITERAL
+  token: "diffusion"
+  rationale: "diffusive transport is in play"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "Compare mass flow rates at inlet and outlet sections computed from their areas, densities, and mean speeds"
+  pass_condition: "Mass flow rates at all sections agree to within the stated measurement tolerance"
+  limit: "For compressible flow retain density in the mass balance; for unsteady flow include the time derivative of mass stored inside the control volume"
+}
+out_of_scope {
+  topic: "Turbulent eddy statistics and Reynolds-stress closure"
+  reason: "Mass continuity constrains mean and instantaneous fields alike but does not determine the turbulent stresses needed to close the momentum equations"
+}
+citations {
+  source_id: "knowledge-fluid-dynamics-transport-01"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

@@ -19,11 +19,11 @@ pub mod runtime;
 pub mod store;
 
 pub use generated::{
-    CheckReport, ContingentInstantiation, Core, DeliveryReport, DetectionKind, Fallback, Framework,
-    FrameworkPack, FrameworkStatus, GateIssue, GateReport, Guide, IdListReport, Knowledge,
-    KnowledgeCite, KnowledgeKind, LoadPayload, QualificationTest, RouteIndex, RouteIndexEntry,
-    RouteMatch, RouteReport, RouteSignal, SkillDelivery, Substrate, Verdict, Verify, VerifyForm,
-    VetoCheck, SCHEMA_HASH, SCHEMA_PACKAGE,
+    Category, CheckReport, ContingentInstantiation, Core, DeliveryReport, DetectionKind, Fallback,
+    Framework, FrameworkPack, FrameworkStatus, GateIssue, GateReport, Guide, IdListReport,
+    Knowledge, KnowledgeCite, KnowledgeKind, LoadPayload, QualificationTest, RouteIndex,
+    RouteIndexEntry, RouteMatch, RouteReport, RouteSignal, SkillDelivery, Verdict, Verify,
+    VerifyForm, VetoCheck, SCHEMA_HASH, SCHEMA_PACKAGE,
 };
 
 use crate::error::{Error, Result};
@@ -45,19 +45,19 @@ pub const ROUTE_BUDGET: u32 = 3;
 pub const DEFAULT_PRECEDENCE: &str =
     "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults";
 
-/// Substrate classifiers. Classification only: no runtime routing weight.
-pub const KNOWN_SUBSTRATES: [Substrate; 6] = [
-    Substrate::FormalDiscrete,
-    Substrate::ContinuousMeasure,
-    Substrate::SignalUncertainty,
-    Substrate::PhysicalEnergy,
-    Substrate::PerceptualEmbodied,
-    Substrate::AdaptiveValue,
+/// Tier category classifiers. Classification only: no runtime routing weight.
+pub const KNOWN_CATEGORIES: [Category; 6] = [
+    Category::Tier1PerceptualAnchors,
+    Category::Tier2LanguageSymbolic,
+    Category::Tier3Structural,
+    Category::Tier4ReasoningUncertainty,
+    Category::Tier5ChangeAction,
+    Category::Tier6Domain,
 ];
 
-impl Substrate {
+impl Category {
     pub fn is_known(self) -> bool {
-        KNOWN_SUBSTRATES.contains(&self)
+        KNOWN_CATEGORIES.contains(&self)
     }
 }
 

@@ -1,62 +1,64 @@
 id: "fluid-dynamics-transport"
-title: "Fluid Dynamics & Transport"
-summary: "Governs fluid dynamics & transport as an invariant structure. Relative to a material continuum under flow: conservation of mass and momentum gives flow regimes; pressure gradients drive transport; diffusion smooths concentration gradients."
-substrate: SUBSTRATE_PHYSICAL_ENERGY
+title: "Fluid Dynamics and Transport"
+summary: "Governs fluid dynamics and transport as an invariant structure. Relative to a control volume bounded by a surface through which a continuous material flows, mass is neither created nor destroyed inside the volume, and the momentum and energy carried by the stream change only in response to pressure, body, and viscous forces and to heat or work exchanged at the boundary."
+category: CATEGORY_TIER6_DOMAIN
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to a material continuum under flow: conservation of mass and momentum gives flow regimes; pressure gradients drive transport; diffusion smooths concentration gradients."
-  primitives: "flow field"
+  conditional_statement: "Relative to a control volume bounded by a surface through which a continuous material flows, mass is neither created nor destroyed inside the volume, and the momentum and energy carried by the stream change only in response to pressure, body, and viscous forces and to heat or work exchanged at the boundary."
+  primitives: "control volume"
+  primitives: "mass density"
+  primitives: "velocity field"
+  primitives: "flux across a surface"
   primitives: "pressure gradient"
-  primitives: "viscosity"
-  primitives: "Reynolds number"
-  primitives: "diffusion"
-  primitives: "boundary layer"
-  composition_rules: "conservation laws constrain the flow field; viscosity and inertia set the Reynolds regime; diffusion transports scalar concentration down its gradient"
-  forbidden: "mass is created inside a control volume without a source"
-  forbidden: "momentum is not conserved in a closed flow"
-  forbidden: "diffusion moves concentration up its gradient"
+  primitives: "viscous stress"
+  primitives: "no-penetration and no-slip boundary condition"
+  composition_rules: "Local mass conservation relates density and velocity divergence, and the resulting flow field satisfies momentum balance with pressure, body, and viscous forces subject to wall boundary conditions; for incompressible flow the volume flux through every cross-section of a streamtube is constant."
+  forbidden: "A steady incompressible streamtube whose volumetric inflow differs from its volumetric outflow when there are no sources or sinks"
+  forbidden: "Nonzero mass flux through a solid impermeable wall"
+  forbidden: "A divergence-free velocity field claimed for a compressible fluid undergoing density change"
+  forbidden: "Using constant-area continuity across a constriction or expansion while ignoring a significant density change in a gas"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: flow field, pressure gradient, viscosity, Reynolds number, diffusion, boundary layer. Forbidden: mass is created inside a control volume without a source."
+    evidence: "Primitives (control volume, mass density, velocity field, flux across a surface, pressure gradient, viscous stress, no-penetration and no-slip boundary condition) and forbidden cases (A steady incompressible streamtube whose volumetric inflow differs from its volumetric outflow when there are no sources or sinks) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: flow field, pressure gradient, viscosity, Reynolds number, diffusion, boundary layer. Forbidden: mass is created inside a control volume without a source."
+    evidence: "Primitives: control volume, mass density, velocity field, flux across a surface, pressure gradient, viscous stress, no-penetration and no-slip boundary condition. Composition: Local mass conservation relates density and velocity divergence, and the resulting flow field satisfies momentum balance with pressure, body, and viscous forces subject to wall boundary conditions; for incompressible flow the volume flux through every cross-section of a streamtube is constant."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: flow field, pressure gradient, viscosity, Reynolds number, diffusion, boundary layer. Forbidden: mass is created inside a control volume without a source."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A steady incompressible streamtube whose volumetric inflow differs from its volumetric outflow when there are no sources or sinks."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: flow field, pressure gradient, viscosity, Reynolds number, diffusion, boundary layer. Forbidden: mass is created inside a control volume without a source."
+    evidence: "Forbidden: A steady incompressible streamtube whose volumetric inflow differs from its volumetric outflow when there are no sources or sinks; Nonzero mass flux through a solid impermeable wall. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: flow field, pressure gradient, viscosity, Reynolds number, diffusion, boundary layer. Forbidden: mass is created inside a control volume without a source."
+    evidence: "Conditional core predicts unseen cases within declared scope: Continuum fluid flow in a defined control volume (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: flow field, pressure gradient, viscosity, Reynolds number, diffusion, boundary layer. Forbidden: mass is created inside a control volume without a source."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Continuum fluid flow in a defined control volume (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: flow field, pressure gradient, viscosity, Reynolds number, diffusion, boundary layer. Forbidden: mass is created inside a control volume without a source."
+    evidence: "Violating 'A steady incompressible streamtube whose volumetric inflow differs from its volumetric outflow when there are no sources or sinks' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +76,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "liquid and gas flows, heat and mass transport (scope marker only)"
+    note: "Continuum fluid flow in a defined control volume (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -82,8 +84,8 @@ core {
     result: "pass"
     note: "relations persist under change of measuring instrument or encoding"
   }
-  verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "liquid and gas flows, heat and mass transport (scope marker only)"
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "Continuum fluid flow in a defined control volume (scope marker only)"
 }
 signals {
   substrate: "transport"

@@ -1,0 +1,46 @@
+id: "phonetics-separate-f0-from-formants"
+instantiation_id: "vocal-tract-filter"
+title: "Separate source periodicity from vocal-tract formants when interpreting speech"
+convention_class: "interface"
+cites_core_constraint: "Confusing fundamental frequency (pitch) with formant frequencies (vowel identity) (pitch-formant conflation)"
+statement: "Read F0 from the repetition period of the waveform or the spacing between adjacent harmonics, and read vowel identity from the spectral-envelope peaks F1 and F2 after speaker normalization; F1 varies inversely with tongue height and F2 tracks frontness, so a change in F0 alone is a pitch change, not a vowel change."
+violation: "Reporting that a speaker's vowel shifted from /i/ to /a/ because F0 rose from 120 Hz to 220 Hz while F1 and F2 stayed unchanged, or treating a 300 Hz formant as the speaker's pitch."
+consequence: "Misdiagnoses intonation as a segmental change, corrupting phonetic transcription, speaker and dialect comparison, and clinical or speech-recognition analysis."
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_LITERAL
+  token: "phoneme"
+  rationale: "phonemic categories are in play"
+}
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_LITERAL
+  token: "formant"
+  rationale: "source-filter acoustics are in play"
+}
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_LITERAL
+  token: "IPA"
+  rationale: "phonetic transcription is in play"
+}
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "letter-to-sound-map"
+  rationale: "named failure: assuming a one-to-one orthography-to-phoneme mapping"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "F0 from harmonic spacing versus normalized F1/F2 from spectral-envelope peaks across successive frames"
+  pass_condition: "F0 equals the harmonic spacing and the vowel label remains constant across frames where normalized F1/F2 are unchanged despite F0 variation"
+  limit: "High F0 voices (children, some women) leave sparse harmonics and make spectral-envelope estimation unreliable; formants can merge or cross during rapid articulation."
+}
+out_of_scope {
+  topic: "Lexical tone and intonation phonology"
+  reason: "Tone and intonation concern F0 trajectories, whereas this constraint governs the independence of source pitch from filter resonances."
+}
+citations {
+  source_id: "k-phon-unsw-source-filter"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

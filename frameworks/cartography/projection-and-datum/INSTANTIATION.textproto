@@ -1,0 +1,28 @@
+id: "projection-and-datum"
+title: "Global web map rendered in Web Mercator"
+summary: "The core appears through Conformal cylindrical display of the WGS 84 ellipsoid (scope marker only)."
+scope_marker: "Conformal cylindrical display of the WGS 84 ellipsoid (scope marker only)"
+signals {
+  substrate: "cartography"
+  detection: DETECTION_KIND_LITERAL
+  token: "projection"
+  rationale: "map projection is in play"
+}
+signals {
+  substrate: "cartography"
+  detection: DETECTION_KIND_LITERAL
+  token: "coordinates"
+  rationale: "coordinate frames are in play"
+}
+signals {
+  substrate: "cartography"
+  detection: DETECTION_KIND_LITERAL
+  token: "map"
+  rationale: "spatial mapping is in play"
+}
+signals {
+  substrate: "cartography"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "crs-mismatch"
+  rationale: "named failure: combining coordinates from different reference frames"
+}

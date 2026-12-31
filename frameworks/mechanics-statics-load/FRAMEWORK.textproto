@@ -1,62 +1,64 @@
 id: "mechanics-statics-load"
-title: "Mechanics / Statics & Load Theory"
-summary: "Governs mechanics / statics & load theory as an invariant structure. Relative to any rigid or deformable body under force: static equilibrium requires zero net force and moment; loads follow paths to supports; stress determines failure."
-substrate: SUBSTRATE_PHYSICAL_ENERGY
+title: "Mechanics of Statics and Load"
+summary: "Governs mechanics of statics and load as an invariant structure. Relative to an inertial reference frame and a body whose deformation is negligible for the purpose of balance, remaining at rest or in uniform motion requires both that the vector resultant of external forces vanish and that the resultant moment of those forces about every point vanish. Loads can therefore be transmitted through a structure only along self-equilibrating paths of force and moment."
+category: CATEGORY_TIER6_DOMAIN
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to any rigid or deformable body under force: static equilibrium requires zero net force and moment; loads follow paths to supports; stress determines failure."
-  primitives: "force"
-  primitives: "moment"
-  primitives: "load path"
-  primitives: "stress"
-  primitives: "strain"
-  primitives: "equilibrium"
-  composition_rules: "forces and moments sum to zero at equilibrium; loads transmit through members to supports; stress-strain response governs deformation"
-  forbidden: "a free body is in equilibrium under an unbalanced net moment"
-  forbidden: "a load path terminates without a support"
-  forbidden: "stress exceeds material strength without failure"
+  conditional_statement: "Relative to an inertial reference frame and a body whose deformation is negligible for the purpose of balance, remaining at rest or in uniform motion requires both that the vector resultant of external forces vanish and that the resultant moment of those forces about every point vanish. Loads can therefore be transmitted through a structure only along self-equilibrating paths of force and moment."
+  primitives: "external force"
+  primitives: "moment about a point"
+  primitives: "perpendicular lever arm"
+  primitives: "isolated free-body boundary"
+  primitives: "support reaction and contact constraint"
+  primitives: "center of gravity"
+  primitives: "stress and strain response"
+  composition_rules: "Forces on the isolated body combine by vector superposition, and each force contributes a moment equal to its magnitude times its perpendicular lever arm about a chosen pivot. Applied loads are converted through members and supports into internal stress and reaction forces so that force and moment balance hold simultaneously about every pivot."
+  forbidden: "Zero net force with nonzero net moment, a balanced force couple that still spins the body"
+  forbidden: "A tensile cable or unilateral contact reaction assigned a negative magnitude that would make it push instead of pull"
+  forbidden: "Moments summed about different pivots within one equilibrium solution yielding different results"
+  forbidden: "A pin or roller support credited with a moment reaction that its connection cannot transmit"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: force, moment, load path, stress, strain, equilibrium. Forbidden: a free body is in equilibrium under an unbalanced net moment."
+    evidence: "Primitives (external force, moment about a point, perpendicular lever arm, isolated free-body boundary, support reaction and contact constraint, center of gravity, stress and strain response) and forbidden cases (Zero net force with nonzero net moment, a balanced force couple that still spins the body) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: force, moment, load path, stress, strain, equilibrium. Forbidden: a free body is in equilibrium under an unbalanced net moment."
+    evidence: "Primitives: external force, moment about a point, perpendicular lever arm, isolated free-body boundary, support reaction and contact constraint, center of gravity, stress and strain response. Composition: Forces on the isolated body combine by vector superposition, and each force contributes a moment equal to its magnitude times its perpendicular lever arm about a chosen pivot. Applied loads are converted through members and supports into internal stress and reaction forces so that force and moment balance hold simultaneously about every pivot."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: force, moment, load path, stress, strain, equilibrium. Forbidden: a free body is in equilibrium under an unbalanced net moment."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: Zero net force with nonzero net moment, a balanced force couple that still spins the body."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: force, moment, load path, stress, strain, equilibrium. Forbidden: a free body is in equilibrium under an unbalanced net moment."
+    evidence: "Forbidden: Zero net force with nonzero net moment, a balanced force couple that still spins the body; A tensile cable or unilateral contact reaction assigned a negative magnitude that would make it push instead of pull. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: force, moment, load path, stress, strain, equilibrium. Forbidden: a free body is in equilibrium under an unbalanced net moment."
+    evidence: "Conditional core predicts unseen cases within declared scope: Rigid-body load bearing in an inertial frame (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: force, moment, load path, stress, strain, equilibrium. Forbidden: a free body is in equilibrium under an unbalanced net moment."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Rigid-body load bearing in an inertial frame (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: force, moment, load path, stress, strain, equilibrium. Forbidden: a free body is in equilibrium under an unbalanced net moment."
+    evidence: "Violating 'Zero net force with nonzero net moment, a balanced force couple that still spins the body' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +76,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "structural members, beams, fasteners, physical supports (scope marker only)"
+    note: "Rigid-body load bearing in an inertial frame (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -82,8 +84,8 @@ core {
     result: "pass"
     note: "relations persist under change of measuring instrument or encoding"
   }
-  verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "structural members, beams, fasteners, physical supports (scope marker only)"
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "Rigid-body load bearing in an inertial frame (scope marker only)"
 }
 signals {
   substrate: "load"

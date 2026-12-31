@@ -1,62 +1,65 @@
 id: "graph-theory"
 title: "Graph Theory"
-summary: "Governs graph theory as an invariant structure. Relative to any collection of pairwise relations: vertices and edges determine connectivity, paths, cycles, and degree; removing a bridge disconnects the structure."
-substrate: SUBSTRATE_FORMAL_DISCRETE
+summary: "Governs graph theory as an invariant structure. Relative to a collection of distinguishable entities and pairwise connections among them, the structure is determined solely by which pairs are connected, independent of any drawing, geometry, or labeling. Relative to directed dependencies, a linear execution order exists exactly when no directed chain of dependencies returns to its starting entity."
+category: CATEGORY_TIER3_STRUCTURAL
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to any collection of pairwise relations: vertices and edges determine connectivity, paths, cycles, and degree; removing a bridge disconnects the structure."
-  primitives: "vertex"
-  primitives: "edge"
-  primitives: "path"
-  primitives: "cycle"
+  conditional_statement: "Relative to a collection of distinguishable entities and pairwise connections among them, the structure is determined solely by which pairs are connected, independent of any drawing, geometry, or labeling. Relative to directed dependencies, a linear execution order exists exactly when no directed chain of dependencies returns to its starting entity."
+  primitives: "vertex (distinguishable entity)"
+  primitives: "edge (pairwise connection between two distinct vertices)"
+  primitives: "adjacency and incidence"
   primitives: "degree"
-  primitives: "bridge"
-  composition_rules: "edges join vertices into paths and cycles; connectivity is preserved under edge addition and broken by bridges; degree sums are constrained by the handshaking identity"
-  forbidden: "a graph with a cycle is a tree"
-  forbidden: "the sum of degrees is odd"
-  forbidden: "a bridge can be removed without increasing the number of connected components"
+  primitives: "walk, path, and cycle"
+  primitives: "directed arc with tail and head"
+  primitives: "connected component"
+  composition_rules: "Vertices and edges form a pair of sets in which every edge joins two distinct vertices, and longer structures such as walks, paths, cycles, and components are built by chaining adjacency. Directed arcs compose into paths only when the head of one arc matches the tail of the next, and reachability is the transitive closure of those arcs."
+  forbidden: "A directed dependency cycle (a closed chain of arcs returning to an earlier entity), which makes any topological execution order impossible"
+  forbidden: "A self-loop or duplicate parallel edge under the simple-graph pair-of-sets definition"
+  forbidden: "Dropping isolated vertices when a graph is built from an edge list, which silently changes the vertex count"
+  forbidden: "Confusing adjacency between vertices with incidence between a vertex and an edge when counting degrees or writing constraints"
+  forbidden: "Assuming a topological order is unique when incomparable branches exist; uniqueness holds only if a directed path contains every vertex"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: vertex, edge, path, cycle, degree, bridge. Forbidden: a graph with a cycle is a tree."
+    evidence: "Primitives (vertex (distinguishable entity), edge (pairwise connection between two distinct vertices), adjacency and incidence, degree, walk, path, and cycle, directed arc with tail and head, connected component) and forbidden cases (A directed dependency cycle (a closed chain of arcs returning to an earlier entity), which makes any topological execution order impossible) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: vertex, edge, path, cycle, degree, bridge. Forbidden: a graph with a cycle is a tree."
+    evidence: "Primitives: vertex (distinguishable entity), edge (pairwise connection between two distinct vertices), adjacency and incidence, degree, walk, path, and cycle, directed arc with tail and head, connected component. Composition: Vertices and edges form a pair of sets in which every edge joins two distinct vertices, and longer structures such as walks, paths, cycles, and components are built by chaining adjacency. Directed arcs compose into paths only when the head of one arc matches the tail of the next, and reachability is the transitive closure of those arcs."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: vertex, edge, path, cycle, degree, bridge. Forbidden: a graph with a cycle is a tree."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A directed dependency cycle (a closed chain of arcs returning to an earlier entity), which makes any topological execution order impossible."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: vertex, edge, path, cycle, degree, bridge. Forbidden: a graph with a cycle is a tree."
+    evidence: "Forbidden: A directed dependency cycle (a closed chain of arcs returning to an earlier entity), which makes any topological execution order impossible; A self-loop or duplicate parallel edge under the simple-graph pair-of-sets definition. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: vertex, edge, path, cycle, degree, bridge. Forbidden: a graph with a cycle is a tree."
+    evidence: "Conditional core predicts unseen cases within declared scope: Applies whenever dependencies, links, or pairwise relations are represented as an abstract connection structure, with the choice of simple, directed, or weighted realization left to the instantiation (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: vertex, edge, path, cycle, degree, bridge. Forbidden: a graph with a cycle is a tree."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Applies whenever dependencies, links, or pairwise relations are represented as an abstract connection structure, with the choice of simple, directed, or weighted realization left to the instantiation (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: vertex, edge, path, cycle, degree, bridge. Forbidden: a graph with a cycle is a tree."
+    evidence: "Violating 'A directed dependency cycle (a closed chain of arcs returning to an earlier entity), which makes any topological execution order impossible' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +77,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "networks, dependency graphs, social ties, circuit topologies (scope marker only)"
+    note: "Applies whenever dependencies, links, or pairwise relations are represented as an abstract connection structure, with the choice of simple, directed, or weighted realization left to the instantiation (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -83,7 +86,7 @@ core {
     note: "relations persist under change of measuring instrument or encoding"
   }
   verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "networks, dependency graphs, social ties, circuit topologies (scope marker only)"
+  scope_marker: "Applies whenever dependencies, links, or pairwise relations are represented as an abstract connection structure, with the choice of simple, directed, or weighted realization left to the instantiation (scope marker only)"
 }
 signals {
   substrate: "graph"

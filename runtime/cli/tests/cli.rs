@@ -59,11 +59,11 @@ fn gate_passes_on_shipped_corpus() {
 }
 
 #[test]
-fn index_has_36_capabilities_and_budget_3() {
+fn index_has_31_capabilities_and_budget_3() {
     let root = frameworks_dir();
     let (stdout, _, ok) = run(&["index", "--source", root.to_str().unwrap()]);
     assert!(ok);
-    assert!(stdout.contains("entry_count: 36"));
+    assert!(stdout.contains("entry_count: 31"));
     assert!(stdout.contains("budget: 3"));
     assert!(stdout.contains("capability:"));
     assert!(!stdout.contains("signals {"));

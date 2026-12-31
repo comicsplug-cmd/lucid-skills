@@ -1,0 +1,46 @@
+id: "guide-kernel-injectivity"
+instantiation_id: "feature-space"
+title: "Reject a nonzero kernel when a transformation must preserve distinct inputs"
+convention_class: "standard"
+cites_core_constraint: "A nonzero vector mapped to zero by a linear map claimed to be injective (a nontrivial kernel), so distinct inputs are silently collapsed"
+statement: "A linear map is injective exactly when its kernel contains only the zero vector, equivalently when an n-column matrix has full column rank n; verify this before treating an encoding as lossless or invertible on its domain."
+violation: "A feature matrix with duplicate or collinear columns is applied as an encoding assumed to separate all input feature vectors."
+consequence: "Distinct inputs differ by a nonzero kernel vector and collide at the same output, so the encoding cannot be inverted and information is irretrievably merged."
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_LITERAL
+  token: "vector"
+  rationale: "vector composition is in play"
+}
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_LITERAL
+  token: "matrix"
+  rationale: "linear maps are in play"
+}
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_LITERAL
+  token: "embedding"
+  rationale: "feature vectors are in play"
+}
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "rank-collapse"
+  rationale: "named failure: multiplying through a rank-deficient factor"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "Solve the homogeneous system Ax = 0 by elimination and count free variables, giving nullity equal to n minus rank(A)."
+  pass_condition: "Nullity equals zero (rank(A) = n with a pivot in every column), so the only solution of Ax = 0 is the zero vector."
+  limit: "Applies to finite-dimensional exact linear maps; in numerical settings near-zero singular values require an explicit tolerance, and full column rank does not imply surjectivity onto a larger codomain."
+}
+out_of_scope {
+  topic: "Injectivity of nonlinear feature maps and kernel methods"
+  reason: "Nonlinear maps are not governed by the rank-nullity theorem for a finite matrix."
+}
+citations {
+  source_id: "kg-linear-wolfram"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

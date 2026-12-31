@@ -1,62 +1,64 @@
 id: "game-theory"
-title: "Game Theory"
-summary: "Governs game theory as an invariant structure. Relative to interdependent decision-makers with payoff orderings: strategic choice depends on others' choices; equilibria are profiles no player can unilaterally improve."
-substrate: SUBSTRATE_ADAPTIVE_VALUE
+title: "Game Theory and Strategic Equilibrium"
+summary: "Governs game theory and strategic equilibrium as an invariant structure. Relative to decision makers whose outcomes depend on the choices of all participants, a stable combination of choices is one in which no participant can strictly improve their own outcome by changing only their own choice. For finite games with randomized choices permitted, at least one such combination always exists."
+category: CATEGORY_TIER6_DOMAIN
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to interdependent decision-makers with payoff orderings: strategic choice depends on others' choices; equilibria are profiles no player can unilaterally improve."
+  conditional_statement: "Relative to decision makers whose outcomes depend on the choices of all participants, a stable combination of choices is one in which no participant can strictly improve their own outcome by changing only their own choice. For finite games with randomized choices permitted, at least one such combination always exists."
   primitives: "player"
-  primitives: "strategy"
-  primitives: "payoff"
-  primitives: "equilibrium"
-  primitives: "commitment"
-  primitives: "incentive"
-  composition_rules: "players choose strategies against expectations of others; payoffs determine best responses; commitments change the feasible strategy set"
-  forbidden: "a dominant strategy is beaten by another for every opponent action"
-  forbidden: "an equilibrium profile is unilaterally improvable"
-  forbidden: "incentives are independent of payoff ordering"
+  primitives: "pure or mixed strategy"
+  primitives: "payoff ordering"
+  primitives: "strategy profile"
+  primitives: "best response"
+  primitives: "unilateral deviation"
+  primitives: "equilibrium existence"
+  composition_rules: "Each player's strategy set is evaluated against the fixed choices of the others to form best-response correspondences, and an equilibrium is a profile that is a best response to itself. Kakutani's fixed-point theorem guarantees such a profile in finite games when mixed strategies are allowed."
+  forbidden: "A declared equilibrium in which some player has a strictly profitable unilateral deviation"
+  forbidden: "Assuming a Nash equilibrium is Pareto efficient or maximizes the joint payoff of all players"
+  forbidden: "Treating a player's payoff as independent of other players' choices in an interdependent game"
+  forbidden: "Claiming that every finite noncooperative game must possess a pure-strategy equilibrium"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: player, strategy, payoff, equilibrium, commitment, incentive. Forbidden: a dominant strategy is beaten by another for every opponent action."
+    evidence: "Primitives (player, pure or mixed strategy, payoff ordering, strategy profile, best response, unilateral deviation, equilibrium existence) and forbidden cases (A declared equilibrium in which some player has a strictly profitable unilateral deviation) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: player, strategy, payoff, equilibrium, commitment, incentive. Forbidden: a dominant strategy is beaten by another for every opponent action."
+    evidence: "Primitives: player, pure or mixed strategy, payoff ordering, strategy profile, best response, unilateral deviation, equilibrium existence. Composition: Each player's strategy set is evaluated against the fixed choices of the others to form best-response correspondences, and an equilibrium is a profile that is a best response to itself. Kakutani's fixed-point theorem guarantees such a profile in finite games when mixed strategies are allowed."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: player, strategy, payoff, equilibrium, commitment, incentive. Forbidden: a dominant strategy is beaten by another for every opponent action."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A declared equilibrium in which some player has a strictly profitable unilateral deviation."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: player, strategy, payoff, equilibrium, commitment, incentive. Forbidden: a dominant strategy is beaten by another for every opponent action."
+    evidence: "Forbidden: A declared equilibrium in which some player has a strictly profitable unilateral deviation; Assuming a Nash equilibrium is Pareto efficient or maximizes the joint payoff of all players. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: player, strategy, payoff, equilibrium, commitment, incentive. Forbidden: a dominant strategy is beaten by another for every opponent action."
+    evidence: "Conditional core predicts unseen cases within declared scope: Interdependent choices among payoff-maximizing agents (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: player, strategy, payoff, equilibrium, commitment, incentive. Forbidden: a dominant strategy is beaten by another for every opponent action."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Interdependent choices among payoff-maximizing agents (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: player, strategy, payoff, equilibrium, commitment, incentive. Forbidden: a dominant strategy is beaten by another for every opponent action."
+    evidence: "Violating 'A declared equilibrium in which some player has a strictly profitable unilateral deviation' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +76,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "rational or adaptive agents in markets, negotiations, protocols (scope marker only)"
+    note: "Interdependent choices among payoff-maximizing agents (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -82,8 +84,8 @@ core {
     result: "pass"
     note: "relations persist under change of measuring instrument or encoding"
   }
-  verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "rational or adaptive agents in markets, negotiations, protocols (scope marker only)"
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "Interdependent choices among payoff-maximizing agents (scope marker only)"
 }
 signals {
   substrate: "strategy"

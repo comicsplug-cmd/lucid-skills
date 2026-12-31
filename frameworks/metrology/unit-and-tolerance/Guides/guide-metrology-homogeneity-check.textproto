@@ -1,0 +1,46 @@
+id: "guide-metrology-homogeneity-check"
+instantiation_id: "unit-and-tolerance"
+title: "Run dimensional-homogeneity and unit-coherence checks on computed quantities"
+convention_class: "standard"
+cites_core_constraint: "Adding or equating quantities of different kinds or incompatible dimensions"
+statement: "Express every additive term and both sides of a quantity equation in base dimensions, verify that the quantities share the same kind, and convert all inputs to coherent units before evaluating numbers."
+violation: "Adding a pressure in kilopascals to a length in metres, or summing energy in joules with torque in newton-metres as if they were additive quantities of the same kind."
+consequence: "The expression is physically meaningless regardless of the numerical result, and inconsistent unit prefixes silently introduce scale errors such as a factor of one thousand."
+signals {
+  substrate: "metrology"
+  detection: DETECTION_KIND_LITERAL
+  token: "tolerance"
+  rationale: "tolerance and limits are in play"
+}
+signals {
+  substrate: "metrology"
+  detection: DETECTION_KIND_LITERAL
+  token: "calibration"
+  rationale: "traceability is in play"
+}
+signals {
+  substrate: "metrology"
+  detection: DETECTION_KIND_LITERAL
+  token: "unit"
+  rationale: "units are in play"
+}
+signals {
+  substrate: "metrology"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unit-mismatch"
+  rationale: "named failure: combining incompatible units"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Reduce each additive term and each side of the equation to base dimensions and quantity kinds, then check that all inputs use one coherent unit system"
+  pass_condition: "All additive terms share both dimension and quantity kind, both sides match, and all values are in coherent units"
+  limit: "Dimensional homogeneity is necessary but not sufficient; dimensionless coefficients and functional arguments still require physical derivation"
+}
+out_of_scope {
+  topic: "Determination of empirical dimensionless constants"
+  reason: "Quantity calculus constrains equation form but cannot supply pure numerical coefficients"
+}
+citations {
+  source_id: "knowledge-metrology-01"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

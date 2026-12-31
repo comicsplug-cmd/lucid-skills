@@ -16,10 +16,10 @@ fn frameworks_dir() -> PathBuf {
 }
 
 #[test]
-fn corpus_loads_36_frameworks_and_passes_all_tiers() {
+fn corpus_loads_31_frameworks_and_passes_all_tiers() {
     let dir = frameworks_dir();
     let frameworks = load_all(&dir).unwrap();
-    assert_eq!(frameworks.len(), 36);
+    assert_eq!(frameworks.len(), 31);
     for tier in gates::all_tiers() {
         let report = gates::run(&frameworks, &dir, tier, true);
         assert_eq!(
@@ -36,7 +36,7 @@ fn corpus_loads_36_frameworks_and_passes_all_tiers() {
 fn index_is_capability_only_with_budget_3() {
     let frameworks = load_all(&frameworks_dir()).unwrap();
     let index = router::build_index(&frameworks);
-    assert_eq!(index.entry_count, 36);
+    assert_eq!(index.entry_count, 31);
     assert_eq!(index.budget, ROUTE_BUDGET);
     router::verify_index(&index).unwrap();
     for e in &index.entries {
@@ -111,7 +111,7 @@ fn pack_roundtrips_and_fails_closed_on_corruption() {
 #[test]
 fn every_framework_has_instantiations_guides_and_knowledge() {
     let frameworks = load_all(&frameworks_dir()).unwrap();
-    assert_eq!(frameworks.len(), 36);
+    assert_eq!(frameworks.len(), 31);
     for f in &frameworks {
         assert!(!f.instantiations.is_empty(), "{}: no instantiations", f.id);
         assert!(!f.knowledge.is_empty(), "{}: no knowledge", f.id);

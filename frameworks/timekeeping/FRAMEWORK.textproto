@@ -1,0 +1,114 @@
+id: "timekeeping"
+title: "Timekeeping and Reference Time Scales"
+summary: "Governs timekeeping and reference time scales as an invariant structure. Relative to a reference time scale realized by an ensemble of clocks, elapsed intervals must be measured with a monotonic count of a stable periodic process while civil time labels are coordinated to Earth rotation, so a timestamp requires an unambiguous epoch and scale and cannot be inferred from a local clock reading alone."
+category: CATEGORY_TIER6_DOMAIN
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a reference time scale realized by an ensemble of clocks, elapsed intervals must be measured with a monotonic count of a stable periodic process while civil time labels are coordinated to Earth rotation, so a timestamp requires an unambiguous epoch and scale and cannot be inferred from a local clock reading alone."
+  primitives: "periodic frequency standard"
+  primitives: "reference time scale"
+  primitives: "epoch and origin"
+  primitives: "monotonic elapsed interval"
+  primitives: "civil time label"
+  primitives: "leap-second step"
+  primitives: "clock offset and traceability"
+  composition_rules: "Atomic frequency standards are combined into a continuous atomic scale to which discrete leap-second steps are applied when needed to keep civil time close to Earth rotation. Duration arithmetic uses a monotonic elapsed count, whereas calendar instants use the coordinated civil scale with an explicit epoch and published leap tables."
+  forbidden: "Computing elapsed durations by subtracting civil wall-clock timestamps across a leap second or a daylight-saving transition"
+  forbidden: "Using a system clock that jumps backward as the basis for ordering events or measuring intervals"
+  forbidden: "Mixing timestamps from different epochs or time scales without a declared conversion"
+  forbidden: "Assuming a UTC calendar day always contains exactly 86,400 SI seconds"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (periodic frequency standard, reference time scale, epoch and origin, monotonic elapsed interval, civil time label, leap-second step, clock offset and traceability) and forbidden cases (Computing elapsed durations by subtracting civil wall-clock timestamps across a leap second or a daylight-saving transition) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: periodic frequency standard, reference time scale, epoch and origin, monotonic elapsed interval, civil time label, leap-second step, clock offset and traceability. Composition: Atomic frequency standards are combined into a continuous atomic scale to which discrete leap-second steps are applied when needed to keep civil time close to Earth rotation. Duration arithmetic uses a monotonic elapsed count, whereas calendar instants use the coordinated civil scale with an explicit epoch and published leap tables."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: Computing elapsed durations by subtracting civil wall-clock timestamps across a leap second or a daylight-saving transition."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: Computing elapsed durations by subtracting civil wall-clock timestamps across a leap second or a daylight-saving transition; Using a system clock that jumps backward as the basis for ordering events or measuring intervals. Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Atomic time scales coordinated to Earth rotation (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Atomic time scales coordinated to Earth rotation (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'Computing elapsed durations by subtracting civil wall-clock timestamps across a leap second or a daylight-saving transition' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Atomic time scales coordinated to Earth rotation (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "Atomic time scales coordinated to Earth rotation (scope marker only)"
+}
+signals {
+  substrate: "time"
+  detection: DETECTION_KIND_LITERAL
+  token: "timestamp"
+  rationale: "instants are in play"
+}
+signals {
+  substrate: "time"
+  detection: DETECTION_KIND_LITERAL
+  token: "schedule"
+  rationale: "ordering and periods are in play"
+}
+signals {
+  substrate: "time"
+  detection: DETECTION_KIND_LITERAL
+  token: "timezone"
+  rationale: "civil time mapping is in play"
+}
+signals {
+  substrate: "time"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "naive-timestamp"
+  rationale: "named failure: treating a local or naive timestamp as a global instant"
+}
+schema_version: "1"

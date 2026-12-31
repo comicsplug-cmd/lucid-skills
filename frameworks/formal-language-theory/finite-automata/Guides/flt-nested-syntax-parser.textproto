@@ -1,0 +1,34 @@
+id: "flt-nested-syntax-parser"
+instantiation_id: "finite-automata"
+title: "Use a stack-based parser whenever input syntax requires arbitrary nesting or matched counting"
+convention_class: "interface"
+cites_core_constraint: "A bounded-state recognizer deciding balanced nested delimiters or unbounded equal-count matching such as equal numbers of opening and closing brackets"
+statement: "Select the validator by the language class of the input format, not by regex convenience: restrict regular expressions to flat fields, enumerations, and finite-state tokens, and use a recursive-descent or pushdown parser for nested JSON, HTML-like tags, bracket expressions, or any grammar with matched-pair counting of unbounded depth."
+violation: "Validating arbitrarily nested configuration blocks or balanced bracket strings with a single regex, or importing backreferences/recursion into a regex to emulate a stack."
+consequence: "The pattern either rejects valid inputs beyond a hard-coded nesting depth, accepts malformed inputs, or suffers catastrophic backtracking; no finite automaton exists for the language at all lengths."
+signals {
+  substrate: "syntax"
+  detection: DETECTION_KIND_LITERAL
+  token: "regex"
+  rationale: "regular-expression syntax is in play"
+}
+signals {
+  substrate: "syntax"
+  detection: DETECTION_KIND_LITERAL
+  token: "grammar"
+  rationale: "a grammar is being specified"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Whether the target language contains a witness family requiring unbounded matching, e.g. strings of p opening delimiters followed by p closing delimiters for every pumping length p"
+  pass_condition: "If the language fails the regular pumping lemma, the chosen validator provides stack or equivalent unbounded memory; if the language is regular, a finite automaton or plain regex suffices"
+  limit: "The pumping lemma proves non-regularity only; passing it does not prove regularity, and a pushdown parser does not cover context-sensitive constraints such as cross-references"
+}
+out_of_scope {
+  topic: "Backtracking optimization and performance tuning of a particular regex engine"
+  reason: "Engine implementation strategy is a convention-layer concern, not a language-class boundary"
+}
+citations {
+  source_id: "flt-sipser-theorem-1-70"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

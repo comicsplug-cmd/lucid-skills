@@ -3,87 +3,87 @@
 
 use crate::v1::runtime as rt;
 
-pub const SCHEMA_HASH: &str = "c756eb3b38bed11a006843c6c5aed182a3c3d042be57fbf909f239b02adc2825";
+pub const SCHEMA_HASH: &str = "da9977d671da5cd8a07ee2f9937bdda0654c2b22fd528859044c79dbb496baa3";
 pub const SCHEMA_PACKAGE: &str = "lucid.v1";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
-pub enum Substrate {
+pub enum Category {
     #[default]
     Unspecified,
-    FormalDiscrete,
-    ContinuousMeasure,
-    SignalUncertainty,
-    PhysicalEnergy,
-    PerceptualEmbodied,
-    AdaptiveValue,
+    Tier1PerceptualAnchors,
+    Tier2LanguageSymbolic,
+    Tier3Structural,
+    Tier4ReasoningUncertainty,
+    Tier5ChangeAction,
+    Tier6Domain,
 }
 
-impl Substrate {
+impl Category {
     pub fn value(&self) -> i32 {
         match self {
             Self::Unspecified => 0,
-            Self::FormalDiscrete => 1,
-            Self::ContinuousMeasure => 2,
-            Self::SignalUncertainty => 3,
-            Self::PhysicalEnergy => 4,
-            Self::PerceptualEmbodied => 5,
-            Self::AdaptiveValue => 6,
+            Self::Tier1PerceptualAnchors => 1,
+            Self::Tier2LanguageSymbolic => 2,
+            Self::Tier3Structural => 3,
+            Self::Tier4ReasoningUncertainty => 4,
+            Self::Tier5ChangeAction => 5,
+            Self::Tier6Domain => 6,
         }
     }
 
     pub fn from_i32(value: i32) -> Option<Self> {
         match value {
             0 => Some(Self::Unspecified),
-            1 => Some(Self::FormalDiscrete),
-            2 => Some(Self::ContinuousMeasure),
-            3 => Some(Self::SignalUncertainty),
-            4 => Some(Self::PhysicalEnergy),
-            5 => Some(Self::PerceptualEmbodied),
-            6 => Some(Self::AdaptiveValue),
+            1 => Some(Self::Tier1PerceptualAnchors),
+            2 => Some(Self::Tier2LanguageSymbolic),
+            3 => Some(Self::Tier3Structural),
+            4 => Some(Self::Tier4ReasoningUncertainty),
+            5 => Some(Self::Tier5ChangeAction),
+            6 => Some(Self::Tier6Domain),
             _ => None,
         }
     }
 
     pub fn as_str_name(&self) -> &'static str {
         match self {
-            Self::Unspecified => "SUBSTRATE_UNSPECIFIED",
-            Self::FormalDiscrete => "SUBSTRATE_FORMAL_DISCRETE",
-            Self::ContinuousMeasure => "SUBSTRATE_CONTINUOUS_MEASURE",
-            Self::SignalUncertainty => "SUBSTRATE_SIGNAL_UNCERTAINTY",
-            Self::PhysicalEnergy => "SUBSTRATE_PHYSICAL_ENERGY",
-            Self::PerceptualEmbodied => "SUBSTRATE_PERCEPTUAL_EMBODIED",
-            Self::AdaptiveValue => "SUBSTRATE_ADAPTIVE_VALUE",
+            Self::Unspecified => "CATEGORY_UNSPECIFIED",
+            Self::Tier1PerceptualAnchors => "CATEGORY_TIER1_PERCEPTUAL_ANCHORS",
+            Self::Tier2LanguageSymbolic => "CATEGORY_TIER2_LANGUAGE_SYMBOLIC",
+            Self::Tier3Structural => "CATEGORY_TIER3_STRUCTURAL",
+            Self::Tier4ReasoningUncertainty => "CATEGORY_TIER4_REASONING_UNCERTAINTY",
+            Self::Tier5ChangeAction => "CATEGORY_TIER5_CHANGE_ACTION",
+            Self::Tier6Domain => "CATEGORY_TIER6_DOMAIN",
         }
     }
 
     pub fn short_name(&self) -> &'static str {
         match self {
             Self::Unspecified => "UNSPECIFIED",
-            Self::FormalDiscrete => "FORMAL_DISCRETE",
-            Self::ContinuousMeasure => "CONTINUOUS_MEASURE",
-            Self::SignalUncertainty => "SIGNAL_UNCERTAINTY",
-            Self::PhysicalEnergy => "PHYSICAL_ENERGY",
-            Self::PerceptualEmbodied => "PERCEPTUAL_EMBODIED",
-            Self::AdaptiveValue => "ADAPTIVE_VALUE",
+            Self::Tier1PerceptualAnchors => "TIER1_PERCEPTUAL_ANCHORS",
+            Self::Tier2LanguageSymbolic => "TIER2_LANGUAGE_SYMBOLIC",
+            Self::Tier3Structural => "TIER3_STRUCTURAL",
+            Self::Tier4ReasoningUncertainty => "TIER4_REASONING_UNCERTAINTY",
+            Self::Tier5ChangeAction => "TIER5_CHANGE_ACTION",
+            Self::Tier6Domain => "TIER6_DOMAIN",
         }
     }
 
     pub fn from_text_name(s: &str) -> crate::Result<Self> {
         let up = s.to_ascii_uppercase();
         match up.as_str() {
-            "SUBSTRATE_UNSPECIFIED" | "UNSPECIFIED" => Ok(Self::Unspecified),
-            "SUBSTRATE_FORMAL_DISCRETE" | "FORMAL_DISCRETE" => Ok(Self::FormalDiscrete),
-            "SUBSTRATE_CONTINUOUS_MEASURE" | "CONTINUOUS_MEASURE" => Ok(Self::ContinuousMeasure),
-            "SUBSTRATE_SIGNAL_UNCERTAINTY" | "SIGNAL_UNCERTAINTY" => Ok(Self::SignalUncertainty),
-            "SUBSTRATE_PHYSICAL_ENERGY" | "PHYSICAL_ENERGY" => Ok(Self::PhysicalEnergy),
-            "SUBSTRATE_PERCEPTUAL_EMBODIED" | "PERCEPTUAL_EMBODIED" => Ok(Self::PerceptualEmbodied),
-            "SUBSTRATE_ADAPTIVE_VALUE" | "ADAPTIVE_VALUE" => Ok(Self::AdaptiveValue),
-            _ => Err(rt::unknown_enum_err("Substrate", s)),
+            "CATEGORY_UNSPECIFIED" | "UNSPECIFIED" => Ok(Self::Unspecified),
+            "CATEGORY_TIER1_PERCEPTUAL_ANCHORS" | "TIER1_PERCEPTUAL_ANCHORS" => Ok(Self::Tier1PerceptualAnchors),
+            "CATEGORY_TIER2_LANGUAGE_SYMBOLIC" | "TIER2_LANGUAGE_SYMBOLIC" => Ok(Self::Tier2LanguageSymbolic),
+            "CATEGORY_TIER3_STRUCTURAL" | "TIER3_STRUCTURAL" => Ok(Self::Tier3Structural),
+            "CATEGORY_TIER4_REASONING_UNCERTAINTY" | "TIER4_REASONING_UNCERTAINTY" => Ok(Self::Tier4ReasoningUncertainty),
+            "CATEGORY_TIER5_CHANGE_ACTION" | "TIER5_CHANGE_ACTION" => Ok(Self::Tier5ChangeAction),
+            "CATEGORY_TIER6_DOMAIN" | "TIER6_DOMAIN" => Ok(Self::Tier6Domain),
+            _ => Err(rt::unknown_enum_err("Category", s)),
         }
     }
 }
 
-impl rt::ProtoEnum for Substrate {
+impl rt::ProtoEnum for Category {
     fn value(&self) -> i32 {
         self.value()
     }
@@ -1533,7 +1533,7 @@ pub struct Framework {
     pub id: String,
     pub title: String,
     pub summary: String,
-    pub substrate: Substrate,
+    pub category: Category,
     pub status: FrameworkStatus,
     pub core: Option<Core>,
     pub precedence: String,
@@ -1549,7 +1549,7 @@ impl Framework {
         rt::put_string(&mut out, 1, &self.id);
         rt::put_string(&mut out, 2, &self.title);
         rt::put_string(&mut out, 3, &self.summary);
-        rt::put_penum(&mut out, 4, self.substrate);
+        rt::put_penum(&mut out, 4, self.category);
         rt::put_penum(&mut out, 5, self.status);
         if let Some(m) = &self.core {
             rt::put_msg(&mut out, 6, &m.encode_to_vec());
@@ -1578,8 +1578,8 @@ impl Framework {
                 2 => out.title = r.string(wt, "Framework.title")?,
                 3 => out.summary = r.string(wt, "Framework.summary")?,
                 4 => {
-                    let e = r.enum_value(wt, "Framework.substrate", Substrate::from_i32)?;
-                    out.substrate = e;
+                    let e = r.enum_value(wt, "Framework.category", Category::from_i32)?;
+                    out.category = e;
                 }
                 5 => {
                     let e = r.enum_value(wt, "Framework.status", FrameworkStatus::from_i32)?;
@@ -1618,8 +1618,8 @@ impl Framework {
         let id = r.take_string("id")?.unwrap_or_default();
         let title = r.take_string("title")?.unwrap_or_default();
         let summary = r.take_string("summary")?.unwrap_or_default();
-        let substrate = match r.take_string("substrate")? {
-            Some(s) => Substrate::from_text_name(&s)?,
+        let category = match r.take_string("category")? {
+            Some(s) => Category::from_text_name(&s)?,
             None => Default::default(),
         };
         let status = match r.take_string("status")? {
@@ -1648,7 +1648,7 @@ impl Framework {
             "id",
             "title",
             "summary",
-            "substrate",
+            "category",
             "status",
             "core",
             "precedence",
@@ -1661,7 +1661,7 @@ impl Framework {
             id,
             title,
             summary,
-            substrate,
+            category,
             status,
             core,
             precedence,
@@ -1682,7 +1682,7 @@ impl Framework {
         rt::emit_str(out, depth, "id", &self.id);
         rt::emit_str(out, depth, "title", &self.title);
         rt::emit_str(out, depth, "summary", &self.summary);
-        rt::emit_penum(out, depth, "substrate", self.substrate);
+        rt::emit_penum(out, depth, "category", self.category);
         rt::emit_penum(out, depth, "status", self.status);
         if let Some(item) = &self.core {
             rt::emit_msg_start(out, depth, "core");

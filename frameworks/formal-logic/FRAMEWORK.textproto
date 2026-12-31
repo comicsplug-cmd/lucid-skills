@@ -1,62 +1,64 @@
 id: "formal-logic"
 title: "Formal Logic"
-summary: "Governs formal logic as an invariant structure. Relative to any formal system with a consequence relation: validity preserves truth across all interpretations; soundness requires true premises as well as valid inference."
-substrate: SUBSTRATE_FORMAL_DISCRETE
+summary: "Governs formal logic as an invariant structure. Relative to a well-formed symbolic language paired with a class of interpretations, a statement's semantic consequence is fixed by truth across every interpretation satisfying the premises, while derivability is fixed by finite syntactic rule applications; a sound inference discipline never yields a conclusion that some interpretation satisfying all premises falsifies, and a complete one omits no such semantic consequence."
+category: CATEGORY_TIER2_LANGUAGE_SYMBOLIC
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to any formal system with a consequence relation: validity preserves truth across all interpretations; soundness requires true premises as well as valid inference."
-  primitives: "proposition"
-  primitives: "quantifier"
-  primitives: "interpretation"
-  primitives: "validity"
-  primitives: "entailment"
-  primitives: "soundness"
-  composition_rules: "premises entail a conclusion when every model of the premises is a model of the conclusion; quantifiers bind variables over a domain"
-  forbidden: "a valid argument has a false conclusion when all premises are true"
-  forbidden: "soundness follows from validity alone"
-  forbidden: "a contradiction entails every statement only in a paraconsistent system"
+  conditional_statement: "Relative to a well-formed symbolic language paired with a class of interpretations, a statement's semantic consequence is fixed by truth across every interpretation satisfying the premises, while derivability is fixed by finite syntactic rule applications; a sound inference discipline never yields a conclusion that some interpretation satisfying all premises falsifies, and a complete one omits no such semantic consequence."
+  primitives: "Well-formed formula as syntactically licensed expression"
+  primitives: "Atomic statement, connective, and quantifier"
+  primitives: "Interpretation or structure assigning meanings and a domain"
+  primitives: "Satisfaction of a formula under an interpretation"
+  primitives: "Validity and semantic entailment across all satisfying interpretations"
+  primitives: "Axiom schema and truth-preserving inference rule"
+  primitives: "Derivation as a finite justification sequence and consistency"
+  composition_rules: "Atomic statements compose via connectives and quantifiers into well-formed formulas, and interpretations evaluate those formulas compositionally to determine satisfaction; axioms and rules of inference compose into finite derivations, and soundness requires every rule to preserve satisfaction while completeness requires every semantic consequence to be derivable."
+  forbidden: "Deriving a conclusion from premises for which there exists a countermodel satisfying every premise and falsifying the conclusion"
+  forbidden: "Treating validity of an argument as evidence that its premises are true (confusing validity with soundness of an argument)"
+  forbidden: "Applying substitution that captures a free variable or universal generalization on a variable free in an undischarged assumption"
+  forbidden: "Claiming that a consistent, effectively axiomatized theory extending basic arithmetic decides every arithmetic sentence (confusing completeness of the calculus with completeness of a theory)"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: proposition, quantifier, interpretation, validity, entailment, soundness. Forbidden: a valid argument has a false conclusion when all premises are true."
+    evidence: "Primitives (Well-formed formula as syntactically licensed expression, Atomic statement, connective, and quantifier, Interpretation or structure assigning meanings and a domain, Satisfaction of a formula under an interpretation, Validity and semantic entailment across all satisfying interpretations, Axiom schema and truth-preserving inference rule, Derivation as a finite justification sequence and consistency) and forbidden cases (Deriving a conclusion from premises for which there exists a countermodel satisfying every premise and falsifying the conclusion) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: proposition, quantifier, interpretation, validity, entailment, soundness. Forbidden: a valid argument has a false conclusion when all premises are true."
+    evidence: "Primitives: Well-formed formula as syntactically licensed expression, Atomic statement, connective, and quantifier, Interpretation or structure assigning meanings and a domain, Satisfaction of a formula under an interpretation, Validity and semantic entailment across all satisfying interpretations, Axiom schema and truth-preserving inference rule, Derivation as a finite justification sequence and consistency. Composition: Atomic statements compose via connectives and quantifiers into well-formed formulas, and interpretations evaluate those formulas compositionally to determine satisfaction; axioms and rules of inference compose into finite derivations, and soundness requires every rule to preserve satisfaction while completeness requires every semantic consequence to be derivable."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: proposition, quantifier, interpretation, validity, entailment, soundness. Forbidden: a valid argument has a false conclusion when all premises are true."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: Deriving a conclusion from premises for which there exists a countermodel satisfying every premise and falsifying the conclusion."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: proposition, quantifier, interpretation, validity, entailment, soundness. Forbidden: a valid argument has a false conclusion when all premises are true."
+    evidence: "Forbidden: Deriving a conclusion from premises for which there exists a countermodel satisfying every premise and falsifying the conclusion; Treating validity of an argument as evidence that its premises are true (confusing validity with soundness of an argument). Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: proposition, quantifier, interpretation, validity, entailment, soundness. Forbidden: a valid argument has a false conclusion when all premises are true."
+    evidence: "Conditional core predicts unseen cases within declared scope: Classical deductive inference over interpreted formal languages (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: proposition, quantifier, interpretation, validity, entailment, soundness. Forbidden: a valid argument has a false conclusion when all premises are true."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Classical deductive inference over interpreted formal languages (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: proposition, quantifier, interpretation, validity, entailment, soundness. Forbidden: a valid argument has a false conclusion when all premises are true."
+    evidence: "Violating 'Deriving a conclusion from premises for which there exists a countermodel satisfying every premise and falsifying the conclusion' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +76,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "classical and non-classical formal systems (scope marker only)"
+    note: "Classical deductive inference over interpreted formal languages (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -83,7 +85,7 @@ core {
     note: "relations persist under change of measuring instrument or encoding"
   }
   verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "classical and non-classical formal systems (scope marker only)"
+  scope_marker: "Classical deductive inference over interpreted formal languages (scope marker only)"
 }
 signals {
   substrate: "logic"

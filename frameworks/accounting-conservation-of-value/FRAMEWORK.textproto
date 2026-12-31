@@ -1,62 +1,65 @@
 id: "accounting-conservation-of-value"
-title: "Accounting / Conservation-of-Value Theory"
-summary: "Governs accounting / conservation-of-value theory as an invariant structure. Relative to a closed double-entry ledger: every transaction preserves the balance identity; credits and debits record equal and opposite changes across accounts."
-substrate: SUBSTRATE_ADAPTIVE_VALUE
+title: "Accounting and Conservation of Value"
+summary: "Governs accounting and conservation of value as an invariant structure. Relative to an entity whose economic resources and obligations are recognized and measured in a common monetary unit, every recorded exchange affects at least two accounts with equal and opposite value, so the resources controlled always equal the claims of creditors plus the residual claim of owners."
+category: CATEGORY_TIER6_DOMAIN
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to a closed double-entry ledger: every transaction preserves the balance identity; credits and debits record equal and opposite changes across accounts."
-  primitives: "account"
-  primitives: "debit"
-  primitives: "credit"
-  primitives: "balance identity"
-  primitives: "stock"
-  primitives: "flow"
-  composition_rules: "each transaction posts equal debits and credits; stocks accumulate flows; the ledger balances iff total debits equal total credits"
-  forbidden: "a closed ledger posts unequal debits and credits"
-  forbidden: "a stock changes without a corresponding flow or transfer"
-  forbidden: "the balance identity depends on the choice of base currency"
+  conditional_statement: "Relative to an entity whose economic resources and obligations are recognized and measured in a common monetary unit, every recorded exchange affects at least two accounts with equal and opposite value, so the resources controlled always equal the claims of creditors plus the residual claim of owners."
+  primitives: "reporting entity boundary"
+  primitives: "asset as economic resource"
+  primitives: "liability as present obligation"
+  primitives: "equity as residual interest"
+  primitives: "double-entry transaction"
+  primitives: "income and expense"
+  primitives: "recognition and carrying amount"
+  composition_rules: "Each transaction is recorded as equal debits and credits across at least two accounts, which preserves the balance identity after every posting. Income and expenses flow into equity through the period result, while owner contributions and distributions change equity directly."
+  forbidden: "A balance sheet in which total recognized assets do not equal total liabilities plus total equity"
+  forbidden: "A journal entry posting a single-sided value without an equal and opposite counterpart entry"
+  forbidden: "Treating owner contributions or distributions as revenue or expense"
+  forbidden: "Recording cash received before performance as revenue instead of a liability"
+  forbidden: "Assuming a balanced trial balance proves that no transaction was omitted or posted to the wrong accounts"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: account, debit, credit, balance identity, stock, flow. Forbidden: a closed ledger posts unequal debits and credits."
+    evidence: "Primitives (reporting entity boundary, asset as economic resource, liability as present obligation, equity as residual interest, double-entry transaction, income and expense, recognition and carrying amount) and forbidden cases (A balance sheet in which total recognized assets do not equal total liabilities plus total equity) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: account, debit, credit, balance identity, stock, flow. Forbidden: a closed ledger posts unequal debits and credits."
+    evidence: "Primitives: reporting entity boundary, asset as economic resource, liability as present obligation, equity as residual interest, double-entry transaction, income and expense, recognition and carrying amount. Composition: Each transaction is recorded as equal debits and credits across at least two accounts, which preserves the balance identity after every posting. Income and expenses flow into equity through the period result, while owner contributions and distributions change equity directly."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: account, debit, credit, balance identity, stock, flow. Forbidden: a closed ledger posts unequal debits and credits."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A balance sheet in which total recognized assets do not equal total liabilities plus total equity."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: account, debit, credit, balance identity, stock, flow. Forbidden: a closed ledger posts unequal debits and credits."
+    evidence: "Forbidden: A balance sheet in which total recognized assets do not equal total liabilities plus total equity; A journal entry posting a single-sided value without an equal and opposite counterpart entry. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: account, debit, credit, balance identity, stock, flow. Forbidden: a closed ledger posts unequal debits and credits."
+    evidence: "Conditional core predicts unseen cases within declared scope: Double-entry financial accounting for a defined reporting entity (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: account, debit, credit, balance identity, stock, flow. Forbidden: a closed ledger posts unequal debits and credits."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Double-entry financial accounting for a defined reporting entity (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: account, debit, credit, balance identity, stock, flow. Forbidden: a closed ledger posts unequal debits and credits."
+    evidence: "Violating 'A balance sheet in which total recognized assets do not equal total liabilities plus total equity' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +77,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "double-entry bookkeeping, token ledgers, inventory accounting (scope marker only)"
+    note: "Double-entry financial accounting for a defined reporting entity (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -83,7 +86,7 @@ core {
     note: "relations persist under change of measuring instrument or encoding"
   }
   verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
-  scope_marker: "double-entry bookkeeping, token ledgers, inventory accounting (scope marker only)"
+  scope_marker: "Double-entry financial accounting for a defined reporting entity (scope marker only)"
 }
 signals {
   substrate: "accounting"

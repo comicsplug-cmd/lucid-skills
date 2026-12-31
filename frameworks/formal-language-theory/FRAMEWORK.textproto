@@ -1,61 +1,64 @@
 id: "formal-language-theory"
 title: "Formal Language Theory"
-summary: "Governs formal language theory as an invariant structure. Relative to any finite symbol alphabet: strings, grammars, and automata define which sequences are generable and decidable; the Chomsky hierarchy bounds what classes of machines can recognise."
-substrate: SUBSTRATE_FORMAL_DISCRETE
+summary: "Governs formal language theory as an invariant structure. Relative to streams of discrete symbols processed by a recognizer with a fixed memory discipline, symbol membership in a language is determined solely by the ordered sequence of symbols and the recognizer's finite control together with its allowed auxiliary memory; a memory discipline that can carry an unbounded count or stack of symbols decides strictly more languages than one restricted to a bounded number of states, and each such level is provably separated from the next."
+category: CATEGORY_TIER2_LANGUAGE_SYMBOLIC
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to any finite symbol alphabet: strings, grammars, and automata define which sequences are generable and decidable; the Chomsky hierarchy bounds what classes of machines can recognise."
-  primitives: "alphabet"
-  primitives: "string"
-  primitives: "grammar"
-  primitives: "automaton"
-  primitives: "production rule"
-  composition_rules: "productions generate strings from a start symbol; automata accept or reject strings by state transition; machine classes form a strict hierarchy of recognition power"
-  forbidden: "a finite automaton recognises arbitrarily nested balanced delimiters"
-  forbidden: "a grammar generates a string outside its derivation"
-  forbidden: "recognition power is independent of the machine model"
+  conditional_statement: "Relative to streams of discrete symbols processed by a recognizer with a fixed memory discipline, symbol membership in a language is determined solely by the ordered sequence of symbols and the recognizer's finite control together with its allowed auxiliary memory; a memory discipline that can carry an unbounded count or stack of symbols decides strictly more languages than one restricted to a bounded number of states, and each such level is provably separated from the next."
+  primitives: "Finite alphabet of discrete symbols"
+  primitives: "Strings as finite ordered sequences of symbols"
+  primitives: "Language as a set of strings over an alphabet"
+  primitives: "Grammar as finite rewriting rules that generate strings"
+  primitives: "Automaton as finite states, transitions, and an acceptance condition"
+  primitives: "Auxiliary memory discipline (bounded state, stack, or unbounded tape)"
+  primitives: "Membership decision for a string against a language"
+  composition_rules: "Symbols concatenate into strings and grammars compose finite rewriting rules into derivations that generate a language; automata compose finite control transitions with one memory discipline to accept exactly a language, so closure operations such as union, concatenation, and repetition preserve a class while adding unbounded memory strictly enlarges the class of decidable languages."
+  forbidden: "A bounded-state recognizer deciding balanced nested delimiters or unbounded equal-count matching such as equal numbers of opening and closing brackets"
+  forbidden: "Inferring regularity from passing the pumping lemma (using a necessary condition as a sufficient one)"
+  forbidden: "A context-free grammar enforcing three-way cross-boundary counting such as equal counts of three distinct symbol blocks"
+  forbidden: "Assigning a claimed membership proof to a language class whose recognizing machine lacks the required memory discipline"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: alphabet, string, grammar, automaton, production rule. Forbidden: a finite automaton recognises arbitrarily nested balanced delimiters."
+    evidence: "Primitives (Finite alphabet of discrete symbols, Strings as finite ordered sequences of symbols, Language as a set of strings over an alphabet, Grammar as finite rewriting rules that generate strings, Automaton as finite states, transitions, and an acceptance condition, Auxiliary memory discipline (bounded state, stack, or unbounded tape), Membership decision for a string against a language) and forbidden cases (A bounded-state recognizer deciding balanced nested delimiters or unbounded equal-count matching such as equal numbers of opening and closing brackets) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: alphabet, string, grammar, automaton, production rule. Forbidden: a finite automaton recognises arbitrarily nested balanced delimiters."
+    evidence: "Primitives: Finite alphabet of discrete symbols, Strings as finite ordered sequences of symbols, Language as a set of strings over an alphabet, Grammar as finite rewriting rules that generate strings, Automaton as finite states, transitions, and an acceptance condition, Auxiliary memory discipline (bounded state, stack, or unbounded tape), Membership decision for a string against a language. Composition: Symbols concatenate into strings and grammars compose finite rewriting rules into derivations that generate a language; automata compose finite control transitions with one memory discipline to accept exactly a language, so closure operations such as union, concatenation, and repetition preserve a class while adding unbounded memory strictly enlarges the class of decidable languages."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: alphabet, string, grammar, automaton, production rule. Forbidden: a finite automaton recognises arbitrarily nested balanced delimiters."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A bounded-state recognizer deciding balanced nested delimiters or unbounded equal-count matching such as equal numbers of opening and closing brackets."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: alphabet, string, grammar, automaton, production rule. Forbidden: a finite automaton recognises arbitrarily nested balanced delimiters."
+    evidence: "Forbidden: A bounded-state recognizer deciding balanced nested delimiters or unbounded equal-count matching such as equal numbers of opening and closing brackets; Inferring regularity from passing the pumping lemma (using a necessary condition as a sufficient one). Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: alphabet, string, grammar, automaton, production rule. Forbidden: a finite automaton recognises arbitrarily nested balanced delimiters."
+    evidence: "Conditional core predicts unseen cases within declared scope: Symbolic stream processing on finite-control digital machines with a chosen memory discipline (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: alphabet, string, grammar, automaton, production rule. Forbidden: a finite automaton recognises arbitrarily nested balanced delimiters."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Symbolic stream processing on finite-control digital machines with a chosen memory discipline (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: alphabet, string, grammar, automaton, production rule. Forbidden: a finite automaton recognises arbitrarily nested balanced delimiters."
+    evidence: "Violating 'A bounded-state recognizer deciding balanced nested delimiters or unbounded equal-count matching such as equal numbers of opening and closing brackets' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -73,7 +76,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "finite-memory machines and silicon architectures (scope marker only)"
+    note: "Symbolic stream processing on finite-control digital machines with a chosen memory discipline (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -82,7 +85,7 @@ core {
     note: "relations persist under change of measuring instrument or encoding"
   }
   verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "finite-memory machines and silicon architectures (scope marker only)"
+  scope_marker: "Symbolic stream processing on finite-control digital machines with a chosen memory discipline (scope marker only)"
 }
 signals {
   substrate: "syntax"

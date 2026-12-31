@@ -1,0 +1,115 @@
+id: "cartography"
+title: "Cartography and Projection Distortion"
+summary: "Governs cartography and projection distortion as an invariant structure. Relative to a curved reference surface and a plane map surface, a projection is a systematic transformation that cannot preserve local angle, area, distance, and direction all at once. Every flat map therefore embodies a declared choice of which geometric property is held true and which distortion is accepted."
+category: CATEGORY_TIER6_DOMAIN
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a curved reference surface and a plane map surface, a projection is a systematic transformation that cannot preserve local angle, area, distance, and direction all at once. Every flat map therefore embodies a declared choice of which geometric property is held true and which distortion is accepted."
+  primitives: "reference ellipsoid or sphere"
+  primitives: "geodetic coordinates"
+  primitives: "developable surface"
+  primitives: "projection transformation"
+  primitives: "scale factor"
+  primitives: "standard line or point"
+  primitives: "distortion of area, angle, distance, and direction"
+  composition_rules: "A projection maps graticule coordinates onto a plane through a chosen family and parameterization whose standard lines or points anchor true scale. Distortion grows away from those anchors with surface curvature, so conformal, equal-area, equidistant, and compromise properties trade off within one transformation."
+  forbidden: "A flat world map claimed to be simultaneously conformal and equal-area"
+  forbidden: "Measuring projected areas or distances and reporting them as ground values without stating the projection and datum"
+  forbidden: "Treating an equidistant projection as preserving all pairwise distances"
+  forbidden: "Computing area on a conformal display projection such as Web Mercator instead of geodesically or in an equal-area projection"
+  forbidden: "Combining coordinates from different datums or projection zones without a datum and zone transformation"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (reference ellipsoid or sphere, geodetic coordinates, developable surface, projection transformation, scale factor, standard line or point, distortion of area, angle, distance, and direction) and forbidden cases (A flat world map claimed to be simultaneously conformal and equal-area) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: reference ellipsoid or sphere, geodetic coordinates, developable surface, projection transformation, scale factor, standard line or point, distortion of area, angle, distance, and direction. Composition: A projection maps graticule coordinates onto a plane through a chosen family and parameterization whose standard lines or points anchor true scale. Distortion grows away from those anchors with surface curvature, so conformal, equal-area, equidistant, and compromise properties trade off within one transformation."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A flat world map claimed to be simultaneously conformal and equal-area."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: A flat world map claimed to be simultaneously conformal and equal-area; Measuring projected areas or distances and reporting them as ground values without stating the projection and datum. Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Planar representation of an ellipsoidal Earth (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Planar representation of an ellipsoidal Earth (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'A flat world map claimed to be simultaneously conformal and equal-area' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Planar representation of an ellipsoidal Earth (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "Planar representation of an ellipsoidal Earth (scope marker only)"
+}
+signals {
+  substrate: "cartography"
+  detection: DETECTION_KIND_LITERAL
+  token: "projection"
+  rationale: "map projection is in play"
+}
+signals {
+  substrate: "cartography"
+  detection: DETECTION_KIND_LITERAL
+  token: "coordinates"
+  rationale: "coordinate frames are in play"
+}
+signals {
+  substrate: "cartography"
+  detection: DETECTION_KIND_LITERAL
+  token: "map"
+  rationale: "spatial mapping is in play"
+}
+signals {
+  substrate: "cartography"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "crs-mismatch"
+  rationale: "named failure: combining coordinates from different reference frames"
+}
+schema_version: "1"

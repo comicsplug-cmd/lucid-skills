@@ -1,62 +1,64 @@
 id: "evolutionary-dynamics"
 title: "Evolutionary Dynamics"
-summary: "Governs evolutionary dynamics as an invariant structure. Relative to a replicating population with heritable variation: differential retention changes frequencies over generations; fitness landscapes constrain which variants can be reached."
-substrate: SUBSTRATE_ADAPTIVE_VALUE
+summary: "Governs evolutionary dynamics as an invariant structure. Relative to a population of heritable variants whose reproductive success depends on their frequency among interacting types, the composition changes according to the differential success of those variants, and a type entirely absent from the population cannot reappear unless a mutation or immigration process introduces it."
+category: CATEGORY_TIER6_DOMAIN
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to a replicating population with heritable variation: differential retention changes frequencies over generations; fitness landscapes constrain which variants can be reached."
-  primitives: "variant"
-  primitives: "replication"
-  primitives: "selection"
-  primitives: "retention"
-  primitives: "fitness landscape"
-  primitives: "frequency"
-  composition_rules: "variants replicate with heritable differences; selection weights replication by fitness; mutation introduces new variants"
-  forbidden: "a variant with lower fitness increases without an advantage"
-  forbidden: "selection acts on traits with zero heritability"
-  forbidden: "fitness is defined independently of the environment"
+  conditional_statement: "Relative to a population of heritable variants whose reproductive success depends on their frequency among interacting types, the composition changes according to the differential success of those variants, and a type entirely absent from the population cannot reappear unless a mutation or immigration process introduces it."
+  primitives: "heritable type or strategy"
+  primitives: "population frequency"
+  primitives: "fitness or reproductive success"
+  primitives: "frequency-dependent payoff"
+  primitives: "mean population fitness"
+  primitives: "invasion and stability"
+  primitives: "mutation or importation"
+  composition_rules: "Each type's per-capita growth rate is its payoff advantage over the population mean, so frequencies remain nonnegative and sum to one as above-average types rise and below-average types decline. Rest points of this dynamics correspond to Nash equilibria, with invasion resistance distinguishing evolutionarily stable states."
+  forbidden: "A strategy at exactly zero frequency spontaneously increasing under pure replication with no mutation or immigration"
+  forbidden: "Population frequencies that become negative or fail to sum to one under selection alone"
+  forbidden: "Declaring a rest point evolutionarily stable from local dynamical stability alone without testing invasion by a rare mutant"
+  forbidden: "Assigning a fixed fitness to a type in a frequency-dependent game while ignoring the composition of the population it encounters"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: variant, replication, selection, retention, fitness landscape, frequency. Forbidden: a variant with lower fitness increases without an advantage."
+    evidence: "Primitives (heritable type or strategy, population frequency, fitness or reproductive success, frequency-dependent payoff, mean population fitness, invasion and stability, mutation or importation) and forbidden cases (A strategy at exactly zero frequency spontaneously increasing under pure replication with no mutation or immigration) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: variant, replication, selection, retention, fitness landscape, frequency. Forbidden: a variant with lower fitness increases without an advantage."
+    evidence: "Primitives: heritable type or strategy, population frequency, fitness or reproductive success, frequency-dependent payoff, mean population fitness, invasion and stability, mutation or importation. Composition: Each type's per-capita growth rate is its payoff advantage over the population mean, so frequencies remain nonnegative and sum to one as above-average types rise and below-average types decline. Rest points of this dynamics correspond to Nash equilibria, with invasion resistance distinguishing evolutionarily stable states."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: variant, replication, selection, retention, fitness landscape, frequency. Forbidden: a variant with lower fitness increases without an advantage."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A strategy at exactly zero frequency spontaneously increasing under pure replication with no mutation or immigration."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: variant, replication, selection, retention, fitness landscape, frequency. Forbidden: a variant with lower fitness increases without an advantage."
+    evidence: "Forbidden: A strategy at exactly zero frequency spontaneously increasing under pure replication with no mutation or immigration; Population frequencies that become negative or fail to sum to one under selection alone. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: variant, replication, selection, retention, fitness landscape, frequency. Forbidden: a variant with lower fitness increases without an advantage."
+    evidence: "Conditional core predicts unseen cases within declared scope: Frequency-dependent selection in large well-mixed replicating populations (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: variant, replication, selection, retention, fitness landscape, frequency. Forbidden: a variant with lower fitness increases without an advantage."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Frequency-dependent selection in large well-mixed replicating populations (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: variant, replication, selection, retention, fitness landscape, frequency. Forbidden: a variant with lower fitness increases without an advantage."
+    evidence: "Violating 'A strategy at exactly zero frequency spontaneously increasing under pure replication with no mutation or immigration' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +76,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "genes, firms, ideas, and algorithms under variation and retention (scope marker only)"
+    note: "Frequency-dependent selection in large well-mixed replicating populations (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -82,8 +84,8 @@ core {
     result: "pass"
     note: "relations persist under change of measuring instrument or encoding"
   }
-  verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "genes, firms, ideas, and algorithms under variation and retention (scope marker only)"
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "Frequency-dependent selection in large well-mixed replicating populations (scope marker only)"
 }
 signals {
   substrate: "evolution"

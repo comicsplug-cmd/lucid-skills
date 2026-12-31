@@ -1,0 +1,28 @@
+id: "interval-and-epoch"
+title: "Timestamped event logging on a networked server"
+summary: "The core appears through UTC-labelled instants with monotonic interval timing (scope marker only)."
+scope_marker: "UTC-labelled instants with monotonic interval timing (scope marker only)"
+signals {
+  substrate: "time"
+  detection: DETECTION_KIND_LITERAL
+  token: "timestamp"
+  rationale: "instants are in play"
+}
+signals {
+  substrate: "time"
+  detection: DETECTION_KIND_LITERAL
+  token: "schedule"
+  rationale: "ordering and periods are in play"
+}
+signals {
+  substrate: "time"
+  detection: DETECTION_KIND_LITERAL
+  token: "timezone"
+  rationale: "civil time mapping is in play"
+}
+signals {
+  substrate: "time"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "naive-timestamp"
+  rationale: "named failure: treating a local or naive timestamp as a global instant"
+}

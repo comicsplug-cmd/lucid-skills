@@ -1,0 +1,28 @@
+id: "unit-and-tolerance"
+title: "Calibration of a laboratory balance against an SI-traceable mass standard"
+summary: "The core appears through Mass comparison chain linked to the fixed Planck constant (scope marker only)."
+scope_marker: "Mass comparison chain linked to the fixed Planck constant (scope marker only)"
+signals {
+  substrate: "metrology"
+  detection: DETECTION_KIND_LITERAL
+  token: "tolerance"
+  rationale: "tolerance and limits are in play"
+}
+signals {
+  substrate: "metrology"
+  detection: DETECTION_KIND_LITERAL
+  token: "calibration"
+  rationale: "traceability is in play"
+}
+signals {
+  substrate: "metrology"
+  detection: DETECTION_KIND_LITERAL
+  token: "unit"
+  rationale: "units are in play"
+}
+signals {
+  substrate: "metrology"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unit-mismatch"
+  rationale: "named failure: combining incompatible units"
+}

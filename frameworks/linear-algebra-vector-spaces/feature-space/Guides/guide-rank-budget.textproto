@@ -1,0 +1,46 @@
+id: "guide-rank-budget"
+instantiation_id: "feature-space"
+title: "Check the rank budget before designing an embedding or projection"
+convention_class: "threshold"
+cites_core_constraint: "A rank exceeding the smaller of the row count and column count of a matrix, or a set of more linearly independent vectors than the dimension of the ambient space"
+statement: "For an m-by-n matrix, the rank equals the number of pivots and cannot exceed the smaller of m and n; size any embedding or projection so its attainable rank matches the intended number of independent directions."
+violation: "Projecting a 768-dimensional embedding into a 32-dimensional output matrix while claiming 64 independent latent features, or asserting more mutually independent feature vectors than the ambient dimension."
+consequence: "The claimed rank is impossible, so the surplus directions are necessarily linear combinations of the others; capacity, invertibility, and separability arguments built on those directions are invalid."
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_LITERAL
+  token: "vector"
+  rationale: "vector composition is in play"
+}
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_LITERAL
+  token: "matrix"
+  rationale: "linear maps are in play"
+}
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_LITERAL
+  token: "embedding"
+  rationale: "feature vectors are in play"
+}
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "rank-collapse"
+  rationale: "named failure: multiplying through a rank-deficient factor"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "Perform elimination to echelon form, count pivots to obtain rank r, and compare r with min(m, n) and with the number of independent directions claimed."
+  pass_condition: "0 <= r <= min(m, n) and r equals the claimed number of independent directions."
+  limit: "Exact under symbolic arithmetic; with floating-point data a pivot or singular-value cutoff makes numerical rank sensitive and cannot separate very small singular values from exact zero."
+}
+out_of_scope {
+  topic: "Selecting an optimal truncated-SVD approximation error"
+  reason: "Rank bounds are hard dimensional constraints, whereas approximation quality depends on a separate spectral-decay analysis."
+}
+citations {
+  source_id: "kg-linear-strang"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

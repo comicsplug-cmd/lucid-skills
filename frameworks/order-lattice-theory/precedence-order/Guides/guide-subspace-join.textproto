@@ -1,0 +1,34 @@
+id: "guide-subspace-join"
+instantiation_id: "precedence-order"
+title: "Compute join as closure of the union, not raw union"
+convention_class: "interface"
+cites_core_constraint: "Assuming set union and intersection implement join and meet for an arbitrary family of subsets or subspaces (for subspaces the join is the span of the union), or assuming distributivity for a non-distributive lattice such as the subspace lattice"
+statement: "When elements are subspaces such as embedding spans or linear capability hulls, define join as the smallest closed space containing both operands (the span of the union) and meet as intersection, and do not apply distributive identities valid only in Boolean set lattices."
+violation: "Taking the join of two one-dimensional embedding subspaces to be their plain set union produces a set that is not a subspace and therefore has no dimension or common type."
+consequence: "Rank and dimension bookkeeping fails, composing linear maps through the merged type is undefined, and distributive simplification of constraints yields incorrect results."
+signals {
+  substrate: "order"
+  detection: DETECTION_KIND_LITERAL
+  token: "precedence"
+  rationale: "precedence ordering is in play"
+}
+signals {
+  substrate: "order"
+  detection: DETECTION_KIND_LITERAL
+  token: "rank"
+  rationale: "rank ordering is in play"
+}
+verify {
+  form: VERIFY_FORM_CATEGORICAL
+  criterion: "Check that each join and meet result is closed under the ambient closure operator and is the least or greatest such element above or below its operands."
+  pass_condition: "Every join equals the span of the union and every meet equals the intersection, with both results members of the declared subspace family."
+  limit: "Applies to closure-system lattices; it does not settle whether an arbitrary lattice is distributive or complemented."
+}
+out_of_scope {
+  topic: "Boolean algebra simplification of logical feature guards"
+  reason: "Boolean guard lattices are distributive set lattices where union and intersection do implement join and meet."
+}
+citations {
+  source_id: "kg-lattice-subspace"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

@@ -1,62 +1,64 @@
 id: "optics-wave-propagation"
-title: "Optics & Wave Propagation"
-summary: "Governs optics & wave propagation as an invariant structure. Relative to a wave-supporting medium: waves superpose, interfere, diffract, and refract according to wavelength and medium boundaries; polarisation constrains transverse oscillation."
-substrate: SUBSTRATE_PHYSICAL_ENERGY
+title: "Optics and Wave Propagation"
+summary: "Governs optics and wave propagation as an invariant structure. Relative to a linear medium in which a wave crosses an interface between regions of different propagation speed, the phase along the interface is continuous and the reflected and transmitted amplitudes are fixed by the medium mismatch and polarization. In a passive lossless interface the incident energy flux is partitioned between reflection and transmission without loss or creation."
+category: CATEGORY_TIER6_DOMAIN
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to a wave-supporting medium: waves superpose, interfere, diffract, and refract according to wavelength and medium boundaries; polarisation constrains transverse oscillation."
-  primitives: "wavelength"
-  primitives: "amplitude"
-  primitives: "phase"
-  primitives: "interference"
-  primitives: "diffraction"
-  primitives: "refraction"
-  composition_rules: "wave amplitudes superpose linearly; phase difference sets constructive or destructive interference; boundary conditions set refraction and diffraction"
-  forbidden: "two out-of-phase waves of equal amplitude reinforce"
-  forbidden: "a wave refracts without a change in medium speed"
-  forbidden: "polarisation applies to longitudinal waves"
+  conditional_statement: "Relative to a linear medium in which a wave crosses an interface between regions of different propagation speed, the phase along the interface is continuous and the reflected and transmitted amplitudes are fixed by the medium mismatch and polarization. In a passive lossless interface the incident energy flux is partitioned between reflection and transmission without loss or creation."
+  primitives: "wave phase"
+  primitives: "frequency and wavelength"
+  primitives: "refractive index"
+  primitives: "interface normal"
+  primitives: "polarization"
+  primitives: "energy flux"
+  primitives: "optical path"
+  composition_rules: "Matching tangential phase along the interface determines the refraction direction and the existence of a critical angle, while matching tangential field components determines reflection and transmission coefficients whose power fluxes sum to the incident power. Superposition governs interference among multiple optical paths."
+  forbidden: "A refracted ray whose tangential wave-vector component fails to match that of the incident ray"
+  forbidden: "A transmitted propagating ray into a lower-index medium for an incident angle above the critical angle"
+  forbidden: "Reflected plus transmitted power exceeding incident power at a passive lossless interface"
+  forbidden: "A change of frequency across a stationary interface between linear media"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: wavelength, amplitude, phase, interference, diffraction, refraction. Forbidden: two out-of-phase waves of equal amplitude reinforce."
+    evidence: "Primitives (wave phase, frequency and wavelength, refractive index, interface normal, polarization, energy flux, optical path) and forbidden cases (A refracted ray whose tangential wave-vector component fails to match that of the incident ray) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: wavelength, amplitude, phase, interference, diffraction, refraction. Forbidden: two out-of-phase waves of equal amplitude reinforce."
+    evidence: "Primitives: wave phase, frequency and wavelength, refractive index, interface normal, polarization, energy flux, optical path. Composition: Matching tangential phase along the interface determines the refraction direction and the existence of a critical angle, while matching tangential field components determines reflection and transmission coefficients whose power fluxes sum to the incident power. Superposition governs interference among multiple optical paths."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: wavelength, amplitude, phase, interference, diffraction, refraction. Forbidden: two out-of-phase waves of equal amplitude reinforce."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A refracted ray whose tangential wave-vector component fails to match that of the incident ray."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: wavelength, amplitude, phase, interference, diffraction, refraction. Forbidden: two out-of-phase waves of equal amplitude reinforce."
+    evidence: "Forbidden: A refracted ray whose tangential wave-vector component fails to match that of the incident ray; A transmitted propagating ray into a lower-index medium for an incident angle above the critical angle. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: wavelength, amplitude, phase, interference, diffraction, refraction. Forbidden: two out-of-phase waves of equal amplitude reinforce."
+    evidence: "Conditional core predicts unseen cases within declared scope: Linear wave propagation across dielectric interfaces (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: wavelength, amplitude, phase, interference, diffraction, refraction. Forbidden: two out-of-phase waves of equal amplitude reinforce."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Linear wave propagation across dielectric interfaces (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: wavelength, amplitude, phase, interference, diffraction, refraction. Forbidden: two out-of-phase waves of equal amplitude reinforce."
+    evidence: "Violating 'A refracted ray whose tangential wave-vector component fails to match that of the incident ray' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +76,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "electromagnetic, acoustic, and water waves (scope marker only)"
+    note: "Linear wave propagation across dielectric interfaces (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -82,8 +84,8 @@ core {
     result: "pass"
     note: "relations persist under change of measuring instrument or encoding"
   }
-  verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "electromagnetic, acoustic, and water waves (scope marker only)"
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "Linear wave propagation across dielectric interfaces (scope marker only)"
 }
 signals {
   substrate: "wave"

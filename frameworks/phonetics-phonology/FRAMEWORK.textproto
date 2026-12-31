@@ -1,0 +1,115 @@
+id: "phonetics-phonology"
+title: "Phonetics and Phonology"
+summary: "Governs phonetics and phonology as an invariant structure. Relative to a vocal apparatus that drives a periodic or turbulent source through a shapeable tract and a listener who maps the resulting spectrum onto language-specific contrasts, speech sounds are articulatory-acoustic events rather than fixed waveforms or written letters. The source sets periodicity and the tract imposes resonant peaks that track constriction and cavity shape, while the division of continuous acoustic variation into discrete phonological categories is supplied by the listener's language."
+category: CATEGORY_TIER1_PERCEPTUAL_ANCHORS
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a vocal apparatus that drives a periodic or turbulent source through a shapeable tract and a listener who maps the resulting spectrum onto language-specific contrasts, speech sounds are articulatory-acoustic events rather than fixed waveforms or written letters. The source sets periodicity and the tract imposes resonant peaks that track constriction and cavity shape, while the division of continuous acoustic variation into discrete phonological categories is supplied by the listener's language."
+  primitives: "glottal periodic or turbulent acoustic source"
+  primitives: "fundamental frequency from vocal fold periodicity"
+  primitives: "harmonic spectrum of the source"
+  primitives: "vocal tract resonant transfer function and formants"
+  primitives: "articulatory gestures of tongue, jaw, lips, and velum"
+  primitives: "temporal cues including voice onset time and segment duration"
+  primitives: "contrastive phonological categories of a particular language"
+  composition_rules: "The source supplies periodicity and harmonics, and the vocal tract filters them into formant peaks whose frequencies shift with tongue height, constriction frontness, and lip rounding; the first two formants carry most vowel identity while voicing and timing cues separate consonants. Listeners interpret these continuous cues relative to their language's category boundaries, so acoustic measurements and symbolic transcription are linked but distinct levels of description."
+  forbidden: "Treating a phonetic transcription symbol as the sound itself or as a universal acoustic waveform (symbol/sound conflation)"
+  forbidden: "Confusing fundamental frequency (pitch) with formant frequencies (vowel identity) (pitch-formant conflation)"
+  forbidden: "Assigning fixed absolute formant frequencies as universal vowel definitions across speakers instead of normalized F1-F2 positions (speaker-invariant formant error)"
+  forbidden: "Inferring a word's phonetic segments from its spelling rather than its acoustic signal (grapheme-phoneme conflation)"
+  forbidden: "Reading silence gaps in a spectrogram as word boundaries rather than stop-consonant closures (spectrogram boundary illusion)"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (glottal periodic or turbulent acoustic source, fundamental frequency from vocal fold periodicity, harmonic spectrum of the source, vocal tract resonant transfer function and formants, articulatory gestures of tongue, jaw, lips, and velum, temporal cues including voice onset time and segment duration, contrastive phonological categories of a particular language) and forbidden cases (Treating a phonetic transcription symbol as the sound itself or as a universal acoustic waveform (symbol/sound conflation)) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: glottal periodic or turbulent acoustic source, fundamental frequency from vocal fold periodicity, harmonic spectrum of the source, vocal tract resonant transfer function and formants, articulatory gestures of tongue, jaw, lips, and velum, temporal cues including voice onset time and segment duration, contrastive phonological categories of a particular language. Composition: The source supplies periodicity and harmonics, and the vocal tract filters them into formant peaks whose frequencies shift with tongue height, constriction frontness, and lip rounding; the first two formants carry most vowel identity while voicing and timing cues separate consonants. Listeners interpret these continuous cues relative to their language's category boundaries, so acoustic measurements and symbolic transcription are linked but distinct levels of description."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: Treating a phonetic transcription symbol as the sound itself or as a universal acoustic waveform (symbol/sound conflation)."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: Treating a phonetic transcription symbol as the sound itself or as a universal acoustic waveform (symbol/sound conflation); Confusing fundamental frequency (pitch) with formant frequencies (vowel identity) (pitch-formant conflation). Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Human vocal fold and supralaryngeal anatomy plus auditory categorical perception (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Human vocal fold and supralaryngeal anatomy plus auditory categorical perception (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'Treating a phonetic transcription symbol as the sound itself or as a universal acoustic waveform (symbol/sound conflation)' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Human vocal fold and supralaryngeal anatomy plus auditory categorical perception (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "Human vocal fold and supralaryngeal anatomy plus auditory categorical perception (scope marker only)"
+}
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_LITERAL
+  token: "phoneme"
+  rationale: "phonemic categories are in play"
+}
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_LITERAL
+  token: "formant"
+  rationale: "source-filter acoustics are in play"
+}
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_LITERAL
+  token: "IPA"
+  rationale: "phonetic transcription is in play"
+}
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "letter-to-sound-map"
+  rationale: "named failure: assuming a one-to-one orthography-to-phoneme mapping"
+}
+schema_version: "1"

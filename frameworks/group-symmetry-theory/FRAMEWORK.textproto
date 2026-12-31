@@ -1,62 +1,65 @@
 id: "group-symmetry-theory"
-title: "Group / Symmetry Theory"
-summary: "Governs group / symmetry theory as an invariant structure. Relative to any set of composable transformations: closure, associativity, identity, and inverse define a group; invariants are exactly what survive the action."
-substrate: SUBSTRATE_FORMAL_DISCRETE
+title: "Group and Symmetry Theory"
+summary: "Governs group and symmetry theory as an invariant structure. Relative to a collection of reversible transformations of a system, composing any two transformations yields another transformation in the collection, the composition is associative, an identity transformation exists, and every transformation has an inverse that undoes it. Relative to a subcollection closed under the same operation, the sizes of such subcollections and of individual transformation cycles divide the size of the whole finite collection."
+category: CATEGORY_TIER3_STRUCTURAL
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to any set of composable transformations: closure, associativity, identity, and inverse define a group; invariants are exactly what survive the action."
-  primitives: "element"
-  primitives: "operation"
-  primitives: "identity"
-  primitives: "inverse"
-  primitives: "invariant"
-  primitives: "orbit"
-  composition_rules: "operations compose associatively with an identity and inverses; a group action partitions a set into orbits; quantities constant on an orbit are invariants"
-  forbidden: "a transformation has no inverse within the group"
-  forbidden: "an orbit contains elements that differ on a group invariant"
-  forbidden: "composition order changes the result for an abelian action"
+  conditional_statement: "Relative to a collection of reversible transformations of a system, composing any two transformations yields another transformation in the collection, the composition is associative, an identity transformation exists, and every transformation has an inverse that undoes it. Relative to a subcollection closed under the same operation, the sizes of such subcollections and of individual transformation cycles divide the size of the whole finite collection."
+  primitives: "law of composition (closed binary operation)"
+  primitives: "associativity"
+  primitives: "identity element"
+  primitives: "inverse element"
+  primitives: "subgroup"
+  primitives: "homomorphism and isomorphism"
+  primitives: "order of a group or element"
+  composition_rules: "Elements combine by the closed associative law, which forces a unique identity and unique inverses and therefore valid cancellation. Subgroups inherit the same operation, homomorphisms carry products to products while preserving identity and inverses, and cosets partition a finite group into equal-sized blocks."
+  forbidden: "A composition of two members that leaves the declared set (closure failure), such as adding two positive integers or multiplying two nonzero integers whose inverse is not an integer"
+  forbidden: "A member lacking an inverse inside the set, or a non-invertible transformation admitted to a symmetry group, so cancellation and undo fail"
+  forbidden: "A subcollection declared to be a subgroup while omitting the identity, omitting inverses, or failing closure under the group operation"
+  forbidden: "A subgroup whose order does not divide the order of a finite parent group, or an element whose order does not divide the group order (Lagrange obstruction)"
+  forbidden: "Assuming commutativity for a general symmetry group, such as treating rotations and reflections of a polygon or general matrix products as interchangeable"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: element, operation, identity, inverse, invariant, orbit. Forbidden: a transformation has no inverse within the group."
+    evidence: "Primitives (law of composition (closed binary operation), associativity, identity element, inverse element, subgroup, homomorphism and isomorphism, order of a group or element) and forbidden cases (A composition of two members that leaves the declared set (closure failure), such as adding two positive integers or multiplying two nonzero integers whose inverse is not an integer) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: element, operation, identity, inverse, invariant, orbit. Forbidden: a transformation has no inverse within the group."
+    evidence: "Primitives: law of composition (closed binary operation), associativity, identity element, inverse element, subgroup, homomorphism and isomorphism, order of a group or element. Composition: Elements combine by the closed associative law, which forces a unique identity and unique inverses and therefore valid cancellation. Subgroups inherit the same operation, homomorphisms carry products to products while preserving identity and inverses, and cosets partition a finite group into equal-sized blocks."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: element, operation, identity, inverse, invariant, orbit. Forbidden: a transformation has no inverse within the group."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A composition of two members that leaves the declared set (closure failure), such as adding two positive integers or multiplying two nonzero integers whose inverse is not an integer."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: element, operation, identity, inverse, invariant, orbit. Forbidden: a transformation has no inverse within the group."
+    evidence: "Forbidden: A composition of two members that leaves the declared set (closure failure), such as adding two positive integers or multiplying two nonzero integers whose inverse is not an integer; A member lacking an inverse inside the set, or a non-invertible transformation admitted to a symmetry group, so cancellation and undo fail. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: element, operation, identity, inverse, invariant, orbit. Forbidden: a transformation has no inverse within the group."
+    evidence: "Conditional core predicts unseen cases within declared scope: Applies whenever a collection of reversible transformations, permissions, or equivalences is composed and undone under one associative operation, with the realized set and operation fixed by the instantiation (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: element, operation, identity, inverse, invariant, orbit. Forbidden: a transformation has no inverse within the group."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Applies whenever a collection of reversible transformations, permissions, or equivalences is composed and undone under one associative operation, with the realized set and operation fixed by the instantiation (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: element, operation, identity, inverse, invariant, orbit. Forbidden: a transformation has no inverse within the group."
+    evidence: "Violating 'A composition of two members that leaves the declared set (closure failure), such as adding two positive integers or multiplying two nonzero integers whose inverse is not an integer' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +77,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "spatial rotations, permutations, cryptographic groups, crystal symmetries (scope marker only)"
+    note: "Applies whenever a collection of reversible transformations, permissions, or equivalences is composed and undone under one associative operation, with the realized set and operation fixed by the instantiation (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -83,7 +86,7 @@ core {
     note: "relations persist under change of measuring instrument or encoding"
   }
   verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "spatial rotations, permutations, cryptographic groups, crystal symmetries (scope marker only)"
+  scope_marker: "Applies whenever a collection of reversible transformations, permissions, or equivalences is composed and undone under one associative operation, with the realized set and operation fixed by the instantiation (scope marker only)"
 }
 signals {
   substrate: "symmetry"

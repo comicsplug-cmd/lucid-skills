@@ -1,61 +1,65 @@
 id: "psychophysics"
 title: "Psychophysics"
-summary: "Governs psychophysics as an invariant structure. Relative to a sensory observer: detection and discrimination thresholds scale nonlinearly with stimulus intensity; signal detection separates sensitivity from response bias."
-substrate: SUBSTRATE_PERCEPTUAL_EMBODIED
+summary: "Governs psychophysics as an invariant structure. Relative to a sensory transducer with finite resolution and an observer who must judge a graded internal response against background noise, the smallest detectable change grows in proportion to the prevailing stimulus level over a middle range, so perception is relative rather than absolute. Detection is therefore a decision under uncertainty whose sensitivity and willingness to report a signal are separable, and no single fixed intensity divides detectable from undetectable."
+category: CATEGORY_TIER1_PERCEPTUAL_ANCHORS
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to a sensory observer: detection and discrimination thresholds scale nonlinearly with stimulus intensity; signal detection separates sensitivity from response bias."
-  primitives: "threshold"
-  primitives: "stimulus intensity"
-  primitives: "just-noticeable difference"
-  primitives: "sensitivity"
-  primitives: "response bias"
-  composition_rules: "stimulus intensity maps nonlinearly to perceived magnitude; detection is a decision under noise; sensitivity and criterion are separable"
-  forbidden: "perceived magnitude scales linearly with physical intensity over all ranges"
-  forbidden: "a high hit rate alone demonstrates high sensitivity"
-  forbidden: "a stimulus below threshold is always detected"
+  conditional_statement: "Relative to a sensory transducer with finite resolution and an observer who must judge a graded internal response against background noise, the smallest detectable change grows in proportion to the prevailing stimulus level over a middle range, so perception is relative rather than absolute. Detection is therefore a decision under uncertainty whose sensitivity and willingness to report a signal are separable, and no single fixed intensity divides detectable from undetectable."
+  primitives: "physical stimulus intensity"
+  primitives: "background noise and internal response variability"
+  primitives: "graded internal response to a stimulus"
+  primitives: "difference threshold proportional to baseline intensity"
+  primitives: "sensitivity as the separability of signal and noise distributions"
+  primitives: "decision criterion shaped by expectation and payoff"
+  primitives: "four outcomes: hit, miss, false alarm, correct rejection"
+  composition_rules: "Stimulus intensity produces a noisy internal response, and across mid-range intensities a just-noticeable difference scales with the existing background level rather than remaining a fixed absolute increment. The observer places a criterion along that internal response dimension, so shifting the criterion trades hits against false alarms without changing sensitivity, while sensitivity changes only with signal strength, noise, or the sensory system itself."
+  forbidden: "Inferring sensory sensitivity from hit rate alone without measuring false alarms (criterion-confounded sensitivity claim)"
+  forbidden: "Positing a single fixed absolute intensity at which a stimulus switches from undetectable to detectable (hard-threshold assumption)"
+  forbidden: "Expecting a constant absolute difference limen across all stimulus magnitudes (Weber-law overgeneralization outside the middle range)"
+  forbidden: "Treating equal physical increments as equal perceived increments across intensity (linear-intensity scaling error)"
+  forbidden: "Computing d' or criterion from a hit rate of 1.0 or false-alarm rate of 0 without extreme-rate correction (undefined z-score error)"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: threshold, stimulus intensity, just-noticeable difference, sensitivity, response bias. Forbidden: perceived magnitude scales linearly with physical intensity over all ranges."
+    evidence: "Primitives (physical stimulus intensity, background noise and internal response variability, graded internal response to a stimulus, difference threshold proportional to baseline intensity, sensitivity as the separability of signal and noise distributions, decision criterion shaped by expectation and payoff, four outcomes: hit, miss, false alarm, correct rejection) and forbidden cases (Inferring sensory sensitivity from hit rate alone without measuring false alarms (criterion-confounded sensitivity claim)) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: threshold, stimulus intensity, just-noticeable difference, sensitivity, response bias. Forbidden: perceived magnitude scales linearly with physical intensity over all ranges."
+    evidence: "Primitives: physical stimulus intensity, background noise and internal response variability, graded internal response to a stimulus, difference threshold proportional to baseline intensity, sensitivity as the separability of signal and noise distributions, decision criterion shaped by expectation and payoff, four outcomes: hit, miss, false alarm, correct rejection. Composition: Stimulus intensity produces a noisy internal response, and across mid-range intensities a just-noticeable difference scales with the existing background level rather than remaining a fixed absolute increment. The observer places a criterion along that internal response dimension, so shifting the criterion trades hits against false alarms without changing sensitivity, while sensitivity changes only with signal strength, noise, or the sensory system itself."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: threshold, stimulus intensity, just-noticeable difference, sensitivity, response bias. Forbidden: perceived magnitude scales linearly with physical intensity over all ranges."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: Inferring sensory sensitivity from hit rate alone without measuring false alarms (criterion-confounded sensitivity claim)."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: threshold, stimulus intensity, just-noticeable difference, sensitivity, response bias. Forbidden: perceived magnitude scales linearly with physical intensity over all ranges."
+    evidence: "Forbidden: Inferring sensory sensitivity from hit rate alone without measuring false alarms (criterion-confounded sensitivity claim); Positing a single fixed absolute intensity at which a stimulus switches from undetectable to detectable (hard-threshold assumption). Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: threshold, stimulus intensity, just-noticeable difference, sensitivity, response bias. Forbidden: perceived magnitude scales linearly with physical intensity over all ranges."
+    evidence: "Conditional core predicts unseen cases within declared scope: Biological sensory transducers and noisy neural coding plus stimulus-delivery hardware (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: threshold, stimulus intensity, just-noticeable difference, sensitivity, response bias. Forbidden: perceived magnitude scales linearly with physical intensity over all ranges."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Biological sensory transducers and noisy neural coding plus stimulus-delivery hardware (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: threshold, stimulus intensity, just-noticeable difference, sensitivity, response bias. Forbidden: perceived magnitude scales linearly with physical intensity over all ranges."
+    evidence: "Violating 'Inferring sensory sensitivity from hit rate alone without measuring false alarms (criterion-confounded sensitivity claim)' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -73,7 +77,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "human sensory receptors and decision criteria (scope marker only)"
+    note: "Biological sensory transducers and noisy neural coding plus stimulus-delivery hardware (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -82,7 +86,7 @@ core {
     note: "relations persist under change of measuring instrument or encoding"
   }
   verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
-  scope_marker: "human sensory receptors and decision criteria (scope marker only)"
+  scope_marker: "Biological sensory transducers and noisy neural coding plus stimulus-delivery hardware (scope marker only)"
 }
 signals {
   substrate: "perception"

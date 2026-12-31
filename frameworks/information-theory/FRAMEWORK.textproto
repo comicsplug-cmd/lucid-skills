@@ -1,62 +1,64 @@
 id: "information-theory"
 title: "Information Theory"
-summary: "Governs information theory as an invariant structure. Relative to any communication channel: entropy bounds compressibility, channel capacity bounds reliable throughput, and redundancy is the price of error tolerance."
-substrate: SUBSTRATE_SIGNAL_UNCERTAINTY
+summary: "Governs information theory as an invariant structure. Relative to a source that selects messages from a set of possibilities and a channel whose noise is described by fixed statistics, the source's uncertainty bounds how compactly its selections can be represented without loss, and the channel's noise bounds the rate at which those selections can be reproduced with arbitrarily small error regardless of what the messages mean; no coding discipline can cross either bound."
+category: CATEGORY_TIER2_LANGUAGE_SYMBOLIC
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to any communication channel: entropy bounds compressibility, channel capacity bounds reliable throughput, and redundancy is the price of error tolerance."
-  primitives: "signal"
-  primitives: "entropy"
-  primitives: "channel"
-  primitives: "capacity"
-  primitives: "redundancy"
-  primitives: "code"
-  composition_rules: "messages are encoded into signals; entropy measures irreducible uncertainty; channel capacity bounds the rate of reliable transmission"
-  forbidden: "a lossless code compresses below source entropy"
-  forbidden: "a channel carries reliable information above capacity"
-  forbidden: "redundancy and compressibility increase together"
+  conditional_statement: "Relative to a source that selects messages from a set of possibilities and a channel whose noise is described by fixed statistics, the source's uncertainty bounds how compactly its selections can be represented without loss, and the channel's noise bounds the rate at which those selections can be reproduced with arbitrarily small error regardless of what the messages mean; no coding discipline can cross either bound."
+  primitives: "Information source as a probability distribution over possible messages"
+  primitives: "Message, symbol, and codeword as discrete selections"
+  primitives: "Entropy as average uncertainty per symbol"
+  primitives: "Channel as a probabilistic map from signals to received outputs"
+  primitives: "Channel capacity as the supremum of reliable transmission rates"
+  primitives: "Encoder and decoder as inverse mappings between messages and signals"
+  primitives: "Redundancy, residual uncertainty, and error probability"
+  composition_rules: "A source emits symbol sequences whose probability law determines entropy, an encoder maps messages to codewords, a channel transforms codewords into received signals under its noise law, and a decoder reconstructs the message; uncertainty of independent selections adds, so lossless representation cannot average below entropy and reliable reproduction is achievable below capacity but impossible above it."
+  forbidden: "A uniquely decodable lossless code whose expected length per source symbol is below the source entropy"
+  forbidden: "A coding scheme achieving arbitrarily small error probability at a transmission rate strictly greater than channel capacity"
+  forbidden: "Assigning semantic meaning, importance, or truth value to a message from its Shannon entropy alone"
+  forbidden: "Comparing source entropy in bits per symbol directly against channel capacity in bits per second or per channel use without converting to a common unit and time base"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: signal, entropy, channel, capacity, redundancy, code. Forbidden: a lossless code compresses below source entropy."
+    evidence: "Primitives (Information source as a probability distribution over possible messages, Message, symbol, and codeword as discrete selections, Entropy as average uncertainty per symbol, Channel as a probabilistic map from signals to received outputs, Channel capacity as the supremum of reliable transmission rates, Encoder and decoder as inverse mappings between messages and signals, Redundancy, residual uncertainty, and error probability) and forbidden cases (A uniquely decodable lossless code whose expected length per source symbol is below the source entropy) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: signal, entropy, channel, capacity, redundancy, code. Forbidden: a lossless code compresses below source entropy."
+    evidence: "Primitives: Information source as a probability distribution over possible messages, Message, symbol, and codeword as discrete selections, Entropy as average uncertainty per symbol, Channel as a probabilistic map from signals to received outputs, Channel capacity as the supremum of reliable transmission rates, Encoder and decoder as inverse mappings between messages and signals, Redundancy, residual uncertainty, and error probability. Composition: A source emits symbol sequences whose probability law determines entropy, an encoder maps messages to codewords, a channel transforms codewords into received signals under its noise law, and a decoder reconstructs the message; uncertainty of independent selections adds, so lossless representation cannot average below entropy and reliable reproduction is achievable below capacity but impossible above it."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: signal, entropy, channel, capacity, redundancy, code. Forbidden: a lossless code compresses below source entropy."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A uniquely decodable lossless code whose expected length per source symbol is below the source entropy."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: signal, entropy, channel, capacity, redundancy, code. Forbidden: a lossless code compresses below source entropy."
+    evidence: "Forbidden: A uniquely decodable lossless code whose expected length per source symbol is below the source entropy; A coding scheme achieving arbitrarily small error probability at a transmission rate strictly greater than channel capacity. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: signal, entropy, channel, capacity, redundancy, code. Forbidden: a lossless code compresses below source entropy."
+    evidence: "Conditional core predicts unseen cases within declared scope: Probabilistic source and channel models realized on finite-state digital communication and storage systems (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: signal, entropy, channel, capacity, redundancy, code. Forbidden: a lossless code compresses below source entropy."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Probabilistic source and channel models realized on finite-state digital communication and storage systems (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: signal, entropy, channel, capacity, redundancy, code. Forbidden: a lossless code compresses below source entropy."
+    evidence: "Violating 'A uniquely decodable lossless code whose expected length per source symbol is below the source entropy' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +76,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "binary channels, storage media, language transmission, network links (scope marker only)"
+    note: "Probabilistic source and channel models realized on finite-state digital communication and storage systems (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -83,7 +85,7 @@ core {
     note: "relations persist under change of measuring instrument or encoding"
   }
   verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "binary channels, storage media, language transmission, network links (scope marker only)"
+  scope_marker: "Probabilistic source and channel models realized on finite-state digital communication and storage systems (scope marker only)"
 }
 signals {
   substrate: "information"

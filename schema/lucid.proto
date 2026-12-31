@@ -9,7 +9,7 @@
 //      proto3 text format or deterministic binary wire. No prose, no Markdown.
 //
 // Model:
-//   Substrate (6 classifiers, build-time only, no routing weight)
+//   Category (6 tier classifiers, build-time only, no routing weight)
 //   Framework (a discovered invariant structure + conditional scope + verdict)
 //     Core (conditional statement, primitives, composition, forbidden, tests)
 //     ContingentInstantiation (a medium where the core appears = scope marker)
@@ -28,16 +28,17 @@ package lucid.v1;
 // Classifiers and enums
 // ---------------------------------------------------------------------------
 
-// Substrate is a build-time classification only. It never creates runtime
-// dependencies and never affects routing weight.
-enum Substrate {
-  SUBSTRATE_UNSPECIFIED = 0;
-  SUBSTRATE_FORMAL_DISCRETE = 1;       // integers, symbols, nodes, orders, arrows, sets
-  SUBSTRATE_CONTINUOUS_MEASURE = 2;    // magnitudes, shapes, continuity, limits
-  SUBSTRATE_SIGNAL_UNCERTAINTY = 3;    // noise, chance, causality, feedback, flow
-  SUBSTRATE_PHYSICAL_ENERGY = 4;       // electromagnetism, mechanics, fluids, heat
-  SUBSTRATE_PERCEPTUAL_EMBODIED = 5;   // sensory input, biological hardware, bodies
-  SUBSTRATE_ADAPTIVE_VALUE = 6;        // strategic interaction, ledgers, variation
+// Category assigns a framework to one of six cover-set tiers by the role it
+// plays in guiding the model. Build-time classification only: it never creates
+// runtime dependencies and never affects routing weight.
+enum Category {
+  CATEGORY_UNSPECIFIED = 0;
+  CATEGORY_TIER1_PERCEPTUAL_ANCHORS = 1;     // one per sense: grounding for sensory input
+  CATEGORY_TIER2_LANGUAGE_SYMBOLIC = 2;      // parsing, verifying, inferring in a workspace
+  CATEGORY_TIER3_STRUCTURAL = 3;             // shapes of data and systems
+  CATEGORY_TIER4_REASONING_UNCERTAINTY = 4;  // inference under uncertainty and limits
+  CATEGORY_TIER5_CHANGE_ACTION = 5;          // change over time and closed-loop action
+  CATEGORY_TIER6_DOMAIN = 6;                 // domain frameworks, engaged as needed
 }
 
 // Stage 4 classification of a candidate structure.
@@ -218,7 +219,7 @@ message Framework {
   string id = 1;
   string title = 2;
   string summary = 3;
-  Substrate substrate = 4;       // classifier only
+  Category category = 4;         // tier classifier only
   FrameworkStatus status = 5;
   Core core = 6;
   string precedence = 7;

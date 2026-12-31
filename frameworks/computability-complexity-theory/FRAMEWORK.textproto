@@ -1,62 +1,64 @@
 id: "computability-complexity-theory"
-title: "Computability & Complexity Theory"
-summary: "Governs computability & complexity theory as an invariant structure. Relative to any effective procedure on finite inputs: some problems are undecidable, and decidable problems have intrinsic resource bounds under reductions."
-substrate: SUBSTRATE_FORMAL_DISCRETE
+title: "Computability and Complexity Theory"
+summary: "Governs computability and complexity theory as an invariant structure. Relative to a fixed effective model of computation and a cost measure on its runs, a decision problem is solvable exactly when some procedure halts with the correct answer on every input, and feasible exactly when such a procedure's worst-case cost is bounded by a polynomial in the input length. Because machine descriptions can themselves be encoded as input data, diagonalization forbids any uniform procedure that decides all termination questions, while resource-bounded reductions transfer membership and hardness between problems."
+category: CATEGORY_TIER4_REASONING_UNCERTAINTY
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to any effective procedure on finite inputs: some problems are undecidable, and decidable problems have intrinsic resource bounds under reductions."
-  primitives: "algorithm"
-  primitives: "input size"
-  primitives: "time"
-  primitives: "space"
-  primitives: "reduction"
-  primitives: "decidability"
-  composition_rules: "algorithms consume time and space as functions of input size; reductions transfer hardness between problems; resource classes form inclusions"
-  forbidden: "a decider solves an undecidable problem"
-  forbidden: "a reduction lowers complexity without preserving it"
-  forbidden: "time and space bounds are independent of the machine model up to polynomial factor"
+  conditional_statement: "Relative to a fixed effective model of computation and a cost measure on its runs, a decision problem is solvable exactly when some procedure halts with the correct answer on every input, and feasible exactly when such a procedure's worst-case cost is bounded by a polynomial in the input length. Because machine descriptions can themselves be encoded as input data, diagonalization forbids any uniform procedure that decides all termination questions, while resource-bounded reductions transfer membership and hardness between problems."
+  primitives: "finite effective machine whose step-by-step behavior is fixed by its transition rule"
+  primitives: "encoded input and a finite halting computation that accepts or rejects"
+  primitives: "decidable problem (always halts with the correct answer) versus semidecidable problem (halts only on positive instances)"
+  primitives: "enumeration of machine descriptions enabling self-application and diagonalization"
+  primitives: "worst-case time or space cost as a function of input length"
+  primitives: "polynomial-time reduction mapping instances while preserving yes/no answers"
+  primitives: "polynomial-time verifier checking a polynomially bounded certificate of membership"
+  composition_rules: "A universal simulator can run any encoded machine on any input, so assuming a total decider for termination permits constructing a self-referencing machine that inverts its verdict and yields a contradiction; the same encoding lets reductions compose transitively. If a problem reduces in polynomial time to another and the target admits a polynomial-time algorithm, the source does too, so a polynomial-time algorithm for any problem to which every nondeterministic-polynomial-time problem reduces would collapse the solvable-in-polynomial-time and verifiable-in-polynomial-time classes."
+  forbidden: "A total algorithm that decides for every machine and input whether that machine halts (the halting problem), since diagonalization constructs a self-referencing machine that does the opposite of its verdict"
+  forbidden: "Treating a semidecision procedure that halts only on positive instances as a decider, or concluding a negative answer from a run that has not halted"
+  forbidden: "Inferring that the polynomial-time and nondeterministic-polynomial-time classes differ from the absence of known fast algorithms, or inferring that they coincide from fast performance on typical instances without a worst-case proof"
+  forbidden: "Proving a problem hard by reducing it to a known hard problem rather than reducing a known hard problem to it, or by using a transformation that is not computable in polynomial time"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: algorithm, input size, time, space, reduction, decidability. Forbidden: a decider solves an undecidable problem."
+    evidence: "Primitives (finite effective machine whose step-by-step behavior is fixed by its transition rule, encoded input and a finite halting computation that accepts or rejects, decidable problem (always halts with the correct answer) versus semidecidable problem (halts only on positive instances), enumeration of machine descriptions enabling self-application and diagonalization, worst-case time or space cost as a function of input length, polynomial-time reduction mapping instances while preserving yes/no answers, polynomial-time verifier checking a polynomially bounded certificate of membership) and forbidden cases (A total algorithm that decides for every machine and input whether that machine halts (the halting problem), since diagonalization constructs a self-referencing machine that does the opposite of its verdict) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: algorithm, input size, time, space, reduction, decidability. Forbidden: a decider solves an undecidable problem."
+    evidence: "Primitives: finite effective machine whose step-by-step behavior is fixed by its transition rule, encoded input and a finite halting computation that accepts or rejects, decidable problem (always halts with the correct answer) versus semidecidable problem (halts only on positive instances), enumeration of machine descriptions enabling self-application and diagonalization, worst-case time or space cost as a function of input length, polynomial-time reduction mapping instances while preserving yes/no answers, polynomial-time verifier checking a polynomially bounded certificate of membership. Composition: A universal simulator can run any encoded machine on any input, so assuming a total decider for termination permits constructing a self-referencing machine that inverts its verdict and yields a contradiction; the same encoding lets reductions compose transitively. If a problem reduces in polynomial time to another and the target admits a polynomial-time algorithm, the source does too, so a polynomial-time algorithm for any problem to which every nondeterministic-polynomial-time problem reduces would collapse the solvable-in-polynomial-time and verifiable-in-polynomial-time classes."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: algorithm, input size, time, space, reduction, decidability. Forbidden: a decider solves an undecidable problem."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A total algorithm that decides for every machine and input whether that machine halts (the halting problem), since diagonalization constructs a self-referencing machine that does the opposite of its verdict."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: algorithm, input size, time, space, reduction, decidability. Forbidden: a decider solves an undecidable problem."
+    evidence: "Forbidden: A total algorithm that decides for every machine and input whether that machine halts (the halting problem), since diagonalization constructs a self-referencing machine that does the opposite of its verdict; Treating a semidecision procedure that halts only on positive instances as a decider, or concluding a negative answer from a run that has not halted. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: algorithm, input size, time, space, reduction, decidability. Forbidden: a decider solves an undecidable problem."
+    evidence: "Conditional core predicts unseen cases within declared scope: Any effectively specified computational model with a worst-case resource measure and encodable machine descriptions, with the machine model and cost measure fixed by the instantiation (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: algorithm, input size, time, space, reduction, decidability. Forbidden: a decider solves an undecidable problem."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Any effectively specified computational model with a worst-case resource measure and encodable machine descriptions, with the machine model and cost measure fixed by the instantiation (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: algorithm, input size, time, space, reduction, decidability. Forbidden: a decider solves an undecidable problem."
+    evidence: "Violating 'A total algorithm that decides for every machine and input whether that machine halts (the halting problem), since diagonalization constructs a self-referencing machine that does the opposite of its verdict' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +76,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "silicon von Neumann machines and finite memory (scope marker only)"
+    note: "Any effectively specified computational model with a worst-case resource measure and encodable machine descriptions, with the machine model and cost measure fixed by the instantiation (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -83,7 +85,7 @@ core {
     note: "relations persist under change of measuring instrument or encoding"
   }
   verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "silicon von Neumann machines and finite memory (scope marker only)"
+  scope_marker: "Any effectively specified computational model with a worst-case resource measure and encodable machine descriptions, with the machine model and cost measure fixed by the instantiation (scope marker only)"
 }
 signals {
   substrate: "computation"

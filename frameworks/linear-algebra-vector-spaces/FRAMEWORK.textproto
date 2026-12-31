@@ -1,0 +1,115 @@
+id: "linear-algebra-vector-spaces"
+title: "Linear Algebra and Vector Spaces"
+summary: "Governs linear algebra and vector spaces as an invariant structure. Relative to a collection of objects that can be scaled and added, a linear structure is generated from a basis whose size fixes the dimension of every subspace and the number of independent directions available. Relative to a linear map between two such spaces, the number of independent input directions surviving into the output is bounded by both ambient dimensions, and the surviving directions plus the collapsed directions account for the entire input dimension."
+category: CATEGORY_TIER3_STRUCTURAL
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a collection of objects that can be scaled and added, a linear structure is generated from a basis whose size fixes the dimension of every subspace and the number of independent directions available. Relative to a linear map between two such spaces, the number of independent input directions surviving into the output is bounded by both ambient dimensions, and the surviving directions plus the collapsed directions account for the entire input dimension."
+  primitives: "vector and scalar"
+  primitives: "vector space"
+  primitives: "linear combination and span"
+  primitives: "linear independence and basis"
+  primitives: "dimension"
+  primitives: "linear map and matrix"
+  primitives: "kernel and image (null space and column space)"
+  composition_rules: "Vectors combine by addition and scalar multiplication, and any spanning set reduces to a basis whose cardinality is the dimension, invariant across all bases. Linear maps compose by matrix multiplication, send bases to spanning sets of the image, and obey rank-nullity so that the rank of a product never exceeds the rank of either factor."
+  forbidden: "A rank exceeding the smaller of the row count and column count of a matrix, or a set of more linearly independent vectors than the dimension of the ambient space"
+  forbidden: "A square matrix with a zero determinant or zero pivot claimed to be invertible, or a rank-deficient embedding matrix assumed to preserve all input directions"
+  forbidden: "A nonzero vector mapped to zero by a linear map claimed to be injective (a nontrivial kernel), so distinct inputs are silently collapsed"
+  forbidden: "An inconsistent linear system in which the coefficient matrix and the augmented matrix have different ranks, yet a solution is asserted"
+  forbidden: "Treating row rank and column rank as different quantities, or declaring a spanning set to be a basis without checking linear independence"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (vector and scalar, vector space, linear combination and span, linear independence and basis, dimension, linear map and matrix, kernel and image (null space and column space)) and forbidden cases (A rank exceeding the smaller of the row count and column count of a matrix, or a set of more linearly independent vectors than the dimension of the ambient space) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: vector and scalar, vector space, linear combination and span, linear independence and basis, dimension, linear map and matrix, kernel and image (null space and column space). Composition: Vectors combine by addition and scalar multiplication, and any spanning set reduces to a basis whose cardinality is the dimension, invariant across all bases. Linear maps compose by matrix multiplication, send bases to spanning sets of the image, and obey rank-nullity so that the rank of a product never exceeds the rank of either factor."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A rank exceeding the smaller of the row count and column count of a matrix, or a set of more linearly independent vectors than the dimension of the ambient space."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: A rank exceeding the smaller of the row count and column count of a matrix, or a set of more linearly independent vectors than the dimension of the ambient space; A square matrix with a zero determinant or zero pivot claimed to be invertible, or a rank-deficient embedding matrix assumed to preserve all input directions. Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Applies whenever entities are represented as directions in a scalable additive space and transformations are linear, with the underlying field, basis, and numerical rank tolerance fixed by the instantiation (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Applies whenever entities are represented as directions in a scalable additive space and transformations are linear, with the underlying field, basis, and numerical rank tolerance fixed by the instantiation (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'A rank exceeding the smaller of the row count and column count of a matrix, or a set of more linearly independent vectors than the dimension of the ambient space' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Applies whenever entities are represented as directions in a scalable additive space and transformations are linear, with the underlying field, basis, and numerical rank tolerance fixed by the instantiation (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "Applies whenever entities are represented as directions in a scalable additive space and transformations are linear, with the underlying field, basis, and numerical rank tolerance fixed by the instantiation (scope marker only)"
+}
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_LITERAL
+  token: "vector"
+  rationale: "vector composition is in play"
+}
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_LITERAL
+  token: "matrix"
+  rationale: "linear maps are in play"
+}
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_LITERAL
+  token: "embedding"
+  rationale: "feature vectors are in play"
+}
+signals {
+  substrate: "algebra"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "rank-collapse"
+  rationale: "named failure: multiplying through a rank-deficient factor"
+}
+schema_version: "1"

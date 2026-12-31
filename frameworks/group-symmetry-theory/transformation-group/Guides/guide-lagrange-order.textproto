@@ -1,0 +1,34 @@
+id: "guide-lagrange-order"
+instantiation_id: "transformation-group"
+title: "Reject impossible subgroup and cycle sizes by order divisibility"
+convention_class: "threshold"
+cites_core_constraint: "A subgroup whose order does not divide the order of a finite parent group, or an element whose order does not divide the group order (Lagrange obstruction)"
+statement: "In a finite group, the order of every subgroup and of every element divides the order of the group, so candidate symmetry subcollections or repetition periods failing this divisibility test are immediately impossible."
+violation: "Claiming a 5-element symmetry subgroup inside a 12-element group, or asserting an element with period 7 in a group of order 12."
+consequence: "Cosets of the alleged subgroup cannot tile the parent group, so the proposed subcollection cannot be closed under the operation with inverses, and any enumeration or index count built on it is wrong."
+signals {
+  substrate: "symmetry"
+  detection: DETECTION_KIND_LITERAL
+  token: "symmetry"
+  rationale: "symmetry structure is in play"
+}
+signals {
+  substrate: "symmetry"
+  detection: DETECTION_KIND_LITERAL
+  token: "invariant"
+  rationale: "invariance is in play"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "Compute the finite group order, the candidate subcollection size, or the least positive exponent returning an element to the identity, and test divisibility."
+  pass_condition: "The parent order is an integer multiple of the candidate subcollection size and of every element order; any nonzero remainder is a definitive rejection."
+  limit: "Divisibility is necessary but not sufficient, since a divisor of the group order need not be realized by an actual subgroup (the alternating group on four letters has order 12 but no subgroup of order 6), and the theorem does not apply to infinite groups."
+}
+out_of_scope {
+  topic: "Sylow existence theorems and classification of finite simple groups"
+  reason: "These give existence and structure beyond the divisibility obstruction, which is only a necessary condition."
+}
+citations {
+  source_id: "kg-group-lagrange"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

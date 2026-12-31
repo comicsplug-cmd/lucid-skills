@@ -1,0 +1,34 @@
+id: "guide-invariant-obstruction"
+instantiation_id: "continuum-space"
+title: "Use a preserved topological property to rule out equivalence"
+convention_class: "interface"
+cites_core_constraint: "A homeomorphism asserted between spaces with disagreeing topological properties, such as a compact space and a non-compact space, or a connected space and a disconnected space"
+statement: "Before constructing a homeomorphism between two state spaces, compare topological properties such as compactness, connectedness, and number of connected components; any mismatch proves no homeomorphism can exist."
+violation: "Claiming a homeomorphism between a closed bounded configuration space and an unbounded or disconnected parameter space, or between a circle and a disk, without checking a preserved property."
+consequence: "The equivalence claim is false, and any transfer of guarantees such as existence of extrema or path connectivity between the spaces is unsound."
+signals {
+  substrate: "topology"
+  detection: DETECTION_KIND_LITERAL
+  token: "topology"
+  rationale: "topological structure is in play"
+}
+signals {
+  substrate: "topology"
+  detection: DETECTION_KIND_LITERAL
+  token: "connected"
+  rationale: "connectedness is in play"
+}
+verify {
+  form: VERIFY_FORM_CATEGORICAL
+  criterion: "Compute a property expressible solely in terms of open sets on both spaces, such as compactness (every open cover has a finite subcover) or connectedness (no separation into two disjoint nonempty open sets)."
+  pass_condition: "Every checked topological property has the same value on both spaces; a single mismatch yields a definitive no-go verdict."
+  limit: "Matching the checked properties is necessary but not sufficient for homeomorphism; these properties do not classify all spaces, and computing them for arbitrary presentations may be hard."
+}
+out_of_scope {
+  topic: "Counting holes via homology groups beyond connectedness and compactness"
+  reason: "Higher homology invariants sharpen the obstruction test but belong to algebraic topology beyond the basic invariant core."
+}
+citations {
+  source_id: "kg-topology-munkres-property"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

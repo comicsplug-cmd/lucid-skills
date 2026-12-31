@@ -20,7 +20,7 @@ fn all_spec_records_parse_as_textproto() {
         "criteria/invariant-structure.textproto",
         "schema/lucid.proto", // checked by codegen test, not textproto
         "spec/v1.textproto",
-        "catalog/substrates.textproto",
+        "catalog/categories.textproto",
         "catalog/frameworks.textproto",
     ] {
         if rel.ends_with(".proto") {
@@ -53,30 +53,30 @@ fn criteria_encodes_all_stages() {
 }
 
 #[test]
-fn substrate_catalog_covers_all_36_frameworks_exactly_once() {
+fn category_catalog_covers_all_31_frameworks_exactly_once() {
     let root = repo_root();
-    let text = std::fs::read_to_string(root.join("catalog/substrates.textproto")).unwrap();
+    let text = std::fs::read_to_string(root.join("catalog/categories.textproto")).unwrap();
     let mut r = Record::parse(&text).unwrap();
-    let substrates = r.take_repeated_message("substrate").unwrap();
-    assert_eq!(substrates.len(), 6);
+    let categories = r.take_repeated_message("category").unwrap();
+    assert_eq!(categories.len(), 6);
     let mut listed = BTreeSet::new();
-    for mut s in substrates {
-        let ids = s.take_repeated_string("frameworks").unwrap();
+    for mut c in categories {
+        let ids = c.take_repeated_string("frameworks").unwrap();
         for id in ids {
             assert!(
                 listed.insert(id.clone()),
-                "duplicate framework '{id}' in substrate catalog"
+                "duplicate framework '{id}' in category catalog"
             );
             assert!(
                 root.join("frameworks")
                     .join(&id)
                     .join("FRAMEWORK.textproto")
                     .is_file(),
-                "substrate catalog names missing framework '{id}'"
+                "category catalog names missing framework '{id}'"
             );
         }
     }
-    assert_eq!(listed.len(), 36);
+    assert_eq!(listed.len(), 31);
 }
 
 #[test]
@@ -85,7 +85,7 @@ fn framework_catalog_matches_corpus() {
     let text = std::fs::read_to_string(root.join("catalog/frameworks.textproto")).unwrap();
     let mut r = Record::parse(&text).unwrap();
     let entries = r.take_repeated_message("entry").unwrap();
-    assert_eq!(entries.len(), 36);
+    assert_eq!(entries.len(), 31);
     let mut ids = BTreeSet::new();
     for mut e in entries {
         let id = e.take_string("framework_id").unwrap().unwrap();

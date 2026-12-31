@@ -1,0 +1,46 @@
+id: "guide-timekeeping-monotonic-durations"
+instantiation_id: "interval-and-epoch"
+title: "Use a monotonic clock for durations and UTC with a leap table for instants"
+convention_class: "interface"
+cites_core_constraint: "Computing elapsed durations by subtracting civil wall-clock timestamps across a leap second or a daylight-saving transition"
+statement: "Measure every elapsed interval with a monotonic clock source, store civil instants as UTC with an explicit epoch and no local timezone offset, and apply a published leap-second table when converting to atomic or astronomical scales."
+violation: "Calculating a timeout by subtracting two wall-clock readings across a daylight-saving fallback or a positive leap second."
+consequence: "The computed duration can be off by an hour or a second, or become negative, causing premature timeouts, duplicate events, or misordered logs."
+signals {
+  substrate: "time"
+  detection: DETECTION_KIND_LITERAL
+  token: "timestamp"
+  rationale: "instants are in play"
+}
+signals {
+  substrate: "time"
+  detection: DETECTION_KIND_LITERAL
+  token: "schedule"
+  rationale: "ordering and periods are in play"
+}
+signals {
+  substrate: "time"
+  detection: DETECTION_KIND_LITERAL
+  token: "timezone"
+  rationale: "civil time mapping is in play"
+}
+signals {
+  substrate: "time"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "naive-timestamp"
+  rationale: "named failure: treating a local or naive timestamp as a global instant"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "Compare monotonic elapsed time with wall-clock differences over an interval containing a known clock step"
+  pass_condition: "Monotonic elapsed time is strictly nondecreasing and agrees with wall-clock difference modulo the known step magnitude"
+  limit: "Monotonic clocks measure intervals only and have no portable epoch; comparing them across machines requires clock synchronization"
+}
+out_of_scope {
+  topic: "Relativistic clock synchronization between moving or gravitationally displaced observers"
+  reason: "Terrestrial coordinate time scales assume a defined reference frame; high-precision comparison requires relativistic transformations"
+}
+citations {
+  source_id: "knowledge-timekeeping-01"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

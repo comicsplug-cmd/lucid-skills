@@ -1,62 +1,64 @@
 id: "thermodynamics"
-title: "Thermodynamics"
-summary: "Governs thermodynamics as an invariant structure. Relative to any physically closed energy system: energy is conserved, entropy does not decrease, and no conversion is perfectly efficient."
-substrate: SUBSTRATE_PHYSICAL_ENERGY
+title: "Thermodynamics of Energy and Entropy"
+summary: "Governs thermodynamics of energy and entropy as an invariant structure. Relative to a system separated from its surroundings by a boundary, energy is conserved across every exchange of heat and work, and the combined entropy of the system and its surroundings cannot decrease over any process. Cyclic operation therefore returns state functions to their initial values while leaving an irreducible entropy footprint in the surroundings."
+category: CATEGORY_TIER6_DOMAIN
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to any physically closed energy system: energy is conserved, entropy does not decrease, and no conversion is perfectly efficient."
-  primitives: "energy"
+  conditional_statement: "Relative to a system separated from its surroundings by a boundary, energy is conserved across every exchange of heat and work, and the combined entropy of the system and its surroundings cannot decrease over any process. Cyclic operation therefore returns state functions to their initial values while leaving an irreducible entropy footprint in the surroundings."
+  primitives: "equilibrium state"
+  primitives: "system boundary"
+  primitives: "internal energy"
+  primitives: "heat transferred across the boundary"
+  primitives: "work transferred across the boundary"
   primitives: "entropy"
   primitives: "temperature"
-  primitives: "equilibrium"
-  primitives: "efficiency"
-  primitives: "conservation"
-  composition_rules: "energy transfers as heat and work; entropy increases in isolated processes; efficiency is bounded by temperature ratios"
-  forbidden: "an isolated system's entropy decreases"
-  forbidden: "a heat engine exceeds the Carnot efficiency"
-  forbidden: "energy appears or disappears in a closed system"
+  composition_rules: "State functions such as internal energy and entropy combine by endpoint differences independent of path, whereas heat and work are path-dependent transfers that combine additively across the boundary. Reversible processes saturate the entropy bound and irreversible processes add positive entropy beyond it."
+  forbidden: "A cyclic engine that converts heat drawn from a single reservoir entirely into work with no other effect"
+  forbidden: "A process that decreases the total entropy of an isolated system or of the system plus its surroundings"
+  forbidden: "A nonzero net change in any state function around a closed cycle"
+  forbidden: "Treating heat or work as a quantity stored in a state rather than as energy in transit across a boundary"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: energy, entropy, temperature, equilibrium, efficiency, conservation. Forbidden: an isolated system's entropy decreases."
+    evidence: "Primitives (equilibrium state, system boundary, internal energy, heat transferred across the boundary, work transferred across the boundary, entropy, temperature) and forbidden cases (A cyclic engine that converts heat drawn from a single reservoir entirely into work with no other effect) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: energy, entropy, temperature, equilibrium, efficiency, conservation. Forbidden: an isolated system's entropy decreases."
+    evidence: "Primitives: equilibrium state, system boundary, internal energy, heat transferred across the boundary, work transferred across the boundary, entropy, temperature. Composition: State functions such as internal energy and entropy combine by endpoint differences independent of path, whereas heat and work are path-dependent transfers that combine additively across the boundary. Reversible processes saturate the entropy bound and irreversible processes add positive entropy beyond it."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: energy, entropy, temperature, equilibrium, efficiency, conservation. Forbidden: an isolated system's entropy decreases."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A cyclic engine that converts heat drawn from a single reservoir entirely into work with no other effect."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: energy, entropy, temperature, equilibrium, efficiency, conservation. Forbidden: an isolated system's entropy decreases."
+    evidence: "Forbidden: A cyclic engine that converts heat drawn from a single reservoir entirely into work with no other effect; A process that decreases the total entropy of an isolated system or of the system plus its surroundings. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: energy, entropy, temperature, equilibrium, efficiency, conservation. Forbidden: an isolated system's entropy decreases."
+    evidence: "Conditional core predicts unseen cases within declared scope: Macroscopic equilibrium thermodynamic systems (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: energy, entropy, temperature, equilibrium, efficiency, conservation. Forbidden: an isolated system's entropy decreases."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Macroscopic equilibrium thermodynamic systems (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: energy, entropy, temperature, equilibrium, efficiency, conservation. Forbidden: an isolated system's entropy decreases."
+    evidence: "Violating 'A cyclic engine that converts heat drawn from a single reservoir entirely into work with no other effect' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +76,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "physical energy carriers and thermal reservoirs (scope marker only)"
+    note: "Macroscopic equilibrium thermodynamic systems (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -82,8 +84,8 @@ core {
     result: "pass"
     note: "relations persist under change of measuring instrument or encoding"
   }
-  verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "physical energy carriers and thermal reservoirs (scope marker only)"
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "Macroscopic equilibrium thermodynamic systems (scope marker only)"
 }
 signals {
   substrate: "energy"

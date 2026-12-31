@@ -1,0 +1,34 @@
+id: "guide-biomechanics-muscle-tension"
+instantiation_id: "joint-chain"
+title: "Solve joint moment balance with nonnegative tensile muscle forces"
+convention_class: "standard"
+cites_core_constraint: "Assigning a single muscle a compressive force that pushes a joint, since muscle tissue can only contract"
+statement: "Treat muscles as tensile actuators acting in agonist-antagonist pairs, resolve each line of action into its perpendicular moment arm about the joint center, and solve the moment balance for contractile force magnitudes."
+violation: "Assigning a negative muscle force to the triceps to extend the elbow, or using the full tendon-to-joint distance as the moment arm when the tendon runs obliquely."
+consequence: "Muscles can only pull, so extension must come from the extensor contracting rather than the flexor pushing, and an incorrect moment arm understates required muscle force by the sine of the tendon angle."
+signals {
+  substrate: "biomechanics"
+  detection: DETECTION_KIND_LITERAL
+  token: "lever"
+  rationale: "lever mechanics are in play"
+}
+signals {
+  substrate: "biomechanics"
+  detection: DETECTION_KIND_LITERAL
+  token: "balance"
+  rationale: "postural balance is in play"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "Check that every muscle force magnitude is nonnegative, acts to pull insertion toward origin, and satisfies the summed joint moment balance"
+  pass_condition: "All muscle forces are nonnegative and the net joint moment equals the required moment within tolerance"
+  limit: "Valid for quasi-static or inverse-dynamic segment balances with known moment arms; co-contraction distribution and tendon compliance are not resolved"
+}
+out_of_scope {
+  topic: "Neuromuscular activation dynamics and motor control"
+  reason: "Joint kinematics and moment balance constrain mechanics but do not determine how the nervous system selects muscle activation"
+}
+citations {
+  source_id: "knowledge-biomechanics-kinematics-01"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

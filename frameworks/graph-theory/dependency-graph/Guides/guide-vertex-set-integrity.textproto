@@ -1,0 +1,34 @@
+id: "guide-vertex-set-integrity"
+instantiation_id: "dependency-graph"
+title: "Declare the vertex set before ingesting edges"
+convention_class: "interface"
+cites_core_constraint: "Dropping isolated vertices when a graph is built from an edge list, which silently changes the vertex count"
+statement: "Initialize the full vertex set from the declared entities first and then add edges, so entities with no incident edges remain in the structure and every count derived from the vertex set stays well-defined."
+violation: "Building an adjacency map solely by iterating an edge list omits any module or type that has neither dependencies nor dependents."
+consequence: "The order of the graph shrinks silently, average-degree and coverage denominators change, and isolated components disappear from dependency and impact reports."
+signals {
+  substrate: "graph"
+  detection: DETECTION_KIND_PATTERN
+  pattern: "adjacency"
+  rationale: "adjacency notation is present"
+}
+signals {
+  substrate: "graph"
+  detection: DETECTION_KIND_LITERAL
+  token: "cycle"
+  rationale: "cycle structure is in play"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "Compare the declared entity count with the number of distinct vertex keys in the constructed adjacency structure."
+  pass_condition: "Every declared entity appears as a vertex key including those with empty adjacency lists, so the declared vertex count equals the constructed vertex count."
+  limit: "Detects only dropped isolated vertices; it does not detect reversed edge direction, duplicate edges, or incorrect dependency semantics."
+}
+out_of_scope {
+  topic: "Choosing adjacency-list versus adjacency-matrix storage"
+  reason: "Storage representation affects memory and lookup cost but not the vertex-set and edge-set invariant."
+}
+citations {
+  source_id: "kg-graph-diestel"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

@@ -1,0 +1,34 @@
+id: "guide-ctrl-nyquist-p-count"
+instantiation_id: "feedback-loop"
+title: "Count unstable open-loop poles before certifying a loop"
+convention_class: "standard"
+cites_core_constraint: "A loop with P unstable open-loop poles cannot be stabilized by zero encirclements of the critical point -1; closed-loop stability requires exactly P counter-clockwise encirclements (Z = N + P = 0)."
+statement: "Before approving a feedback loop around an inherently unstable process or a conditionally stable plant, determine the number of unstable open-loop poles P and require the full Nyquist plot to encircle -1 exactly P times counter-clockwise rather than merely avoiding -1; enumerate every negative-real-axis crossing and treat the crossing nearest -1 as the binding stability limit."
+violation: "Applying the P = 0 shortcut that the plot must stay clear of -1 to a plant with unstable open-loop poles, or quoting a single gain margin when the plot crosses the negative real axis several times."
+consequence: "A loop certified as safe actually retains P unstable closed-loop poles, or crosses into instability when gain is reduced within a conditionally stable band, so the gating logic fails precisely under the conditions it was meant to control."
+signals {
+  substrate: "feedback"
+  detection: DETECTION_KIND_LITERAL
+  token: "feedback"
+  rationale: "feedback loop is in play"
+}
+signals {
+  substrate: "feedback"
+  detection: DETECTION_KIND_LITERAL
+  token: "latency"
+  rationale: "loop delay is in play"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Count open-loop right-half-plane poles P, draw the complete Nyquist image including the negative-frequency mirror and indentations around imaginary-axis poles, count net clockwise encirclements N of -1, and list all negative-real-axis crossings."
+  pass_condition: "Z = N + P = 0 with the plot not passing through -1, and the binding crossing nearest -1 leaves positive gain and phase margins across the entire declared operating gain interval."
+  limit: "Requires a linear time-invariant transfer function or measured frequency-response data; poles on the imaginary axis require small semicircular contour indentations, and hidden unstable internal modes are not visible unless all relevant channels are measured."
+}
+out_of_scope {
+  topic: "Root-locus construction and Routh-Hurwitz table computation"
+  reason: "This guide certifies closed-loop stability from open-loop frequency response, not from polynomial root tabulation or gain-sweep root plotting."
+}
+citations {
+  source_id: "k-ctrl-ogata-stability"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

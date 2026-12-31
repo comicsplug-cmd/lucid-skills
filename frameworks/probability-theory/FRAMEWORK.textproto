@@ -1,62 +1,64 @@
 id: "probability-theory"
 title: "Probability Theory"
-summary: "Governs probability theory as an invariant structure. Relative to any repeatable experiment with a sample space: probabilities obey additivity and conditioning; independence and convergence theorems constrain what aggregates can do."
-substrate: SUBSTRATE_SIGNAL_UNCERTAINTY
+summary: "Governs probability theory as an invariant structure. Relative to a space of exhaustive, mutually exclusive outcomes and a family of events closed under complements and countable unions, coherent uncertainty is a single nonnegative measure of total mass one that adds over countably many disjoint events, so every conditional degree of belief is obtained by restricting and renormalizing that same measure to the observed evidence. Consequently the numbers assigned to events are constrained for internal consistency, while their numerical source and interpretation are supplied by the modeler rather than by the structure itself."
+category: CATEGORY_TIER4_REASONING_UNCERTAINTY
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to any repeatable experiment with a sample space: probabilities obey additivity and conditioning; independence and convergence theorems constrain what aggregates can do."
-  primitives: "sample space"
-  primitives: "event"
-  primitives: "probability measure"
-  primitives: "conditional probability"
-  primitives: "expectation"
-  primitives: "independence"
-  composition_rules: "events compose by union and intersection; conditioning reweights the measure; expectations aggregate over distributions"
-  forbidden: "the probability of a union of disjoint events differs from the sum"
-  forbidden: "conditional probability ignores new evidence"
-  forbidden: "independent events are treated as dependent by default"
+  conditional_statement: "Relative to a space of exhaustive, mutually exclusive outcomes and a family of events closed under complements and countable unions, coherent uncertainty is a single nonnegative measure of total mass one that adds over countably many disjoint events, so every conditional degree of belief is obtained by restricting and renormalizing that same measure to the observed evidence. Consequently the numbers assigned to events are constrained for internal consistency, while their numerical source and interpretation are supplied by the modeler rather than by the structure itself."
+  primitives: "sample space of exhaustive, mutually exclusive elementary outcomes"
+  primitives: "event family closed under complement, countable union, and intersection"
+  primitives: "nonnegative mass assigned to each event"
+  primitives: "unit total mass over the whole outcome space"
+  primitives: "countable additivity of mass over pairwise disjoint events"
+  primitives: "conditioning as restriction of the measure to an observed event with positive mass followed by renormalization"
+  primitives: "independence as factorization of joint mass into marginal masses"
+  composition_rules: "Set operations build composite events inside the event family, and the mass of a disjoint union is the sum of its parts while the whole space has mass one, from which the complement rule, monotonicity, and inclusion-exclusion follow as derived theorems. Conditioning restricts the same measure to an event of positive mass and renormalizes it; joint masses of independent events factor into the product of their marginal masses."
+  forbidden: "A probability assignment with a negative event mass or with total mass different from one over the exhaustive outcomes"
+  forbidden: "Adding the masses of overlapping events without subtracting their intersection, thereby double-counting shared outcomes"
+  forbidden: "Conditioning on an event of zero mass, or updating a belief by ignoring the likelihood of the observed evidence (base-rate neglect)"
+  forbidden: "Inferring independence from disjointness, or assigning equal masses to listed outcomes solely because they can be enumerated"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: sample space, event, probability measure, conditional probability, expectation, independence. Forbidden: the probability of a union of disjoint events differs from the sum."
+    evidence: "Primitives (sample space of exhaustive, mutually exclusive elementary outcomes, event family closed under complement, countable union, and intersection, nonnegative mass assigned to each event, unit total mass over the whole outcome space, countable additivity of mass over pairwise disjoint events, conditioning as restriction of the measure to an observed event with positive mass followed by renormalization, independence as factorization of joint mass into marginal masses) and forbidden cases (A probability assignment with a negative event mass or with total mass different from one over the exhaustive outcomes) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: sample space, event, probability measure, conditional probability, expectation, independence. Forbidden: the probability of a union of disjoint events differs from the sum."
+    evidence: "Primitives: sample space of exhaustive, mutually exclusive elementary outcomes, event family closed under complement, countable union, and intersection, nonnegative mass assigned to each event, unit total mass over the whole outcome space, countable additivity of mass over pairwise disjoint events, conditioning as restriction of the measure to an observed event with positive mass followed by renormalization, independence as factorization of joint mass into marginal masses. Composition: Set operations build composite events inside the event family, and the mass of a disjoint union is the sum of its parts while the whole space has mass one, from which the complement rule, monotonicity, and inclusion-exclusion follow as derived theorems. Conditioning restricts the same measure to an event of positive mass and renormalizes it; joint masses of independent events factor into the product of their marginal masses."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: sample space, event, probability measure, conditional probability, expectation, independence. Forbidden: the probability of a union of disjoint events differs from the sum."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A probability assignment with a negative event mass or with total mass different from one over the exhaustive outcomes."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: sample space, event, probability measure, conditional probability, expectation, independence. Forbidden: the probability of a union of disjoint events differs from the sum."
+    evidence: "Forbidden: A probability assignment with a negative event mass or with total mass different from one over the exhaustive outcomes; Adding the masses of overlapping events without subtracting their intersection, thereby double-counting shared outcomes. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: sample space, event, probability measure, conditional probability, expectation, independence. Forbidden: the probability of a union of disjoint events differs from the sum."
+    evidence: "Conditional core predicts unseen cases within declared scope: Any coherent quantification of uncertainty over an exhaustive outcome space and a closed event family, irrespective of whether masses are read as long-run frequencies or degrees of belief (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: sample space, event, probability measure, conditional probability, expectation, independence. Forbidden: the probability of a union of disjoint events differs from the sum."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Any coherent quantification of uncertainty over an exhaustive outcome space and a closed event family, irrespective of whether masses are read as long-run frequencies or degrees of belief (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: sample space, event, probability measure, conditional probability, expectation, independence. Forbidden: the probability of a union of disjoint events differs from the sum."
+    evidence: "Violating 'A probability assignment with a negative event mass or with total mass different from one over the exhaustive outcomes' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +76,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "random draws, noise processes, stochastic simulation (scope marker only)"
+    note: "Any coherent quantification of uncertainty over an exhaustive outcome space and a closed event family, irrespective of whether masses are read as long-run frequencies or degrees of belief (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -83,7 +85,7 @@ core {
     note: "relations persist under change of measuring instrument or encoding"
   }
   verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "random draws, noise processes, stochastic simulation (scope marker only)"
+  scope_marker: "Any coherent quantification of uncertainty over an exhaustive outcome space and a closed event family, irrespective of whether masses are read as long-run frequencies or degrees of belief (scope marker only)"
 }
 signals {
   substrate: "uncertainty"

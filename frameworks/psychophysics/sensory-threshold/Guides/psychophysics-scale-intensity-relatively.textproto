@@ -1,0 +1,34 @@
+id: "psychophysics-scale-intensity-relatively"
+instantiation_id: "sensory-threshold"
+title: "Scale perceptual steps proportionally to background intensity, not by fixed absolute increments"
+convention_class: "standard"
+cites_core_constraint: "Treating equal physical increments as equal perceived increments across intensity (linear-intensity scaling error)"
+statement: "When designing or interpreting a just-noticeable change in brightness, loudness, or weight, express it as a proportion of the prevailing baseline intensity within the middle range of the modality, and use modality-specific power-law scaling rather than linear intensity for supraliminal magnitude judgments."
+violation: "Applying the same fixed +10 units of luminance to both a dark and a bright region of a display and expecting the two steps to look equally large, or setting a single decibel step for all listening levels without accounting for background noise."
+consequence: "Equal absolute steps become invisible on high backgrounds and exaggerated on low backgrounds, breaking the perceptual uniformity of sliders, volume ramps, alarms, and visual encodings."
+signals {
+  substrate: "perception"
+  detection: DETECTION_KIND_LITERAL
+  token: "threshold"
+  rationale: "detection threshold is in play"
+}
+signals {
+  substrate: "perception"
+  detection: DETECTION_KIND_LITERAL
+  token: "perceived"
+  rationale: "perceptual magnitude is in play"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "ratio of just-noticeable difference to baseline intensity (delta I / I) measured at two or more mid-range baselines"
+  pass_condition: "the ratio is approximately constant across mid-range baselines, and extrapolations to near-threshold or near-saturation levels are explicitly avoided"
+  limit: "Weber proportionality fails near the absolute threshold and at very high intensities; Stevens' power law with a modality-specific exponent describes magnitude estimation better."
+}
+out_of_scope {
+  topic: "Metathetic continua such as hue categorization and pitch ordering"
+  reason: "Proportional difference scaling applies to prothetic intensity-like continua, not qualitative changes in kind."
+}
+citations {
+  source_id: "k-psych-mitpress-weber"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

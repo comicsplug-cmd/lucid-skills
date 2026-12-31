@@ -1,62 +1,65 @@
 id: "optimization-constraint-theory"
-title: "Optimization & Constraint Theory"
-summary: "Governs optimization & constraint theory as an invariant structure. Relative to a feasible set and an objective: constraints define what is admissible; convexity makes local optima global; trade-offs trace a Pareto frontier."
-substrate: SUBSTRATE_ADAPTIVE_VALUE
+title: "Optimization and Constraint Theory"
+summary: "Governs optimization and constraint theory as an invariant structure. Relative to any choice among alternatives evaluated by an objective under limited resources and hard feasibility conditions, an optimum is a feasible point from which no admissible local change improves the objective, and the marginal price of each binding limit balances that improvement against the cost of relaxing it. Feasibility is prior to optimality, so an apparent gain obtained by violating a hard limit or by compensating one violated limit with extra slack elsewhere is not a solution."
+category: CATEGORY_TIER5_CHANGE_ACTION
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to a feasible set and an objective: constraints define what is admissible; convexity makes local optima global; trade-offs trace a Pareto frontier."
-  primitives: "objective"
-  primitives: "feasible region"
-  primitives: "constraint"
-  primitives: "convexity"
-  primitives: "local optimum"
-  primitives: "Pareto frontier"
-  composition_rules: "constraints bound the feasible region; an optimum is feasible and unbeatable within it; competing objectives generate a Pareto frontier"
-  forbidden: "a solution violates a hard constraint and remains feasible"
-  forbidden: "a local optimum of a convex problem is not global"
-  forbidden: "all Pareto-optimal points are strictly dominated"
+  conditional_statement: "Relative to any choice among alternatives evaluated by an objective under limited resources and hard feasibility conditions, an optimum is a feasible point from which no admissible local change improves the objective, and the marginal price of each binding limit balances that improvement against the cost of relaxing it. Feasibility is prior to optimality, so an apparent gain obtained by violating a hard limit or by compensating one violated limit with extra slack elsewhere is not a solution."
+  primitives: "decision variables specifying an admissible choice"
+  primitives: "objective to be minimized or maximized"
+  primitives: "feasible set delimited by hard inequality and equality constraints"
+  primitives: "binding (active) versus slack constraints"
+  primitives: "marginal price (shadow price) of relaxing a binding constraint"
+  primitives: "duality gap between the best feasible objective and its certifiable bound"
+  primitives: "constraint qualification ensuring supporting prices exist at the optimum"
+  composition_rules: "The objective and the constraints compose into a feasible region whose boundary carries the optimum; at a candidate optimum, every improving direction is blocked by binding constraints whose nonnegative prices balance the objective's rate of improvement, while slack constraints carry zero price. A valid dual bound then certifies that no better feasible point exists, preserving feasibility before any claim of optimality."
+  forbidden: "An infeasible point cannot be optimal even if it achieves a strictly better unconstrained objective value, because feasibility dominates optimality."
+  forbidden: "A slack constraint cannot carry a positive shadow price, and a binding constraint cannot be relieved without paying its price (complementary slackness: lambda_i * f_i(x*) = 0)."
+  forbidden: "A violated hard constraint cannot be offset by over-satisfying a different inequality constraint; constraints are not fungible across inequalities."
+  forbidden: "For a nonconvex problem, satisfying the first-order optimality conditions (KKT) does not certify global optimality, because the point may be a local maximum or saddle and the duality gap may be positive."
+  forbidden: "Without a constraint qualification such as Slater's condition, a convex problem need not attain a dual optimum with zero duality gap, so stationarity alone cannot certify optimality."
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: objective, feasible region, constraint, convexity, local optimum, Pareto frontier. Forbidden: a solution violates a hard constraint and remains feasible."
+    evidence: "Primitives (decision variables specifying an admissible choice, objective to be minimized or maximized, feasible set delimited by hard inequality and equality constraints, binding (active) versus slack constraints, marginal price (shadow price) of relaxing a binding constraint, duality gap between the best feasible objective and its certifiable bound, constraint qualification ensuring supporting prices exist at the optimum) and forbidden cases (An infeasible point cannot be optimal even if it achieves a strictly better unconstrained objective value, because feasibility dominates optimality.) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: objective, feasible region, constraint, convexity, local optimum, Pareto frontier. Forbidden: a solution violates a hard constraint and remains feasible."
+    evidence: "Primitives: decision variables specifying an admissible choice, objective to be minimized or maximized, feasible set delimited by hard inequality and equality constraints, binding (active) versus slack constraints, marginal price (shadow price) of relaxing a binding constraint, duality gap between the best feasible objective and its certifiable bound, constraint qualification ensuring supporting prices exist at the optimum. Composition: The objective and the constraints compose into a feasible region whose boundary carries the optimum; at a candidate optimum, every improving direction is blocked by binding constraints whose nonnegative prices balance the objective's rate of improvement, while slack constraints carry zero price. A valid dual bound then certifies that no better feasible point exists, preserving feasibility before any claim of optimality."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: objective, feasible region, constraint, convexity, local optimum, Pareto frontier. Forbidden: a solution violates a hard constraint and remains feasible."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: An infeasible point cannot be optimal even if it achieves a strictly better unconstrained objective value, because feasibility dominates optimality.."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: objective, feasible region, constraint, convexity, local optimum, Pareto frontier. Forbidden: a solution violates a hard constraint and remains feasible."
+    evidence: "Forbidden: An infeasible point cannot be optimal even if it achieves a strictly better unconstrained objective value, because feasibility dominates optimality.; A slack constraint cannot carry a positive shadow price, and a binding constraint cannot be relieved without paying its price (complementary slackness: lambda_i * f_i(x*) = 0).. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: objective, feasible region, constraint, convexity, local optimum, Pareto frontier. Forbidden: a solution violates a hard constraint and remains feasible."
+    evidence: "Conditional core predicts unseen cases within declared scope: Finite-dimensional continuous allocation problems over physical budgets, capacities, and engineering limits (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: objective, feasible region, constraint, convexity, local optimum, Pareto frontier. Forbidden: a solution violates a hard constraint and remains feasible."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Finite-dimensional continuous allocation problems over physical budgets, capacities, and engineering limits (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: objective, feasible region, constraint, convexity, local optimum, Pareto frontier. Forbidden: a solution violates a hard constraint and remains feasible."
+    evidence: "Violating 'An infeasible point cannot be optimal even if it achieves a strictly better unconstrained objective value, because feasibility dominates optimality.' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +77,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "resource allocation, scheduling, design search (scope marker only)"
+    note: "Finite-dimensional continuous allocation problems over physical budgets, capacities, and engineering limits (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -83,7 +86,7 @@ core {
     note: "relations persist under change of measuring instrument or encoding"
   }
   verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "resource allocation, scheduling, design search (scope marker only)"
+  scope_marker: "Finite-dimensional continuous allocation problems over physical budgets, capacities, and engineering limits (scope marker only)"
 }
 signals {
   substrate: "optimisation"

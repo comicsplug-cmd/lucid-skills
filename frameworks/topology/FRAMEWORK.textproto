@@ -1,62 +1,65 @@
 id: "topology"
 title: "Topology"
-summary: "Governs topology as an invariant structure. Relative to a space under continuous deformation: connectivity, holes, and compactness are invariant; homeomorphisms preserve these and nothing that depends on metric distance."
-substrate: SUBSTRATE_CONTINUOUS_MEASURE
+summary: "Governs topology as an invariant structure. Relative to a collection of points equipped with a family of admissible open regions, the structure is fixed by which regions are open, closed under arbitrary unions and finite intersections, and continuity is determined by pulling open regions back to open regions. Relative to bijective maps continuous in both directions, two spaces are equivalent only when every property expressible purely in terms of openness, such as compactness or connectedness, agrees."
+category: CATEGORY_TIER3_STRUCTURAL
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to a space under continuous deformation: connectivity, holes, and compactness are invariant; homeomorphisms preserve these and nothing that depends on metric distance."
-  primitives: "open set"
-  primitives: "continuity"
-  primitives: "connectedness"
-  primitives: "hole"
-  primitives: "compactness"
+  conditional_statement: "Relative to a collection of points equipped with a family of admissible open regions, the structure is fixed by which regions are open, closed under arbitrary unions and finite intersections, and continuity is determined by pulling open regions back to open regions. Relative to bijective maps continuous in both directions, two spaces are equivalent only when every property expressible purely in terms of openness, such as compactness or connectedness, agrees."
+  primitives: "topological space"
+  primitives: "open set and closed set"
+  primitives: "neighborhood and basis"
+  primitives: "continuous map"
   primitives: "homeomorphism"
-  composition_rules: "continuous maps preserve connectedness and compactness; homeomorphisms classify spaces up to deformation; holes obstruct contraction"
-  forbidden: "a continuous map disconnects a connected space"
-  forbidden: "a torus is homeomorphic to a sphere"
-  forbidden: "a topological invariant changes under a homeomorphism"
+  primitives: "topological property (compactness, connectedness)"
+  primitives: "subspace and product topology"
+  composition_rules: "Open sets combine by arbitrary unions and finite intersections while closed sets are their complements, closed under finite unions and arbitrary intersections. Continuous maps compose associatively with identity maps, and homeomorphisms compose as an equivalence relation whose inverse is also continuous, carrying topological properties unchanged between spaces."
+  forbidden: "A declared family of open sets that omits the empty set or the whole space, or fails closure under arbitrary unions or finite intersections"
+  forbidden: "A continuous bijection declared to be a homeomorphism without verifying that its inverse is continuous (wrapping the half-open interval onto the circle is the standard failure)"
+  forbidden: "A homeomorphism asserted between spaces with disagreeing topological properties, such as a compact space and a non-compact space, or a connected space and a disconnected space"
+  forbidden: "Treating metric-dependent properties such as boundedness, distance, or exact length as topological properties, or inferring continuity from images of open sets instead of preimages"
+  forbidden: "An infinite intersection of open sets assumed to be open, or a glued quotient map assumed continuous when the pasting condition on a closed or open cover fails"
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: open set, continuity, connectedness, hole, compactness, homeomorphism. Forbidden: a continuous map disconnects a connected space."
+    evidence: "Primitives (topological space, open set and closed set, neighborhood and basis, continuous map, homeomorphism, topological property (compactness, connectedness), subspace and product topology) and forbidden cases (A declared family of open sets that omits the empty set or the whole space, or fails closure under arbitrary unions or finite intersections) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: open set, continuity, connectedness, hole, compactness, homeomorphism. Forbidden: a continuous map disconnects a connected space."
+    evidence: "Primitives: topological space, open set and closed set, neighborhood and basis, continuous map, homeomorphism, topological property (compactness, connectedness), subspace and product topology. Composition: Open sets combine by arbitrary unions and finite intersections while closed sets are their complements, closed under finite unions and arbitrary intersections. Continuous maps compose associatively with identity maps, and homeomorphisms compose as an equivalence relation whose inverse is also continuous, carrying topological properties unchanged between spaces."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: open set, continuity, connectedness, hole, compactness, homeomorphism. Forbidden: a continuous map disconnects a connected space."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A declared family of open sets that omits the empty set or the whole space, or fails closure under arbitrary unions or finite intersections."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: open set, continuity, connectedness, hole, compactness, homeomorphism. Forbidden: a continuous map disconnects a connected space."
+    evidence: "Forbidden: A declared family of open sets that omits the empty set or the whole space, or fails closure under arbitrary unions or finite intersections; A continuous bijection declared to be a homeomorphism without verifying that its inverse is continuous (wrapping the half-open interval onto the circle is the standard failure). Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: open set, continuity, connectedness, hole, compactness, homeomorphism. Forbidden: a continuous map disconnects a connected space."
+    evidence: "Conditional core predicts unseen cases within declared scope: Applies whenever spaces of states, configurations, or functions are compared up to continuous equivalence under a chosen notion of openness, with the particular topology and admissible maps fixed by the instantiation (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: open set, continuity, connectedness, hole, compactness, homeomorphism. Forbidden: a continuous map disconnects a connected space."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Applies whenever spaces of states, configurations, or functions are compared up to continuous equivalence under a chosen notion of openness, with the particular topology and admissible maps fixed by the instantiation (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: open set, continuity, connectedness, hole, compactness, homeomorphism. Forbidden: a continuous map disconnects a connected space."
+    evidence: "Violating 'A declared family of open sets that omits the empty set or the whole space, or fails closure under arbitrary unions or finite intersections' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +77,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "continuous spaces, data manifolds, network connectivity (scope marker only)"
+    note: "Applies whenever spaces of states, configurations, or functions are compared up to continuous equivalence under a chosen notion of openness, with the particular topology and admissible maps fixed by the instantiation (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -83,7 +86,7 @@ core {
     note: "relations persist under change of measuring instrument or encoding"
   }
   verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "continuous spaces, data manifolds, network connectivity (scope marker only)"
+  scope_marker: "Applies whenever spaces of states, configurations, or functions are compared up to continuous equivalence under a chosen notion of openness, with the particular topology and admissible maps fixed by the instantiation (scope marker only)"
 }
 signals {
   substrate: "topology"

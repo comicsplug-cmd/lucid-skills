@@ -1,0 +1,34 @@
+id: "harmonic-infer-fundamental-from-partials"
+instantiation_id: "auditory-frequency"
+title: "Derive the fundamental from periodicity and integer partial structure, not the lowest peak"
+convention_class: "interface"
+cites_core_constraint: "Identifying the fundamental as the lowest visible spectral peak when the fundamental partial is absent (missing-fundamental pitch error)"
+statement: "Determine the fundamental as the reciprocal of the shortest repeating period of the waveform, equivalent to the greatest common divisor of the observed partial frequencies, then number each partial by its integer ratio to that fundamental before interpreting pitch or harmony."
+violation: "Reading a telephone-filtered tone with spectral lines at 300, 500, and 700 Hz as 300 Hz because 300 Hz is the lowest visible peak; the true periodicity is 100 Hz."
+consequence: "The reported pitch is off by a perfect twelfth, and downstream transcription, tuning, chord identification, and harmonic analysis are systematically wrong."
+signals {
+  substrate: "harmonic"
+  detection: DETECTION_KIND_PATTERN
+  pattern: "interval-ratio"
+  rationale: "small integer ratios specify intervals"
+}
+signals {
+  substrate: "harmonic"
+  detection: DETECTION_KIND_LITERAL
+  token: "harmonic"
+  rationale: "harmonic structure is in play"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "greatest common divisor of measured partial frequencies and integer-multiple residual"
+  pass_condition: "f0 = gcd of the retained partial frequencies and every retained peak satisfies |f_n - n*f0| within measurement tolerance for integer n >= 1"
+  limit: "Invalid for inharmonic spectra such as bells, gongs, and timpani, and when fewer than two partials are resolved or peaks are masked by noise."
+}
+out_of_scope {
+  topic: "Subjective emotional labels for consonance and dissonance"
+  reason: "The invariant constrains periodicity and integer partial alignment, not aesthetic or cultural judgments of pleasantness."
+}
+citations {
+  source_id: "k-harm-asa-terminology"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

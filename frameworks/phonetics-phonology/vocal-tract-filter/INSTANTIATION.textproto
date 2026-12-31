@@ -1,0 +1,28 @@
+id: "vocal-tract-filter"
+title: "IPA Transcription Grounded in Source-Filter Formant Measurement"
+summary: "The core appears through Council-approved IPA chart symbols mapped to speaker-normalized F1-F2 vowel space (scope marker only)."
+scope_marker: "Council-approved IPA chart symbols mapped to speaker-normalized F1-F2 vowel space (scope marker only)"
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_LITERAL
+  token: "phoneme"
+  rationale: "phonemic categories are in play"
+}
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_LITERAL
+  token: "formant"
+  rationale: "source-filter acoustics are in play"
+}
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_LITERAL
+  token: "IPA"
+  rationale: "phonetic transcription is in play"
+}
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "letter-to-sound-map"
+  rationale: "named failure: assuming a one-to-one orthography-to-phoneme mapping"
+}

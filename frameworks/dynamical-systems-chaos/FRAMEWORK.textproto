@@ -1,62 +1,65 @@
 id: "dynamical-systems-chaos"
-title: "Dynamical Systems & Chaos Theory"
-summary: "Governs dynamical systems & chaos theory as an invariant structure. Relative to a state evolving under a deterministic rule: attractors bound long-run behaviour; bifurcations change qualitative regimes; sensitivity to initial conditions limits forecast horizon."
-substrate: SUBSTRATE_SIGNAL_UNCERTAINTY
+title: "Dynamical Systems and Chaos"
+summary: "Governs dynamical systems and chaos as an invariant structure. Relative to any state-bearing process whose successor state is determined by its present state and fixed parameters, long-run behavior is confined to invariant sets whose basins partition initial conditions, and slow variation of an external parameter can abruptly reorganize those sets at regime thresholds. When such a deterministic rule is nonlinear and bounded yet stretches nearby states apart and folds them back, the resulting long-term motion is aperiodic even though no randomness enters the rule."
+category: CATEGORY_TIER5_CHANGE_ACTION
 status: FRAMEWORK_STATUS_ACTIVE
 precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
 core {
-  conditional_statement: "Relative to a state evolving under a deterministic rule: attractors bound long-run behaviour; bifurcations change qualitative regimes; sensitivity to initial conditions limits forecast horizon."
-  primitives: "state"
-  primitives: "trajectory"
-  primitives: "attractor"
-  primitives: "fixed point"
-  primitives: "bifurcation"
-  primitives: "Lyapunov exponent"
-  composition_rules: "a rule advances state over time; trajectories approach attractors; parameter changes cross bifurcations; positive Lyapunov exponents bound predictability"
-  forbidden: "a chaotic trajectory converges to a fixed point"
-  forbidden: "long-term prediction remains accurate for arbitrary horizons under positive Lyapunov exponent"
-  forbidden: "a bifurcation leaves the attractor structure unchanged"
+  conditional_statement: "Relative to any state-bearing process whose successor state is determined by its present state and fixed parameters, long-run behavior is confined to invariant sets whose basins partition initial conditions, and slow variation of an external parameter can abruptly reorganize those sets at regime thresholds. When such a deterministic rule is nonlinear and bounded yet stretches nearby states apart and folds them back, the resulting long-term motion is aperiodic even though no randomness enters the rule."
+  primitives: "state space of instantaneous configurations"
+  primitives: "deterministic evolution rule assigning each state a unique successor"
+  primitives: "trajectory (orbit) traced by a state through time"
+  primitives: "invariant set and attractor toward which nearby trajectories converge"
+  primitives: "basin of attraction and its separatrix boundary"
+  primitives: "control parameter whose variation reorganizes attractors at a bifurcation"
+  primitives: "sensitive dependence on initial conditions under bounded aperiodic long-term motion"
+  composition_rules: "A state plus an evolution rule generates a trajectory; the stability of invariant sets and the geometry of basins determine the long-run outcome for any initial condition, while parameter variation composes with basin boundaries to produce qualitative regime changes. Local divergence composes with global confinement and folding to produce aperiodic motion on a bounded strange attractor rather than escape."
+  forbidden: "A bounded deterministic autonomous flow in the plane cannot be chaotic (Poincare-Bendixson: no strange attractor in two continuous dimensions)."
+  forbidden: "Two distinct trajectories of a deterministic flow cannot cross in state space, so a trajectory cannot move between disjoint basins without crossing a basin boundary or changing the governing rule."
+  forbidden: "A trajectory cannot converge to a stable equilibrium or limit cycle and simultaneously exhibit sensitive dependence on initial conditions on that same attractor."
+  forbidden: "Unbounded exponential divergence without folding back is not chaos: the trajectory escapes to infinity rather than remaining on a bounded aperiodic attractor."
+  forbidden: "Reversing a control parameter cannot undo a jump caused by a subcritical or hysteretic bifurcation, because the forward and reverse thresholds differ."
   qualification {
     number: 1
     name: "representation invariance"
     pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
-    evidence: "Core primitives: state, trajectory, attractor, fixed point, bifurcation, Lyapunov exponent. Forbidden: a chaotic trajectory converges to a fixed point."
+    evidence: "Primitives (state space of instantaneous configurations, deterministic evolution rule assigning each state a unique successor, trajectory (orbit) traced by a state through time, invariant set and attractor toward which nearby trajectories converge, basin of attraction and its separatrix boundary, control parameter whose variation reorganizes attractors at a bifurcation, sensitive dependence on initial conditions under bounded aperiodic long-term motion) and forbidden cases (A bounded deterministic autonomous flow in the plane cannot be chaotic (Poincare-Bendixson: no strange attractor in two continuous dimensions).) hold under changes of notation, units, or encoding."
   }
   qualification {
     number: 2
     name: "pieces and composition"
     pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
-    evidence: "Core primitives: state, trajectory, attractor, fixed point, bifurcation, Lyapunov exponent. Forbidden: a chaotic trajectory converges to a fixed point."
+    evidence: "Primitives: state space of instantaneous configurations, deterministic evolution rule assigning each state a unique successor, trajectory (orbit) traced by a state through time, invariant set and attractor toward which nearby trajectories converge, basin of attraction and its separatrix boundary, control parameter whose variation reorganizes attractors at a bifurcation, sensitive dependence on initial conditions under bounded aperiodic long-term motion. Composition: A state plus an evolution rule generates a trajectory; the stability of invariant sets and the geometry of basins determine the long-run outcome for any initial condition, while parameter variation composes with basin boundaries to produce qualitative regime changes. Local divergence composes with global confinement and folding to produce aperiodic motion on a bounded strange attractor rather than escape."
   }
   qualification {
     number: 3
     name: "generative abundance"
     pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
-    evidence: "Core primitives: state, trajectory, attractor, fixed point, bifurcation, Lyapunov exponent. Forbidden: a chaotic trajectory converges to a fixed point."
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A bounded deterministic autonomous flow in the plane cannot be chaotic (Poincare-Bendixson: no strange attractor in two continuous dimensions).."
   }
   qualification {
     number: 4
     name: "constraint bite"
     pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
-    evidence: "Core primitives: state, trajectory, attractor, fixed point, bifurcation, Lyapunov exponent. Forbidden: a chaotic trajectory converges to a fixed point."
+    evidence: "Forbidden: A bounded deterministic autonomous flow in the plane cannot be chaotic (Poincare-Bendixson: no strange attractor in two continuous dimensions).; Two distinct trajectories of a deterministic flow cannot cross in state space, so a trajectory cannot move between disjoint basins without crossing a basin boundary or changing the governing rule.. Recurring failures map to these excluded states."
   }
   qualification {
     number: 5
     name: "empirical contact"
     pass_condition: "predictions hold under adversarial cases not used to construct the core"
-    evidence: "Core primitives: state, trajectory, attractor, fixed point, bifurcation, Lyapunov exponent. Forbidden: a chaotic trajectory converges to a fixed point."
+    evidence: "Conditional core predicts unseen cases within declared scope: Continuous-time laboratory oscillators, ecological populations, and numerical state-evolution models that realize the deterministic evolution structure (scope marker only)."
   }
   qualification {
     number: 6
     name: "portability"
     pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
-    evidence: "Core primitives: state, trajectory, attractor, fixed point, bifurcation, Lyapunov exponent. Forbidden: a chaotic trajectory converges to a fixed point."
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Continuous-time laboratory oscillators, ecological populations, and numerical state-evolution models that realize the deterministic evolution structure (scope marker only)."
   }
   qualification {
     number: 7
     name: "load-bearing"
     pass_condition: "removing or violating the core collapses systems that depend on it structurally"
-    evidence: "Core primitives: state, trajectory, attractor, fixed point, bifurcation, Lyapunov exponent. Forbidden: a chaotic trajectory converges to a fixed point."
+    evidence: "Violating 'A bounded deterministic autonomous flow in the plane cannot be chaotic (Poincare-Bendixson: no strange attractor in two continuous dimensions).' collapses systems that depend on this structure."
   }
   veto_checks {
     name: "stipulation"
@@ -74,7 +77,7 @@ core {
     name: "contingency"
     layer: "instantiation"
     result: "scope_marker"
-    note: "physical, biological, and computational state evolutions (scope marker only)"
+    note: "Continuous-time laboratory oscillators, ecological populations, and numerical state-evolution models that realize the deterministic evolution structure (scope marker only)"
   }
   veto_checks {
     name: "apparatus"
@@ -83,7 +86,7 @@ core {
     note: "relations persist under change of measuring instrument or encoding"
   }
   verdict: VERDICT_INVARIANT_FRAMEWORK
-  scope_marker: "physical, biological, and computational state evolutions (scope marker only)"
+  scope_marker: "Continuous-time laboratory oscillators, ecological populations, and numerical state-evolution models that realize the deterministic evolution structure (scope marker only)"
 }
 signals {
   substrate: "dynamics"

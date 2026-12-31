@@ -1,0 +1,66 @@
+# Machine-readable classification of the 6 cover-set tiers.
+# Categories are build-time classifiers only: no routing weight, no runtime
+# dependency, never a routing key. They group frameworks by the role they
+# play in guiding the model.
+magic: "lucid.categories.v1"
+category {
+    enum: "CATEGORY_TIER1_PERCEPTUAL_ANCHORS"
+    name: "Tier 1 - Perceptual anchors"
+    description: "One per sense; sensory grounding for interpreting audio and visual input. Mixed frameworks: invariant core, contingent middle, convention layer."
+    frameworks: "color-theory"
+    frameworks: "harmonic-acoustic-theory"
+    frameworks: "phonetics-phonology"
+    frameworks: "psychophysics"
+}
+category {
+    enum: "CATEGORY_TIER2_LANGUAGE_SYMBOLIC"
+    name: "Tier 2 - Language and symbolic competence"
+    description: "Parsing, verifying, and inferring in a workspace. Pure invariant frameworks."
+    frameworks: "formal-language-theory"
+    frameworks: "formal-logic"
+    frameworks: "information-theory"
+    frameworks: "number-theory"
+}
+category {
+    enum: "CATEGORY_TIER3_STRUCTURAL"
+    name: "Tier 3 - Structural frameworks"
+    description: "The shapes of data and systems. Pure invariant frameworks with thin conventions."
+    frameworks: "graph-theory"
+    frameworks: "group-symmetry-theory"
+    frameworks: "linear-algebra-vector-spaces"
+    frameworks: "order-lattice-theory"
+    frameworks: "topology"
+}
+category {
+    enum: "CATEGORY_TIER4_REASONING_UNCERTAINTY"
+    name: "Tier 4 - Reasoning and uncertainty"
+    description: "Inference, causality, and limits of computation."
+    frameworks: "causal-inference"
+    frameworks: "computability-complexity-theory"
+    frameworks: "probability-theory"
+}
+category {
+    enum: "CATEGORY_TIER5_CHANGE_ACTION"
+    name: "Tier 5 - Change and action"
+    description: "Evolution over time, closed-loop action, and tradeoffs under constraints."
+    frameworks: "control-theory"
+    frameworks: "decision-theory"
+    frameworks: "dynamical-systems-chaos"
+    frameworks: "optimization-constraint-theory"
+}
+category {
+    enum: "CATEGORY_TIER6_DOMAIN"
+    name: "Tier 6 - Domain frameworks (as needed)"
+    description: "Engaged only when the task enters the corresponding domain. Physical-core or conventional mixed frameworks."
+    frameworks: "accounting-conservation-of-value"
+    frameworks: "biomechanics-kinematics"
+    frameworks: "cartography"
+    frameworks: "evolutionary-dynamics"
+    frameworks: "fluid-dynamics-transport"
+    frameworks: "game-theory"
+    frameworks: "mechanics-statics-load"
+    frameworks: "metrology"
+    frameworks: "optics-wave-propagation"
+    frameworks: "thermodynamics"
+    frameworks: "timekeeping"
+}

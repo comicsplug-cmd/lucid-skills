@@ -1,0 +1,46 @@
+id: "phonetics-ipa-label-vs-signal"
+instantiation_id: "vocal-tract-filter"
+title: "Keep IPA symbols as categorical labels distinct from acoustic measurements"
+convention_class: "notation"
+cites_core_constraint: "Treating a phonetic transcription symbol as the sound itself or as a universal acoustic waveform (symbol/sound conflation)"
+statement: "Use only Council-approved IPA chart symbols, distinguish phonetic detail in square brackets from phonemic contrast in slashes, and attach numeric acoustic measurements (F0 in hertz, formants in hertz, voice onset time in milliseconds) separately from the symbolic label."
+violation: "Writing [i] as if it denoted one fixed waveform or pitch, or inventing an unofficial glyph and presenting it as an IPA symbol."
+consequence: "Conflates an arbitrary conventional label with physical sound, hides speaker and dialect variation, and yields transcriptions that other analysts cannot reproduce or interoperate with."
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_LITERAL
+  token: "phoneme"
+  rationale: "phonemic categories are in play"
+}
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_LITERAL
+  token: "formant"
+  rationale: "source-filter acoustics are in play"
+}
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_LITERAL
+  token: "IPA"
+  rationale: "phonetic transcription is in play"
+}
+signals {
+  substrate: "phonetics"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "letter-to-sound-map"
+  rationale: "named failure: assuming a one-to-one orthography-to-phoneme mapping"
+}
+verify {
+  form: VERIFY_FORM_CATEGORICAL
+  criterion: "whether every transcription symbol appears on the official IPA chart and whether labels are separated from numeric acoustic observations"
+  pass_condition: "all symbols are official IPA (or explicitly marked extIPA), bracket type matches the phonetic versus phonemic claim, and acoustic identity claims cite measured values"
+  limit: "IPA supplies categorical labels, not universal formant targets or waveform templates; cross-language phoneme inventories differ."
+}
+out_of_scope {
+  topic: "Audio codec design and waveform compression"
+  reason: "The IPA convention layer governs symbolic transcription of speech, not digital signal representation."
+}
+citations {
+  source_id: "k-phon-ipa-chart"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

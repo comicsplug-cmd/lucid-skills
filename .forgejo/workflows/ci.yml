@@ -46,7 +46,7 @@ jobs:
           diff -r /tmp/fw-out /tmp/fw-out2
       - name: Router index and handoff smoke test
         run: |
-          ./runtime/target/release/lucid index | grep -q 'entry_count: 36'
+          ./runtime/target/release/lucid index | grep -q 'entry_count: 31'
           ./runtime/target/release/lucid index | grep -q 'capability:'
           ./runtime/target/release/lucid route color-theory | grep -q 'magic: "lucid.routereport.v1"'
           ./runtime/target/release/lucid route color-theory | grep -q 'color-theory'
