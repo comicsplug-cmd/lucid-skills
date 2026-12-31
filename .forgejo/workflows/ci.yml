@@ -28,7 +28,7 @@ jobs:
         working-directory: runtime
       - name: Safe Rust
         run: |
-          if grep -r 'unsafe' core/src cli/src tools --include='*.rs' | grep -v '^.*://' | grep -q 'unsafe'; then
+          if grep -r 'unsafe' core/src cli/src tools --include='*.rs' | grep -v '^.*://' | grep -v 'forbid(unsafe_code)' | grep -v '"unsafe"' | grep -q 'unsafe'; then
             echo "unsafe code found"
             exit 1
           fi

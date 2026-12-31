@@ -1,5 +1,7 @@
 # Lucid Skills — invariant-structure frameworks that guide AI models
 
+[![CI](https://github.com/comicsplug-cmd/lucid-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/comicsplug-cmd/lucid-skills/actions/workflows/ci.yml)
+
 Lucid Skills gives an AI coding agent a compact, verifiable body of **31 invariant-structure frameworks** and a **capability-index router** that selects the right ones for the task at hand. Everything is machine-readable proto3 (text or deterministic binary wire), delivered by a zero-dependency, pure-safe-Rust CLI.
 
 The core idea: a model does not need more prose skills. It needs the **structural constraints** that govern its inputs, tools, and reasoning — stated conditionally, with the forbidden cases made explicit, plus a convention/handle that has a binary verification criterion. Delivery and discovery are already solved; this repo is the content engine.
