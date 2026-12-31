@@ -48,7 +48,12 @@ pub fn is_known_pattern(pattern: &str) -> bool {
 }
 
 /// One-line capability of a framework: what it governs.
+/// Uses the authored `capability` field; falls back to the first sentence of
+/// the summary when absent so legacy packs still load.
 pub fn capability(framework: &Framework) -> String {
+    if !framework.capability.trim().is_empty() {
+        return framework.capability.trim().to_string();
+    }
     let text = if framework.summary.trim().is_empty() {
         framework
             .core
@@ -165,14 +170,24 @@ pub fn load(framework: &Framework) -> LoadPayload {
     // payload. Strip them so load returns only the actionable core.
     core.qualification.clear();
     core.veto_checks.clear();
-    let scope_marker = core.scope_marker.clone();
+    // scope_marker is carried once at LoadPayload level; avoid duplicating it in core.
+    core.scope_marker.clear();
+    let scope_marker = framework
+        .core
+        .as_ref()
+        .map(|c| c.scope_marker.clone())
+        .unwrap_or_default();
 
+    // Routing signals, guide citations (to undelivered knowledge), and per-guide
+    // signals are build-time/gate metadata, not model-facing payload. Strip them.
     let insts: Vec<ContingentInstantiation> = framework
         .instantiations
         .iter()
-        .map(|c| ContingentInstantiation {
-            guides: Vec::new(),
-            ..c.clone()
+        .map(|c| {
+            let mut c = c.clone();
+            c.signals.clear();
+            c.guides.clear();
+            c
         })
         .collect();
 
@@ -180,7 +195,12 @@ pub fn load(framework: &Framework) -> LoadPayload {
         .instantiations
         .iter()
         .flat_map(|c| &c.guides)
-        .cloned()
+        .map(|g| {
+            let mut g = g.clone();
+            g.signals.clear();
+            g.citations.clear();
+            g
+        })
         .collect();
 
     LoadPayload {

@@ -3,7 +3,7 @@
 
 use crate::v1::runtime as rt;
 
-pub const SCHEMA_HASH: &str = "da9977d671da5cd8a07ee2f9937bdda0654c2b22fd528859044c79dbb496baa3";
+pub const SCHEMA_HASH: &str = "7a646583835d83cd8e1be52f84af78e7708568334d3b926d13f07f8faa6e9272";
 pub const SCHEMA_PACKAGE: &str = "lucid.v1";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
@@ -1541,6 +1541,7 @@ pub struct Framework {
     pub instantiations: Vec<ContingentInstantiation>,
     pub knowledge: Vec<Knowledge>,
     pub schema_version: String,
+    pub capability: String,
 }
 
 impl Framework {
@@ -1565,6 +1566,7 @@ impl Framework {
             rt::put_msg(&mut out, 10, &item.encode_to_vec());
         }
         rt::put_string(&mut out, 11, &self.schema_version);
+        rt::put_string(&mut out, 12, &self.capability);
         out
     }
 
@@ -1603,6 +1605,7 @@ impl Framework {
                     out.knowledge.push(Knowledge::decode(b)?);
                 }
                 11 => out.schema_version = r.string(wt, "Framework.schema_version")?,
+                12 => out.capability = r.string(wt, "Framework.capability")?,
                 _ => r.skip(wt)?,
             }
         }
@@ -1644,6 +1647,7 @@ impl Framework {
             knowledge.push(Knowledge::from_record(&mut sub)?);
         }
         let schema_version = r.take_string("schema_version")?.unwrap_or_default();
+        let capability = r.take_string("capability")?.unwrap_or_default();
         r.check_unknown(&[
             "id",
             "title",
@@ -1656,6 +1660,7 @@ impl Framework {
             "instantiations",
             "knowledge",
             "schema_version",
+            "capability",
         ])?;
         Ok(Self {
             id,
@@ -1669,6 +1674,7 @@ impl Framework {
             instantiations,
             knowledge,
             schema_version,
+            capability,
         })
     }
 
@@ -1706,6 +1712,7 @@ impl Framework {
             rt::emit_msg_end(out, depth);
         }
         rt::emit_str(out, depth, "schema_version", &self.schema_version);
+        rt::emit_str(out, depth, "capability", &self.capability);
     }
 }
 

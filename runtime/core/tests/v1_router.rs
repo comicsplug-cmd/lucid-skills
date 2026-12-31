@@ -262,3 +262,52 @@ fn gate_rejects_duplicate_qualification_number_and_evidence() {
         .iter()
         .any(|i| i.message.contains("repeats identical evidence")));
 }
+
+#[test]
+fn index_capabilities_are_compact_one_liners() {
+    let frameworks = load_all(&frameworks_dir()).unwrap();
+    let index = router::build_index(&frameworks);
+    assert_eq!(index.entries.len(), 31);
+    let max_words = 20;
+    for e in &index.entries {
+        let words = e.capability.split_whitespace().count();
+        assert!(
+            words <= max_words,
+            "{}: capability has {words} words: {}",
+            e.framework_id,
+            e.capability
+        );
+        assert!(!e.capability.contains("Governs "));
+    }
+    let total_chars: usize = index.entries.iter().map(|e| e.capability.len()).sum();
+    assert!(
+        total_chars < 4000,
+        "capability index too large: {total_chars} chars"
+    );
+}
+
+#[test]
+fn load_strips_build_time_metadata_and_deduplicates_scope() {
+    let frameworks = load_all(&frameworks_dir()).unwrap();
+    let ct = frameworks
+        .iter()
+        .find(|f| f.id == "causal-inference")
+        .unwrap();
+    let payload = router::load(ct);
+    let text = payload.to_textproto();
+    assert!(
+        !text.contains("signals {"),
+        "dead routing signals in payload"
+    );
+    assert!(
+        !text.contains("citations {"),
+        "dangling citations in payload"
+    );
+    assert!(!text.contains("qualification {"));
+    assert!(!text.contains("veto_checks {"));
+    assert!(payload.core.as_ref().unwrap().scope_marker.is_empty());
+    assert_eq!(
+        payload.scope_marker,
+        ct.core.as_ref().unwrap().scope_marker.clone()
+    );
+}

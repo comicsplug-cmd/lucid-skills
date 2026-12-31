@@ -144,6 +144,9 @@ fn check_l1(f: &Framework, root: &Path, path: &str, out: &mut Vec<Issue>) {
     if f.summary.trim().is_empty() {
         out.push(issue(t, &f.id, path, "framework summary is empty"));
     }
+    if f.capability.trim().is_empty() {
+        out.push(issue(t, &f.id, path, "framework capability is empty"));
+    }
     if !f.category.is_known() {
         out.push(issue(
             t,
