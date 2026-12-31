@@ -37,7 +37,8 @@ jobs:
           fi
         working-directory: runtime
       - name: Gate
-        run: ./runtime/target/release/lucid gate --include-draft | grep -q 'result: "PASS"'
+        run: |
+          ./runtime/target/release/lucid gate --include-draft | grep -q 'result: "PASS"'
       - name: Compile and determinism
         run: |
           ./runtime/target/release/lucid compile --out /tmp/fw-out --commit ci > /dev/null
