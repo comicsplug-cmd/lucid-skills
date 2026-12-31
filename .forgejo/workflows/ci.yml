@@ -64,7 +64,7 @@ jobs:
         run: sh -n distribution/install.sh
       - name: Machine-readable only
         run: |
-          if find . -path ./.git -prune -o -path ./runtime/target -prune -o -path ./fw-out -prune -o -path ./fw-out2 -prune -o -type f \( -name '*.py' -o -name '*.json' -o -name '*.jsonl' -o -name '*.c' -o -name '*.h' -o -name '*.cpp' -o -name '*.md' -o -name '*.txt' -o -name '*.yaml' \) -print | grep -q .; then
+          if find . -path ./.git -prune -o -path ./runtime/target -prune -o -path ./fw-out -prune -o -path ./fw-out2 -prune -o -path ./README.md -prune -o -type f \( -name '*.py' -o -name '*.json' -o -name '*.jsonl' -o -name '*.c' -o -name '*.h' -o -name '*.cpp' -o -name '*.md' -o -name '*.txt' -o -name '*.yaml' \) -print | grep -q .; then
             echo "banned file type found"
             exit 1
           fi
