@@ -1,0 +1,28 @@
+id: "content-addressed-build-graph"
+title: "Content-Addressed Build Graph with Hermetic Actions"
+summary: "The core appears through Deterministic transformations executed by concrete build tools (Make, Bazel, Buck, Nix) over content-addressed stores and sandboxed environments on commodity operating systems (scope marker only)."
+scope_marker: "Deterministic transformations executed by concrete build tools (Make, Bazel, Buck, Nix) over content-addressed stores and sandboxed environments on commodity operating systems (scope marker only)"
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_LITERAL
+  token: "hermetic"
+  rationale: "hermetic builds are in play"
+}
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_LITERAL
+  token: "rebuild"
+  rationale: "incremental rebuild or cache reuse is in play"
+}
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_LITERAL
+  token: "artifact"
+  rationale: "build artifacts and cache keys are in play"
+}
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "stale-cache-hit"
+  rationale: "named failure: reusing a cached artifact whose declared inputs are incomplete"
+}

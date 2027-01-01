@@ -1,0 +1,46 @@
+id: "guide-purity-effect-boundary-audit"
+instantiation_id: "mutable-store-interpreter"
+title: "Mark every hidden state read, mutation, or input/output at the effect boundary"
+convention_class: "interface"
+cites_core_constraint: "A function advertised as pure cannot read or mutate hidden state or perform I/O, because then equal inputs could yield different results or observable effects and substitution of equals would fail."
+statement: "For each function, list the state it reads or writes and every external interaction; either keep the function pure by passing state in and returning new state, or declare the effects in its signature or handler and keep them outside pure-equation reasoning."
+violation: "A function documented as pure that logs, reads a global cache, increments a counter, or throws an exception, so two calls with equal arguments return different results."
+consequence: "Substitution of equal expressions, memoization, reordering, and parallel evaluation become unsound because the hidden effect changes observable behavior."
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_LITERAL
+  token: "mutable"
+  rationale: "mutable state is in play"
+}
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_LITERAL
+  token: "purity"
+  rationale: "purity or referential transparency is in play"
+}
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_LITERAL
+  token: "side-effect"
+  rationale: "side effects are in play"
+}
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "hidden-effect-reordering"
+  rationale: "named failure: reordering or hiding effects that do not commute"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Inspect each function body and callee signatures for state reads or writes, input/output, exceptions, and nondeterminism not declared in its effect signature"
+  pass_condition: "Every observable effect is either absent from the function or explicitly declared at its boundary and handled by the caller"
+  limit: "Static inspection covers declared code paths; unannotated foreign calls, unsafe blocks, or runtime reflection may hide effects unless separately audited."
+}
+out_of_scope {
+  topic: "Effect inference and type-system design"
+  reason: "Whether effects are inferred, annotated, or handled by monads is a language convention; the constraint is that hidden effects invalidate pure reasoning."
+}
+citations {
+  source_id: "knowledge-state-and-effects-01"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

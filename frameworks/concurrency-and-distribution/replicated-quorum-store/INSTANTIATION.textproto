@@ -1,0 +1,34 @@
+id: "replicated-quorum-store"
+title: "Replicated key-value store with quorum reads and writes"
+summary: "The core appears through Asynchronous multi-process systems on shared-memory multiprocessors and message-passing networks with crash or partition failures and unbounded message delay (scope marker only)."
+scope_marker: "Asynchronous multi-process systems on shared-memory multiprocessors and message-passing networks with crash or partition failures and unbounded message delay (scope marker only)"
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "linearizability"
+  rationale: "linearizability is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "quorum"
+  rationale: "quorum consistency is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "consensus"
+  rationale: "distributed consensus is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "serializable"
+  rationale: "serializability is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "lost-update"
+  rationale: "named failure: lost update or split-brain under concurrent access"
+}

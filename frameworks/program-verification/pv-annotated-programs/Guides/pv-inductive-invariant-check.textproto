@@ -1,0 +1,46 @@
+id: "pv-inductive-invariant-check"
+instantiation_id: "pv-annotated-programs"
+title: "Discharge base, preservation, and exit conditions for every loop invariant before claiming correctness"
+convention_class: "standard"
+cites_core_constraint: "Accepting a loop invariant that fails to hold initially or is not preserved by the loop body (non-inductive invariant)"
+statement: "For each loop, state an invariant that holds on entry, is preserved by every iteration of the body, and together with the negated guard implies the postcondition; when total correctness is claimed, add a variant function that strictly decreases in a well-founded order on every iteration."
+violation: "Writing an invariant that holds only at exit or at one observed iteration, or skipping the preservation check for a path through the loop body."
+consequence: "The loop rule is not a valid induction: a program that violates its postcondition passes verification, so the derived correctness claim is false."
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_LITERAL
+  token: "precondition"
+  rationale: "preconditions or postconditions are in play"
+}
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_LITERAL
+  token: "postcondition"
+  rationale: "postconditions are in play"
+}
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_LITERAL
+  token: "invariant"
+  rationale: "loop or inductive invariants are in play"
+}
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unproven-invariant"
+  rationale: "named failure: claiming correctness from a non-inductive invariant or unchecked certificate"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Base case, preservation, and exit verification conditions for each loop plus a well-founded variant for termination"
+  pass_condition: "All three loop conditions are discharged and every loop carries an explicit invariant; total correctness additionally has a decreasing variant"
+  limit: "Establishes partial correctness relative to the assumed operational semantics and specification; it does not validate specification adequacy or compiler correctness"
+}
+out_of_scope {
+  topic: "Choosing a specification that reflects user intent"
+  reason: "Verification is relative to the given specification; adequacy is a separate obligation"
+}
+citations {
+  source_id: "pv-sep-computer-science"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

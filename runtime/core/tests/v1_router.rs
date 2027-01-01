@@ -16,10 +16,10 @@ fn frameworks_dir() -> PathBuf {
 }
 
 #[test]
-fn corpus_loads_31_frameworks_and_passes_all_tiers() {
+fn corpus_loads_43_frameworks_and_passes_all_tiers() {
     let dir = frameworks_dir();
     let frameworks = load_all(&dir).unwrap();
-    assert_eq!(frameworks.len(), 31);
+    assert_eq!(frameworks.len(), 43);
     for tier in gates::all_tiers() {
         let report = gates::run(&frameworks, &dir, tier, true);
         assert_eq!(
@@ -36,7 +36,7 @@ fn corpus_loads_31_frameworks_and_passes_all_tiers() {
 fn index_is_capability_only_with_budget_3() {
     let frameworks = load_all(&frameworks_dir()).unwrap();
     let index = router::build_index(&frameworks);
-    assert_eq!(index.entry_count, 31);
+    assert_eq!(index.entry_count, 43);
     assert_eq!(index.budget, ROUTE_BUDGET);
     router::verify_index(&index).unwrap();
     for e in &index.entries {
@@ -111,7 +111,7 @@ fn pack_roundtrips_and_fails_closed_on_corruption() {
 #[test]
 fn every_framework_has_instantiations_guides_and_knowledge() {
     let frameworks = load_all(&frameworks_dir()).unwrap();
-    assert_eq!(frameworks.len(), 31);
+    assert_eq!(frameworks.len(), 43);
     for f in &frameworks {
         assert!(!f.instantiations.is_empty(), "{}: no instantiations", f.id);
         assert!(!f.knowledge.is_empty(), "{}: no knowledge", f.id);
@@ -267,7 +267,7 @@ fn gate_rejects_duplicate_qualification_number_and_evidence() {
 fn index_capabilities_are_compact_one_liners() {
     let frameworks = load_all(&frameworks_dir()).unwrap();
     let index = router::build_index(&frameworks);
-    assert_eq!(index.entries.len(), 31);
+    assert_eq!(index.entries.len(), 43);
     let max_words = 20;
     for e in &index.entries {
         let words = e.capability.split_whitespace().count();
@@ -281,7 +281,7 @@ fn index_capabilities_are_compact_one_liners() {
     }
     let total_chars: usize = index.entries.iter().map(|e| e.capability.len()).sum();
     assert!(
-        total_chars < 4000,
+        total_chars < 5200,
         "capability index too large: {total_chars} chars"
     );
 }

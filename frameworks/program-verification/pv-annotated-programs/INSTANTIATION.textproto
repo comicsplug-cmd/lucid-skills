@@ -1,0 +1,28 @@
+id: "pv-annotated-programs"
+title: "Annotated imperative programs and finite-state models checked by software tools"
+summary: "The core appears through Annotated imperative programs and finite-state models checked by software tools (scope marker only)."
+scope_marker: "Annotated imperative programs and finite-state models checked by software tools (scope marker only)"
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_LITERAL
+  token: "precondition"
+  rationale: "preconditions or postconditions are in play"
+}
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_LITERAL
+  token: "postcondition"
+  rationale: "postconditions are in play"
+}
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_LITERAL
+  token: "invariant"
+  rationale: "loop or inductive invariants are in play"
+}
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unproven-invariant"
+  rationale: "named failure: claiming correctness from a non-inductive invariant or unchecked certificate"
+}

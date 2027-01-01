@@ -1,0 +1,46 @@
+id: "guide-interface-contract-completeness"
+instantiation_id: "interface-module-build"
+title: "Require every cross-boundary assumption to be recorded in the interface contract"
+convention_class: "interface"
+cites_core_constraint: "A client that relies on an assumption not recorded in the component's interface is not preserved under separate compilation or component replacement."
+statement: "List every precondition, invariant, ownership or aliasing rule, error behavior, and resource assumption the caller or callee relies on; place each in the interface contract or a checked type, and recompile or re-verify all clients when the interface changes."
+violation: "A header or API that documents a function as accepting any non-null pointer while the implementation assumes 8-byte alignment, or a linker that reuses an old object file after a signature-compatible struct layout change."
+consequence: "Separately compiled clients can pass checks yet invoke undefined behavior or stale assumptions, so the composite fails even though each module compiles and passes its own tests."
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_LITERAL
+  token: "substitutability"
+  rationale: "behavioural substitutability is in play"
+}
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_LITERAL
+  token: "interface"
+  rationale: "an interface contract is in play"
+}
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_LITERAL
+  token: "contract"
+  rationale: "interface contracts are in play"
+}
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "behavioral-substitution-violation"
+  rationale: "named failure: a subtype or module breaks its interface contract"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Enumerate assumptions used across each interface and confirm each is stated in the contract or enforced by the type or ABI boundary; confirm dependent clients are rebuilt on interface change"
+  pass_condition: "No assumption relied on by a component or client is absent from the interface contract, and all dependents are rechecked after any interface change"
+  limit: "Interface completeness is checked against the enumerated assumptions; hidden hardware, timing, or environmental assumptions may remain unrecorded unless separately modeled."
+}
+out_of_scope {
+  topic: "Binary ABI stability and symbol versioning"
+  reason: "ABI layout, name mangling, and version scripts are toolchain conventions that implement the boundary, not the invariant that assumptions must be recorded."
+}
+citations {
+  source_id: "knowledge-software-composition-01"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

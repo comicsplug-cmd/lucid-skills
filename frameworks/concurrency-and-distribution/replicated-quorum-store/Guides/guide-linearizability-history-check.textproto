@@ -1,0 +1,52 @@
+id: "guide-linearizability-history-check"
+instantiation_id: "replicated-quorum-store"
+title: "Check concurrent object histories for a real-time-respecting sequential explanation"
+convention_class: "standard"
+cites_core_constraint: "A history that returns a result impossible under any sequential order of the object's operations consistent with real-time precedence of non-overlapping calls is not linearizable."
+statement: "Record each operation's invocation and response with a unique operation id; after execution, search for a total order of completed operations that respects real-time precedence of non-overlapping calls and matches the object's sequential specification, treating overlapping calls as reorderable."
+violation: "Accepting a concurrent queue history in which a dequeue that begins after an enqueue completes returns the old empty result, or explaining overlapping operations by a sequential order that violates FIFO."
+consequence: "The implementation exposes a stale or impossible state to clients, so sequential reasoning and composition of objects fail even though every single-threaded test passes."
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "linearizability"
+  rationale: "linearizability is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "quorum"
+  rationale: "quorum consistency is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "consensus"
+  rationale: "distributed consensus is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "serializable"
+  rationale: "serializability is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "lost-update"
+  rationale: "named failure: lost update or split-brain under concurrent access"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Check that every observed history admits a legal sequential order respecting real-time order of non-overlapping operations"
+  pass_condition: "Every completed operation's result matches the sequential specification in at least one real-time-respecting order"
+  limit: "History checking tests observed executions only; it cannot prove absence of unobserved interleavings or establish liveness."
+}
+out_of_scope {
+  topic: "Cross-object transaction atomicity"
+  reason: "Linearizability is local to each object; serializability of multi-object transactions needs a separate atomic commitment or transaction protocol."
+}
+citations {
+  source_id: "knowledge-concurrency-distribution-01"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

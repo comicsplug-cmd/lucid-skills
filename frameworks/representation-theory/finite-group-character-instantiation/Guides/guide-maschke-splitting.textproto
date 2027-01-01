@@ -1,0 +1,46 @@
+id: "guide-maschke-splitting"
+instantiation_id: "finite-group-character-instantiation"
+title: "Check the characteristic condition before invoking complete reducibility"
+convention_class: "standard"
+cites_core_constraint: "A finite group representation over a field whose characteristic divides the group order asserted to split completely into irreducibles by Maschke's theorem"
+statement: "Before invoking complete reducibility, check that the field characteristic does not divide the order of the finite group; then every subrepresentation has a G-invariant complement and the representation is a direct sum of irreducibles."
+violation: "A modular representation over a field of characteristic p dividing |G| is decomposed into irreducibles as if Maschke's theorem applied."
+consequence: "The representation may have non-split extensions or indecomposable non-irreducible summands; the alleged irreducible decomposition and character-based multiplicity formulas omit those blocks and give wrong dimensions or invariants."
+signals {
+  substrate: "representation-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "representation"
+  rationale: "a group representation is in play"
+}
+signals {
+  substrate: "representation-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "irreducible"
+  rationale: "irreducible decomposition is in play"
+}
+signals {
+  substrate: "representation-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "character"
+  rationale: "character theory is in play"
+}
+signals {
+  substrate: "representation-theory"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "character-table-mismatch"
+  rationale: "named failure: character table inconsistent with group structure"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Compute gcd(characteristic of the field, |G|) and check whether the characteristic divides the group order."
+  pass_condition: "char(F) does not divide |G|, so Maschke's averaging argument guarantees a G-invariant complement."
+  limit: "Guarantees semisimplicity only for finite groups and fields of characteristic not dividing |G|; infinite groups and modular characteristic require different conditions such as Haar measure for compact groups or projective/indecomposable theory."
+}
+out_of_scope {
+  topic: "Modular representation theory and indecomposable modules"
+  reason: "When the characteristic divides |G|, complete reducibility fails and decomposition into projectives and indecomposables replaces irreducible splitting."
+}
+citations {
+  source_id: "kg-rep-maschke"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

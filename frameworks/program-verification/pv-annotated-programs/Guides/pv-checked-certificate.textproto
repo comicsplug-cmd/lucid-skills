@@ -1,0 +1,46 @@
+id: "pv-checked-certificate"
+instantiation_id: "pv-annotated-programs"
+title: "Validate untrusted proofs and safety certificates with a small independent checker"
+convention_class: "interface"
+cites_core_constraint: "Checking a proof or certificate from an untrusted producer without validating it against the specification and program"
+statement: "When consuming a correctness or safety proof produced by an untrusted tool or code producer, require a small trusted checker to validate the certificate against the exact program and formal specification before trusting the conclusion, and reject any certificate that fails to check or fails to relate to the program."
+violation: "Trusting a theorem prover's verified verdict or an untrusted code producer's safety claim without checking the proof object against the program and policy."
+consequence: "A buggy or malicious prover or producer can assert a false property; the trusted computing base silently expands to the entire proof-generation toolchain and the guarantee becomes unsound."
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_LITERAL
+  token: "precondition"
+  rationale: "preconditions or postconditions are in play"
+}
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_LITERAL
+  token: "postcondition"
+  rationale: "postconditions are in play"
+}
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_LITERAL
+  token: "invariant"
+  rationale: "loop or inductive invariants are in play"
+}
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unproven-invariant"
+  rationale: "named failure: claiming correctness from a non-inductive invariant or unchecked certificate"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Certificate is checked by the trusted checker against the exact program text and formal specification"
+  pass_condition: "Checker accepts the proof object as proving the stated property of the given program, and any modification to program or proof invalidates the certificate"
+  limit: "Trust shifts to the checker, specification, and safety policy; checking does not prove specification adequacy or checker correctness"
+}
+out_of_scope {
+  topic: "Trust in the proof-generation tool or code producer"
+  reason: "Proof-carrying verification deliberately removes trust in the producer; only the checker and specification must be trusted"
+}
+citations {
+  source_id: "pv-necula-pcc"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

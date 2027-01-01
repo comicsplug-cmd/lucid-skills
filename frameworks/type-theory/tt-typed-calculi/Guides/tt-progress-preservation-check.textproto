@@ -1,0 +1,46 @@
+id: "tt-progress-preservation-check"
+instantiation_id: "tt-typed-calculi"
+title: "Prove progress and preservation for every typing and reduction rule before trusting well-typedness"
+convention_class: "standard"
+cites_core_constraint: "A closed well-typed program reaching a stuck state where no reduction rule applies to a non-value term"
+statement: "State each typing rule as an introduction or elimination pair, then prove progress (every closed well-typed non-value term takes a reduction step) and preservation (every reduction step keeps the term at the same type) for every construct added to the language."
+violation: "Adding an unchecked cast, an untyped escape hatch, or a new construct whose evaluation rule has no matching typing rule so that a well-typed term can reach a stuck state."
+consequence: "Well-typedness stops implying safety: a program the type checker accepts can perform an invalid operation, corrupt memory, or crash with a runtime type error."
+signals {
+  substrate: "type-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "typed"
+  rationale: "typing judgments are in play"
+}
+signals {
+  substrate: "type-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "typechecker"
+  rationale: "a type checker is in play"
+}
+signals {
+  substrate: "type-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "polymorphic"
+  rationale: "polymorphism or type abstraction is in play"
+}
+signals {
+  substrate: "type-theory"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "stuck-well-typed-term"
+  rationale: "named failure: a well-typed program reaches a stuck state"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Progress and preservation lemmas hold for every typing rule and every reduction rule of the language fragment"
+  pass_condition: "Every closed well-typed non-value term has at least one reduction step and every step preserves the term's type, established by case analysis or a machine-checked proof"
+  limit: "Assumes the implemented type checker matches the stated rules and the reduction relation is the intended semantics; compiler bugs, FFI boundaries, and untyped libraries remain outside the guarantee"
+}
+out_of_scope {
+  topic: "Functional correctness beyond type safety"
+  reason: "Progress and preservation exclude stuck states only and do not establish that a well-typed program computes the intended result"
+}
+citations {
+  source_id: "tt-pierce-tapl"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

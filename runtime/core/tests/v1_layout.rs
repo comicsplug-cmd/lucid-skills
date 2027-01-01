@@ -53,7 +53,7 @@ fn criteria_encodes_all_stages() {
 }
 
 #[test]
-fn category_catalog_covers_all_31_frameworks_exactly_once() {
+fn category_catalog_covers_all_43_frameworks_exactly_once() {
     let root = repo_root();
     let text = std::fs::read_to_string(root.join("catalog/categories.textproto")).unwrap();
     let mut r = Record::parse(&text).unwrap();
@@ -76,7 +76,7 @@ fn category_catalog_covers_all_31_frameworks_exactly_once() {
             );
         }
     }
-    assert_eq!(listed.len(), 31);
+    assert_eq!(listed.len(), 43);
 }
 
 #[test]
@@ -85,7 +85,7 @@ fn framework_catalog_matches_corpus() {
     let text = std::fs::read_to_string(root.join("catalog/frameworks.textproto")).unwrap();
     let mut r = Record::parse(&text).unwrap();
     let entries = r.take_repeated_message("entry").unwrap();
-    assert_eq!(entries.len(), 31);
+    assert_eq!(entries.len(), 43);
     let mut ids = BTreeSet::new();
     for mut e in entries {
         let id = e.take_string("framework_id").unwrap().unwrap();

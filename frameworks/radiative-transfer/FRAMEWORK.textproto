@@ -1,0 +1,116 @@
+id: "radiative-transfer"
+title: "Radiative Transfer"
+summary: "Governs radiative transfer as an invariant structure. Relative to radiation propagating through a participating medium that absorbs, emits, and scatters, the specific intensity along a ray changes by emission and in-scattering minus extinction (absorption plus out-scattering), and the accumulated extinction along a path defines a dimensionless optical depth. Relative to a medium in local thermodynamic equilibrium, thermal emission is tied to absorption by the Planck function, and in the absence of emission the intensity decays exponentially with optical depth."
+category: CATEGORY_TIER6_DOMAIN
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to radiation propagating through a participating medium that absorbs, emits, and scatters, the specific intensity along a ray changes by emission and in-scattering minus extinction (absorption plus out-scattering), and the accumulated extinction along a path defines a dimensionless optical depth. Relative to a medium in local thermodynamic equilibrium, thermal emission is tied to absorption by the Planck function, and in the absence of emission the intensity decays exponentially with optical depth."
+  primitives: "specific intensity along a direction, frequency, and time"
+  primitives: "absorption coefficient and scattering coefficient"
+  primitives: "emission coefficient and source function"
+  primitives: "optical depth as path integral of extinction"
+  primitives: "scattering phase function and redistribution kernel"
+  primitives: "Planck blackbody function and local thermodynamic equilibrium"
+  primitives: "boundary radiance and radiative flux"
+  composition_rules: "Along a ray, extinction removes intensity in proportion to the local intensity and path length, while emission and in-scattering add intensity from the medium and from other directions, so the net change is a gain-minus-loss balance integrated along the path. Optical depths add along a path, the formal solution attenuates the boundary intensity by exp(-tau) and adds the source function weighted by exp(-(tau-t)), and in local thermodynamic equilibrium the thermal source term equals the absorption coefficient times the Planck function."
+  forbidden: "A beam whose specific intensity increases along a path through a medium with zero emission and zero in-scattering"
+  forbidden: "A medium in local thermodynamic equilibrium whose thermal emission exceeds the Planck blackbody intensity at its temperature"
+  forbidden: "A purely absorbing medium whose transmitted intensity fails to decay as exp(-tau) with optical depth tau equal to the path integral of extinction"
+  forbidden: "A scattering process that creates or destroys radiant energy rather than redistributing it among directions"
+  forbidden: "An emissivity that exceeds absorptivity at the same frequency, direction, and polarization in thermodynamic equilibrium"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (specific intensity along a direction, frequency, and time, absorption coefficient and scattering coefficient, emission coefficient and source function, optical depth as path integral of extinction, scattering phase function and redistribution kernel, Planck blackbody function and local thermodynamic equilibrium, boundary radiance and radiative flux) and forbidden cases (A beam whose specific intensity increases along a path through a medium with zero emission and zero in-scattering) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: specific intensity along a direction, frequency, and time, absorption coefficient and scattering coefficient, emission coefficient and source function, optical depth as path integral of extinction, scattering phase function and redistribution kernel, Planck blackbody function and local thermodynamic equilibrium, boundary radiance and radiative flux. Composition: Along a ray, extinction removes intensity in proportion to the local intensity and path length, while emission and in-scattering add intensity from the medium and from other directions, so the net change is a gain-minus-loss balance integrated along the path. Optical depths add along a path, the formal solution attenuates the boundary intensity by exp(-tau) and adds the source function weighted by exp(-(tau-t)), and in local thermodynamic equilibrium the thermal source term equals the absorption coefficient times the Planck function."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A beam whose specific intensity increases along a path through a medium with zero emission and zero in-scattering."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: A beam whose specific intensity increases along a path through a medium with zero emission and zero in-scattering; A medium in local thermodynamic equilibrium whose thermal emission exceeds the Planck blackbody intensity at its temperature. Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Participating media such as stellar and planetary atmospheres, combustion gases, clouds, and biological tissue, treated in local thermodynamic equilibrium or with specified scattering (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Participating media such as stellar and planetary atmospheres, combustion gases, clouds, and biological tissue, treated in local thermodynamic equilibrium or with specified scattering (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'A beam whose specific intensity increases along a path through a medium with zero emission and zero in-scattering' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Participating media such as stellar and planetary atmospheres, combustion gases, clouds, and biological tissue, treated in local thermodynamic equilibrium or with specified scattering (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "Participating media such as stellar and planetary atmospheres, combustion gases, clouds, and biological tissue, treated in local thermodynamic equilibrium or with specified scattering (scope marker only)"
+}
+signals {
+  substrate: "radiative-transfer"
+  detection: DETECTION_KIND_LITERAL
+  token: "radiance"
+  rationale: "radiance or specific intensity is in play"
+}
+signals {
+  substrate: "radiative-transfer"
+  detection: DETECTION_KIND_LITERAL
+  token: "emissivity"
+  rationale: "emission and absorption are in play"
+}
+signals {
+  substrate: "radiative-transfer"
+  detection: DETECTION_KIND_LITERAL
+  token: "irradiance"
+  rationale: "irradiance or flux is in play"
+}
+signals {
+  substrate: "radiative-transfer"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "emissivity-exceeds-absorptivity"
+  rationale: "named failure: emissivity above absorptivity or radiance above the Planck function in LTE"
+}
+schema_version: "1"
+capability: "Along a ray, intensity gains emission and in-scattering, loses absorption and out-scattering; optical depth sets attenuation."

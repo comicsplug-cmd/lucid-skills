@@ -1,0 +1,116 @@
+id: "program-verification"
+title: "Program Verification"
+summary: "Governs program verification as an invariant structure. Relative to a formal specification of allowed behaviors and a formal model of program execution, a program is correct only if every execution admitted by the operational semantics satisfies the specification. Sound verification establishes this by finite derivation of verification conditions from axioms or by exhaustive exploration of a finite state space, and because non-trivial semantic properties are undecidable, verification is necessarily partial and always relative to its specification and execution model."
+category: CATEGORY_TIER2_LANGUAGE_SYMBOLIC
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a formal specification of allowed behaviors and a formal model of program execution, a program is correct only if every execution admitted by the operational semantics satisfies the specification. Sound verification establishes this by finite derivation of verification conditions from axioms or by exhaustive exploration of a finite state space, and because non-trivial semantic properties are undecidable, verification is necessarily partial and always relative to its specification and execution model."
+  primitives: "Program statement and control-flow command"
+  primitives: "Program state and transition relation of an execution model"
+  primitives: "Specification as precondition, postcondition, or temporal property"
+  primitives: "Hoare triple relating precondition, command, and postcondition"
+  primitives: "Loop invariant and inductive assertion"
+  primitives: "Proof rule or axiom and derivation of verification conditions"
+  primitives: "Finite state-transition model, checked property, and counterexample trace"
+  composition_rules: "Specifications and commands compose through Hoare-style rules so that a triple for a compound statement follows from triples for its parts, with a loop invariant supplying the induction hypothesis for iteration. A verification-condition generator reduces program and specification to proof obligations discharged by a sound logic, while model checking explores the finite transition system and returns either confirmation or a counterexample trace."
+  forbidden: "Concluding a program satisfies its specification because a finite set of tests passed without covering every execution"
+  forbidden: "Accepting a loop invariant that fails to hold initially or is not preserved by the loop body (non-inductive invariant)"
+  forbidden: "Claiming total correctness from a partial-correctness proof without establishing termination"
+  forbidden: "Checking a proof or certificate from an untrusted producer without validating it against the specification and program"
+  forbidden: "Claiming a sound and complete automatic verifier decides every semantic property of all programs"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (Program statement and control-flow command, Program state and transition relation of an execution model, Specification as precondition, postcondition, or temporal property, Hoare triple relating precondition, command, and postcondition, Loop invariant and inductive assertion, Proof rule or axiom and derivation of verification conditions, Finite state-transition model, checked property, and counterexample trace) and forbidden cases (Concluding a program satisfies its specification because a finite set of tests passed without covering every execution) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: Program statement and control-flow command, Program state and transition relation of an execution model, Specification as precondition, postcondition, or temporal property, Hoare triple relating precondition, command, and postcondition, Loop invariant and inductive assertion, Proof rule or axiom and derivation of verification conditions, Finite state-transition model, checked property, and counterexample trace. Composition: Specifications and commands compose through Hoare-style rules so that a triple for a compound statement follows from triples for its parts, with a loop invariant supplying the induction hypothesis for iteration. A verification-condition generator reduces program and specification to proof obligations discharged by a sound logic, while model checking explores the finite transition system and returns either confirmation or a counterexample trace."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: Concluding a program satisfies its specification because a finite set of tests passed without covering every execution."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: Concluding a program satisfies its specification because a finite set of tests passed without covering every execution; Accepting a loop invariant that fails to hold initially or is not preserved by the loop body (non-inductive invariant). Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Annotated imperative programs and finite-state models checked by software tools (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Annotated imperative programs and finite-state models checked by software tools (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'Concluding a program satisfies its specification because a finite set of tests passed without covering every execution' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Annotated imperative programs and finite-state models checked by software tools (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "Annotated imperative programs and finite-state models checked by software tools (scope marker only)"
+}
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_LITERAL
+  token: "precondition"
+  rationale: "preconditions or postconditions are in play"
+}
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_LITERAL
+  token: "postcondition"
+  rationale: "postconditions are in play"
+}
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_LITERAL
+  token: "invariant"
+  rationale: "loop or inductive invariants are in play"
+}
+signals {
+  substrate: "program-verification"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unproven-invariant"
+  rationale: "named failure: claiming correctness from a non-inductive invariant or unchecked certificate"
+}
+schema_version: "1"
+capability: "Program correctness is relative to a specification; invariants and exhaustive search must cover every execution."

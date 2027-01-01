@@ -1,0 +1,46 @@
+id: "guide-effect-order-and-handler-check"
+instantiation_id: "mutable-store-interpreter"
+title: "Check effect order and continuation use before reordering or handling"
+convention_class: "interface"
+cites_core_constraint: "A handler that resumes a captured continuation more than once duplicates the effect, and one that never resumes discards the remaining computation, so handler clauses must account for continuation use."
+statement: "For each effect handler clause, state whether it resumes the continuation zero, one, or many times, and for each pair of effects check whether swapping them yields the same final state before treating them as independent."
+violation: "A handler for a stateful log or payment charge that calls its continuation twice, or reordering a write and a read of the same location because both return values were ignored."
+consequence: "Effects are duplicated or lost, or the final state depends on evaluation order, breaking the equational laws and any reasoning that treats the computation as a pure value."
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_LITERAL
+  token: "mutable"
+  rationale: "mutable state is in play"
+}
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_LITERAL
+  token: "purity"
+  rationale: "purity or referential transparency is in play"
+}
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_LITERAL
+  token: "side-effect"
+  rationale: "side effects are in play"
+}
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "hidden-effect-reordering"
+  rationale: "named failure: reordering or hiding effects that do not commute"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Trace every handler clause's continuation calls and compare final states for swapped adjacent effect pairs"
+  pass_condition: "Each handler's continuation use is intentional (zero for abort, one for normal resume, many only with explicit duplication semantics) and non-commuting effects are never reordered"
+  limit: "Pairwise commutation checks cover enumerated effect pairs and tested states; algebraic equations may be incomplete for effects with complex side conditions."
+}
+out_of_scope {
+  topic: "One-shot versus multi-shot continuation performance"
+  reason: "Runtime implementation of continuations (copying stacks, CPS, delimited control) is an engineering convention; the constraint concerns observable effect duplication and ordering."
+}
+citations {
+  source_id: "knowledge-state-and-effects-02"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

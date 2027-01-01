@@ -1,0 +1,116 @@
+id: "software-composition"
+title: "Software Composition"
+summary: "Governs software composition as an invariant structure. Relative to any system assembled by joining parts across explicit interfaces, the observable behavior of the whole is fixed by the observable behaviors of the parts and the connection structure, provided every interaction the whole relies on is exposed at an interface. A part may be substituted without breaking whole-level properties only when its behavior refines the contract the context depends on, not merely when its signature matches."
+category: CATEGORY_TIER3_STRUCTURAL
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to any system assembled by joining parts across explicit interfaces, the observable behavior of the whole is fixed by the observable behaviors of the parts and the connection structure, provided every interaction the whole relies on is exposed at an interface. A part may be substituted without breaking whole-level properties only when its behavior refines the contract the context depends on, not merely when its signature matches."
+  primitives: "component or module with hidden internal state and implementation"
+  primitives: "interface: exported signature plus behavioral contract of assumptions and guarantees"
+  primitives: "client or context that observes and invokes the component only through the interface"
+  primitives: "observable behavior: traces, return values, state changes, and failure outcomes"
+  primitives: "composition operator or connector joining component interfaces"
+  primitives: "refinement or substitutability preorder between component behaviors"
+  primitives: "encapsulation boundary separating exposed contract from hidden representation"
+  composition_rules: "Components compose by matching exported and required interfaces through connectors; composition is associative once interface matches are fixed, and a context observes only the composite's external interface. Behavioral refinement is preserved by composition as a precongruence: if one component refines another's contract, replacing it inside any context preserves the context's observable guarantees, while unrecorded interaction through hidden state or shared resources is not captured by the composition."
+  forbidden: "A subtype that strengthens a precondition, weakens a postcondition or invariant, or adds a history constraint can break a client proof even though its method signatures are compatible."
+  forbidden: "A client that relies on an assumption not recorded in the component's interface is not preserved under separate compilation or component replacement."
+  forbidden: "Composing components whose guarantees depend circularly on each other's assumptions without a base guarantee can satisfy each local contract while violating the whole."
+  forbidden: "Replacing a component with a behaviorally equivalent one can still change whole-system behavior when the component exposes shared mutable state or side channels outside its interface."
+  forbidden: "Joining two components that each satisfy their own contract can violate a whole-system invariant when the connector's assumptions about their interaction are left unstated."
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (component or module with hidden internal state and implementation, interface: exported signature plus behavioral contract of assumptions and guarantees, client or context that observes and invokes the component only through the interface, observable behavior: traces, return values, state changes, and failure outcomes, composition operator or connector joining component interfaces, refinement or substitutability preorder between component behaviors, encapsulation boundary separating exposed contract from hidden representation) and forbidden cases (A subtype that strengthens a precondition, weakens a postcondition or invariant, or adds a history constraint can break a client proof even though its method signatures are compatible.) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: component or module with hidden internal state and implementation, interface: exported signature plus behavioral contract of assumptions and guarantees, client or context that observes and invokes the component only through the interface, observable behavior: traces, return values, state changes, and failure outcomes, composition operator or connector joining component interfaces, refinement or substitutability preorder between component behaviors, encapsulation boundary separating exposed contract from hidden representation. Composition: Components compose by matching exported and required interfaces through connectors; composition is associative once interface matches are fixed, and a context observes only the composite's external interface. Behavioral refinement is preserved by composition as a precongruence: if one component refines another's contract, replacing it inside any context preserves the context's observable guarantees, while unrecorded interaction through hidden state or shared resources is not captured by the composition."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A subtype that strengthens a precondition, weakens a postcondition or invariant, or adds a history constraint can break a client proof even though its method signatures are compatible.."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: A subtype that strengthens a precondition, weakens a postcondition or invariant, or adds a history constraint can break a client proof even though its method signatures are compatible.; A client that relies on an assumption not recorded in the component's interface is not preserved under separate compilation or component replacement.. Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Software built from separately compiled modules or services joined through declared interfaces on conventional language runtimes and linkers (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Software built from separately compiled modules or services joined through declared interfaces on conventional language runtimes and linkers (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'A subtype that strengthens a precondition, weakens a postcondition or invariant, or adds a history constraint can break a client proof even though its method signatures are compatible.' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Software built from separately compiled modules or services joined through declared interfaces on conventional language runtimes and linkers (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_NECESSARY_STRUCTURE
+  scope_marker: "Software built from separately compiled modules or services joined through declared interfaces on conventional language runtimes and linkers (scope marker only)"
+}
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_LITERAL
+  token: "substitutability"
+  rationale: "behavioural substitutability is in play"
+}
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_LITERAL
+  token: "interface"
+  rationale: "an interface contract is in play"
+}
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_LITERAL
+  token: "contract"
+  rationale: "interface contracts are in play"
+}
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "behavioral-substitution-violation"
+  rationale: "named failure: a subtype or module breaks its interface contract"
+}
+schema_version: "1"
+capability: "Composite behavior follows part behaviors plus interface contracts; safe substitution requires behavioral refinement, not signature match."

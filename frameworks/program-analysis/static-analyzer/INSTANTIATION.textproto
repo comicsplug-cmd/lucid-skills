@@ -1,0 +1,28 @@
+id: "static-analyzer"
+title: "Static Analyzer and Compiler Dataflow Pass"
+summary: "The core appears through Turing-complete imperative and functional programs compiled to control-flow graphs and analyzed over specific finite-height lattices (intervals, type sets, points-to sets) inside concrete compiler and verifier toolchains (scope marker only)."
+scope_marker: "Turing-complete imperative and functional programs compiled to control-flow graphs and analyzed over specific finite-height lattices (intervals, type sets, points-to sets) inside concrete compiler and verifier toolchains (scope marker only)"
+signals {
+  substrate: "program-analysis"
+  detection: DETECTION_KIND_LITERAL
+  token: "dataflow"
+  rationale: "dataflow analysis is in play"
+}
+signals {
+  substrate: "program-analysis"
+  detection: DETECTION_KIND_LITERAL
+  token: "fixpoint"
+  rationale: "fixed-point iteration is in play"
+}
+signals {
+  substrate: "program-analysis"
+  detection: DETECTION_KIND_LITERAL
+  token: "static-analysis"
+  rationale: "static analysis is in play"
+}
+signals {
+  substrate: "program-analysis"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unsound-approximation"
+  rationale: "named failure: an analysis claims soundness in the wrong may/must direction"
+}

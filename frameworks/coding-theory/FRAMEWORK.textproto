@@ -1,0 +1,116 @@
+id: "coding-theory"
+title: "Coding Theory"
+summary: "Governs coding theory as an invariant structure. Relative to a finite alphabet of q symbols and a code as a set of equal-length words, the number of positions in which two words differ is the Hamming distance, and a received word with at most t symbol errors is decoded uniquely to the nearest codeword exactly when the code's minimum distance is at least 2t+1. Relative to a channel that corrupts symbols, redundancy spent on distance buys error correction only at the cost of rate, and no code can hold more codewords than the Hamming sphere-packing or Singleton bounds allow."
+category: CATEGORY_TIER2_LANGUAGE_SYMBOLIC
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a finite alphabet of q symbols and a code as a set of equal-length words, the number of positions in which two words differ is the Hamming distance, and a received word with at most t symbol errors is decoded uniquely to the nearest codeword exactly when the code's minimum distance is at least 2t+1. Relative to a channel that corrupts symbols, redundancy spent on distance buys error correction only at the cost of rate, and no code can hold more codewords than the Hamming sphere-packing or Singleton bounds allow."
+  primitives: "alphabet of q symbols"
+  primitives: "word of length n"
+  primitives: "code as a set of codewords"
+  primitives: "Hamming distance and Hamming weight"
+  primitives: "minimum distance d"
+  primitives: "Hamming ball of radius t"
+  primitives: "linear code as a subspace over a finite field"
+  composition_rules: "A code is a subset of the q^n words; Hamming balls of radius t around distinct codewords are disjoint exactly when d >= 2t+1, so nearest-codeword decoding is unique within radius t. In a linear code, codewords compose by coordinatewise addition over a finite field, the minimum distance equals the minimum nonzero weight, and the parity-check matrix assigns each received word a syndrome that identifies the error pattern."
+  forbidden: "A code with minimum distance d that uniquely corrects more than floor((d-1)/2) symbol errors"
+  forbidden: "A block code whose size M exceeds the Hamming sphere-packing bound M * sum_{i=0}^{t} C(n,i)(q-1)^i <= q^n"
+  forbidden: "A q-ary code of length n, size M, and minimum distance d with M > q^(n-d+1), violating the Singleton bound"
+  forbidden: "A linear code whose minimum distance differs from the minimum nonzero Hamming weight of its codewords"
+  forbidden: "A decoder that outputs a codeword other than the unique nearest one when the received word lies within radius t of a codeword"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (alphabet of q symbols, word of length n, code as a set of codewords, Hamming distance and Hamming weight, minimum distance d, Hamming ball of radius t, linear code as a subspace over a finite field) and forbidden cases (A code with minimum distance d that uniquely corrects more than floor((d-1)/2) symbol errors) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: alphabet of q symbols, word of length n, code as a set of codewords, Hamming distance and Hamming weight, minimum distance d, Hamming ball of radius t, linear code as a subspace over a finite field. Composition: A code is a subset of the q^n words; Hamming balls of radius t around distinct codewords are disjoint exactly when d >= 2t+1, so nearest-codeword decoding is unique within radius t. In a linear code, codewords compose by coordinatewise addition over a finite field, the minimum distance equals the minimum nonzero weight, and the parity-check matrix assigns each received word a syndrome that identifies the error pattern."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A code with minimum distance d that uniquely corrects more than floor((d-1)/2) symbol errors."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: A code with minimum distance d that uniquely corrects more than floor((d-1)/2) symbol errors; A block code whose size M exceeds the Hamming sphere-packing bound M * sum_{i=0}^{t} C(n,i)(q-1)^i <= q^n. Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Finite block and stream codes over discrete alphabets realized on digital communication links, storage media, and barcodes (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Finite block and stream codes over discrete alphabets realized on digital communication links, storage media, and barcodes (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'A code with minimum distance d that uniquely corrects more than floor((d-1)/2) symbol errors' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Finite block and stream codes over discrete alphabets realized on digital communication links, storage media, and barcodes (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "Finite block and stream codes over discrete alphabets realized on digital communication links, storage media, and barcodes (scope marker only)"
+}
+signals {
+  substrate: "coding-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "codeword"
+  rationale: "codewords are being reasoned about"
+}
+signals {
+  substrate: "coding-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "hamming"
+  rationale: "Hamming distance or bounds are in play"
+}
+signals {
+  substrate: "coding-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "parity"
+  rationale: "parity or check bits are in play"
+}
+signals {
+  substrate: "coding-theory"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "correction-beyond-distance"
+  rationale: "named failure: expecting correction beyond the code's minimum distance"
+}
+schema_version: "1"
+capability: "Minimum Hamming distance fixes correctable errors; sphere-packing and Singleton bounds cap code rate."

@@ -1,0 +1,116 @@
+id: "program-analysis"
+title: "Program Analysis and Sound Approximation"
+summary: "Governs program analysis and sound approximation as an invariant structure. Relative to a program whose executions form a set of concrete states and any computable analysis that summarizes them, a static analysis assigns each program point an abstract value drawn from an ordered domain, and its result is sound only in the direction of its approximation: an over-approximation (may) contains every concrete behavior while an under-approximation (must) is contained in it. Because non-trivial semantic properties of programs are undecidable, no analysis that halts on every input can be both sound and complete, and iterative dataflow converges to a fixed point only when the transfer functions are monotone over a lattice of finite height or are widened."
+category: CATEGORY_TIER4_REASONING_UNCERTAINTY
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a program whose executions form a set of concrete states and any computable analysis that summarizes them, a static analysis assigns each program point an abstract value drawn from an ordered domain, and its result is sound only in the direction of its approximation: an over-approximation (may) contains every concrete behavior while an under-approximation (must) is contained in it. Because non-trivial semantic properties of programs are undecidable, no analysis that halts on every input can be both sound and complete, and iterative dataflow converges to a fixed point only when the transfer functions are monotone over a lattice of finite height or are widened."
+  primitives: "concrete semantics as the set of reachable states or behaviors"
+  primitives: "abstract domain ordered by information (partial order or lattice)"
+  primitives: "abstraction and concretization maps linking concrete and abstract values"
+  primitives: "sound transfer function per program statement, monotone over the abstract order"
+  primitives: "control-flow graph with meet or join at merge points"
+  primitives: "fixed point of the dataflow equations (least or greatest)"
+  primitives: "soundness (no false negatives) versus completeness (no false positives)"
+  composition_rules: "Transfer functions compose along control-flow edges, and at each merge point incoming abstract states combine by join for a may-analysis or meet for a must-analysis, so the system of equations is solved by iterating from the bottom or top element until values stabilize. A Galois connection between concrete and abstract orders guarantees the fixed point is a sound approximation of the concrete semantics, while monotonicity plus finite height (or widening) guarantees the iteration terminates."
+  forbidden: "A terminating analyzer that is simultaneously sound and complete for a non-trivial semantic property of a Turing-complete language"
+  forbidden: "Iterating a dataflow analysis over an abstract domain with an infinite ascending chain without a widening or cutoff, which fails to terminate"
+  forbidden: "Applying a non-monotone transfer function in a least-fixed-point analysis, which breaks the guarantee that the fixed point bounds the concrete behaviors"
+  forbidden: "Treating a may-analysis (over-approximation) result as proof that a behavior is absent, or a must-analysis (under-approximation) result as proof that it is present"
+  forbidden: "Reporting an abstract fixed point as the exact concrete semantics without stating the approximation direction and the unsoundness of the complementary direction"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (concrete semantics as the set of reachable states or behaviors, abstract domain ordered by information (partial order or lattice), abstraction and concretization maps linking concrete and abstract values, sound transfer function per program statement, monotone over the abstract order, control-flow graph with meet or join at merge points, fixed point of the dataflow equations (least or greatest), soundness (no false negatives) versus completeness (no false positives)) and forbidden cases (A terminating analyzer that is simultaneously sound and complete for a non-trivial semantic property of a Turing-complete language) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: concrete semantics as the set of reachable states or behaviors, abstract domain ordered by information (partial order or lattice), abstraction and concretization maps linking concrete and abstract values, sound transfer function per program statement, monotone over the abstract order, control-flow graph with meet or join at merge points, fixed point of the dataflow equations (least or greatest), soundness (no false negatives) versus completeness (no false positives). Composition: Transfer functions compose along control-flow edges, and at each merge point incoming abstract states combine by join for a may-analysis or meet for a must-analysis, so the system of equations is solved by iterating from the bottom or top element until values stabilize. A Galois connection between concrete and abstract orders guarantees the fixed point is a sound approximation of the concrete semantics, while monotonicity plus finite height (or widening) guarantees the iteration terminates."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A terminating analyzer that is simultaneously sound and complete for a non-trivial semantic property of a Turing-complete language."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: A terminating analyzer that is simultaneously sound and complete for a non-trivial semantic property of a Turing-complete language; Iterating a dataflow analysis over an abstract domain with an infinite ascending chain without a widening or cutoff, which fails to terminate. Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Turing-complete imperative and functional programs compiled to control-flow graphs and analyzed over specific finite-height lattices (intervals, type sets, points-to sets) inside concrete compiler and verifier toolchains (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Turing-complete imperative and functional programs compiled to control-flow graphs and analyzed over specific finite-height lattices (intervals, type sets, points-to sets) inside concrete compiler and verifier toolchains (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'A terminating analyzer that is simultaneously sound and complete for a non-trivial semantic property of a Turing-complete language' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Turing-complete imperative and functional programs compiled to control-flow graphs and analyzed over specific finite-height lattices (intervals, type sets, points-to sets) inside concrete compiler and verifier toolchains (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "Turing-complete imperative and functional programs compiled to control-flow graphs and analyzed over specific finite-height lattices (intervals, type sets, points-to sets) inside concrete compiler and verifier toolchains (scope marker only)"
+}
+signals {
+  substrate: "program-analysis"
+  detection: DETECTION_KIND_LITERAL
+  token: "dataflow"
+  rationale: "dataflow analysis is in play"
+}
+signals {
+  substrate: "program-analysis"
+  detection: DETECTION_KIND_LITERAL
+  token: "fixpoint"
+  rationale: "fixed-point iteration is in play"
+}
+signals {
+  substrate: "program-analysis"
+  detection: DETECTION_KIND_LITERAL
+  token: "static-analysis"
+  rationale: "static analysis is in play"
+}
+signals {
+  substrate: "program-analysis"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unsound-approximation"
+  rationale: "named failure: an analysis claims soundness in the wrong may/must direction"
+}
+schema_version: "1"
+capability: "Any decidable analysis of program behavior is a sound approximation; no terminating analysis is both sound and complete."

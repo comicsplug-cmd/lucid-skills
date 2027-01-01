@@ -1,0 +1,46 @@
+id: "guide-kirchhoff-lte-emission"
+instantiation_id: "atmospheric-radiative-transfer-instantiation"
+title: "Tie thermal emission to absorption in local thermodynamic equilibrium"
+convention_class: "standard"
+cites_core_constraint: "An emissivity that exceeds absorptivity at the same frequency, direction, and polarization in thermodynamic equilibrium"
+statement: "In local thermodynamic equilibrium, set the thermal emission coefficient to the absorption coefficient times the Planck function, j_nu = alpha_nu B_nu(T), so the source function equals B_nu(T) and the medium cannot emit more than a blackbody at its temperature."
+violation: "A model assigns thermal emission independent of absorption, or lets emissivity exceed absorptivity at a frequency and direction in equilibrium."
+consequence: "The medium violates detailed balance and the second law; emergent intensity can exceed the Planck limit, and energy balance with the radiation field is inconsistent."
+signals {
+  substrate: "radiative-transfer"
+  detection: DETECTION_KIND_LITERAL
+  token: "radiance"
+  rationale: "radiance or specific intensity is in play"
+}
+signals {
+  substrate: "radiative-transfer"
+  detection: DETECTION_KIND_LITERAL
+  token: "emissivity"
+  rationale: "emission and absorption are in play"
+}
+signals {
+  substrate: "radiative-transfer"
+  detection: DETECTION_KIND_LITERAL
+  token: "irradiance"
+  rationale: "irradiance or flux is in play"
+}
+signals {
+  substrate: "radiative-transfer"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "emissivity-exceeds-absorptivity"
+  rationale: "named failure: emissivity above absorptivity or radiance above the Planck function in LTE"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "For each frequency and direction, compare the modeled emission coefficient with alpha_nu B_nu(T) and check that the ratio emissivity/absorptivity is at most one in equilibrium."
+  pass_condition: "j_nu = alpha_nu B_nu(T) for true absorption in LTE, and emissivity <= absorptivity at every frequency and direction."
+  limit: "Applies only under local thermodynamic equilibrium and for true absorption; scattering is not thermal emission, and non-LTE plasmas require separate rate equations."
+}
+out_of_scope {
+  topic: "Non-LTE and scattering-dominated emission"
+  reason: "Kirchhoff's law and the Planck source function assume local thermodynamic equilibrium; non-LTE media require statistical equilibrium and radiative rate equations, and scattering redistributes rather than thermalizes."
+}
+citations {
+  source_id: "kg-rt-kirchhoff"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

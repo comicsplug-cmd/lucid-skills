@@ -1,0 +1,52 @@
+id: "guide-quorum-intersection-audit"
+instantiation_id: "replicated-quorum-store"
+title: "Audit quorum read and write sets for guaranteed intersection"
+convention_class: "threshold"
+cites_core_constraint: "Two disjoint quorums that both decide in the same term can choose conflicting values only if a replica votes twice; any two majority quorums must intersect."
+statement: "For each read and write quorum configuration, compute the minimum set of replicas required for a write and for a read, and verify that every write quorum intersects every read quorum in at least one replica that reports the highest committed term."
+violation: "Configuring read quorum 1 and write quorum 1 on a three-replica store so a read can hit a replica that missed the latest write, or allowing two leaders to be elected by disjoint majorities in the same term."
+consequence: "Two operations that should be ordered can complete on disjoint replica sets and return conflicting values, breaking the consistency contract under partition or reconfiguration."
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "linearizability"
+  rationale: "linearizability is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "quorum"
+  rationale: "quorum consistency is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "consensus"
+  rationale: "distributed consensus is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "serializable"
+  rationale: "serializability is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "lost-update"
+  rationale: "named failure: lost update or split-brain under concurrent access"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "Compute |W| + |R| > N for every write quorum W and read quorum R over N replicas, and check that each accepted value carries the highest term among intersecting quorums"
+  pass_condition: "Every write quorum intersects every read quorum and no two decision quorums in one term are disjoint"
+  limit: "Quorum intersection guarantees a shared replica exists; it does not by itself ensure the shared replica has the latest value unless term or version comparison and durable voting are implemented."
+}
+out_of_scope {
+  topic: "Byzantine-fault quorum intersection"
+  reason: "With f Byzantine replicas, intersection must exceed the number of faulty replicas and requires authenticated voting, which is a stronger protocol-specific condition."
+}
+citations {
+  source_id: "knowledge-concurrency-distribution-02"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

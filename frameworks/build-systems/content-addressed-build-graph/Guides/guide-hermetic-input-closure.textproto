@@ -1,0 +1,46 @@
+id: "guide-hermetic-input-closure"
+instantiation_id: "content-addressed-build-graph"
+title: "Declare every input and isolate the action from ambient state"
+convention_class: "standard"
+cites_core_constraint: "An undeclared ambient input (system clock, random seed, network fetch, environment variable, absolute path, host-installed tool) that changes the output without changing the declared input hash"
+statement: "Enumerate every input that can affect an action's output, including source files, tool versions, flags, environment, and locale, as an explicit declared input hashed into the action's cache key, and run the action in a sandbox that exposes only those inputs and a fixed filesystem layout."
+violation: "A build step reads the wall clock, a random seed, a network resource, an unset environment variable, a host-installed compiler, or an absolute workspace path that is not part of its declared inputs."
+consequence: "Two builds from the same declared inputs produce different outputs or different cache keys, so the build is non-reproducible, remote cache hits miss, and a stale or host-dependent artifact can be silently reused."
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_LITERAL
+  token: "hermetic"
+  rationale: "hermetic builds are in play"
+}
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_LITERAL
+  token: "rebuild"
+  rationale: "incremental rebuild or cache reuse is in play"
+}
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_LITERAL
+  token: "artifact"
+  rationale: "build artifacts and cache keys are in play"
+}
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "stale-cache-hit"
+  rationale: "named failure: reusing a cached artifact whose declared inputs are incomplete"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Run the action twice in two environments that differ only in undeclared host state (clock, environment, installed tools, workspace path) and compare the output content hashes; audit the declared input list against the inputs the action actually reads."
+  pass_condition: "Both runs produce identical output content hashes, and every file, tool, and variable the action reads appears in its declared input set."
+  limit: "Confirms hermeticity only for the ambient inputs tested; a hidden dependency on an untested input such as a rarely used locale or a network resource on a cold cache can survive a single differential run."
+}
+out_of_scope {
+  topic: "Choosing the hash algorithm or store layout"
+  reason: "The hash function and path scheme are conventions; any collision-resistant content hash implements the same identity relation."
+}
+citations {
+  source_id: "kg-bazel-hermeticity"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

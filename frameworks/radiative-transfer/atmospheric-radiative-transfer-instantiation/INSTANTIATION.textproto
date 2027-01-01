@@ -1,0 +1,28 @@
+id: "atmospheric-radiative-transfer-instantiation"
+title: "Atmospheric and Astrophysical Radiative Transfer"
+summary: "The core appears through Plane-parallel and spherical participating media such as planetary atmospheres, stellar envelopes, and clouds, with absorption, emission, and scattering coefficients fixed by the medium (scope marker only)."
+scope_marker: "Plane-parallel and spherical participating media such as planetary atmospheres, stellar envelopes, and clouds, with absorption, emission, and scattering coefficients fixed by the medium (scope marker only)"
+signals {
+  substrate: "radiative-transfer"
+  detection: DETECTION_KIND_LITERAL
+  token: "radiance"
+  rationale: "radiance or specific intensity is in play"
+}
+signals {
+  substrate: "radiative-transfer"
+  detection: DETECTION_KIND_LITERAL
+  token: "emissivity"
+  rationale: "emission and absorption are in play"
+}
+signals {
+  substrate: "radiative-transfer"
+  detection: DETECTION_KIND_LITERAL
+  token: "irradiance"
+  rationale: "irradiance or flux is in play"
+}
+signals {
+  substrate: "radiative-transfer"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "emissivity-exceeds-absorptivity"
+  rationale: "named failure: emissivity above absorptivity or radiance above the Planck function in LTE"
+}

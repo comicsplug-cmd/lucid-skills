@@ -1,0 +1,28 @@
+id: "interface-module-build"
+title: "Separately compiled modules joined through declared interfaces"
+summary: "The core appears through Software built from separately compiled modules or services joined through declared interfaces on conventional language runtimes and linkers (scope marker only)."
+scope_marker: "Software built from separately compiled modules or services joined through declared interfaces on conventional language runtimes and linkers (scope marker only)"
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_LITERAL
+  token: "substitutability"
+  rationale: "behavioural substitutability is in play"
+}
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_LITERAL
+  token: "interface"
+  rationale: "an interface contract is in play"
+}
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_LITERAL
+  token: "contract"
+  rationale: "interface contracts are in play"
+}
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "behavioral-substitution-violation"
+  rationale: "named failure: a subtype or module breaks its interface contract"
+}

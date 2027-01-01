@@ -1,0 +1,122 @@
+id: "concurrency-and-distribution"
+title: "Concurrency and Distribution"
+summary: "Governs concurrency and distribution as an invariant structure. Relative to any system of multiple agents that interact through shared objects or messages with non-instantaneous, lossy communication and no shared global clock, an execution is a partial order of events linked by program order and message or synchronization edges. Correctness of a concurrent object is a history property that must admit a legal sequential explanation respecting real-time order, and in asynchronous systems safety, availability, and fault tolerance cannot all be guaranteed because indistinguishable executions force the same response."
+category: CATEGORY_TIER3_STRUCTURAL
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to any system of multiple agents that interact through shared objects or messages with non-instantaneous, lossy communication and no shared global clock, an execution is a partial order of events linked by program order and message or synchronization edges. Correctness of a concurrent object is a history property that must admit a legal sequential explanation respecting real-time order, and in asynchronous systems safety, availability, and fault tolerance cannot all be guaranteed because indistinguishable executions force the same response."
+  primitives: "process or agent with local state and sequential program order"
+  primitives: "event: invocation, response, send, receive, or state transition"
+  primitives: "happened-before partial order from program order, message edges, and synchronization"
+  primitives: "concurrent or overlapping events with no causal or real-time order between them"
+  primitives: "shared object or replicated state with a sequential specification"
+  primitives: "execution history of invocations and responses, including incomplete operations"
+  primitives: "network partition, crash failure, and quorum subset of replicas"
+  composition_rules: "Local events compose by program order and message send-receive or synchronization edges into a single partial order; object histories compose by interleaving and must be explainable by a sequential order that respects real-time precedence of non-overlapping operations. Quorums compose by intersection, so any two decision sets that intersect cannot independently choose conflicting values in the same term."
+  forbidden: "A history that returns a result impossible under any sequential order of the object's operations consistent with real-time precedence of non-overlapping calls is not linearizable."
+  forbidden: "Two disjoint quorums that both decide in the same term can choose conflicting values only if a replica votes twice; any two majority quorums must intersect."
+  forbidden: "During a network partition, a system cannot both return the latest completed write on every read and answer every request from non-failing nodes (CAP impossibility)."
+  forbidden: "In an asynchronous system with one possible crash, no deterministic protocol can guarantee both agreement and termination for consensus (FLP impossibility)."
+  forbidden: "Read-modify-write operations on shared state without mutual exclusion or atomic primitives can lose updates because concurrent interleavings are not ordered."
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (process or agent with local state and sequential program order, event: invocation, response, send, receive, or state transition, happened-before partial order from program order, message edges, and synchronization, concurrent or overlapping events with no causal or real-time order between them, shared object or replicated state with a sequential specification, execution history of invocations and responses, including incomplete operations, network partition, crash failure, and quorum subset of replicas) and forbidden cases (A history that returns a result impossible under any sequential order of the object's operations consistent with real-time precedence of non-overlapping calls is not linearizable.) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: process or agent with local state and sequential program order, event: invocation, response, send, receive, or state transition, happened-before partial order from program order, message edges, and synchronization, concurrent or overlapping events with no causal or real-time order between them, shared object or replicated state with a sequential specification, execution history of invocations and responses, including incomplete operations, network partition, crash failure, and quorum subset of replicas. Composition: Local events compose by program order and message send-receive or synchronization edges into a single partial order; object histories compose by interleaving and must be explainable by a sequential order that respects real-time precedence of non-overlapping operations. Quorums compose by intersection, so any two decision sets that intersect cannot independently choose conflicting values in the same term."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A history that returns a result impossible under any sequential order of the object's operations consistent with real-time precedence of non-overlapping calls is not linearizable.."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: A history that returns a result impossible under any sequential order of the object's operations consistent with real-time precedence of non-overlapping calls is not linearizable.; Two disjoint quorums that both decide in the same term can choose conflicting values only if a replica votes twice; any two majority quorums must intersect.. Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Asynchronous multi-process systems on shared-memory multiprocessors and message-passing networks with crash or partition failures and unbounded message delay (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Asynchronous multi-process systems on shared-memory multiprocessors and message-passing networks with crash or partition failures and unbounded message delay (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'A history that returns a result impossible under any sequential order of the object's operations consistent with real-time precedence of non-overlapping calls is not linearizable.' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Asynchronous multi-process systems on shared-memory multiprocessors and message-passing networks with crash or partition failures and unbounded message delay (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "Asynchronous multi-process systems on shared-memory multiprocessors and message-passing networks with crash or partition failures and unbounded message delay (scope marker only)"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "linearizability"
+  rationale: "linearizability is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "quorum"
+  rationale: "quorum consistency is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "consensus"
+  rationale: "distributed consensus is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_LITERAL
+  token: "serializable"
+  rationale: "serializability is in play"
+}
+signals {
+  substrate: "concurrency"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "lost-update"
+  rationale: "named failure: lost update or split-brain under concurrent access"
+}
+schema_version: "1"
+capability: "Concurrent and distributed executions form partial orders; consistency and failure limits follow from causality."

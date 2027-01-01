@@ -1,0 +1,46 @@
+id: "guide-character-orthogonality"
+instantiation_id: "finite-group-character-instantiation"
+title: "Extract irreducible multiplicities with character orthogonality"
+convention_class: "notation"
+cites_core_constraint: "Distinct irreducible characters with nonzero inner product, or an irreducible character whose self-inner-product is not one"
+statement: "Treat the irreducible characters as an orthonormal basis of the class-function space; compute multiplicities by the inner product <chi, chi_i> = (1/|G|) sum_g chi(g) conj(chi_i(g)), which must be a non-negative integer."
+violation: "A character decomposition is reported with non-integer multiplicities, or two distinct irreducibles are assigned a nonzero inner product."
+consequence: "The proposed decomposition is inconsistent with the group's character table; either the character values, the conjugacy classes, or the list of irreducibles is wrong."
+signals {
+  substrate: "representation-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "representation"
+  rationale: "a group representation is in play"
+}
+signals {
+  substrate: "representation-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "irreducible"
+  rationale: "irreducible decomposition is in play"
+}
+signals {
+  substrate: "representation-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "character"
+  rationale: "character theory is in play"
+}
+signals {
+  substrate: "representation-theory"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "character-table-mismatch"
+  rationale: "named failure: character table inconsistent with group structure"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "For each irreducible character chi_i compute <chi, chi_i> = (1/|G|) sum_g chi(g) conj(chi_i(g)) and check integrality and non-negativity."
+  pass_condition: "Every multiplicity is a non-negative integer and sum_i m_i chi_i reproduces chi on every conjugacy class."
+  limit: "Requires a complete, correct list of irreducible characters and exact class sizes; floating-point rounding can mask small errors."
+}
+out_of_scope {
+  topic: "Constructing the irreducible characters from scratch"
+  reason: "Orthogonality verifies or extracts multiplicities given the character table; finding all irreducibles uses induction, tensor products, and class-function methods."
+}
+citations {
+  source_id: "kg-rep-character"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

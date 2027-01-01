@@ -1,0 +1,46 @@
+id: "guide-sound-complete-impossible"
+instantiation_id: "static-analyzer"
+title: "Declare the soundness direction and accept incompleteness"
+convention_class: "standard"
+cites_core_constraint: "A terminating analyzer that is simultaneously sound and complete for a non-trivial semantic property of a Turing-complete language"
+statement: "State whether an analysis over-approximates (may) or under-approximates (must) the concrete behaviors, and never claim both soundness and completeness for a non-trivial semantic property; choose sound-but-incomplete when the goal is proving the absence of a defect, and accept false positives only when every reported alarm will be triaged."
+violation: "An analyzer or review claims it detects all bugs or proves the program correct on arbitrary programs, or a team treats an empty alarm list as a proof of safety without stating the analysis's approximation direction."
+consequence: "The claim is false for every non-trivial semantic property by Rice's theorem; the team over-trusts the tool and ships defects the analysis structurally cannot see, or wastes effort chasing false positives it was never designed to eliminate."
+signals {
+  substrate: "program-analysis"
+  detection: DETECTION_KIND_LITERAL
+  token: "dataflow"
+  rationale: "dataflow analysis is in play"
+}
+signals {
+  substrate: "program-analysis"
+  detection: DETECTION_KIND_LITERAL
+  token: "fixpoint"
+  rationale: "fixed-point iteration is in play"
+}
+signals {
+  substrate: "program-analysis"
+  detection: DETECTION_KIND_LITERAL
+  token: "static-analysis"
+  rationale: "static analysis is in play"
+}
+signals {
+  substrate: "program-analysis"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unsound-approximation"
+  rationale: "named failure: an analysis claims soundness in the wrong may/must direction"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Inspect the analyzer's documented guarantee: does it state an approximation direction (may or must) and a soundness claim, and does it avoid claiming both soundness and completeness for a non-trivial property?"
+  pass_condition: "The analysis declares one approximation direction and its soundness in that direction, and explicitly records the complementary failure mode (false negatives for sound may-analysis, false positives for complete must-analysis)."
+  limit: "Applies to non-trivial semantic properties of Turing-complete programs; syntactic properties, trivial properties, and decidable restricted languages such as finite-state model checking can be both sound and complete."
+}
+out_of_scope {
+  topic: "Choosing a specific abstract domain or widening operator"
+  reason: "Domain choice is an engineering convention; the core constraint only fixes that any terminating analysis is an approximation with a declared direction."
+}
+citations {
+  source_id: "kg-rice-theorem"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

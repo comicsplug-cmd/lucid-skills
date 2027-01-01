@@ -1,0 +1,46 @@
+id: "ps-sound-abstract-interpretation"
+instantiation_id: "ps-sequential-machines"
+title: "Prove a soundness relation before trusting any abstract static-analysis result"
+convention_class: "standard"
+cites_core_constraint: "Reporting an abstract analysis result that omits a concrete execution reachable from the initial state (unsound abstraction)"
+statement: "For every abstract domain used by a static analyzer, define a concretization map and prove that the abstract transfer functions and initial abstract state over-approximate the concrete collecting semantics, so every reported property holds for all concrete executions represented."
+violation: "Choosing an abstract transfer function, widening operator, or initial state that drops reachable concrete states, or reading an abstract result as the exact set of concrete states."
+consequence: "The analyzer can report that a property is safe when a reachable execution violates it; unsound abstraction produces false negatives and invalid verification claims."
+signals {
+  substrate: "program-semantics"
+  detection: DETECTION_KIND_LITERAL
+  token: "denotational"
+  rationale: "denotational semantics is in play"
+}
+signals {
+  substrate: "program-semantics"
+  detection: DETECTION_KIND_LITERAL
+  token: "operational"
+  rationale: "operational semantics is in play"
+}
+signals {
+  substrate: "program-semantics"
+  detection: DETECTION_KIND_LITERAL
+  token: "bisimulation"
+  rationale: "behavioural equivalence is in play"
+}
+signals {
+  substrate: "program-semantics"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unsound-semantic-clause"
+  rationale: "named failure: a semantic clause or abstraction is unsound"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Existence of a concretization map and proof that each abstract transfer function is monotone and over-approximates the concrete one"
+  pass_condition: "For every concrete state reachable from the initial state, its abstraction is contained in the computed abstract state at each program point"
+  limit: "Soundness gives no precision or termination guarantee: the abstract domain may be too coarse, widening may lose precision, and soundness is relative to the assumed concrete semantics"
+}
+out_of_scope {
+  topic: "Precision, completeness, or termination of the analyzer"
+  reason: "Soundness bounds false negatives only; false positives and nontermination are separate concerns"
+}
+citations {
+  source_id: "ps-sep-computer-science"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

@@ -1,0 +1,46 @@
+id: "guide-homogeneous-scale-quotient"
+instantiation_id: "camera-homogeneous-coordinate-instantiation"
+title: "Normalize homogeneous coordinates before comparing projective points"
+convention_class: "interface"
+cites_core_constraint: "Two distinct projective points represented by homogeneous coordinate vectors that are nonzero scalar multiples of each other"
+statement: "Treat two homogeneous coordinate vectors as the same projective point exactly when they differ by a nonzero scalar; normalize by dividing by a chosen nonzero coordinate or by vector norm before equality tests, and keep the sign and scale convention explicit."
+violation: "Code compares raw homogeneous coordinate tuples for equality or treats (x,y,z) and (2x,2y,2z) as distinct points."
+consequence: "Duplicate projective points are counted separately, incidence and transform composition break at the origin, and equality tests disagree with the projective equivalence relation."
+signals {
+  substrate: "projective-geometry"
+  detection: DETECTION_KIND_LITERAL
+  token: "projective"
+  rationale: "projective geometry is in play"
+}
+signals {
+  substrate: "projective-geometry"
+  detection: DETECTION_KIND_LITERAL
+  token: "homography"
+  rationale: "a homography or projective transform is in play"
+}
+signals {
+  substrate: "projective-geometry"
+  detection: DETECTION_KIND_LITERAL
+  token: "cross-ratio"
+  rationale: "cross-ratio invariance is in play"
+}
+signals {
+  substrate: "projective-geometry"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "non-projective-invariant-assumed"
+  rationale: "named failure: assuming metric or affine invariants under a projective transform"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "For every pair of homogeneous vectors, check whether cross products vanish (u x v = 0) and whether the code's equality test returns true exactly in that case."
+  pass_condition: "Equality holds iff the vectors are nonzero scalar multiples, i.e., all 2x2 minors vanish."
+  limit: "Excludes the zero vector, which represents no projective point; floating-point near-multiples need a tolerance and scale-aware normalization."
+}
+out_of_scope {
+  topic: "Choice of normalization chart or sign convention"
+  reason: "Any nonzero scaling gives the same projective point; normalization is a convention for numerical stability and comparison, not part of the invariant structure."
+}
+citations {
+  source_id: "kg-projective-definition"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

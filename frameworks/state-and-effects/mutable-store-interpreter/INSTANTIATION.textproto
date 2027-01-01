@@ -1,0 +1,28 @@
+id: "mutable-store-interpreter"
+title: "Interpreter over a mutable store with handled input/output effects"
+summary: "The core appears through Discrete computational systems executing on mutable-store hardware with observable input/output, exceptions, and shared state, whether modeled imperatively or through monads and effect handlers (scope marker only)."
+scope_marker: "Discrete computational systems executing on mutable-store hardware with observable input/output, exceptions, and shared state, whether modeled imperatively or through monads and effect handlers (scope marker only)"
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_LITERAL
+  token: "mutable"
+  rationale: "mutable state is in play"
+}
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_LITERAL
+  token: "purity"
+  rationale: "purity or referential transparency is in play"
+}
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_LITERAL
+  token: "side-effect"
+  rationale: "side effects are in play"
+}
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "hidden-effect-reordering"
+  rationale: "named failure: reordering or hiding effects that do not commute"
+}

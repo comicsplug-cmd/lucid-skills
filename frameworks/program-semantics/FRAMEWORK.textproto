@@ -1,0 +1,116 @@
+id: "program-semantics"
+title: "Program Semantics"
+summary: "Governs program semantics as an invariant structure. Relative to a formal syntax for a programming language and a chosen observable behavior of its executions, each program's meaning is a mathematical object determined compositionally by the meanings of its syntactic parts. An operational, denotational, or axiomatic presentation is sound only if it agrees with actual execution on observable behavior, and an abstract semantics is sound only if it over-approximates every concrete execution."
+category: CATEGORY_TIER2_LANGUAGE_SYMBOLIC
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a formal syntax for a programming language and a chosen observable behavior of its executions, each program's meaning is a mathematical object determined compositionally by the meanings of its syntactic parts. An operational, denotational, or axiomatic presentation is sound only if it agrees with actual execution on observable behavior, and an abstract semantics is sound only if it over-approximates every concrete execution."
+  primitives: "Program phrase and syntactic construct"
+  primitives: "State or configuration of an abstract machine"
+  primitives: "Transition relation or evaluation step (operational meaning)"
+  primitives: "Denotation as a mathematical function or domain element (denotational meaning)"
+  primitives: "Precondition, postcondition, and assertion (axiomatic meaning)"
+  primitives: "Compositional semantic clause for each syntactic construct"
+  primitives: "Observable behavior and equivalence of programs"
+  composition_rules: "Each syntactic construct has a semantic clause that builds the meaning of a compound phrase from the meanings of its immediate subphrases, and recursive definitions take least fixpoints over a complete partial order. Soundness requires that every behavior admitted by the operational, denotational, or axiomatic description matches observable execution, while an abstraction maps concrete meanings to an over-approximating abstract domain."
+  forbidden: "Assigning a compound program a meaning not determined by the meanings of its syntactic parts (non-compositional semantics)"
+  forbidden: "Deriving a specification conclusion in an axiomatic semantics that some actual execution violates (unsound axiom or rule)"
+  forbidden: "Reporting an abstract analysis result that omits a concrete execution reachable from the initial state (unsound abstraction)"
+  forbidden: "Claiming two programs are denotationally equivalent while some program context distinguishes their observable behavior (failure of full abstraction)"
+  forbidden: "Treating one semantic presentation as the definition of the language while it disagrees with operational execution on an observable outcome"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (Program phrase and syntactic construct, State or configuration of an abstract machine, Transition relation or evaluation step (operational meaning), Denotation as a mathematical function or domain element (denotational meaning), Precondition, postcondition, and assertion (axiomatic meaning), Compositional semantic clause for each syntactic construct, Observable behavior and equivalence of programs) and forbidden cases (Assigning a compound program a meaning not determined by the meanings of its syntactic parts (non-compositional semantics)) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: Program phrase and syntactic construct, State or configuration of an abstract machine, Transition relation or evaluation step (operational meaning), Denotation as a mathematical function or domain element (denotational meaning), Precondition, postcondition, and assertion (axiomatic meaning), Compositional semantic clause for each syntactic construct, Observable behavior and equivalence of programs. Composition: Each syntactic construct has a semantic clause that builds the meaning of a compound phrase from the meanings of its immediate subphrases, and recursive definitions take least fixpoints over a complete partial order. Soundness requires that every behavior admitted by the operational, denotational, or axiomatic description matches observable execution, while an abstraction maps concrete meanings to an over-approximating abstract domain."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: Assigning a compound program a meaning not determined by the meanings of its syntactic parts (non-compositional semantics)."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: Assigning a compound program a meaning not determined by the meanings of its syntactic parts (non-compositional semantics); Deriving a specification conclusion in an axiomatic semantics that some actual execution violates (unsound axiom or rule). Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Sequential imperative and functional programs over discrete machine states (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Sequential imperative and functional programs over discrete machine states (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'Assigning a compound program a meaning not determined by the meanings of its syntactic parts (non-compositional semantics)' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Sequential imperative and functional programs over discrete machine states (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "Sequential imperative and functional programs over discrete machine states (scope marker only)"
+}
+signals {
+  substrate: "program-semantics"
+  detection: DETECTION_KIND_LITERAL
+  token: "denotational"
+  rationale: "denotational semantics is in play"
+}
+signals {
+  substrate: "program-semantics"
+  detection: DETECTION_KIND_LITERAL
+  token: "operational"
+  rationale: "operational semantics is in play"
+}
+signals {
+  substrate: "program-semantics"
+  detection: DETECTION_KIND_LITERAL
+  token: "bisimulation"
+  rationale: "behavioural equivalence is in play"
+}
+signals {
+  substrate: "program-semantics"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unsound-semantic-clause"
+  rationale: "named failure: a semantic clause or abstraction is unsound"
+}
+schema_version: "1"
+capability: "Program meaning composes from syntax; operational, denotational, and axiomatic semantics constrain each other by soundness."

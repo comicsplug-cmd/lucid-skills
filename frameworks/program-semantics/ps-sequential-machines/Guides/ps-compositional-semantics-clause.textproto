@@ -1,0 +1,46 @@
+id: "ps-compositional-semantics-clause"
+instantiation_id: "ps-sequential-machines"
+title: "Give every syntactic construct a compositional semantic clause and check agreement with execution"
+convention_class: "standard"
+cites_core_constraint: "Assigning a compound program a meaning not determined by the meanings of its syntactic parts (non-compositional semantics)"
+statement: "Define each syntactic construct by a semantic clause over the meanings of its immediate subphrases, use least fixpoints in a complete partial order for recursion, and separately prove that the resulting denotation agrees with operational execution on observable behavior."
+violation: "Adding a construct such as an exception, goto, or shared mutable cell with a semantic rule that depends on whole-program context or global side effects instead of the construct's subphrase meanings."
+consequence: "The semantics becomes non-compositional: local reasoning and equational rewriting fail, the meaning of a phrase can change when embedded in a larger context, and compiler optimizations justified by substitution become unsound."
+signals {
+  substrate: "program-semantics"
+  detection: DETECTION_KIND_LITERAL
+  token: "denotational"
+  rationale: "denotational semantics is in play"
+}
+signals {
+  substrate: "program-semantics"
+  detection: DETECTION_KIND_LITERAL
+  token: "operational"
+  rationale: "operational semantics is in play"
+}
+signals {
+  substrate: "program-semantics"
+  detection: DETECTION_KIND_LITERAL
+  token: "bisimulation"
+  rationale: "behavioural equivalence is in play"
+}
+signals {
+  substrate: "program-semantics"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "unsound-semantic-clause"
+  rationale: "named failure: a semantic clause or abstraction is unsound"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Every semantic equation refers only to the denotations of immediate constituents and fixed semantic algebra operations, and an adequacy theorem relates denotations to operational observations"
+  pass_condition: "Substitution of equals for equals is valid in every context and each program's denotation matches its observable execution"
+  limit: "Compositionality alone does not guarantee that the denotation captures all observable distinctions; full abstraction must be checked separately and may fail for simple denotational models"
+}
+out_of_scope {
+  topic: "Whole-program or context-sensitive analyses"
+  reason: "Such analyses are non-compositional by design and need a separate soundness argument rather than a compositional clause"
+}
+citations {
+  source_id: "ps-sep-games-abstraction"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

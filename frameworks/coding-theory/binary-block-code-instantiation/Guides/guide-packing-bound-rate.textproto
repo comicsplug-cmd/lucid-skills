@@ -1,0 +1,46 @@
+id: "guide-packing-bound-rate"
+instantiation_id: "binary-block-code-instantiation"
+title: "Check the sphere-packing bound before claiming a code size"
+convention_class: "standard"
+cites_core_constraint: "A block code whose size M exceeds the Hamming sphere-packing bound M * sum_{i=0}^{t} C(n,i)(q-1)^i <= q^n"
+statement: "For a q-ary length-n code correcting t errors, verify M * sum_{i=0}^{t} C(n,i)(q-1)^i <= q^n; equality marks a perfect code, and the gap measures unused packing capacity."
+violation: "A proposed code table claims M codewords with minimum distance 2t+1 while the product of M and the radius-t ball volume exceeds q^n."
+consequence: "The claimed codewords cannot be pairwise at distance at least 2t+1; some pair overlaps in correction balls, so either M is overstated or the minimum distance is smaller than claimed."
+signals {
+  substrate: "coding-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "codeword"
+  rationale: "codewords are being reasoned about"
+}
+signals {
+  substrate: "coding-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "hamming"
+  rationale: "Hamming distance or bounds are in play"
+}
+signals {
+  substrate: "coding-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "parity"
+  rationale: "parity or check bits are in play"
+}
+signals {
+  substrate: "coding-theory"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "correction-beyond-distance"
+  rationale: "named failure: expecting correction beyond the code's minimum distance"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "Compute the Hamming ball volume V(n,t,q)=sum_{i=0}^{t} C(n,i)(q-1)^i and compare M*V with q^n."
+  pass_condition: "M * V(n,t,q) <= q^n."
+  limit: "A necessary bound, not sufficient: meeting it does not prove a code exists with those parameters, and non-perfect codes may fall well below it."
+}
+out_of_scope {
+  topic: "Gilbert-Varshamov existence lower bound and explicit code constructions"
+  reason: "The packing bound only rules out impossible parameter sets; proving existence requires construction or probabilistic arguments."
+}
+citations {
+  source_id: "kg-coding-hamming-bound"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

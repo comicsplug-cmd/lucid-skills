@@ -1,0 +1,116 @@
+id: "type-theory"
+title: "Type Theory"
+summary: "Governs type theory as an invariant structure. Relative to a formal language of terms paired with compositional typing rules, every term accepted by the rules is assigned a type that each reduction step preserves, so a closed well-typed program never reaches a stuck state where no rule applies to a non-value term. Under propositions-as-types, a type is the proposition whose proofs are its inhabitants, polymorphic terms satisfy uniform relations across all instantiations, and dependent types index types by values within the same calculus."
+category: CATEGORY_TIER2_LANGUAGE_SYMBOLIC
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a formal language of terms paired with compositional typing rules, every term accepted by the rules is assigned a type that each reduction step preserves, so a closed well-typed program never reaches a stuck state where no rule applies to a non-value term. Under propositions-as-types, a type is the proposition whose proofs are its inhabitants, polymorphic terms satisfy uniform relations across all instantiations, and dependent types index types by values within the same calculus."
+  primitives: "Term, variable, and binding context"
+  primitives: "Type as a classification of terms and as a proposition"
+  primitives: "Typing judgment assigning a type to a term in a context"
+  primitives: "Introduction and elimination typing rules"
+  primitives: "Reduction step and value"
+  primitives: "Type safety as progress and preservation"
+  primitives: "Polymorphic instantiation or value-indexed dependent type family"
+  composition_rules: "Introduction and elimination rules compose typing judgments so that the type of a compound term is fixed by the types of its immediate constituents and the surrounding context. Reduction preserves typing, so progress and preservation combine to guarantee that well-typed terms never get stuck and remain at their declared type."
+  forbidden: "A closed well-typed program reaching a stuck state where no reduction rule applies to a non-value term"
+  forbidden: "A reduction step that changes a term's type so a term typed at T reduces to a term not typed at T"
+  forbidden: "A closed term of polymorphic type behaving differently at two type instantiations in violation of parametricity"
+  forbidden: "A closed term inhabiting the empty type or a proof of a false proposition accepted by the type checker"
+  forbidden: "Treating type checking as deciding arbitrary semantic properties of programs beyond the typed safety guarantee"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (Term, variable, and binding context, Type as a classification of terms and as a proposition, Typing judgment assigning a type to a term in a context, Introduction and elimination typing rules, Reduction step and value, Type safety as progress and preservation, Polymorphic instantiation or value-indexed dependent type family) and forbidden cases (A closed well-typed program reaching a stuck state where no reduction rule applies to a non-value term) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: Term, variable, and binding context, Type as a classification of terms and as a proposition, Typing judgment assigning a type to a term in a context, Introduction and elimination typing rules, Reduction step and value, Type safety as progress and preservation, Polymorphic instantiation or value-indexed dependent type family. Composition: Introduction and elimination rules compose typing judgments so that the type of a compound term is fixed by the types of its immediate constituents and the surrounding context. Reduction preserves typing, so progress and preservation combine to guarantee that well-typed terms never get stuck and remain at their declared type."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A closed well-typed program reaching a stuck state where no reduction rule applies to a non-value term."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: A closed well-typed program reaching a stuck state where no reduction rule applies to a non-value term; A reduction step that changes a term's type so a term typed at T reduces to a term not typed at T. Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Typed lambda calculi and proof assistants running on finite digital machines (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Typed lambda calculi and proof assistants running on finite digital machines (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'A closed well-typed program reaching a stuck state where no reduction rule applies to a non-value term' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Typed lambda calculi and proof assistants running on finite digital machines (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_INVARIANT_FRAMEWORK
+  scope_marker: "Typed lambda calculi and proof assistants running on finite digital machines (scope marker only)"
+}
+signals {
+  substrate: "type-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "typed"
+  rationale: "typing judgments are in play"
+}
+signals {
+  substrate: "type-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "typechecker"
+  rationale: "a type checker is in play"
+}
+signals {
+  substrate: "type-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "polymorphic"
+  rationale: "polymorphism or type abstraction is in play"
+}
+signals {
+  substrate: "type-theory"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "stuck-well-typed-term"
+  rationale: "named failure: a well-typed program reaches a stuck state"
+}
+schema_version: "1"
+capability: "Types classify terms compositionally; well-typed programs never get stuck; propositions correspond to types."

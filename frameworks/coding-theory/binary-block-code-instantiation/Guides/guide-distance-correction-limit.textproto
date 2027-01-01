@@ -1,0 +1,46 @@
+id: "guide-distance-correction-limit"
+instantiation_id: "binary-block-code-instantiation"
+title: "Choose code length and redundancy from the target correction radius"
+convention_class: "threshold"
+cites_core_constraint: "A code with minimum distance d that uniquely corrects more than floor((d-1)/2) symbol errors"
+statement: "State the required number of correctable symbol errors t first, then require minimum distance d >= 2t+1 before selecting or accepting a code; nearest-codeword decoding is guaranteed only within radius floor((d-1)/2)."
+violation: "A design promises correction of t errors but uses a code whose minimum distance is d <= 2t, so two codewords' Hamming balls of radius t overlap."
+consequence: "Some received words lie within distance t of two codewords; nearest-codeword decoding must then guess or fail, so the promised correction rate is not achieved."
+signals {
+  substrate: "coding-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "codeword"
+  rationale: "codewords are being reasoned about"
+}
+signals {
+  substrate: "coding-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "hamming"
+  rationale: "Hamming distance or bounds are in play"
+}
+signals {
+  substrate: "coding-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "parity"
+  rationale: "parity or check bits are in play"
+}
+signals {
+  substrate: "coding-theory"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "correction-beyond-distance"
+  rationale: "named failure: expecting correction beyond the code's minimum distance"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "Compute the minimum pairwise Hamming distance d of the code (or minimum nonzero weight for a linear code) and compare it with 2t+1 for the required correction radius t."
+  pass_condition: "d >= 2t+1, so Hamming balls of radius t around distinct codewords are disjoint."
+  limit: "Guarantees unique correction only for errors confined to the code's alphabet and for at most floor((d-1)/2) symbol errors; it does not bound decoder complexity or handle erasures beyond d-1."
+}
+out_of_scope {
+  topic: "Soft-decision and list decoding performance"
+  reason: "Minimum distance guarantees unique hard-decision correction within radius t; probabilistic decoding performance depends on the channel and decoder."
+}
+citations {
+  source_id: "kg-coding-distance"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

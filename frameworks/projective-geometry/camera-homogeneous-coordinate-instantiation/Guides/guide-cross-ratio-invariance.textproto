@@ -1,0 +1,46 @@
+id: "guide-cross-ratio-invariance"
+instantiation_id: "camera-homogeneous-coordinate-instantiation"
+title: "Verify projective equivalence by cross-ratio, not by distance"
+convention_class: "notation"
+cites_core_constraint: "A projective transformation that fails to preserve the cross-ratio of four collinear points"
+statement: "Represent four collinear points by homogeneous coordinates and compute the cross-ratio (A,B;C,D) = (AC/BC)/(AD/BD) using a chosen affine chart; any projective transformation must leave this value unchanged."
+violation: "A transformation proposed as a projective rectification maps four collinear points to a quadruple with a different cross-ratio."
+consequence: "The map is not a projective transformation of the plane; the supposed rectification or homography changes projective invariants, so incidence and shape relations inferred from it are inconsistent."
+signals {
+  substrate: "projective-geometry"
+  detection: DETECTION_KIND_LITERAL
+  token: "projective"
+  rationale: "projective geometry is in play"
+}
+signals {
+  substrate: "projective-geometry"
+  detection: DETECTION_KIND_LITERAL
+  token: "homography"
+  rationale: "a homography or projective transform is in play"
+}
+signals {
+  substrate: "projective-geometry"
+  detection: DETECTION_KIND_LITERAL
+  token: "cross-ratio"
+  rationale: "cross-ratio invariance is in play"
+}
+signals {
+  substrate: "projective-geometry"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "non-projective-invariant-assumed"
+  rationale: "named failure: assuming metric or affine invariants under a projective transform"
+}
+verify {
+  form: VERIFY_FORM_NUMERIC
+  criterion: "Compute the cross-ratio of four collinear points before and after the proposed transformation using any consistent affine chart or homogeneous determinant formula."
+  pass_condition: "The cross-ratio is equal before and after within numerical tolerance (for exact arithmetic, exactly equal)."
+  limit: "Cross-ratio is defined only for four collinear distinct points (with limiting values for coincidences); numerical tolerance and degenerate configurations such as points at infinity require careful handling."
+}
+out_of_scope {
+  topic: "Metric reconstruction and calibration of camera intrinsics"
+  reason: "Cross-ratio invariance identifies projective equivalence; recovering Euclidean distances or angles requires additional calibration constraints beyond projective structure."
+}
+citations {
+  source_id: "kg-projective-invariants"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

@@ -1,0 +1,116 @@
+id: "state-and-effects"
+title: "State and Effects"
+summary: "Governs state and effects as an invariant structure. Relative to any discrete computational system whose behavior is a sequence of state transitions, reachable states are fixed by an initial state and a transition relation, and an effect is a state change or interaction observable outside a function's return value. Separating pure evaluation from effectful steps fixes which rewrites and substitutions are valid, while non-commuting effects make their order observable in the final state."
+category: CATEGORY_TIER5_CHANGE_ACTION
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to any discrete computational system whose behavior is a sequence of state transitions, reachable states are fixed by an initial state and a transition relation, and an effect is a state change or interaction observable outside a function's return value. Separating pure evaluation from effectful steps fixes which rewrites and substitutions are valid, while non-commuting effects make their order observable in the final state."
+  primitives: "state: complete configuration of the system at a step"
+  primitives: "transition relation or step function mapping state and action to next state"
+  primitives: "effect: observable state change, input/output, exception, nondeterministic choice, or continuation capture"
+  primitives: "pure expression whose value depends only on its inputs and not on hidden state"
+  primitives: "effect boundary or handler delimiting where effects are performed and interpreted"
+  primitives: "sequential composition (bind) of effectful computations"
+  primitives: "equational law or invariant preserved by every transition"
+  composition_rules: "Transitions compose sequentially so the output state of one step is the input state of the next, and reachable states are the least set closed under the transition relation from the initial state. Effectful computations compose by sequential bind or handler clauses, where identity and associativity laws make the order of effects explicit; handlers fold an effect signature into a result by resuming, aborting, or duplicating the continuation."
+  forbidden: "A function advertised as pure cannot read or mutate hidden state or perform I/O, because then equal inputs could yield different results or observable effects and substitution of equals would fail."
+  forbidden: "Swapping two effects that do not commute changes the final state, so reordering such effects is invalid even when their individual return values are ignored."
+  forbidden: "A handler that resumes a captured continuation more than once duplicates the effect, and one that never resumes discards the remaining computation, so handler clauses must account for continuation use."
+  forbidden: "Sequential composition of effectful computations must satisfy left identity, right identity, and associativity; violating them breaks the equivalence of desugared and direct sequencing."
+  forbidden: "An invariant that is not true in the initial state, or not preserved by some transition, can fail in a reachable state even if it holds on all states tested so far."
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (state: complete configuration of the system at a step, transition relation or step function mapping state and action to next state, effect: observable state change, input/output, exception, nondeterministic choice, or continuation capture, pure expression whose value depends only on its inputs and not on hidden state, effect boundary or handler delimiting where effects are performed and interpreted, sequential composition (bind) of effectful computations, equational law or invariant preserved by every transition) and forbidden cases (A function advertised as pure cannot read or mutate hidden state or perform I/O, because then equal inputs could yield different results or observable effects and substitution of equals would fail.) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: state: complete configuration of the system at a step, transition relation or step function mapping state and action to next state, effect: observable state change, input/output, exception, nondeterministic choice, or continuation capture, pure expression whose value depends only on its inputs and not on hidden state, effect boundary or handler delimiting where effects are performed and interpreted, sequential composition (bind) of effectful computations, equational law or invariant preserved by every transition. Composition: Transitions compose sequentially so the output state of one step is the input state of the next, and reachable states are the least set closed under the transition relation from the initial state. Effectful computations compose by sequential bind or handler clauses, where identity and associativity laws make the order of effects explicit; handlers fold an effect signature into a result by resuming, aborting, or duplicating the continuation."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: A function advertised as pure cannot read or mutate hidden state or perform I/O, because then equal inputs could yield different results or observable effects and substitution of equals would fail.."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: A function advertised as pure cannot read or mutate hidden state or perform I/O, because then equal inputs could yield different results or observable effects and substitution of equals would fail.; Swapping two effects that do not commute changes the final state, so reordering such effects is invalid even when their individual return values are ignored.. Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Discrete computational systems executing on mutable-store hardware with observable input/output, exceptions, and shared state, whether modeled imperatively or through monads and effect handlers (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Discrete computational systems executing on mutable-store hardware with observable input/output, exceptions, and shared state, whether modeled imperatively or through monads and effect handlers (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'A function advertised as pure cannot read or mutate hidden state or perform I/O, because then equal inputs could yield different results or observable effects and substitution of equals would fail.' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Discrete computational systems executing on mutable-store hardware with observable input/output, exceptions, and shared state, whether modeled imperatively or through monads and effect handlers (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "Discrete computational systems executing on mutable-store hardware with observable input/output, exceptions, and shared state, whether modeled imperatively or through monads and effect handlers (scope marker only)"
+}
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_LITERAL
+  token: "mutable"
+  rationale: "mutable state is in play"
+}
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_LITERAL
+  token: "purity"
+  rationale: "purity or referential transparency is in play"
+}
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_LITERAL
+  token: "side-effect"
+  rationale: "side effects are in play"
+}
+signals {
+  substrate: "state-and-effects"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "hidden-effect-reordering"
+  rationale: "named failure: reordering or hiding effects that do not commute"
+}
+schema_version: "1"
+capability: "State evolves by transitions; effects are observable changes; pure boundaries preserve substitution and equational laws."

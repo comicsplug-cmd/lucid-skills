@@ -1,0 +1,116 @@
+id: "build-systems"
+title: "Build Systems and Incremental Derivation"
+summary: "Governs build systems and incremental derivation as an invariant structure. Relative to a collection of derived artifacts each produced by a deterministic transformation of declared inputs, the identity of an artifact is fixed by the content identity of all its inputs, so a cached or previously built output can be reused exactly when the content hashes of its inputs are unchanged. Because reuse is sound only if the declared input set is causally complete, a build is reproducible exactly when no undeclared ambient input such as clock, network, environment, absolute path, or host state influences the output; a dependency cycle makes any linear rebuild order impossible."
+category: CATEGORY_TIER6_DOMAIN
+status: FRAMEWORK_STATUS_ACTIVE
+precedence: "hard safety/security invariants > user's explicit task specification > user's standing project rules > core invariants > conventions > stylistic defaults"
+core {
+  conditional_statement: "Relative to a collection of derived artifacts each produced by a deterministic transformation of declared inputs, the identity of an artifact is fixed by the content identity of all its inputs, so a cached or previously built output can be reused exactly when the content hashes of its inputs are unchanged. Because reuse is sound only if the declared input set is causally complete, a build is reproducible exactly when no undeclared ambient input such as clock, network, environment, absolute path, or host state influences the output; a dependency cycle makes any linear rebuild order impossible."
+  primitives: "derivation (an action mapping declared inputs to outputs by a deterministic rule)"
+  primitives: "content hash identifying an input or output by its bytes"
+  primitives: "declared input set (sources, tools, flags, dependencies)"
+  primitives: "dependency edge from an input artifact to a dependent action"
+  primitives: "cache entry keyed by the hash of the action's complete input set"
+  primitives: "hermetic execution environment isolating the action from host state"
+  primitives: "dependency graph of actions with a topological rebuild order"
+  composition_rules: "Actions compose into a directed acyclic dependency graph in which each action's cache key is the content hash of its declared inputs, including the hashes of upstream outputs and tools, so changing an input propagates only to its transitive dependents. A rebuild is correct exactly when every artifact whose input hash changed is recomputed and every artifact whose input hash is unchanged may be reused, and reproducibility holds when the output hash is a function of the declared input hash alone."
+  forbidden: "Reusing a cached output when the content hash of any declared input differs, or keying a cache on a timestamp or path instead of input content"
+  forbidden: "An undeclared ambient input (system clock, random seed, network fetch, environment variable, absolute path, host-installed tool) that changes the output without changing the declared input hash"
+  forbidden: "A dependency cycle among build actions, which makes any topological rebuild order impossible"
+  forbidden: "Assuming a build is reproducible when the declared input set omits a cause of the output, or treating a timestamp-based rebuild as equivalent to a content-based rebuild"
+  forbidden: "Treating the build graph as a tree and missing shared transitive dependencies or diamond merges, so a changed shared input does not reach every dependent"
+  qualification {
+    number: 1
+    name: "representation invariance"
+    pass_condition: "relations stay fixed when notation, units, coordinates, or encoding change"
+    evidence: "Primitives (derivation (an action mapping declared inputs to outputs by a deterministic rule), content hash identifying an input or output by its bytes, declared input set (sources, tools, flags, dependencies), dependency edge from an input artifact to a dependent action, cache entry keyed by the hash of the action's complete input set, hermetic execution environment isolating the action from host state, dependency graph of actions with a topological rebuild order) and forbidden cases (Reusing a cached output when the content hash of any declared input differs, or keying a cache on a timestamp or path instead of input content) hold under changes of notation, units, or encoding."
+  }
+  qualification {
+    number: 2
+    name: "pieces and composition"
+    pass_condition: "primitives and composition rules generate new valid combinations with explicit boundaries"
+    evidence: "Primitives: derivation (an action mapping declared inputs to outputs by a deterministic rule), content hash identifying an input or output by its bytes, declared input set (sources, tools, flags, dependencies), dependency edge from an input artifact to a dependent action, cache entry keyed by the hash of the action's complete input set, hermetic execution environment isolating the action from host state, dependency graph of actions with a topological rebuild order. Composition: Actions compose into a directed acyclic dependency graph in which each action's cache key is the content hash of its declared inputs, including the hashes of upstream outputs and tools, so changing an input propagates only to its transitive dependents. A rebuild is correct exactly when every artifact whose input hash changed is recomputed and every artifact whose input hash is unchanged may be reused, and reproducibility holds when the output hash is a function of the declared input hash alone."
+  }
+  qualification {
+    number: 3
+    name: "generative abundance"
+    pass_condition: "finite rules yield unbounded variety rather than an exception catalogue"
+    evidence: "Finite primitives and composition rules generate unbounded configurations while excluding: Reusing a cached output when the content hash of any declared input differs, or keying a cache on a timestamp or path instead of input content."
+  }
+  qualification {
+    number: 4
+    name: "constraint bite"
+    pass_condition: "forbidden cases never occur and recurring mistakes map to the ignored constraint"
+    evidence: "Forbidden: Reusing a cached output when the content hash of any declared input differs, or keying a cache on a timestamp or path instead of input content; An undeclared ambient input (system clock, random seed, network fetch, environment variable, absolute path, host-installed tool) that changes the output without changing the declared input hash. Recurring failures map to these excluded states."
+  }
+  qualification {
+    number: 5
+    name: "empirical contact"
+    pass_condition: "predictions hold under adversarial cases not used to construct the core"
+    evidence: "Conditional core predicts unseen cases within declared scope: Deterministic transformations executed by concrete build tools (Make, Bazel, Buck, Nix) over content-addressed stores and sandboxed environments on commodity operating systems (scope marker only)."
+  }
+  qualification {
+    number: 6
+    name: "portability"
+    pass_condition: "the core stated substrate-neutrally constrains a different domain and yields a non-obvious prediction"
+    evidence: "Core stated substrate-neutrally constrains other domains; the middle layer is recorded only as scope marker: Deterministic transformations executed by concrete build tools (Make, Bazel, Buck, Nix) over content-addressed stores and sandboxed environments on commodity operating systems (scope marker only)."
+  }
+  qualification {
+    number: 7
+    name: "load-bearing"
+    pass_condition: "removing or violating the core collapses systems that depend on it structurally"
+    evidence: "Violating 'Reusing a cached output when the content hash of any declared input differs, or keying a cache on a timestamp or path instead of input content' collapses systems that depend on this structure."
+  }
+  veto_checks {
+    name: "stipulation"
+    layer: "core"
+    result: "pass"
+    note: "not true by definition; holds under changes of description"
+  }
+  veto_checks {
+    name: "replaceability"
+    layer: "core"
+    result: "pass"
+    note: "core survives swapping conventions, notations, or units"
+  }
+  veto_checks {
+    name: "contingency"
+    layer: "instantiation"
+    result: "scope_marker"
+    note: "Deterministic transformations executed by concrete build tools (Make, Bazel, Buck, Nix) over content-addressed stores and sandboxed environments on commodity operating systems (scope marker only)"
+  }
+  veto_checks {
+    name: "apparatus"
+    layer: "core"
+    result: "pass"
+    note: "relations persist under change of measuring instrument or encoding"
+  }
+  verdict: VERDICT_CONDITIONAL_INVARIANT_FRAMEWORK
+  scope_marker: "Deterministic transformations executed by concrete build tools (Make, Bazel, Buck, Nix) over content-addressed stores and sandboxed environments on commodity operating systems (scope marker only)"
+}
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_LITERAL
+  token: "hermetic"
+  rationale: "hermetic builds are in play"
+}
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_LITERAL
+  token: "rebuild"
+  rationale: "incremental rebuild or cache reuse is in play"
+}
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_LITERAL
+  token: "artifact"
+  rationale: "build artifacts and cache keys are in play"
+}
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "stale-cache-hit"
+  rationale: "named failure: reusing a cached artifact whose declared inputs are incomplete"
+}
+schema_version: "1"
+capability: "Derived artifacts are pure functions of declared inputs; reuse is sound only when input hashes match."

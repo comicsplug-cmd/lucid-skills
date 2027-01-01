@@ -1,0 +1,46 @@
+id: "tt-propositions-as-types-proof-check"
+instantiation_id: "tt-typed-calculi"
+title: "Encode specifications as types and accept a proposition only when its proof term typechecks"
+convention_class: "interface"
+cites_core_constraint: "A closed term inhabiting the empty type or a proof of a false proposition accepted by the type checker"
+statement: "Encode each specification as a type, using dependent types to index the type by values when the property is relational, construct an explicit proof term inhabiting that type, and have a small trusted kernel typecheck the term before accepting the proposition as proved."
+violation: "Treating a passing test suite, an unchecked tactic script, or an asserted axiom that inhabits the empty type as a proof of the specification type."
+consequence: "A false proposition is accepted as proved; any theorem or program extracted from the proof is untrustworthy because the type checker no longer witnesses inhabitation."
+signals {
+  substrate: "type-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "typed"
+  rationale: "typing judgments are in play"
+}
+signals {
+  substrate: "type-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "typechecker"
+  rationale: "a type checker is in play"
+}
+signals {
+  substrate: "type-theory"
+  detection: DETECTION_KIND_LITERAL
+  token: "polymorphic"
+  rationale: "polymorphism or type abstraction is in play"
+}
+signals {
+  substrate: "type-theory"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "stuck-well-typed-term"
+  rationale: "named failure: a well-typed program reaches a stuck state"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Proof term typechecks against the stated proposition under the kernel's rules using only the declared trusted axioms"
+  pass_condition: "Kernel accepts the term at the proposition's type and the trusted base contains no closed inhabitant of the empty type"
+  limit: "Typechecking guarantees only that the term has the stated type relative to the kernel and axioms; it does not show that the proposition matches intended behavior or that the kernel implementation is correct"
+}
+out_of_scope {
+  topic: "Adequacy of the formal specification to user intent"
+  reason: "Propositions-as-types checks a proof against a proposition, not a proposition against the intended requirement"
+}
+citations {
+  source_id: "tt-sep-intuitionistic"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

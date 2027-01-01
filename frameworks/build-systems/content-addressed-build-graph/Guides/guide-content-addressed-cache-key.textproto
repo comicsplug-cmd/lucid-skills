@@ -1,0 +1,46 @@
+id: "guide-content-addressed-cache-key"
+instantiation_id: "content-addressed-build-graph"
+title: "Key every cache entry on the content hash of its full input set"
+convention_class: "standard"
+cites_core_constraint: "Reusing a cached output when the content hash of any declared input differs, or keying a cache on a timestamp or path instead of input content"
+statement: "Compute the cache key as a cryptographic hash over the content of every declared input (sources, dependency outputs, tool binaries, flags), and look up or store an output only under that key; never invalidate by modification time or file path."
+violation: "A build tool rebuilds or skips an action because the source file's timestamp changed while its content did not, because a file was touched, or reuses an entry whose key was computed from a path or version string rather than input content."
+consequence: "Timestamp-based invalidation rebuilds spuriously after a checkout or touch and misses content changes that preserve modification time, while a path-keyed cache can return an output built from different input bytes; incremental builds become either wasteful or wrong."
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_LITERAL
+  token: "hermetic"
+  rationale: "hermetic builds are in play"
+}
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_LITERAL
+  token: "rebuild"
+  rationale: "incremental rebuild or cache reuse is in play"
+}
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_LITERAL
+  token: "artifact"
+  rationale: "build artifacts and cache keys are in play"
+}
+signals {
+  substrate: "build-systems"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "stale-cache-hit"
+  rationale: "named failure: reusing a cached artifact whose declared inputs are incomplete"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Compare the computed cache key against a hash recomputed from the canonical serialization of all declared inputs; check that identical input bytes yield identical keys and any byte change yields a different key."
+  pass_condition: "Key equality holds exactly when the declared input content is byte-identical across runs, independent of timestamps, paths, and host identity."
+  limit: "Verifies key derivation only; it cannot detect a missing declared input (hermeticity) or a non-deterministic transformation that maps identical inputs to different outputs."
+}
+out_of_scope {
+  topic: "Cache eviction policy and remote cache transport"
+  reason: "Eviction and distribution affect performance and availability, not the soundness of reuse, which depends only on key equality."
+}
+citations {
+  source_id: "kg-nix-store"
+  supports: "Grounds the core constraint this convention operationalizes."
+}

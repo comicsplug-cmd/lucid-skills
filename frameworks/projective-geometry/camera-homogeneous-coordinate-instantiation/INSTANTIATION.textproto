@@ -1,0 +1,28 @@
+id: "camera-homogeneous-coordinate-instantiation"
+title: "Perspective Cameras and Homogeneous-Coordinate Graphics"
+summary: "The core appears through Real projective plane and projective 3-space used for pinhole camera projection, epipolar geometry, and homogeneous-coordinate rendering (scope marker only)."
+scope_marker: "Real projective plane and projective 3-space used for pinhole camera projection, epipolar geometry, and homogeneous-coordinate rendering (scope marker only)"
+signals {
+  substrate: "projective-geometry"
+  detection: DETECTION_KIND_LITERAL
+  token: "projective"
+  rationale: "projective geometry is in play"
+}
+signals {
+  substrate: "projective-geometry"
+  detection: DETECTION_KIND_LITERAL
+  token: "homography"
+  rationale: "a homography or projective transform is in play"
+}
+signals {
+  substrate: "projective-geometry"
+  detection: DETECTION_KIND_LITERAL
+  token: "cross-ratio"
+  rationale: "cross-ratio invariance is in play"
+}
+signals {
+  substrate: "projective-geometry"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "non-projective-invariant-assumed"
+  rationale: "named failure: assuming metric or affine invariants under a projective transform"
+}

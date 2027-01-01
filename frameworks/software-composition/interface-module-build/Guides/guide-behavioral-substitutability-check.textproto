@@ -1,0 +1,46 @@
+id: "guide-behavioral-substitutability-check"
+instantiation_id: "interface-module-build"
+title: "Check subtype and replacement candidates against the full behavioral contract"
+convention_class: "interface"
+cites_core_constraint: "A subtype that strengthens a precondition, weakens a postcondition or invariant, or adds a history constraint can break a client proof even though its method signatures are compatible."
+statement: "For every subtype or replacement component, compare preconditions (may not be strengthened), postconditions and invariants (may not be weakened), thrown errors, and history constraints against the declared supertype contract, then run client-visible tests through the supertype interface only."
+violation: "A mutable point declared as a subtype of an immutable point, or a subtype method that rejects an input the supertype accepts or returns a weaker postcondition."
+consequence: "A client proven correct against the supertype contract can fail or corrupt state after substitution, so whole-system guarantees do not survive component replacement."
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_LITERAL
+  token: "substitutability"
+  rationale: "behavioural substitutability is in play"
+}
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_LITERAL
+  token: "interface"
+  rationale: "an interface contract is in play"
+}
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_LITERAL
+  token: "contract"
+  rationale: "interface contracts are in play"
+}
+signals {
+  substrate: "composition"
+  detection: DETECTION_KIND_BITE
+  bite_keyword: "behavioral-substitution-violation"
+  rationale: "named failure: a subtype or module breaks its interface contract"
+}
+verify {
+  form: VERIFY_FORM_STRUCTURAL
+  criterion: "Check each replacement's preconditions are no stronger, postconditions and invariants no weaker, and history constraints preserved relative to the supertype contract"
+  pass_condition: "Every client-visible behavior allowed by the supertype contract is also provided by the subtype for all inputs the supertype accepts"
+  limit: "Checks the declared contract and tested behaviors; it cannot prove behavioral equivalence for untested inputs or detect properties absent from the contract."
+}
+out_of_scope {
+  topic: "Performance and resource-usage substitution"
+  reason: "Behavioral contracts usually cover functional results and state invariants; latency, memory, and throughput guarantees require separate resource contracts."
+}
+citations {
+  source_id: "knowledge-software-composition-02"
+  supports: "Grounds the core constraint this convention operationalizes."
+}
